@@ -40,7 +40,7 @@ The V1 launch covers service-level DSA across 10 skill areas:
 | 7 | `dsa.binary_search` | Medium | Medium | V1 |
 | 8 | `dsa.stack_queue` | Easy | Easy | V1 |
 | 9 | `dsa.linked_list` | Medium | Medium | V1 |
-| 10 | `dsa.trees` | Medium | Medium | V1 |
+| 10 | 10 | `dsa.trees` | DSA | Medium | V1 |
 
 ### 2.1 V1 Skill → Pseudocode Dependency Chain
 
@@ -527,7 +527,7 @@ Pseudocode (World 4) provides the programming logic foundation. DSA builds on it
 | Canonical skill ID | `dsa.trees` |
 | Skill name | Tree Basics |
 | Domain | `dsa` |
-| Prerequisite | `dsa.linked_list` |
+| Prerequisite | None |
 | Difficulty | Medium |
 | Estimated time | 60–90 minutes |
 | Interaction templates | `trace`, `fill`, `manipulate` |
@@ -579,7 +579,6 @@ coding.variables, coding.loops → dsa.arrays
 dsa.arrays → dsa.strings, dsa.hashing, dsa.two_pointers, dsa.sorting, dsa.stack_queue, dsa.linked_list
 dsa.arrays → dsa.sorting → dsa.binary_search
 dsa.arrays → dsa.two_pointers → dsa.sliding_window
-dsa.linked_list → dsa.trees
 ```
 
 ---
