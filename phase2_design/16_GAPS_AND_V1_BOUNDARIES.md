@@ -97,7 +97,7 @@ Per `BOUNTYCODE_VISION_LOCK.md` §210 and PRD §279:
 | UI/UX specification | Complete (doc 13) | None | Covers complete product spec |
 | Product traceability | Complete (doc 15) | None | Covers founder → design → acceptance |
 
-**No design coverage gaps remain within the scope of the Phase 2 design freeze.** All founder requirements from the full list are either:
+**No V1 design coverage gaps remain within the scope of the Phase 2 design freeze.** All V1 founder requirements (Worlds 1-5 + TCS/Accenture in World 6) are covered. Roadmap founder requirements are intentionally deferred:
 - Covered in V1 (Worlds 1-5 + TCS/Accenture in World 6)
 - Mapped to roadmap (languages, SQL, CS fundamentals, advanced DSA, interview/career)
 - Explicitly deferred (guilds, cards, seasons, more worlds, mass AI content)

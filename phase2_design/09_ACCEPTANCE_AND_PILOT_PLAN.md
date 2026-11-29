@@ -30,11 +30,11 @@ This is a design document. No implementation is authorized.
 | 5 | Content trust pipeline defined | Document 03 shows 4-level pipeline |
 | 6 | Only TRUSTED content servable | Document 03 shows UNVERIFIED never served |
 | 7 | Interaction contract defined | Document 01 defines 9 interaction templates |
-| 8 | Seven-beat framework mapped | Document 01 maps Feel→Discover→Predict→Build→Break→Debug→Retrieve→Transfer |
+| 8 | Seven-beat framework mapped | Document 01 maps Feel→Discover→Predict→Build→Break→Transfer→Return |
 | 9 | Misconception taxonomy defined | Document 08 defines 5 misconception IDs |
 | 10 | Independent retest required | Document 08 requires retest after repair |
 | 11 | No LLM for grading/mastery/readiness | Document 01 states AI may paraphrase only |
-| 12 | Captain Byte boundaries defined | Document 05 lists what Captain Byte may/may not do |
+| 12 | Captain Byte boundaries defined | Document 12 lists what Captain Byte may/may not do |
 | 13 | Extensibility without plugin platform | Document 01 states no microservices |
 | 14 | Two full learner journeys designed | Documents 06 and 07 |
 | 15 | Pilot plan defined | Document 09 |
@@ -78,7 +78,7 @@ It aims to validate that:
 | **Participants** | 10–20 real students (Indian engineering students, tier-2/3 colleges) |
 | **Duration** | 2 weeks |
 | **Time commitment** | 20–30 minutes per day |
-| **Content** | Arrays and Sorting journey (World 1, Code Foundations) |
+| **Content** | Arrays and Sorting journey (World 5, Code Foundations) |
 | **Devices** | Mobile-first (360px viewport), desktop optional |
 | **Connectivity** | Uneven internet (simulate with throttling) |
 | **Incentive** | Certificate of completion + small stipend |
@@ -242,8 +242,6 @@ If the pilot shows negative signals, revisit the design before scaling to additi
 | 07_THREE_LEARNER_JOURNEYS.md | Three profiles, decision traces |
 | 08_EVIDENCE_AND_MASTERY_CONTRACT.md | Evidence, mastery, misconceptions |
 | 09_ACCEPTANCE_AND_PILOT_PLAN.md | Acceptance criteria, pilot |
-
-All nine documents are internally consistent and cross-referenced.
 
 ---
 

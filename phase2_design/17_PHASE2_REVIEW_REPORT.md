@@ -96,7 +96,7 @@ These gaps are all Roadmap items, not V1 blockers. V1 scope (Worlds 1-5 + TCS/Ac
 | Concept counts | Consistent | C=16, C++=18, Python=20, Java=18, SQL=11 across all documents |
 | Document references | Consistent | All references to deleted `05_CAPTAIN_BYTE_EXPERIENCE.md` updated to `12_CAPTAIN_BYTE_EXPERIENCE.md` |
 | V1 vs Roadmap boundary | Consistent | All documents agree on V1 scope (Worlds 1-5 + TCS/Accenture) |
-| Seven-beat framework | Consistent | All documents use same seven beats (discover → manipulate → predict → build → break → debug → retrieve → transfer) |
+| Seven-beat framework | Consistent | All documents use same seven beats (Feel → Discover → Predict → Build → Break → Transfer → Return) |
 
 ---
 
@@ -129,9 +129,9 @@ These gaps are all Roadmap items, not V1 blockers. V1 scope (Worlds 1-5 + TCS/Ac
 
 ## 7. Phase 3 Recommendation
 
-**CONDITIONALLY APPROVED with reservations.** The following items must be resolved before Phase 3 implementation begins:
+**CONDITIONALLY APPROVED with reservations.** All P0 and P1 findings from the Post-Merge Design Integrity Gate audit have been resolved through the Doc 2G documentation correction pass (defects fixed in docs 06, 09, 10, 11, 15, 16, 19, 21). Before Phase 3 implementation begins:
 
-1. All P0 issues in this report must be resolved (they are, in this document set)
+1. Founder must review the corrected documents and explicitly approve the design freeze
 2. Phase 3 implementation must begin with question store fixes (`_questions` population, `find_one_verified()`)
 3. Lesson service must be wired to repositories before any student-facing content
 4. SRS serving must be wired to `ReviewCardRepository`

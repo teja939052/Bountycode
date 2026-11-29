@@ -104,7 +104,7 @@ This is a design document. No implementation is authorized.
 | Blueprint-driven mocks | Vision Lock World 6 | 04_PLAN_ORCHESTRATOR_POLICIES.md | Company-specific blueprints |
 | Company weights | Vision Lock §117 | 10_CURRICULUM_COVERAGE.md | Weights per company |
 
-### 2.9 Domain: Interview and Career Preparation
+### 2.10 Domain: Interview and Career Preparation
 
 | Founder Requirement | Source | Design Document | Acceptance Criteria |
 |---------------------|--------|-----------------|---------------------|

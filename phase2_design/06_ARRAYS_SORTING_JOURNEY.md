@@ -52,11 +52,9 @@ This is a design document. No implementation is authorized.
 | Discover | Array traversal | `manipulate` | Move a pointer through an array, printing each element | Each element visited exactly once | "Watch how the pointer visits every element." |
 | Predict | Two-pointer setup | `predict` | Predict which pointer moves when sum < target | Compare with committed answer | "Make your guess before we run it." |
 | Build | Two-pointer implementation | `fill` | Complete missing code in two-sum function | Hidden test cases pass | "You're doing the build — I'm just watching." |
-| Break | Boundary test | `debug` | Find the input that breaks a buggy two-pointer implementation | Identifies unsorted input or empty array | "Can you break this? Find where it fails." |
-| Debug | Fix buggy code | `debug` | Fix the boundary condition in broken code | All test cases pass | "You found the bug. Now fix it." |
+| Break | Boundary test + fix buggy code | `debug` | Find the input that breaks a buggy two-pointer implementation, then fix the boundary condition | Identifies unsorted input or empty array; all test cases pass | "Can you break this? Find where it fails. Now fix it." |
 | Transfer | Changed context | `transfer` | Apply two-pointer to container-with-most-water problem | Independent solution | "Same idea, different problem. Show me." |
-| Retrieve | SRS review | `select` / `predict` | Review two-pointer rule after 1 day and 1 week | Correct without hints | "Remember this from earlier?" |
-| Sort | Bubble sort | `manipulate` | Move adjacent elements to sort ascending | Each pass bubbles largest to end | "Watch how the largest bubbles to the right." |
+| Return | SRS review | `select` / `predict` | Review two-pointer rule after 1 day and 1 week | Correct without hints | "Remember this from earlier?" |
 
 ---
 
@@ -163,7 +161,7 @@ def two_sum(nums, target):
 **Student action:** Fill in the while loop and pointer movement logic.
 
 **Validation:** Hidden test cases:
-- `[1, 2, 4, 6, 8]`, target `10` → `[1, 3]` (indices of 2 and 8)
+- `[1, 2, 4, 6, 8]`, target `10` → `[1, 4]` (indices of values 2 and 8)
 - `[1, 2, 4, 8]`, target `20` → `None`
 - `[]`, target `5` → `None`
 - `[5]`, target `10` → `None`
@@ -228,7 +226,7 @@ def two_sum_buggy(nums, target):
 }
 ```
 
-### 4.6 Beat 6 — Debug: Fix the Code
+### 4.6 Debug within Break: Fix the Code
 
 **Setup:** Same buggy code, but now with boundary issue:
 
@@ -287,7 +285,7 @@ def two_sum(nums, target):
 }
 ```
 
-### 4.8 Beat 8 — Retrieve: SRS Review
+### 4.7 Beat 7 — Return: SRS Review
 
 **Setup:** One day later, student logs in. SRS identifies `dsa.two_pointers` as due for review.
 
@@ -409,10 +407,9 @@ def two_sum(nums, target):
 | Discover | Move pointer through array | Each element visited once | "Watch the pointer." |
 | Predict | Predict pointer movement | Answer matches rule | "Make your guess." |
 | Build | Implement two-sum | Hidden tests pass | "You're writing the code." |
-| Break | Find unsorted input that breaks code | Input violates precondition | "Can you break this?" |
-| Debug | Fix boundary condition | All tests pass | "Fix the bug." |
+| Break | Find unsorted input that breaks code; fix boundary condition | Input violates precondition; all tests pass | "Can you break this? Fix the bug." |
 | Transfer | Solve container problem independently | Correct maximum area | "Same idea, new problem." |
-| Retrieve | Answer prediction question next day | Correct without hints | "Remember this?" |
+| Return | Answer prediction question next day | Correct without hints | "Remember this?" |
 
 ---
 
@@ -428,7 +425,7 @@ def two_sum(nums, target):
 | 6 | Algorithm correctness verified? | Yes (test matrix) |
 | 7 | Precondition (sorted input) explicit? | Yes |
 | 8 | Misconceptions mapped? | Yes (3 misconceptions) |
-| 7 | Evidence emitted at every step? | Yes |
+| 9 | Debug within Break, retrieval within Return? | Yes |
 | 10 | Accessibility considered? | Yes |
 
 ---

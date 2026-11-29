@@ -38,7 +38,7 @@ Per `BOUNTYCODE_VISION_LOCK.md` §10 "Launch Scope", V1 must be **great** in:
 | World 3 — Verbal | Grammar, Reading Comprehension, Para Jumble, Sentence Correction, Vocabulary, Email Format |
 | World 4 — Pseudocode / Programming Logic (differentiator) | Trace Variables, Predict Output, Loops, Nested Loops, Arrays, Conditions, Functions, Recursion basics, Debugging |
 | World 5 — Easy/Med DSA (service-level only) | Arrays, Strings, Hashing, Two Pointers, Sliding Window, Sorting, Binary Search, Stack/Queue basics, Linked List basics, Tree basics |
-| World 6 — Company Simulation | TCS NQT, Accenture, Infosys, Wipro, Cognizant (blueprint-driven mocks, not question dump) |
+| World 6 — Company Simulation | TCS NQT, Accenture (excellent blueprints); Infosys, Wipro, Cognizant (weights only) |
 
 **Launch rule:** 5-10 excellent lessons each, not 132 thin ones. World 6: TCS + Accenture blueprints excellent, others weights only.
 

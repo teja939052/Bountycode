@@ -8,7 +8,7 @@
 
 ## 1. Purpose
 
-Define the contract between BountyCode's backend and the external code execution service (OnlineCompiler.io). This document specifies:
+Define the contract between BountyCode's backend and the external code execution service (Piston API). This document specifies:
 
 - How code is sent to the external compiler
 - How test case results are received and interpreted
@@ -26,16 +26,16 @@ This is a design document. No implementation is authorized.
 
 ```
 ┌─────────────────┐      HTTPS REST      ┌─────────────────────────┐
-│   BountyCode    │ <──────────────────> │   OnlineCompiler.io     │
+│   BountyCode    │ <──────────────────> │   Piston API            │
 │   Backend       │      (API calls)     │   External Code Service │
 │                 │                      │                         │
-│  • API Gateway  │                      │  • /api/run-tests       │
-│  • Code Service │                      │  • /api/run-code        │
-│  • Auth Service │                      │  • Authentication       │
-│  • Metrics      │                      │  • Rate limiting        │
+│  • API Gateway  │                      │  • /execute             │
+│  • Code Service │                      │  • Authentication       │
+│  • Auth Service │                      │  • Rate limiting        │
+│  • Metrics      │                      │                         │
 └─────────────────┘                      └─────────────────────────┘
-         │
-         ▼
+          │
+          ▼
 ┌─────────────────┐
 │  PostgreSQL     │
 │   • evidence    │
@@ -52,8 +52,8 @@ This is a design document. No implementation is authorized.
 
 | Field | Value |
 |-------|-------|
-| Base URL | `https://api.onlinecompiler.io` (to be configured via env var) |
-| Authentication | API Key in `Authorization: Bearer <token>` header |
+| Base URL | `https://emkc.org/api/v2/piston` (to be configured via `PISTON_API_URL` env var) |
+| Authentication | API Key in `Authorization: Bearer <token>` header (`PISTON_API_KEY`) |
 | Timeout | 30 seconds per request |
 | Retry Policy | 3 retries with exponential backoff |
 | Circuit Breaker | Open after 5 consecutive failures |
@@ -62,58 +62,48 @@ This is a design document. No implementation is authorized.
 
 | Requirement | Specification |
 |-------------|---------------|
-| Storage | Stored in environment variable `ONLINE_COMPILER_API_KEY` |
+| Storage | Stored in environment variable `PISTON_API_KEY` |
 | Exposure | Never exposed to frontend JavaScript |
 | Rotation | Rotated quarterly |
 | Access | Only backend code_execution service can read |
 | Logging | Never logged in plain text |
 
+
 ---
 
 ## 4. API Contract
 
-### 4.1 Execute Test Cases (Primary Endpoint)
+### 4.1 Execute Code and Test Cases (Primary Endpoint)
 
-**Endpoint:** `POST /api/run-tests`
+**Endpoint:** `POST /execute`
 
 **Request:**
 
 | Field | Type | Constraint | Description |
 |-------|------|------------|-------------|
-| `source_code` | string | Required | Student's source code |
-| `language` | string | Required | `"c"`, `"cpp"`, `"python"`, `"java"` |
-| `test_cases` | array | Required | Array of test case objects |
-| `timeout_ms` | integer | Required | Global timeout in milliseconds |
-| `memory_limit_mb` | integer | Required | Memory limit in MB |
-
-**Test Case Object:**
-
-| Field | Type | Constraint | Description |
-|-------|------|------------|-------------|
-| `input` | string | Required | Input data for the problem (stdin format) |
-| `expected_output` | string | Required | Expected output (stdout format) |
-| `test_case_id` | string | Required | Unique test case identifier |
+| `language` | string | Required | Programming language identifier (e.g., `"python"`, `"cpp"`, `"c"`, `"java"`) |
+| `version` | string | Required | Language version (e.g., `"*"`) |
+| `files` | array | Required | Array of `{ "content": string }` objects containing source code |
+| `stdin` | string | Optional | Input data (stdin format) |
+| `args` | array | Optional | Command-line arguments |
+| `run_timeout` | integer | Required | Maximum execution time in milliseconds |
+| `run_memory_limit` | integer | Required | Memory limit in MB |
 
 **Example Request:**
 
 ```json
 {
-  "source_code": "def two_sum(nums, target):\n    left = 0\n    right = len(nums) - 1\n    while left < right:\n        s = nums[left] + nums[right]\n        if s == target:\n            return [left, right]\n        elif s < target:\n            left += 1\n        else:\n            right -= 1\n    return None",
   "language": "python",
-  "test_cases": [
+  "version": "*",
+  "files": [
     {
-      "input": "[1, 2, 4, 6, 8]\\n10",
-      "expected_output": "[1, 4]",
-      "test_case_id": "tc_001"
-    },
-    {
-      "input": "[]\\n5",
-      "expected_output": "None",
-      "test_case_id": "tc_002"
+      "content": "def two_sum(nums, target):\n    left = 0\n    right = len(nums) - 1\n    while left < right:\n        s = nums[left] + nums[right]\n        if s == target:\n            return [left, right]\n        elif s < target:\n            left += 1\n        else:\n            right -= 1\n    return None\n\nprint(two_sum([1, 2, 4, 6, 8], 10))"
     }
   ],
-  "timeout_ms": 5000,
-  "memory_limit_mb": 256
+  "stdin": "",
+  "args": [],
+  "run_timeout": 5000,
+  "run_memory_limit": 256
 }
 ```
 
@@ -121,80 +111,39 @@ This is a design document. No implementation is authorized.
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `execution_id` | UUID | Unique execution identifier |
-| `status` | string | `"completed"`, `"timeout"`, `"error"` |
-| `results` | array | Array of test case results |
-| `total_time_ms` | integer | Total execution time |
-| `memory_used_kb` | integer | Memory used |
+| `language` | string | Programming language |
+| `version` | string | Language version |
+| `run` | object | Execution result object |
 
-**Test Case Result Object:**
+**Run Result Object:**
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `test_case_id` | string | Test case identifier |
-| `verdict` | string | `"passed"`, `"failed"`, `"timeout"`, `"runtime_error"` |
-| `actual_output` | string | Actual output from execution |
-| `expected_output` | string | Expected output |
-| `execution_time_ms` | integer | Execution time in milliseconds |
-| `error_message` | string | Error message if failed |
+| `stdout` | string | Standard output |
 | `stderr` | string | Standard error output |
+| `output` | string | Combined output |
+| `code` | integer | Exit code (0 for success) |
+| `signal` | string | Signal if terminated |
 
 **Example Response:**
 
 ```json
 {
-  "execution_id": "exec_abc123",
-  "status": "completed",
-  "results": [
-    {
-      "test_case_id": "tc_001",
-      "verdict": "passed",
-      "actual_output": "[1, 4]",
-      "expected_output": "[1, 4]",
-      "execution_time_ms": 45,
-      "error_message": null,
-      "stderr": ""
-    },
-    {
-      "test_case_id": "tc_002",
-      "verdict": "passed",
-      "actual_output": "None",
-      "expected_output": "None",
-      "execution_time_ms": 12,
-      "error_message": null,
-      "stderr": ""
-    }
-  ],
-  "total_time_ms": 57,
-  "memory_used_kb": 10240
+  "language": "python",
+  "version": "*",
+  "run": {
+    "stdout": "[1, 4]\n",
+    "stderr": "",
+    "output": "[1, 4]\n",
+    "code": 0,
+    "signal": null
+  }
 }
 ```
 
 ### 4.2 Execute Code (Simple Execution)
 
-**Endpoint:** `POST /api/run-code`
-
-Used for simple code execution without test case comparison.
-
-**Request:**
-
-| Field | Type | Constraint | Description |
-|-------|------|------------|-------------|
-| `source_code` | string | Required | Student's source code |
-| `language` | string | Required | `"c"`, `"cpp"`, `"python"`, `"java"` |
-| `input` | string | Required | Input data (stdin format) |
-| `timeout_ms` | integer | Required | Maximum execution time |
-
-**Response:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `execution_id` | UUID | Unique execution identifier |
-| `status` | string | `"completed"`, `"timeout"`, `"error"` |
-| `output` | string | Standard output |
-| `stderr` | string | Standard error output |
-| `execution_time_ms` | integer | Execution time in milliseconds |
-| `memory_used_kb` | integer | Memory used |
+Uses the same `POST /execute` endpoint without test case comparison.
 
 ---
 
@@ -225,9 +174,9 @@ Each execution request must include an `X-Idempotency-Key` header to prevent dup
 
 | Metric | Limit |
 |--------|-------|
-| Requests per month | 100,000 |
-| Test cases per request | 32 |
-| Timeout per request | 30 seconds |
+| Requests per minute | Rate-limited by Piston (IP-based) |
+| Code per execution | Single source file per request |
+| Timeout per request | 30 seconds (configurable via `PISTON_TIMEOUT`) |
 | Memory per request | 256 MB |
 
 ### 6.2 Rate Limit Headers
@@ -314,12 +263,8 @@ Each test case result must be recorded:
 | 200 | Success | Process results normally |
 | 400 | Bad Request | Validate request, return error to student |
 | 401 | Unauthorized | Check API key, return error |
-| 403 | Forbidden | Check API key permissions, return error |
 | 429 | Too Many Requests | Return rate limit error to student |
 | 500 | Internal Server Error | Retry with exponential backoff |
-| 502 | Bad Gateway | Retry with exponential backoff |
-| 503 | Service Unavailable | Retry with exponential backoff |
-| 504 | Gateway Timeout | Treat as timeout |
 
 ### 8.2 Retry Policy
 
@@ -343,7 +288,7 @@ Each test case result must be recorded:
 
 ---
 
-## 8. Timeout Handling
+### 8.4 Timeout Handling
 
 | Timeout Type | Value | Action |
 |--------------|-------|--------|
@@ -359,7 +304,7 @@ Each test case result must be recorded:
 ### 9.1 Data Flow
 
 ```
-Student Code → BountyCode Backend → OnlineCompiler.io → Results → BountyCode Backend → PostgreSQL
+Student Code → BountyCode Backend → Piston API → Results → BountyCode Backend → PostgreSQL
 ```
 
 ### 9.2 Data Retention
@@ -375,7 +320,7 @@ Student Code → BountyCode Backend → OnlineCompiler.io → Results → Bounty
 
 - Student code is never logged in plain text to external logging services
 - API keys are never logged
-- Student PII is never sent to OnlineCompiler.io
+- Student PII is never sent to Piston API
 - Only source code and input data are sent to the external service
 
 ---
