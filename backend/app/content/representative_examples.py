@@ -89,7 +89,7 @@ EXAMPLE_VARIABLE_STATE = LessonDefinition(
             widget_id="code_sandbox",
             simulation_engine_id="programming_state_v1",
             function_name="label_inventory",
-            signature="def label_inventory() -> dict:",
+            signature="def label_inventory() -> dict=",
             description="Return a dict with apples=5, bread=3, milk=2.",
             test_cases=[{"input": [], "expected": {"apples": 5, "bread": 3, "milk": 2}}],
             hidden_tests=3,
@@ -179,7 +179,7 @@ EXAMPLE_TWO_POINTERS = LessonDefinition(
             instructional_intent="construct",
             widget_id="code_sandbox",
             function_name="two_sum",
-            signature="def two_sum(nums: list, target: int) -> list:",
+            signature="def two_sum(nums: list, target: int) -> list=",
             description="Return 1-based indices of two numbers that add to target.",
             test_cases=[
                 {"input": [[2, 7, 11, 15], 9], "expected": [1, 2]},
@@ -473,7 +473,7 @@ EXAMPLE_SQL = LessonDefinition(
             widget_id="code_sandbox",
             simulation_engine_id="relational_table_v1",
             function_name="employee_department_query",
-            signature="def employee_department_query() -> str:",
+            signature="def employee_department_query() -> str=",
             description="Return a SQL query string joining employees and departments.",
             test_cases=[{"input": [], "expected": "SELECT e.name, d.name FROM employees e INNER JOIN departments d ON e.department_id = d.id"}],
             hidden_tests=2,
@@ -750,7 +750,7 @@ EXAMPLE_CPP_OOP = LessonDefinition(
             instructional_intent="construct",
             widget_id="code_sandbox",
             function_name="rectangle_area",
-            signature="class Rectangle:",
+            signature="class Rectangle=",
             description="Create a Rectangle class with width, height attributes and area() method.",
             test_cases=[{"input": [], "expected": 50}],
             hidden_tests=3,
@@ -1399,8 +1399,197 @@ EXAMPLE_INTERVIEW = LessonDefinition(
 
 
 # ════════════════════════════════════════════════════════════════════════
-# Registry of all examples
+# EXAMPLE 18 — DSA Hashing
+# Skill: dsa.hashing (planned)
+# Intent: discover → construct → transfer
+# Widget: decision_card → code_sandbox
+# Engine: array_algorithm_v1
 # ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_DSA_HASHING = LessonDefinition(
+    id="example-dsa-hashing",
+    title="Hash Map",
+    icon="🗂️",
+    order=1,
+    concept="hashing",
+    mental_model="A hash map maps keys to values using a hash function and array indexing.",
+    canonical_skill="dsa.hashing",
+    estimated_minutes=25,
+    diamonds=75,
+    mastery_evidence=[
+        "Can implement hash map operations",
+        "Can handle collisions",
+    ],
+    why_this_matters="Hash maps are essential for O(1) lookup in interview problems.",
+    builds_toward="DSA — hash-based algorithms",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Hash Map Basics",
+            content="A hash map maps keys to values using a hash function and array indexing.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What is the average time complexity of hash map lookup?",
+            options=[
+                {"id": "a", "text": "O(1)", "correct": True},
+                {"id": "b", "text": "O(n)", "correct": False},
+                {"id": "c", "text": "O(log n)", "correct": False},
+            ],
+            answer="O(1)",
+            explanation="Hash map lookup is O(1) on average.",
+        ),
+        LessonStep(
+            step_type="code_lab",
+            title="Implement Hash Map",
+            content="Implement a simple hash map with put and get operations.",
+            instructional_intent="construct",
+            widget_id="code_sandbox",
+            function_name="hash_map",
+            signature="class HashMap=",
+            description="Implement a hash map with put(key, value) and get(key) methods.",
+            test_cases=[{"input": [], "expected": None}],
+            hidden_tests=3,
+            language="python",
+            starter="class HashMap:\n    def __init__(self):\n        self.store = {}\n    \n    def put(self, key, value):\n        pass\n    \n    def get(self, key):\n        pass",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_hash": "Use a hash function to map keys to array indices.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 18 — DSA Linked List
+# Skill: dsa.linked_list (planned)
+# Intent: discover → construct → debug
+# Widget: array_manipulation → code_sandbox
+# Engine: array_algorithm_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_DSA_LINKED_LIST = LessonDefinition(
+    id="example-dsa-linked-list",
+    title="Linked List",
+    icon="🔗",
+    order=1,
+    concept="linked_list",
+    mental_model="A linked list stores elements in nodes connected by pointers.",
+    canonical_skill="dsa.linked_list",
+    estimated_minutes=25,
+    diamonds=75,
+    mastery_evidence=[
+        "Can implement linked list operations",
+        "Can traverse a linked list",
+    ],
+    why_this_matters="Linked lists are fundamental data structures tested in interviews.",
+    builds_toward="DSA — pointer-based data structures",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Linked List Basics",
+            content="A linked list stores elements in nodes linked by pointers.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What is the time complexity of accessing element at index i in a linked list?",
+            options=[
+                {"id": "a", "text": "O(1)", "correct": False},
+                {"id": "b", "text": "O(n)", "correct": True},
+                {"id": "c", "text": "O(log n)", "correct": False},
+            ],
+            answer="O(n)",
+            explanation="Linked lists require sequential access from the head.",
+        ),
+        LessonStep(
+            step_type="code_lab",
+            title="Implement Linked List",
+            content="Implement a singly linked list with append and traversal.",
+            instructional_intent="construct",
+            widget_id="code_sandbox",
+            function_name="linked_list",
+            signature="class ListNode=",
+            description="Implement a singly linked list with append and traverse methods.",
+            test_cases=[{"input": [], "expected": None}],
+            hidden_tests=3,
+            language="python",
+            starter="class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n    \n    def append(self, val):\n        pass",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_pointer": "Remember to update the next pointer when appending.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 19 — DSA Trees
+# Skill: dsa.trees (planned)
+# Intent: discover → construct → debug
+# Widget: tree_visualizer → code_sandbox
+# Engine: constraint_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_DSA_TREES = LessonDefinition(
+    id="example-dsa-trees",
+    title="Binary Trees",
+    icon="🌳",
+    order=1,
+    concept="tree",
+    mental_model="A tree is a hierarchical structure with parent-child relationships.",
+    canonical_skill="dsa.trees",
+    estimated_minutes=25,
+    diamonds=75,
+    mastery_evidence=[
+        "Can traverse a binary tree",
+        "Can implement tree traversal algorithms",
+    ],
+    why_this_matters="Trees are fundamental data structures tested in interviews.",
+    builds_toward="DSA — tree algorithms",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Tree Basics",
+            content="A binary tree is a hierarchical structure where each node has at most two children.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What is the maximum number of children a binary tree node can have?",
+            options=[
+                {"id": "a", "text": "1", "correct": False},
+                {"id": "b", "text": "2", "correct": True},
+                {"id": "c", "text": "3", "correct": False},
+            ],
+            answer="2",
+            explanation="A binary tree node has at most 2 children: left and right.",
+        ),
+        LessonStep(
+            step_type="code_lab",
+            title="Implement Tree Traversal",
+            content="Implement in-order traversal of a binary tree.",
+            instructional_intent="construct",
+            widget_id="code_sandbox",
+            function_name="inorder_traversal",
+            signature="def inorder_traversal(root):",
+            description="Implement in-order traversal of a binary tree.",
+            test_cases=[{"input": [], "expected": []}],
+            hidden_tests=3,
+            language="python",
+            starter="def inorder_traversal(root):\n    # Implement in-order traversal\n    pass",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_order": "In-order traversal visits left subtree, root, then right subtree.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Registry of all examples
+# ════════════════════════════════════════════════════════════════════════
 
 REPRESENTATIVE_EXAMPLES = [
     EXAMPLE_VARIABLE_STATE,
@@ -1420,6 +1609,9 @@ REPRESENTATIVE_EXAMPLES = [
     EXAMPLE_DSA_SORTING,
     EXAMPLE_INTERNET,
     EXAMPLE_INTERVIEW,
+    EXAMPLE_DSA_HASHING,
+    EXAMPLE_DSA_LINKED_LIST,
+    EXAMPLE_DSA_TREES,
 ]
 
 EXAMPLE_BY_ID = {lesson.id: lesson for lesson in REPRESENTATIVE_EXAMPLES}
@@ -1442,4 +1634,7 @@ EXAMPLE_SKILL_MAP = {
     "example-dsa-sorting": "dsa.sorting",
     "example-internet": "internet.client_server",
     "example-interview": "interview.technical",
+    "example-dsa-hashing": "dsa.hashing",
+    "example-dsa-linked-list": "dsa.linked_list",
+    "example-dsa-trees": "dsa.trees",
 }
