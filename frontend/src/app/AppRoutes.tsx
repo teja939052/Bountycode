@@ -83,6 +83,7 @@ import DiagnosticPage from "../pages/DiagnosticPage";
 import RoadmapPage from "../pages/RoadmapPage";
 import TimetablePage from "../pages/TimetablePage";
 import DailyMissionsPage from "../pages/DailyMissionsPage";
+import CompanyPrepPage from "../pages/CompanyPrepPage";
 import ProtectedRoute from "../components/ProtectedRoute";
 import OnboardingGuard from "../components/OnboardingGuard";
 import FeatureErrorBoundary from "../components/FeatureErrorBoundary";
@@ -185,6 +186,7 @@ export function AnimatedRoutes() {
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/timetable" element={<TimetablePage />} />
         <Route path="/missions" element={<DailyMissionsPage />} />
+        <Route path="/company-prep" element={<CompanyPrepPage />} />
         <Route path="/levels" element={<Navigate to="/skills" replace />} />
         <Route path="/role-select" element={<Navigate to="/target" replace />} />
 
