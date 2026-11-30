@@ -1,0 +1,765 @@
+"""Universal interactive learning runtime — backend session service.
+
+Manages lesson sessions with server-authoritative evaluation.
+Runtime states: presenting → acting → submitting → feedback → transitioning.
+
+Preserves existing canonical learning services (auth, session ownership,
+content trust, idempotency, transaction atomicity, mastery rules, BKT, SRS).
+"""
+
+from __future__ import annotations
+
+import json
+import uuid
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from enum import Enum
+from typing import Any, Dict, List, Optional, Tuple
+
+from pydantic import BaseModel, Field
+
+from app.content.curriculum_manifest import (
+    CURRICULUM_MANIFEST,
+    INTERACTION_TYPES,
+    validate_manifest,
+)
+from app.content.curriculum_quarantine import is_servable
+from app.content.world_registry import (
+    ALL_WORLDS,
+    get_world,
+    all_lessons,
+    get_lesson_by_id,
+    total_lesson_count,
+    world_count,
+)
+
+
+# ─── Runtime States ───────────────────────────────────────────────────────
+
+
+class LessonState(str, Enum):
+    PRESENTING = "presenting"
+    ACTING = "acting"
+    SUBMITTING = "submitting"
+    FEEDBACK = "feedback"
+    TRANSITIONING = "transitioning"
+    COMPLETED = "completed"
+    ERROR = "error"
+    OFFLINE = "offline"
+
+
+# ─── Models ───────────────────────────────────────────────────────────────
+
+
+class InteractionResult(BaseModel):
+    """Result of a student interaction with a widget."""
+    correct: Optional[bool] = None
+    score: float = 0.0
+    max_score: float = 1.0
+    feedback: str = ""
+    misconception_id: Optional[str] = None
+    hint: Optional[str] = None
+    next_state: LessonState = LessonState.FEEDBACK
+    private_data: Dict[str, Any] = Field(default_factory=dict)  # never sent to client
+
+
+class SubmissionRecord(BaseModel):
+    """Idempotent submission record."""
+    submission_id: str
+    step_id: str
+    student_id: str
+    lesson_id: str
+    attempt_number: int
+    payload: Dict[str, Any]
+    result: InteractionResult
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+
+class LessonSession(BaseModel):
+    """Durable lesson session state."""
+    session_id: str
+    student_id: str
+    lesson_id: str
+    version: str = "1.0.0"
+    current_step_index: int = 0
+    state: LessonState = LessonState.PRESENTING
+    step_results: Dict[str, InteractionResult] = Field(default_factory=dict)
+    submissions: List[SubmissionRecord] = Field(default_factory=list)
+    hints_used: Dict[str, int] = Field(default_factory=dict)
+    max_retries_per_step: int = 3
+    completed: bool = False
+    completed_at: Optional[str] = None
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    updated_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+
+# ─── Widget Registry ──────────────────────────────────────────────────────
+
+
+class WidgetDefinition(BaseModel):
+    """Reusable interaction primitive definition."""
+    widget_id: str
+    label: str
+    interaction_type: str  # must be in INTERACTION_TYPES
+    public_property_schema: Dict[str, Any] = Field(default_factory=dict)
+    allowed_actions: List[str] = Field(default_factory=list)
+    submission_payload_schema: Dict[str, Any] = Field(default_factory=dict)
+    accessibility: Dict[str, Any] = Field(default_factory=dict)
+    error_handling: Dict[str, Any] = Field(default_factory=dict)
+
+
+# In-memory widget registry (production would use a database)
+WIDGET_REGISTRY: Dict[str, WidgetDefinition] = {}
+
+
+def register_widget(widget: WidgetDefinition) -> None:
+    """Register a reusable interaction primitive."""
+    if widget.interaction_type not in INTERACTION_TYPES:
+        raise ValueError(f"Unknown interaction type: {widget.interaction_type}")
+    WIDGET_REGISTRY[widget.widget_id] = widget
+
+
+def get_widget(widget_id: str) -> Optional[WidgetDefinition]:
+    return WIDGET_REGISTRY.get(widget_id)
+
+
+# ─── Simulation Engine Interface ─────────────────────────────────────────
+
+
+class SimulationEngine:
+    """Base interface for deterministic simulation engines."""
+
+    engine_id: str
+    label: str
+    subject: str
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        raise NotImplementedError
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        raise NotImplementedError
+
+    def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
+        raise NotImplementedError
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        raise NotImplementedError
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        raise NotImplementedError
+
+    def evaluate_submission(
+        self,
+        submission: Dict[str, Any],
+        private_context: Dict[str, Any],
+    ) -> InteractionResult:
+        raise NotImplementedError
+
+
+SIMULATION_ENGINES: Dict[str, SimulationEngine] = {}
+
+
+def register_simulation_engine(engine: SimulationEngine) -> None:
+    SIMULATION_ENGINES[engine.engine_id] = engine
+
+
+def get_simulation_engine(engine_id: str) -> Optional[SimulationEngine]:
+    return SIMULATION_ENGINES.get(engine_id)
+
+
+# ─── Dynamic Activity Families ───────────────────────────────────────────
+
+
+class ActivityFamily(BaseModel):
+    """Parameterized activity family with deterministic generation."""
+    family_id: str
+    label: str
+    canonical_skill_ids: List[str]
+    parameter_constraints: Dict[str, Any] = Field(default_factory=dict)
+    generator_id: str
+    evaluator_id: str
+    difficulty_parameters: Dict[str, Any] = Field(default_factory=dict)
+    misconception_mapping: Dict[str, str] = Field(default_factory=dict)
+    hint_progression: List[str] = Field(default_factory=list)
+    feedback_rules: Dict[str, str] = Field(default_factory=dict)
+    transfer_eligible: bool = False
+    version: str = "1.0.0"
+
+
+ACTIVITY_FAMILIES: Dict[str, ActivityFamily] = {}
+
+
+def register_activity_family(family: ActivityFamily) -> None:
+    ACTIVITY_FAMILIES[family.family_id] = family
+
+
+def get_activity_family(family_id: str) -> Optional[ActivityFamily]:
+    return ACTIVITY_FAMILIES.get(family_id)
+
+
+# ─── Session Manager ─────────────────────────────────────────────────────
+
+
+class LessonRuntime:
+    """Manages lesson sessions with server-authoritative evaluation."""
+
+    def __init__(self) -> None:
+        self._sessions: Dict[str, LessonSession] = {}
+
+    # ── Session lifecycle ──────────────────────────────────────────
+
+    def start_session(
+        self,
+        student_id: str,
+        lesson_id: str,
+        version: str = "1.0.0",
+    ) -> LessonSession:
+        """Start a new lesson session. Idempotent — returns existing if in progress."""
+        # Check for existing incomplete session
+        for session in self._sessions.values():
+            if (
+                session.student_id == student_id
+                and session.lesson_id == lesson_id
+                and not session.completed
+            ):
+                return session
+
+        # Validate lesson is servable (not quarantined)
+        if not is_servable(lesson_id):
+            raise ValueError(f"Lesson {lesson_id} is quarantined and cannot be served")
+
+        lesson = get_lesson_by_id(lesson_id)
+        if lesson is None:
+            raise ValueError(f"Lesson {lesson_id} not found")
+
+        session = LessonSession(
+            session_id=str(uuid.uuid4()),
+            student_id=student_id,
+            lesson_id=lesson_id,
+            version=version,
+        )
+        self._sessions[session.session_id] = session
+        return session
+
+    def get_session(self, session_id: str) -> Optional[LessonSession]:
+        return self._sessions.get(session_id)
+
+    def get_session_for_student_lesson(
+        self,
+        student_id: str,
+        lesson_id: str,
+    ) -> Optional[LessonSession]:
+        for session in self._sessions.values():
+            if (
+                session.student_id == student_id
+                and session.lesson_id == lesson_id
+                and not session.completed
+            ):
+                return session
+        return None
+
+    # ── Step access ──────────────────────────────────────────────
+
+    def get_current_step(
+        self,
+        session_id: str,
+    ) -> Tuple[Optional[LessonSession], Optional[Any], Optional[str]]:
+        """Return (session, step, error). Step is the current lesson step."""
+        session = self._sessions.get(session_id)
+        if session is None:
+            return None, None, "session_not_found"
+
+        lesson = get_lesson_by_id(session.lesson_id)
+        if lesson is None:
+            return session, None, "lesson_not_found"
+
+        steps = lesson.steps
+        if session.current_step_index >= len(steps):
+            return session, None, "no_more_steps"
+
+        step = steps[session.current_step_index]
+        return session, step, None
+
+    # ── Interaction handling ─────────────────────────────────────
+
+    def submit_interaction(
+        self,
+        session_id: str,
+        action: str,
+        action_payload: Dict[str, Any],
+    ) -> Tuple[Optional[InteractionResult], Optional[str]]:
+        """Process a student interaction. Server-authoritative evaluation."""
+        session = self._sessions.get(session_id)
+        if session is None:
+            return None, "session_not_found"
+
+        if session.completed:
+            return None, "lesson_completed"
+
+        # Idempotency check — reject duplicate submission IDs
+        submission_id = action_payload.get("submission_id")
+        if submission_id:
+            for existing in session.submissions:
+                if existing.submission_id == submission_id:
+                    return existing.result, None  # Return previous result
+
+        lesson = get_lesson_by_id(session.lesson_id)
+        if lesson is None:
+            return None, "lesson_not_found"
+
+        steps = lesson.steps
+        if session.current_step_index >= len(steps):
+            return None, "no_more_steps"
+
+        step = steps[session.current_step_index]
+        step_id = f"{session.lesson_id}_step_{session.current_step_index}"
+        attempt_number = len(
+            [s for s in session.submissions if s.step_id == step_id]
+        ) + 1
+
+        if attempt_number > session.max_retries_per_step:
+            return None, "max_retries_exceeded"
+
+        # Evaluate using simulation engine if available, else default
+        result = self._evaluate_step(step, action, action_payload, session)
+
+        # Record submission (idempotent)
+        submission = SubmissionRecord(
+            submission_id=submission_id or str(uuid.uuid4()),
+            step_id=step_id,
+            student_id=session.student_id,
+            lesson_id=session.lesson_id,
+            attempt_number=attempt_number,
+            payload=action_payload,
+            result=result,
+        )
+        session.submissions.append(submission)
+        session.step_results[step_id] = result
+        session.updated_at = datetime.now(timezone.utc).isoformat()
+
+        # Transition state
+        session.state = result.next_state
+        if result.next_state == LessonState.TRANSITIONING:
+            session.current_step_index += 1
+            session.state = LessonState.PRESENTING
+
+        # Check completion
+        if session.current_step_index >= len(steps):
+            session.completed = True
+            session.completed_at = datetime.now(timezone.utc).isoformat()
+            session.state = LessonState.COMPLETED
+
+        return result, None
+
+    def get_hint(
+        self,
+        session_id: str,
+        step_id: str,
+    ) -> Tuple[Optional[str], Optional[str]]:
+        """Get progressive hint for a step. Returns (hint, error)."""
+        session = self._sessions.get(session_id)
+        if session is None:
+            return None, "session_not_found"
+
+        lesson = get_lesson_by_id(session.lesson_id)
+        if lesson is None:
+            return None, "lesson_not_found"
+
+        # Parse step index from step_id (format: lesson_id_step_index)
+        try:
+            step_index = int(step_id.rsplit("_", 1)[-1])
+        except (ValueError, IndexError):
+            return None, "invalid_step_id"
+
+        if step_index >= len(lesson.steps):
+            return None, "step_not_found"
+
+        step = lesson.steps[step_index]
+
+        # LessonStep has singular 'hint' for manipulate steps; use empty list otherwise
+        hints = getattr(step, "hints", None) or (
+            [step.hint] if getattr(step, "hint", None) else []
+        )
+        current_hints_used = session.hints_used.get(step_id, 0)
+
+        if current_hints_used >= len(hints):
+            return None, "no_more_hints"
+
+        hint = hints[current_hints_used]
+        session.hints_used[step_id] = current_hints_used + 1
+        session.updated_at = datetime.now(timezone.utc).isoformat()
+
+        return hint, None
+
+    # ── Evaluation ───────────────────────────────────────────────
+
+    def _evaluate_step(
+        self,
+        step: Any,
+        action: str,
+        action_payload: Dict[str, Any],
+        session: LessonSession,
+    ) -> InteractionResult:
+        """Evaluate a step interaction. Server-authoritative."""
+        step_type = getattr(step, "step_type", "explain")
+
+        # Use simulation engine if step references one
+        engine_id = getattr(step, "simulation_engine_id", None)
+        if engine_id:
+            engine = get_simulation_engine(engine_id)
+            if engine:
+                private_context = action_payload.get("_private_context", {})
+                return engine.evaluate_submission(action_payload, private_context)
+
+        # Default evaluation based on step type
+        if step_type in ("predict_output", "fill_blank", "debug_choice"):
+            return self._evaluate_choice_step(step, action_payload)
+        if step_type in ("code_lab", "sql_lab"):
+            return self._evaluate_code_step(step, action_payload)
+        if step_type == "order_steps":
+            return self._evaluate_order_step(step, action_payload)
+        if step_type == "sql_lab":
+            return self._evaluate_sql_step(step, action_payload)
+
+        # Teaching interaction — no mastery awarded
+        return InteractionResult(
+            correct=None,
+            score=0.0,
+            max_score=0.0,
+            feedback="Teaching interaction recorded.",
+            next_state=LessonState.TRANSITIONING,
+        )
+
+    def _evaluate_choice_step(self, step: Any, payload: Dict[str, Any]) -> InteractionResult:
+        selected = payload.get("selected_index")
+        correct_index = getattr(step, "correct_index", None)
+        options = getattr(step, "options", [])
+        explanation = getattr(step, "explanation", "")
+
+        if selected is None or correct_index is None:
+            return InteractionResult(
+                correct=None,
+                score=0.0,
+                max_score=1.0,
+                feedback="No selection made.",
+                next_state=LessonState.FEEDBACK,
+            )
+
+        correct = selected == correct_index
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback=explanation or ("Correct!" if correct else "Incorrect."),
+            misconception_id=None if correct else "incorrect_choice",
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+    def _evaluate_code_step(self, step: Any, payload: Dict[str, Any]) -> InteractionResult:
+        # Server-authoritative: code is evaluated by the compiler service,
+        # not trusted from client. Returns pending for async evaluation.
+        return InteractionResult(
+            correct=None,
+            score=0.0,
+            max_score=1.0,
+            feedback="Code submitted for server evaluation.",
+            next_state=LessonState.FEEDBACK,
+            private_data={"pending_evaluation": True},
+        )
+
+    def _evaluate_order_step(self, step: Any, payload: Dict[str, Any]) -> InteractionResult:
+        order = payload.get("order", [])
+        correct_order = getattr(step, "correct_order", [])
+        correct = order == correct_order
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback="Correct ordering." if correct else "Incorrect ordering.",
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+    def _evaluate_sql_step(self, step: Any, payload: Dict[str, Any]) -> InteractionResult:
+        # SQL evaluated server-side against simulated tables
+        return InteractionResult(
+            correct=None,
+            score=0.0,
+            max_score=1.0,
+            feedback="SQL query submitted for server evaluation.",
+            next_state=LessonState.FEEDBACK,
+            private_data={"pending_evaluation": True},
+        )
+
+
+# ─── Global runtime instance ─────────────────────────────────────────────
+
+LESSON_RUNTIME = LessonRuntime()
+
+# Ensure manifest is valid at import time
+_manifest_errors = validate_manifest(CURRICULUM_MANIFEST)
+if _manifest_errors:
+    raise RuntimeError(f"Curriculum manifest validation failed: {_manifest_errors}")
+
+
+# ─── Built-in widget definitions ─────────────────────────────────────────
+
+
+def _register_builtin_widgets() -> None:
+    register_widget(WidgetDefinition(
+        widget_id="decision_card",
+        label="Decision Card",
+        interaction_type="predict",
+        public_property_schema={
+            "question": "string",
+            "options": "array[{id: string, text: string}]",
+        },
+        allowed_actions=["select_option"],
+        submission_payload_schema={"selected_option_id": "string"},
+        accessibility={"aria_label": "decision_card", "keyboard_nav": True},
+        error_handling={"invalid_selection": "show_error"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="numerical_entry",
+        label="Numerical Entry",
+        interaction_type="numerical",
+        public_property_schema={
+            "question": "string",
+            "unit": "string?",
+            "tolerance": "number?",
+        },
+        allowed_actions=["enter_value", "adjust_value"],
+        submission_payload_schema={"value": "number"},
+        accessibility={"aria_label": "numerical_entry", "keyboard_nav": True},
+        error_handling={"out_of_range": "show_error"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="slider",
+        label="Slider / Mathematical Manipulation",
+        interaction_type="manipulate",
+        public_property_schema={
+            "min": "number",
+            "max": "number",
+            "step": "number",
+            "initial": "number",
+        },
+        allowed_actions=["move_slider"],
+        submission_payload_schema={"value": "number"},
+        accessibility={"aria_label": "slider", "keyboard_nav": True},
+        error_handling={"out_of_bounds": "clamp"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="parsons_puzzle",
+        label="Parsons Code-Ordering Puzzle",
+        interaction_type="build",
+        public_property_schema={
+            "code_blocks": "array[{id: string, code: string}]",
+            "target_language": "string",
+        },
+        allowed_actions=["reorder_block", "submit_order"],
+        submission_payload_schema={"order": "array[string]"},
+        accessibility={"aria_label": "parsons_puzzle", "keyboard_nav": True},
+        error_handling={"invalid_order": "show_error"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="cloze_tokens",
+        label="Cloze Tokens",
+        interaction_type="predict",
+        public_property_schema={
+            "text": "string",
+            "tokens": "array[{id: string, text: string, options: array[string]}]",
+        },
+        allowed_actions=["select_token_option"],
+        submission_payload_schema={"token_selections": "object"},
+        accessibility={"aria_label": "cloze_tokens", "keyboard_nav": True},
+        error_handling={"missing_selection": "show_error"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="execution_stepper",
+        label="Execution Stepper",
+        interaction_type="trace",
+        public_property_schema={
+            "code_lines": "array[{line_number: number, code: string}]",
+            "language": "string",
+        },
+        allowed_actions=["step_forward", "step_backward", "predict_variable"],
+        submission_payload_schema={"predicted_state": "object"},
+        accessibility={"aria_label": "execution_stepper", "keyboard_nav": True},
+        error_handling={"invalid_step": "show_error"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="array_manipulation",
+        label="Array Manipulation",
+        interaction_type="manipulate",
+        public_property_schema={
+            "array": "array",
+            "pointers": "object",
+            "operations": "array[string]",
+        },
+        allowed_actions=["move_pointer", "compare", "swap", "advance"],
+        submission_payload_schema={"actions": "array"},
+        accessibility={"aria_label": "array_manipulation", "keyboard_nav": True},
+        error_handling={"out_of_bounds": "show_error"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="table_manipulation",
+        label="Table Manipulation",
+        interaction_type="sql",
+        public_property_schema={
+            "tables": "object",
+            "operations": "array[string]",
+        },
+        allowed_actions=["filter", "project", "join", "aggregate", "sort", "limit"],
+        submission_payload_schema={"query": "object"},
+        accessibility={"aria_label": "table_manipulation", "keyboard_nav": True},
+        error_handling={"invalid_query": "show_error"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="code_sandbox",
+        label="Code Sandbox",
+        interaction_type="build",
+        public_property_schema={
+            "language": "string",
+            "starter_code": "string?",
+            "test_cases": "array",
+        },
+        allowed_actions=["write_code", "run_tests", "submit"],
+        submission_payload_schema={"code": "string"},
+        accessibility={"aria_label": "code_sandbox", "keyboard_nav": True},
+        error_handling={"compilation_error": "show_error"},
+    ))
+    register_widget(WidgetDefinition(
+        widget_id="constraint_puzzle",
+        label="Constraint Puzzle",
+        interaction_type="constraint",
+        public_property_schema={
+            "entities": "array[string]",
+            "positions": "array",
+            "constraints": "array[object]",
+        },
+        allowed_actions=["assign_entity", "unassign_entity", "check_constraint"],
+        submission_payload_schema={"assignment": "object"},
+        accessibility={"aria_label": "constraint_puzzle", "keyboard_nav": True},
+        error_handling={"invalid_assignment": "show_error"},
+    ))
+
+
+# ─── Built-in activity families ─────────────────────────────────────────
+
+
+def _register_builtin_activity_families() -> None:
+    register_activity_family(ActivityFamily(
+        family_id="variable_state_prediction",
+        label="Variable State Prediction",
+        canonical_skill_ids=["coding.variables", "coding.memory_model"],
+        parameter_constraints={"num_variables": {"min": 1, "max": 5}},
+        generator_id="variable_state_generator_v1",
+        evaluator_id="programming_state_evaluator_v1",
+        difficulty_parameters={"num_variables": 3, "operation_types": ["assign", "arithmetic"]},
+        misconception_mapping={"wrong_value": "assignment_misconception"},
+        hint_progression=[
+            "Check what value was assigned to each variable.",
+            "Remember: the last assignment wins.",
+            "Trace through each line in order.",
+        ],
+        feedback_rules={"correct": "Correct state prediction!", "incorrect": "Actual state: {actual}"},
+        transfer_eligible=False,
+        version="1.0.0",
+    ))
+    register_activity_family(ActivityFamily(
+        family_id="two_pointer_traversal",
+        label="Two Pointers Traversal",
+        canonical_skill_ids=["dsa.two_pointers", "dsa.arrays"],
+        parameter_constraints={"array_size": {"min": 4, "max": 20}},
+        generator_id="two_pointer_generator_v1",
+        evaluator_id="array_algorithm_evaluator_v1",
+        difficulty_parameters={"array_size": 10, "sorted": True},
+        misconception_mapping={"wrong_pointer_move": "pointer_misconception"},
+        hint_progression=[
+            "Start with pointers at both ends.",
+            "Move the pointer that makes progress toward the target.",
+            "Stop when pointers meet.",
+        ],
+        feedback_rules={"correct": "Correct traversal!", "incorrect": "Array state mismatch."},
+        transfer_eligible=True,
+        version="1.0.0",
+    ))
+    register_activity_family(ActivityFamily(
+        family_id="percentage_change",
+        label="Percentage Change",
+        canonical_skill_ids=["aptitude.percentage_fundamentals"],
+        parameter_constraints={"base_value": {"min": 10, "max": 1000}},
+        generator_id="percentage_generator_v1",
+        evaluator_id="mathematical_evaluator_v1",
+        difficulty_parameters={"base_value": 100, "percentage_range": [10, 50]},
+        misconception_mapping={"symmetric_error": "percentage_symmetry_misconception"},
+        hint_progression=[
+            "Calculate the percentage of the base value.",
+            "Add or subtract from the base value.",
+            "Check your arithmetic.",
+        ],
+        feedback_rules={"correct": "Correct!", "incorrect": "Expected: {expected}"},
+        transfer_eligible=False,
+        version="1.0.0",
+    ))
+    register_activity_family(ActivityFamily(
+        family_id="pseudocode_trace",
+        label="Pseudocode Execution Trace",
+        canonical_skill_ids=["pseudocode.tracing", "coding.variables", "coding.loops"],
+        parameter_constraints={"num_lines": {"min": 3, "max": 10}},
+        generator_id="trace_generator_v1",
+        evaluator_id="programming_state_evaluator_v1",
+        difficulty_parameters={"num_lines": 5, "has_loop": True},
+        misconception_mapping={"off_by_one": "loop_boundary_misconception"},
+        hint_progression=[
+            "Trace variable values line by line.",
+            "Watch how loop variables change.",
+            "Check the loop termination condition.",
+        ],
+        feedback_rules={"correct": "Correct trace!", "incorrect": "Variable values differ at line {line}"},
+        transfer_eligible=False,
+        version="1.0.0",
+    ))
+    register_activity_family(ActivityFamily(
+        family_id="sql_filter_join",
+        label="SQL Filter and Join",
+        canonical_skill_ids=["sql.where_filtering", "sql.inner_join"],
+        parameter_constraints={"num_tables": {"min": 1, "max": 3}},
+        generator_id="sql_generator_v1",
+        evaluator_id="relational_table_evaluator_v1",
+        difficulty_parameters={"num_tables": 2, "has_join": True},
+        misconception_mapping={"wrong_join_type": "join_misconception"},
+        hint_progression=[
+            "Filter rows first with WHERE.",
+            "Join tables on matching columns.",
+            "Select only needed columns.",
+        ],
+        feedback_rules={"correct": "Correct query result!", "incorrect": "Expected {expected_rows} rows"},
+        transfer_eligible=False,
+        version="1.0.0",
+    ))
+    register_activity_family(ActivityFamily(
+        family_id="constraint_arrangement",
+        label="Constraint Arrangement",
+        canonical_skill_ids=["reasoning.constraint_satisfaction", "reasoning.seating_arrangements"],
+        parameter_constraints={"num_entities": {"min": 3, "max": 6}},
+        generator_id="constraint_generator_v1",
+        evaluator_id="constraint_evaluator_v1",
+        difficulty_parameters={"num_entities": 4, "num_constraints": 3},
+        misconception_mapping={"constraint_violation": "constraint_misconception"},
+        hint_progression=[
+            "List all entities and positions.",
+            "Apply each constraint one at a time.",
+            "Eliminate impossible placements.",
+        ],
+        feedback_rules={"correct": "Correct arrangement!", "incorrect": "Constraint violated."},
+        transfer_eligible=True,
+        version="1.0.0",
+    ))
+
+
+# Run registrations
+_register_builtin_widgets()
+_register_builtin_activity_families()
+
+# Import simulation engines to trigger registration
+from app.services import simulation_engines  # noqa: F401

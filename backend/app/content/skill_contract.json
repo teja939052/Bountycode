@@ -1,0 +1,3956 @@
+{
+  "$schema": "https://bountycode.ai/schema/skill-contract-1.0.json",
+  "title": "BountyCode \u2014 Canonical Skill Contract for Question Contributors",
+  "version": "1.1.0-foundation1-expanded",
+  "generated_by": "backend/app/content/curriculum_manifest.py",
+  "generated_at": "2026-11-30T09:15:00Z",
+  "description": "Machine-readable skill contract for mapping questions to canonical skills. Questions and lessons must reference the same skill identifiers. Do not create a second question store.",
+  "schema_version": "1.1.0",
+  "contract_stability": "stable_for_v1",
+  "total_canonical_skills": 67,
+  "published_skills": 4,
+  "planned_skills": 63,
+  "domains": {
+    "dsa": {
+      "label": "Arrays",
+      "skills": [
+        {
+          "id": "dsa.arrays",
+          "label": "Arrays",
+          "topic": "dsa.arrays",
+          "status": "published",
+          "lesson_count": 1
+        },
+        {
+          "id": "dsa.hashing",
+          "label": "Hashing",
+          "topic": "dsa.hashing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.two_pointers",
+          "label": "Two Pointers",
+          "topic": "dsa.two_pointers",
+          "status": "published",
+          "lesson_count": 1
+        },
+        {
+          "id": "dsa.sliding_window",
+          "label": "Sliding Window",
+          "topic": "dsa.sliding_window",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.stack",
+          "label": "Stack / Monotonic Stack",
+          "topic": "dsa.stack",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.binary_search",
+          "label": "Binary Search",
+          "topic": "dsa.binary_search",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.linked_list",
+          "label": "Linked List",
+          "topic": "dsa.linked_list",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.strings",
+          "label": "Strings",
+          "topic": "dsa.strings",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.trees",
+          "label": "Trees",
+          "topic": "dsa.trees",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.bst",
+          "label": "Binary Search Trees",
+          "topic": "dsa.bst",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.tries",
+          "label": "Tries",
+          "topic": "dsa.tries",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.heap",
+          "label": "Heaps / Priority Queue",
+          "topic": "dsa.heap",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.graph",
+          "label": "Graphs",
+          "topic": "dsa.graph",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.bfs",
+          "label": "Breadth-First Search",
+          "topic": "dsa.bfs",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.dfs",
+          "label": "Depth-First Search",
+          "topic": "dsa.dfs",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.dp",
+          "label": "Dynamic Programming",
+          "topic": "dsa.dp",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.greedy",
+          "label": "Greedy",
+          "topic": "dsa.greedy",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.backtracking",
+          "label": "Backtracking",
+          "topic": "dsa.backtracking",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.math_geometry",
+          "label": "Math & Geometry",
+          "topic": "dsa.math_geometry",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.bit_manipulation",
+          "label": "Bit Manipulation",
+          "topic": "dsa.bit_manipulation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.sorting",
+          "label": "Sorting",
+          "topic": "dsa.sorting",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.searching",
+          "label": "Searching",
+          "topic": "dsa.searching",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.recursion",
+          "label": "Recursion",
+          "topic": "dsa.recursion",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.frequency_counting",
+          "label": "Frequency Counting",
+          "topic": "dsa.frequency_counting",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.fixed_sliding_window",
+          "label": "Fixed Sliding Window",
+          "topic": "dsa.fixed_sliding_window",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.variable_sliding_window",
+          "label": "Variable Sliding Window",
+          "topic": "dsa.variable_sliding_window",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.prefix_sum",
+          "label": "Prefix Sum",
+          "topic": "dsa.prefix_sum",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.difference_array",
+          "label": "Difference Array",
+          "topic": "dsa.difference_array",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.boundary_search",
+          "label": "Boundary Search",
+          "topic": "dsa.boundary_search",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.monotonic_stack",
+          "label": "Monotonic Stack",
+          "topic": "dsa.monotonic_stack",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.heap_selection",
+          "label": "Heap-Based Selection",
+          "topic": "dsa.heap_selection",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.topological_sort",
+          "label": "Topological Sort",
+          "topic": "dsa.topological_sort",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.union_find",
+          "label": "Union-Find",
+          "topic": "dsa.union_find",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.segment_tree",
+          "label": "Segment Tree",
+          "topic": "dsa.segment_tree",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.fenwick_tree",
+          "label": "Fenwick Tree",
+          "topic": "dsa.fenwick_tree",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "dsa.string_hashing",
+          "label": "String Hashing",
+          "topic": "dsa.string_hashing",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "coding": {
+      "label": "Variables & Assignment",
+      "skills": [
+        {
+          "id": "coding.variables",
+          "label": "Variables & Assignment",
+          "topic": "coding.variables",
+          "status": "published",
+          "lesson_count": 1
+        },
+        {
+          "id": "coding.types",
+          "label": "Type System",
+          "topic": "coding.types",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.memory_model",
+          "label": "Memory Model",
+          "topic": "coding.memory_model",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.type_checking",
+          "label": "Type Checking",
+          "topic": "coding.type_checking",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.conditions",
+          "label": "Conditions",
+          "topic": "coding.conditions",
+          "status": "published",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.booleans",
+          "label": "Booleans",
+          "topic": "coding.booleans",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.loops",
+          "label": "Loops & Iteration",
+          "topic": "coding.loops",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.functions",
+          "label": "Functions & Scope",
+          "topic": "coding.functions",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.parameters",
+          "label": "Parameters",
+          "topic": "coding.parameters",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.return",
+          "label": "Return Values",
+          "topic": "coding.return",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.strings",
+          "label": "String Methods",
+          "topic": "coding.strings",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.lists",
+          "label": "Lists / Arrays (lang)",
+          "topic": "coding.lists",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.dicts",
+          "label": "Dictionaries / Hash Maps",
+          "topic": "coding.dicts",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.sets",
+          "label": "Sets",
+          "topic": "coding.sets",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.data_structures",
+          "label": "Data Structures (lang)",
+          "topic": "coding.data_structures",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.input_output",
+          "label": "Input/Output",
+          "topic": "coding.input_output",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.error_handling",
+          "label": "Error Handling",
+          "topic": "coding.error_handling",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.exceptions",
+          "label": "Exceptions",
+          "topic": "coding.exceptions",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.json",
+          "label": "JSON Parsing",
+          "topic": "coding.json",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.modules",
+          "label": "Modules & Imports",
+          "topic": "coding.modules",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.files",
+          "label": "File I/O",
+          "topic": "coding.files",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.git",
+          "label": "Version Control",
+          "topic": "coding.git",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.debugging",
+          "label": "Debugging",
+          "topic": "coding.debugging",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.testing",
+          "label": "Testing",
+          "topic": "coding.testing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.http",
+          "label": "HTTP",
+          "topic": "coding.http",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.apis",
+          "label": "API Consumption",
+          "topic": "coding.apis",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.recursion",
+          "label": "Recursion",
+          "topic": "coding.recursion",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.scope",
+          "label": "Variable Scope",
+          "topic": "coding.scope",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.expressions",
+          "label": "Expressions",
+          "topic": "coding.expressions",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.naming",
+          "label": "Naming",
+          "topic": "coding.naming",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.conditionals",
+          "label": "Conditionals",
+          "topic": "coding.conditionals",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.comparisons",
+          "label": "Comparisons",
+          "topic": "coding.comparisons",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.boolean",
+          "label": "Boolean Logic",
+          "topic": "coding.boolean",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.branching",
+          "label": "Branching",
+          "topic": "coding.branching",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.while",
+          "label": "While Loops",
+          "topic": "coding.while",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.for_loops",
+          "label": "For Loops",
+          "topic": "coding.for_loops",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.nested_loops",
+          "label": "Nested Loops",
+          "topic": "coding.nested_loops",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.loop_control",
+          "label": "Loop Control",
+          "topic": "coding.loop_control",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.arrays",
+          "label": "Arrays",
+          "topic": "coding.arrays",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.return_values",
+          "label": "Return Values",
+          "topic": "coding.return_values",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.composition",
+          "label": "Composition",
+          "topic": "coding.composition",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.dictionaries",
+          "label": "Dictionaries",
+          "topic": "coding.dictionaries",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.data_organization",
+          "label": "Data Organization",
+          "topic": "coding.data_organization",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.collections",
+          "label": "Collections",
+          "topic": "coding.collections",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.classes",
+          "label": "Classes",
+          "topic": "coding.classes",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.inheritance",
+          "label": "Inheritance",
+          "topic": "coding.inheritance",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.polymorphism",
+          "label": "Polymorphism",
+          "topic": "coding.polymorphism",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.encapsulation",
+          "label": "Encapsulation",
+          "topic": "coding.encapsulation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "coding.oop",
+          "label": "OOP Concepts",
+          "topic": "coding.oop",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "aptitude": {
+      "label": "Quantitative Ability",
+      "skills": [
+        {
+          "id": "aptitude.quantitative",
+          "label": "Quantitative Ability",
+          "topic": "aptitude.quantitative",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.number_systems",
+          "label": "Number Systems",
+          "topic": "aptitude.number_systems",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.divisibility_rules",
+          "label": "Divisibility Rules",
+          "topic": "aptitude.divisibility_rules",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.prime_factorization",
+          "label": "Prime Factorization",
+          "topic": "aptitude.prime_factorization",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.hcf_lcm",
+          "label": "HCF & LCM",
+          "topic": "aptitude.hcf_lcm",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.fractions_decimals",
+          "label": "Fractions & Decimals",
+          "topic": "aptitude.fractions_decimals",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.percentage_fundamentals",
+          "label": "Percentage Fundamentals",
+          "topic": "aptitude.percentage_fundamentals",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.successive_percentage",
+          "label": "Successive Percentage",
+          "topic": "aptitude.successive_percentage",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.profit_loss",
+          "label": "Profit & Loss",
+          "topic": "aptitude.profit_loss",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.marked_price_discounts",
+          "label": "Marked Price & Discounts",
+          "topic": "aptitude.marked_price_discounts",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.simple_interest",
+          "label": "Simple Interest",
+          "topic": "aptitude.simple_interest",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.compound_interest",
+          "label": "Compound Interest",
+          "topic": "aptitude.compound_interest",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.work_rate",
+          "label": "Work-Rate Relationships",
+          "topic": "aptitude.work_rate",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.combined_work",
+          "label": "Combined Work",
+          "topic": "aptitude.combined_work",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.pipes_cisterns",
+          "label": "Pipes & Cisterns",
+          "topic": "aptitude.pipes_cisterns",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.relative_speed",
+          "label": "Relative Speed",
+          "topic": "aptitude.relative_speed",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.trains_boats_streams",
+          "label": "Trains, Boats & Streams",
+          "topic": "aptitude.trains_boats_streams",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.probability",
+          "label": "Probability",
+          "topic": "aptitude.probability",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.permutations_combinations",
+          "label": "Permutations & Combinations",
+          "topic": "aptitude.permutations_combinations",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.mixtures_alligation",
+          "label": "Mixtures & Alligation",
+          "topic": "aptitude.mixtures_alligation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.data_interpretation",
+          "label": "Data Interpretation",
+          "topic": "aptitude.data_interpretation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.algebra",
+          "label": "Algebra",
+          "topic": "aptitude.algebra",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "aptitude.geometry_mensuration",
+          "label": "Geometry & Mensuration",
+          "topic": "aptitude.geometry_mensuration",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "system_design": {
+      "label": "Scalability",
+      "skills": [
+        {
+          "id": "system_design.scalability",
+          "label": "Scalability",
+          "topic": "system_design.scalability",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.requirements_gathering",
+          "label": "Requirements Gathering",
+          "topic": "system_design.requirements_gathering",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.high_level_design",
+          "label": "High-Level Design",
+          "topic": "system_design.high_level_design",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.detailed_design",
+          "label": "Detailed Design",
+          "topic": "system_design.detailed_design",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.caching",
+          "label": "Caching",
+          "topic": "system_design.caching",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.databases",
+          "label": "Database Design",
+          "topic": "system_design.databases",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.load_balancing",
+          "label": "Load Balancing",
+          "topic": "system_design.load_balancing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.message_queues",
+          "label": "Message Queues",
+          "topic": "system_design.message_queues",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.microservices",
+          "label": "Microservices",
+          "topic": "system_design.microservices",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.trade_offs",
+          "label": "Trade-off Analysis",
+          "topic": "system_design.trade_offs",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.sql",
+          "label": "SQL Design",
+          "topic": "system_design.sql",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "system_design.nosql",
+          "label": "NoSQL Design",
+          "topic": "system_design.nosql",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "behavioral": {
+      "label": "Leadership",
+      "skills": [
+        {
+          "id": "behavioral.leadership",
+          "label": "Leadership",
+          "topic": "behavioral.leadership",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.conflict_resolution",
+          "label": "Conflict Resolution",
+          "topic": "behavioral.conflict_resolution",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.teamwork",
+          "label": "Teamwork",
+          "topic": "behavioral.teamwork",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.problem_solving",
+          "label": "Problem Solving (behavioral)",
+          "topic": "behavioral.problem_solving",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.communication",
+          "label": "Communication",
+          "topic": "behavioral.communication",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.adaptability",
+          "label": "Adaptability",
+          "topic": "behavioral.adaptability",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.time_management",
+          "label": "Time Management",
+          "topic": "behavioral.time_management",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.customer_focus",
+          "label": "Customer Focus",
+          "topic": "behavioral.customer_focus",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.innovation",
+          "label": "Innovation",
+          "topic": "behavioral.innovation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.ownership",
+          "label": "Ownership",
+          "topic": "behavioral.ownership",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral.bias_for_action",
+          "label": "Bias for Action",
+          "topic": "behavioral.bias_for_action",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "interview": {
+      "label": "Technical Accuracy",
+      "skills": [
+        {
+          "id": "interview.technical",
+          "label": "Technical Accuracy",
+          "topic": "interview.technical",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "interview.communication",
+          "label": "Communication & Delivery",
+          "topic": "interview.communication",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "interview.problem_solving",
+          "label": "Problem Solving Approach",
+          "topic": "interview.problem_solving",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "interview.depth",
+          "label": "Answer Depth",
+          "topic": "interview.depth",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "interview.explanation",
+          "label": "Explanation Clarity",
+          "topic": "interview.explanation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "interview.tradeoff_reasoning",
+          "label": "Trade-off Reasoning",
+          "topic": "interview.tradeoff_reasoning",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "interview.system_design",
+          "label": "System Design Reasoning",
+          "topic": "interview.system_design",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "resume": {
+      "label": "Content Quality",
+      "skills": [
+        {
+          "id": "resume.content_quality",
+          "label": "Content Quality",
+          "topic": "resume.content_quality",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "resume.ats_optimization",
+          "label": "ATS Optimization",
+          "topic": "resume.ats_optimization",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "resume.keyword_usage",
+          "label": "Keyword Usage",
+          "topic": "resume.keyword_usage",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "resume.formatting",
+          "label": "Formatting",
+          "topic": "resume.formatting",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "resume.impact_statements",
+          "label": "Impact Statements",
+          "topic": "resume.impact_statements",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "resume.tailoring",
+          "label": "Role Tailoring",
+          "topic": "resume.tailoring",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "projects": {
+      "label": "Architecture",
+      "skills": [
+        {
+          "id": "projects.architecture",
+          "label": "Architecture",
+          "topic": "projects.architecture",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "projects.design",
+          "label": "System Design",
+          "topic": "projects.design",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "projects.deployment",
+          "label": "Deployment",
+          "topic": "projects.deployment",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "projects.testing",
+          "label": "Testing",
+          "topic": "projects.testing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "projects.documentation",
+          "label": "Documentation",
+          "topic": "projects.documentation",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "cs_fundamentals": {
+      "label": "Operating Systems",
+      "skills": [
+        {
+          "id": "cs_fundamentals.operating_systems",
+          "label": "Operating Systems",
+          "topic": "cs_fundamentals.operating_systems",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.networking",
+          "label": "Networking",
+          "topic": "cs_fundamentals.networking",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.databases",
+          "label": "Databases",
+          "topic": "cs_fundamentals.databases",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.oops",
+          "label": "Object-Oriented Programming",
+          "topic": "cs_fundamentals.oops",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.sql",
+          "label": "SQL",
+          "topic": "cs_fundamentals.sql",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.complexity",
+          "label": "Complexity Analysis",
+          "topic": "cs_fundamentals.complexity",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.computer_architecture",
+          "label": "Computer Architecture",
+          "topic": "cs_fundamentals.computer_architecture",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.cpu_memory_hierarchy",
+          "label": "CPU & Memory Hierarchy",
+          "topic": "cs_fundamentals.cpu_memory_hierarchy",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.virtual_memory",
+          "label": "Virtual Memory",
+          "topic": "cs_fundamentals.virtual_memory",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.caching",
+          "label": "Caching",
+          "topic": "cs_fundamentals.caching",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.concurrency",
+          "label": "Concurrency",
+          "topic": "cs_fundamentals.concurrency",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cs_fundamentals.distributed_systems_basics",
+          "label": "Distributed Systems Basics",
+          "topic": "cs_fundamentals.distributed_systems_basics",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "computational_thinking": {
+      "label": "Problem Decomposition",
+      "skills": [
+        {
+          "id": "computational_thinking.problem_decomposition",
+          "label": "Problem Decomposition",
+          "topic": "computational_thinking.problem_decomposition",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "computational_thinking.algorithmic_thinking",
+          "label": "Algorithmic Thinking",
+          "topic": "computational_thinking.algorithmic_thinking",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "computational_thinking.flowcharts",
+          "label": "Flowcharts",
+          "topic": "computational_thinking.flowcharts",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "computational_thinking.abstraction",
+          "label": "Abstraction",
+          "topic": "computational_thinking.abstraction",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "computational_thinking.pattern_recognition",
+          "label": "Pattern Recognition",
+          "topic": "computational_thinking.pattern_recognition",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "computational_thinking.debugging_approach",
+          "label": "Debugging Approach",
+          "topic": "computational_thinking.debugging_approach",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "computational_thinking.complexity_awareness",
+          "label": "Complexity Awareness",
+          "topic": "computational_thinking.complexity_awareness",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "c": {
+      "label": "Pointers & Addresses",
+      "skills": [
+        {
+          "id": "c.pointers",
+          "label": "Pointers & Addresses",
+          "topic": "c.pointers",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.memory_addresses",
+          "label": "Memory Addresses",
+          "topic": "c.memory_addresses",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.dynamic_memory",
+          "label": "Dynamic Memory Management",
+          "topic": "c.dynamic_memory",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.structs",
+          "label": "Structs",
+          "topic": "c.structs",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.arrays_c",
+          "label": "C Arrays",
+          "topic": "c.arrays_c",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.strings_c",
+          "label": "C Strings",
+          "topic": "c.strings_c",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.file_io_c",
+          "label": "C File I/O",
+          "topic": "c.file_io_c",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.preprocessor",
+          "label": "C Preprocessor",
+          "topic": "c.preprocessor",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.bitwise_operations_c",
+          "label": "C Bitwise Operations",
+          "topic": "c.bitwise_operations_c",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "c.type_casting_c",
+          "label": "C Type Casting",
+          "topic": "c.type_casting_c",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "cpp": {
+      "label": "Classes & Objects",
+      "skills": [
+        {
+          "id": "cpp.classes_objects",
+          "label": "Classes & Objects",
+          "topic": "cpp.classes_objects",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.inheritance",
+          "label": "Inheritance",
+          "topic": "cpp.inheritance",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.polymorphism",
+          "label": "Polymorphism",
+          "topic": "cpp.polymorphism",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.encapsulation",
+          "label": "Encapsulation",
+          "topic": "cpp.encapsulation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.constructors_destructors",
+          "label": "Constructors & Destructors",
+          "topic": "cpp.constructors_destructors",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.operator_overloading",
+          "label": "Operator Overloading",
+          "topic": "cpp.operator_overloading",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.templates",
+          "label": "Templates",
+          "topic": "cpp.templates",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.stl_containers",
+          "label": "STL Containers",
+          "topic": "cpp.stl_containers",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.stl_algorithms",
+          "label": "STL Algorithms",
+          "topic": "cpp.stl_algorithms",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.object_lifetime",
+          "label": "Object Lifetime",
+          "topic": "cpp.object_lifetime",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.move_semantics",
+          "label": "Move Semantics",
+          "topic": "cpp.move_semantics",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.smart_pointers",
+          "label": "Smart Pointers",
+          "topic": "cpp.smart_pointers",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.namespaces",
+          "label": "Namespaces",
+          "topic": "cpp.namespaces",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "cpp.exception_handling_cpp",
+          "label": "C++ Exception Handling",
+          "topic": "cpp.exception_handling_cpp",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "python": {
+      "label": "Object References",
+      "skills": [
+        {
+          "id": "python.object_references",
+          "label": "Object References",
+          "topic": "python.object_references",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.mutable_immutable",
+          "label": "Mutable vs Immutable",
+          "topic": "python.mutable_immutable",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.decorators",
+          "label": "Decorators",
+          "topic": "python.decorators",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.generators",
+          "label": "Generators",
+          "topic": "python.generators",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.context_managers",
+          "label": "Context Managers",
+          "topic": "python.context_managers",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.list_comprehensions",
+          "label": "List Comprehensions",
+          "topic": "python.list_comprehensions",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.dunder_methods",
+          "label": "Dunder Methods",
+          "topic": "python.dunder_methods",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.multiple_inheritance",
+          "label": "Multiple Inheritance",
+          "topic": "python.multiple_inheritance",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.garbage_collection",
+          "label": "Python Garbage Collection",
+          "topic": "python.garbage_collection",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.gil",
+          "label": "GIL",
+          "topic": "python.gil",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.pip_modules",
+          "label": "Pip Modules",
+          "topic": "python.pip_modules",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "python.virtual_environments",
+          "label": "Virtual Environments",
+          "topic": "python.virtual_environments",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "java": {
+      "label": "JVM Architecture",
+      "skills": [
+        {
+          "id": "java.jvm_architecture",
+          "label": "JVM Architecture",
+          "topic": "java.jvm_architecture",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.bytecode",
+          "label": "Bytecode",
+          "topic": "java.bytecode",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.jre_jdk",
+          "label": "JRE vs JDK",
+          "topic": "java.jre_jdk",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.classes_objects_java",
+          "label": "Java Classes & Objects",
+          "topic": "java.classes_objects_java",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.inheritance_java",
+          "label": "Java Inheritance",
+          "topic": "java.inheritance_java",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.interfaces",
+          "label": "Java Interfaces",
+          "topic": "java.interfaces",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.abstract_classes",
+          "label": "Abstract Classes",
+          "topic": "java.abstract_classes",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.method_overloading",
+          "label": "Method Overloading",
+          "topic": "java.method_overloading",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.method_overriding",
+          "label": "Method Overriding",
+          "topic": "java.method_overriding",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.exception_handling_java",
+          "label": "Java Exception Handling",
+          "topic": "java.exception_handling_java",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.collections_framework",
+          "label": "Java Collections Framework",
+          "topic": "java.collections_framework",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.streams_lambda",
+          "label": "Streams & Lambda",
+          "topic": "java.streams_lambda",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.multithreading",
+          "label": "Multithreading",
+          "topic": "java.multithreading",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.garbage_collection_java",
+          "label": "Java Garbage Collection",
+          "topic": "java.garbage_collection_java",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.access_modifiers",
+          "label": "Access Modifiers",
+          "topic": "java.access_modifiers",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.static_keyword",
+          "label": "static Keyword",
+          "topic": "java.static_keyword",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "java.final_keyword",
+          "label": "final Keyword",
+          "topic": "java.final_keyword",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "os": {
+      "label": "Process Management",
+      "skills": [
+        {
+          "id": "os.process_management",
+          "label": "Process Management",
+          "topic": "os.process_management",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.process_scheduling",
+          "label": "Process Scheduling",
+          "topic": "os.process_scheduling",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.cpu_scheduling_algorithms",
+          "label": "CPU Scheduling Algorithms",
+          "topic": "os.cpu_scheduling_algorithms",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.deadlocks",
+          "label": "Deadlocks",
+          "topic": "os.deadlocks",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.memory_management",
+          "label": "Memory Management",
+          "topic": "os.memory_management",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.virtual_memory_paging",
+          "label": "Virtual Memory & Paging",
+          "topic": "os.virtual_memory_paging",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.segmentation",
+          "label": "Segmentation",
+          "topic": "os.segmentation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.file_systems",
+          "label": "File Systems",
+          "topic": "os.file_systems",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.disk_scheduling",
+          "label": "Disk Scheduling",
+          "topic": "os.disk_scheduling",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.concurrency_synchronization",
+          "label": "Concurrency & Synchronization",
+          "topic": "os.concurrency_synchronization",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.semaphores_mutex",
+          "label": "Semaphores & Mutex",
+          "topic": "os.semaphores_mutex",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.inter_process_communication",
+          "label": "Inter-Process Communication",
+          "topic": "os.inter_process_communication",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.virtualization",
+          "label": "Virtualization",
+          "topic": "os.virtualization",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "os.containerization_basics",
+          "label": "Containerization Basics",
+          "topic": "os.containerization_basics",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "networking": {
+      "label": "OSI Model",
+      "skills": [
+        {
+          "id": "networking.osi_model",
+          "label": "OSI Model",
+          "topic": "networking.osi_model",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.tcp_ip_stack",
+          "label": "TCP/IP Stack",
+          "topic": "networking.tcp_ip_stack",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.http_https",
+          "label": "HTTP & HTTPS",
+          "topic": "networking.http_https",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.dns",
+          "label": "DNS",
+          "topic": "networking.dns",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.dhcp",
+          "label": "DHCP",
+          "topic": "networking.dhcp",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.ip_addressing",
+          "label": "IP Addressing",
+          "topic": "networking.ip_addressing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.subnetting",
+          "label": "Subnetting",
+          "topic": "networking.subnetting",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.routing",
+          "label": "Routing",
+          "topic": "networking.routing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.switching",
+          "label": "Switching",
+          "topic": "networking.switching",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.web_sockets",
+          "label": "WebSockets",
+          "topic": "networking.web_sockets",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.graphql",
+          "label": "GraphQL",
+          "topic": "networking.graphql",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.load_balancing",
+          "label": "Load Balancing",
+          "topic": "networking.load_balancing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.cdn",
+          "label": "CDN",
+          "topic": "networking.cdn",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.ssl_tls",
+          "label": "SSL/TLS",
+          "topic": "networking.ssl_tls",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "networking.firewalls",
+          "label": "Firewalls",
+          "topic": "networking.firewalls",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "architecture": {
+      "label": "Von Neumann Architecture",
+      "skills": [
+        {
+          "id": "architecture.von_neumann_architecture",
+          "label": "Von Neumann Architecture",
+          "topic": "architecture.von_neumann_architecture",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.cpu_components",
+          "label": "CPU Components",
+          "topic": "architecture.cpu_components",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.alu_control_unit",
+          "label": "ALU & Control Unit",
+          "topic": "architecture.alu_control_unit",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.registers",
+          "label": "Registers",
+          "topic": "architecture.registers",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.cache_memory",
+          "label": "Cache Memory",
+          "topic": "architecture.cache_memory",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.memory_hierarchy",
+          "label": "Memory Hierarchy",
+          "topic": "architecture.memory_hierarchy",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.instruction_cycle",
+          "label": "Instruction Cycle",
+          "topic": "architecture.instruction_cycle",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.pipelining",
+          "label": "Pipelining",
+          "topic": "architecture.pipelining",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.parallelism",
+          "label": "Parallelism",
+          "topic": "architecture.parallelism",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.simd_misd",
+          "label": "SIMD & MISD",
+          "topic": "architecture.simd_misd",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.storage_devices",
+          "label": "Storage Devices",
+          "topic": "architecture.storage_devices",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.io_devices",
+          "label": "I/O Devices",
+          "topic": "architecture.io_devices",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.interrupts",
+          "label": "Interrupts",
+          "topic": "architecture.interrupts",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "architecture.assembly_basics",
+          "label": "Assembly Basics",
+          "topic": "architecture.assembly_basics",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "software_engineering": {
+      "label": "Git Version Control",
+      "skills": [
+        {
+          "id": "software_engineering.git_version_control",
+          "label": "Git Version Control",
+          "topic": "software_engineering.git_version_control",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.branching_strategies",
+          "label": "Branching Strategies",
+          "topic": "software_engineering.branching_strategies",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.merge_rebase",
+          "label": "Merge & Rebase",
+          "topic": "software_engineering.merge_rebase",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.testing_unit",
+          "label": "Unit Testing",
+          "topic": "software_engineering.testing_unit",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.testing_integration",
+          "label": "Integration Testing",
+          "topic": "software_engineering.testing_integration",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.testing_e2e",
+          "label": "End-to-End Testing",
+          "topic": "software_engineering.testing_e2e",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.test_driven_development",
+          "label": "Test-Driven Development",
+          "topic": "software_engineering.test_driven_development",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.ci_cd_pipelines",
+          "label": "CI/CD Pipelines",
+          "topic": "software_engineering.ci_cd_pipelines",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.docker_basics",
+          "label": "Docker Basics",
+          "topic": "software_engineering.docker_basics",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.cloud_fundamentals",
+          "label": "Cloud Fundamentals",
+          "topic": "software_engineering.cloud_fundamentals",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.deployment_strategies",
+          "label": "Deployment Strategies",
+          "topic": "software_engineering.deployment_strategies",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.monitoring_logging",
+          "label": "Monitoring & Logging",
+          "topic": "software_engineering.monitoring_logging",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.api_design",
+          "label": "API Design",
+          "topic": "software_engineering.api_design",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.system_design_basics",
+          "label": "System Design Basics",
+          "topic": "software_engineering.system_design_basics",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.scalability_patterns",
+          "label": "Scalability Patterns",
+          "topic": "software_engineering.scalability_patterns",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.database_design",
+          "label": "Database Design",
+          "topic": "software_engineering.database_design",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.code_review",
+          "label": "Code Review",
+          "topic": "software_engineering.code_review",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "software_engineering.documentation",
+          "label": "Documentation",
+          "topic": "software_engineering.documentation",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "communication": {
+      "label": "Grammar Fundamentals",
+      "skills": [
+        {
+          "id": "communication.grammar_fundamentals",
+          "label": "Grammar Fundamentals",
+          "topic": "communication.grammar_fundamentals",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.vocabulary_building",
+          "label": "Vocabulary Building",
+          "topic": "communication.vocabulary_building",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.reading_comprehension",
+          "label": "Reading Comprehension",
+          "topic": "communication.reading_comprehension",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.sentence_correction",
+          "label": "Sentence Correction",
+          "topic": "communication.sentence_correction",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.para_jumbles",
+          "label": "Para Jumbles",
+          "topic": "communication.para_jumbles",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.verbal_reasoning",
+          "label": "Verbal Reasoning",
+          "topic": "communication.verbal_reasoning",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.business_communication",
+          "label": "Business Communication",
+          "topic": "communication.business_communication",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.email_etiquette",
+          "label": "Email Etiquette",
+          "topic": "communication.email_etiquette",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.presentation_skills",
+          "label": "Presentation Skills",
+          "topic": "communication.presentation_skills",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.group_discussion",
+          "label": "Group Discussion",
+          "topic": "communication.group_discussion",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.resume_writing",
+          "label": "Resume Writing",
+          "topic": "communication.resume_writing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "communication.cover_letter",
+          "label": "Cover Letter",
+          "topic": "communication.cover_letter",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "technical_interview": {
+      "label": "Problem-Solving Approach",
+      "skills": [
+        {
+          "id": "technical_interview.problem_solving_approach",
+          "label": "Problem-Solving Approach",
+          "topic": "technical_interview.problem_solving_approach",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.communication_during_interview",
+          "label": "Communication During Interview",
+          "topic": "technical_interview.communication_during_interview",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.code_walkthrough",
+          "label": "Code Walkthrough",
+          "topic": "technical_interview.code_walkthrough",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.complexity_explanation",
+          "label": "Complexity Explanation",
+          "topic": "technical_interview.complexity_explanation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.edge_case_handling",
+          "label": "Edge Case Handling",
+          "topic": "technical_interview.edge_case_handling",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.system_design_interview",
+          "label": "System Design Interview",
+          "topic": "technical_interview.system_design_interview",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.coding_interview_patterns",
+          "label": "Coding Interview Patterns",
+          "topic": "technical_interview.coding_interview_patterns",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.debugging_interview",
+          "label": "Debugging Interview",
+          "topic": "technical_interview.debugging_interview",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.whiteboard_coding",
+          "label": "Whiteboard Coding",
+          "topic": "technical_interview.whiteboard_coding",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "technical_interview.pair_programming_interview",
+          "label": "Pair Programming Interview",
+          "topic": "technical_interview.pair_programming_interview",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "behavioral_interview": {
+      "label": "STAR Method",
+      "skills": [
+        {
+          "id": "behavioral_interview.star_method",
+          "label": "STAR Method",
+          "topic": "behavioral_interview.star_method",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.leadership_examples",
+          "label": "Leadership Examples",
+          "topic": "behavioral_interview.leadership_examples",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.conflict_resolution",
+          "label": "Conflict Resolution",
+          "topic": "behavioral_interview.conflict_resolution",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.teamwork_stories",
+          "label": "Teamwork Stories",
+          "topic": "behavioral_interview.teamwork_stories",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.failure_stories",
+          "label": "Failure Stories",
+          "topic": "behavioral_interview.failure_stories",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.stress_management",
+          "label": "Stress Management",
+          "topic": "behavioral_interview.stress_management",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.time_management",
+          "label": "Time Management",
+          "topic": "behavioral_interview.time_management",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.adaptability",
+          "label": "Adaptability",
+          "topic": "behavioral_interview.adaptability",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.customer_focus",
+          "label": "Customer Focus",
+          "topic": "behavioral_interview.customer_focus",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "behavioral_interview.ownership",
+          "label": "Ownership",
+          "topic": "behavioral_interview.ownership",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "sdlc": {
+      "label": "Agile",
+      "skills": [
+        {
+          "id": "sdlc.agile",
+          "label": "Agile",
+          "topic": "sdlc.agile",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sdlc.scrum",
+          "label": "Scrum",
+          "topic": "sdlc.scrum",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sdlc.waterfall",
+          "label": "Waterfall",
+          "topic": "sdlc.waterfall",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sdlc.sdlc_phases",
+          "label": "SDLC Phases",
+          "topic": "sdlc.sdlc_phases",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sdlc.requirements",
+          "label": "Requirements Engineering",
+          "topic": "sdlc.requirements",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sdlc.testing",
+          "label": "Software Testing",
+          "topic": "sdlc.testing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sdlc.deployment",
+          "label": "Deployment & CI/CD",
+          "topic": "sdlc.deployment",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sdlc.maintenance",
+          "label": "Maintenance & Support",
+          "topic": "sdlc.maintenance",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "reasoning": {
+      "label": "Logical Reasoning",
+      "skills": [
+        {
+          "id": "reasoning.logical",
+          "label": "Logical Reasoning",
+          "topic": "reasoning.logical",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.series",
+          "label": "Series Recognition",
+          "topic": "reasoning.series",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.analogies",
+          "label": "Analogies",
+          "topic": "reasoning.analogies",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.coding_decoding",
+          "label": "Coding-Decoding",
+          "topic": "reasoning.coding_decoding",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.direction_sense",
+          "label": "Direction Sense",
+          "topic": "reasoning.direction_sense",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.blood_relations",
+          "label": "Blood Relations",
+          "topic": "reasoning.blood_relations",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.ordering_ranking",
+          "label": "Ordering & Ranking",
+          "topic": "reasoning.ordering_ranking",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.seating_arrangements",
+          "label": "Seating Arrangements",
+          "topic": "reasoning.seating_arrangements",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.syllogisms",
+          "label": "Syllogisms",
+          "topic": "reasoning.syllogisms",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.deductive_elimination",
+          "label": "Deductive Elimination",
+          "topic": "reasoning.deductive_elimination",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.constraint_satisfaction",
+          "label": "Constraint Satisfaction",
+          "topic": "reasoning.constraint_satisfaction",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.visual_reasoning",
+          "label": "Visual Reasoning",
+          "topic": "reasoning.visual_reasoning",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.analytical_reasoning",
+          "label": "Analytical Reasoning",
+          "topic": "reasoning.analytical_reasoning",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.data_sufficiency",
+          "label": "Data Sufficiency",
+          "topic": "reasoning.data_sufficiency",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.clocks_calendars",
+          "label": "Clocks & Calendars",
+          "topic": "reasoning.clocks_calendars",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "reasoning.puzzles",
+          "label": "Puzzles",
+          "topic": "reasoning.puzzles",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "verbal": {
+      "label": "Grammar and Sentence Construction",
+      "skills": [
+        {
+          "id": "verbal.grammar",
+          "label": "Grammar and Sentence Construction",
+          "topic": "verbal.grammar",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "verbal.vocabulary",
+          "label": "Vocabulary",
+          "topic": "verbal.vocabulary",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "verbal.reading_comprehension",
+          "label": "Reading Comprehension",
+          "topic": "verbal.reading_comprehension",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "verbal.sentence_correction",
+          "label": "Sentence Correction",
+          "topic": "verbal.sentence_correction",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "verbal.para_jumbles",
+          "label": "Para Jumbles",
+          "topic": "verbal.para_jumbles",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "verbal.verbal_reasoning",
+          "label": "Verbal Reasoning",
+          "topic": "verbal.verbal_reasoning",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "verbal.business_communication",
+          "label": "Business Communication",
+          "topic": "verbal.business_communication",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "verbal.email_etiquette",
+          "label": "Email Etiquette",
+          "topic": "verbal.email_etiquette",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "pseudocode": {
+      "label": "Execution Tracing",
+      "skills": [
+        {
+          "id": "pseudocode.tracing",
+          "label": "Execution Tracing",
+          "topic": "pseudocode.tracing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.state_tracing",
+          "label": "State Tracing",
+          "topic": "pseudocode.state_tracing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.accumulator_patterns",
+          "label": "Accumulator Patterns",
+          "topic": "pseudocode.accumulator_patterns",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.counter_patterns",
+          "label": "Counter Patterns",
+          "topic": "pseudocode.counter_patterns",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.nested_iteration",
+          "label": "Nested Iteration",
+          "topic": "pseudocode.nested_iteration",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.conditional_execution",
+          "label": "Conditional Execution",
+          "topic": "pseudocode.conditional_execution",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.recursive_execution",
+          "label": "Recursive Execution",
+          "topic": "pseudocode.recursive_execution",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.scope_parameter_behavior",
+          "label": "Scope & Parameter Behavior",
+          "topic": "pseudocode.scope_parameter_behavior",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.boundary_termination",
+          "label": "Boundary & Termination Analysis",
+          "topic": "pseudocode.boundary_termination",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.operator_precedence",
+          "label": "Operator Precedence",
+          "topic": "pseudocode.operator_precedence",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.off_by_one_detection",
+          "label": "Off-by-One Detection",
+          "topic": "pseudocode.off_by_one_detection",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.invariant_identification",
+          "label": "Invariant Identification",
+          "topic": "pseudocode.invariant_identification",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "pseudocode.dry_run_techniques",
+          "label": "Dry Run Techniques",
+          "topic": "pseudocode.dry_run_techniques",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "sql": {
+      "label": "SQL Queries",
+      "skills": [
+        {
+          "id": "sql.queries",
+          "label": "SQL Queries",
+          "topic": "sql.queries",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.select_projection",
+          "label": "SELECT & Projection",
+          "topic": "sql.select_projection",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.where_filtering",
+          "label": "WHERE Filtering",
+          "topic": "sql.where_filtering",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.order_by_sorting",
+          "label": "ORDER BY & Sorting",
+          "topic": "sql.order_by_sorting",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.limit_pagination",
+          "label": "LIMIT & Pagination",
+          "topic": "sql.limit_pagination",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.group_by_aggregation",
+          "label": "GROUP BY & Aggregation",
+          "topic": "sql.group_by_aggregation",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.having_filter",
+          "label": "HAVING Filter",
+          "topic": "sql.having_filter",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.inner_join",
+          "label": "INNER JOIN",
+          "topic": "sql.inner_join",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.left_join",
+          "label": "LEFT JOIN",
+          "topic": "sql.left_join",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.right_join",
+          "label": "RIGHT JOIN",
+          "topic": "sql.right_join",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.full_outer_join",
+          "label": "FULL OUTER JOIN",
+          "topic": "sql.full_outer_join",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.self_join",
+          "label": "Self JOIN",
+          "topic": "sql.self_join",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.cross_join",
+          "label": "Cross JOIN",
+          "topic": "sql.cross_join",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.subqueries",
+          "label": "Subqueries",
+          "topic": "sql.subqueries",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.correlated_subqueries",
+          "label": "Correlated Subqueries",
+          "topic": "sql.correlated_subqueries",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.exists_clause",
+          "label": "EXISTS Clause",
+          "topic": "sql.exists_clause",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.union_operations",
+          "label": "UNION Operations",
+          "topic": "sql.union_operations",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.constraints",
+          "label": "Constraints (Primary/Foreign)",
+          "topic": "sql.constraints",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.normalization",
+          "label": "Normalization (1NF/2NF/3NF)",
+          "topic": "sql.normalization",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.acid_transactions",
+          "label": "ACID Transactions",
+          "topic": "sql.acid_transactions",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.indexes",
+          "label": "Indexes",
+          "topic": "sql.indexes",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.views",
+          "label": "Views",
+          "topic": "sql.views",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "sql.stored_procedures",
+          "label": "Stored Procedures",
+          "topic": "sql.stored_procedures",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    },
+    "internet": {
+      "label": "Client-Server Interaction",
+      "skills": [
+        {
+          "id": "internet.client_server",
+          "label": "Client-Server Interaction",
+          "topic": "internet.client_server",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.http_https",
+          "label": "HTTP & HTTPS",
+          "topic": "internet.http_https",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.dns",
+          "label": "DNS",
+          "topic": "internet.dns",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.tcp_ip",
+          "label": "TCP/IP Stack",
+          "topic": "internet.tcp_ip",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.sockets",
+          "label": "Sockets",
+          "topic": "internet.sockets",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.rest_api",
+          "label": "REST API",
+          "topic": "internet.rest_api",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.load_balancing",
+          "label": "Load Balancing",
+          "topic": "internet.load_balancing",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.cdn",
+          "label": "CDN",
+          "topic": "internet.cdn",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.ssl_tls",
+          "label": "SSL/TLS",
+          "topic": "internet.ssl_tls",
+          "status": "planned",
+          "lesson_count": 0
+        },
+        {
+          "id": "internet.network_security_basics",
+          "label": "Network Security Basics",
+          "topic": "internet.network_security_basics",
+          "status": "planned",
+          "lesson_count": 0
+        }
+      ]
+    }
+  },
+  "canonical_skill_namespace": {
+    "format": "domain.subskill",
+    "example": "dsa.binary_search",
+    "rule": "Identifiers are stable and do not depend on display names, lesson order, or company names.",
+    "legacy_aliases_supported": true
+  },
+  "prerequisite_relationships": {
+    "coding.variables": [],
+    "coding.types": [
+      "coding.variables"
+    ],
+    "coding.memory_model": [
+      "coding.variables",
+      "coding.types"
+    ],
+    "coding.conditions": [
+      "coding.variables"
+    ],
+    "coding.loops": [
+      "coding.variables",
+      "coding.conditions"
+    ],
+    "coding.functions": [
+      "coding.variables",
+      "coding.types",
+      "coding.conditions"
+    ],
+    "coding.scope": [
+      "coding.functions"
+    ],
+    "coding.parameters": [
+      "coding.variables",
+      "coding.types"
+    ],
+    "coding.return": [
+      "coding.functions",
+      "coding.conditions"
+    ],
+    "coding.classes": [
+      "coding.functions",
+      "coding.variables"
+    ],
+    "coding.encapsulation": [
+      "coding.classes"
+    ],
+    "coding.recursion": [
+      "coding.functions",
+      "coding.parameters",
+      "coding.return",
+      "coding.conditions"
+    ],
+    "dsa.arrays": [
+      "coding.loops",
+      "coding.variables"
+    ],
+    "dsa.two_pointers": [
+      "dsa.arrays"
+    ],
+    "dsa.binary_search": [
+      "dsa.arrays",
+      "coding.conditions"
+    ],
+    "dsa.hashing": [
+      "dsa.arrays",
+      "coding.variables"
+    ],
+    "dsa.recursion": [
+      "coding.recursion",
+      "dsa.arrays"
+    ],
+    "dsa.sorting": [
+      "dsa.arrays",
+      "coding.loops"
+    ],
+    "dsa.linked_list": [
+      "dsa.arrays",
+      "coding.variables"
+    ],
+    "dsa.stack": [
+      "dsa.linked_list"
+    ],
+    "dsa.trees": [
+      "dsa.recursion",
+      "dsa.arrays"
+    ],
+    "dsa.graph": [
+      "dsa.trees",
+      "dsa.arrays"
+    ],
+    "dsa.dp": [
+      "dsa.recursion",
+      "dsa.arrays"
+    ],
+    "aptitude.number_systems": [],
+    "aptitude.divisibility_rules": [
+      "aptitude.number_systems"
+    ],
+    "aptitude.hcf_lcm": [
+      "aptitude.number_systems"
+    ],
+    "aptitude.percentage_fundamentals": [],
+    "aptitude.successive_percentage": [
+      "aptitude.percentage_fundamentals"
+    ],
+    "aptitude.profit_loss": [
+      "aptitude.percentage_fundamentals"
+    ],
+    "aptitude.simple_interest": [
+      "aptitude.percentage_fundamentals"
+    ],
+    "aptitude.compound_interest": [
+      "aptitude.simple_interest"
+    ],
+    "aptitude.work_rate": [],
+    "aptitude.combined_work": [
+      "aptitude.work_rate"
+    ],
+    "aptitude.pipes_cisterns": [
+      "aptitude.combined_work"
+    ],
+    "aptitude.relative_speed": [],
+    "aptitude.probability": [
+      "aptitude.permutations_combinations"
+    ],
+    "aptitude.permutations_combinations": [
+      "aptitude.number_systems"
+    ],
+    "aptitude.data_interpretation": [
+      "aptitude.percentage_fundamentals"
+    ],
+    "reasoning.series": [],
+    "reasoning.analogies": [
+      "reasoning.series"
+    ],
+    "reasoning.coding_decoding": [],
+    "reasoning.blood_relations": [],
+    "reasoning.direction_sense": [],
+    "reasoning.seating_arrangements": [
+      "reasoning.constraint_satisfaction"
+    ],
+    "reasoning.syllogisms": [
+      "reasoning.constraint_satisfaction"
+    ],
+    "reasoning.constraint_satisfaction": [],
+    "verbal.grammar": [],
+    "pseudocode.tracing": [
+      "coding.variables",
+      "coding.conditions",
+      "coding.loops"
+    ],
+    "sql.queries": [],
+    "cs_fundamentals.complexity": [
+      "coding.loops",
+      "dsa.arrays"
+    ],
+    "cs_fundamentals.operating_systems": [
+      "coding.memory_model"
+    ],
+    "cs_fundamentals.cpu_memory_hierarchy": [
+      "coding.memory_model"
+    ],
+    "internet.client_server": [],
+    "interview.technical": [
+      "dsa.arrays"
+    ],
+    "computational_thinking.problem_decomposition": [],
+    "computational_thinking.algorithmic_thinking": [
+      "computational_thinking.problem_decomposition"
+    ],
+    "c.pointers": [
+      "coding.variables",
+      "coding.memory_model"
+    ],
+    "cpp.classes_objects": [
+      "coding.classes",
+      "coding.encapsulation"
+    ],
+    "python.object_references": [
+      "coding.variables",
+      "coding.types"
+    ],
+    "java.jvm_architecture": [
+      "coding.memory_model"
+    ],
+    "os.process_scheduling": [
+      "cs_fundamentals.operating_systems"
+    ],
+    "networking.osi_model": [],
+    "architecture.cache_memory": [
+      "cs_fundamentals.cpu_memory_hierarchy"
+    ],
+    "software_engineering.git_version_control": [],
+    "communication.grammar_fundamentals": [],
+    "technical_interview.problem_solving_approach": [
+      "dsa.arrays"
+    ],
+    "behavioral_interview.star_method": []
+  },
+  "misconceptions_by_skill": {
+    "coding.variables": [
+      "= means mathematical equality",
+      "variables hold names not values"
+    ],
+    "coding.types": [
+      "all values behave the same regardless of type"
+    ],
+    "coding.memory_model": [
+      "variables are the values themselves",
+      "memory addresses are visible by default"
+    ],
+    "coding.conditions": [
+      "conditions only compare numbers"
+    ],
+    "coding.loops": [
+      "loops always terminate",
+      "loop variable persists unchanged"
+    ],
+    "coding.functions": [
+      "functions can access variables they were not given"
+    ],
+    "coding.scope": [
+      "local variables are visible outside their function"
+    ],
+    "coding.classes": [
+      "a class is an object",
+      "classes cannot contain functions"
+    ],
+    "coding.encapsulation": [
+      "encapsulation means making everything private",
+      "encapsulation is only for security"
+    ],
+    "coding.recursion": [
+      "recursion is always slower than loops",
+      "recursion cannot be traced like loops"
+    ],
+    "dsa.arrays": [
+      "arrays can grow indefinitely",
+      "index starts at 1"
+    ],
+    "dsa.two_pointers": [
+      "two pointers works on unsorted arrays",
+      "both pointers always move"
+    ],
+    "dsa.binary_search": [
+      "binary search works on any data",
+      "midpoint = (lo + hi) / 2 never overflows"
+    ],
+    "dsa.hashing": [
+      "hash lookup is always O(1)",
+      "hash collisions cannot happen"
+    ],
+    "dsa.recursion": [
+      "recursion and iteration are interchangeable without trade-offs"
+    ],
+    "dsa.sorting": [
+      "all sorting algorithms are equally fast",
+      "sorted input is always best case"
+    ],
+    "dsa.linked_list": [
+      "linked list access by index is O(1)"
+    ],
+    "dsa.stack": [
+      "stacks allow access to any element"
+    ],
+    "dsa.trees": [
+      "all trees are binary trees"
+    ],
+    "dsa.graph": [
+      "BFS finds shortest path in weighted graphs"
+    ],
+    "dsa.dp": [
+      "DP is just recursion with a cache"
+    ],
+    "aptitude.number_systems": [
+      "1 is a prime number",
+      "all odd numbers are prime"
+    ],
+    "aptitude.divisibility_rules": [
+      "divisibility by 11 uses alternating sum from left only"
+    ],
+    "aptitude.hcf_lcm": [
+      "HCF is always smaller than LCM",
+      "LCM is just multiplication"
+    ],
+    "aptitude.percentage_fundamentals": [
+      "percentage increase and decrease are symmetric"
+    ],
+    "aptitude.successive_percentage": [
+      "+20% then -20% returns to original value"
+    ],
+    "aptitude.profit_loss": [
+      "discount is computed on selling price"
+    ],
+    "aptitude.simple_interest": [
+      "simple interest changes every year"
+    ],
+    "aptitude.compound_interest": [
+      "CI and SI are the same for one year"
+    ],
+    "aptitude.work_rate": [
+      "more workers always means proportionally less time"
+    ],
+    "aptitude.combined_work": [
+      "combined rate is sum of times, not rates"
+    ],
+    "aptitude.pipes_cisterns": [
+      "outlet pipe fills the cistern"
+    ],
+    "aptitude.relative_speed": [
+      "relative speed is always sum of speeds"
+    ],
+    "aptitude.probability": [
+      "probability can be greater than 1",
+      "all outcomes are equally likely"
+    ],
+    "aptitude.permutations_combinations": [
+      "order always matters",
+      "combination is just a subset"
+    ],
+    "aptitude.data_interpretation": [
+      "the first row is always the header",
+      "visual scale doesn't matter"
+    ],
+    "reasoning.series": [
+      "every series follows arithmetic progression"
+    ],
+    "reasoning.analogies": [
+      "analogies are only about word meanings"
+    ],
+    "reasoning.coding_decoding": [
+      "coding-decoding rules are always consistent across problems"
+    ],
+    "reasoning.blood_relations": [
+      "all gender terms are explicit in the description"
+    ],
+    "reasoning.direction_sense": [
+      "left and right are absolute, not relative"
+    ],
+    "reasoning.seating_arrangements": [
+      "constraints must be applied in the order given"
+    ],
+    "reasoning.syllogisms": [
+      "if A implies B, then B implies A"
+    ],
+    "reasoning.constraint_satisfaction": [
+      "all constraints must be used in order given"
+    ],
+    "verbal.grammar": [
+      "longer sentences are always more formal"
+    ],
+    "pseudocode.tracing": [
+      "tracing is the same as running the code"
+    ],
+    "sql.queries": [
+      "JOIN always produces one row per left-table row"
+    ],
+    "cs_fundamentals.complexity": [
+      "Big-O measures exact runtime in seconds"
+    ],
+    "cs_fundamentals.operating_systems": [
+      "the OS runs applications directly",
+      "OS is the same as kernel"
+    ],
+    "cs_fundamentals.cpu_memory_hierarchy": [
+      "RAM is faster than cache",
+      "storage is volatile"
+    ],
+    "internet.client_server": [
+      "the server pushes data to the browser without a request"
+    ],
+    "interview.technical": [
+      "giving the correct answer is enough"
+    ],
+    "computational_thinking.problem_decomposition": [
+      "decomposition means writing more code",
+      "all sub-problems are equal size"
+    ],
+    "computational_thinking.algorithmic_thinking": [
+      "algorithms must be code",
+      "algorithms are only for computers"
+    ],
+    "c.pointers": [
+      "a pointer and the value it points to are the same",
+      "NULL and 0 are interchangeable"
+    ],
+    "cpp.classes_objects": [
+      "struct and class are identical in C++",
+      "all members should be public"
+    ],
+    "python.object_references": [
+      "Python variables work like C variables",
+      "assignment copies the object"
+    ],
+    "java.jvm_architecture": [
+      "Java is interpreted like Python",
+      "JVM and JRE are the same"
+    ],
+    "os.process_scheduling": [
+      "Round Robin is always best",
+      "scheduling has no overhead"
+    ],
+    "networking.osi_model": [
+      "TCP and UDP are the same",
+      "HTTP is a transport protocol"
+    ],
+    "architecture.cache_memory": [
+      "cache is always faster than registers",
+      "more cache always means better performance"
+    ],
+    "software_engineering.git_version_control": [
+      "git is a backup tool",
+      "commits cannot be undone"
+    ],
+    "communication.grammar_fundamentals": [
+      "longer sentences are always correct",
+      "grammar doesn't matter in placement tests"
+    ],
+    "technical_interview.problem_solving_approach": [
+      "start coding immediately",
+      "asking questions shows weakness"
+    ],
+    "behavioral_interview.star_method": [
+      "STAR is only for leadership questions",
+      "the Result is the only important part"
+    ]
+  },
+  "pattern_families_by_skill": {
+    "coding.variables": "assignment",
+    "coding.types": "type_system",
+    "coding.memory_model": "memory",
+    "coding.conditions": "branching",
+    "coding.loops": "iteration",
+    "coding.functions": "abstraction",
+    "coding.scope": "binding",
+    "coding.parameters": "binding",
+    "coding.return": "binding",
+    "coding.classes": "abstraction",
+    "coding.encapsulation": "encapsulation",
+    "coding.recursion": "decrease_and_conquer",
+    "dsa.arrays": "linear_structure",
+    "dsa.two_pointers": "two_pointers",
+    "dsa.binary_search": "search",
+    "dsa.hashing": "hash_map",
+    "dsa.recursion": "decrease_and_conquer",
+    "dsa.sorting": "sorting",
+    "dsa.linked_list": "pointer_structure",
+    "dsa.stack": "stack",
+    "dsa.trees": "tree",
+    "dsa.graph": "graph",
+    "dsa.dp": "dp",
+    "aptitude.number_systems": "number_theory",
+    "aptitude.divisibility_rules": "divisibility",
+    "aptitude.hcf_lcm": "hcf_lcm",
+    "aptitude.percentage_fundamentals": "percentage",
+    "aptitude.successive_percentage": "successive_change",
+    "aptitude.profit_loss": "profit_loss",
+    "aptitude.simple_interest": "interest",
+    "aptitude.compound_interest": "compound_growth",
+    "aptitude.work_rate": "work_rate",
+    "aptitude.combined_work": "combined_work",
+    "aptitude.pipes_cisterns": "pipes_cisterns",
+    "aptitude.relative_speed": "relative_motion",
+    "aptitude.probability": "probability",
+    "aptitude.permutations_combinations": "counting",
+    "aptitude.data_interpretation": "data_interpretation",
+    "reasoning.series": "sequence_recognition",
+    "reasoning.analogies": "analogy_recognition",
+    "reasoning.coding_decoding": "deductive_elimination",
+    "reasoning.blood_relations": "relationship_deduction",
+    "reasoning.direction_sense": "spatial_relationships",
+    "reasoning.seating_arrangements": "arrangement_construction",
+    "reasoning.syllogisms": "logical_implication",
+    "reasoning.constraint_satisfaction": "constraint_satisfaction",
+    "verbal.grammar": "grammar",
+    "pseudocode.tracing": "execution_trace",
+    "sql.queries": "relational_query",
+    "cs_fundamentals.complexity": "complexity",
+    "cs_fundamentals.operating_systems": "resource_management",
+    "cs_fundamentals.cpu_memory_hierarchy": "hierarchy",
+    "internet.client_server": "request_response",
+    "interview.technical": "interview_explanation",
+    "computational_thinking.problem_decomposition": "decomposition",
+    "computational_thinking.algorithmic_thinking": "procedure",
+    "c.pointers": "indirection",
+    "cpp.classes_objects": "encapsulation",
+    "python.object_references": "reference_semantics",
+    "java.jvm_architecture": "virtual_machine",
+    "os.process_scheduling": "scheduling",
+    "networking.osi_model": "layering",
+    "architecture.cache_memory": "hierarchy",
+    "software_engineering.git_version_control": "version_control",
+    "communication.grammar_fundamentals": "grammar",
+    "technical_interview.problem_solving_approach": "interview_approach",
+    "behavioral_interview.star_method": "behavioral_structure"
+  },
+  "language_applicability_by_skill": {},
+  "company_relevance_by_skill": {
+    "coding.variables": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "coding.types": [
+      "tcs",
+      "infosys"
+    ],
+    "coding.memory_model": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "coding.conditions": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "coding.loops": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "coding.functions": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "coding.scope": [
+      "tcs",
+      "infosys"
+    ],
+    "coding.parameters": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "coding.return": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "coding.classes": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "coding.encapsulation": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "coding.recursion": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "dsa.arrays": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "dsa.two_pointers": [
+      "amazon",
+      "microsoft",
+      "google",
+      "tcs",
+      "infosys"
+    ],
+    "dsa.binary_search": [
+      "amazon",
+      "microsoft",
+      "google",
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "dsa.hashing": [
+      "amazon",
+      "microsoft",
+      "google",
+      "tcs",
+      "infosys"
+    ],
+    "dsa.recursion": [
+      "amazon",
+      "microsoft",
+      "google"
+    ],
+    "dsa.sorting": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "dsa.linked_list": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "dsa.stack": [
+      "tcs",
+      "infosys"
+    ],
+    "dsa.trees": [
+      "amazon",
+      "microsoft",
+      "google"
+    ],
+    "dsa.graph": [
+      "amazon",
+      "microsoft",
+      "google"
+    ],
+    "dsa.dp": [
+      "amazon",
+      "microsoft",
+      "google"
+    ],
+    "aptitude.number_systems": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.divisibility_rules": [
+      "tcs",
+      "infosys"
+    ],
+    "aptitude.hcf_lcm": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.percentage_fundamentals": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "aptitude.successive_percentage": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.profit_loss": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.simple_interest": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.compound_interest": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.work_rate": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.combined_work": [
+      "tcs",
+      "infosys"
+    ],
+    "aptitude.pipes_cisterns": [
+      "tcs",
+      "infosys"
+    ],
+    "aptitude.relative_speed": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.probability": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.permutations_combinations": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "aptitude.data_interpretation": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "reasoning.series": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "reasoning.analogies": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "reasoning.coding_decoding": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "reasoning.blood_relations": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "reasoning.direction_sense": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "reasoning.seating_arrangements": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "reasoning.syllogisms": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "reasoning.constraint_satisfaction": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "verbal.grammar": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "pseudocode.tracing": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "sql.queries": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "cs_fundamentals.complexity": [
+      "amazon",
+      "microsoft",
+      "google",
+      "tcs",
+      "infosys"
+    ],
+    "cs_fundamentals.operating_systems": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "cs_fundamentals.cpu_memory_hierarchy": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "internet.client_server": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "interview.technical": [
+      "amazon",
+      "microsoft",
+      "google",
+      "tcs",
+      "infosys"
+    ],
+    "computational_thinking.problem_decomposition": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "computational_thinking.algorithmic_thinking": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "c.pointers": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "cpp.classes_objects": [
+      "amazon",
+      "microsoft",
+      "adobe"
+    ],
+    "python.object_references": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "java.jvm_architecture": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "os.process_scheduling": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "networking.osi_model": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "architecture.cache_memory": [
+      "amazon",
+      "microsoft",
+      "intel"
+    ],
+    "software_engineering.git_version_control": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "communication.grammar_fundamentals": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ],
+    "technical_interview.problem_solving_approach": [
+      "amazon",
+      "microsoft",
+      "google",
+      "tcs",
+      "infosys"
+    ],
+    "behavioral_interview.star_method": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture",
+      "cognizant"
+    ]
+  },
+  "supported_interaction_types": [
+    "discover",
+    "manipulate",
+    "predict",
+    "build",
+    "break",
+    "debug",
+    "retrieve",
+    "transfer",
+    "mastery",
+    "numerical",
+    "trace",
+    "visualize",
+    "memory",
+    "sql",
+    "os_sim",
+    "network_sim",
+    "constraint",
+    "code_exec"
+  ],
+  "learning_dimensions": [
+    "foundational_knowledge",
+    "conceptual_intuition",
+    "mental_model",
+    "recognition",
+    "mechanism",
+    "correctness",
+    "implementation",
+    "complexity",
+    "edge_cases",
+    "failure_conditions",
+    "debugging",
+    "pattern_selection",
+    "independent_application",
+    "transfer",
+    "delayed_retrieval"
+  ],
+  "legacy_aliases": {
+    "backend.rest": "coding.apis",
+    "backend.status_codes": "coding.apis",
+    "backend.apis": "coding.apis",
+    "backend.sql": "cs_fundamentals.sql",
+    "backend.joins": "sql.inner_join",
+    "backend.databases": "cs_fundamentals.databases",
+    "data.aggregation": "sql.group_by_aggregation",
+    "data.window_functions": "sql.group_by_aggregation",
+    "data.analytics": "cs_fundamentals.databases",
+    "engineering.branching": "software_engineering.git_version_control",
+    "engineering.git": "software_engineering.git_version_control",
+    "engineering.unit_tests": "software_engineering.testing_unit",
+    "engineering.edge_cases": "coding.debugging",
+    "engineering.testing": "software_engineering.testing_unit",
+    "ai.prompting": "communication.verbal_reasoning",
+    "ai.rag": "communication.verbal_reasoning",
+    "ai.evaluation": "communication.verbal_reasoning",
+    "ai.llm_engineering": "technical_interview.system_design_interview",
+    "company.customer_obsession": "behavioral_interview.customer_focus",
+    "company.star_method": "behavioral_interview.star_method",
+    "company.amazon": "interview.technical",
+    "production.monitoring": "software_engineering.monitoring_logging",
+    "production.circuit_breaker": "software_engineering.scalability_patterns",
+    "production.reliability": "software_engineering.scalability_patterns",
+    "production.input_validation": "software_engineering.api_design",
+    "production.least_privilege": "software_engineering.api_design",
+    "production.security": "software_engineering.api_design",
+    "projects.api_design": "software_engineering.api_design",
+    "projects.database": "cs_fundamentals.databases",
+    "projects.caching": "system_design.caching",
+    "projects.system_build": "software_engineering.system_design_basics",
+    "creative.problem_definition": "technical_interview.problem_solving_approach",
+    "creative.system_design": "technical_interview.system_design_interview",
+    "creative.documentation": "software_engineering.documentation",
+    "creative.independent": "technical_interview.coding_interview_patterns",
+    "sd.requirements": "sdlc.requirements",
+    "sd.estimation": "software_engineering.system_design_basics",
+    "sd.tradeoffs": "system_design.trade_offs",
+    "sd.system_design": "technical_interview.system_design_interview",
+    "aptitude.percentages": "aptitude.percentage_fundamentals",
+    "aptitude.profit_loss": "aptitude.profit_loss",
+    "aptitude.time_work": "aptitude.work_rate",
+    "aptitude.time_speed_distance": "aptitude.relative_speed",
+    "aptitude.ratios": "aptitude.quantitative",
+    "aptitude.averages": "aptitude.quantitative",
+    "aptitude.si_ci": "aptitude.compound_interest",
+    "aptitude.probability": "aptitude.probability",
+    "reasoning.series": "reasoning.series",
+    "reasoning.coding_decoding": "reasoning.coding_decoding",
+    "reasoning.blood_relations": "reasoning.blood_relations",
+    "reasoning.direction_sense": "reasoning.direction_sense",
+    "reasoning.seating": "reasoning.seating_arrangements",
+    "reasoning.syllogisms": "reasoning.syllogisms",
+    "reasoning.puzzles": "reasoning.puzzles",
+    "reasoning.data_sufficiency": "reasoning.data_sufficiency",
+    "reasoning.clocks_calendars": "reasoning.clocks_calendars",
+    "verbal.para_jumbles": "verbal.para_jumbles",
+    "coding.expressions": "coding.expressions",
+    "coding.naming": "coding.naming",
+    "coding.conditionals": "coding.conditionals",
+    "coding.comparisons": "coding.comparisons",
+    "coding.boolean": "coding.boolean",
+    "coding.branching": "coding.branching",
+    "coding.while": "coding.while",
+    "coding.for_loops": "coding.for_loops",
+    "coding.nested_loops": "coding.nested_loops",
+    "coding.loop_control": "coding.loop_control",
+    "coding.arrays": "coding.arrays",
+    "coding.return_values": "coding.return_values",
+    "coding.composition": "coding.composition",
+    "coding.dictionaries": "coding.dictionaries",
+    "coding.data_organization": "coding.data_organization",
+    "coding.collections": "coding.collections",
+    "coding.classes": "coding.classes",
+    "coding.inheritance": "coding.inheritance",
+    "coding.polymorphism": "coding.polymorphism",
+    "coding.encapsulation": "coding.encapsulation",
+    "coding.oop": "coding.oop",
+    "dsa.prefix_sum": "dsa.prefix_sum",
+    "dsa.graph_bfs": "dsa.bfs",
+    "dsa.topological_sort": "dsa.topological_sort",
+    "interview.pattern_recognition": "technical_interview.coding_interview_patterns",
+    "interview.optimization": "technical_interview.problem_solving_approach",
+    "interview.oa": "technical_interview.coding_interview_patterns",
+    "interview.clarification": "technical_interview.communication_during_interview",
+    "interview.thinking_aloud": "technical_interview.communication_during_interview",
+    "interview.coding": "technical_interview.coding_interview_patterns"
+  },
+  "question_mapping_rules": {
+    "required_fields": [
+      "id",
+      "skill_id",
+      "type",
+      "difficulty",
+      "company",
+      "section",
+      "topic",
+      "question_text",
+      "expected_output",
+      "trust_status",
+      "source_url"
+    ],
+    "skill_id_rule": "Must be a canonical skill ID from this contract (domain.subskill format).",
+    "trust_status_rule": "Only TRUSTED questions may be served to students for placement assessment.",
+    "no_second_store": "Do not create a second question store. All questions go through question_store or quiz_service.",
+    "no_self_declared_trust": "Generated content must not self-declare TRUSTED. Trust is assigned through the verification pipeline.",
+    "expected_output_required": "Coding questions must have expected_output for automated verification.",
+    "source_url_required": "Every question must have source_url and company attribution.",
+    "company_tagging_rule": "Company-pattern practice is labeled 'Company-pattern practice' NOT 'Asked at [Company]' unless evidence exists."
+  },
+  "validation_instructions": {
+    "command": "cd backend && python -m app.tools.validate_curriculum",
+    "exit_code_0": "All checks passed \u2014 skill references are valid.",
+    "exit_code_1": "Issues found \u2014 fix before publishing questions.",
+    "canonical_skill_check": "Use backend/app/services/skill_taxonomy.py:canonical_skill_id() to map any legacy skill name to canonical ID.",
+    "is_canonical_check": "Use backend/app/services/skill_taxonomy.py:is_canonical() to verify a skill ID is canonical.",
+    "prerequisite_check": "Use backend/app/services/prerequisite_graph.py:build_prerequisite_plan() to verify prerequisite eligibility.",
+    "duplicate_id_check": "Lesson IDs and question IDs must be unique across all content files. Duplicate IDs cause silent overwrites."
+  },
+  "skill_count_summary": {
+    "total_canonical_skills": 67,
+    "published_skills": 4,
+    "planned_skills": 63,
+    "domains": 22,
+    "by_domain": {
+      "coding": 12,
+      "dsa": 11,
+      "aptitude": 15,
+      "reasoning": 8,
+      "verbal": 1,
+      "pseudocode": 1,
+      "sql": 1,
+      "cs_fundamentals": 3,
+      "internet": 1,
+      "interview": 1,
+      "computational_thinking": 2,
+      "c": 1,
+      "cpp": 1,
+      "python": 1,
+      "java": 1,
+      "os": 1,
+      "networking": 1,
+      "architecture": 1,
+      "software_engineering": 1,
+      "communication": 1,
+      "technical_interview": 1,
+      "behavioral_interview": 1
+    }
+  },
+  "contact": {
+    "skill_contract_owner": "curriculum_manifest.py",
+    "question_store_owner": "backend/app/services/question_store.py",
+    "question_standard_owner": "backend/app/services/question_standard.py",
+    "trust_pipeline_owner": "backend/app/services/content_verification.py"
+  }
+}
