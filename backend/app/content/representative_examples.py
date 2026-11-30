@@ -704,8 +704,268 @@ EXAMPLE_C_MEMORY = LessonDefinition(
 
 
 # ════════════════════════════════════════════════════════════════════════
-# Registry of all examples
+# EXAMPLE 8 — C++ OOP: Classes & Objects
+# Skill: cpp.classes_objects (planned)
+# Intent: discover → construct → debug
+# Widget: decision_card → code_sandbox
+# Engine: programming_state_v1
 # ════════════════════════════════════════════════════════════════════════
+
+EXAMPLE_CPP_OOP = LessonDefinition(
+    id="example-cpp-oop",
+    title="Classes & Objects",
+    icon="🏗️",
+    order=1,
+    concept="class",
+    mental_model="A class is a blueprint; an object is an instance built from that blueprint.",
+    canonical_skill="cpp.classes_objects",
+    estimated_minutes=25,
+    diamonds=75,
+    mastery_evidence=[
+        "Can define a class with data members and member functions",
+        "Can instantiate objects and call methods",
+    ],
+    why_this_matters="OOP is fundamental to C++ programming and appears in technical interviews.",
+    builds_toward="C++ Programming — object-oriented design",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Classes & Objects",
+            content="A class is a blueprint for creating objects. An object is an instance of a class with its own state.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What is a class?",
+            options=[
+                {"id": "a", "text": "A blueprint for creating objects", "correct": True},
+                {"id": "b", "text": "An instance of an object", "correct": False},
+                {"id": "c", "text": "A built-in data type", "correct": False},
+            ],
+            answer="A blueprint for creating objects",
+            explanation="A class defines the structure and behavior that objects of that class will have.",
+        ),
+        LessonStep(
+            step_type="code_lab",
+            title="Implement a Class",
+            content="Implement a Rectangle class with width, height, and area() method.",
+            instructional_intent="construct",
+            widget_id="code_sandbox",
+            function_name="rectangle_area",
+            signature="class Rectangle:",
+            description="Create a Rectangle class with width, height attributes and area() method.",
+            test_cases=[{"input": [], "expected": 50}],
+            hidden_tests=3,
+            language="python",
+            starter="class Rectangle:\n    def __init__(self, width, height):\n        pass\n    \n    def area(self):\n        pass",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_method": "The area() method should return width * height.",
+                "wrong_attribute": "Store width and height as self.width and self.height.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 9 — Python References
+# Skill: python.object_references (planned)
+# Intent: discover → predict → debug
+# Widget: execution_stepper → decision_card
+# Engine: programming_state_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_PYTHON_REFERENCES = LessonDefinition(
+    id="example-python-references",
+    title="Object References",
+    icon="🔗",
+    order=1,
+    concept="reference",
+    mental_model="Python variables are names bound to objects, not boxes containing values.",
+    canonical_skill="python.object_references",
+    estimated_minutes=20,
+    diamonds=60,
+    mastery_evidence=[
+        "Can distinguish variable assignment from object mutation",
+        "Can predict reference behavior",
+    ],
+    why_this_matters="Understanding references is essential for writing correct Python code.",
+    builds_toward="Python Programming — object model",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Variables Are Names",
+            content="In Python, variables are names bound to objects. Multiple names can refer to the same object.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What happens when you assign a = b?",
+            options=[
+                {"id": "a", "text": "a becomes a copy of b", "correct": False},
+                {"id": "b", "text": "a and b refer to the same object", "correct": True},
+                {"id": "c", "text": "a and b are unrelated", "correct": False},
+            ],
+            answer="a and b refer to the same object",
+            explanation="Assignment in Python binds a name to an object. Multiple names can refer to the same object.",
+        ),
+        LessonStep(
+            step_type="predict_output",
+            title="Predict Reference Behavior",
+            content="What is the output of this code?",
+            instructional_intent="predict",
+            widget_id="execution_stepper",
+            simulation_engine_id="programming_state_v1",
+            simulation_parameters={
+                "program": [
+                    {"op": "assign", "variable": "a", "expression": {"kind": "literal", "value": [1, 2, 3]}},
+                    {"op": "assign", "variable": "b", "expression": {"kind": "variable", "name": "a"}},
+                    {"op": "array_assign", "array": "a", "index": {"kind": "literal", "value": 0}, "expression": {"kind": "literal", "value": 99}},
+                    {"op": "print", "expression": {"kind": "variable", "name": "b"}},
+                ]
+            },
+            question="What does print(b) output?",
+            options=[
+                {"id": "a", "text": "[1, 2, 3]", "correct": False},
+                {"id": "b", "text": "[99, 2, 3]", "correct": True},
+                {"id": "c", "text": "[99]", "correct": False},
+            ],
+            explanation="a and b refer to the same list object. Modifying a[0] affects b[0] too.",
+            misconception_feedback={
+                "wrong_copy": "Assignment doesn't copy the object — it creates another name for the same object.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 10 — SQL Normalization
+# Skill: sql.normalization (planned)
+# Intent: discover → construct
+# Widget: table_manipulation → decision_card
+# Engine: relational_table_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_SQL_NORMALIZATION = LessonDefinition(
+    id="example-sql-normalization",
+    title="Database Normalization",
+    icon="🗄️",
+    order=1,
+    concept="normalization",
+    mental_model="Normalization organizes data to reduce redundancy and improve integrity.",
+    canonical_skill="sql.normalization",
+    estimated_minutes=25,
+    diamonds=60,
+    mastery_evidence=[
+        "Can identify normalization issues",
+        "Can decompose tables to 3NF",
+    ],
+    why_this_matters="Database normalization is essential for database design interviews.",
+    builds_toward="SQL and DBMS — database design",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Normal Forms",
+            content="1NF: atomic values. 2NF: no partial dependencies. 3NF: no transitive dependencies.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What is 3NF?",
+            options=[
+                {"id": "a", "text": "No transitive dependencies", "correct": True},
+                {"id": "b", "text": "All values are atomic", "correct": False},
+                {"id": "c", "text": "No partial dependencies", "correct": False},
+            ],
+            answer="No transitive dependencies",
+            explanation="3NF requires 2NF plus no transitive dependencies on non-key attributes.",
+        ),
+        LessonStep(
+            step_type="code_lab",
+            title="Normalize a Table",
+            content="Given a denormalized orders table, normalize it to 3NF.",
+            instructional_intent="construct",
+            widget_id="code_sandbox",
+            function_name="normalize_orders",
+            signature="def normalize_orders(orders):",
+            description="Split the denormalized orders table into customers, products, and order_items tables.",
+            test_cases=[{"input": [], "expected": 3}],
+            hidden_tests=2,
+            language="python",
+            starter="def normalize_orders(orders):\n    # Split into customers, products, order_items\n    pass",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_normalization": "Ensure each table has a single primary key and no transitive dependencies.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 11 — OS Deadlocks
+# Skill: os.deadlocks (planned)
+# Intent: discover → predict → debug
+# Widget: decision_card → code_sandbox
+# Engine: constraint_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_OS_DEADLOCKS = LessonDefinition(
+    id="example-os-deadlocks",
+    title="Deadlock Detection",
+    icon="🔄",
+    order=1,
+    concept="deadlocks",
+    mental_model="A deadlock occurs when processes wait for resources held by each other, creating a cycle.",
+    canonical_skill="os.deadlocks",
+    estimated_minutes=25,
+    diamonds=75,
+    mastery_evidence=[
+        "Can identify deadlock conditions",
+        "Can detect deadlocks using resource allocation graphs",
+    ],
+    why_this_matters="Deadlocks are a fundamental OS concept tested in interviews.",
+    builds_toward="Operating Systems — concurrency",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Deadlock Conditions",
+            content="Four conditions for deadlock: mutual exclusion, hold and wait, no preemption, circular wait.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="Which condition is NOT required for deadlock?",
+            options=[
+                {"id": "a", "text": "Mutual exclusion", "correct": False},
+                {"id": "b", "text": "Resource preemption", "correct": True},
+                {"id": "c", "text": "Circular wait", "correct": False},
+            ],
+            answer="Resource preemption",
+            explanation="Deadlocks require that resources cannot be preempted (forcibly taken).",
+        ),
+        LessonStep(
+            step_type="code_lab",
+            title="Detect Deadlock",
+            content="Implement deadlock detection using a resource allocation graph.",
+            instructional_intent="construct",
+            widget_id="code_sandbox",
+            function_name="detect_deadlock",
+            signature="def detect_deadlock(processes, resources, allocation, request):",
+            description="Return True if a deadlock exists, False otherwise.",
+            test_cases=[{"input": [], "expected": True}],
+            hidden_tests=3,
+            language="python",
+            starter="def detect_deadlock(processes, resources, allocation, request):\n    # Implement deadlock detection\n    pass",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_detection": "A deadlock exists when there's a cycle in the resource allocation graph.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Registry of all examples
+# ═══════════════════════════════════════════════════════════════════════
 
 REPRESENTATIVE_EXAMPLES = [
     EXAMPLE_VARIABLE_STATE,
@@ -715,6 +975,10 @@ REPRESENTATIVE_EXAMPLES = [
     EXAMPLE_SQL,
     EXAMPLE_CONSTRAINT,
     EXAMPLE_C_MEMORY,
+    EXAMPLE_CPP_OOP,
+    EXAMPLE_PYTHON_REFERENCES,
+    EXAMPLE_SQL_NORMALIZATION,
+    EXAMPLE_OS_DEADLOCKS,
 ]
 
 EXAMPLE_BY_ID = {lesson.id: lesson for lesson in REPRESENTATIVE_EXAMPLES}
@@ -727,4 +991,8 @@ EXAMPLE_SKILL_MAP = {
     "example-sql-query": "sql.inner_join",
     "example-constraint-arrangement": "reasoning.constraint_satisfaction",
     "example-c-memory": "c.pointers",
+    "example-cpp-oop": "cpp.classes_objects",
+    "example-python-references": "python.object_references",
+    "example-sql-normalization": "sql.normalization",
+    "example-os-deadlocks": "os.deadlocks",
 }
