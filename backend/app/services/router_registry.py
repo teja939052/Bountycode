@@ -253,6 +253,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
 
     # Runtime
     RouteEntry("app.routes.runtime", "router", "/api/v1/runtime", ["local-runtime"], True),
+    RouteEntry("app.routes.lesson_runtime", "router", "/api/v1/lesson-runtime", ["lesson-runtime"], True),
 
     # SDE diagnostic
     RouteEntry("app.routes.sde_diagnostic", "router", "/api/v1/sde", ["sde-diagnostic"], True),

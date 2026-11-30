@@ -1,0 +1,250 @@
+"""Lesson runtime routes — exposes the universal interactive learning runtime to the frontend.
+
+Endpoints:
+  POST  /api/v1/lesson-runtime/session          — start a durable lesson session
+  POST  /api/v1/lesson-runtime/{session_id}/interact   — submit a student interaction
+  GET   /api/v1/lesson-runtime/{session_id}/view/{step_id}   — get simulation public view
+  GET   /api/v1/lesson-runtime/content/{slug}   — get lesson content by slug
+"""
+
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
+from pydantic import BaseModel, Field
+from typing import Any, Dict, Optional
+from uuid import UUID
+
+from app.middleware.auth import get_current_user
+from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
+from app.content.representative_examples import EXAMPLE_BY_ID
+
+# Convert representative examples to dicts for JSON serialization
+LESSON_CONTENT_CACHE: Dict[str, Dict[str, Any]] = {}
+for _lesson_id, _lesson in EXAMPLE_BY_ID.items():
+    try:
+        LESSON_CONTENT_CACHE[_lesson_id] = _lesson.model_dump()
+    except Exception:
+        pass
+
+router = APIRouter(prefix="/api/v1/lesson-runtime", tags=["lesson-runtime"])
+
+
+class StartSessionRequest(BaseModel):
+    lesson_id: str = Field(..., min_length=1)
+
+
+class StartSessionResponse(BaseModel):
+    session_id: str
+    lesson_id: str
+    student_id: str
+    version: str
+
+
+class InteractRequest(BaseModel):
+    action: str = Field(..., min_length=1)
+    submission_id: Optional[str] = None
+    seed: Optional[int] = None
+    # Simulation exploration actions
+    pointer: Optional[str] = None
+    position: Optional[int] = None
+    index1: Optional[int] = None
+    index2: Optional[int] = None
+    variable: Optional[str] = None
+    value: Any = None
+    entity: Optional[str] = None
+    percentage: Optional[float] = None
+    ratio: Optional[float] = None
+    rate: Optional[float] = None
+    time: Optional[float] = None
+    # Simulation submission actions
+    predicted_variables: Optional[Dict[str, Any]] = None
+    predicted_array: Optional[list] = None
+    predicted_value: Any = None
+    submitted_result: Any = None
+    submitted_assignment: Optional[Dict[str, Any]] = None
+    # Choice/code steps
+    selected_index: Optional[int] = None
+    selected_option_id: Optional[str] = None
+    code: Optional[str] = None
+
+
+class InteractResponse(BaseModel):
+    correct: Optional[bool] = None
+    score: float
+    max_score: float
+    feedback: str
+    next_state: str
+    misconception_id: Optional[str] = None
+    hint: Optional[str] = None
+    private_data: Dict[str, Any] = Field(default_factory=dict)
+
+
+class ViewResponse(BaseModel):
+    view: Dict[str, Any]
+
+
+@router.post("/session", response_model=StartSessionResponse)
+async def start_session(
+    req: StartSessionRequest,
+    user=Depends(get_current_user),
+):
+    """Start a durable lesson session for the authenticated student."""
+    student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
+    session = LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    return StartSessionResponse(
+        session_id=session.session_id,
+        lesson_id=session.lesson_id,
+        student_id=session.student_id,
+        version=session.version,
+    )
+
+
+@router.post("/{session_id}/interact", response_model=InteractResponse)
+async def interact(
+    session_id: str = Path(..., min_length=1),
+    req: InteractRequest = ...,
+    user=Depends(get_current_user),
+):
+    """Submit a student interaction. Server-authoritative evaluation."""
+    student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
+
+    # Build action_payload from the request, excluding None values
+    action_payload: Dict[str, Any] = {}
+    if req.submission_id:
+        action_payload["submission_id"] = req.submission_id
+    if req.seed is not None:
+        action_payload["seed"] = req.seed
+    if req.pointer is not None:
+        action_payload["pointer"] = req.pointer
+    if req.position is not None:
+        action_payload["position"] = req.position
+    if req.index1 is not None:
+        action_payload["index1"] = req.index1
+    if req.index2 is not None:
+        action_payload["index2"] = req.index2
+    if req.variable is not None:
+        action_payload["variable"] = req.variable
+    if req.value is not None:
+        action_payload["value"] = req.value
+    if req.entity is not None:
+        action_payload["entity"] = req.entity
+    if req.percentage is not None:
+        action_payload["percentage"] = req.percentage
+    if req.ratio is not None:
+        action_payload["ratio"] = req.ratio
+    if req.rate is not None:
+        action_payload["rate"] = req.rate
+    if req.time is not None:
+        action_payload["time"] = req.time
+    if req.predicted_variables is not None:
+        action_payload["predicted_variables"] = req.predicted_variables
+    if req.predicted_array is not None:
+        action_payload["predicted_array"] = req.predicted_array
+    if req.predicted_value is not None:
+        action_payload["predicted_value"] = req.predicted_value
+    if req.submitted_result is not None:
+        action_payload["submitted_result"] = req.submitted_result
+    if req.submitted_assignment is not None:
+        action_payload["submitted_assignment"] = req.submitted_assignment
+    if req.selected_index is not None:
+        action_payload["selected_index"] = req.selected_index
+    if req.selected_option_id is not None:
+        action_payload["selected_option_id"] = req.selected_option_id
+    if req.code is not None:
+        action_payload["code"] = req.code
+
+    result, error = LESSON_RUNTIME.submit_interaction(
+        session_id=session_id,
+        student_id=student_id,
+        action=req.action,
+        action_payload=action_payload,
+    )
+
+    if error:
+        if error == "session_ownership_mismatch":
+            raise HTTPException(status_code=403, detail="Session ownership mismatch")
+        if error == "lesson_quarantined":
+            raise HTTPException(status_code=403, detail="Lesson is quarantined")
+        if error == "lesson_not_found":
+            raise HTTPException(status_code=404, detail="Lesson not found")
+        if error == "no_more_steps":
+            raise HTTPException(status_code=400, detail="No more steps")
+        if error == "max_retries_exceeded":
+            raise HTTPException(status_code=400, detail="Max retries exceeded")
+        if error == "session_not_found":
+            raise HTTPException(status_code=404, detail="Session not found")
+        if error == "lesson_completed":
+            raise HTTPException(status_code=400, detail="Lesson completed")
+        raise HTTPException(status_code=400, detail=error)
+
+    return InteractResponse(
+        correct=result.correct,
+        score=result.score,
+        max_score=result.max_score,
+        feedback=result.feedback,
+        next_state=result.next_state.value,
+        misconception_id=result.misconception_id,
+        hint=result.hint,
+        private_data=result.private_data,
+    )
+
+
+@router.get("/{session_id}/view/{step_id:path}", response_model=ViewResponse)
+async def get_simulation_view(
+    session_id: str = Path(..., min_length=1),
+    step_id: str = Path(..., min_length=1),
+    user=Depends(get_current_user),
+):
+    """Get the public view of simulation state for a step. Never leaks private data."""
+    student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
+
+    view, error = LESSON_RUNTIME.get_simulation_public_view(
+        session_id=session_id,
+        student_id=student_id,
+        step_id=step_id,
+    )
+
+    if error:
+        if error == "session_ownership_mismatch":
+            raise HTTPException(status_code=403, detail="Session ownership mismatch")
+        if error == "session_not_found":
+            raise HTTPException(status_code=404, detail="Session not found")
+        if error == "lesson_not_found":
+            raise HTTPException(status_code=404, detail="Lesson not found")
+        if error == "invalid_step_id":
+            raise HTTPException(status_code=400, detail="Invalid step ID")
+        if error == "step_not_found":
+            raise HTTPException(status_code=404, detail="Step not found")
+        if error == "no_simulation_state":
+            raise HTTPException(status_code=400, detail="No simulation state")
+        if error == "no_simulation_engine":
+            raise HTTPException(status_code=400, detail="No simulation engine")
+        if error == "engine_not_available":
+            raise HTTPException(status_code=404, detail="Engine not available")
+        raise HTTPException(status_code=400, detail=error)
+
+    return ViewResponse(view=view)
+
+
+@router.get("/content/{slug}")
+async def get_lesson_content(slug: str = Path(..., min_length=1)):
+    """Get lesson content by slug for frontend rendering."""
+    lesson = LESSON_CONTENT_CACHE.get(slug)
+    if lesson is None:
+        raise HTTPException(status_code=404, detail=f"Lesson not found: {slug}")
+    return lesson
+
+
+@router.get("/content")
+async def list_lesson_content():
+    """List all available lesson content slugs."""
+    return {
+        "lessons": [
+            {
+                "id": lid,
+                "title": ldict.get("title", lid),
+                "concept": ldict.get("concept", ""),
+                "canonical_skill": ldict.get("canonical_skill", ""),
+                "estimated_minutes": ldict.get("estimated_minutes", 15),
+            }
+            for lid, ldict in LESSON_CONTENT_CACHE.items()
+        ]
+    }

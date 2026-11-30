@@ -1,0 +1,162 @@
+import { useState, useCallback, useEffect } from "react";
+import { CheckCircle, XCircle, RefreshCw } from "lucide-react";
+import { Button } from "@/components/design-system/Button";
+import { Card } from "@/components/design-system/Card";
+import api from "@/services/api";
+
+interface Option {
+  id: string;
+  text: string;
+}
+
+interface DecisionCardProps {
+  skillId?: string;
+  question: string;
+  options: Option[];
+  correctIndex: number;
+  explanation: string;
+  misconceptionFeedback?: Record<string, string>;
+  onComplete?: (correct: boolean) => void;
+}
+
+export default function DecisionCard({
+  skillId = "coding.variables",
+  question,
+  options,
+  correctIndex,
+  explanation,
+  misconceptionFeedback,
+  onComplete,
+}: DecisionCardProps) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [answered, setAnswered] = useState(false);
+  const [correct, setCorrect] = useState<boolean | null>(null);
+  const [feedback, setFeedback] = useState("");
+  const [sessionId, setSessionId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const init = async () => {
+      try {
+        const started = await api.lessonRuntime.startSession(skillId);
+        setSessionId(started.session_id);
+      } catch {
+        // Local fallback
+      }
+    };
+    init();
+  }, [skillId]);
+
+  const handleSelect = useCallback(
+    async (idx: number) => {
+      if (answered) return;
+      setSelected(idx);
+      const isCorrect = idx === correctIndex;
+      setCorrect(isCorrect);
+      setAnswered(true);
+
+      if (isCorrect) {
+        setFeedback(explanation);
+        onComplete?.(true);
+      } else {
+        const miscKey = "option_" + idx;
+        const miscFeedback = misconceptionFeedback?.[miscKey];
+        setFeedback(miscFeedback || explanation);
+        onComplete?.(false);
+      }
+
+      if (sessionId) {
+        try {
+          await api.lessonRuntime.submitInteraction(
+            sessionId,
+            "student",
+            "submit_answer",
+            {
+              submission_id: "dc_" + Date.now(),
+              selected_index: idx,
+            }
+          );
+        } catch {
+          // fail-open
+        }
+      }
+    },
+    [skillId, sessionId, correctIndex, explanation, misconceptionFeedback, onComplete]
+  );
+
+  const handleReset = useCallback((): void => {
+    setSelected(null);
+    setAnswered(false);
+    setCorrect(null);
+    setFeedback("");
+  }, []);
+
+  const getBtnStyle = (idx: number): string => {
+    const isCorrect = idx === correctIndex;
+    const isSelected = idx === selected;
+    if (answered) {
+      if (isCorrect) return "border-emerald-400 bg-emerald-500/10";
+      if (isSelected && !isCorrect) return "border-rose-400 bg-rose-500/10";
+      return "border-border opacity-50";
+    }
+    return "border-border hover:border-primary/50 hover:bg-primary/5";
+  };
+
+  const fbStyle = correct
+    ? "p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20"
+    : "p-3 rounded-lg bg-rose-500/10 border border-rose-400/20";
+  const fbTxtStyle = correct
+    ? "text-xs font-bold text-emerald-600 flex items-center gap-1"
+    : "text-xs font-bold text-rose-600 flex items-center gap-1";
+
+  return (
+    <Card tone="default" interactive={false} className="max-w-lg mx-auto">
+      <div className="px-6 py-4 border-b border-border bg-surface-elevated">
+        <h3 className="font-bold text-text-primary text-sm">Decision Challenge</h3>
+      </div>
+
+      <div className="p-6">
+        <div className="mb-6">
+          <p className="text-sm text-text-secondary mb-4">{question}</p>
+          <div className="space-y-2">
+            {options.map((opt, idx) => {
+              const style = getBtnStyle(idx);
+              return (
+                <button
+                  key={opt.id}
+                  onClick={() => handleSelect(idx)}
+                  disabled={answered}
+                  className={"w-full text-left px-4 py-3 rounded-xl border text-sm transition-all " + style}
+                >
+                  <span className="font-medium text-text-primary">{opt.text}</span>
+                  {answered && idx === correctIndex && <CheckCircle size={14} className="inline ml-2 text-emerald-600" />}
+                  {answered && idx === selected && !isCorrectAt(idx, correctIndex) && <XCircle size={14} className="inline ml-2 text-rose-600" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {answered && (
+          <div className={fbStyle}>
+            <span className={fbTxtStyle}>
+              {correct ? <CheckCircle size={12} /> : <XCircle size={12} />}
+              {feedback}
+            </span>
+          </div>
+        )}
+
+        <div className="flex justify-end mt-4">
+          {!answered && (
+            <Button variant="ghost" size="sm" onClick={handleReset}>
+              <RefreshCw size={14} /> Reset
+            </Button>
+          )}
+        </div>
+      </div>
+    </Card>
+  );
+
+  function isCorrectAt(idx: number, cIdx: number): boolean {
+    return idx === cIdx;
+  }
+}

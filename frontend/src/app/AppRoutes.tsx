@@ -50,6 +50,7 @@ import {
   Practice,
   Concepts,
   LessonPlayer,
+  LessonLab,
   Terms,
   Privacy,
   FreeTrial,
@@ -171,6 +172,7 @@ export function AnimatedRoutes() {
         {/* Lesson routes */}
         <Route path="/lesson/:slug" element={<LessonPlayer />} />
         <Route path="/learn/lesson/:slug" element={<LessonPlayer />} />
+        <Route path="/lab/:slug" element={<LessonLab />} />
         <Route path="/levels" element={<Navigate to="/skills" replace />} />
         <Route path="/role-select" element={<Navigate to="/target" replace />} />
 

@@ -1,0 +1,256 @@
+import { useState, useEffect } from "react";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Flame, ArrowRight, Clock, Briefcase, BarChart3,
+  GraduationCap, RefreshCw, Play, CheckCircle2,
+  Rocket, Brain, ShieldCheck, Target, Calendar, BookOpen,
+  TrendingUp, Activity, Shield, Clock as ClockIcon,
+  Target as TargetIcon
+} from "lucide-react";
+import { Button } from "@/components/design-system/Button";
+import { Card, SectionHeader } from "@/components/design-system/Card";
+import { ReadinessRing, MasteryBar } from "@/components/design-system/Progress";
+import api from "@/services/api";
+
+type PlanTask = {
+  type?: string; kind?: string; title?: string; description?: string;
+  reason?: string; estimated_minutes?: number; question_id?: string;
+  to?: string; label?: string; minutes?: number;
+  mission_id?: string;
+};
+
+function taskHref(t: PlanTask): string {
+  if (t.to) return t.to;
+  if (t.question_id) return `/lesson/${t.question_id}`;
+  if (t.type === "practice" || t.kind === "question") return "/practice";
+  if (t.type === "repair") return `/repair/${t.mission_id || ""}`;
+  if (t.type === "retest") return `/retest/${t.mission_id || ""}`;
+  if (t.type === "lesson" || t.type === "lesson_complete") return `/lesson/${t.question_id || ""}`;
+  return "/academy";
+}
+function taskLabel(t: PlanTask) {
+  return t.title || t.label || "Learning task";
+}
+function taskReason(t: PlanTask) {
+  if (t.reason) return t.reason;
+  if (t.description) return t.description;
+  if (t.type === "practice") return "This skill needs more evidence.";
+  if (t.type === "review") return "Due for spaced repetition.";
+  if (t.type === "repair") return "Repair mission — fix the gap before retesting.";
+  if (t.type === "retest") return "Retest to confirm mastery.";
+  return "Part of today's personalized plan.";
+}
+function taskMinutes(t: PlanTask) {
+  return Number(t.estimated_minutes ?? t.minutes ?? 12) || 12;
+}
+
+export default function Today() {
+  const navigate = useNavigate();
+  const [readiness, setReadiness] = useState(28);
+  const [daysLeft, setDaysLeft] = useState(42);
+  const [dailyGoal, setDailyGoal] = useState(60);
+  const [plan, setPlan] = useState<PlanTask[]>([]);
+  const [skills, setSkills] = useState<Record<string, { score: number; mastery_label?: string }>>({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      api.journey.getToday().catch(() => null),
+      api.adaptive.getSkillAssessment().catch(() => null),
+    ])
+      .then(([todayRaw, skillsRaw]: [any, any]) => {
+        if (cancelled) return;
+        const p = (todayRaw as any)?.data ?? todayRaw ?? {};
+        const tasks: PlanTask[] = [];
+        const cm = p.company_mission || p.company_focus;
+        if (cm) tasks.push({ ...cm, type: cm.type || "company_mission", title: cm.title || cm.label || "Company preparation" });
+        const next = p.next || p.next_mission;
+        if (next) tasks.push({ ...next, type: next.type || "lesson", title: next.title || next.label || "Next lesson" });
+        (p.tasks || p.missions || []).forEach((t: any) => tasks.push(t));
+        setPlan(tasks);
+
+        const sp = (skillsRaw as any)?.data ?? skillsRaw ?? {};
+        const s = (sp.skills ?? sp.assessment?.skills ?? {}) as Record<string, { score: number; mastery_label?: string }>;
+        setSkills(s);
+
+        // Compute readiness from skill scores
+        const scores = Object.values(s).map((sk) => sk.score);
+        setReadiness(scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 28);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+
+    return () => { cancelled = true; };
+  }, []);
+
+  const nextTask = plan[0];
+
+  return (
+    <div className="min-h-screen bg-canvas">
+      <AnimatePresence>
+        {loading ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="flex flex-col items-center justify-center min-h-screen"
+          >
+            <div className="w-12 h-12 rounded-full border-4 border-primary border-t-transparent rounded-full animate-spin mb-4" />
+            <p className="text-sm text-text-muted">Loading your journey…</p>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            {/* Header */}
+            <div className="px-6 py-4 border-b border-border bg-canvas/95 backdrop-blur sticky top-0 z-20">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-text text-xs font-bold">
+                    B
+                  </div>
+                  <div>
+                    <h1 className="font-bold text-text-primary text-sm">BountyCode</h1>
+                    <p className="text-xs text-text-muted">Your personalized journey</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <Button variant="ghost" size="sm" onClick={() => navigate("/profile")}>
+                    <Shield size={16} className="mr-2" /> Profile
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <div className="px-6 py-8">
+              {/* Readiness header card */}
+              <Card tone="bounty" interactive={false} className="mb-6">
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-6">
+                    <div>
+                      <h2 className="font-bold text-text-primary text-lg">Ready for today's adventure?</h2>
+                      <p className="text-xs text-text-muted">Target: TCS Ninja · Python track</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-text-primary">{daysLeft}</div>
+                      <p className="text-xs text-text-muted">Days left</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-6">
+                    <div className="flex-1">
+                      <ReadinessRing value={readiness} size={112} label="readiness" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="mb-3">
+                        <p className="text-xs font-bold text-text-muted uppercase tracking-wider">Daily goal</p>
+                        <div className="text-lg font-bold text-text-primary">{dailyGoal}m</div>
+                      </div>
+                      <div className="h-2 bg-surface rounded-full overflow-hidden">
+                        <div className={`h-full bg-primary transition-all duration-700 ease-out`} style={{ width: `${Math.min(readiness, 100)}%` }} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex items-center gap-4">
+                    <div className="flex items-center gap-2 text-xs text-text-muted">
+                      <Activity size={14} className="text-primary" />
+                      <span>{Object.keys(skills).length} skills assessed</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-text-muted">
+                      <TargetIcon size={14} className="text-primary" />
+                      <span>Personalized roadmap active</span>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Next recommended mission */}
+              <SectionHeader eyebrow="Next Recommended Mission" title={nextTask ? taskLabel(nextTask) : "No tasks scheduled"} />
+              <Card interactive={false} tone={nextTask?.type === "company_mission" ? "boss" : "default"} className="mb-6">
+                <div className="p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex-1">
+                      <h3 className="font-bold text-text-primary text-base mb-1">{nextTask ? taskLabel(nextTask) : "Catch up on review"}</h3>
+                      <p className="text-xs text-text-muted">{nextTask ? taskReason(nextTask) : "All caught up — explore the academy or take a practice challenge."}</p>
+                      <div className="mt-3 flex items-center gap-2 text-xs text-text-muted">
+                        <ClockIcon size={14} />
+                        <span>{nextTask ? taskMinutes(nextTask) : 0} min</span>
+                      </div>
+                    </div>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => {
+                        if (nextTask?.to) navigate(nextTask.to);
+                        else navigate("/academy");
+                      }}
+                    >
+                      <Play size={14} className="mr-2" /> Continue
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Today's missions */}
+              <SectionHeader eyebrow="Today's Missions" title="Learning plan" />
+              <div className="grid gap-4 mb-8">
+                {plan.map((task, i) => (
+                  <Card key={i} interactive={true} tone={task.type === "company_mission" ? "boss" : task.type === "repair" ? "coral" : "default"} onClick={() => {
+                    if (task.to) navigate(task.to);
+                    else if (task.question_id) navigate(`/lesson/${task.question_id}`);
+                    else navigate("/academy");
+                  }}>
+                    <div className="p-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] font-bold tracking-wider uppercase">
+                          {task.type?.replace(/_/g, " ").toUpperCase() || "LESSON"}
+                        </span>
+                        <span className="text-xs text-text-muted">{taskMinutes(task)} min</span>
+                      </div>
+                      <h4 className="font-bold text-text-primary text-sm mb-1">{taskLabel(task)}</h4>
+                      <p className="text-xs text-text-muted mb-3">{taskReason(task)}</p>
+                      <div className="flex items-center gap-2">
+                        <ArrowRight size={14} className="text-primary" />
+                        <span className="text-xs font-medium text-text-primary">Start mission</span>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+                {plan.length === 0 && (
+                  <Card interactive={false} className="text-center py-8">
+                    <p className="text-xs text-text-muted">No missions scheduled for today.</p>
+                    <Button variant="outline" size="sm" onClick={() => navigate("/academy")}>
+                      Browse academy
+                    </Button>
+                  </Card>
+                )}
+              </div>
+
+              {/* Skill progress */}
+              <SectionHeader eyebrow="Skill Progress" title="Your strengths" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                {Object.entries(skills).slice(0, 6).map(([skillId, info]) => (
+                  <Card key={skillId} interactive={false} tone="default" className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-xs font-bold text-text-muted">{skillId.replace(/_/g, " ").replace(/\b\w/g, l => l.toUpperCase())}</p>
+                        <MasteryBar value={info.score || 0} label={info.mastery_label} size="sm" />
+                      </div>
+                      <div className="text-right">
+                        <span className="text-xs font-bold text-text-primary">{info.score || 0}%</span>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

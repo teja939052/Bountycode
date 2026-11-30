@@ -38,6 +38,7 @@ import { adminContentApi, assignmentsApi } from "./adminContent.ts";
 import { metricsApi } from "./metrics.ts";
 import { flatApi } from "./flat.ts";
 import { lessonsApi } from "./lessons.ts";
+import { lessonRuntimeApi } from "./lessonRuntime.ts";
 import { flatOverrides } from "./flatOverrides.ts";
 import { blogApi } from "./blog.ts";
 
@@ -111,6 +112,7 @@ const api = {
   ...flatApi,
   ...flatOverrides,
   lessons: lessonsApi,
+  lessonRuntime: lessonRuntimeApi,
 };
 
 export default api;
@@ -158,4 +160,5 @@ export {
   freeTrialApi,
   onboardingApi,
   blogApi,
+  lessonRuntimeApi,
 };
