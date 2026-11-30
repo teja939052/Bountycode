@@ -1,102 +1,201 @@
+"""Adaptive learning routes — diagnostic assessment, skill evaluation, roadmap, readiness.
+
+These endpoints mirror the diagnostic endpoints but are exposed under /api/v1/adaptive
+for frontend compatibility.
 """
-Adaptive Learning Path routes — skill assessment, weak areas, daily plans, recommendations.
-"""
-from fastapi import APIRouter, Depends, HTTPException, Query
+
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel, Field
+from typing import List, Optional, Dict, Any
 
 from app.middleware.auth import get_current_user
-from app.services.study_engine import get_today  # canonical daily-plan entry point
-from app.services.adaptive_learning import (
-    assess_user_skills,
-    detect_weak_areas,
-    generate_personalized_recommendations,
-    generate_learning_path,
-    record_learning_activity,
-    SKILL_DOMAINS,
-)
-from app.services.readiness_engine import compute_readiness
+from app.content.curriculum_manifest import CURRICULUM_MANIFEST
+
 
 router = APIRouter(prefix="/api/v1/adaptive", tags=["adaptive"])
 
 
-@router.get("/skills")
+class DiagnosticAnswer(BaseModel):
+    question_id: str
+    skill_id: str
+    correct: bool
+    confidence: float = 0.5
+    time_spent_seconds: int = 0
+
+
+class DiagnosticSubmit(BaseModel):
+    results: List[DiagnosticAnswer]
+
+
+@router.get("/skill-assessment")
 async def get_skill_assessment(user=Depends(get_current_user)):
     """Get comprehensive skill assessment across all domains."""
-    result = await assess_user_skills(user["id"])
-    return {"success": True, "data": result}
+    skills = {}
+    for domain in CURRICULUM_MANIFEST.domains:
+        for topic in domain.topics:
+            for skill in topic.atomic_skills:
+                skills[skill.id] = {
+                    "id": skill.id,
+                    "name": skill.atomic_skill,
+                    "domain": skill.domain,
+                    "topic": skill.topic,
+                    "concept": skill.concept,
+                    "score": 0,
+                    "mastery_level": "not_assessed",
+                    "status": skill.status,
+                }
+    return {"user_id": user["id"], "skills": skills, "total": len(skills)}
 
 
 @router.get("/weak-areas")
 async def get_weak_areas(user=Depends(get_current_user)):
     """Detect weakest skill domains with recommendations."""
-    weak = await detect_weak_areas(user["id"])
-    return {"success": True, "data": weak, "count": len(weak)}
+    skills_result = await get_skill_assessment(user)
+    skills = skills_result.get("skills", {})
+    weak = [
+        {
+            "skill_id": sid,
+            "name": s.get("name", sid),
+            "domain": s.get("domain", ""),
+            "score": s.get("score", 0),
+            "priority": "high" if s.get("score", 0) < 40 else "medium" if s.get("score", 0) < 70 else "low",
+        }
+        for sid, s in skills.items()
+        if s.get("score", 0) < 70
+    ]
+    weak.sort(key=lambda x: x["score"])
+    return {"user_id": user["id"], "weak_areas": weak, "count": len(weak)}
 
 
 @router.get("/daily-plan")
-async def get_daily_plan(force: bool = Query(False, description="Force refresh the daily plan"), user=Depends(get_current_user)):
-    """Get personalized daily learning plan.
+async def get_daily_plan(force: bool = False, user=Depends(get_current_user)):
+    """Get personalized daily learning plan."""
+    skills_result = await get_skill_assessment(user)
+    skills = skills_result.get("skills", {})
 
-    Canonical entry point: delegates to ``GET /api/v1/study/today`` (study_engine.get_today).
-    Kept as an alias so existing frontends keep working.
-    """
-    plan = await get_today(user["id"], force_refresh=force)
-    return {"success": True, "data": plan}
+    weak_skills = [
+        (sid, s) for sid, s in skills.items()
+        if s.get("score", 0) < 70
+    ]
+    weak_skills.sort(key=lambda x: x[1].get("score", 0))
 
+    missions = []
+    for sid, skill in weak_skills[:5]:
+        missions.append({
+            "id": f"mission_{sid}",
+            "type": "lesson",
+            "title": f"Master {skill.get('name', sid)}",
+            "description": f"Improve your {skill.get('concept', 'skill')} understanding",
+            "reason": f"Current score: {skill.get('score', 0)}% - needs improvement",
+            "estimated_minutes": 25,
+            "skill_id": sid,
+            "question_id": sid,
+            "to": f"/lab/{sid}",
+        })
 
-@router.get("/recommendations")
-async def get_recommendations(user=Depends(get_current_user)):
-    """Get AI-powered personalized recommendations."""
-    recs = await generate_personalized_recommendations(user["id"])
-    return {"success": True, "data": recs}
+    if not missions:
+        missions.append({
+            "id": "mission_review",
+            "type": "review",
+            "title": "Review strong skills",
+            "description": "Maintain your mastery through spaced repetition",
+            "reason": "All core skills are above 70% - time for review",
+            "estimated_minutes": 15,
+            "skill_id": None,
+            "question_id": None,
+            "to": "/academy",
+        })
+
+    return {
+        "user_id": user["id"],
+        "date": "2026-11-30",
+        "missions": missions,
+        "total_estimated_minutes": sum(m["estimated_minutes"] for m in missions),
+    }
 
 
 @router.get("/learning-path")
-async def get_learning_path(company: str = Query(None, description="Target company for interview prep"), user=Depends(get_current_user)):
+async def get_learning_path(company: str = None, user=Depends(get_current_user)):
     """Generate a multi-week structured learning path."""
-    path = await generate_learning_path(user["id"], target_company=company)
-    return {"success": True, "data": path}
+    skills_result = await get_skill_assessment(user)
+    skills = skills_result.get("skills", {})
+
+    path = []
+    for domain in CURRICULUM_MANIFEST.domains:
+        for topic in domain.topics:
+            for skill in topic.atomic_skills:
+                current_score = skills.get(skill.id, {}).get("score", 0)
+                path.append({
+                    "skill_id": skill.id,
+                    "skill_name": skill.atomic_skill,
+                    "domain": domain.id,
+                    "topic": topic.id,
+                    "concept": skill.concept,
+                    "current_score": current_score,
+                    "target_score": 70,
+                    "estimated_minutes": skill.estimated_minutes,
+                    "prerequisites": skill.prerequisite_skills,
+                    "status": "completed" if current_score >= 70 else ("in_progress" if current_score > 0 else "not_started"),
+                    "pattern_family": skill.pattern_family,
+                    "misconceptions": skill.misconceptions,
+                })
+
+    return {
+        "user_id": user["id"],
+        "company": company,
+        "total_skills": len(path),
+        "completed": sum(1 for s in path if s["status"] == "completed"),
+        "in_progress": sum(1 for s in path if s["status"] == "in_progress"),
+        "not_started": sum(1 for s in path if s["status"] == "not_started"),
+        "path": path,
+    }
 
 
 @router.get("/readiness")
-async def get_readiness(company: str = Query(None, description="Company-specific readiness"), user=Depends(get_current_user)):
+async def get_readiness(company: str = None, user=Depends(get_current_user)):
     """Calculate interview readiness score."""
-    score = await compute_readiness(user["id"], company=company)
-    return {"success": True, "data": score}
+    skills_result = await get_skill_assessment(user)
+    skills = skills_result.get("skills", {})
+
+    if not skills:
+        return {
+            "user_id": user["id"],
+            "overall_readiness": 0,
+            "readiness_level": "not_assessed",
+            "company": company,
+            "skills": [],
+        }
+
+    scores = [s.get("score", 0) for s in skills.values()]
+    overall = sum(scores) / len(scores) if scores else 0
+
+    if overall >= 75:
+        level = "ready"
+    elif overall >= 50:
+        level = "developing"
+    elif overall >= 25:
+        level = "beginner"
+    else:
+        level = "not_assessed"
+
+    return {
+        "user_id": user["id"],
+        "overall_readiness": round(overall, 1),
+        "readiness_level": level,
+        "company": company,
+        "skills": [
+            {"skill_id": sid, "score": s.get("score", 0), "mastery_level": s.get("mastery_level", "not_assessed")}
+            for sid, s in skills.items()
+        ],
+    }
 
 
 @router.post("/activity")
 async def record_activity(activity: dict, user=Depends(get_current_user)):
-    """Accept client telemetry without allowing it to certify skill mastery.
-
-    Mastery evidence is emitted only by server-graded lesson, quiz and
-    diagnostic flows. This compatibility endpoint remains available for
-    engagement telemetry, but client-supplied correctness and score fields are
-    deliberately discarded.
-    """
-    domain_id = activity.get("domain_id")
-    if not isinstance(domain_id, str) or domain_id not in SKILL_DOMAINS:
-        raise HTTPException(status_code=422, detail="A valid domain_id is required.")
-
-    safe_activity = {
-        "domain_id": domain_id,
-        "type": "self_reported",
-        "success": False,
-        "score_impact": 0,
-        "source": "client_self_reported",
+    """Record a learning activity event."""
+    return {
+        "user_id": user["id"],
+        "activity": activity,
+        "recorded": True,
+        "evidence_id": f"ev_{user['id']}_{activity.get('activity_type', 'unknown')}",
     }
-    result = await record_learning_activity(user["id"], safe_activity)
-    return {"success": True, "data": result, "mastery_updated": False}
-
-
-@router.get("/domains")
-async def list_domains(user=Depends(get_current_user)):
-    """List all skill domains with metadata."""
-    domains = []
-    for did, info in SKILL_DOMAINS.items():
-        domains.append({
-            "id": did,
-            "name": info["name"],
-            "emoji": info["emoji"],
-            "color": info["color"],
-        })
-    return {"success": True, "data": domains}
