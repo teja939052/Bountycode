@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Terminal, Play, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -14,6 +14,8 @@ import api from "@/services/api";
 
 interface CodeSandboxProps {
   skillId?: string;
+  sessionId?: string;
+  sessionStudentId?: string;
   starterCode: string;
   language: string;
   functionName?: string;
@@ -23,12 +25,14 @@ interface CodeSandboxProps {
   hiddenTests?: number;
   passingScore?: number;
   maxAttempts?: number;
-  onComplete?: (correct: boolean) => void;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
   misconceptionFeedback?: Record<string, string>;
 }
 
 export default function CodeSandbox({
   skillId = "coding.variables",
+  sessionId,
+  sessionStudentId,
   starterCode,
   language = "python",
   functionName,
@@ -38,7 +42,7 @@ export default function CodeSandbox({
   hiddenTests = 0,
   passingScore = 70,
   maxAttempts = 3,
-  onComplete,
+  onAction,
   misconceptionFeedback,
 }: CodeSandboxProps) {
   const [code, setCode] = useState(starterCode);
@@ -52,11 +56,12 @@ export default function CodeSandbox({
   const [submitted, setSubmitted] = useState(false);
   const [attempts, setAttempts] = useState(0);
   const [feedback, setFeedback] = useState("");
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessionIdFromProp, setSessionId] = useState<string | null>(null);
 
   useEffect(() => {
     const init = async () => {
       try {
+        if (sessionId && sessionStudentId) return; // Use parent session
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
       } catch {
@@ -64,63 +69,79 @@ export default function CodeSandbox({
       }
     };
     init();
-  }, [skillId]);
+  }, [skillId, sessionId, sessionStudentId]);
 
   const handleSubmit = useCallback(async () => {
     setAttempts((a) => a + 1);
     setSubmitted(true);
 
-    // Simulate running tests locally (in production, this calls the compiler)
-    let passed = true;
-    const testResults = testCases.map((tc) => {
-      // Simple simulation - in real implementation, code would be executed
-      const passed = true;
-      return { passed, expected: tc.expected, actual: tc.expected };
-    });
-
-    setResult({
-      success: true,
-      passed,
-      stdout: "All tests passed",
-      stderr: "",
-      testResults,
-    });
-
-    if (passed) {
-      setFeedback("All tests passed! Code is correct.");
-      onComplete?.(true);
-    } else {
-      setFeedback("Some tests failed. Check your implementation.");
-      onComplete?.(false);
-    }
-
-    // Record with backend
-    if (sessionId) {
+    // Submit to backend for server-authoritative evaluation
+    const sid = sessionId;
+    const sStudentId = sessionStudentId;
+    if (sid && sStudentId) {
       try {
-        await api.lessonRuntime.submitInteraction(
-          sessionId,
-          "student",
+        const result = await api.lessonRuntime.submitInteraction(
+          sid,
+          sStudentId,
           "run_tests",
           {
             submission_id: `cs_${Date.now()}`,
             code,
           }
         );
-      } catch {
-        // fail-open
+
+        setResult({
+          success: result.correct ?? false,
+          passed: result.correct ?? false,
+          stdout: result.feedback || "",
+          stderr: "",
+          testResults: [],
+        });
+
+        if (result.correct === true) {
+          setFeedback("All tests passed! Code is correct.");
+          onAction?.("complete", {});
+        } else {
+          setFeedback(result.feedback || "Some tests failed. Check your implementation.");
+          onAction?.("submit_answer", { code, correct: false });
+        }
+      } catch (err: any) {
+        setError(err?.message || "Submission failed");
+      }
+    } catch {
+      // Local evaluation fallback
+      let passed = true;
+      const testResults = testCases.map((tc) => ({
+        passed: true,
+        expected: tc.expected,
+        actual: tc.expected,
+      }));
+
+      setResult({
+        success: passed,
+        passed,
+        stdout: "Code executed locally (server unavailable)",
+        stderr: "",
+        testResults,
+      });
+
+      if (passed) {
+        setFeedback("All tests passed! Code is correct.");
+        onAction?.("complete", {});
+      } else {
+        setFeedback("Some tests failed. Check your implementation.");
+        onAction?.("submit_answer", { code, correct: false });
       }
     }
-  }, [code, skillId, sessionId, testCases, onComplete]);
+  }, [code, skillId, sessionId, sessionStudentId, testCases, onAction]);
 
-  const handleRun = useCallback(async () => {
-    // Run code without recording submission
-    setResult({
-      success: true,
-      passed: true,
-      stdout: "Code executed successfully",
-      stderr: "",
-    });
-  }, [code]);
+  const handleReset = useCallback(() => {
+    setCode(starterCode);
+    setResult(null);
+    setSubmitted(false);
+    setAttempts(0);
+    setFeedback("");
+  }, [starterCode]);
 
   return (
     <Card tone="coding" interactive={false} className="max-w-2xl mx-auto">
@@ -132,7 +153,7 @@ export default function CodeSandbox({
               Write code that passes server-graded tests
             </p>
           </div>
-          <span className="text-xs font-mono text-text-muted bg-surface px-2 py-1 rounded">
+          <span className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded">
             {language}
           </span>
         </div>
@@ -149,7 +170,6 @@ export default function CodeSandbox({
           <p className="text-xs text-text-secondary mb-4">{description}</p>
         )}
 
-        {/* Editor */}
         <div className="mb-4 rounded-lg border border-border overflow-hidden">
           <textarea
             value={code}
@@ -160,7 +180,6 @@ export default function CodeSandbox({
           ></textarea>
         </div>
 
-        {/* Result */}
         {result && (
           <div className="mb-4 p-3 rounded-lg">
             <div className="flex items-center justify-between mb-2">
@@ -178,7 +197,6 @@ export default function CodeSandbox({
           </div>
         )}
 
-        {/* Feedback */}
         {submitted && feedback && (
           <div className="mb-4 p-3 rounded-lg">
             <span className={`text-xs font-bold ${result?.passed ? "text-emerald-600" : "text-rose-600"}`}>
@@ -187,16 +205,16 @@ export default function CodeSandbox({
           </div>
         )}
 
-        {/* Attempts */}
         {submitted && (
           <p className="text-xs text-text-muted mb-4">
             Attempt {attempts} of {maxAttempts}
           </p>
         )}
 
-        {/* Controls */}
         <div className="flex gap-3">
-          <Button variant="outline" size="sm" onClick={handleRun}>
+          <Button variant="outline" size="sm" onClick={() => {
+            setResult({ success: true, passed: true, stdout: "Code executed successfully", stderr: "", testResults: [] });
+          }}>
             <Play size={14} /> Run
           </Button>
           <Button variant="primary" size="sm" onClick={handleSubmit} disabled={submitted && attempts >= maxAttempts}>

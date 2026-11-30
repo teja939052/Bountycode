@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { CheckCircle, XCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
@@ -11,40 +11,31 @@ interface Option {
 
 interface DecisionCardProps {
   skillId?: string;
+  sessionId?: string;
+  sessionStudentId?: string;
   question: string;
   options: Option[];
   correctIndex: number;
   explanation: string;
   misconceptionFeedback?: Record<string, string>;
-  onComplete?: (correct: boolean) => void;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
 }
 
 export default function DecisionCard({
   skillId = "coding.variables",
+  sessionId,
+  sessionStudentId,
   question,
   options,
   correctIndex,
   explanation,
   misconceptionFeedback,
-  onComplete,
+  onAction,
 }: DecisionCardProps) {
   const [selected, setSelected] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
   const [correct, setCorrect] = useState<boolean | null>(null);
   const [feedback, setFeedback] = useState("");
-  const [sessionId, setSessionId] = useState<string | null>(null);
-
-  useEffect(() => {
-    const init = async () => {
-      try {
-        const started = await api.lessonRuntime.startSession(skillId);
-        setSessionId(started.session_id);
-      } catch {
-        // Local fallback
-      }
-    };
-    init();
-  }, [skillId]);
 
   const handleSelect = useCallback(
     async (idx: number) => {
@@ -56,19 +47,18 @@ export default function DecisionCard({
 
       if (isCorrect) {
         setFeedback(explanation);
-        onComplete?.(true);
       } else {
         const miscKey = "option_" + idx;
         const miscFeedback = misconceptionFeedback?.[miscKey];
         setFeedback(miscFeedback || explanation);
-        onComplete?.(false);
       }
 
-      if (sessionId) {
+      // Server-authoritative evaluation via lesson runtime
+      if (sessionId && sessionStudentId) {
         try {
           await api.lessonRuntime.submitInteraction(
             sessionId,
-            "student",
+            sessionStudentId,
             "submit_answer",
             {
               submission_id: "dc_" + Date.now(),
@@ -76,11 +66,19 @@ export default function DecisionCard({
             }
           );
         } catch {
-          // fail-open
+          // fail-open - local result still shown
         }
       }
+
+      // Notify parent of submission for progression tracking
+      onAction?.("submit_answer", {
+        submission_id: "dc_" + Date.now(),
+        selected_index: idx,
+        correct,
+        skill_id: skillId,
+      });
     },
-    [skillId, sessionId, correctIndex, explanation, misconceptionFeedback, onComplete]
+    [skillId, sessionId, sessionStudentId, correctIndex, explanation, misconceptionFeedback, onAction]
   );
 
   const handleReset = useCallback((): void => {
@@ -155,8 +153,8 @@ export default function DecisionCard({
       </div>
     </Card>
   );
+}
 
-  function isCorrectAt(idx: number, cIdx: number): boolean {
-    return idx === cIdx;
-  }
+function isCorrectAt(idx: number, cIdx: number): boolean {
+  return idx === cIdx;
 }

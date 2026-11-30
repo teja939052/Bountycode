@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Plus, Minus, Terminal, Database, Play, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -19,7 +19,9 @@ import api from "@/services/api";
 
 interface TableManipulatorProps {
   skillId?: string;
-  onComplete?: (correct: boolean) => void;
+  sessionId?: string;
+  sessionStudentId?: string;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
 }
 
 const SAMPLE_TABLES = {
@@ -36,18 +38,21 @@ const SAMPLE_TABLES = {
 
 export default function TableManipulator({
   skillId = "sql.inner_join",
-  onComplete,
+  sessionId,
+  sessionStudentId,
+  onAction,
 }: TableManipulatorProps) {
   const [tables, setTables] = useState<Record<string, any[]>>(SAMPLE_TABLES);
   const [currentResult, setCurrentResult] = useState<any[] | null>(null);
   const [operationHistory, setOperationHistory] = useState<Array<{ action: string; detail: string }>>([]);
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessionIdFromProp, setSessionId] = useState<string | null>(null);
 
   useEffect(() => {
     const init = async () => {
       try {
+        if (sessionId && sessionStudentId) return;
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
         const view = await api.lessonRuntime.getSimulationView(
@@ -66,24 +71,27 @@ export default function TableManipulator({
       }
     };
     init();
-  }, [skillId]);
+  }, [skillId, sessionId, sessionStudentId]);
 
   const handleOperation = useCallback(
     async (action: string, payload: Record<string, unknown>) => {
-      if (!sessionId) return;
-      setError(null);
+      if (!sessionId) {
+        // Local fallback
+        setError(null);
+        return;
+      }
 
       try {
-        const result = await api.lessonRuntime.submitInteraction(
+        await api.lessonRuntime.submitInteraction(
           sessionId,
-          "student",
+          sessionStudentId,
           action,
           { ...payload, submission_id: `sql_${Date.now()}` }
         );
 
         const view = await api.lessonRuntime.getSimulationView(
           sessionId,
-          "student",
+          sessionStudentId,
           `${skillId}_step_0`
         );
 
@@ -93,43 +101,44 @@ export default function TableManipulator({
         if (view.view.operation_history) {
           setOperationHistory(view.view.operation_history);
         }
-        // Update tables from view if available
       } catch (err: any) {
         setError(err?.message || "Operation failed");
       }
+
+      onAction?.(action, payload);
     },
-    [sessionId, skillId]
+    [sessionId, sessionStudentId, skillId]
   );
 
-  const handleFilter = () => {
+  const handleFilter = useCallback(() => {
     handleOperation("filter", { table: "students", condition: { dept_id: 1 } });
-  };
+  }, [handleOperation]);
 
-  const handleJoin = () => {
+  const handleJoin = useCallback(() => {
     handleOperation("join", {
       left_table: "students",
       right_table: "departments",
       on_column: "dept_id",
       join_type: "inner",
     });
-  };
+  }, [handleOperation]);
 
-  const handleLeftJoin = () => {
+  const handleLeftJoin = useCallback(() => {
     handleOperation("join", {
       left_table: "students",
       right_table: "departments",
       on_column: "dept_id",
       join_type: "left",
     });
-  };
+  }, [handleOperation]);
 
-  const handleAggregate = () => {
+  const handleAggregate = useCallback(() => {
     handleOperation("aggregate", {
       table: "students",
       agg_column: "dept_id",
       agg_func: "count",
     });
-  };
+  }, [handleOperation]);
 
   const reset = () => {
     setTables(SAMPLE_TABLES);
@@ -162,7 +171,7 @@ export default function TableManipulator({
         <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           {Object.entries(tables).map(([name, rows]) => (
             <div key={name} className="rounded-lg border border-border overflow-hidden">
-              <div className="px-3 py-2 border-b border-border bg-surface-elevated font-mono text-xs text-text-primary">
+              <div className="px-3 py-2 border-b border-b border-slate-200 bg-surface-elevated font-mono text-xs text-text-primary">
                 {name} ({rows.length} rows)
               </div>
               <div className="overflow-x-auto">
@@ -170,7 +179,7 @@ export default function TableManipulator({
                   <thead>
                     <tr>
                       {Object.keys(rows[0] || {}).map((col) => (
-                        <th key={col} className="px-2 py-1 border-b border-slate-200 text-left text-slate-500">
+                        <th key={col} className="px-2 py-2 border-b border-slate-200 text-left text-slate-500">
                           {col}
                         </th>
                       ))}
@@ -229,31 +238,31 @@ export default function TableManipulator({
                   <thead>
                     <tr>
                       {Object.keys(currentResult[0] || {}).map((col) => (
-                        <th key={col} className="px-2 py-1 border-b border-slate-200 text-left text-slate-500">
+                        <th key={col} className="px-2 py-2 border-b border-slate-200 text-left text-slate-500">
                           {col}
                         </th>
                       ))}
                     </tr>
-                  </thead>
-                  <tbody>
-                    {currentResult.map((row, ri) => (
-                      <tr key={ri} className="border-b border-slate-50/50">
-                        {Object.values(row).map((val, ci) => (
-                          <td key={ci} className="px-2 py-1 text-text-primary">
-                            {val === null ? <span className="text-text-muted">NULL</span> : val}
+                    <tbody>
+                      {currentResult.map((row, ri) => (
+                        <tr key={ri} className="border-b border-slate-50/50">
+                          {Object.values(row).map((val, ci) => (
+                            <td key={ci} className="px-2 py-1 text-text-primary">
+                              {val === null ? <span className="text-text-muted">NULL</span> : val}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                      {currentResult.length === 0 && (
+                        <tr>
+                          <td colSpan={Object.keys(currentResult[0] || {}).length} className="px-2 py-2 text-center text-text-muted">
+                            (empty result)
                           </td>
-                        ))}
-                      </tr>
-                    ))}
-                    {currentResult.length === 0 && (
-                      <tr>
-                        <td colSpan={Object.keys(currentResult[0] || {}).length} className="px-2 py-2 text-center text-xs text-text-muted">
-                          (empty result)
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           ) : (

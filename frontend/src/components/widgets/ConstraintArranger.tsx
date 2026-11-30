@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Plus, Minus, Terminal, Database, Play, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -16,32 +16,35 @@ import api from "@/services/api";
 
 interface ConstraintArrangerProps {
   skillId?: string;
+  sessionId?: string;
+  sessionStudentId?: string;
   entities?: string[];
   positions?: number[];
   constraints?: Array<{ type: string; entity1: string; entity2: string }>;
-  onComplete?: (correct: boolean) => void;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
 }
 
 export default function ConstraintArranger({
   skillId = "reasoning.constraint_satisfaction",
+  sessionId,
+  sessionStudentId,
   entities = ["A", "B", "C"],
   positions = [0, 1, 2],
   constraints = [{ type: "before", entity1: "A", entity2: "B" }],
-  onComplete,
+  onAction,
 }: ConstraintArrangerProps) {
   const [assignment, setAssignment] = useState<Record<string, number>>({});
   const [usedPositions, setUsedPositions] = useState<Set<number>>(new Set());
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-
-  const [expectedAssignment, setExpectedAssignment] = useState<Record<string, number>>({});
 
   useEffect(() => {
     const init = async () => {
       try {
+        if (sessionId && sessionStudentId) return;
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
+        setSessionStudentId(started.student_id);
         const view = await api.lessonRuntime.getSimulationView(
           started.session_id,
           started.student_id,
@@ -61,18 +64,29 @@ export default function ConstraintArranger({
       }
     };
     init();
-  }, [skillId]);
+  }, [skillId, sessionId, sessionStudentId]);
 
   const handleAssign = useCallback(
     async (entity: string, position: number) => {
-      if (!sessionId) return;
-      if (usedPositions.has(position)) return;
-      setError(null);
+      if (!sessionId) {
+        // Local handling
+        if (usedPositions.has(position)) return;
+        setError(null);
+        const newAssignment = { ...assignment, [entity]: position };
+        const newUsedPositions = new Set(usedPositions);
+        newUsedPositions.add(position);
+        setAssignment(newAssignment);
+        setUsedPositions(newUsedPositions);
+        checkCompletion(newAssignment, newUsedPositions);
+        onAction?.("assign_entity", { entity, position });
+        return;
+      }
 
+      setError(null);
       try {
         const result = await api.lessonRuntime.submitInteraction(
           sessionId,
-          "student",
+          sessionStudentId,
           "assign_entity",
           {
             submission_id: `ca_${Date.now()}`,
@@ -83,7 +97,7 @@ export default function ConstraintArranger({
 
         const view = await api.lessonRuntime.getSimulationView(
           sessionId,
-          "student",
+          sessionStudentId,
           `${skillId}_step_0`
         );
 
@@ -95,7 +109,7 @@ export default function ConstraintArranger({
         }
         if (view.view.completed) {
           setCompleted(true);
-          onComplete?.(true);
+          onAction?.("complete", {});
         }
         if (view.view.valid === false) {
           setError("Constraint violated — adjust your arrangement");
@@ -104,25 +118,38 @@ export default function ConstraintArranger({
         setError(err?.message || "Assignment failed");
       }
     },
-    [sessionId, skillId, usedPositions]
+    [sessionId, sessionStudentId, skillId, assignment, usedPositions, onAction]
   );
 
   const handleUnassign = useCallback(
     async (entity: string) => {
-      if (!sessionId) return;
-      setError(null);
+      if (!sessionId) {
+        setError(null);
+        const newAssignment = { ...assignment };
+        delete newAssignment[entity];
+        const newUsedPositions = new Set(usedPositions);
+        // Remove the position this entity was assigned to
+        // We need to find which position this entity was at
+        // Actually, we should just recalculate used positions from newAssignment
+        const updatedUsedPositions = new Set(Object.values(newAssignment));
+        setAssignment(newAssignment);
+        setUsedPositions(updatedUsedPositions);
+        onAction?.("unassign_entity", { entity });
+        return;
+      }
 
+      setError(null);
       try {
         const result = await api.lessonRuntime.submitInteraction(
           sessionId,
-          "student",
+          sessionStudentId,
           "unassign_entity",
           { submission_id: `ca_un_${Date.now()}`, entity }
         );
 
         const view = await api.lessonRuntime.getSimulationView(
           sessionId,
-          "student",
+          sessionStudentId,
           `${skillId}_step_0`
         );
 
@@ -136,8 +163,38 @@ export default function ConstraintArranger({
         setError(err?.message || "Unassign failed");
       }
     },
-    [sessionId, skillId]
+    [sessionId, sessionStudentId, skillId, assignment, usedPositions, onAction]
   );
+
+  const checkCompletion = (
+    assignment: Record<string, number>,
+    usedPositions: Set<number>
+  ) => {
+    const allAssigned = Object.keys(assignment).length === entities.length;
+    const allConstraintsSatisfied = constraints.every((c) => {
+      if (c.type === "before") {
+        return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
+          ? assignment[c.entity1] < assignment[c.entity2]
+          : true;
+      }
+      if (c.type === "adjacent") {
+        return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
+          ? Math.abs(assignment[c.entity1] - assignment[c.entity2]) === 1
+          : true;
+      }
+      if (c.type === "not_adjacent") {
+        return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
+          ? Math.abs(assignment[c.entity1] - assignment[c.entity2]) !== 1
+          : true;
+      }
+      return true;
+    });
+
+    if (allAssigned && allConstraintsSatisfied) {
+      setCompleted(true);
+      onAction?.("complete", {});
+    }
+  };
 
   const allAssigned = Object.keys(assignment).length === entities.length;
   const allConstraintsSatisfied = constraints.every((c) => {
@@ -203,7 +260,7 @@ export default function ConstraintArranger({
                   <span className="text-text-primary">{c.entity1}</span>{" "}
                   <span className="text-text-muted">
                     {c.type === "before" ? "before" : c.type === "adjacent" ? "adjacent to" : "not adjacent to"}
-                  </span>{" "}
+                  </span>
                   <span className="font-mono text-text-primary">{c.entity2}</span>
                 </div>
               );
@@ -236,7 +293,6 @@ export default function ConstraintArranger({
                     if (entity) {
                       handleUnassign(entity);
                     } else {
-                      // Select an unassigned entity to place here
                       const unassigned = entities.find((e) => !(e in assignment));
                       if (unassigned) {
                         handleAssign(unassigned, pos);
@@ -276,7 +332,7 @@ export default function ConstraintArranger({
                     if (!isAssigned) {
                       const emptyPos = positions.find((p) => !usedPositions.has(p));
                       if (emptyPos !== undefined) {
-                        handleAssign(entity, emptyPos);
+                        handleAssign(unassigned, emptyPos);
                       }
                     }
                   }}
@@ -288,14 +344,12 @@ export default function ConstraintArranger({
           </div>
         </div>
 
-        {/* Error */}
         {error && (
-          <div className="mb-4 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
+          <div className="mt-3 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
             <span className="text-xs text-rose-600">{error}</span>
           </div>
         )}
 
-        {/* Controls */}
         <div className="flex justify-between">
           <Button
             variant="outline"
@@ -315,7 +369,7 @@ export default function ConstraintArranger({
             disabled={!canComplete || completed}
             onClick={() => {
               setCompleted(true);
-              onComplete?.(true);
+              onAction?.("complete", {});
             }}
           >
             <Play size={14} /> Submit Arrangement
@@ -323,7 +377,7 @@ export default function ConstraintArranger({
         </div>
 
         {canComplete && !completed && (
-          <div className="mt-3 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+          <div className="mt-3 p-3 rounded-lg bg-emerald-50/10 border border-emerald-500/20">
             <span className="text-xs font-bold text-emerald-600">
               All constraints satisfied — submit to complete
             </span>

@@ -11,6 +11,7 @@ import api from "@/services/api";
 import { WIDGET_REGISTRY, getWidget } from "@/components/widgets/widgetRegistry";
 import DecisionCard from "@/components/widgets/DecisionCard";
 
+
 type LessonStep = {
   id: string;
   step_type: "explain" | "interactive" | "practice" | "assessment" |
@@ -268,29 +269,15 @@ export default function LessonLab() {
     </div>}>
       <WidgetComponent
         skillId={lesson.canonical_skill}
+        sessionId={sessionId}
+        sessionStudentId={sessionStudentId}
         currentValue={simulationView?.current_value}
         memory={simulationView?.memory}
         pointers={simulationView?.pointers}
         output={simulationView?.output}
         variables={simulationView?.variables}
         current_line={simulationView?.current_line}
-        onComplete={(correct: boolean) => {
-          setPhase("feedback");
-          setAnswerResult({
-            correct,
-            score: correct ? 1 : 0,
-            max_score: 1,
-            feedback: correct ? "Step complete!" : "Try again.",
-            next_state: "transitioning",
-            misconception_id: null,
-          });
-          setTimeout(() => {
-            setCurrentStepIndex((i) => i + 1);
-            setPhase("learn");
-            setAnswerResult(null);
-            setSimulationView(null);
-          }, 1500);
-        }}
+        onAction={submitInteraction}
       />
     </Suspense>
   ) : null;
@@ -393,15 +380,15 @@ export default function LessonLab() {
               {!WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (
                 <DecisionCard
                   skillId={lesson.canonical_skill}
+                  sessionId={sessionId}
+                  sessionStudentId={sessionStudentId}
                   question={currentStep.prompt || currentStep.title}
                   options={currentStep.options.map((o) => ({ id: o.id, text: o.text }))}
                   correctIndex={currentStep.correct_index}
                   explanation={currentStep.explanation || ""}
                   misconceptionFeedback={currentStep.misconception_feedback}
-                  onComplete={(correct: boolean) => {
-                    handleWidgetAction("submit_answer", {
-                      selected_index: correct ? currentStep.correct_index : (selectedAnswerRef.current ?? 0),
-                    });
+                  onAction={(action: string, payload: Record<string, unknown>) => {
+                    handleWidgetAction(action, payload);
                   }}
                 />
               )}
@@ -446,6 +433,3 @@ export default function LessonLab() {
     </div>
   );
 }
-
-// Refs for passing selected answer to DecisionCard fallback
-const selectedAnswerRef = { current: 0 };

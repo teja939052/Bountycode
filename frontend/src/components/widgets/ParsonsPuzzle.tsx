@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence, Reorder } from "framer-motion";
 import { GripVertical, CheckCircle, XCircle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -9,7 +9,7 @@ import api from "@/services/api";
  * ParsonsPuzzle — Code-ordering construction challenge.
  *
  * Students drag code blocks into the correct order.
- * Server-authoritative evaluation.
+ * Connects to backend for server-authoritative evaluation.
  */
 
 interface CodeBlock {
@@ -20,18 +20,22 @@ interface CodeBlock {
 
 interface ParsonsPuzzleProps {
   skillId?: string;
+  sessionId?: string;
+  sessionStudentId?: string;
   blocks: CodeBlock[];
   title?: string;
   explanation?: string;
-  onComplete?: (correct: boolean) => void;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
 }
 
 export default function ParsonsPuzzle({
   skillId = "coding.functions",
+  sessionId,
+  sessionStudentId,
   blocks,
   title = "Code Ordering Puzzle",
   explanation,
-  onComplete,
+  onAction,
 }: ParsonsPuzzleProps) {
   const [items, setItems] = useState<CodeBlock[]>(() =>
     [...blocks].sort(() => Math.random() - 0.5)
@@ -45,14 +49,16 @@ export default function ParsonsPuzzle({
   useEffect(() => {
     const init = async () => {
       try {
+        if (sessionId && sessionStudentId) return;
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
+        setSessionStudentId(started.student_id);
       } catch {
         // Local fallback
       }
     };
     init();
-  }, [skillId]);
+  }, [skillId, sessionId, sessionStudentId]);
 
   const handleSubmit = useCallback(async () => {
     const isCorrect = items.every((item, idx) => item.order === idx + 1);
@@ -60,19 +66,11 @@ export default function ParsonsPuzzle({
     setCorrect(isCorrect);
     setSubmitted(true);
 
-    if (isCorrect) {
-      setFeedback("Correct order! You've constructed the solution.");
-      onComplete?.(true);
-    } else {
-      setFeedback("Incorrect order. Review the logic flow.");
-      onComplete?.(false);
-    }
-
-    if (sessionId) {
+    if (sessionId && sessionStudentId) {
       try {
         await api.lessonRuntime.submitInteraction(
           sessionId,
-          "student",
+          sessionStudentId,
           "submit_answer",
           {
             submission_id: `pp_${Date.now()}`,
@@ -83,16 +81,24 @@ export default function ParsonsPuzzle({
         // fail-open
       }
     }
-  }, [items, skillId, sessionId, onComplete]);
 
-  const handleReset = () => {
+    if (isCorrect) {
+      setFeedback("Correct order! You've constructed the solution.");
+      onAction?.("complete", {});
+    } else {
+      setFeedback("Incorrect order. Review the logic flow.");
+      onAction?.("submit_answer", { order: items.map((item) => item.id), correct: false });
+    }
+  }, [sessionId, sessionStudentId, items, onAction]);
+
+  const handleReset = useCallback(() => {
     setItems([...blocks].sort(() => Math.random() - 0.5));
     setSubmitted(false);
     setCorrect(null);
     setFeedback("");
-  };
+  }, [blocks]);
 
-  const isCorrect = correct === true;
+  const isCorrectResult = correct === true;
 
   return (
     <Card tone="coding" interactive={false} className="max-w-lg mx-auto">
@@ -119,16 +125,16 @@ export default function ParsonsPuzzle({
           className="space-y-2"
         >
           {items.map((item, idx) => {
-            const isCorrectPosition = submitted && item.order === idx + 1;
-            const isWrongPosition = submitted && item.order !== idx + 1;
+            const isCorrectPos = submitted && item.order === idx + 1;
+            const isWrongPos = submitted && item.order !== idx + 1;
             return (
               <Reorder.Item
                 key={item.id}
                 value={item}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-grab active:cursor-grabbing transition-colors ${
-                  isCorrectPosition
+                  isCorrectPos
                     ? "border-emerald-400 bg-emerald-500/10"
-                    : isWrongPosition
+                    : isWrongPos
                     ? "border-rose-400 bg-rose-500/10"
                     : "border-border bg-surface-elevated hover:border-primary/30"
                 }`}
@@ -140,56 +146,56 @@ export default function ParsonsPuzzle({
                 <span className="font-mono text-xs text-text-primary flex-1">
                   {item.code}
                 </span>
-                {isCorrectPosition && (
+                {isCorrectPos && (
                   <CheckCircle size={16} className="text-emerald-600 flex-shrink-0" />
                 )}
-                {isWrongPosition && (
+                {isWrongPos && (
                   <XCircle size={16} className="text-rose-600 flex-shrink-0" />
                 )}
               </Reorder.Item>
-            );
-          })}
-        </Reorder.Group>
+            )}
+          </Reorder.Group>
 
-        {submitted && isCorrect && explanation && (
-          <div className="mt-4 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-            <p className="text-xs text-emerald-600 leading-relaxed">
-              {explanation}
-            </p>
-          </div>
-        )}
+          {submitted && isCorrectResult && explanation && (
+            <div className="mt-4 p-3 rounded-lg bg-emerald-50/10 border border-emerald-500/20">
+              <p className="text-xs text-emerald-600 leading-relaxed">
+                {explanation}
+              </p>
+            </div>
+          )}
 
-        {submitted && !isCorrect && feedback && (
-          <div className="mt-4 p-3 rounded-lg bg-rose-500/10 border border-rose-400/20">
-            <p className="text-xs text-rose-600 leading-relaxed">
-              {feedback}
-            </p>
-          </div>
-        )}
+          {submitted && !isCorrectResult && feedback && (
+            <div className="mt-4 p-3 rounded-lg bg-rose-50/10 border border-rose-400/20">
+              <p className="text-xs text-rose-600 leading-relaxed">
+                {feedback}
+              </p>
+            </div>
+          )}
 
-        <div className="mt-4 flex justify-between">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleReset}
-          >
-            <RotateCcw size={14} /> Shuffle
-          </Button>
-          {!isCorrect && (
+          <div className="mt-4 flex justify-between">
             <Button
-              variant="primary"
+              variant="outline"
               size="sm"
-              onClick={handleSubmit}
-              disabled={submitted && attempts >= 3}
+              onClick={handleReset}
             >
-              Check Order
+              <RotateCcw size={14} /> Shuffle
             </Button>
-          )}
-          {isCorrect && (
-            <span className="text-sm font-bold text-emerald-600 flex items-center gap-1">
-              <CheckCircle size={16} /> Correct order!
-            </span>
-          )}
+            {!isCorrectResult && (
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={handleSubmit}
+                disabled={submitted && attempts >= 3}
+              >
+                Check Order
+              </Button>
+            )}
+            {isCorrectResult && (
+              <span className="text-sm font-bold text-emerald-600 flex items-center gap-1">
+                <CheckCircle size={16} /> Correct order!
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </Card>

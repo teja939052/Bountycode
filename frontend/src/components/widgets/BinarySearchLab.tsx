@@ -101,33 +101,54 @@ export function BinarySearchLab({
     (action: "left" | "right" | "found") => {
       if (low > high) return;
 
-      const newLow = low;
-      const newHigh = high;
-      const newMid = Math.floor((low + high) / 2);
-      const midVal = array[newMid];
+      const midVal = array[mid];
+      let newLow = low;
+      let newHigh = high;
+      let newMid = Math.floor((low + high) / 2);
+      let correct = false;
 
-      let newSteps = [...steps];
-      newSteps.push({ low: newLow, high: newHigh, mid: newMid, action });
-
-      if (midVal === target) {
-        setFound(true);
-        setCompleted(true);
-        onComplete?.(true);
-      } else if (midVal < target) {
-        setLow(newMid + 1);
-        setMid(Math.floor((newMid + 1 + newHigh) / 2));
-      } else {
-        setHigh(newMid - 1);
-        setMid(Math.floor((newLow + newMid - 1) / 2));
+      if (action === "found") {
+        correct = midVal === target;
+        if (correct) {
+          setFound(true);
+          setCompleted(true);
+          onComplete?.(true);
+        }
+      } else if (action === "left") {
+        // User claims target < mid, so move high down
+        if (midVal > target) {
+          correct = true;
+          newHigh = mid - 1;
+          newMid = Math.floor((low + newHigh) / 2);
+        }
+      } else if (action === "right") {
+        // User claims target > mid, so move low up
+        if (midVal < target) {
+          correct = true;
+          newLow = mid + 1;
+          newMid = Math.floor((newLow + high) / 2);
+        }
       }
 
+      const newSteps = [...steps];
+      newSteps.push({ low: newLow, high: newHigh, mid: newMid, action });
+
+      if (!correct) {
+        // Wrong action - show misconception feedback but still update state to show consequence
+        setSteps(newSteps);
+        return;
+      }
+
+      setLow(newLow);
+      setHigh(newHigh);
+      setMid(newMid);
       setSteps(newSteps);
 
       if (low > high && !found) {
         setCompleted(true);
       }
     },
-    [low, high, mid, array, target, found, steps]
+    [low, high, mid, array, target, found, steps, onComplete]
   );
 
   const handleReset = useCallback(() => {

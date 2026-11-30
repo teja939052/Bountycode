@@ -1,12 +1,12 @@
 import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, Play, RefreshCw } from "lucide-react";
+import { CheckCircle, Play, Terminal, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
 
 /**
- * C Memory Lab - Pointer & Memory Visualization Laboratory
+ * CMemoryLab - C Memory & Pointer Visualization Laboratory
  *
  * Students manipulate a pointer over memory cells, dereference values,
  * and observe the distinction between pointer address and referenced value.
@@ -18,7 +18,9 @@ import api from "@/services/api";
 
 interface CMemoryLabProps {
   skillId?: string;
-  onComplete?: (correct: boolean) => void;
+  sessionId?: string;
+  sessionStudentId?: string;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
 }
 
 const DEFAULT_ARRAY = [10, 20, 30, 40, 50];
@@ -27,7 +29,9 @@ const ELEMENT_SIZE = 4;
 
 export function CMemoryLab({
   skillId = "coding.variables",
-  onComplete,
+  sessionId,
+  sessionStudentId,
+  onAction,
 }: CMemoryLabProps) {
   const [memory, setMemory] = useState<{ address: number; value: number }[]>(
     DEFAULT_ARRAY.map((v, i) => ({
@@ -45,71 +49,82 @@ export function CMemoryLab({
   const [output, setOutput] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [completed, setCompleted] = useState(false);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [sessionStudentId, setSessionStudentId] = useState<string | null>(null);
+  const [localSessionId, setLocalSessionId] = useState<string | null>(null);
+  const [localSessionStudentId, setLocalSessionStudentId] = useState<string | null>(null);
+
+  const effectiveSessionId = sessionId || localSessionId;
+  const effectiveStudentId = sessionStudentId || localSessionStudentId;
 
   useEffect(() => {
     const init = async () => {
       try {
+        if (effectiveSessionId && effectiveStudentId) return; // Use parent session
         const started = await api.lessonRuntime.startSession(skillId);
-        setSessionId(started.session_id);
-        setSessionStudentId(started.student_id);
+        setLocalSessionId(started.session_id);
+        setLocalSessionStudentId(started.student_id);
       } catch {
         // Local fallback works fine
       }
     };
     init();
-  }, [skillId]);
+  }, [skillId, effectiveSessionId, effectiveStudentId]);
 
   const addressToIndex = (addr: number) => (addr - BASE_ADDRESS) / ELEMENT_SIZE;
   const indexToAddress = (idx: number) => BASE_ADDRESS + idx * ELEMENT_SIZE;
 
   const handleAction = useCallback(
     async (action: string, payload: Record<string, unknown> = {}) => {
-      if (!sessionId) {
-        handleLocalAction(action, payload);
-        return;
-      }
-
       setError(null);
-      try {
-        await api.lessonRuntime.submitInteraction(
-          sessionId,
-          sessionStudentId,
-          action,
-          { ...payload, submission_id: `cm_${Date.now()}` }
-        );
 
-        const view = await api.lessonRuntime.getSimulationView(
-          sessionId,
-          sessionStudentId,
-          `${skillId}_step_0`
-        );
+      const sid = effectiveSessionId;
+      const sStudentId = effectiveStudentId;
 
-        if (view.view.memory) {
-          setMemory(
-            view.view.memory.map(([addr, val]: [number, number]) => ({
-              address: addr,
-              value: val,
-            }))
+      if (sid && sStudentId) {
+        try {
+          await api.lessonRuntime.submitInteraction(
+            sid,
+            sStudentId,
+            action,
+            { ...payload, submission_id: `cm_${Date.now()}` }
           );
-        }
-        if (view.view.pointers) {
-          setPointers(view.view.pointers as any);
-        }
-        if (view.view.output) {
-          setOutput(view.view.output as string[]);
-        }
-        if (view.view.error) {
-          setError(String(view.view.error));
-        }
 
-        checkCompletion();
-      } catch (err: any) {
-        setError(err?.message || "Action failed");
+          const view = await api.lessonRuntime.getSimulationView(
+            sid,
+            sStudentId,
+            `${skillId}_step_0`
+          );
+
+          if (view.view.memory) {
+            setMemory(
+              view.view.memory.map(([addr, val]: [number, number]) => ({
+                address: addr,
+                value: val,
+              }))
+            );
+          }
+          if (view.view.pointers) {
+            setPointers(view.view.pointers as any);
+          }
+          if (view.view.output) {
+            setOutput(view.view.output as string[]);
+          }
+          if (view.view.error) {
+            setError(String(view.view.error));
+          }
+
+          checkCompletion();
+        } catch (err: any) {
+          setError(err?.message || "Action failed");
+        }
+      } else {
+        // Local-only simulation
+        handleLocalAction(action, payload);
       }
+
+      // Notify parent of submission
+      onAction?.(action, payload);
     },
-    [sessionId, sessionStudentId, skillId, memory, pointers]
+    [sessionId, sessionStudentId, skillId, memory, pointers, onAction]
   );
 
   const handleLocalAction = useCallback(
@@ -180,7 +195,7 @@ export function CMemoryLab({
         ptr?.address === BASE_ADDRESS
       ) {
         setCompleted(true);
-        onComplete?.(true);
+        onAction?.("complete", {});
       }
     }
   };
@@ -233,6 +248,7 @@ export function CMemoryLab({
       </div>
 
       <div className="p-6">
+        {/* Challenge */}
         <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4">
           <div className="flex items-start gap-3">
             <span className="text-amber-600">🎯</span>
@@ -259,51 +275,58 @@ export function CMemoryLab({
             </div>
           )}
         </div>
+      </div>
 
-        <div className="mb-6">
-          <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-            Memory Cells
-          </p>
-          <div className="flex items-center justify-center gap-2 min-h-[120px]">
-            {memory.map((cell) => {
-              const isTarget = cell.address === indexToAddress(2);
-              const ptrAt = [pointers.p, pointers.q].some((p) => p.address === cell.address);
-              return (
+      {/* Memory visualization */}
+      <div className="mb-6">
+        <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
+          Memory Cells
+        </p>
+        <div className="flex items-center justify-center gap-2 min-h-[120px]">
+          {memory.map((cell) => {
+            const isTarget = cell.address === indexToAddress(2);
+            const ptrAt = [pointers.p, pointers.q].some((p) => p.address === cell.address);
+            return (
+              <div
+                key={cell.address}
+                className={`flex flex-col items-center gap-1 cursor-pointer transition-all duration-200 ${
+                  isTarget
+                    ? "bg-amber-500/25 border-amber-400 text-amber-700"
+                    : ptrAt
+                    ? "bg-blue-50 border-blue-300 text-blue-700"
+                    : "bg-white border border-slate-200"
+                }`}
+                onClick={() => handlePointerAction("dereference_write", { name: "p", value: 35 })}
+              >
                 <div
-                  key={cell.address}
-                  className={`flex flex-col items-center gap-1 cursor-pointer transition-all duration-200 ${
-                    isTarget
-                      ? "bg-amber-500/25 border-amber-400 text-amber-700"
-                      : ptrAt
-                      ? "bg-blue-50 border-blue-300 text-blue-700"
-                      : "bg-white border border-slate-200 text-text-primary"
-                  }`}
-                  onClick={() => handlePointerAction("dereference_write", { name: "p", value: 35 })}
-                >
-                  <div className={`w-14 h-14 rounded-lg border flex items-center justify-center font-mono font-bold text-xs transition-all duration-200 ${
+                  className={`w-14 h-14 rounded-lg border flex items-center justify-center font-mono font-bold text-xs transition-all duration-200 ${
                     isTarget ? "bg-amber-500/25 border-amber-400" : ""
-                  }`} style={{ height: "64px", width: "64px" }}>
-                    {cell.value}
-                  </div>
-                  <span className="text-[10px] text-text-muted font-mono">
-                    [{addressToIndex(cell.address)}]
-                  </span>
-                  <span className="text-[10px] text-text-muted font-mono">
-                    0x{cell.address.toString(16).toUpperCase()}
-                  </span>
+                  }`}
+                  style={{ height: "64px", width: "64px" }}
+                >
+                  {cell.value}
                 </div>
-              );
-            })}
-          </div>
+                <span className="text-[10px] text-text-muted font-mono">
+                  [{addressToIndex(cell.address)}]
+                </span>
+                <span className="text-[10px] text-text-muted font-mono">
+                  0x{cell.address.toString(16).toUpperCase()}
+                </span>
+              </div>
+            );
+          })}
         </div>
+      </div>
 
-        <div className="mb-6">
-          <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-            Pointer State
-          </p>
-          <div className="flex items-center gap-4">
-            <div className="rounded-xl border p-4 bg-surface">
-              <p className="text-xs font-bold text-text-muted mb-1">Pointer p</p>
+      {/* Pointer state */}
+      <div className="mb-6">
+        <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
+          Pointer State
+        </p>
+        <div className="flex items-center gap-4">
+          <div className="rounded-xl border p-4 bg-surface">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-[10px] text-text-muted">Pointer p</p>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] text-text-muted">Address:</span>{" "}
                 <span className="font-mono font-bold text-text-primary">

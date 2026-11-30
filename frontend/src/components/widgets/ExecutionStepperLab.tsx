@@ -25,7 +25,9 @@ import api from "@/services/api";
 
 interface ExecutionStepperLabProps {
   skillId?: string;
-  onComplete?: (correct: boolean) => void;
+  sessionId?: string;
+  sessionStudentId?: string;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
 }
 
 const DEFAULT_PROGRAM = [
@@ -42,76 +44,82 @@ const INITIAL_OUTPUT: string[] = [];
 
 export function ExecutionStepperLab({
   skillId = "coding.variables",
-  onComplete,
+  sessionId,
+  sessionStudentId,
+  onAction,
 }: ExecutionStepperLabProps) {
   const [currentLine, setCurrentLine] = useState(0);
   const [variables, setVariables] = useState<Record<string, any>>({});
   const [output, setOutput] = useState<string[]>([]);
   const [callStack, setCallStack] = useState<Array<{ func: string; line: number }>>([]);
   const [completed, setCompleted] = useState(false);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [sessionStudentId, setSessionStudentId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [localSessionId, setLocalSessionId] = useState<string | null>(null);
+  const [localSessionStudentId, setLocalSessionStudentId] = useState<string | null>(null);
 
-  // Initialize backend session
-  React.useEffect(() => {
+  const effectiveSessionId = sessionId || localSessionId;
+  const effectiveStudentId = sessionStudentId || localSessionStudentId;
+
+  useEffect(() => {
     const init = async () => {
       try {
+        if (effectiveSessionId && effectiveStudentId) return; // Already have session from parent
         const started = await api.lessonRuntime.startSession(skillId);
-        setSessionId(started.session_id);
-        setSessionStudentId(started.student_id);
+        setLocalSessionId(started.session_id);
+        setLocalSessionStudentId(started.student_id);
       } catch {
         // Local fallback
       }
     };
     init();
-  }, [skillId]);
+  }, [skillId, effectiveSessionId, effectiveStudentId]);
 
-  const handleStep = useCallback(async () => {
-    if (!sessionId) {
-      // Local simulation
-      handleLocalStep();
-      return;
-    }
+  const handleStep = useCallback(
+    async () => {
+      if (!effectiveSessionId) {
+        handleLocalStep();
+        return;
+      }
 
-    setError(null);
-    try {
-      const result = await api.lessonRuntime.submitInteraction(
-        sessionId,
-        sessionStudentId,
-        "execute_line",
-        { submission_id: `es_${Date.now()}` }
-      );
+      setError(null);
+      try {
+        const result = await api.lessonRuntime.submitInteraction(
+          effectiveSessionId,
+          effectiveStudentId,
+          "execute_line",
+          { submission_id: `es_${Date.now()}` }
+        );
 
-      const view = await api.lessonRuntime.getSimulationView(
-        sessionId,
-        sessionStudentId,
-        `${skillId}_step_0`
-      );
+        const view = await api.lessonRuntime.getSimulationView(
+          effectiveSessionId,
+          effectiveStudentId,
+          `${skillId}_step_0`
+        );
 
-      if (view.view.variables) {
-        setVariables(view.view.variables as Record<string, any>);
+        if (view.view.variables) {
+          setVariables(view.view.variables as Record<string, any>);
+        }
+        if (view.view.output) {
+          setOutput(view.view.output as string[]);
+        }
+        if (view.view.current_line !== undefined) {
+          setCurrentLine(view.view.current_line as number);
+        }
+        if (view.view.completed) {
+          setCompleted(true);
+          onAction?.("complete", {});
+        }
+      } catch (err: any) {
+        setError(err?.message || "Execution failed");
       }
-      if (view.view.output) {
-        setOutput(view.view.output as string[]);
-      }
-      if (view.view.current_line !== undefined) {
-        setCurrentLine(view.view.current_line as number);
-      }
-      if (view.view.completed) {
-        setCompleted(true);
-        onComplete?.(true);
-      }
-    } catch (err: any) {
-      setError(err?.message || "Execution failed");
-    }
-  }, [sessionId, sessionStudentId, skillId, variables, output, currentLine]);
+    },
+    [effectiveSessionId, effectiveStudentId, skillId, variables, output, currentLine, onAction]
+  );
 
   const handleLocalStep = useCallback(() => {
     const nextLine = currentLine + 1;
     setCurrentLine(nextLine);
 
-    // Simulate execution
     const newVars = { ...variables };
     const newOutput = [...output];
 
@@ -126,7 +134,7 @@ export function ExecutionStepperLab({
 
     if (nextLine >= DEFAULT_PROGRAM.length) {
       setCompleted(true);
-      onComplete?.(true);
+      onAction?.("complete", {});
     }
   }, [currentLine, variables, output]);
 
@@ -161,58 +169,45 @@ export function ExecutionStepperLab({
       </div>
 
       <div className="p-6">
-        {/* Code panel */}
-        <div className="mb-6 rounded-lg border border-slate-200 overflow-hidden">
-          <div className="flex items-center justify-between px-3 py-2 border-b border-slate-200 bg-surface text-xs font-mono text-text-primary">
-            <span>Code</span>
-            <span className="text-[10px] opacity-50">{currentLine} / {DEFAULT_PROGRAM.length}</span>
-          </div>
-          <div className="overflow-x-auto">
-            <div className="flex flex-col font-mono text-sm">
-              {DEFAULT_PROGRAM.map((step) => {
-                const isActive = currentLine === step.id;
-                const isExecuted = currentLine > step.id;
-                return (
-                  <div
-                    key={step.id}
-                    className={`flex items-center gap-3 px-3 py-2 border-b border-slate-50/50 last:border-0 transition-colors ${
-                      isActive
-                        ? "bg-amber-500/20 border-amber-400"
-                        : isExecuted
-                        ? "bg-emerald-500/10 border-emerald-500/30"
-                        : "hover:bg-slate-50"
-                    }`}
-                  >
-                    <span className="w-6 text-[10px] font-mono text-text-muted">
-                      {step.id}
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between px-3 py-2 border-b border-slate-200 bg-white overflow-hidden">
+            {DEFAULT_PROGRAM.map((step) => {
+              const isActive = currentLine === step.id;
+              const isExecuted = currentLine > step.id;
+              return (
+                <div
+                  key={step.id}
+                  className={`flex items-center gap-3 px-3 py-2 border-b border-slate-50/50 last:border-0 transition-colors ${
+                    isActive
+                      ? "bg-amber-500/20 border-amber-400"
+                      : isExecuted
+                      ? "bg-emerald-500/10 border-emerald-500/30"
+                      : "hover:bg-slate-50"
+                  }`}
+                >
+                  <span className="w-6 text-[10px] font-mono text-text-muted">
+                    {step.id}
+                  </span>
+                  <span className="flex-1 font-mono text-xs text-text-primary">
+                    {step.code}
+                  </span>
+                  {isActive && (
+                    <span className="text-[10px] font-bold text-amber-600">
+                      ▶
                     </span>
-                    <span className="flex-1 font-mono text-xs text-text-primary">
-                      {step.code}
-                    </span>
-                    {isActive && (
-                      <span className="text-[10px] font-bold text-amber-600">
-                        ▶
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Variables panel */}
           <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-slate-200 bg-white">
               <span className="text-xs font-bold text-text-muted uppercase tracking-wider">
-                Variable State
-              </span>
-              <span className="text-[10px] text-text-muted">
-                {Object.keys(variables).length} vars
+                Variable Table
               </span>
             </div>
-            <div className="rounded-lg border border-slate-200 p-3 bg-white">
+            <div className="rounded-lg border border-slate-200">
               {Object.entries(variables).length > 0 ? (
                 <div className="space-y-1">
                   {Object.entries(variables).map(([name, val]) => (
@@ -232,14 +227,11 @@ export function ExecutionStepperLab({
             </div>
           </div>
 
-          {/* Output panel */}
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-text-muted uppercase tracking-wider">
-                Output
-              </span>
+            <div className="text-xs font-bold text-text-muted uppercase tracking-wider">
+              Output
             </div>
-            <div className="rounded-lg border border-slate-200 p-3 bg-white font-mono text-xs overflow-auto min-h-[100px]">
+            <div className="rounded-lg border border-slate-200 p-3 bg-white font-mono text-xs">
               {output.length > 0 ? (
                 output.map((line, i) => (
                   <div key={i} className="text-text-primary">
@@ -253,20 +245,18 @@ export function ExecutionStepperLab({
           </div>
         </div>
 
-        {/* Error */}
         {error && (
           <div className="mt-3 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
             <span className="text-xs text-rose-600">{error}</span>
           </div>
         )}
 
-        {/* Controls */}
         <div className="mt-6 flex gap-3">
           <Button
             variant="outline"
             size="sm"
             onClick={() => handleStep()}
-            disabled={!hasNextStep || !sessionId && false}
+            disabled={!hasNextStep || !effectiveSessionId}
           >
             <Play size={14} /> Step
           </Button>

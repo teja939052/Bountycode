@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Lightbulb, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -22,16 +22,20 @@ interface ClozeToken {
 
 interface ClozeTokensProps {
   skillId?: string;
+  sessionId?: string;
+  sessionStudentId?: string;
   template: string;
   tokens: ClozeToken[];
-  onComplete?: (correct: boolean) => void;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
 }
 
 export default function ClozeTokens({
   skillId = "coding.variables",
+  sessionId,
+  sessionStudentId,
   template,
   tokens,
-  onComplete,
+  onAction,
 }: ClozeTokensProps) {
   const [answers, setAnswers] = useState<Record<string, string>>(
     Object.fromEntries(tokens.map((t) => [t.id, ""]))
@@ -40,11 +44,12 @@ export default function ClozeTokens({
   const [results, setResults] = useState<Record<string, boolean>>({});
   const [allCorrect, setAllCorrect] = useState(false);
   const [showHint, setShowHint] = useState<string | null>(null);
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessionIdFromProp, setSessionId] = useState<string | null>(null);
 
   useEffect(() => {
     const init = async () => {
       try {
+        if (sessionId && sessionStudentId) return;
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
       } catch {
@@ -52,7 +57,7 @@ export default function ClozeTokens({
       }
     };
     init();
-  }, [skillId]);
+  }, [skillId, sessionId, sessionStudentId]);
 
   const handleSubmit = useCallback(async () => {
     const res: Record<string, boolean> = {};
@@ -66,15 +71,11 @@ export default function ClozeTokens({
     setSubmitted(true);
     setAllCorrect(correct);
 
-    if (correct) {
-      onComplete?.(true);
-    }
-
-    if (sessionId) {
+    if (sessionId && sessionStudentId) {
       try {
         await api.lessonRuntime.submitInteraction(
           sessionId,
-          "student",
+          sessionStudentId,
           "submit_answer",
           {
             submission_id: `cl_${Date.now()}`,
@@ -85,17 +86,22 @@ export default function ClozeTokens({
         // fail-open
       }
     }
-  }, [answers, tokens, skillId, sessionId, onComplete]);
 
-  const handleReset = () => {
+    if (correct) {
+      onAction?.("complete", {});
+    } else {
+      onAction?.("submit_answer", { answers, correct: false });
+    }
+  }, [answers, tokens, skillId, sessionId, sessionStudentId, onAction]);
+
+  const handleReset = useCallback(() => {
     setAnswers(Object.fromEntries(tokens.map((t) => [t.id, ""])));
     setSubmitted(false);
     setResults({});
     setShowHint(null);
     setAllCorrect(false);
-  };
+  }, [tokens]);
 
-  // Build rendered template with cloze tokens inline
   const renderTemplate = () => {
     const parts = template.split(/(\{cloze:(\w+)\})/);
     return parts.map((part, i) => {
@@ -104,18 +110,16 @@ export default function ClozeTokens({
         const tokenId = match[1];
         const token = tokens.find((t) => t.id === tokenId);
         if (!token) return part;
+        const userVal = answers[tokenId] || "";
         const isCorrect = results[tokenId];
         const isWrong = submitted && !isCorrect;
-        const userAnswer = answers[tokenId] || "";
 
         return (
           <span key={tokenId} className="inline-flex items-center gap-1">
             <input
               type="text"
-              value={userAnswer}
-              onChange={(e) =>
-                setAnswers((a) => ({ ...a, [tokenId]: e.target.value }))
-              }
+              value={userVal}
+              onChange={(e) => setAnswers((a) => ({ ...a, [tokenId]: e.target.value }))}
               disabled={allCorrect}
               placeholder={token.hint || "..."}
               className={`px-2 py-0.5 rounded-md border text-xs font-mono bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none transition-colors ${
@@ -134,9 +138,7 @@ export default function ClozeTokens({
             )}
             {token.hint && submitted && !isCorrect && (
               <button
-                onClick={() =>
-                  setShowHint(showHint === tokenId ? null : tokenId)
-                }
+                onClick={() => setShowHint(setShowHint === tokenId ? null : tokenId)}
                 className="ml-1 text-amber-600 hover:text-amber-600"
               >
                 <Lightbulb size={14} />
@@ -163,11 +165,7 @@ export default function ClozeTokens({
         </div>
 
         <div className="flex gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleReset}
-          >
+          <Button variant="outline" size="sm" onClick={handleReset}>
             <RefreshCw size={14} /> Reset
           </Button>
           {!allCorrect && (
@@ -188,7 +186,7 @@ export default function ClozeTokens({
         </div>
 
         {submitted && !allCorrect && (
-          <div className="mt-4 p-3 rounded-lg bg-rose-500/10 border border-rose-400/20">
+          <div className="mt-4 p-3 rounded-lg bg-rose-50/10 border border-rose-400/20">
             <p className="text-xs text-rose-600">
               Some answers are incorrect. Review and try again.
             </p>
@@ -196,9 +194,10 @@ export default function ClozeTokens({
         )}
 
         {showHint && (
-          <div className="mt-4 p-3 rounded-lg bg-amber-500/5 border border-amber-500/20">
+          <div className="mt-4 p-3 rounded-lg bg-amber-50/5 border border-amber-50/20">
             <p className="text-xs text-amber-600">
-              💡 {tokens.find((t) => t.id === showHint)?.hint}
+              <Lightbulb size={14} />
+              {tokens.find((t) => t.id === showHint)?.hint}
             </p>
           </div>
         )}

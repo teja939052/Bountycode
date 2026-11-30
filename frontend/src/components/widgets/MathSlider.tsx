@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Plus, Minus, Terminal, Calculator, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -16,32 +16,35 @@ import api from "@/services/api";
  *
  * Teaches: mathematical relationships through experimentation, not memorization.
  *
- * Connects to backend: mathematical_v1 simulation engine.
+ * Connects to backend: mathematical_v1 simulation engine
  */
 
 interface MathSliderProps {
   skillId?: string;
-  onComplete?: (correct: boolean) => void;
+  sessionId?: string;
+  sessionStudentId?: string;
+  onAction?: (action: string, payload: Record<string, unknown>) => void;
 }
 
 const DEFAULT_BASE_VALUE = 100;
 
-export default function MathSlider({
+export function MathSlider({
   skillId = "aptitude.percentage_fundamentals",
-  onComplete,
+  sessionId,
+  sessionStudentId,
+  onAction,
 }: MathSliderProps) {
   const [baseValue, setBaseValue] = useState(DEFAULT_BASE_VALUE);
   const [currentValue, setCurrentValue] = useState(DEFAULT_BASE_VALUE);
   const [history, setHistory] = useState<Array<{ action: string; before: number; after: number }>>([]);
-  const [expectedValue, setExpectedValue] = useState<number | null>(null);
   const [predictedValue, setPredictedValue] = useState("");
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [sessionId, setSessionId] = useState<string | null>(null);
 
   useEffect(() => {
     const init = async () => {
       try {
+        if (sessionId && sessionStudentId) return;
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
         const view = await api.lessonRuntime.getSimulationView(
@@ -61,24 +64,27 @@ export default function MathSlider({
       }
     };
     init();
-  }, [skillId]);
+  }, [skillId, sessionId, sessionStudentId]);
 
-  const handleApply = useCallback(
-    async (action: string, payload: Record<string, unknown>) => {
-      if (!sessionId) return;
+  const handleAction = useCallback(
+    async (action: string, payload: Record<string, unknown> = {}) => {
+      if (!sessionId) {
+        handleLocalAction(action, payload);
+        return;
+      }
+
       setError(null);
-
       try {
-        const result = await api.lessonRuntime.submitInteraction(
+        await api.lessonRuntime.submitInteraction(
           sessionId,
-          "student",
+          sessionStudentId,
           action,
           { ...payload, submission_id: `ms_${Date.now()}` }
         );
 
         const view = await api.lessonRuntime.getSimulationView(
           sessionId,
-          "student",
+          sessionStudentId,
           `${skillId}_step_0`
         );
 
@@ -86,52 +92,80 @@ export default function MathSlider({
           setCurrentValue(view.view.current_value);
         }
         if (view.view.history) {
-          setHistory(view.view.history);
+          setHistory(view.view.history as any[]);
         }
         if (view.view.parameters) {
-          setBaseValue(view.view.parameters.base_value ?? baseValue);
+          setBaseValue(view.view.parameters.base_value ?? DEFAULT_BASE_VALUE);
         }
       } catch (err: any) {
         setError(err?.message || "Operation failed");
       }
+
+      onAction?.(action, payload);
     },
-    [sessionId, skillId, baseValue]
+    [sessionId, sessionStudentId, skillId, baseValue]
+  );
+
+  const handleLocalAction = useCallback(
+    (action: string, payload: Record<string, unknown>) => {
+      setError(null);
+      let newValue = currentValue;
+
+      if (action === "apply_percentage") {
+        const pct = payload.percentage as number;
+        newValue = currentValue * (1 + pct / 100);
+      } else if (action === "apply_ratio") {
+        const ratio = payload.ratio as number;
+        newValue = currentValue * ratio;
+      } else if (action === "apply_rate") {
+        const rate = payload.rate as number;
+        const time = payload.time as number;
+        newValue = currentValue + rate * time;
+      } else if (action === "compute_average") {
+        const values = payload.values as number[];
+        if (values.length > 0) {
+          newValue = values.reduce((a, b) => a + b, 0) / values.length;
+        }
+      }
+
+      newValue = Math.round(newValue * 100) / 100;
+      setCurrentValue(newValue);
+      setHistory([...history, { action, before: currentValue, after: newValue }]);
+    },
+    [currentValue, history]
   );
 
   const handlePredict = useCallback(async () => {
-    if (!sessionId) return;
     const val = parseFloat(predictedValue);
     if (isNaN(val)) return;
+
+    if (!sessionId) {
+      // Local validation
+      // Can't verify without server-side expected value
+      return;
+    }
 
     try {
       const result = await api.lessonRuntime.submitInteraction(
         sessionId,
-        "student",
+        sessionStudentId,
         "submit_answer",
         {
-          submission_id: `ms_pred_${Date.now()}`,
+          submission_id: `ms_${Date.now()}`,
           predicted_value: val,
         }
       );
 
       if (result.correct === true) {
         setCompleted(true);
-        onComplete?.(true);
+        onAction?.("complete", {});
       } else {
-        setError("Incorrect. Try again.");
+        setError(result.feedback || "Incorrect. Try again.");
       }
     } catch (err: any) {
       setError(err?.message || "Prediction failed");
     }
-  }, [sessionId, skillId, predictedValue]);
-
-  const applyPercentage = (pct: number) => {
-    handleApply("apply_percentage", { percentage: pct });
-  };
-
-  const applyRatio = (ratio: number) => {
-    handleApply("apply_ratio", { ratio });
-  };
+  }, [sessionId, sessionStudentId, predictedValue]);
 
   const reset = () => {
     setCurrentValue(baseValue);
@@ -213,9 +247,9 @@ export default function MathSlider({
               </span>
             </div>
             <div className="text-right">
-              <p className="text-xs text-text-muted">Base</p>
+              <p className="text-xs text-text-muted">Base</span>
               <span className="font-mono text-text-primary">{baseValue}</span>
-              <p className="text-xs text-text-muted">Current</p>
+              <p className="text-xs text-text-muted">Current</span>
               <span className="font-mono text-text-primary">{currentValue.toFixed(2)}</span>
             </div>
           </div>
@@ -227,28 +261,28 @@ export default function MathSlider({
             Operations
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Button variant="outline" size="sm" onClick={() => applyPercentage(25)}>
+            <Button variant="outline" size="sm" onClick={() => handleAction("apply_percentage", { percentage: 25 })}>
               +25%
             </Button>
-            <Button variant="outline" size="sm" onClick={() => applyPercentage(-25)}>
+            <Button variant="outline" size="sm" onClick={() => handleAction("apply_percentage", { percentage: -25 })}>
               -25%
             </Button>
-            <Button variant="outline" size="sm" onClick={() => applyRatio(1.5)}>
+            <Button variant="outline" size="sm" onClick={() => handleAction("apply_ratio", { ratio: 1.5 })}>
               × 1.5
             </Button>
-            <Button variant="outline" size="sm" onClick={() => applyRatio(0.5)}>
+            <Button variant="outline" size="sm" onClick={() => handleAction("apply_ratio", { ratio: 0.5 })}>
               ÷ 2
             </Button>
-            <Button variant="outline" size="sm" onClick={() => applyPercentage(10)}>
+            <Button variant="outline" size="sm" onClick={() => handleAction("apply_percentage", { percentage: 10 })}>
               +10%
             </Button>
-            <Button variant="outline" size="sm" onClick={() => applyPercentage(-10)}>
+            <Button variant="outline" size="sm" onClick={() => handleAction("apply_percentage", { percentage: -10 })}>
               -10%
             </Button>
-            <Button variant="outline" size="sm" onClick={() => applyRatio(2)}>
+            <Button variant="outline" size="sm" onClick={() => handleAction("apply_ratio", { ratio: 2 })}>
               × 2
             </Button>
-            <Button variant="outline" size="sm" onClick={() => applyRatio(0.25)}>
+            <Button variant="outline" size="sm" onClick={() => handleAction("apply_ratio", { ratio: 0.25 })}>
               ÷ 4
             </Button>
           </div>
