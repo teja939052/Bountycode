@@ -74,6 +74,12 @@ class LessonStep(BaseModel):
     repair_steps: List[Dict[str, Any]] = Field(default_factory=list)
     passing_score: int = 70
     max_attempts: int = 3
+    # --- simulation engine integration ---
+    simulation_engine_id: Optional[str] = None  # references SIMULATION_ENGINE_TYPES
+    widget_id: Optional[str] = None             # references WIDGET_TYPES
+    instructional_intent: Optional[str] = None  # references INSTRUCTIONAL_INTENT
+    simulation_parameters: Dict[str, Any] = Field(default_factory=dict)
+    misconception_feedback: Dict[str, str] = Field(default_factory=dict)
 
 
 class LessonDefinition(BaseModel):

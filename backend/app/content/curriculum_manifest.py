@@ -55,29 +55,71 @@ LEARNING_DIMENSIONS = (
 )
 
 
-# ─── Widget / interaction types ───────────────────────────────────────────
-# These map to the shared lesson runtime. A lesson never requires a new
-# React page — it uses one of these interaction types through LessonPlayer.
+# ─── Instructional intent ───────────────────────────────────────────────
+# What should the student learn? Independent of any specific UI component.
+# A discover intent could use a memory visualizer, mathematical slider or
+# relational table. A predict intent could use numerical input, code
+# construction or a state-selection interaction.
 
-INTERACTION_TYPES = (
-    "discover",           # interactive experiment
-    "manipulate",         # change variables, observe
-    "predict",            # multiple choice before seeing answer
-    "build",              # write code, server-graded
-    "break",              # inject bad input, observe failure
-    "debug",              # fix buggy code + failing tests
-    "retrieve",           # recall from memory
-    "transfer",           # new context, same idea
-    "mastery",            # timed trial, independent competence
-    "numerical",          # math relationship experiment
-    "trace",              # execution trace
-    "visualize",          # algorithm/data structure visualizer
-    "memory",             # memory/reference visualization
-    "sql",                # query + table transformation
-    "os_sim",             # OS simulation
-    "network_sim",        # network/protocol simulation
-    "constraint",         # constraint-based reasoning
-    "code_exec",          # independent code execution
+INSTRUCTIONAL_INTENT = (
+    "discover",      # manipulate a system and discover its rules
+    "predict",       # predict an outcome before seeing it
+    "construct",     # build a solution (code, query, arrangement)
+    "debug",         # find and fix a bug or counterexample
+    "compare",       # compare approaches and choose the right one
+    "transfer",      # apply in an unfamiliar context
+    "retrieve",      # recall from memory after a gap
+)
+
+
+# ─── Interaction widgets ──────────────────────────────────────────────────
+# What does the student physically do? These map to reusable frontend
+# components registered in lesson_runtime.py WIDGET_REGISTRY.
+
+WIDGET_TYPES = (
+    "decision_card",        # select among options
+    "numerical_entry",      # enter a number
+    "slider",               # drag a mathematical value
+    "parsons_puzzle",       # order code blocks
+    "cloze_tokens",         # fill in blanks
+    "execution_stepper",    # step through code line by line
+    "array_manipulation",   # move pointers, swap, compare
+    "table_manipulation",   # filter, project, join, aggregate
+    "code_sandbox",         # write and run code
+    "constraint_puzzle",    # assign entities under constraints
+)
+
+
+# ─── Frontend step type compatibility ─────────────────────────────────────
+# These are the step_type values supported by frontend LessonPlayer.tsx.
+# Every lesson step must use one of these.
+
+FRONTEND_STEP_TYPES = (
+    "explain",        # present content
+    "interactive",    # generic interactive widget
+    "practice",       # practice with feedback
+    "assessment",     # scored assessment
+    "predict_output", # predict output before seeing answer
+    "fill_blank",     # fill in missing code/value
+    "order_steps",    # arrange steps in order
+    "code_lab",       # write code
+    "sql_lab",        # write SQL query
+    "debug_choice",   # debug multiple choice
+    "api_scenario",   # API interaction scenario
+)
+
+
+# ─── Simulation engines ───────────────────────────────────────────────────
+# What happens as a consequence of student actions? Deterministic state
+# transitions registered in lesson_runtime.py SIMULATION_ENGINES.
+
+SIMULATION_ENGINE_TYPES = (
+    "programming_state_v1",   # variable state, arithmetic, conditionals, loops
+    "array_algorithm_v1",     # array traversal, swapping, pointer movement
+    "mathematical_v1",        # percentage, ratio, rate, average
+    "relational_table_v1",    # filter, project, join, aggregate
+    "constraint_v1",          # ordering, placement, relationship constraints
+    "c_memory_v1",            # C memory addresses, pointers, dereferencing
 )
 
 
@@ -85,12 +127,29 @@ INTERACTION_TYPES = (
 
 
 class LearningObjective(BaseModel):
-    """One measurable thing a student must understand or do."""
+    """One measurable thing a student must understand or do.
+
+    Four distinct responsibilities are separated:
+    - instructional_intent: what the student should learn
+    - widget_id: the student-facing control
+    - simulation_engine_id: what happens as a consequence
+    - evaluator_id: how understanding is assessed
+    """
     id: str
     statement: str
     dimension: str = Field(..., description="One of LEARNING_DIMENSIONS")
     evidence_required: List[str] = Field(default_factory=list)
-    interaction_type: Optional[str] = None
+    instructional_intent: Optional[str] = Field(
+        None, description="One of INSTRUCTIONAL_INTENT"
+    )
+    widget_id: Optional[str] = Field(None, description="One of WIDGET_TYPES")
+    simulation_engine_id: Optional[str] = Field(
+        None, description="One of SIMULATION_ENGINE_TYPES"
+    )
+    evaluator_id: Optional[str] = None
+    frontend_step_type: Optional[str] = Field(
+        None, description="One of FRONTEND_STEP_TYPES"
+    )
 
 
 class AtomicSkill(BaseModel):
@@ -106,7 +165,10 @@ class AtomicSkill(BaseModel):
     misconceptions: List[str] = Field(default_factory=list)
     language_applicability: List[str] = Field(default_factory=list)
     company_relevance: List[str] = Field(default_factory=list)
-    supported_interactions: List[str] = Field(default_factory=list)
+    supported_intents: List[str] = Field(default_factory=list, description="Subset of INSTRUCTIONAL_INTENT")
+    supported_widgets: List[str] = Field(default_factory=list, description="Subset of WIDGET_TYPES")
+    simulation_engine_id: Optional[str] = Field(None, description="Default simulation engine")
+    evaluator_id: Optional[str] = None
     estimated_minutes: int = 15
     status: str = "planned"  # planned | published | quarantined
     lesson_ids: List[str] = Field(default_factory=list)
@@ -231,17 +293,82 @@ def validate_no_cycles(manifest: CurriculumManifest) -> List[str]:
     return errors
 
 
-def validate_interaction_types(manifest: CurriculumManifest) -> List[str]:
-    """Ensure every supported_interaction is a known type."""
+def validate_frontend_step_types(manifest: CurriculumManifest) -> List[str]:
+    """Ensure every learning objective uses a known frontend step type."""
     errors: List[str] = []
-    valid = set(INTERACTION_TYPES)
+    valid = set(FRONTEND_STEP_TYPES)
     for domain in manifest.domains:
         for topic in domain.topics:
             for skill in topic.atomic_skills:
-                for it in skill.supported_interactions:
-                    if it not in valid:
+                for obj in skill.learning_objectives:
+                    if obj.frontend_step_type is not None and obj.frontend_step_type not in valid:
                         errors.append(
-                            f"Skill {skill.id}: unknown interaction type '{it}'"
+                            f"Skill {skill.id}: unknown frontend step type "
+                            f"'{obj.frontend_step_type}'"
+                        )
+    return errors
+
+
+def validate_instructional_intents(manifest: CurriculumManifest) -> List[str]:
+    """Ensure every learning objective uses a known instructional intent."""
+    errors: List[str] = []
+    valid = set(INSTRUCTIONAL_INTENT)
+    for domain in manifest.domains:
+        for topic in domain.topics:
+            for skill in topic.atomic_skills:
+                for obj in skill.learning_objectives:
+                    if obj.instructional_intent is not None and obj.instructional_intent not in valid:
+                        errors.append(
+                            f"Skill {skill.id}: unknown instructional intent "
+                            f"'{obj.instructional_intent}'"
+                        )
+    return errors
+
+
+def validate_widget_ids(manifest: CurriculumManifest) -> List[str]:
+    """Ensure every widget_id references a known widget type."""
+    errors: List[str] = []
+    valid = set(WIDGET_TYPES)
+    for domain in manifest.domains:
+        for topic in domain.topics:
+            for skill in topic.atomic_skills:
+                for obj in skill.learning_objectives:
+                    if obj.widget_id is not None and obj.widget_id not in valid:
+                        errors.append(
+                            f"Skill {skill.id}: unknown widget_id "
+                            f"'{obj.widget_id}'"
+                        )
+                for w in skill.supported_widgets:
+                    if w not in valid:
+                        errors.append(
+                            f"Skill {skill.id}: unsupported widget '{w}'"
+                        )
+    return errors
+
+
+def validate_simulation_engine_ids(manifest: CurriculumManifest) -> List[str]:
+    """Ensure every simulation_engine_id references a known engine."""
+    errors: List[str] = []
+    valid = set(SIMULATION_ENGINE_TYPES)
+    for domain in manifest.domains:
+        for topic in domain.topics:
+            for skill in topic.atomic_skills:
+                if (
+                    skill.simulation_engine_id is not None
+                    and skill.simulation_engine_id not in valid
+                ):
+                    errors.append(
+                        f"Skill {skill.id}: unknown simulation engine "
+                        f"'{skill.simulation_engine_id}'"
+                    )
+                for obj in skill.learning_objectives:
+                    if (
+                        obj.simulation_engine_id is not None
+                        and obj.simulation_engine_id not in valid
+                    ):
+                        errors.append(
+                            f"Skill {skill.id}: unknown simulation engine "
+                            f"'{obj.simulation_engine_id}' in objective {obj.id}"
                         )
     return errors
 
@@ -266,7 +393,10 @@ def validate_manifest(manifest: CurriculumManifest) -> List[str]:
     errors: List[str] = []
     errors.extend(validate_manifest_ids(manifest))
     errors.extend(validate_no_cycles(manifest))
-    errors.extend(validate_interaction_types(manifest))
+    errors.extend(validate_frontend_step_types(manifest))
+    errors.extend(validate_instructional_intents(manifest))
+    errors.extend(validate_widget_ids(manifest))
+    errors.extend(validate_simulation_engine_ids(manifest))
     errors.extend(validate_dimensions(manifest))
     return errors
 
@@ -2133,25 +2263,31 @@ def build_manifest() -> CurriculumManifest:
                 atomic_skill="store and manipulate memory addresses",
                 status="planned",
                 prerequisite_skills=["coding.variables", "coding.memory_model"],
+                simulation_engine_id="c_memory_v1",
                 learning_objectives=[
                     LearningObjective(
                         id="c.pointers.obj.address",
                         statement="A pointer holds a memory address, not a value directly.",
                         dimension="mental_model",
-                        interaction_type="visualize",
+                        instructional_intent="discover",
+                        widget_id="decision_card",
+                        frontend_step_type="explain",
                     ),
                     LearningObjective(
                         id="c.pointers.obj.dereference",
                         statement="Dereference a pointer to access the value at its address.",
                         dimension="mechanism",
-                        interaction_type="build",
-                        language_applicability=["c"],
+                        instructional_intent="predict",
+                        widget_id="execution_stepper",
+                        frontend_step_type="predict_output",
+                        simulation_engine_id="c_memory_v1",
                     ),
                 ],
                 pattern_family="indirection",
                 misconceptions=["a pointer and the value it points to are the same", "NULL and 0 are interchangeable"],
                 company_relevance=["tcs", "infosys", "wipro"],
-                supported_interactions=["visualize", "build", "debug"],
+                supported_intents=["discover", "predict", "construct", "debug"],
+                supported_widgets=["execution_stepper", "decision_card"],
                 estimated_minutes=25,
             ),
         ],

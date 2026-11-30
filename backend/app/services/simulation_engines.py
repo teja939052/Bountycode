@@ -908,4 +908,246 @@ class ConstraintEngine(SimulationEngine):
         )
 
 
+# ════════════════════════════════════════════════════════════════════════
+# 6. C Memory & Pointers Engine
+# ════════════════════════════════════════════════════════════════════════
+
+
+class CMemoryEngine(SimulationEngine):
+    """Simulates C memory model: addresses, pointers, dereferencing, pointer arithmetic.
+
+    Models memory as an array of cells with explicit addresses.
+    Pointer variables hold addresses, not values directly.
+    Does NOT simulate undefined behavior as if it had a defined result.
+    """
+
+    engine_id = "c_memory_v1"
+    label = "C Memory & Pointers"
+    subject = "c_memory"
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        array_size = parameters.get("array_size", 5)
+        element_size = parameters.get("element_size", 4)  # bytes per int
+        base_address = parameters.get("base_address", 1000)
+        initial_values = parameters.get("initial_values", [0] * array_size)
+        pointer_start = parameters.get("pointer_start", base_address)
+
+        # Memory cells: address -> value
+        memory = {}
+        for i in range(array_size):
+            addr = base_address + i * element_size
+            memory[addr] = initial_values[i] if i < len(initial_values) else 0
+
+        return {
+            "memory": memory,
+            "base_address": base_address,
+            "element_size": element_size,
+            "array_size": array_size,
+            "variables": {},  # variable name -> value (int for scalars, address for pointers)
+            "pointer_variables": set(),  # variables that are pointers
+            "output": [],
+            "completed": False,
+            "error": None,
+            "seed": seed,
+        }
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        actions = [
+            "declare_pointer",      # declare a pointer variable
+            "assign_pointer",       # point a pointer to an address
+            "dereference_read",     # read *p
+            "dereference_write",    # write *p = value
+            "pointer_increment",    # p++
+            "pointer_decrement",    # p--
+            "print_value",          # print variable value
+            "print_address",        # print pointer address
+        ]
+        if state.get("completed") or state.get("error"):
+            actions = ["reset"]
+        return actions
+
+    def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
+        state = dict(state)
+        state["error"] = None
+
+        variables = state["variables"]
+        memory = state["memory"]
+        base_address = state["base_address"]
+        element_size = state["element_size"]
+        array_size = state["array_size"]
+
+        if action == "declare_pointer":
+            name = action_payload.get("name")
+            if name:
+                variables[name] = None  # uninitialized pointer
+                state["pointer_variables"].add(name)
+
+        elif action == "assign_pointer":
+            name = action_payload.get("name")
+            address = action_payload.get("address")
+            if name is not None and address is not None:
+                # Validate address is within array bounds
+                if address < base_address or address >= base_address + array_size * element_size:
+                    state["error"] = f"Address {address} is outside array bounds [{base_address}, {base_address + array_size * element_size})"
+                elif (address - base_address) % element_size != 0:
+                    state["error"] = f"Address {address} is not aligned to element size {element_size}"
+                else:
+                    variables[name] = address
+
+        elif action == "dereference_read":
+            name = action_payload.get("name")
+            target_var = action_payload.get("target_variable")
+            if name in state["pointer_variables"]:
+                addr = variables.get(name)
+                if addr is None:
+                    state["error"] = f"Pointer '{name}' is uninitialized (NULL)"
+                elif addr not in memory:
+                    state["error"] = f"Pointer '{name}' points to invalid address {addr}"
+                else:
+                    if target_var:
+                        variables[target_var] = memory[addr]
+
+        elif action == "dereference_write":
+            name = action_payload.get("name")
+            value = action_payload.get("value")
+            if name in state["pointer_variables"]:
+                addr = variables.get(name)
+                if addr is None:
+                    state["error"] = f"Pointer '{name}' is uninitialized (NULL)"
+                elif addr not in memory:
+                    state["error"] = f"Pointer '{name}' points to invalid address {addr}"
+                else:
+                    memory[addr] = value
+
+        elif action == "pointer_increment":
+            name = action_payload.get("name")
+            if name in state["pointer_variables"]:
+                addr = variables.get(name)
+                if addr is None:
+                    state["error"] = f"Pointer '{name}' is uninitialized (NULL)"
+                else:
+                    new_addr = addr + element_size
+                    if new_addr >= base_address + array_size * element_size:
+                        state["error"] = f"Pointer '{name}' incremented past array bounds"
+                    else:
+                        variables[name] = new_addr
+
+        elif action == "pointer_decrement":
+            name = action_payload.get("name")
+            if name in state["pointer_variables"]:
+                addr = variables.get(name)
+                if addr is None:
+                    state["error"] = f"Pointer '{name}' is uninitialized (NULL)"
+                else:
+                    new_addr = addr - element_size
+                    if new_addr < base_address:
+                        state["error"] = f"Pointer '{name}' decremented before array start"
+                    else:
+                        variables[name] = new_addr
+
+        elif action == "print_value":
+            name = action_payload.get("name")
+            if name in variables:
+                val = variables[name]
+                state["output"].append(f"{name} = {val}")
+            else:
+                state["error"] = f"Variable '{name}' not declared"
+
+        elif action == "print_address":
+            name = action_payload.get("name")
+            if name in state["pointer_variables"]:
+                addr = variables[name]
+                state["output"].append(f"{name} = {addr} (0x{addr:x})")
+            else:
+                state["error"] = f"Pointer '{name}' not declared"
+
+        return state
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        # Show memory as address -> value pairs, sorted by address
+        sorted_memory = sorted(state["memory"].items())
+        pointer_state = {}
+        for name in state["pointer_variables"]:
+            addr = state["variables"].get(name)
+            pointer_state[name] = {
+                "address": addr,
+                "dereferenced_value": state["memory"].get(addr) if addr is not None and addr in state["memory"] else None,
+                "is_null": addr is None,
+            }
+        return {
+            "memory": sorted_memory,
+            "base_address": state["base_address"],
+            "element_size": state["element_size"],
+            "array_size": state["array_size"],
+            "pointers": pointer_state,
+            "scalar_variables": {
+                k: v for k, v in state["variables"].items()
+                if k not in state["pointer_variables"]
+            },
+            "output": state.get("output", []),
+            "error": state.get("error"),
+            "completed": state.get("completed", False),
+        }
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        return state.get("completed", False)
+
+    def evaluate_submission(
+        self,
+        submission: Dict[str, Any],
+        private_context: Dict[str, Any],
+    ) -> InteractionResult:
+        """Evaluate a pointer manipulation submission."""
+        expected_memory = private_context.get("expected_memory", {})
+        expected_pointers = private_context.get("expected_pointers", {})
+        submitted_memory = submission.get("memory", {})
+        submitted_pointers = submission.get("pointers", {})
+
+        if submitted_memory is None or submitted_pointers is None:
+            return InteractionResult(
+                correct=None,
+                score=0.0,
+                max_score=1.0,
+                feedback="No memory state submitted.",
+                next_state=LessonState.FEEDBACK,
+            )
+
+        # Compare memory state
+        memory_correct = dict(submitted_memory) == dict(expected_memory)
+        # Compare pointer addresses
+        pointers_correct = dict(submitted_pointers) == dict(expected_pointers)
+
+        correct = memory_correct and pointers_correct
+
+        feedback_parts = []
+        if not memory_correct:
+            feedback_parts.append(f"Memory values don't match expected state.")
+        if not pointers_correct:
+            feedback_parts.append(f"Pointer addresses don't match expected state.")
+
+        feedback = " ".join(feedback_parts) if feedback_parts else "Correct memory state!"
+
+        misconception_id = None
+        if not correct:
+            # Check for common misconceptions
+            if memory_correct and not pointers_correct:
+                misconception_id = "pointer_address_confusion"
+            elif not memory_correct and pointers_correct:
+                misconception_id = "dereference_confusion"
+            else:
+                misconception_id = "pointer_state_misconception"
+
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback=feedback,
+            misconception_id=misconception_id,
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+
+register_simulation_engine(CMemoryEngine())
+
 register_simulation_engine(ConstraintEngine())
+

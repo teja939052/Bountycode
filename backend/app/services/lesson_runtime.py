@@ -20,7 +20,10 @@ from pydantic import BaseModel, Field
 
 from app.content.curriculum_manifest import (
     CURRICULUM_MANIFEST,
-    INTERACTION_TYPES,
+    FRONTEND_STEP_TYPES,
+    INSTRUCTIONAL_INTENT,
+    SIMULATION_ENGINE_TYPES,
+    WIDGET_TYPES,
     validate_manifest,
 )
 from app.content.curriculum_quarantine import is_servable
@@ -32,6 +35,7 @@ from app.content.world_registry import (
     total_lesson_count,
     world_count,
 )
+from app.content.representative_examples import EXAMPLE_BY_ID
 
 
 # ─── Runtime States ───────────────────────────────────────────────────────
@@ -86,6 +90,7 @@ class LessonSession(BaseModel):
     step_results: Dict[str, InteractionResult] = Field(default_factory=dict)
     submissions: List[SubmissionRecord] = Field(default_factory=list)
     hints_used: Dict[str, int] = Field(default_factory=dict)
+    simulation_states: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
     max_retries_per_step: int = 3
     completed: bool = False
     completed_at: Optional[str] = None
@@ -100,7 +105,7 @@ class WidgetDefinition(BaseModel):
     """Reusable interaction primitive definition."""
     widget_id: str
     label: str
-    interaction_type: str  # must be in INTERACTION_TYPES
+    widget_type: str  # must be in WIDGET_TYPES
     public_property_schema: Dict[str, Any] = Field(default_factory=dict)
     allowed_actions: List[str] = Field(default_factory=list)
     submission_payload_schema: Dict[str, Any] = Field(default_factory=dict)
@@ -114,8 +119,8 @@ WIDGET_REGISTRY: Dict[str, WidgetDefinition] = {}
 
 def register_widget(widget: WidgetDefinition) -> None:
     """Register a reusable interaction primitive."""
-    if widget.interaction_type not in INTERACTION_TYPES:
-        raise ValueError(f"Unknown interaction type: {widget.interaction_type}")
+    if widget.widget_type not in WIDGET_TYPES:
+        raise ValueError(f"Unknown widget type: {widget.widget_type}")
     WIDGET_REGISTRY[widget.widget_id] = widget
 
 
@@ -230,6 +235,8 @@ class LessonRuntime:
 
         lesson = get_lesson_by_id(lesson_id)
         if lesson is None:
+            lesson = EXAMPLE_BY_ID.get(lesson_id)
+        if lesson is None:
             raise ValueError(f"Lesson {lesson_id} not found")
 
         session = LessonSession(
@@ -271,6 +278,8 @@ class LessonRuntime:
 
         lesson = get_lesson_by_id(session.lesson_id)
         if lesson is None:
+            lesson = EXAMPLE_BY_ID.get(session.lesson_id)
+        if lesson is None:
             return session, None, "lesson_not_found"
 
         steps = lesson.steps
@@ -304,6 +313,8 @@ class LessonRuntime:
                     return existing.result, None  # Return previous result
 
         lesson = get_lesson_by_id(session.lesson_id)
+        if lesson is None:
+            lesson = EXAMPLE_BY_ID.get(session.lesson_id)
         if lesson is None:
             return None, "lesson_not_found"
 
@@ -363,6 +374,8 @@ class LessonRuntime:
 
         lesson = get_lesson_by_id(session.lesson_id)
         if lesson is None:
+            lesson = EXAMPLE_BY_ID.get(session.lesson_id)
+        if lesson is None:
             return None, "lesson_not_found"
 
         # Parse step index from step_id (format: lesson_id_step_index)
@@ -400,26 +413,31 @@ class LessonRuntime:
         action_payload: Dict[str, Any],
         session: LessonSession,
     ) -> InteractionResult:
-        """Evaluate a step interaction. Server-authoritative."""
-        step_type = getattr(step, "step_type", "explain")
+        """Evaluate a step interaction. Server-authoritative.
 
-        # Use simulation engine if step references one
+        Separates four responsibilities:
+        - instructional_intent: what the student should learn
+        - widget_id: the student-facing control
+        - simulation_engine_id: deterministic state transitions
+        - evaluator_id: how understanding is assessed
+        """
+        step_type = getattr(step, "step_type", "explain")
+        step_id = f"{session.lesson_id}_step_{session.current_step_index}"
+
+        # ── Simulation engine path ──
         engine_id = getattr(step, "simulation_engine_id", None)
         if engine_id:
-            engine = get_simulation_engine(engine_id)
-            if engine:
-                private_context = action_payload.get("_private_context", {})
-                return engine.evaluate_submission(action_payload, private_context)
+            return self._evaluate_simulation_step(
+                step, action, action_payload, session, step_id, engine_id
+            )
 
-        # Default evaluation based on step type
+        # ── Default evaluation based on frontend step type ──
         if step_type in ("predict_output", "fill_blank", "debug_choice"):
             return self._evaluate_choice_step(step, action_payload)
         if step_type in ("code_lab", "sql_lab"):
             return self._evaluate_code_step(step, action_payload)
         if step_type == "order_steps":
             return self._evaluate_order_step(step, action_payload)
-        if step_type == "sql_lab":
-            return self._evaluate_sql_step(step, action_payload)
 
         # Teaching interaction — no mastery awarded
         return InteractionResult(
@@ -429,6 +447,189 @@ class LessonRuntime:
             feedback="Teaching interaction recorded.",
             next_state=LessonState.TRANSITIONING,
         )
+
+    def _evaluate_simulation_step(
+        self,
+        step: Any,
+        action: str,
+        action_payload: Dict[str, Any],
+        session: LessonSession,
+        step_id: str,
+        engine_id: str,
+    ) -> InteractionResult:
+        """Evaluate a step that uses a deterministic simulation engine.
+
+        Separates exploration (state transition) from submission (graded).
+        """
+        engine = get_simulation_engine(engine_id)
+        if engine is None:
+            return InteractionResult(
+                correct=None,
+                score=0.0,
+                max_score=1.0,
+                feedback=f"Simulation engine '{engine_id}' not available.",
+                next_state=LessonState.ERROR,
+            )
+
+        # Initialize simulation state if this is the first interaction with this step
+        if step_id not in session.simulation_states:
+            parameters = getattr(step, "simulation_parameters", {}) or {}
+            seed = action_payload.get("seed", 42)
+            session.simulation_states[step_id] = engine.initialize(parameters, seed)
+            session.updated_at = datetime.now(timezone.utc).isoformat()
+
+        state = session.simulation_states[step_id]
+
+        # ── Determine if this is a submission (scored) or exploration (teaching) ──
+        submission_actions = {"predict_variable", "submit_answer", "submit_array",
+                              "submit_assignment", "submit_query", "check_constraint"}
+        is_submission = action in submission_actions
+
+        if is_submission:
+            # Server-authoritative evaluation — never trust client results
+            private_context = self._build_private_context(engine, state, step, action_payload)
+            result = engine.evaluate_submission(action_payload, private_context)
+
+            # Record submission
+            submission_id = action_payload.get("submission_id") or str(uuid.uuid4())
+            submission = SubmissionRecord(
+                submission_id=submission_id,
+                step_id=step_id,
+                student_id=session.student_id,
+                lesson_id=session.lesson_id,
+                attempt_number=len(
+                    [s for s in session.submissions if s.step_id == step_id]
+                )
+                + 1,
+                payload=action_payload,
+                result=result,
+            )
+            session.submissions.append(submission)
+            session.step_results[step_id] = result
+            session.updated_at = datetime.now(timezone.utc).isoformat()
+
+            # Transition state
+            session.state = result.next_state
+            if result.next_state == LessonState.TRANSITIONING:
+                session.current_step_index += 1
+                session.state = LessonState.PRESENTING
+
+            # Check completion
+            if session.current_step_index >= len(getattr(step, "steps", []) or []):
+                session.completed = True
+                session.completed_at = datetime.now(timezone.utc).isoformat()
+                session.state = LessonState.COMPLETED
+
+            return result
+        else:
+            # Exploration action — apply deterministic state transition
+            allowed = engine.allowed_actions(state)
+            if action not in allowed:
+                return InteractionResult(
+                    correct=None,
+                    score=0.0,
+                    max_score=1.0,
+                    feedback=f"Action '{action}' not allowed in current state.",
+                    next_state=LessonState.FEEDBACK,
+                )
+
+            new_state = engine.transition(state, action, action_payload)
+            session.simulation_states[step_id] = new_state
+            session.updated_at = datetime.now(timezone.utc).isoformat()
+
+            # Return public view — no private data leaks to client
+            public_view = engine.public_view(new_state)
+            return InteractionResult(
+                correct=None,
+                score=0.0,
+                max_score=0.0,
+                feedback="State updated.",
+                next_state=LessonState.ACTING,
+                private_data={"simulation_public_view": public_view},
+            )
+
+    def _build_private_context(
+        self,
+        engine: Any,
+        state: Dict[str, Any],
+        step: Any,
+        action_payload: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Build private context for server-authoritative evaluation.
+
+        Private context contains expected results that must never be sent
+        to the client. Derived from the step definition and simulation state.
+        """
+        private_context: Dict[str, Any] = {}
+
+        # Expected answer from step definition
+        if hasattr(step, "answer") and step.answer:
+            private_context["expected_answer"] = step.answer
+        if hasattr(step, "correct_index") and step.correct_index is not None:
+            private_context["correct_index"] = step.correct_index
+        if hasattr(step, "correct_order") and step.correct_order:
+            private_context["correct_order"] = step.correct_order
+        if hasattr(step, "expected_output") and step.expected_output:
+            private_context["expected_output"] = step.expected_output
+
+        # Simulation-derived expected values
+        engine_id = getattr(step, "simulation_engine_id", None)
+        if engine_id == "programming_state_v1":
+            private_context["actual_variables"] = state.get("variables", {})
+            private_context["expected_output"] = state.get("output", [])
+        elif engine_id == "array_algorithm_v1":
+            private_context["actual_array"] = state.get("array", [])
+        elif engine_id == "mathematical_v1":
+            private_context["expected_value"] = state.get("current_value", 0)
+            private_context["tolerance"] = 0.01
+        elif engine_id == "relational_table_v1":
+            private_context["expected_result"] = state.get("current_result")
+        elif engine_id == "constraint_v1":
+            private_context["expected_assignment"] = (
+                action_payload.get("_expected_assignment", {})
+            )
+
+        return private_context
+
+    def get_simulation_public_view(
+        self,
+        session_id: str,
+        step_id: str,
+    ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+        """Return the public view of simulation state for a step.
+
+        Used by the frontend to render the current visualization state.
+        Never returns private data.
+        """
+        session = self._sessions.get(session_id)
+        if session is None:
+            return None, "session_not_found"
+
+        state = session.simulation_states.get(step_id)
+        if state is None:
+            return None, "no_simulation_state"
+
+        lesson = get_lesson_by_id(session.lesson_id)
+        if lesson is None:
+            lesson = EXAMPLE_BY_ID.get(session.lesson_id)
+        if lesson is None:
+            return None, "lesson_not_found"
+
+        steps = lesson.steps
+        step_index = int(step_id.rsplit("_", 1)[-1]) if "_" in step_id else 0
+        if step_index >= len(steps):
+            return None, "step_not_found"
+
+        step = steps[step_index]
+        engine_id = getattr(step, "simulation_engine_id", None)
+        if engine_id is None:
+            return None, "no_simulation_engine"
+
+        engine = get_simulation_engine(engine_id)
+        if engine is None:
+            return None, "engine_not_available"
+
+        return engine.public_view(state), None
 
     def _evaluate_choice_step(self, step: Any, payload: Dict[str, Any]) -> InteractionResult:
         selected = payload.get("selected_index")
@@ -508,7 +709,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="decision_card",
         label="Decision Card",
-        interaction_type="predict",
+        widget_type="decision_card",
         public_property_schema={
             "question": "string",
             "options": "array[{id: string, text: string}]",
@@ -521,7 +722,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="numerical_entry",
         label="Numerical Entry",
-        interaction_type="numerical",
+        widget_type="numerical_entry",
         public_property_schema={
             "question": "string",
             "unit": "string?",
@@ -535,7 +736,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="slider",
         label="Slider / Mathematical Manipulation",
-        interaction_type="manipulate",
+        widget_type="slider",
         public_property_schema={
             "min": "number",
             "max": "number",
@@ -550,7 +751,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="parsons_puzzle",
         label="Parsons Code-Ordering Puzzle",
-        interaction_type="build",
+        widget_type="parsons_puzzle",
         public_property_schema={
             "code_blocks": "array[{id: string, code: string}]",
             "target_language": "string",
@@ -563,7 +764,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="cloze_tokens",
         label="Cloze Tokens",
-        interaction_type="predict",
+        widget_type="cloze_tokens",
         public_property_schema={
             "text": "string",
             "tokens": "array[{id: string, text: string, options: array[string]}]",
@@ -576,7 +777,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="execution_stepper",
         label="Execution Stepper",
-        interaction_type="trace",
+        widget_type="execution_stepper",
         public_property_schema={
             "code_lines": "array[{line_number: number, code: string}]",
             "language": "string",
@@ -589,7 +790,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="array_manipulation",
         label="Array Manipulation",
-        interaction_type="manipulate",
+        widget_type="array_manipulation",
         public_property_schema={
             "array": "array",
             "pointers": "object",
@@ -603,7 +804,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="table_manipulation",
         label="Table Manipulation",
-        interaction_type="sql",
+        widget_type="table_manipulation",
         public_property_schema={
             "tables": "object",
             "operations": "array[string]",
@@ -616,7 +817,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="code_sandbox",
         label="Code Sandbox",
-        interaction_type="build",
+        widget_type="code_sandbox",
         public_property_schema={
             "language": "string",
             "starter_code": "string?",
@@ -630,7 +831,7 @@ def _register_builtin_widgets() -> None:
     register_widget(WidgetDefinition(
         widget_id="constraint_puzzle",
         label="Constraint Puzzle",
-        interaction_type="constraint",
+        widget_type="constraint_puzzle",
         public_property_schema={
             "entities": "array[string]",
             "positions": "array",
