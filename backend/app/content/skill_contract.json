@@ -1,15 +1,11 @@
 {
   "$schema": "https://bountycode.ai/schema/skill-contract-1.0.json",
   "title": "BountyCode \u2014 Canonical Skill Contract for Question Contributors",
-  "version": "1.1.0-foundation1-expanded",
+  "version": "1.2.0-foundation1-expanded",
   "generated_by": "backend/app/content/curriculum_manifest.py",
-  "generated_at": "2026-11-30T09:15:00Z",
-  "description": "Machine-readable skill contract for mapping questions to canonical skills. Questions and lessons must reference the same skill identifiers. Do not create a second question store.",
-  "schema_version": "1.1.0",
-  "contract_stability": "stable_for_v1",
-  "total_canonical_skills": 67,
+  "total_canonical_skills": 75,
   "published_skills": 4,
-  "planned_skills": 63,
+  "planned_skills": 71,
   "domains": {
     "dsa": {
       "label": "Arrays",
@@ -3087,7 +3083,31 @@
     "technical_interview.problem_solving_approach": [
       "dsa.arrays"
     ],
-    "behavioral_interview.star_method": []
+    "behavioral_interview.star_method": [],
+    "dsa.fixed_sliding_window": [
+      "dsa.arrays"
+    ],
+    "dsa.variable_sliding_window": [
+      "dsa.fixed_sliding_window"
+    ],
+    "dsa.prefix_sum": [
+      "dsa.arrays"
+    ],
+    "dsa.difference_array": [
+      "dsa.prefix_sum"
+    ],
+    "aptitude.trains_boats_streams": [
+      "aptitude.relative_speed"
+    ],
+    "sql.normalization": [
+      "sql.queries"
+    ],
+    "sql.acid_transactions": [
+      "sql.queries"
+    ],
+    "os.deadlocks": [
+      "os.process_scheduling"
+    ]
   },
   "misconceptions_by_skill": {
     "coding.variables": [
@@ -3315,6 +3335,38 @@
     "behavioral_interview.star_method": [
       "STAR is only for leadership questions",
       "the Result is the only important part"
+    ],
+    "dsa.fixed_sliding_window": [
+      "sliding window always uses two pointers",
+      "window size never changes"
+    ],
+    "dsa.variable_sliding_window": [
+      "variable window always shrinks from left",
+      "window never resets"
+    ],
+    "dsa.prefix_sum": [
+      "prefix sum works for negative numbers without adjustment",
+      "prefix sum requires O(n) query"
+    ],
+    "dsa.difference_array": [
+      "difference array is the same as prefix sum",
+      "difference array requires O(n) per update"
+    ],
+    "aptitude.trains_boats_streams": [
+      "relative speed is always sum of speeds",
+      "stream speed adds to boat speed downstream"
+    ],
+    "sql.normalization": [
+      "higher normal form is always better",
+      "normalization always improves performance"
+    ],
+    "sql.acid_transactions": [
+      "transactions are only for banking",
+      "COMMIT cannot be rolled back"
+    ],
+    "os.deadlocks": [
+      "deadlocks can always be prevented",
+      "deadlocks are the same as livelocks"
     ]
   },
   "pattern_families_by_skill": {
@@ -3384,7 +3436,15 @@
     "software_engineering.git_version_control": "version_control",
     "communication.grammar_fundamentals": "grammar",
     "technical_interview.problem_solving_approach": "interview_approach",
-    "behavioral_interview.star_method": "behavioral_structure"
+    "behavioral_interview.star_method": "behavioral_structure",
+    "dsa.fixed_sliding_window": "sliding_window",
+    "dsa.variable_sliding_window": "sliding_window",
+    "dsa.prefix_sum": "prefix_sum",
+    "dsa.difference_array": "difference_array",
+    "aptitude.trains_boats_streams": "relative_motion",
+    "sql.normalization": "normalization",
+    "sql.acid_transactions": "transactions",
+    "os.deadlocks": "deadlocks"
   },
   "language_applicability_by_skill": {},
   "company_relevance_by_skill": {
@@ -3758,6 +3818,51 @@
       "wipro",
       "accenture",
       "cognizant"
+    ],
+    "dsa.fixed_sliding_window": [
+      "amazon",
+      "microsoft",
+      "google",
+      "tcs",
+      "infosys"
+    ],
+    "dsa.variable_sliding_window": [
+      "amazon",
+      "microsoft",
+      "google",
+      "tcs",
+      "infosys"
+    ],
+    "dsa.prefix_sum": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "dsa.difference_array": [
+      "tcs",
+      "infosys"
+    ],
+    "aptitude.trains_boats_streams": [
+      "tcs",
+      "infosys",
+      "wipro"
+    ],
+    "sql.normalization": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "sql.acid_transactions": [
+      "tcs",
+      "infosys",
+      "wipro",
+      "accenture"
+    ],
+    "os.deadlocks": [
+      "tcs",
+      "infosys",
+      "wipro"
     ]
   },
   "supported_interaction_types": [
@@ -3918,10 +4023,10 @@
     "duplicate_id_check": "Lesson IDs and question IDs must be unique across all content files. Duplicate IDs cause silent overwrites."
   },
   "skill_count_summary": {
-    "total_canonical_skills": 67,
+    "total_canonical_skills": 75,
     "published_skills": 4,
-    "planned_skills": 63,
-    "domains": 22,
+    "planned_skills": 71,
+    "domains": 26,
     "by_domain": {
       "coding": 12,
       "dsa": 11,
@@ -3944,13 +4049,11 @@
       "software_engineering": 1,
       "communication": 1,
       "technical_interview": 1,
-      "behavioral_interview": 1
+      "behavioral_interview": 1,
+      "dsa_advanced": 4,
+      "aptitude_advanced": 1,
+      "sql_advanced": 2,
+      "os_advanced": 1
     }
-  },
-  "contact": {
-    "skill_contract_owner": "curriculum_manifest.py",
-    "question_store_owner": "backend/app/services/question_store.py",
-    "question_standard_owner": "backend/app/services/question_standard.py",
-    "trust_pipeline_owner": "backend/app/services/content_verification.py"
   }
 }

@@ -2696,6 +2696,308 @@ def build_manifest() -> CurriculumManifest:
         topics=bi_topics,
     ))
 
+    # ═════════════════════════════════════════════════════════════════════
+    # Additional DSA skills - sliding window variants, prefix sums, etc.
+    # ═════════════════════════════════════════════════════════════════════
+    dsa_extra_topics: List[TopicDefinition] = []
+    dsa_extra_topics.append(TopicDefinition(
+        id="dsa.advanced_patterns",
+        name="Advanced DSA Patterns",
+        domain="dsa",
+        atomic_skills=[
+            AtomicSkill(
+                id="dsa.fixed_sliding_window",
+                domain="dsa",
+                topic="dsa.advanced_patterns",
+                concept="fixed sliding window",
+                atomic_skill="fixed-size window sliding over array",
+                status="planned",
+                prerequisite_skills=["dsa.arrays"],
+                learning_objectives=[
+                    LearningObjective(
+                        id="dsa.fixed_sliding_window.obj.what",
+                        statement="Fixed sliding window maintains a window of fixed size k over an array.",
+                        dimension="foundational_knowledge",
+                        interaction_type="discover",
+                    ),
+                    LearningObjective(
+                        id="dsa.fixed_sliding_window.obj.build",
+                        statement="Implement maximum sum subarray of size k using fixed sliding window.",
+                        dimension="implementation",
+                        interaction_type="build",
+                        language_applicability=["python", "java", "cpp", "c"],
+                    ),
+                ],
+                pattern_family="sliding_window",
+                misconceptions=["sliding window always uses two pointers", "window size never changes"],
+                company_relevance=["amazon", "microsoft", "google", "tcs", "infosys"],
+                supported_interactions=["discover", "build", "manipulate"],
+                estimated_minutes=25,
+            ),
+            AtomicSkill(
+                id="dsa.variable_sliding_window",
+                domain="dsa",
+                topic="dsa.advanced_patterns",
+                concept="variable sliding window",
+                atomic_skill="variable-size window expanding/contracting based on condition",
+                status="planned",
+                prerequisite_skills=["dsa.fixed_sliding_window"],
+                learning_objectives=[
+                    LearningObjective(
+                        id="dsa.variable_sliding_window.obj.what",
+                        statement="Variable sliding window expands/contracts based on a condition (e.g., sum >= target).",
+                        dimension="foundational_knowledge",
+                        interaction_type="discover",
+                    ),
+                    LearningObjective(
+                        id="dsa.variable_sliding_window.obj.build",
+                        statement="Implement minimum size subarray sum using variable sliding window.",
+                        dimension="implementation",
+                        interaction_type="build",
+                        language_applicability=["python", "java", "cpp", "c"],
+                    ),
+                ],
+                pattern_family="sliding_window",
+                misconceptions=["variable window always shrinks from left", "window never resets"],
+                company_relevance=["amazon", "microsoft", "google", "tcs", "infosys"],
+                supported_interactions=["discover", "build", "manipulate"],
+                estimated_minutes=30,
+            ),
+            AtomicSkill(
+                id="dsa.prefix_sum",
+                domain="dsa",
+                topic="dsa.advanced_patterns",
+                concept="prefix sum",
+                atomic_skill="precompute cumulative sums for O(1) range queries",
+                status="planned",
+                prerequisite_skills=["dsa.arrays"],
+                learning_objectives=[
+                    LearningObjective(
+                        id="dsa.prefix_sum.obj.what",
+                        statement="Prefix sum array stores cumulative sum up to each index.",
+                        dimension="foundational_knowledge",
+                        interaction_type="discover",
+                    ),
+                    LearningObjective(
+                        id="dsa.prefix_sum.obj.build",
+                        statement="Answer range sum queries in O(1) using prefix sum array.",
+                        dimension="implementation",
+                        interaction_type="build",
+                        language_applicability=["python", "java", "cpp", "c"],
+                    ),
+                ],
+                pattern_family="prefix_sum",
+                misconceptions=["prefix sum works for negative numbers without adjustment", "prefix sum requires O(n) query"],
+                company_relevance=["tcs", "infosys", "wipro"],
+                supported_interactions=["discover", "build"],
+                estimated_minutes=20,
+            ),
+            AtomicSkill(
+                id="dsa.difference_array",
+                domain="dsa",
+                topic="dsa.advanced_patterns",
+                concept="difference array",
+                atomic_skill="efficient range updates using difference array",
+                status="planned",
+                prerequisite_skills=["dsa.prefix_sum"],
+                learning_objectives=[
+                    LearningObjective(
+                        id="dsa.difference_array.obj.what",
+                        statement="Difference array stores differences between adjacent elements for efficient range updates.",
+                        dimension="foundational_knowledge",
+                        interaction_type="discover",
+                    ),
+                    LearningObjective(
+                        id="dsa.difference_array.obj.build",
+                        statement="Apply multiple range updates in O(1) each using difference array.",
+                        dimension="implementation",
+                        interaction_type="build",
+                        language_applicability=["python", "java", "cpp", "c"],
+                    ),
+                ],
+                pattern_family="difference_array",
+                misconceptions=["difference array is the same as prefix sum", "difference array requires O(n) per update"],
+                company_relevance=["tcs", "infosys"],
+                supported_interactions=["discover", "build"],
+                estimated_minutes=20,
+            ),
+        ],
+    ))
+    dsa_domains_append = DomainDefinition(
+        id="dsa_advanced",
+        name="Advanced DSA Patterns",
+        topics=dsa_extra_topics,
+    )
+    domains.append(dsa_domains_append)
+
+    # ═════════════════════════════════════════════════════════════════════
+    # Additional aptitude skills - work rate, pipes and cisterns, etc.
+    # ═════════════════════════════════════════════════════════════════════
+    aptitude_extra_topics: List[TopicDefinition] = []
+    aptitude_extra_topics.append(TopicDefinition(
+        id="aptitude.advanced_work",
+        name="Advanced Work and Motion",
+        domain="aptitude",
+        atomic_skills=[
+            AtomicSkill(
+                id="aptitude.trains_boats_streams",
+                domain="aptitude",
+                topic="aptitude.advanced_work",
+                concept="relative_speed",
+                atomic_skill="compute relative speed in trains, boats, and streams problems",
+                status="planned",
+                prerequisite_skills=["aptitude.relative_speed"],
+                learning_objectives=[
+                    LearningObjective(
+                        id="aptitude.trains_boats_streams.obj.what",
+                        statement="Compute relative speed for trains, boats in streams, and relative motion.",
+                        dimension="foundational_knowledge",
+                        interaction_type="numerical",
+                    ),
+                    LearningObjective(
+                        id="aptitude.trains_boats_streams.obj.build",
+                        statement="Compute time to cross a bridge or platform using relative speed.",
+                        dimension="implementation",
+                        interaction_type="build",
+                    ),
+                ],
+                pattern_family="relative_motion",
+                misconceptions=["relative speed is always sum of speeds", "stream speed adds to boat speed downstream"],
+                company_relevance=["tcs", "infosys", "wipro"],
+                supported_interactions=["numerical", "build"],
+                estimated_minutes=20,
+            ),
+        ],
+    ))
+    apt_domains_append = DomainDefinition(
+        id="aptitude_advanced",
+        name="Advanced Quantitative Aptitude",
+        topics=aptitude_extra_topics,
+    )
+    domains.append(apt_domains_append)
+
+    # ══════════════════════════════════════════════════════════════════════
+    # Additional SQL skills - normalization, transactions, indexes
+    # ══════════════════════════════════════════════════════════════════════
+    sql_extra_topics: List[TopicDefinition] = []
+    sql_extra_topics.append(TopicDefinition(
+        id="sql.advanced",
+        name="Advanced SQL",
+        domain="sql",
+        atomic_skills=[
+            AtomicSkill(
+                id="sql.normalization",
+                domain="sql",
+                topic="sql.advanced",
+                concept="normalization",
+                atomic_skill="normalize database tables to reduce redundancy",
+                status="planned",
+                prerequisite_skills=["sql.queries"],
+                learning_objectives=[
+                    LearningObjective(
+                        id="sql.normalization.obj.what",
+                        statement="Normalization reduces data redundancy and improves data integrity.",
+                        dimension="foundational_knowledge",
+                        interaction_type="discover",
+                    ),
+                    LearningObjective(
+                        id="sql.normalization.obj.build",
+                        statement="Normalize a table to 3NF by eliminating transitive dependencies.",
+                        dimension="implementation",
+                        interaction_type="build",
+                    ),
+                ],
+                pattern_family="normalization",
+                misconceptions=["higher normal form is always better", "normalization always improves performance"],
+                company_relevance=["tcs", "infosys", "wipro", "accenture"],
+                supported_interactions=["discover", "build"],
+                estimated_minutes=25,
+            ),
+            AtomicSkill(
+                id="sql.acid_transactions",
+                domain="sql",
+                topic="sql.advanced",
+                concept="transactions",
+                atomic_skill="understand ACID properties and transaction management",
+                status="planned",
+                prerequisite_skills=["sql.queries"],
+                learning_objectives=[
+                    LearningObjective(
+                        id="sql.transactions.obj.acid",
+                        statement="ACID properties: Atomicity, Consistency, Isolation, Durability.",
+                        dimension="foundational_knowledge",
+                        interaction_type="discover",
+                    ),
+                    LearningObjective(
+                        id="sql.transactions.obj.build",
+                        statement="Use BEGIN TRANSACTION, COMMIT, ROLLBACK for transaction management.",
+                        dimension="implementation",
+                        interaction_type="build",
+                        language_applicability=["sql"],
+                    ),
+                ],
+                pattern_family="transactions",
+                misconceptions=["transactions are only for banking", "COMMIT cannot be rolled back"],
+                company_relevance=["tcs", "infosys", "wipro", "accenture"],
+                supported_interactions=["discover", "build"],
+                estimated_minutes=20,
+            ),
+        ],
+    ))
+    sql_domains_append = DomainDefinition(
+        id="sql_advanced",
+        name="Advanced SQL",
+        topics=sql_extra_topics,
+    )
+    domains.append(sql_domains_append)
+
+    # ══════════════════════════════════════════════════════════════════════
+    # Additional OS skills - scheduling, memory management
+    # ══════════════════════════════════════════════════════════════════════
+    os_extra_topics: List[TopicDefinition] = []
+    os_extra_topics.append(TopicDefinition(
+        id="os.advanced",
+        name="Advanced OS Concepts",
+        domain="os",
+        atomic_skills=[
+            AtomicSkill(
+                id="os.deadlocks",
+                domain="os",
+                topic="os.advanced",
+                concept="deadlocks",
+                atomic_skill="understand deadlock conditions and prevention",
+                status="planned",
+                prerequisite_skills=["os.process_scheduling"],
+                learning_objectives=[
+                    LearningObjective(
+                        id="os.deadlocks.obj.what",
+                        statement="Deadlocks occur when four conditions hold: mutual exclusion, hold and wait, no preemption, circular wait.",
+                        dimension="foundational_knowledge",
+                        interaction_type="discover",
+                    ),
+                    LearningObjective(
+                        id="os.deadlocks.obj.build",
+                        statement="Implement deadlock detection using resource allocation graph.",
+                        dimension="implementation",
+                        interaction_type="build",
+                        language_applicability=["python", "java", "cpp", "c"],
+                    ),
+                ],
+                pattern_family="deadlocks",
+                misconceptions=["deadlocks can always be prevented", "deadlocks are the same as livelocks"],
+                company_relevance=["tcs", "infosys", "wipro"],
+                supported_interactions=["discover", "build"],
+                estimated_minutes=25,
+            ),
+        ],
+    ))
+    os_domains_append = DomainDefinition(
+        id="os_advanced",
+        name="Advanced OS Concepts",
+        topics=os_extra_topics,
+    )
+    domains.append(os_domains_append)
+
     return CurriculumManifest(
         version="1.0.0-foundation1",
         domains=domains,
