@@ -23,14 +23,12 @@ import Spinner from "../components/ui/Spinner";
 const SKILL_ID = "dsa.two_pointers";
 const STORE_KEY = "tp.step.v1";
 
-type MCQ = { id: string; q: string; code?: string; options: string[]; correct: number; explain: string };
+type MCQ = { id: string; q: string; code?: string; options: string[] };
 
 const PREDICT: MCQ = {
   id: "tp-predict",
   q: "Trace it first — after `s = nums[l] + nums[r]`, if `s < target`, what should happen?",
   options: ["Move l right (l += 1)", "Move r left (r -= 1)", "Stop and return", "Reset both pointers"],
-  correct: 0,
-  explain: "If the sum is too small, you need a larger value — move the left pointer right.",
 };
 
 const BREAK: MCQ = {
@@ -43,29 +41,23 @@ const BREAK: MCQ = {
     "Should use a hash map instead",
     "Loop should be while l <= r",
   ],
-  correct: 1,
-  explain: "Moving both pointers every iteration skips combinations. Only move the pointer that fixes the sum.",
 };
 
 const DEBUG: MCQ = {
   id: "tp-debug",
   q: "Fix it — after computing `s`, which line goes inside `if s < target`?",
   options: ["l += 1", "r -= 1", "return [l, r]", "break"],
-  correct: 0,
-  explain: "Sum too small → need larger sum → advance left pointer to a bigger value.",
 };
 
 const TRANSFER: MCQ = {
   id: "tp-transfer",
   q: "New disguise: Container With Most Water. Which pointer moves when height[l] < height[r]?",
   options: ["Move l (the shorter wall)", "Move r (the taller wall)", "Move both", "Neither"],
-  correct: 0,
-  explain: "Move the shorter wall — it is the bottleneck. Moving the taller wall can never increase area.",
 };
 
 const STAGES = ["Entry", "Feel", "Discover", "Predict", "Build", "Break", "Debug", "Transfer", "Prove", "Result"] as const;
 
-function MCQBlock({ mcq, picked, setPicked, revealed }: { mcq: MCQ; picked: number | null; setPicked: (i: number) => void; revealed: boolean }) {
+function MCQBlock({ mcq, picked, setPicked, revealed, feedback, onCheck }: { mcq: MCQ; picked: number | null; setPicked: (i: number) => void; revealed: boolean; feedback?: { correct: boolean; explanation: string }; onCheck: () => void }) {
   return (
     <div className="rounded-3xl border border-default bg-card p-5">
       <p className="text-[15px] font-semibold text-text-primary leading-snug">{mcq.q}</p>
@@ -74,8 +66,8 @@ function MCQBlock({ mcq, picked, setPicked, revealed }: { mcq: MCQ; picked: numb
       )}
       <div className="mt-3 space-y-2">
         {mcq.options.map((o, i) => {
-          const isRight = revealed && i === mcq.correct;
-          const isWrongPick = revealed && picked === i && i !== mcq.correct;
+          const isRight = revealed && feedback?.correct && picked === i;
+          const isWrongPick = revealed && picked === i && !feedback?.correct;
           return (
             <button
               key={i}
@@ -96,10 +88,15 @@ function MCQBlock({ mcq, picked, setPicked, revealed }: { mcq: MCQ; picked: numb
           );
         })}
       </div>
-      {revealed && (
-        <p className={`mt-2 text-[13px] ${picked === mcq.correct ? "text-emerald-700" : "text-red-600"}`}>
-          {picked === mcq.correct ? "Correct. " : "Not quite. "}{mcq.explain}
+      {revealed && feedback && (
+        <p className={`mt-2 text-[13px] ${feedback.correct ? "text-emerald-700" : "text-red-600"}`}>
+          {feedback.correct ? "Correct. " : "Not quite. "}{feedback.explanation}
         </p>
+      )}
+      {!revealed && picked !== null && (
+        <button onClick={onCheck} className="mt-3 min-h-[40px] rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+          Check decision
+        </button>
       )}
     </div>
   );
@@ -149,10 +146,12 @@ export default function TwoPointersMission() {
   const [stage, setStage] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [feedback, setFeedback] = useState<Record<string, { correct: boolean; explanation: string }>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [skillData, setSkillData] = useState<any>(null);
   const [journeyResult, setJourneyResult] = useState<any>(null);
+  const [assessmentCode, setAssessmentCode] = useState("");
 
   const attemptKey = useRef(
     typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
@@ -175,17 +174,33 @@ export default function TwoPointersMission() {
 
   const assessment_session_id = skillData?.assessment_session_id;
 
-  const checkMCQ = (n: number) => {
+  const checkMCQ = async (n: number) => {
     const mcqMap: Record<number, MCQ> = { 3: PREDICT, 5: BREAK, 6: DEBUG, 7: TRANSFER };
     const mcq = mcqMap[n];
     if (!mcq) return true;
     if (answers[mcq.id] == null) return false;
-    setRevealed((r) => ({ ...r, [mcq.id]: true }));
+    if (revealed[mcq.id]) return true;
+    if (!assessment_session_id) return false;
+    try {
+      const result = await requestWithRetry("/api/v1/two-pointers/interaction/check", {
+        method: "POST",
+        body: JSON.stringify({
+          assessment_session_id,
+          interaction_id: mcq.id,
+          choice: answers[mcq.id],
+        }),
+      });
+      setFeedback((f) => ({ ...f, [mcq.id]: result }));
+      setRevealed((r) => ({ ...r, [mcq.id]: true }));
+    } catch (e) {
+      setSubmitError(e instanceof Error ? e.message : "Could not check this decision");
+      return false;
+    }
     return true;
   };
 
-  const next = () => {
-    if (!checkMCQ(stage)) return;
+  const next = async () => {
+    if (!(await checkMCQ(stage))) return;
     setStage((s) => Math.min(s + 1, STAGES.length - 1));
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
@@ -225,6 +240,7 @@ export default function TwoPointersMission() {
     if (submitting) return;
     setSubmitting(true);
     setSubmitError(null);
+    setAssessmentCode(submittedAnswer);
     try {
       const res = await requestWithRetry("/api/v1/two-pointers/assess", {
         method: "POST",
@@ -426,7 +442,7 @@ export default function TwoPointersMission() {
         {[3].includes(stage) && (
           <section className="rounded-3xl border border-default bg-card p-5">
             <h2 className="font-display text-xl font-black">Predict — no running it first</h2>
-            <MCQBlock mcq={PREDICT} picked={answers[PREDICT.id] ?? null} setPicked={(i) => setAnswers((a) => ({ ...a, [PREDICT.id]: i }))} revealed={!!revealed[PREDICT.id]} />
+            <MCQBlock mcq={PREDICT} picked={answers[PREDICT.id] ?? null} setPicked={(i) => setAnswers((a) => ({ ...a, [PREDICT.id]: i }))} revealed={!!revealed[PREDICT.id]} feedback={feedback[PREDICT.id]} onCheck={() => { void checkMCQ(3); }} />
             <button onClick={next} className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-5 py-2 text-white font-semibold hover:bg-primary/90 transition-colors">
               Next → Build
             </button>
@@ -467,7 +483,7 @@ export default function TwoPointersMission() {
         {[5].includes(stage) && (
           <section className="rounded-3xl border border-default bg-card p-5">
             <h2 className="font-display text-xl font-black">Break — find the bug</h2>
-            <MCQBlock mcq={BREAK} picked={answers[BREAK.id] ?? null} setPicked={(i) => setAnswers((a) => ({ ...a, [BREAK.id]: i }))} revealed={!!revealed[BREAK.id]} />
+            <MCQBlock mcq={BREAK} picked={answers[BREAK.id] ?? null} setPicked={(i) => setAnswers((a) => ({ ...a, [BREAK.id]: i }))} revealed={!!revealed[BREAK.id]} feedback={feedback[BREAK.id]} onCheck={() => { void checkMCQ(5); }} />
             <button onClick={next} className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-5 py-2 text-white font-semibold hover:bg-primary/90 transition-colors">
               Next → Debug
             </button>
@@ -478,7 +494,7 @@ export default function TwoPointersMission() {
         {[6].includes(stage) && (
           <section className="rounded-3xl border border-default bg-card p-5">
             <h2 className="font-display text-xl font-black">Debug — fix it</h2>
-            <MCQBlock mcq={DEBUG} picked={answers[DEBUG.id] ?? null} setPicked={(i) => setAnswers((a) => ({ ...a, [DEBUG.id]: i }))} revealed={!!revealed[DEBUG.id]} />
+            <MCQBlock mcq={DEBUG} picked={answers[DEBUG.id] ?? null} setPicked={(i) => setAnswers((a) => ({ ...a, [DEBUG.id]: i }))} revealed={!!revealed[DEBUG.id]} feedback={feedback[DEBUG.id]} onCheck={() => { void checkMCQ(6); }} />
             <button onClick={next} className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-5 py-2 text-white font-semibold hover:bg-primary/90 transition-colors">
               Next → Transfer
             </button>
@@ -489,7 +505,7 @@ export default function TwoPointersMission() {
         {[7].includes(stage) && (
           <section className="rounded-3xl border border-default bg-card p-5">
             <h2 className="font-display text-xl font-black">Transfer — new disguise (Container Crisis)</h2>
-            <MCQBlock mcq={TRANSFER} picked={answers[TRANSFER.id] ?? null} setPicked={(i) => setAnswers((a) => ({ ...a, [TRANSFER.id]: i }))} revealed={!!revealed[TRANSFER.id]} />
+            <MCQBlock mcq={TRANSFER} picked={answers[TRANSFER.id] ?? null} setPicked={(i) => setAnswers((a) => ({ ...a, [TRANSFER.id]: i }))} revealed={!!revealed[TRANSFER.id]} feedback={feedback[TRANSFER.id]} onCheck={() => { void checkMCQ(7); }} />
             <button onClick={next} className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-5 py-2 text-white font-semibold hover:bg-primary/90 transition-colors">
               Next → Prove (Assessment)
             </button>
@@ -538,8 +554,42 @@ export default function TwoPointersMission() {
               {journeyResult.repair && (
                 <div>Repair: {journeyResult.repair.repair_id} — {journeyResult.repair.gap_code}</div>
               )}
-              <div>Session: {assessment_session_id}</div>
+              {journeyResult.retest && (
+                <div>Retest: {journeyResult.retest.passed ? "mastery evidence recorded" : "needs another repair"}</div>
+              )}
             </div>
+            {!journeyResult.diagnose && (
+              <button
+                onClick={() => { void submitDiagnose(assessmentCode); }}
+                disabled={submitting}
+                className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-primary bg-white px-5 py-2 text-sm font-semibold text-primary disabled:opacity-50"
+              >
+                Diagnose my gap
+              </button>
+            )}
+            {journeyResult.diagnose && !journeyResult.repair && (
+              <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                <p className="text-sm font-semibold text-amber-950">Targeted repair: {journeyResult.diagnose.gap_primary}</p>
+                <p className="mt-1 text-xs leading-relaxed text-amber-900">The next activity is selected from the demonstrated gap, not from a generic retry.</p>
+                <button
+                  onClick={() => { void startRepair(journeyResult.diagnose.gap_primary); }}
+                  disabled={submitting}
+                  className="mt-3 inline-flex min-h-[40px] items-center justify-center rounded-xl bg-amber-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                >
+                  Start repair
+                </button>
+              </div>
+            )}
+            {journeyResult.repair && !journeyResult.retest && (
+              <div className="mt-5 rounded-2xl border border-cyan-200 bg-cyan-50 p-4">
+                <p className="mb-3 text-sm font-semibold text-cyan-950">Retest with a new transfer problem</p>
+                <CodeEditor
+                  label="container_transfer_retest"
+                  starter={`def max_area(height):\n    l, r = 0, len(height) - 1\n    best = 0\n    while l < r:\n        best = max(best, (r - l) * min(height[l], height[r]))\n        if height[l] < height[r]:\n            l += 1\n        else:\n            r -= 1\n    return best`}
+                  onSubmit={submitRetest}
+                />
+              </div>
+            )}
             <Link to="/journey" className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-5 py-2 text-white font-semibold hover:bg-primary/90 transition-colors">
               Return to journey
             </Link>

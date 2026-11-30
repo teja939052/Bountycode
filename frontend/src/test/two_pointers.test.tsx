@@ -73,8 +73,16 @@ describe("TwoPointersMission", () => {
     renderWithRouter(<TwoPointersMission />);
     await waitFor(() => expect(screen.getByText("Start lesson")).toBeInTheDocument());
     fireEvent.click(screen.getByText("Start lesson"));
+    await waitFor(() => expect(screen.getByText(/Next → Discover/)).toBeInTheDocument());
     fireEvent.click(screen.getByText(/Next → Discover/));
+    await waitFor(() => expect(screen.getByText(/Next → Predict/)).toBeInTheDocument());
+    fireEvent.change(screen.getByPlaceholderText(/Each index expands once/), {
+      target: { value: "Each index expands once and shrinks once, so the work is linear O(N)." },
+    });
+    fireEvent.click(screen.getByText("Submit explanation"));
+    await waitFor(() => expect(screen.getByText(/Matched/)).toBeInTheDocument());
     fireEvent.click(screen.getByText(/Next → Predict/));
+    await waitFor(() => expect(screen.getByText("Predict — no running it first")).toBeInTheDocument());
     // Click Next without selecting — Predict stage should persist
     expect(screen.getByText("Predict — no running it first")).toBeInTheDocument();
   });
@@ -83,11 +91,14 @@ describe("TwoPointersMission", () => {
     renderWithRouter(<TwoPointersMission />);
     await waitFor(() => expect(screen.getByText("Start lesson")).toBeInTheDocument());
     fireEvent.click(screen.getByText("Start lesson"));
+    await waitFor(() => expect(screen.getByText(/Next → Discover/)).toBeInTheDocument());
     fireEvent.click(screen.getByText(/Next → Discover/));
+    await waitFor(() => expect(screen.getByText(/Next → Predict/)).toBeInTheDocument());
     fireEvent.click(screen.getByText(/Next → Predict/));
+    await waitFor(() => expect(screen.getByText("Predict — no running it first")).toBeInTheDocument());
     fireEvent.click(screen.getByText("Move l right (l += 1)"));
     fireEvent.click(screen.getByText(/Next → Build/));
-    expect(screen.getByText("Build — implement two_sum_sorted")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("Build — implement two_sum_sorted")).toBeInTheDocument());
   });
 
   it("submits practice to server with assessment_session_id", async () => {
@@ -98,10 +109,14 @@ describe("TwoPointersMission", () => {
     renderWithRouter(<TwoPointersMission />);
     await waitFor(() => expect(screen.getByText("Start lesson")).toBeInTheDocument());
     fireEvent.click(screen.getByText("Start lesson"));
+    await waitFor(() => expect(screen.getByText(/Next → Discover/)).toBeInTheDocument());
     fireEvent.click(screen.getByText(/Next → Discover/));
+    await waitFor(() => expect(screen.getByText(/Next → Predict/)).toBeInTheDocument());
     fireEvent.click(screen.getByText(/Next → Predict/));
+    await waitFor(() => expect(screen.getByText("Predict — no running it first")).toBeInTheDocument());
     fireEvent.click(screen.getByText("Move l right (l += 1)"));
     fireEvent.click(screen.getByText(/Next → Build/));
+    await waitFor(() => expect(screen.getByText("Build — implement two_sum_sorted")).toBeInTheDocument());
 
     const textarea = screen.getByRole("textbox");
     fireEvent.change(textarea, { target: { value: "def two_sum_sorted(nums, target):\n    l, r = 0, len(nums) - 1\n    while l < r:\n        s = nums[l] + nums[r]\n        if s == target:\n            return [l+1, r+1]\n        if s < target:\n            l += 1\n        else:\n            r -= 1\n    return []" } });

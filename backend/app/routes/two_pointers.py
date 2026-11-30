@@ -147,6 +147,12 @@ class RetestRequest(BaseModel):
     time_spent_seconds: int = 0
 
 
+class InteractionCheckRequest(BaseModel):
+    assessment_session_id: str
+    interaction_id: str
+    choice: int
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # PILOT CONTENT TRUST
 # ═════════════════════════════════════════════════════════════════════════════
@@ -200,6 +206,29 @@ _TP_PILOT_TRANSFER = {
     },
     "assessment": {
         "difficulty": "medium",
+    },
+}
+
+_INTERACTION_KEYS = {
+    "tp-predict": {
+        "correct": 0,
+        "explanation": "If the sum is too small, you need a larger value — move the left pointer right.",
+        "diagnosis_code": "POINTER_MOVEMENT",
+    },
+    "tp-break": {
+        "correct": 1,
+        "explanation": "Moving both pointers every iteration skips combinations. Only move the pointer that fixes the sum.",
+        "diagnosis_code": "POINTER_MOVEMENT",
+    },
+    "tp-debug": {
+        "correct": 0,
+        "explanation": "Sum too small → need larger sum → advance left pointer to a bigger value.",
+        "diagnosis_code": "POINTER_MOVEMENT",
+    },
+    "tp-transfer": {
+        "correct": 0,
+        "explanation": "Move the shorter wall — it is the bottleneck. Moving the taller wall can never increase area.",
+        "diagnosis_code": "GREEDY_POINTER_RULE",
     },
 }
 
@@ -301,6 +330,30 @@ async def skill_entry(
         retest_problem=retest,
         created_at=datetime.now(timezone.utc).isoformat(),
     )
+
+
+@router.post("/interaction/check")
+async def check_interaction(
+    req: InteractionCheckRequest,
+    user=Depends(get_current_user),
+):
+    """Grade an instructional interaction without shipping its answer key."""
+    user_id = UUID(user["id"])
+    try:
+        session_id = UUID(req.assessment_session_id)
+    except (ValueError, AttributeError) as exc:
+        raise HTTPException(status_code=400, detail="Invalid assessment_session_id") from exc
+    _verify_session_ownership(session_id, user_id)
+    interaction = _INTERACTION_KEYS.get(req.interaction_id)
+    if interaction is None:
+        raise HTTPException(status_code=404, detail="Interaction not found")
+    correct = req.choice == interaction["correct"]
+    return {
+        "interaction_id": req.interaction_id,
+        "correct": correct,
+        "explanation": interaction["explanation"],
+        "diagnosis_code": None if correct else interaction["diagnosis_code"],
+    }
 
 
 # ══════════════════════════════════════════════════════════════════════════════
