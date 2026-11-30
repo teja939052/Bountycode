@@ -81,6 +81,7 @@ import Today from "../pages/Today";
 import OnboardingPage from "../pages/OnboardingPage";
 import DiagnosticPage from "../pages/DiagnosticPage";
 import RoadmapPage from "../pages/RoadmapPage";
+import TimetablePage from "../pages/TimetablePage";
 import ProtectedRoute from "../components/ProtectedRoute";
 import OnboardingGuard from "../components/OnboardingGuard";
 import FeatureErrorBoundary from "../components/FeatureErrorBoundary";
@@ -181,6 +182,7 @@ export function AnimatedRoutes() {
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/diagnostic" element={<DiagnosticPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
+        <Route path="/timetable" element={<TimetablePage />} />
         <Route path="/levels" element={<Navigate to="/skills" replace />} />
         <Route path="/role-select" element={<Navigate to="/target" replace />} />
 
