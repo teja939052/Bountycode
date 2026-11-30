@@ -185,12 +185,20 @@ class LearningAttemptRepository(RepositoryBase):
 
     async def get_by_user_and_question(self, user_id: UUID, question_id: str) -> List[LearningAttempt]:
         result = await self.session.execute(
-            select(LearningAttempt).where(
-                LearningAttempt.user_id == user_id,
-                LearningAttempt.question_id == question_id,
-            )
+            select(LearningAttempt)
+            .where(LearningAttempt.user_id == user_id)
+            .where(LearningAttempt.question_id == question_id)
+            .order_by(desc(LearningAttempt.created_at))
         )
         return result.scalars().all()
+
+    async def get_by_idempotency_key(self, user_id: UUID, idempotency_key: str) -> Optional[LearningAttempt]:
+        result = await self.session.execute(
+            select(LearningAttempt)
+            .where(LearningAttempt.user_id == user_id)
+            .where(LearningAttempt.idempotency_key == idempotency_key)
+        )
+        return result.scalar_one_or_none()
 
     async def get_due_reviews(self, user_id: UUID, limit: int = 20) -> List[ReviewCard]:
         now = datetime.now(timezone.utc)

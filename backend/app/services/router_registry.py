@@ -298,6 +298,9 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     # Trace
     RouteEntry("app.routes.trace", "router", "/api/v1/trace", ["trace"], True),
 
+    # Two Pointers pilot
+    RouteEntry("app.routes.two_pointers", "router", "/api/v1/two-pointers", ["two-pointers"], True),
+
     # Tracks
     RouteEntry("app.routes.tracks", "router", "/api/v1/tracks", ["tracks"], True),
 
