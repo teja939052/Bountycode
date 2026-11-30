@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -8,18 +8,8 @@ import {
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
-
-// Widget imports
-import MemoryPointer from "@/components/widgets/MemoryPointer";
-import ExecutionStepper from "@/components/widgets/ExecutionStepper";
-import MathSlider from "@/components/widgets/MathSlider";
-import ConstraintArranger from "@/components/widgets/ConstraintArranger";
-import TableManipulator from "@/components/widgets/TableManipulator";
-import NumericalEntry from "@/components/widgets/NumericalEntry";
+import { WIDGET_REGISTRY, getWidget } from "@/components/widgets/widgetRegistry";
 import DecisionCard from "@/components/widgets/DecisionCard";
-import CodeSandbox from "@/components/widgets/CodeSandbox";
-import ParsonsPuzzle from "@/components/widgets/ParsonsPuzzle";
-import ClozeTokens from "@/components/widgets/ClozeTokens";
 
 type LessonStep = {
   id: string;
@@ -269,8 +259,41 @@ export default function LessonLab() {
 
   // Get the widget component for the current step
   const WidgetComponent = currentStep?.widget_id
-    ? WIDGET_MAP[currentStep.widget_id]
+    ? WIDGET_REGISTRY[currentStep.widget_id]?.component
     : null;
+
+  const WidgetComponentWithFallback = WidgetComponent ? (
+    <Suspense fallback={<div className="h-64 flex items-center justify-center bg-slate-50 rounded-lg text-text-muted">
+      Loading widget…
+    </div>}>
+      <WidgetComponent
+        skillId={lesson.canonical_skill}
+        currentValue={simulationView?.current_value}
+        memory={simulationView?.memory}
+        pointers={simulationView?.pointers}
+        output={simulationView?.output}
+        variables={simulationView?.variables}
+        current_line={simulationView?.current_line}
+        onComplete={(correct: boolean) => {
+          setPhase("feedback");
+          setAnswerResult({
+            correct,
+            score: correct ? 1 : 0,
+            max_score: 1,
+            feedback: correct ? "Step complete!" : "Try again.",
+            next_state: "transitioning",
+            misconception_id: null,
+          });
+          setTimeout(() => {
+            setCurrentStepIndex((i) => i + 1);
+            setPhase("learn");
+            setAnswerResult(null);
+            setSimulationView(null);
+          }, 1500);
+        }}
+      />
+    </Suspense>
+  ) : null;
 
   if (loading) {
     return (
@@ -354,39 +377,20 @@ export default function LessonLab() {
               )}
 
               {/* Widget renderer */}
-              {WidgetComponent && (
-                <div className="mb-4">
-                  <WidgetComponent
-                    skillId={lesson.canonical_skill}
-                    currentValue={simulationView?.current_value}
-                    memory={simulationView?.memory}
-                    pointers={simulationView?.pointers}
-                    output={simulationView?.output}
-                    variables={simulationView?.variables}
-                    current_line={simulationView?.current_line}
-                    onComplete={(correct: boolean) => {
-                      setPhase("feedback");
-                      setAnswerResult({
-                        correct,
-                        score: correct ? 1 : 0,
-                        max_score: 1,
-                        feedback: correct ? "Step complete!" : "Try again.",
-                        next_state: "transitioning",
-                        misconception_id: null,
-                      });
-                      setTimeout(() => {
-                        setCurrentStepIndex((i) => i + 1);
-                        setPhase("learn");
-                        setAnswerResult(null);
-                        setSimulationView(null);
-                      }, 1500);
-                    }}
-                  />
-                </div>
+              {WidgetComponentWithFallback && (
+                <WidgetComponentWithFallback
+                  skillId={lesson.canonical_skill}
+                  currentValue={simulationView?.current_value}
+                  memory={simulationView?.memory}
+                  pointers={simulationView?.pointers}
+                  output={simulationView?.output}
+                  variables={simulationView?.variables}
+                  current_line={simulationView?.current_line}
+                />
               )}
 
               {/* Fallback: decision card for steps with options but no widget */}
-              {!WidgetComponent && currentStep.options && currentStep.correct_index !== undefined && (
+              {!WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (
                 <DecisionCard
                   skillId={lesson.canonical_skill}
                   question={currentStep.prompt || currentStep.title}

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, Play, CheckCircle, Clock, Target,
-  BookOpen, Shield, BarChart3, RefreshCw, Plus
+  BookOpen, Shield, BarChart3, RefreshCw
 } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
@@ -50,7 +50,6 @@ export default function DailyMissionsPage() {
 
         setMissions(formatted);
       } catch {
-        // Use default missions
         setMissions([
           {
             id: "mission-1",
@@ -215,7 +214,7 @@ export default function DailyMissionsPage() {
                       <div className="flex items-center gap-2">
                         <span className={`text-[10px] font-bold px-2 py-1 rounded ${
                           mission.completed
-                            ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
+                            ? "bg-emerald-50/10 text-emerald-600 border-emerald-500/20"
                             : "bg-surface text-text-muted border border-border"
                         }`}>
                           {mission.completed ? "Done" : "Start"}
@@ -224,10 +223,10 @@ export default function DailyMissionsPage() {
                       </div>
                     </div>
                   </div>
-                </div>
-              </Card>
-            ))}
-          </div>
+                </Card>
+              ))}
+            </div>
+          )}
         </motion.div>
       </div>
     </div>
