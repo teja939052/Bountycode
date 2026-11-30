@@ -1200,3 +1200,246 @@ EXAMPLE_SKILL_MAP = {
     "example-dsa-sliding-window": "dsa.sliding_window",
     "example-cs-complexity": "cs_fundamentals.complexity",
 }
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 15 — DSA Sorting
+# Skill: dsa.sorting (planned)
+# Intent: discover → predict → construct
+# Widget: decision_card → code_sandbox
+# Engine: array_algorithm_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_DSA_SORTING = LessonDefinition(
+    id="example-dsa-sorting",
+    title="Sorting Algorithms",
+    icon="🔄",
+    order=1,
+    concept="sorting",
+    mental_model="Sorting rearranges elements into order using comparisons.",
+    canonical_skill="dsa.sorting",
+    estimated_minutes=25,
+    diamonds=75,
+    mastery_evidence=[
+        "Can explain sorting algorithm trade-offs",
+        "Can implement a sorting algorithm",
+    ],
+    why_this_matters="Sorting is fundamental to DSA and appears in many interview questions.",
+    builds_toward="DSA — algorithm selection and analysis",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Sorting Basics",
+            content="Sorting arranges elements in order using comparisons.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="Which sorting algorithm has O(n log n) average case?",
+            options=[
+                {"id": "a", "text": "Bubble sort", "correct": False},
+                {"id": "b", "text": "Merge sort", "correct": True},
+                {"id": "c", "text": "Selection sort", "correct": False},
+            ],
+            answer="Merge sort",
+            explanation="Merge sort has O(n log n) average and worst case.",
+        ),
+        LessonStep(
+            step_type="code_lab",
+            title="Implement Merge Sort",
+            content="Implement merge sort algorithm.",
+            instructional_intent="construct",
+            widget_id="code_sandbox",
+            function_name="merge_sort",
+            signature="def merge_sort(arr):",
+            description="Implement merge sort that returns a sorted array.",
+            test_cases=[{"input": [[3, 1, 2]], "expected": [1, 2, 3]}],
+            hidden_tests=3,
+            language="python",
+            starter="def merge_sort(arr):\n    # Implement merge sort\n    pass",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_merge": "Merge step combines two sorted subarrays.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 16 — Internet Foundations
+# Skill: internet.client_server (planned)
+# Intent: discover → predict
+# Widget: decision_card → table_manipulation
+# Engine: relational_table_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_INTERNET = LessonDefinition(
+    id="example-internet",
+    title="Client-Server Interaction",
+    icon="🌐",
+    order=1,
+    concept="http",
+    mental_model="Browser sends request, server responds.",
+    canonical_skill="internet.client_server",
+    estimated_minutes=20,
+    diamonds=50,
+    mastery_evidence=[
+        "Can trace HTTP request/response cycle",
+        "Can distinguish request vs response",
+    ],
+    why_this_matters="Client-server interaction is fundamental to web development.",
+    builds_toward="Internet Foundations — web development",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="HTTP Request/Response",
+            content="The browser sends an HTTP request; the server responds.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="Who initiates an HTTP request?",
+            options=[
+                {"id": "a", "text": "Browser (client)", "correct": True},
+                {"id": "b", "text": "Server", "correct": False},
+                {"id": "c", "text": "DNS server", "correct": False},
+            ],
+            answer="Browser (client)",
+            explanation="The browser always initiates HTTP requests.",
+        ),
+        LessonStep(
+            step_type="interactive",
+            title="HTTP Trace",
+            content="Trace an HTTP request through the network stack.",
+            instructional_intent="discover",
+            widget_id="table_manipulation",
+            simulation_engine_id="relational_table_v1",
+            simulation_parameters={
+                "tables": {
+                    "layers": [
+                        {"layer": "Application", "protocol": "HTTP"},
+                        {"layer": "Transport", "protocol": "TCP"},
+                        {"layer": "Network", "protocol": "IP"},
+                        {"layer": "Link", "protocol": "Ethernet"},
+                    ]
+                }
+            },
+            prompt="Which layer handles DNS resolution?",
+            options=[
+                {"id": "a", "text": "Application", "correct": True},
+                {"id": "b", "text": "Transport", "correct": False},
+                {"id": "c", "text": "Network", "correct": False},
+            ],
+            answer="Application",
+            explanation="DNS resolution happens at the Application layer.",
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 17 — Technical Interview
+# Skill: interview.technical (planned)
+# Intent: discover → construct → transfer
+# Widget: decision_card → code_sandbox
+# Engine: programming_state_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_INTERVIEW = LessonDefinition(
+    id="example-interview",
+    title="Technical Interview Approach",
+    icon="💼",
+    order=1,
+    concept="approach",
+    mental_model="Approach interviews systematically: clarify, plan, implement, verify.",
+    canonical_skill="interview.technical",
+    estimated_minutes=25,
+    diamonds=75,
+    mastery_evidence=[
+        "Can clarify requirements before coding",
+        "Can explain complexity and trade-offs",
+    ],
+    why_this_matters="Technical interviews test problem-solving approach, not just coding.",
+    builds_toward="Interview Preparation — coding interviews",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Interview Approach",
+            content="Clarify requirements, discuss approach, implement, verify.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What should you do FIRST in a coding interview?",
+            options=[
+                {"id": "a", "text": "Start coding immediately", "correct": False},
+                {"id": "b", "text": "Clarify requirements", "correct": True},
+                {"id": "c", "text": "Ask about salary", "correct": False},
+            ],
+            answer="Clarify requirements",
+            explanation="Always clarify requirements before writing code.",
+        ),
+        LessonStep(
+            step_type="code_lab",
+            title="Implement Solution",
+            content="Implement two-sum: find two numbers that add to target.",
+            instructional_intent="construct",
+            widget_id="code_sandbox",
+            function_name="two_sum",
+            signature="def two_sum(nums, target):",
+            description="Return indices of two numbers that add to target.",
+            test_cases=[{"input": [[2,7,11,15], 9], "expected": [0, 1]}],
+            hidden_tests=3,
+            language="python",
+            starter="def two_sum(nums, target):\n    # Write your solution\n    pass",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_approach": "Clarify requirements first, then implement.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Registry of all examples
+# ═══════════════════════════════════════════════════════════════════════
+
+REPRESENTATIVE_EXAMPLES = [
+    EXAMPLE_VARIABLE_STATE,
+    EXAMPLE_TWO_POINTERS,
+    EXAMPLE_PERCENTAGE,
+    EXAMPLE_TRACE,
+    EXAMPLE_SQL,
+    EXAMPLE_CONSTRAINT,
+    EXAMPLE_C_MEMORY,
+    EXAMPLE_CPP_OOP,
+    EXAMPLE_PYTHON_REFERENCES,
+    EXAMPLE_SQL_NORMALIZATION,
+    EXAMPLE_OS_DEADLOCKS,
+    EXAMPLE_DSA_ARRAYS,
+    EXAMPLE_DSA_SLIDING_WINDOW,
+    EXAMPLE_CS_COMPLEXITY,
+    EXAMPLE_DSA_SORTING,
+    EXAMPLE_INTERNET,
+    EXAMPLE_INTERVIEW,
+]
+
+EXAMPLE_BY_ID = {lesson.id: lesson for lesson in REPRESENTATIVE_EXAMPLES}
+
+EXAMPLE_SKILL_MAP = {
+    "example-variable-state": "coding.variables",
+    "example-two-pointers": "dsa.two_pointers",
+    "example-percentage": "aptitude.percentage_fundamentals",
+    "example-trace": "pseudocode.tracing",
+    "example-sql-query": "sql.inner_join",
+    "example-constraint-arrangement": "reasoning.constraint_satisfaction",
+    "example-c-memory": "c.pointers",
+    "example-cpp-oop": "cpp.classes_objects",
+    "example-python-references": "python.object_references",
+    "example-sql-normalization": "sql.normalization",
+    "example-os-deadlocks": "os.deadlocks",
+    "example-dsa-arrays": "dsa.arrays",
+    "example-dsa-sliding-window": "dsa.sliding_window",
+    "example-cs-complexity": "cs_fundamentals.complexity",
+    "example-dsa-sorting": "dsa.sorting",
+    "example-internet": "internet.client_server",
+    "example-interview": "interview.technical",
+}
