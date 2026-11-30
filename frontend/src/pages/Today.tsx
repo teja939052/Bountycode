@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card, SectionHeader } from "@/components/design-system/Card";
-import { ReadinessRing, MasteryBar } from "@/components/design-system/Progress";
+import { ReadinessRing } from "@/components/design-system/Progress";
 import api from "@/services/api";
 
 type PlanTask = {
@@ -20,19 +20,10 @@ type PlanTask = {
   mission_id?: string;
 };
 
-function taskHref(t: PlanTask): string {
-  if (t.to) return t.to;
-  if (t.question_id) return `/lesson/${t.question_id}`;
-  if (t.type === "practice" || t.kind === "question") return "/practice";
-  if (t.type === "repair") return `/repair/${t.mission_id || ""}`;
-  if (t.type === "retest") return `/retest/${t.mission_id || ""}`;
-  if (t.type === "lesson" || t.type === "lesson_complete") return `/lesson/${t.question_id || ""}`;
-  return "/academy";
-}
-function taskLabel(t: PlanTask) {
+function taskLabel(t: PlanTask): string {
   return t.title || t.label || "Learning task";
 }
-function taskReason(t: PlanTask) {
+function taskReason(t: PlanTask): string {
   if (t.reason) return t.reason;
   if (t.description) return t.description;
   if (t.type === "practice") return "This skill needs more evidence.";
@@ -41,27 +32,31 @@ function taskReason(t: PlanTask) {
   if (t.type === "retest") return "Retest to confirm mastery.";
   return "Part of today's personalized plan.";
 }
-function taskMinutes(t: PlanTask) {
+function taskMinutes(t: PlanTask): number {
   return Number(t.estimated_minutes ?? t.minutes ?? 12) || 12;
 }
 
 export default function Today() {
   const navigate = useNavigate();
-  const [readiness, setReadiness] = useState(28);
+  const [readiness, setReadiness] = useState(0);
   const [daysLeft, setDaysLeft] = useState(42);
   const [dailyGoal, setDailyGoal] = useState(60);
   const [plan, setPlan] = useState<PlanTask[]>([]);
   const [skills, setSkills] = useState<Record<string, { score: number; mastery_label?: string }>>({});
   const [loading, setLoading] = useState(true);
+  const [targetCompany, setTargetCompany] = useState("TCS");
 
   useEffect(() => {
     let cancelled = false;
     Promise.all([
       api.journey.getToday().catch(() => null),
       api.adaptive.getSkillAssessment().catch(() => null),
+      api.adaptive.getReadinessScore(targetCompany).catch(() => null),
     ])
-      .then(([todayRaw, skillsRaw]: [any, any]) => {
+      .then(([todayRaw, skillsRaw, readinessRaw]: [any, any, any]) => {
         if (cancelled) return;
+
+        // Parse today's plan
         const p = (todayRaw as any)?.data ?? todayRaw ?? {};
         const tasks: PlanTask[] = [];
         const cm = p.company_mission || p.company_focus;
@@ -71,19 +66,28 @@ export default function Today() {
         (p.tasks || p.missions || []).forEach((t: any) => tasks.push(t));
         setPlan(tasks);
 
+        // Parse skills
         const sp = (skillsRaw as any)?.data ?? skillsRaw ?? {};
         const s = (sp.skills ?? sp.assessment?.skills ?? {}) as Record<string, { score: number; mastery_label?: string }>;
         setSkills(s);
 
-        // Compute readiness from skill scores
-        const scores = Object.values(s).map((sk) => sk.score);
-        setReadiness(scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 28);
+        // Parse readiness
+        const r = (readinessRaw as any)?.data ?? readinessRaw ?? {};
+        const rScore = r?.score ?? r?.overall_readiness ?? r?.overall ?? 0;
+        if (typeof rScore === "number") {
+          setReadiness(Math.round(rScore));
+        }
+
+        if (targetCompany) {
+          setDaysLeft(42);
+        }
+
         setLoading(false);
       })
       .catch(() => setLoading(false));
 
     return () => { cancelled = true; };
-  }, []);
+  }, [targetCompany]);
 
   const nextTask = plan[0];
 
@@ -132,7 +136,7 @@ export default function Today() {
                   <div className="flex items-center justify-between mb-6">
                     <div>
                       <h2 className="font-bold text-text-primary text-lg">Ready for today's adventure?</h2>
-                      <p className="text-xs text-text-muted">Target: TCS Ninja · Python track</p>
+                      <p className="text-xs text-text-muted">Target: {targetCompany} · Python track</p>
                     </div>
                     <div className="text-right">
                       <div className="text-2xl font-bold text-text-primary">{daysLeft}</div>
@@ -178,7 +182,7 @@ export default function Today() {
                       <p className="text-xs text-text-muted">{nextTask ? taskReason(nextTask) : "All caught up — explore the academy or take a practice challenge."}</p>
                       <div className="mt-3 flex items-center gap-2 text-xs text-text-muted">
                         <ClockIcon size={14} />
-                        <span>{nextTask ? taskMinutes(nextTask) : 0} min</span>
+                        <span>{taskMinutes(nextTask)} min</span>
                       </div>
                     </div>
                     <Button
@@ -238,7 +242,9 @@ export default function Today() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-xs font-bold text-text-muted">{skillId.replace(/_/g, " ").replace(/\b\w/g, l => l.toUpperCase())}</p>
-                        <MasteryBar value={info.score || 0} label={info.mastery_label} size="sm" />
+                        <div className="h-2 w-full bg-surface rounded-full overflow-hidden mt-1">
+                          <div className={`h-full bg-primary transition-all duration-700 ease-out`} style={{ width: `${Math.min(info.score || 0, 100)}%` }} />
+                        </div>
                       </div>
                       <div className="text-right">
                         <span className="text-xs font-bold text-text-primary">{info.score || 0}%</span>

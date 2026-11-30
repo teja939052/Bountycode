@@ -8,3 +8,4 @@ export { default as DecisionCard } from "./DecisionCard";
 export { default as CodeSandbox } from "./CodeSandbox";
 export { default as ParsonsPuzzle } from "./ParsonsPuzzle";
 export { default as ClozeTokens } from "./ClozeTokens";
+export { default as TreeVisualizer } from "./TreeVisualizer";

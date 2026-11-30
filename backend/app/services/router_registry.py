@@ -51,6 +51,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
 
     # Adaptive learning
     RouteEntry("app.routes.adaptive_learning", "router", "/api/v1/adaptive", ["adaptive"], True),
+    RouteEntry("app.routes.diagnostic", "router", "/api/v1/diagnostic", ["diagnostic"], True),
 
     # AI
     RouteEntry("app.routes.ai_debugger", "router", "/api/v1/ai-debugger", ["ai-debugger"], True),

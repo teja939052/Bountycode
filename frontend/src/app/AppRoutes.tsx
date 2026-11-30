@@ -50,7 +50,6 @@ import {
   Practice,
   Concepts,
   LessonPlayer,
-  LessonLab,
   Terms,
   Privacy,
   FreeTrial,
@@ -77,6 +76,11 @@ import {
   Career,
   SkillMap,
 } from "../pages/lazy";
+import LessonLab from "../pages/LessonLab";
+import Today from "../pages/Today";
+import OnboardingPage from "../pages/OnboardingPage";
+import DiagnosticPage from "../pages/DiagnosticPage";
+import RoadmapPage from "../pages/RoadmapPage";
 import ProtectedRoute from "../components/ProtectedRoute";
 import OnboardingGuard from "../components/OnboardingGuard";
 import FeatureErrorBoundary from "../components/FeatureErrorBoundary";
@@ -173,6 +177,10 @@ export function AnimatedRoutes() {
         <Route path="/lesson/:slug" element={<LessonPlayer />} />
         <Route path="/learn/lesson/:slug" element={<LessonPlayer />} />
         <Route path="/lab/:slug" element={<LessonLab />} />
+        <Route path="/today" element={<Today />} />
+        <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route path="/diagnostic" element={<DiagnosticPage />} />
+        <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/levels" element={<Navigate to="/skills" replace />} />
         <Route path="/role-select" element={<Navigate to="/target" replace />} />
 

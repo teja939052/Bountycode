@@ -1,3 +1,4 @@
+import path from "path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
@@ -14,6 +15,9 @@ export default defineConfig({
   ],
   resolve: {
     dedupe: ["react", "react-dom"],
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
   },
   optimizeDeps: {
     include: ["react", "react-dom", "react-router-dom", "zustand", "framer-motion", "lucide-react"],
