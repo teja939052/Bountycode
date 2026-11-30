@@ -965,6 +965,204 @@ EXAMPLE_OS_DEADLOCKS = LessonDefinition(
 
 # ════════════════════════════════════════════════════════════════════════
 # Registry of all examples
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 12 — DSA Arrays
+# Skill: dsa.arrays (published)
+# Intent: discover → manipulate → construct
+# Widget: array_manipulation → decision_card
+# Engine: array_algorithm_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_DSA_ARRAYS = LessonDefinition(
+    id="example-dsa-arrays",
+    title="Array Traversal",
+    icon="📋",
+    order=1,
+    concept="array",
+    mental_model="An array is contiguous memory with indexed access.",
+    canonical_skill="dsa.arrays",
+    estimated_minutes=20,
+    diamonds=50,
+    mastery_evidence=[
+        "Can traverse an array",
+        "Can access elements by index",
+    ],
+    why_this_matters="Arrays are the foundation of all data structures.",
+    builds_toward="DSA — all array-based algorithms",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Array Basics",
+            content="An array stores elements in contiguous memory, indexed from 0.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What is array index 0?",
+            options=[
+                {"id": "a", "text": "First element", "correct": True},
+                {"id": "b", "text": "Last element", "correct": False},
+                {"id": "c", "text": "Second element", "correct": False},
+            ],
+            answer="First element",
+            explanation="Arrays use zero-based indexing.",
+        ),
+        LessonStep(
+            step_type="interactive",
+            title="Array Traversal",
+            content="Traverse the array and find the maximum element.",
+            instructional_intent="construct",
+            widget_id="array_manipulation",
+            simulation_engine_id="array_algorithm_v1",
+            simulation_parameters={
+                "array": [3, 7, 2, 9, 1, 8],
+                "algorithm": "max_element",
+            },
+            prompt="What is the maximum element?",
+            options=[
+                {"id": "a", "text": "3", "correct": False},
+                {"id": "b", "text": "7", "correct": False},
+                {"id": "c", "text": "9", "correct": True},
+            ],
+            answer="9",
+            explanation="The maximum element is 9 at index 3.",
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 13 — DSA Sliding Window
+# Skill: dsa.sliding_window (planned)
+# Intent: discover → manipulate → construct
+# Widget: array_manipulation → code_sandbox
+# Engine: array_algorithm_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_DSA_SLIDING_WINDOW = LessonDefinition(
+    id="example-dsa-sliding-window",
+    title="Sliding Window",
+    icon="🪟",
+    order=1,
+    concept="sliding_window",
+    mental_model="A sliding window maintains a subset of elements that moves through the array.",
+    canonical_skill="dsa.sliding_window",
+    estimated_minutes=25,
+    diamonds=75,
+    mastery_evidence=[
+        "Can maintain a sliding window",
+        "Can compute window aggregates",
+    ],
+    why_this_matters="Sliding window is essential for subarray problems.",
+    builds_toward="DSA — array pattern recognition",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Sliding Window Concept",
+            content="A sliding window of size k moves through an array, maintaining a subset of k consecutive elements.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What does a sliding window of size 3 on [1,2,3,4,5] produce first?",
+            options=[
+                {"id": "a", "text": "[1,2,3]", "correct": True},
+                {"id": "b", "text": "[2,3,4]", "correct": False},
+                {"id": "c", "text": "[3,4,5]", "correct": False},
+            ],
+            answer="[1,2,3]",
+            explanation="The first window of size 3 covers indices 0, 1, 2.",
+        ),
+        LessonStep(
+            step_type="interactive",
+            title="Sliding Window Sum",
+            content="Compute the sum of each sliding window of size 3 on [1,2,3,4,5].",
+            instructional_intent="construct",
+            widget_id="array_manipulation",
+            simulation_engine_id="array_algorithm_v1",
+            simulation_parameters={
+                "array": [1, 2, 3, 4, 5],
+                "algorithm": "sliding_window_sum",
+                "window_size": 3,
+            },
+            prompt="First window sum?",
+            options=[
+                {"id": "a", "text": "6", "correct": True},
+                {"id": "b", "text": "9", "correct": False},
+                {"id": "c", "text": "12", "correct": False},
+            ],
+            answer="6",
+            explanation="1+2+3 = 6.",
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# EXAMPLE 14 — CS Complexity
+# Skill: cs_fundamentals.complexity (planned)
+# Intent: discover → predict → construct
+# Widget: decision_card → numerical_entry
+# Engine: mathematical_v1
+# ═══════════════════════════════════════════════════════════════════════
+
+EXAMPLE_CS_COMPLEXITY = LessonDefinition(
+    id="example-cs-complexity",
+    title="Big-O Complexity",
+    icon="📊",
+    order=1,
+    concept="big_o",
+    mental_model="Big-O describes how runtime grows with input size.",
+    canonical_skill="cs_fundamentals.complexity",
+    estimated_minutes=20,
+    diamonds=50,
+    mastery_evidence=[
+        "Can classify algorithm complexity",
+        "Can compare growth rates",
+    ],
+    why_this_matters="Complexity analysis is fundamental to algorithm selection.",
+    builds_toward="CS Fundamentals — algorithm analysis",
+    steps=[
+        LessonStep(
+            step_type="explain",
+            title="Big-O Basics",
+            content="Big-O describes the upper bound of growth rate as input size increases.",
+            instructional_intent="discover",
+            widget_id="decision_card",
+            prompt="What is O(n)?",
+            options=[
+                {"id": "a", "text": "Linear growth", "correct": True},
+                {"id": "b", "text": "Quadratic growth", "correct": False},
+                {"id": "c", "text": "Constant growth", "correct": False},
+            ],
+            answer="Linear growth",
+            explanation="O(n) means runtime grows linearly with input size.",
+        ),
+        LessonStep(
+            step_type="numerical_entry",
+            title="Compare Growth Rates",
+            content="For n=1000, how many operations does O(n^2) perform?",
+            instructional_intent="construct",
+            widget_id="numerical_entry",
+            simulation_engine_id="mathematical_v1",
+            simulation_parameters={
+                "problem_type": "complexity",
+                "n": 1000,
+            },
+            test_cases=[{"input": [], "expected": 1000000}],
+            hidden_tests=3,
+            language="python",
+            starter="",
+            passing_score=70,
+            max_attempts=3,
+            misconception_feedback={
+                "wrong_order": "n^2 = n × n = 1000 × 1000 = 1,000,000.",
+            },
+        ),
+    ],
+)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# Registry of all examples
 # ═══════════════════════════════════════════════════════════════════════
 
 REPRESENTATIVE_EXAMPLES = [
@@ -979,6 +1177,9 @@ REPRESENTATIVE_EXAMPLES = [
     EXAMPLE_PYTHON_REFERENCES,
     EXAMPLE_SQL_NORMALIZATION,
     EXAMPLE_OS_DEADLOCKS,
+    EXAMPLE_DSA_ARRAYS,
+    EXAMPLE_DSA_SLIDING_WINDOW,
+    EXAMPLE_CS_COMPLEXITY,
 ]
 
 EXAMPLE_BY_ID = {lesson.id: lesson for lesson in REPRESENTATIVE_EXAMPLES}
@@ -995,4 +1196,7 @@ EXAMPLE_SKILL_MAP = {
     "example-python-references": "python.object_references",
     "example-sql-normalization": "sql.normalization",
     "example-os-deadlocks": "os.deadlocks",
+    "example-dsa-arrays": "dsa.arrays",
+    "example-dsa-sliding-window": "dsa.sliding_window",
+    "example-cs-complexity": "cs_fundamentals.complexity",
 }
