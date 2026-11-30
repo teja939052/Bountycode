@@ -37,6 +37,14 @@ from app.content.world_registry import (
 )
 from app.content.representative_examples import EXAMPLE_BY_ID
 
+# Optional PostgreSQL integration for scored evidence persistence
+try:
+    from app.services.postgres_learning import PostgresLearningService
+    from app.database import get_session as _pg_get_session
+    _POSTGRES_AVAILABLE = True
+except Exception:  # pragma: no cover
+    _POSTGRES_AVAILABLE = False
+
 
 # ─── Runtime States ───────────────────────────────────────────────────────
 
@@ -294,29 +302,36 @@ class LessonRuntime:
     def submit_interaction(
         self,
         session_id: str,
+        student_id: str,
         action: str,
         action_payload: Dict[str, Any],
     ) -> Tuple[Optional[InteractionResult], Optional[str]]:
-        """Process a student interaction. Server-authoritative evaluation."""
+        """Process a student interaction. Server-authoritative evaluation.
+
+        Enforces session ownership: the authenticated student_id must match
+        the session's owner for every read, action, hint, and view request.
+        """
         session = self._sessions.get(session_id)
         if session is None:
             return None, "session_not_found"
 
+        # Enforce session ownership
+        if session.student_id != student_id:
+            return None, "session_ownership_mismatch"
+
         if session.completed:
             return None, "lesson_completed"
 
-        # Idempotency check — reject duplicate submission IDs
-        submission_id = action_payload.get("submission_id")
-        if submission_id:
-            for existing in session.submissions:
-                if existing.submission_id == submission_id:
-                    return existing.result, None  # Return previous result
+        # Content trust — validate lesson is servable before any interaction
+        if not is_servable(session.lesson_id):
+            return None, "lesson_quarantined"
 
         lesson = get_lesson_by_id(session.lesson_id)
         if lesson is None:
+            # EXAMPLE_BY_ID fallback must also respect content governance
             lesson = EXAMPLE_BY_ID.get(session.lesson_id)
-        if lesson is None:
-            return None, "lesson_not_found"
+            if lesson is None or not is_servable(lesson.id):
+                return None, "lesson_not_found"
 
         steps = lesson.steps
         if session.current_step_index >= len(steps):
@@ -331,10 +346,31 @@ class LessonRuntime:
         if attempt_number > session.max_retries_per_step:
             return None, "max_retries_exceeded"
 
-        # Evaluate using simulation engine if available, else default
-        result = self._evaluate_step(step, action, action_payload, session)
+        # Idempotency check — reject duplicate submission IDs
+        submission_id = action_payload.get("submission_id")
+        if submission_id:
+            for existing in session.submissions:
+                if existing.submission_id == submission_id:
+                    # Return previous result without re-recording
+                    return existing.result, None
 
-        # Record submission (idempotent)
+        # Evaluate using simulation engine if attached, else default evaluator
+        engine_id = getattr(step, "simulation_engine_id", None)
+        if engine_id:
+            result = self._evaluate_simulation_step(
+                step, action, action_payload, session, step_id, engine_id
+            )
+        else:
+            result = self._evaluate_default_step(step, action, action_payload)
+
+        # Deliver misconception-specific feedback when authored and result is incorrect
+        if not result.correct and result.misconception_id:
+            step_feedback = getattr(step, "misconception_feedback", {}) or {}
+            authored = step_feedback.get(result.misconception_id)
+            if authored:
+                result.feedback = authored
+
+        # Record submission (single authoritative path — idempotent)
         submission = SubmissionRecord(
             submission_id=submission_id or str(uuid.uuid4()),
             step_id=step_id,
@@ -348,19 +384,79 @@ class LessonRuntime:
         session.step_results[step_id] = result
         session.updated_at = datetime.now(timezone.utc).isoformat()
 
+        # Persist scored evidence to PostgreSQL when available.
+        # Teaching interactions (correct=None) do not generate mastery evidence.
+        if _POSTGRES_AVAILABLE and result.correct is not None:
+            try:
+                from app.database import SessionLocal
+                db = SessionLocal()
+                try:
+                    service = PostgresLearningService(db)
+                    service.record_activity(
+                        question_id=step_id,
+                        idempotency_key=submission.submission_id,
+                        submitted_answer=str(action_payload),
+                        content_version="1.0",
+                        grading_version="1.0",
+                        language=getattr(step, "language", "python"),
+                        passed=bool(result.correct),
+                        hints_used=session.hints_used.get(step_id, 0),
+                    )
+                    db.commit()
+                finally:
+                    db.close()
+            except Exception:  # pragma: no cover - PostgreSQL may be unavailable
+                pass  # In-memory submission is still recorded
+
         # Transition state
         session.state = result.next_state
         if result.next_state == LessonState.TRANSITIONING:
             session.current_step_index += 1
             session.state = LessonState.PRESENTING
 
-        # Check completion
+        # Check completion using the actual lesson definition
         if session.current_step_index >= len(steps):
             session.completed = True
             session.completed_at = datetime.now(timezone.utc).isoformat()
             session.state = LessonState.COMPLETED
 
+        # Strip private_data before returning to client — never leak server-side data
+        result.private_data = {}
+
         return result, None
+
+    def _evaluate_default_step(
+        self,
+        step: Any,
+        action: str,
+        action_payload: Dict[str, Any],
+    ) -> InteractionResult:
+        """Default evaluation for steps without a simulation engine.
+
+        Separates instructional intents into the appropriate evaluator:
+        - predict_output, fill_blank, debug_choice → choice evaluator
+        - code_lab → code evaluator
+        - sql_lab → SQL evaluator
+        - order_steps → ordering evaluator
+        - explain, interactive, practice → teaching interaction (no mastery)
+        """
+        step_type = getattr(step, "step_type", "explain")
+
+        if step_type in ("predict_output", "fill_blank", "debug_choice"):
+            return self._evaluate_choice_step(step, action_payload)
+        if step_type in ("code_lab", "sql_lab"):
+            return self._evaluate_code_step(step, action_payload)
+        if step_type == "order_steps":
+            return self._evaluate_order_step(step, action_payload)
+
+        # Teaching interaction — no mastery awarded
+        return InteractionResult(
+            correct=None,
+            score=0.0,
+            max_score=0.0,
+            feedback="Teaching interaction recorded.",
+            next_state=LessonState.TRANSITIONING,
+        )
 
     def get_hint(
         self,
@@ -406,48 +502,6 @@ class LessonRuntime:
 
     # ── Evaluation ───────────────────────────────────────────────
 
-    def _evaluate_step(
-        self,
-        step: Any,
-        action: str,
-        action_payload: Dict[str, Any],
-        session: LessonSession,
-    ) -> InteractionResult:
-        """Evaluate a step interaction. Server-authoritative.
-
-        Separates four responsibilities:
-        - instructional_intent: what the student should learn
-        - widget_id: the student-facing control
-        - simulation_engine_id: deterministic state transitions
-        - evaluator_id: how understanding is assessed
-        """
-        step_type = getattr(step, "step_type", "explain")
-        step_id = f"{session.lesson_id}_step_{session.current_step_index}"
-
-        # ── Simulation engine path ──
-        engine_id = getattr(step, "simulation_engine_id", None)
-        if engine_id:
-            return self._evaluate_simulation_step(
-                step, action, action_payload, session, step_id, engine_id
-            )
-
-        # ── Default evaluation based on frontend step type ──
-        if step_type in ("predict_output", "fill_blank", "debug_choice"):
-            return self._evaluate_choice_step(step, action_payload)
-        if step_type in ("code_lab", "sql_lab"):
-            return self._evaluate_code_step(step, action_payload)
-        if step_type == "order_steps":
-            return self._evaluate_order_step(step, action_payload)
-
-        # Teaching interaction — no mastery awarded
-        return InteractionResult(
-            correct=None,
-            score=0.0,
-            max_score=0.0,
-            feedback="Teaching interaction recorded.",
-            next_state=LessonState.TRANSITIONING,
-        )
-
     def _evaluate_simulation_step(
         self,
         step: Any,
@@ -460,6 +514,8 @@ class LessonRuntime:
         """Evaluate a step that uses a deterministic simulation engine.
 
         Separates exploration (state transition) from submission (graded).
+        Seeds are generated server-side — client-supplied seeds are ignored
+        for scored activities.
         """
         engine = get_simulation_engine(engine_id)
         if engine is None:
@@ -471,10 +527,11 @@ class LessonRuntime:
                 next_state=LessonState.ERROR,
             )
 
-        # Initialize simulation state if this is the first interaction with this step
+        # Initialize simulation state if this is the first interaction with this step.
+        # Seed is generated server-side; client-supplied seeds are rejected.
         if step_id not in session.simulation_states:
             parameters = getattr(step, "simulation_parameters", {}) or {}
-            seed = action_payload.get("seed", 42)
+            seed = uuid.uuid4().int & 0xFFFFFFFF
             session.simulation_states[step_id] = engine.initialize(parameters, seed)
             session.updated_at = datetime.now(timezone.utc).isoformat()
 
@@ -486,43 +543,23 @@ class LessonRuntime:
         is_submission = action in submission_actions
 
         if is_submission:
-            # Server-authoritative evaluation — never trust client results
+            # Server-authoritative evaluation — never trust client results.
+            # Private context is built exclusively from trusted step definition
+            # and server-owned simulation state.
             private_context = self._build_private_context(engine, state, step, action_payload)
             result = engine.evaluate_submission(action_payload, private_context)
 
-            # Record submission
-            submission_id = action_payload.get("submission_id") or str(uuid.uuid4())
-            submission = SubmissionRecord(
-                submission_id=submission_id,
-                step_id=step_id,
-                student_id=session.student_id,
-                lesson_id=session.lesson_id,
-                attempt_number=len(
-                    [s for s in session.submissions if s.step_id == step_id]
-                )
-                + 1,
-                payload=action_payload,
-                result=result,
-            )
-            session.submissions.append(submission)
-            session.step_results[step_id] = result
-            session.updated_at = datetime.now(timezone.utc).isoformat()
-
-            # Transition state
-            session.state = result.next_state
-            if result.next_state == LessonState.TRANSITIONING:
-                session.current_step_index += 1
-                session.state = LessonState.PRESENTING
-
-            # Check completion
-            if session.current_step_index >= len(getattr(step, "steps", []) or []):
-                session.completed = True
-                session.completed_at = datetime.now(timezone.utc).isoformat()
-                session.state = LessonState.COMPLETED
+            # Deliver misconception-specific feedback when authored
+            if not result.correct and result.misconception_id:
+                step_feedback = getattr(step, "misconception_feedback", {}) or {}
+                authored = step_feedback.get(result.misconception_id)
+                if authored:
+                    result.feedback = authored
 
             return result
         else:
-            # Exploration action — apply deterministic state transition
+            # Exploration action — apply deterministic state transition.
+            # No submission is recorded here; submit_interaction handles recording.
             allowed = engine.allowed_actions(state)
             if action not in allowed:
                 return InteractionResult(
@@ -585,25 +622,31 @@ class LessonRuntime:
         elif engine_id == "relational_table_v1":
             private_context["expected_result"] = state.get("current_result")
         elif engine_id == "constraint_v1":
-            private_context["expected_assignment"] = (
-                action_payload.get("_expected_assignment", {})
-            )
+            # Expected assignment must come from trusted step definition only,
+            # never from the client payload.
+            expected = getattr(step, "expected_assignment", None)
+            private_context["expected_assignment"] = dict(expected) if expected else {}
 
         return private_context
 
     def get_simulation_public_view(
         self,
         session_id: str,
+        student_id: str,
         step_id: str,
     ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
         """Return the public view of simulation state for a step.
 
         Used by the frontend to render the current visualization state.
-        Never returns private data.
+        Never returns private data. Enforces session ownership.
         """
         session = self._sessions.get(session_id)
         if session is None:
             return None, "session_not_found"
+
+        # Enforce session ownership
+        if session.student_id != student_id:
+            return None, "session_ownership_mismatch"
 
         state = session.simulation_states.get(step_id)
         if state is None:
@@ -647,12 +690,24 @@ class LessonRuntime:
             )
 
         correct = selected == correct_index
+        misconception_id = None if correct else "incorrect_choice"
+
+        # Deliver misconception-specific feedback when authored
+        feedback = explanation
+        if not correct:
+            step_feedback = getattr(step, "misconception_feedback", {}) or {}
+            authored = step_feedback.get(misconception_id)
+            if authored:
+                feedback = authored
+            elif not feedback:
+                feedback = "Incorrect."
+
         return InteractionResult(
             correct=correct,
             score=1.0 if correct else 0.0,
             max_score=1.0,
-            feedback=explanation or ("Correct!" if correct else "Incorrect."),
-            misconception_id=None if correct else "incorrect_choice",
+            feedback=feedback,
+            misconception_id=misconception_id,
             next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
         )
 

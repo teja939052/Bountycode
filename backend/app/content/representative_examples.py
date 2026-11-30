@@ -128,7 +128,7 @@ EXAMPLE_TWO_POINTERS = LessonDefinition(
         "Can recognize when two pointers apply",
         "Can implement two-sum-sorted",
     ],
-    why_this_matters="Two pointers turn brute-force O(n²) into O(n). Appears in 30% of array interview questions.",
+    why_this_matters="Two pointers turn brute-force O(n²) into O(n). A common pattern in array interview questions.",
     builds_toward="DSA Interviews — array pattern recognition",
     steps=[
         LessonStep(
@@ -145,8 +145,13 @@ EXAMPLE_TWO_POINTERS = LessonDefinition(
                 "pointers": {"left": 0, "right": 3},
             },
             prompt="Why does walking from both ends save time?",
-            values=["Each pair checked once", "Skip half the array", "Binary search"],
-            answer="Each pair checked once",
+            values=["Eliminates candidates safely", "Checks every pair once", "Binary search"],
+            answer="Eliminates candidates safely",
+            explanation="Two pointers maintain a valid search interval. Each move eliminates candidates that cannot contain the answer, so we never revisit them.",
+            misconception_feedback={
+                "Checks every pair once": "Two pointers doesn't check every pair — it uses the sorted invariant to eliminate candidates safely.",
+                "Binary search": "Binary search halves the search space; two pointers uses problem-specific invariants to eliminate candidates.",
+            },
         ),
         LessonStep(
             step_type="predict_output",
@@ -549,6 +554,7 @@ EXAMPLE_CONSTRAINT = LessonDefinition(
                 "constraint_violation": "Check each constraint: A must be before B, and B must be adjacent to C.",
                 "incomplete": "All three students must be placed.",
             },
+            expected_assignment={"A": 0, "B": 1, "C": 2},
         ),
     ],
 )

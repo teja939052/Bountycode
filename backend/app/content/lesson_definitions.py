@@ -80,6 +80,7 @@ class LessonStep(BaseModel):
     instructional_intent: Optional[str] = None  # references INSTRUCTIONAL_INTENT
     simulation_parameters: Dict[str, Any] = Field(default_factory=dict)
     misconception_feedback: Dict[str, str] = Field(default_factory=dict)
+    expected_assignment: Dict[str, Any] = Field(default_factory=dict)
 
 
 class LessonDefinition(BaseModel):
