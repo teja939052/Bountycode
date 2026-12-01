@@ -89,6 +89,18 @@ WIDGET_TYPES = (
     "constraint_puzzle",    # assign entities under constraints
     "memory_pointer",       # inspect and dereference memory addresses
     "sorting_lab",          # interactive sorting laboratory
+    "execution_lab",        # variables, conditions, loops, functions, pseudocode
+    "memory_lab",           # pointers, references, allocation, scope
+    "array_lab",            # traversal, insertion, deletion, two pointers, sliding window
+    "data_structure_lab",   # stack, queue, deque, linked list, hash table, heap
+    "math_lab",             # percentages, ratios, profit, interest, averages
+    "constraint_lab",       # seating, ordering, logical reasoning
+    "relational_lab",       # SQL joins, filtering, grouping, aggregation
+    "system_lab",           # CPU scheduling, deadlocks, page replacement
+    "network_lab",          # DNS, HTTP, client-server, packets
+    "git_lab",              # commits, branching, merging
+    "language_lab",         # grammar, sentence construction, verbal
+    "interview_lab",        # technical reasoning, behavioral scenarios
 )
 
 
