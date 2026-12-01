@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "lesson_id": "networking.client_server.01",
+  "content_version": 1,
+  "skill_id": "internet.client_server",
+  "title": "Client-Server Architecture",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Simulate client-server architecture",
+      "parameters": {
+        "protocol": "default",
+        "scenario": {}
+      },
+      "allowed_actions": [
+        "configure",
+        "run",
+        "observe"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply client-server architecture",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "networking.client_server.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "internet.client_server",
+    "objective_hint": "client-server architecture",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

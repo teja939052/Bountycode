@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.indexes.02",
+  "content_version": 1,
+  "skill_id": "sql.indexes",
+  "title": "SQL Indexes \u2014 Performance",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand sql indexes \u2014 performance",
+      "parameters": {
+        "operation": "select",
+        "tables": {
+          "employees": [
+            {
+              "id": 1,
+              "name": "Arun",
+              "salary": 50000
+            }
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write sql indexes \u2014 performance query",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "sql.indexes.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "sql.indexes",
+    "objective_hint": "sql indexes \u2014 performance",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

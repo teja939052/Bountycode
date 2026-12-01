@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.clocks_calendars.01",
+  "content_version": 1,
+  "skill_id": "reasoning.clocks_calendars",
+  "title": "Clocks and Calendars",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand clocks and calendars",
+      "parameters": {
+        "constraints": [],
+        "entities": []
+      },
+      "allowed_actions": [
+        "place",
+        "remove",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Solve clocks and calendars independently",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reasoning.clocks_calendars.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.clocks_calendars",
+    "objective_hint": "clocks and calendars",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

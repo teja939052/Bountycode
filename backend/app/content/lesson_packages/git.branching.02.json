@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "lesson_id": "git.branching.02",
+  "content_version": 1,
+  "skill_id": "software_engineering.branching_strategies",
+  "title": "Git Branching Strategies",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand git branching strategies",
+      "parameters": {
+        "operation": "default",
+        "scenario": {}
+      },
+      "allowed_actions": [
+        "commit",
+        "branch",
+        "merge",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply git branching strategies",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "git.branching.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "software_engineering.branching_strategies",
+    "objective_hint": "git branching strategies",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

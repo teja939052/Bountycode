@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "lesson_id": "cpp.stl.map.01",
+  "content_version": 1,
+  "skill_id": "cpp.stl_containers",
+  "title": "C++ std::map \u2014 Key-Value Mapping",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "hash_table_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe hash-based key-value lookup",
+      "parameters": {
+        "capacity": 8,
+        "load_factor": 0.75,
+        "collision_strategy": "chaining"
+      },
+      "allowed_actions": [
+        "put",
+        "get"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Insert and lookup in std::map",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "cpp.stl.map.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "cpp.stl_containers",
+    "objective_hint": "map operations",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.dicts"
+  ]
+}

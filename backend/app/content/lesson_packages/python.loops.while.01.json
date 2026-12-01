@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python.loops.while.01",
+  "content_version": 1,
+  "skill_id": "coding.while",
+  "title": "Python while Loops \u2014 Condition-based Iteration",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe while loop with boolean condition",
+      "parameters": {
+        "program": []
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Identify infinite loop from missing state change",
+      "parameters": {
+        "program": []
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [
+        "python.loops.infinite_while"
+      ],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write while loops with proper termination",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "python.loops.while.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "python.while",
+    "objective_hint": "loop termination",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "python.conditionals.if_else.01"
+  ]
+}

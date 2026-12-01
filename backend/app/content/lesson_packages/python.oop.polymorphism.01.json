@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python.oop.polymorphism.01",
+  "content_version": 1,
+  "skill_id": "coding.polymorphism",
+  "title": "Python Polymorphism \u2014 Duck Typing",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe duck typing \u2014 objects used by behavior not type",
+      "parameters": {
+        "program": []
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write polymorphic functions using duck typing",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "python.oop.polymorphism.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "python.oop.polymorphism",
+    "objective_hint": "duck typing",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "python.oop.inheritance.02"
+  ]
+}

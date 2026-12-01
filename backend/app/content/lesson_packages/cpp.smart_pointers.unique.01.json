@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "lesson_id": "cpp.smart_pointers.unique.01",
+  "content_version": 1,
+  "skill_id": "cpp.smart_pointers",
+  "title": "C++ std::unique_ptr \u2014 Exclusive Ownership",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand unique_ptr exclusive ownership model",
+      "parameters": {
+        "array_size": 3,
+        "element_size": 8,
+        "base_address": 2000,
+        "initial_values": [
+          1,
+          2,
+          3
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Use std::unique_ptr for resource management",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "cpp.smart_pointers.unique.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "cpp.smart_pointers",
+    "objective_hint": "unique ownership",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.pointers.dereference.02"
+  ]
+}

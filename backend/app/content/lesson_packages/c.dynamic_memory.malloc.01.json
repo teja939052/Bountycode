@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.dynamic_memory.malloc.01",
+  "content_version": 1,
+  "skill_id": "c.dynamic_memory",
+  "title": "C Dynamic Memory \u2014 malloc and free",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe heap allocation with malloc",
+      "parameters": {
+        "array_size": 5,
+        "element_size": 4,
+        "base_address": 9000,
+        "initial_values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_write"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Identify memory leak from missing free",
+      "parameters": {
+        "array_size": 5,
+        "element_size": 4,
+        "base_address": 9000,
+        "initial_values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [
+        "c.memory.leak"
+      ],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Use malloc and free correctly",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.dynamic_memory.malloc.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "c.dynamic_memory",
+    "objective_hint": "heap allocation",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.pointers.dereference.02"
+  ]
+}

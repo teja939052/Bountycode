@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.seating.linear.02",
+  "content_version": 1,
+  "skill_id": "reasoning.seating_arrangements",
+  "title": "Linear Seating Arrangements",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand linear seating arrangements",
+      "parameters": {
+        "constraints": [],
+        "entities": []
+      },
+      "allowed_actions": [
+        "place",
+        "remove",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Solve linear seating arrangements independently",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reasoning.seating.linear.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.seating_arrangements",
+    "objective_hint": "linear seating arrangements",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

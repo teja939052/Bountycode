@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.simple_interest.advanced.01",
+  "content_version": 1,
+  "skill_id": "aptitude.simple_interest",
+  "title": "Simple Interest Applications",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand simple interest applications",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 100,
+        "percentage": 10
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict outcome of simple interest applications",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 200,
+        "percentage": 15
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Solve simple interest applications problem independently",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.simple_interest.advanced.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.simple_interest",
+    "objective_hint": "simple interest applications",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "lesson_id": "os.synchronization.01",
+  "content_version": 1,
+  "skill_id": "os.concurrency_synchronization",
+  "title": "OS Synchronization \u2014 Mutex and Semaphore",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Simulate os synchronization \u2014 mutex and semaphore",
+      "parameters": {
+        "scenario": "default",
+        "parameters": {}
+      },
+      "allowed_actions": [
+        "configure",
+        "run",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement os synchronization \u2014 mutex and semaphore",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "os.synchronization.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "os.concurrency_synchronization",
+    "objective_hint": "os synchronization \u2014 mutex and semaphore",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

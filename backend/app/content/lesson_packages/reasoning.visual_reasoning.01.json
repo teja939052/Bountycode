@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.visual_reasoning.01",
+  "content_version": 1,
+  "skill_id": "reasoning.visual_reasoning",
+  "title": "Visual Reasoning",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand visual reasoning",
+      "parameters": {
+        "constraints": [],
+        "entities": []
+      },
+      "allowed_actions": [
+        "place",
+        "remove",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Solve visual reasoning independently",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reasoning.visual_reasoning.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.visual_reasoning",
+    "objective_hint": "visual reasoning",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

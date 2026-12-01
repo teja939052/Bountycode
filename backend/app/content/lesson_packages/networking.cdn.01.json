@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "lesson_id": "networking.cdn.01",
+  "content_version": 1,
+  "skill_id": "networking.cdn",
+  "title": "CDN \u2014 Content Delivery Network",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Simulate cdn \u2014 content delivery network",
+      "parameters": {
+        "protocol": "default",
+        "scenario": {}
+      },
+      "allowed_actions": [
+        "configure",
+        "run",
+        "observe"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply cdn \u2014 content delivery network",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "networking.cdn.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "networking.cdn",
+    "objective_hint": "cdn \u2014 content delivery network",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

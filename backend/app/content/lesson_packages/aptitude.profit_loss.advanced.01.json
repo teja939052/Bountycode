@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.profit_loss.advanced.01",
+  "content_version": 1,
+  "skill_id": "aptitude.profit_loss",
+  "title": "Advanced Profit and Loss",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand advanced profit and loss",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 100,
+        "percentage": 10
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict outcome of advanced profit and loss",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 200,
+        "percentage": 15
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Solve advanced profit and loss problem independently",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.profit_loss.advanced.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.profit_loss",
+    "objective_hint": "advanced profit and loss",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

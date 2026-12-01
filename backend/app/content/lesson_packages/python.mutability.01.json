@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python.mutability.01",
+  "content_version": 1,
+  "skill_id": "python.mutable_immutable",
+  "title": "Python Mutable vs Immutable Objects",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe that immutable objects cannot be changed in place",
+      "parameters": {
+        "array_size": 3,
+        "element_size": 8,
+        "base_address": 1000,
+        "initial_values": [
+          1,
+          2,
+          3
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Identify unintended mutation of shared immutable objects",
+      "parameters": {
+        "array_size": 3,
+        "element_size": 8,
+        "base_address": 1000,
+        "initial_values": [
+          1,
+          2,
+          3
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [
+        "python.mutability.shared_reference"
+      ],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Distinguish mutable and immutable types",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "python.mutability.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "python.mutable_immutable",
+    "objective_hint": "mutability semantics",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "python.variables.types.01"
+  ]
+}

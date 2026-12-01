@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.dynamic_memory.calloc.01",
+  "content_version": 1,
+  "skill_id": "c.dynamic_memory",
+  "title": "C calloc \u2014 Zero-initialized Allocation",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe calloc initializing memory to zero",
+      "parameters": {
+        "array_size": 5,
+        "element_size": 4,
+        "base_address": 10000,
+        "initial_values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Use calloc for zero-initialized arrays",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.dynamic_memory.calloc.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "c.dynamic_memory",
+    "objective_hint": "calloc vs malloc",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.dynamic_memory.malloc.01"
+  ]
+}

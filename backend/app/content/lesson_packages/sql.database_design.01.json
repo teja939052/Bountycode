@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.database_design.01",
+  "content_version": 1,
+  "skill_id": "software_engineering.database_design",
+  "title": "SQL Database Design",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand sql database design",
+      "parameters": {
+        "operation": "select",
+        "tables": {
+          "employees": [
+            {
+              "id": 1,
+              "name": "Arun",
+              "salary": 50000
+            }
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write sql database design query",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "sql.database_design.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "cs_fundamentals.database_design",
+    "objective_hint": "sql database design",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

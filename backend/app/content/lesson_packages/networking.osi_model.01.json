@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "lesson_id": "networking.osi_model.01",
+  "content_version": 1,
+  "skill_id": "networking.osi_model",
+  "title": "OSI Model \u2014 Seven Layers",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Simulate osi model \u2014 seven layers",
+      "parameters": {
+        "protocol": "default",
+        "scenario": {}
+      },
+      "allowed_actions": [
+        "configure",
+        "run",
+        "observe"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply osi model \u2014 seven layers",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "networking.osi_model.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "networking.osi_model",
+    "objective_hint": "osi model \u2014 seven layers",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

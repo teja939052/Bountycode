@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.strings.string_functions.01",
+  "content_version": 1,
+  "skill_id": "c.strings_c",
+  "title": "C String Functions \u2014 strcpy, strlen, strcmp",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe string copy and comparison operations",
+      "parameters": {
+        "array_size": 10,
+        "element_size": 1,
+        "base_address": 12000,
+        "initial_values": [
+          72,
+          101,
+          108,
+          108,
+          111,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read",
+        "dereference_write"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Use strcpy, strlen, strcmp correctly",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.strings.string_functions.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "c.strings_c",
+    "objective_hint": "standard string functions",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.strings.null_terminator.01"
+  ]
+}

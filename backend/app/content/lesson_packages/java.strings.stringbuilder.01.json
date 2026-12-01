@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.strings.stringbuilder.01",
+  "content_version": 1,
+  "skill_id": "java.classes_objects_java",
+  "title": "Java StringBuilder \u2014 Mutable String",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe StringBuilder append modifying in place",
+      "parameters": {
+        "array_size": 10,
+        "element_size": 2,
+        "base_address": 8000,
+        "initial_values": [
+          72,
+          101,
+          108,
+          108,
+          111,
+          32,
+          87,
+          111,
+          114,
+          108
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "dereference_read"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Use StringBuilder for efficient string building",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.strings.stringbuilder.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "java.classes_objects_java",
+    "objective_hint": "mutable string building",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "java.strings.immutable.01"
+  ]
+}

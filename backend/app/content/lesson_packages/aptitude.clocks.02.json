@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.clocks.02",
+  "content_version": 1,
+  "skill_id": "reasoning.clocks_calendars",
+  "title": "Clocks Problems",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand clocks problems",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 100,
+        "percentage": 10
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict outcome of clocks problems",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 200,
+        "percentage": 15
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Solve clocks problems problem independently",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.clocks.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.clocks_calendars",
+    "objective_hint": "clocks problems",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

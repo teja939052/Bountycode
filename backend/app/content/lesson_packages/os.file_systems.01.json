@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "lesson_id": "os.file_systems.01",
+  "content_version": 1,
+  "skill_id": "os.file_systems",
+  "title": "OS File Systems",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Simulate os file systems",
+      "parameters": {
+        "scenario": "default",
+        "parameters": {}
+      },
+      "allowed_actions": [
+        "configure",
+        "run",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement os file systems",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "os.file_systems.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "os.file_systems",
+    "objective_hint": "os file systems",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

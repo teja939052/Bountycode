@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.direction.02",
+  "content_version": 1,
+  "skill_id": "reasoning.direction_sense",
+  "title": "Direction Sense \u2014 Navigation",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand direction sense \u2014 navigation",
+      "parameters": {
+        "constraints": [],
+        "entities": []
+      },
+      "allowed_actions": [
+        "place",
+        "remove",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Solve direction sense \u2014 navigation independently",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reasoning.direction.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.direction_sense",
+    "objective_hint": "direction sense \u2014 navigation",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

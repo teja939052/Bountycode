@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "lesson_id": "cpp.copy_constructor.01",
+  "content_version": 1,
+  "skill_id": "cpp.classes_objects",
+  "title": "C++ Copy Constructor \u2014 Deep vs Shallow Copy",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe shallow copy vs deep copy behavior",
+      "parameters": {
+        "array_size": 4,
+        "element_size": 8,
+        "base_address": 5000,
+        "initial_values": [
+          10,
+          20,
+          30,
+          40
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Identify double-free from shallow copy",
+      "parameters": {
+        "array_size": 4,
+        "element_size": 8,
+        "base_address": 5000,
+        "initial_values": [
+          10,
+          20,
+          30,
+          40
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [
+        "cpp.copy.shallow_double_free"
+      ],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement deep copy constructor",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "cpp.copy_constructor.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "cpp.classes_objects",
+    "objective_hint": "copy semantics",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "cpp.classes.constructors.01"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.strings.null_terminator.01",
+  "content_version": 1,
+  "skill_id": "c.strings_c",
+  "title": "C Strings \u2014 Null Terminator",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe string stored as null-terminated char array",
+      "parameters": {
+        "array_size": 6,
+        "element_size": 1,
+        "base_address": 11000,
+        "initial_values": [
+          72,
+          101,
+          108,
+          108,
+          111,
+          0
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "dereference_read"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Manipulate null-terminated strings",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.strings.null_terminator.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "c.strings_c",
+    "objective_hint": "null termination",
+    "misconception_reference": null,
+    "hint_reference": null,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.pointers.arithmetic.01"
+  ]
+}
