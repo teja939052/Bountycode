@@ -1,32 +1,33 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.probability.basic.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.probability",
-  "title": "Basic Probability",
-  "estimated_minutes": 20,
+  "title": "Basic Probability \u00e2\u20ac\u201d Experimentation",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
+      "widget_id": "probability_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand basic probability",
+      "objective": "Understand that probability expresses the likelihood of an event \u00e2\u20ac\u201d draw balls and compare experimental vs theoretical probability",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "experiment_type": "colored_balls",
+        "red_balls": 3,
+        "blue_balls": 5,
+        "trials": 100
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "draw_ball",
+        "run_batch",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Draw balls with replacement and observe how experimental probability approaches theoretical probability"
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -35,41 +36,44 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "probability_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of basic probability",
+      "objective": "Predict experimental probability after more trials",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "experiment_type": "colored_balls",
+        "red_balls": 3,
+        "blue_balls": 5,
+        "trials": 1000
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "draw_ball",
+        "run_batch",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "More trials bring experimental probability closer to theoretical P(red) = 3/8 = 37.5%"
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "construct",
       "intent": "construct",
       "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Solve basic probability problem independently",
+      "objective": "Calculate theoretical probability independently",
       "parameters": {},
       "allowed_actions": [
         "submit"
       ],
       "assessment_ref": "aptitude.probability.basic.01.assess",
-      "hints": [],
+      "hints": [
+        "P(red) = number of red balls / total balls"
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -80,9 +84,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "aptitude.probability",
-    "objective_hint": "basic probability",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Basic Probability \u00e2\u20ac\u201d Experimentation",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

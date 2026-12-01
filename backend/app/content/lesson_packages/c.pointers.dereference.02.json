@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "lesson_id": "c.pointers.dereference.02",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "c.pointers",
-  "title": "Pointer Dereferencing",
-  "estimated_minutes": 20,
+  "title": "Pointer Dereferencing \u00e2\u20ac\u201d Memory Manipulation",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "memory_pointer",
+      "widget_id": "pointer_arithmetic_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand that dereferencing reads the value at an address",
+      "objective": "Understand that dereferencing reads the value at a pointer's address",
       "parameters": {
         "array_size": 5,
         "element_size": 4,
@@ -27,14 +27,15 @@
         ]
       },
       "allowed_actions": [
-        "declare_pointer",
-        "assign_pointer",
+        "allocate_pointer",
+        "assign_pointer_address",
         "dereference_read",
-        "print_value"
+        "pointer_increment",
+        "pointer_decrement"
       ],
       "assessment_ref": null,
       "hints": [
-        "*ptr reads the value stored at ptr's address"
+        "Allocate a pointer, assign it an address, then dereference to read the value at that address"
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -43,7 +44,7 @@
     {
       "id": "debug",
       "intent": "debug",
-      "widget_id": "memory_pointer",
+      "widget_id": "pointer_arithmetic_lab",
       "simulation_engine_id": null,
       "scored": false,
       "objective": "Identify NULL pointer dereference errors",
@@ -60,12 +61,12 @@
         ]
       },
       "allowed_actions": [
-        "declare_pointer",
+        "allocate_pointer",
         "dereference_read"
       ],
       "assessment_ref": null,
       "hints": [
-        "Dereferencing a NULL pointer causes undefined behavior"
+        "Dereferencing a NULL pointer causes undefined behavior \u00e2\u20ac\u201d always check for NULL before dereferencing"
       ],
       "misconception_ids": [
         "c.pointers.null_dereference"
@@ -74,19 +75,21 @@
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Write code that safely dereferences pointers",
+      "objective": "Write code that safely dereferences pointers with NULL checks",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
       "assessment_ref": "c.pointers.dereference.02.assess",
-      "hints": [],
+      "hints": [
+        "Always check pointer != NULL before dereferencing"
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -97,7 +100,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "c.pointers",
-    "objective_hint": "Pointer Dereferencing",
+    "objective_hint": "Pointer Dereferencing \u00e2\u20ac\u201d Memory Manipulation",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

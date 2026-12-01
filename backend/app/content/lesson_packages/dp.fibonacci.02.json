@@ -1,30 +1,31 @@
 {
   "schema_version": 1,
   "lesson_id": "dp.fibonacci.02",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "dsa.dp",
-  "title": "Dynamic Programming \u00e2\u20ac\u201d Fibonacci with Tabulation",
-  "estimated_minutes": 20,
+  "title": "Dynamic Programming \u00e2\u20ac\u201d Fibonacci Table Construction",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "dp_lab",
+      "widget_id": "dp_discovery_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand that DP avoids recomputation by storing results",
+      "objective": "Build the Fibonacci DP table cell by cell \u00e2\u20ac\u201d each cell depends on the two previous cells",
       "parameters": {
         "problem_type": "fibonacci",
         "n": 6
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "compute_cell",
+        "reset",
+        "auto_complete"
       ],
       "assessment_ref": null,
       "hints": [
-        "dp[n] = dp[n-1] + dp[n-2] \u2014 build from bottom up"
+        "dp[n] = dp[n-1] + dp[n-2] \u00e2\u20ac\u201d build from bottom up, each cell depends on previous two cells"
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -33,40 +34,42 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "dp_lab",
+      "widget_id": "dp_discovery_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict the next DP table value",
+      "objective": "Predict the value of dp[7] before computing it",
       "parameters": {
         "problem_type": "fibonacci",
         "n": 7
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "compute_cell",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Each cell depends on the two previous cells"
+        "Each cell depends on the two previous cells \u00e2\u20ac\u201d predict dp[7] = dp[6] + dp[5]"
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement Fibonacci with DP",
+      "objective": "Implement Fibonacci with DP tabulation",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
       "assessment_ref": "dp.fibonacci.02.assess",
-      "hints": [],
+      "hints": [
+        "Initialize base cases dp[0]=0, dp[1]=1, then iterate from 2 to n"
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -77,7 +80,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "dsa.dp",
-    "objective_hint": "Dynamic Programming \u00e2\u20ac\u201d Fibonacci with Tabulation",
+    "objective_hint": "Dynamic Programming \u00e2\u20ac\u201d Fibonacci Table Construction",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

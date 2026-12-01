@@ -40,6 +40,9 @@ const GraphLab = lazy(() => import("./GraphLab").then((m) => ({ default: m.defau
 const RecursionLab = lazy(() => import("./RecursionLab").then((m) => ({ default: m.default as any })));
 const DPLab = lazy(() => import("./DPLab").then((m) => ({ default: m.default as any })));
 const SQLLab = lazy(() => import("./SQLLab").then((m) => ({ default: m.default as any })));
+const DPDiscoveryLab = lazy(() => import("./DPDiscoveryLab").then((m) => ({ default: m.default as any })));
+const PointerLab = lazy(() => import("./POINTERLAB").then((m) => ({ default: m.POINTERLAB as any })));
+const ProbabilityLab = lazy(() => import("./ProbabilityLab").then((m) => ({ default: m.default as any })));
 
 export interface WidgetRegistryEntry {
   component: React.ComponentType<any>;
@@ -193,6 +196,23 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
     component: SQLLab,
     description: "SQL laboratory (SELECT, WHERE, JOIN, GROUP BY, subqueries)",
     category: "sql",
+  },
+
+  // Advanced interactive laboratories
+  dp_discovery_lab: {
+    component: DPDiscoveryLab,
+    description: "DP table construction laboratory — students build DP tables cell by cell",
+    category: "dsa",
+  },
+  pointer_arithmetic_lab: {
+    component: PointerLab,
+    description: "C pointer arithmetic laboratory — allocate, assign, dereference, increment/decrement",
+    category: "programming",
+  },
+  probability_lab: {
+    component: ProbabilityLab,
+    description: "Probability experimentation laboratory — draw balls, compare theoretical vs experimental",
+    category: "aptitude",
   },
 };
 

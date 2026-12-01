@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.arrays.linear_search.01",
+  "content_version": 1,
+  "skill_id": "dsa.searching",
+  "title": "Linear Search",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand linear search",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "while",
+            "condition": {
+              "kind": "comparison",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "operator": "<",
+              "right": {
+                "kind": "literal",
+                "value": 5
+              }
+            },
+            "then_line": 3,
+            "exit_line": 7
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "i"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "binary_op",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "operator": "+",
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "while",
+            "condition": {
+              "kind": "literal",
+              "value": 0
+            },
+            "then_line": 0,
+            "exit_line": 8
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": -1
+            }
+          }
+        ],
+        "algorithm": "traverse",
+        "array": [
+          12,
+          7,
+          19,
+          3,
+          15,
+          28,
+          9,
+          22
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Step through the execution to observe variable changes"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the output of linear search",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "while",
+            "condition": {
+              "kind": "comparison",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "operator": "<",
+              "right": {
+                "kind": "literal",
+                "value": 5
+              }
+            },
+            "then_line": 3,
+            "exit_line": 7
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "i"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "binary_op",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "operator": "+",
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "while",
+            "condition": {
+              "kind": "literal",
+              "value": 0
+            },
+            "then_line": 0,
+            "exit_line": 8
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": -1
+            }
+          }
+        ],
+        "algorithm": "traverse",
+        "array": [
+          12,
+          7,
+          19,
+          3,
+          15,
+          28,
+          9,
+          22
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Trace each line to predict the final output"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement linear search independently",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.arrays.linear_search.01.construct.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.searching",
+    "objective_hint": "Linear Search",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

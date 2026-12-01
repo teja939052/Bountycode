@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.operators.logical.01",
+  "content_version": 1,
+  "skill_id": "coding.operators",
+  "title": "C Logical Operators",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand c logical operators",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "b",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "result",
+            "expression": {
+              "kind": "binary_op",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "operator": "and",
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Step through the execution to observe variable changes"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the output of c logical operators",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "b",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "result",
+            "expression": {
+              "kind": "binary_op",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "operator": "and",
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Trace each line to predict the final output"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement c logical operators independently",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.operators.logical.01.construct.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.operators",
+    "objective_hint": "C Logical Operators",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}
