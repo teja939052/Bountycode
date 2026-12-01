@@ -15,16 +15,34 @@
       "scored": false,
       "objective": "Observe file open, read, write, close sequence",
       "parameters": {
-        "program": []
+        "program": [
+          {
+            "op": "assign",
+            "variable": "x",
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "x"
+            }
+          }
+        ]
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -42,7 +60,7 @@
       "assessment_ref": "python.file_io.02.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],

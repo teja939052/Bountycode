@@ -1,54 +1,102 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.references.01",
-  "content_version": 1,
-  "skill_id": "cpp.fundamentals",
-  "title": "References vs Pointers",
-  "estimated_minutes": 10,
+  "content_version": 2,
+  "skill_id": "cpp.references",
+  "title": "C++ References",
+  "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "memory_pointer",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Bind a reference to a variable",
+      "objective": "C++ references are aliases to existing variables",
       "parameters": {
-        "language": "cpp",
-        "code": "int x = 7;\nint &ref = x;"
+        "array_size": 3,
+        "element_size": 4,
+        "base_address": 1000,
+        "initial_values": [
+          10,
+          20,
+          30
+        ]
       },
       "allowed_actions": [
-        "change_value",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "C++ references are aliases to existing variables",
+        "References must be initialized when declared"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for C++ References",
+      "parameters": {
+        "array_size": 3,
+        "element_size": 4,
+        "base_address": 1000,
+        "initial_values": [
+          10,
+          20,
+          30
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "C++ references are aliases to existing variables",
+        "References must be initialized when declared"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Predict ref after change",
+      "objective": "Apply C++ References independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "cpp.references.01.assess",
+      "assessment_ref": "cpp.references.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": []
+  "personalization_metadata": {
+    "canonical_skill": "cpp.references",
+    "objective_hint": "C++ References",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.pointers.intro.01"
+  ]
 }

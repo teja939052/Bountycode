@@ -1,54 +1,100 @@
 {
   "schema_version": 1,
   "lesson_id": "java.arrays.01",
-  "content_version": 1,
-  "skill_id": "java.fundamentals",
+  "content_version": 2,
+  "skill_id": "coding.arrays",
   "title": "Java Arrays",
-  "estimated_minutes": 9,
+  "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "array_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Index a Java array",
+      "objective": "Java arrays have fixed size",
       "parameters": {
-        "language": "java",
-        "code": "int[] arr = {10, 20, 30};"
+        "algorithm": "traverse",
+        "array": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ]
       },
       "allowed_actions": [
-        "change_index",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Java arrays have fixed size",
+        "Array elements are accessed by index"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Java Arrays",
+      "parameters": {
+        "algorithm": "traverse",
+        "array": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Java arrays have fixed size",
+        "Array elements are accessed by index"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Predict arr[index]",
+      "objective": "Apply Java Arrays independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "java.arrays.01.assess",
+      "assessment_ref": "java.arrays.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "coding.arrays",
+    "objective_hint": "Java Arrays",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

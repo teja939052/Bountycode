@@ -1,34 +1,102 @@
 {
   "schema_version": 1,
   "lesson_id": "java.collections.list.01",
-  "content_version": 1,
-  "skill_id": "java.fundamentals",
-  "title": "ArrayList Operations",
-  "estimated_minutes": 10,
-  "experience": "practice_arena",
+  "content_version": 2,
+  "skill_id": "java.collections_framework",
+  "title": "Java ArrayList",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
   "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "ArrayList is a resizable array implementation",
+      "parameters": {
+        "algorithm": "traverse",
+        "array": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "ArrayList is a resizable array implementation",
+        "Elements can be added and removed dynamically"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Java ArrayList",
+      "parameters": {
+        "algorithm": "traverse",
+        "array": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "ArrayList is a resizable array implementation",
+        "Elements can be added and removed dynamically"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
     {
       "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Add and iterate an ArrayList",
+      "objective": "Apply Java ArrayList independently",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "java.collections.list.01.assess",
+      "assessment_ref": "java.collections.list.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": []
+  "personalization_metadata": {
+    "canonical_skill": "java.collections_framework",
+    "objective_hint": "Java ArrayList",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "java.arrays.01"
+  ]
 }

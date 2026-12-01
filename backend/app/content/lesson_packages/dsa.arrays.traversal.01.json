@@ -1,60 +1,108 @@
 {
   "schema_version": 1,
   "lesson_id": "dsa.arrays.traversal.01",
-  "content_version": 1,
-  "skill_id": "dsa.foundations",
+  "content_version": 2,
+  "skill_id": "dsa.arrays",
   "title": "Array Traversal",
-  "estimated_minutes": 9,
+  "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "array_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Traverse an array with a pointer",
+      "objective": "Traversal visits each element exactly once",
       "parameters": {
+        "algorithm": "traverse",
         "array": [
-          5,
-          10,
+          12,
+          7,
+          19,
+          3,
           15,
-          20
-        ],
-        "mode": "traverse"
+          28,
+          9,
+          22
+        ]
       },
       "allowed_actions": [
-        "move_pointer",
-        "read_value",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Traversal visits each element exactly once",
+        "Array traversal is O(n)"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Array Traversal",
+      "parameters": {
+        "algorithm": "traverse",
+        "array": [
+          12,
+          7,
+          19,
+          3,
+          15,
+          28,
+          9,
+          22
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Traversal visits each element exactly once",
+        "Array traversal is O(n)"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Predict array[index]",
+      "objective": "Apply Array Traversal independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "dsa.arrays.traversal.01.assess",
+      "assessment_ref": "dsa.arrays.traversal.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": []
+  "personalization_metadata": {
+    "canonical_skill": "dsa.arrays",
+    "objective_hint": "Array Traversal",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays"
+  ]
 }

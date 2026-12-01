@@ -1,34 +1,104 @@
 {
   "schema_version": 1,
   "lesson_id": "sql.join.inner.01",
-  "content_version": 1,
-  "skill_id": "sql.foundations",
-  "title": "INNER JOIN",
-  "estimated_minutes": 10,
-  "experience": "assessment",
+  "content_version": 2,
+  "skill_id": "sql.inner_join",
+  "title": "SQL INNER JOIN",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "sql_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Combine two tables",
+      "objective": "INNER JOIN keeps only matching rows from both tables",
       "parameters": {
-        "tables": [
-          "students",
-          "departments"
-        ],
-        "on": "dept_id"
+        "operation": "join",
+        "tables": {
+          "employees": [
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20
+            }
+          ],
+          "departments": [
+            {
+              "id": 10,
+              "name": "Engineering"
+            },
+            {
+              "id": 20,
+              "name": "Finance"
+            }
+          ]
+        }
       },
       "allowed_actions": [
-        "select_columns",
-        "run"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "INNER JOIN keeps only matching rows from both tables",
+        "The ON clause specifies the join condition"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for SQL INNER JOIN",
+      "parameters": {
+        "operation": "join",
+        "tables": {
+          "employees": [
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20
+            }
+          ],
+          "departments": [
+            {
+              "id": 10,
+              "name": "Engineering"
+            },
+            {
+              "id": 20,
+              "name": "Finance"
+            }
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "INNER JOIN keeps only matching rows from both tables",
+        "The ON clause specifies the join condition"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -37,22 +107,30 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Write an INNER JOIN query",
+      "objective": "Apply SQL INNER JOIN independently",
       "parameters": {},
       "allowed_actions": [
-        "run_query",
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "sql.join.inner.01.assess",
+      "assessment_ref": "sql.join.inner.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": []
+  "personalization_metadata": {
+    "canonical_skill": "sql.inner_join",
+    "objective_hint": "SQL INNER JOIN",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "sql.select.01"
+  ]
 }

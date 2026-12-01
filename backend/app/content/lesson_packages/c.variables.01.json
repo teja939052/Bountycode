@@ -1,54 +1,148 @@
 {
   "schema_version": 1,
   "lesson_id": "c.variables.01",
-  "content_version": 1,
-  "skill_id": "c.fundamentals",
+  "content_version": 2,
+  "skill_id": "coding.variables",
   "title": "C Variables and Types",
-  "estimated_minutes": 9,
+  "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Inspect integer variable storage",
+      "objective": "C variables store values of a specific type in memory",
       "parameters": {
-        "language": "c",
-        "code": "int age = 25;"
+        "program": [
+          {
+            "op": "assign",
+            "variable": "age",
+            "expression": {
+              "kind": "literal",
+              "value": 25
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "age"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "price",
+            "expression": {
+              "kind": "literal",
+              "value": 99
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "price"
+            }
+          }
+        ]
       },
       "allowed_actions": [
-        "change_value",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "C variables store values of a specific type in memory",
+        "Each variable has a name, type, and value"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for C Variables and Types",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "age",
+            "expression": {
+              "kind": "literal",
+              "value": 25
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "age"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "price",
+            "expression": {
+              "kind": "literal",
+              "value": 99
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "price"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "C variables store values of a specific type in memory",
+        "Each variable has a name, type, and value"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Predict the stored value",
+      "objective": "Apply C Variables and Types independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "c.variables.01.assess",
+      "assessment_ref": "c.variables.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "coding.variables",
+    "objective_hint": "C Variables and Types",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

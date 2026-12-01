@@ -1,54 +1,102 @@
 {
   "schema_version": 1,
   "lesson_id": "python.lists.01",
-  "content_version": 1,
-  "skill_id": "python.fundamentals",
-  "title": "Lists and Indexing",
-  "estimated_minutes": 9,
+  "content_version": 2,
+  "skill_id": "coding.lists",
+  "title": "Python Lists",
+  "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "array_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Index into a list",
+      "objective": "Python lists are ordered, mutable sequences",
       "parameters": {
-        "language": "python",
-        "code": "items = ['a', 'b', 'c']\nfirst = items[0]"
+        "algorithm": "traverse",
+        "array": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
       },
       "allowed_actions": [
-        "change_index",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Python lists are ordered, mutable sequences",
+        "Lists use zero-based indexing"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Python Lists",
+      "parameters": {
+        "algorithm": "traverse",
+        "array": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Python lists are ordered, mutable sequences",
+        "Lists use zero-based indexing"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Predict items[index]",
+      "objective": "Apply Python Lists independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "python.lists.01.assess",
+      "assessment_ref": "python.lists.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": []
+  "personalization_metadata": {
+    "canonical_skill": "coding.lists",
+    "objective_hint": "Python Lists",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "python.variables.01"
+  ]
 }

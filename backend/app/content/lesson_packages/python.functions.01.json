@@ -1,31 +1,88 @@
 {
   "schema_version": 1,
   "lesson_id": "python.functions.01",
-  "content_version": 1,
-  "skill_id": "python.fundamentals",
-  "title": "Function Definition and Call",
-  "estimated_minutes": 10,
-  "experience": "concept_journey",
+  "content_version": 2,
+  "skill_id": "coding.functions",
+  "title": "Python Functions",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand parameters and return",
+      "objective": "def defines a function in Python",
       "parameters": {
-        "language": "python",
-        "code": "def area(r):\n    return 3.14 * r * r"
+        "program": [
+          {
+            "op": "assign",
+            "variable": "result",
+            "expression": {
+              "kind": "literal",
+              "value": 42
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
       },
       "allowed_actions": [
-        "call",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "def defines a function in Python",
+        "Functions can return values using return"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Python Functions",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "result",
+            "expression": {
+              "kind": "literal",
+              "value": 42
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "def defines a function in Python",
+        "Functions can return values using return"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -34,22 +91,30 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Write a reusable function",
+      "objective": "Apply Python Functions independently",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "python.functions.01.assess",
+      "assessment_ref": "python.functions.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": []
+  "personalization_metadata": {
+    "canonical_skill": "coding.functions",
+    "objective_hint": "Python Functions",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "python.variables.01"
+  ]
 }

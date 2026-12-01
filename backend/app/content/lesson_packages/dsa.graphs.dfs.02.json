@@ -96,9 +96,11 @@
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -160,9 +162,11 @@
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -180,14 +184,20 @@
       "assessment_ref": "dsa.graphs.dfs.02.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "dsa.dfs",
+    "objective_hint": "Depth-First Search",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": [
     "dsa.graph"
   ]

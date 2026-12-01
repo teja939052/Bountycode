@@ -1,54 +1,98 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.syllogisms.01",
-  "content_version": 1,
-  "skill_id": "reasoning.foundations",
-  "title": "Syllogisms and Deduction",
-  "estimated_minutes": 10,
-  "experience": "repair_revision",
+  "content_version": 2,
+  "skill_id": "reasoning.syllogisms",
+  "title": "Syllogisms",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
   "activities": [
     {
-      "id": "compare",
-      "intent": "compare",
-      "widget_id": "decision_card",
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Compare premise conclusions",
+      "objective": "Syllogisms draw conclusions from premises",
       "parameters": {
-        "premise_a": "All A are B",
-        "premise_b": "All B are C"
+        "entities": [
+          "A",
+          "B",
+          "C"
+        ],
+        "constraints": [],
+        "seats": []
       },
       "allowed_actions": [
-        "choose_conclusion",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Syllogisms draw conclusions from premises",
+        "Valid conclusions must follow from all premises"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Syllogisms",
+      "parameters": {
+        "entities": [
+          "A",
+          "B",
+          "C"
+        ],
+        "constraints": [],
+        "seats": []
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Syllogisms draw conclusions from premises",
+        "Valid conclusions must follow from all premises"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Select the valid conclusion",
+      "objective": "Apply Syllogisms independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "reasoning.syllogisms.01.assess",
+      "assessment_ref": "reasoning.syllogisms.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.syllogisms",
+    "objective_hint": "Syllogisms",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

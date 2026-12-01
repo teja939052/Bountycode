@@ -16,10 +16,36 @@
       "objective": "Trace pointer updates during list reversal",
       "parameters": {
         "language": "python",
-        "code": "prev = None\ncurr = head\nwhile curr:\n    nxt = curr.next\n    curr.next = prev\n    prev = curr\n    curr = nxt\nreturn prev"
+        "code": "prev = None\ncurr = head\nwhile curr:\n    nxt = curr.next\n    curr.next = prev\n    prev = curr\n    curr = nxt\nreturn prev",
+        "program": [
+          {
+            "op": "assign",
+            "variable": "x",
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "x"
+            }
+          }
+        ]
       },
-      "allowed_actions": ["step_forward", "step_backward", "reset"],
-      "hints": ["Save the next pointer before overwriting curr.next."]
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "hints": [
+        "Save the next pointer before overwriting curr.next."
+      ],
+      "completion_condition": "student_action_required",
+      "misconception_ids": [],
+      "personalization_metadata": {}
     },
     {
       "id": "implement",
@@ -29,14 +55,31 @@
       "scored": true,
       "objective": "Implement linked list reversal",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dsa.linked_list.reversal.01.assess",
-      "hints": ["Return prev as the new head after the loop."]
+      "hints": [
+        "Return prev as the new head after the loop."
+      ],
+      "completion_condition": "student_action_required",
+      "misconception_ids": [],
+      "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["dsa.arrays", "dsa.recursion"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.linked_list",
+    "objective_hint": "Reversing a Linked List",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.arrays",
+    "dsa.recursion"
+  ]
 }

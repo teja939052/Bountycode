@@ -1,34 +1,88 @@
 {
   "schema_version": 1,
   "lesson_id": "sql.select.01",
-  "content_version": 1,
-  "skill_id": "sql.foundations",
-  "title": "SELECT and Filtering",
-  "estimated_minutes": 9,
+  "content_version": 2,
+  "skill_id": "sql.select_projection",
+  "title": "SQL SELECT",
+  "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "sql_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Project columns from a table",
+      "objective": "SELECT chooses which columns to display",
       "parameters": {
-        "table": "employees",
-        "columns": [
-          "name",
-          "salary"
-        ]
+        "operation": "select",
+        "tables": {
+          "employees": [
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10,
+              "salary": 50000
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20,
+              "salary": 60000
+            }
+          ]
+        }
       },
       "allowed_actions": [
-        "select_columns",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "SELECT chooses which columns to display",
+        "FROM specifies the table to query"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for SQL SELECT",
+      "parameters": {
+        "operation": "select",
+        "tables": {
+          "employees": [
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10,
+              "salary": 50000
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20,
+              "salary": 60000
+            }
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "SELECT chooses which columns to display",
+        "FROM specifies the table to query"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -37,22 +91,28 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Write a SELECT query",
+      "objective": "Apply SQL SELECT independently",
       "parameters": {},
       "allowed_actions": [
-        "run_query",
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "sql.select.01.assess",
+      "assessment_ref": "sql.select.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "sql.select_projection",
+    "objective_hint": "SQL SELECT",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

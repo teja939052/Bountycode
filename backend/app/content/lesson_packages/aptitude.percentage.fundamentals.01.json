@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.percentage.fundamentals.01",
+  "content_version": 2,
+  "skill_id": "aptitude.percentage_fundamentals",
+  "title": "Percentage Fundamentals",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Percentage expresses a value as a fraction of 100",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 1000,
+        "percentage": 20,
+        "operation": "decrease"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Percentage expresses a value as a fraction of 100",
+        "20% of 1000 = 200"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Percentage Fundamentals",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 1000,
+        "percentage": 20,
+        "operation": "decrease"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Percentage expresses a value as a fraction of 100",
+        "20% of 1000 = 200"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Percentage Fundamentals independently",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "aptitude.percentage.fundamentals.01.construct.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.percentage_fundamentals",
+    "objective_hint": "Percentage Fundamentals",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

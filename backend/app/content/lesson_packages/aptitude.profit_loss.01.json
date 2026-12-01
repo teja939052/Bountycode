@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.profit_loss.01",
+  "content_version": 2,
+  "skill_id": "aptitude.profit_loss",
+  "title": "Profit and Loss",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Profit = Selling Price - Cost Price",
+      "parameters": {
+        "problem_type": "profit_loss",
+        "base_value": 1000,
+        "percentage": 20,
+        "operation": "increase"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Profit = Selling Price - Cost Price",
+        "Profit % = (Profit / Cost Price) \u00d7 100"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Profit and Loss",
+      "parameters": {
+        "problem_type": "profit_loss",
+        "base_value": 1000,
+        "percentage": 20,
+        "operation": "increase"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Profit = Selling Price - Cost Price",
+        "Profit % = (Profit / Cost Price) \u00d7 100"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Profit and Loss independently",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "aptitude.profit_loss.01.construct.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.profit_loss",
+    "objective_hint": "Profit and Loss",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "aptitude.percentage.fundamentals.01"
+  ]
+}

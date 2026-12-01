@@ -124,6 +124,59 @@ WIDGET_CAPABILITY_CONTRACTS = {
         "required_params": [],
         "supported_intents": ["discover", "predict"],
     },
+    "cloze_tokens": {
+        "required_params": [],
+        "supported_intents": ["discover", "construct"],
+    },
+    "parsons_puzzle": {
+        "required_params": [],
+        "supported_intents": ["construct", "debug"],
+    },
+    "array_manipulation": {
+        "required_params": ["algorithm", "array"],
+        "empty_check_fields": ["array"],
+        "supported_intents": ["discover", "predict", "construct"],
+    },
+    "table_manipulation": {
+        "required_params": ["operation", "tables"],
+        "empty_check_fields": ["tables"],
+        "supported_intents": ["discover", "construct"],
+    },
+    "execution_lab": {
+        "required_params": ["program"],
+        "empty_check_fields": ["program"],
+        "supported_intents": ["discover", "predict", "construct"],
+    },
+    "memory_lab": {
+        "required_params": ["array_size", "element_size", "base_address", "initial_values"],
+        "empty_check_fields": ["initial_values"],
+        "supported_intents": ["discover", "predict", "construct"],
+    },
+    "data_structure_lab": {
+        "required_params": ["structure", "operation"],
+        "supported_intents": ["discover", "predict", "construct"],
+    },
+    "math_lab": {
+        "required_params": ["problem_type", "base_value"],
+        "supported_intents": ["discover", "predict", "construct"],
+    },
+    "constraint_lab": {
+        "required_params": [],
+        "supported_intents": ["discover", "construct"],
+    },
+    "relational_lab": {
+        "required_params": ["operation", "tables"],
+        "empty_check_fields": ["tables"],
+        "supported_intents": ["discover", "construct"],
+    },
+    "git_lab": {
+        "required_params": ["operation"],
+        "supported_intents": ["discover", "construct"],
+    },
+    "interview_lab": {
+        "required_params": [],
+        "supported_intents": ["discover", "construct"],
+    },
 }
 
 
@@ -198,7 +251,7 @@ def validate_semantic(lesson: LessonPackage) -> list[SemanticError]:
                 ))
 
         # Check assessment_ref for widgets that require it
-        if contract.get("requires_assessment_ref") and not act.assessment_ref:
+        if contract.get("requires_assessment_ref") and act.scored and not act.assessment_ref:
             errors.append(SemanticError(
                 lesson_id=lesson.lesson_id,
                 activity_id=act.id,

@@ -18,13 +18,26 @@
         "array_size": 5,
         "element_size": 4,
         "base_address": 1000,
-        "initial_values": [10, 20, 30, 40, 50]
+        "initial_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
       },
-      "allowed_actions": ["declare_pointer", "assign_pointer", "dereference_read", "print_value"],
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read",
+        "print_value"
+      ],
       "assessment_ref": null,
-      "hints": ["*ptr reads the value stored at ptr's address"],
+      "hints": [
+        "*ptr reads the value stored at ptr's address"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -38,13 +51,26 @@
         "array_size": 5,
         "element_size": 4,
         "base_address": 1000,
-        "initial_values": [10, 20, 30, 40, 50]
+        "initial_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
       },
-      "allowed_actions": ["declare_pointer", "dereference_read"],
+      "allowed_actions": [
+        "declare_pointer",
+        "dereference_read"
+      ],
       "assessment_ref": null,
-      "hints": ["Dereferencing a NULL pointer causes undefined behavior"],
-      "misconception_ids": ["c.pointers.null_dereference"],
-      "completion_condition": null,
+      "hints": [
+        "Dereferencing a NULL pointer causes undefined behavior"
+      ],
+      "misconception_ids": [
+        "c.pointers.null_dereference"
+      ],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -55,17 +81,28 @@
       "scored": true,
       "objective": "Write code that safely dereferences pointers",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "c.pointers.dereference.02.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["c.pointers"]
+  "personalization_metadata": {
+    "canonical_skill": "c.pointers",
+    "objective_hint": "Pointer Dereferencing",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.pointers"
+  ]
 }

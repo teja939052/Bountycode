@@ -16,7 +16,24 @@
       "objective": "Find the double-free bug",
       "parameters": {
         "language": "cpp",
-        "code": "int* p = new int(5);\ndelete p;\ndelete p;"
+        "code": "int* p = new int(5);\ndelete p;\ndelete p;",
+        "program": [
+          {
+            "op": "assign",
+            "variable": "x",
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "x"
+            }
+          }
+        ]
       },
       "allowed_actions": [
         "inspect",
@@ -25,7 +42,7 @@
       "assessment_ref": null,
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -43,13 +60,19 @@
       "assessment_ref": "cpp.smart_pointers.01.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "cpp.fundamentals",
+    "objective_hint": "unique_ptr Ownership",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

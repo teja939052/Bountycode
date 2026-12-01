@@ -15,16 +15,58 @@
       "scored": false,
       "objective": "Trace conditional branch execution",
       "parameters": {
-        "program": []
+        "program": [
+          {
+            "op": "assign",
+            "variable": "x",
+            "expression": {
+              "kind": "literal",
+              "value": 5
+            }
+          },
+          {
+            "op": "if",
+            "condition": {
+              "kind": "comparison",
+              "left": {
+                "kind": "variable",
+                "name": "x"
+              },
+              "operator": ">",
+              "right": {
+                "kind": "literal",
+                "value": 0
+              }
+            },
+            "then_line": 3,
+            "exit_line": 5
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          }
+        ]
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -42,7 +84,7 @@
       "assessment_ref": "python.conditionals.if_else.01.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],

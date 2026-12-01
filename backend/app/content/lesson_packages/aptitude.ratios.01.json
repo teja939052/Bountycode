@@ -1,56 +1,92 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.ratios.01",
-  "content_version": 1,
-  "skill_id": "aptitude.foundations",
+  "content_version": 2,
+  "skill_id": "aptitude.quantitative",
   "title": "Ratios and Proportions",
-  "estimated_minutes": 9,
+  "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "math_slider",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Scale a ratio",
+      "objective": "Ratios compare quantities",
       "parameters": {
-        "a": 3,
-        "b": 5,
-        "total": 800
+        "problem_type": "ratio",
+        "base_value": 100,
+        "secondary_value": 2,
+        "percentage": 20
       },
       "allowed_actions": [
-        "change_a",
-        "change_b",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Ratios compare quantities",
+        "Proportions state that two ratios are equal"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Ratios and Proportions",
+      "parameters": {
+        "problem_type": "ratio",
+        "base_value": 100,
+        "secondary_value": 2,
+        "percentage": 20
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Ratios compare quantities",
+        "Proportions state that two ratios are equal"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Compute the share",
+      "objective": "Apply Ratios and Proportions independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "aptitude.ratios.01.assess",
+      "assessment_ref": "aptitude.ratios.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.quantitative",
+    "objective_hint": "Ratios and Proportions",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

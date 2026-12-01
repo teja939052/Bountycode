@@ -26,16 +26,19 @@
           40,
           60,
           80
-        ]
+        ],
+        "insert_value": 25
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -55,16 +58,19 @@
           70,
           20,
           40
-        ]
+        ],
+        "insert_value": 25
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -82,14 +88,20 @@
       "assessment_ref": "dsa.trees.traversal.inorder.02.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "dsa.trees",
+    "objective_hint": "Tree Inorder Traversal",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": [
     "dsa.trees"
   ]

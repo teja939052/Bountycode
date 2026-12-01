@@ -16,13 +16,27 @@
       "objective": "Understand sequential access pattern of arrays",
       "parameters": {
         "algorithm": "traverse",
-        "array": [12, 7, 19, 3, 15, 28, 9, 22]
+        "array": [
+          12,
+          7,
+          19,
+          3,
+          15,
+          28,
+          9,
+          22
+        ]
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Traversal visits each element exactly once in order"],
+      "hints": [
+        "Traversal visits each element exactly once in order"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -34,13 +48,24 @@
       "objective": "Predict the next element visited during traversal",
       "parameters": {
         "algorithm": "traverse",
-        "array": [5, 10, 15, 20, 25]
+        "array": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ]
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Elements are visited left to right"],
+      "hints": [
+        "Elements are visited left to right"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -51,17 +76,28 @@
       "scored": true,
       "objective": "Write code to traverse an array and compute sum",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dsa.arrays.traversal.02.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["coding.arrays"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.arrays",
+    "objective_hint": "Array Traversal",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays"
+  ]
 }

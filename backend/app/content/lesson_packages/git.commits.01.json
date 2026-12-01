@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "lesson_id": "git.commits.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "software_engineering.git_version_control",
-  "title": "Git Commits \u2014 Recording Changes",
+  "title": "Git Commits",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
@@ -13,39 +13,64 @@
       "widget_id": "git_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand git commits \u2014 recording changes",
+      "objective": "Commits record changes to the repository",
       "parameters": {
-        "operation": "default",
+        "operation": "commit",
         "scenario": {}
       },
       "allowed_actions": [
-        "commit",
-        "branch",
-        "merge",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Commits record changes to the repository",
+        "Each commit has a unique identifier and message"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Git Commits",
+      "parameters": {
+        "operation": "commit",
+        "scenario": {}
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Commits record changes to the repository",
+        "Each commit has a unique identifier and message"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Apply git commits \u2014 recording changes",
+      "objective": "Apply Git Commits independently",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "git.commits.01.assess",
+      "assessment_ref": "git.commits.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
@@ -54,9 +79,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "software_engineering.git_version_control",
-    "objective_hint": "git commits \u2014 recording changes",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Git Commits",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

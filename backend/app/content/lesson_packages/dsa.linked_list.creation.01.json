@@ -1,31 +1,70 @@
 {
   "schema_version": 1,
   "lesson_id": "dsa.linked_list.creation.01",
-  "content_version": 1,
-  "skill_id": "dsa.foundations",
-  "title": "Singly Linked List Creation",
-  "estimated_minutes": 10,
+  "content_version": 2,
+  "skill_id": "dsa.linked_list",
+  "title": "Linked List Creation",
+  "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "linked_list_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Link nodes together",
+      "objective": "Linked lists connect nodes via pointers",
       "parameters": {
-        "nodes": 4,
-        "mode": "create"
+        "operation": "traverse",
+        "initial_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
       },
       "allowed_actions": [
-        "add_node",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Linked lists connect nodes via pointers",
+        "Traversal follows next pointers"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "linked_list_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Linked List Creation",
+      "parameters": {
+        "operation": "traverse",
+        "initial_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Linked lists connect nodes via pointers",
+        "Traversal follows next pointers"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -34,22 +73,30 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Build a linked list from values",
+      "objective": "Apply Linked List Creation independently",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "dsa.linked_list.creation.01.assess",
+      "assessment_ref": "dsa.linked_list.creation.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": []
+  "personalization_metadata": {
+    "canonical_skill": "dsa.linked_list",
+    "objective_hint": "Linked List Creation",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.pointers.arithmetic.01"
+  ]
 }

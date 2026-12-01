@@ -1,31 +1,88 @@
 {
   "schema_version": 1,
   "lesson_id": "java.classes.01",
-  "content_version": 1,
-  "skill_id": "java.fundamentals",
-  "title": "Java Classes and Objects",
-  "estimated_minutes": 11,
-  "experience": "concept_journey",
+  "content_version": 2,
+  "skill_id": "java.classes_objects_java",
+  "title": "Java Classes",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Declare a class with fields",
+      "objective": "Java classes define object blueprints",
       "parameters": {
-        "language": "java",
-        "code": "class Counter { int count = 0; }"
+        "program": [
+          {
+            "op": "assign",
+            "variable": "obj",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "obj"
+            }
+          }
+        ]
       },
       "allowed_actions": [
-        "create_object",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Java classes define object blueprints",
+        "Classes encapsulate state and behavior"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Java Classes",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "obj",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "obj"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Java classes define object blueprints",
+        "Classes encapsulate state and behavior"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -34,22 +91,28 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Add a method to increment",
+      "objective": "Apply Java Classes independently",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "java.classes.01.assess",
+      "assessment_ref": "java.classes.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "java.classes_objects_java",
+    "objective_hint": "Java Classes",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

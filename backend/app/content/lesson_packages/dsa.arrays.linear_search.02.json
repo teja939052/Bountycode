@@ -16,14 +16,28 @@
       "objective": "Understand linear search checks elements sequentially",
       "parameters": {
         "algorithm": "linear_search",
-        "array": [12, 7, 19, 3, 15, 28, 9, 22],
+        "array": [
+          12,
+          7,
+          19,
+          3,
+          15,
+          28,
+          9,
+          22
+        ],
         "target": 15
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Linear search checks each element from index 0"],
+      "hints": [
+        "Linear search checks each element from index 0"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -35,14 +49,25 @@
       "objective": "Predict where linear search finds the target",
       "parameters": {
         "algorithm": "linear_search",
-        "array": [5, 10, 15, 20, 25],
+        "array": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
         "target": 20
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Stop when the element matches the target"],
+      "hints": [
+        "Stop when the element matches the target"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -53,17 +78,28 @@
       "scored": true,
       "objective": "Implement linear search function",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dsa.arrays.linear_search.02.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["dsa.arrays"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.searching",
+    "objective_hint": "Linear Search",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.arrays"
+  ]
 }

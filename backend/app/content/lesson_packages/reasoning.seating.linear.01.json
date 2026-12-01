@@ -1,35 +1,110 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.seating.linear.01",
-  "content_version": 1,
-  "skill_id": "reasoning.foundations",
-  "title": "Linear Seating Arrangement",
-  "estimated_minutes": 11,
-  "experience": "repair_revision",
+  "content_version": 2,
+  "skill_id": "reasoning.seating_arrangements",
+  "title": "Linear Seating Arrangements",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
   "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Place entities in positions satisfying all constraints",
+      "parameters": {
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "constraints": [],
+        "seats": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Place entities in positions satisfying all constraints",
+        "Linear arrangements have a clear left-to-right order"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Linear Seating Arrangements",
+      "parameters": {
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "constraints": [],
+        "seats": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Place entities in positions satisfying all constraints",
+        "Linear arrangements have a clear left-to-right order"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
     {
       "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Arrange people under constraints",
+      "objective": "Apply Linear Seating Arrangements independently",
       "parameters": {},
       "allowed_actions": [
-        "place",
-        "swap",
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "reasoning.seating.linear.01.assess",
+      "assessment_ref": "reasoning.seating.linear.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.seating_arrangements",
+    "objective_hint": "Linear Seating Arrangements",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

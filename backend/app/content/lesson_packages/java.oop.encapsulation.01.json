@@ -23,9 +23,11 @@
         "reset"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -43,14 +45,20 @@
       "assessment_ref": "java.oop.encapsulation.01.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "java.fundamentals",
+    "objective_hint": "Encapsulation with Private Fields",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": [
     "java.classes"
   ]

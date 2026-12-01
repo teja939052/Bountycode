@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "lesson_id": "os.process_states.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "os.process_management",
-  "title": "OS Process States and Lifecycle",
+  "title": "OS Process States",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -13,38 +13,64 @@
       "widget_id": "system_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Simulate os process states and lifecycle",
+      "objective": "Processes transition through states: new, ready, running, waiting, terminated",
       "parameters": {
-        "scenario": "default",
+        "scenario": "process_lifecycle",
         "parameters": {}
       },
       "allowed_actions": [
-        "configure",
-        "run",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Processes transition through states: new, ready, running, waiting, terminated",
+        "The scheduler decides which process runs"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "system_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for OS Process States",
+      "parameters": {
+        "scenario": "process_lifecycle",
+        "parameters": {}
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Processes transition through states: new, ready, running, waiting, terminated",
+        "The scheduler decides which process runs"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement os process states and lifecycle",
+      "objective": "Apply OS Process States independently",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "os.process_states.01.assess",
+      "assessment_ref": "os.process_states.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
@@ -53,9 +79,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "os.process_management",
-    "objective_hint": "os process states and lifecycle",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "OS Process States",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

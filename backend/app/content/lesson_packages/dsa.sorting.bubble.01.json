@@ -1,37 +1,70 @@
 {
   "schema_version": 1,
   "lesson_id": "dsa.sorting.bubble.01",
-  "content_version": 1,
-  "skill_id": "dsa.foundations",
+  "content_version": 2,
+  "skill_id": "dsa.sorting",
   "title": "Bubble Sort",
-  "estimated_minutes": 11,
-  "experience": "practice_arena",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
       "widget_id": "sorting_lab",
-      "simulation_engine_id": "array_algorithm_v1",
+      "simulation_engine_id": null,
       "scored": false,
-      "objective": "Trace bubble sort passes",
+      "objective": "Bubble sort repeatedly swaps adjacent elements",
       "parameters": {
+        "algorithm": "bubble_sort",
         "array": [
-          5,
+          38,
+          27,
+          43,
           3,
-          8,
-          1
-        ],
-        "mode": "bubble_sort"
+          9
+        ]
       },
       "allowed_actions": [
         "step_forward",
-        "reset",
-        "predict"
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Bubble sort repeatedly swaps adjacent elements",
+        "Largest elements bubble to the end first"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "sorting_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Bubble Sort",
+      "parameters": {
+        "algorithm": "bubble_sort",
+        "array": [
+          38,
+          27,
+          43,
+          3,
+          9
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Bubble sort repeatedly swaps adjacent elements",
+        "Largest elements bubble to the end first"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -40,24 +73,30 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement bubble sort",
+      "objective": "Apply Bubble Sort independently",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "dsa.sorting.bubble.01.assess",
+      "assessment_ref": "dsa.sorting.bubble.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "dsa.sorting",
+    "objective_hint": "Bubble Sort",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": [
-    "dsa.arrays"
+    "dsa.arrays.traversal.01"
   ]
 }

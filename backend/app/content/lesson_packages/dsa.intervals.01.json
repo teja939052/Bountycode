@@ -16,16 +16,62 @@
       "objective": "Understand interval merging",
       "parameters": {
         "algorithm": "default",
-        "parameters": {}
+        "parameters": {},
+        "nodes": [
+          {
+            "id": "A",
+            "value": "A",
+            "x": 100,
+            "y": 100,
+            "visited": false,
+            "distance": null,
+            "color": "#3b82f6"
+          },
+          {
+            "id": "B",
+            "value": "B",
+            "x": 250,
+            "y": 50,
+            "visited": false,
+            "distance": null,
+            "color": "#3b82f6"
+          },
+          {
+            "id": "C",
+            "value": "C",
+            "x": 250,
+            "y": 150,
+            "visited": false,
+            "distance": null,
+            "color": "#3b82f6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "weight": 1,
+            "directed": false
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "weight": 1,
+            "directed": false
+          }
+        ],
+        "start_node": "A"
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -43,7 +89,7 @@
       "assessment_ref": "dsa.intervals.01.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],

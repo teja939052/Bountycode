@@ -15,12 +15,35 @@
       "scored": false,
       "objective": "Build the sorted-search mental model",
       "parameters": {
-        "array": [2, 5, 8, 12, 16, 23, 38, 45, 56, 67, 78],
+        "array": [
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          38,
+          45,
+          56,
+          67,
+          78
+        ],
         "target": 23,
-        "mode": "binary_search"
+        "mode": "binary_search",
+        "algorithm": "binary_search"
       },
-      "allowed_actions": ["set_lo", "set_hi", "set_mid", "compare"],
-      "hints": ["Binary search requires a sorted array."]
+      "allowed_actions": [
+        "set_lo",
+        "set_hi",
+        "set_mid",
+        "compare"
+      ],
+      "hints": [
+        "Binary search requires a sorted array."
+      ],
+      "completion_condition": "student_action_required",
+      "misconception_ids": [],
+      "personalization_metadata": {}
     },
     {
       "id": "apply",
@@ -29,14 +52,30 @@
       "scored": true,
       "objective": "Find the number of iterations to locate a target",
       "parameters": {},
-      "allowed_actions": ["submit"],
+      "allowed_actions": [
+        "submit"
+      ],
       "assessment_ref": "dsa.binary_search.01.assess",
-      "hints": ["Each iteration halves the search range."]
+      "hints": [
+        "Each iteration halves the search range."
+      ],
+      "completion_condition": "student_action_required",
+      "misconception_ids": [],
+      "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["dsa.arrays", "dsa.recursion"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.binary_search",
+    "objective_hint": "Binary Search Concept Journey",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.arrays",
+    "dsa.recursion"
+  ]
 }

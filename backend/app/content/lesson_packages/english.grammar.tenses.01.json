@@ -1,57 +1,88 @@
 {
   "schema_version": 1,
   "lesson_id": "english.grammar.tenses.01",
-  "content_version": 1,
-  "skill_id": "english.foundations",
-  "title": "Verb Tenses",
-  "estimated_minutes": 8,
+  "content_version": 2,
+  "skill_id": "verbal.grammar",
+  "title": "English Tenses",
+  "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Identify present vs past tense",
+      "objective": "Tenses indicate when an action occurs",
       "parameters": {
-        "examples": [
-          "She walks.",
-          "She walked."
-        ],
-        "mode": "tense"
+        "topic": "grammar",
+        "examples": []
       },
       "allowed_actions": [
-        "choose_tense",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Tenses indicate when an action occurs",
+        "Subject-verb agreement is essential"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for English Tenses",
+      "parameters": {
+        "topic": "grammar",
+        "examples": []
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Tenses indicate when an action occurs",
+        "Subject-verb agreement is essential"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Select the correct tense",
+      "objective": "Apply English Tenses independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "english.grammar.tenses.01.assess",
+      "assessment_ref": "english.grammar.tenses.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "verbal.grammar",
+    "objective_hint": "English Tenses",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

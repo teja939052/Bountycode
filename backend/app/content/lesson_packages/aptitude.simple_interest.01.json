@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.simple_interest.01",
+  "content_version": 2,
+  "skill_id": "aptitude.simple_interest",
+  "title": "Simple Interest",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Simple Interest = P \u00d7 R \u00d7 T / 100",
+      "parameters": {
+        "problem_type": "interest",
+        "base_value": 1000,
+        "percentage": 5
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Simple Interest = P \u00d7 R \u00d7 T / 100",
+        "Interest is calculated only on principal"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Simple Interest",
+      "parameters": {
+        "problem_type": "interest",
+        "base_value": 1000,
+        "percentage": 5
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Simple Interest = P \u00d7 R \u00d7 T / 100",
+        "Interest is calculated only on principal"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Simple Interest independently",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "aptitude.simple_interest.01.construct.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.simple_interest",
+    "objective_hint": "Simple Interest",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

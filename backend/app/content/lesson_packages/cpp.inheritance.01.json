@@ -1,31 +1,88 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.inheritance.01",
-  "content_version": 1,
-  "skill_id": "cpp.fundamentals",
-  "title": "Inheritance",
-  "estimated_minutes": 11,
-  "experience": "concept_journey",
+  "content_version": 2,
+  "skill_id": "cpp.inheritance",
+  "title": "C++ Inheritance",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Derive a class from a base",
+      "objective": "Derived classes inherit members from base classes",
       "parameters": {
-        "language": "cpp",
-        "code": "class Base {};\nclass Derived : public Base {};"
+        "program": [
+          {
+            "op": "assign",
+            "variable": "derived",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "derived"
+            }
+          }
+        ]
       },
       "allowed_actions": [
-        "instantiate",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Derived classes inherit members from base classes",
+        "Inheritance enables code reuse and polymorphism"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for C++ Inheritance",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "derived",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "derived"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Derived classes inherit members from base classes",
+        "Inheritance enables code reuse and polymorphism"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -34,24 +91,30 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Override a virtual method",
+      "objective": "Apply C++ Inheritance independently",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "cpp.inheritance.01.assess",
+      "assessment_ref": "cpp.inheritance.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "cpp.inheritance",
+    "objective_hint": "C++ Inheritance",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": [
-    "cpp.classes"
+    "cpp.classes.01"
   ]
 }

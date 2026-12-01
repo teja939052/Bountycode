@@ -1,59 +1,124 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.direction.01",
-  "content_version": 1,
-  "skill_id": "reasoning.foundations",
+  "content_version": 2,
+  "skill_id": "reasoning.direction_sense",
   "title": "Direction Sense",
-  "estimated_minutes": 8,
+  "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "constraint_puzzle",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Track movement on a plane",
+      "objective": "Track direction changes after each turn",
       "parameters": {
-        "start": "north",
+        "entities": [
+          "Person"
+        ],
+        "start": {
+          "direction": "north",
+          "position": [
+            0,
+            0
+          ]
+        },
         "moves": [
-          "left",
-          "forward",
-          "right"
+          {
+            "direction": "north",
+            "distance": 3
+          },
+          {
+            "direction": "east",
+            "distance": 4
+          }
         ]
       },
       "allowed_actions": [
-        "turn",
-        "move",
-        "reset"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Track direction changes after each turn",
+        "Distance accumulates along each segment"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Direction Sense",
+      "parameters": {
+        "entities": [
+          "Person"
+        ],
+        "start": {
+          "direction": "north",
+          "position": [
+            0,
+            0
+          ]
+        },
+        "moves": [
+          {
+            "direction": "north",
+            "distance": 3
+          },
+          {
+            "direction": "east",
+            "distance": 4
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Track direction changes after each turn",
+        "Distance accumulates along each segment"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Predict final direction",
+      "objective": "Apply Direction Sense independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "reasoning.direction.01.assess",
+      "assessment_ref": "reasoning.direction.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.direction_sense",
+    "objective_hint": "Direction Sense",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

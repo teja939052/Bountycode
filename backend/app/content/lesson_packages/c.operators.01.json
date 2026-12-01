@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.operators.01",
+  "content_version": 2,
+  "skill_id": "coding.operators",
+  "title": "C Operators and Expressions",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "C supports arithmetic, relational, logical and assignment operators",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "b",
+            "expression": {
+              "kind": "literal",
+              "value": 3
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "result",
+            "expression": {
+              "kind": "binary_op",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "operator": "+",
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "C supports arithmetic, relational, logical and assignment operators",
+        "Operator precedence determines evaluation order"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for C Operators and Expressions",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "b",
+            "expression": {
+              "kind": "literal",
+              "value": 3
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "result",
+            "expression": {
+              "kind": "binary_op",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "operator": "+",
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "C supports arithmetic, relational, logical and assignment operators",
+        "Operator precedence determines evaluation order"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply C Operators and Expressions independently",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.operators.01.construct.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.operators",
+    "objective_hint": "C Operators and Expressions",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.variables.01"
+  ]
+}

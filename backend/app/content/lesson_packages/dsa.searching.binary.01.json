@@ -1,65 +1,112 @@
 {
   "schema_version": 1,
   "lesson_id": "dsa.searching.binary.01",
-  "content_version": 1,
-  "skill_id": "dsa.foundations",
+  "content_version": 2,
+  "skill_id": "dsa.binary_search",
   "title": "Binary Search",
-  "estimated_minutes": 11,
-  "experience": "concept_journey",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "binary_search",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Halve the search range",
+      "objective": "Binary search requires a sorted array",
       "parameters": {
         "array": [
-          2,
-          5,
-          8,
-          12,
-          16
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31,
+          35,
+          39
         ],
-        "target": 12,
-        "mode": "binary_search"
+        "target": 23
       },
       "allowed_actions": [
-        "set_lo",
-        "set_hi",
-        "set_mid",
-        "compare"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Binary search requires a sorted array",
+        "Each comparison eliminates half the search space"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "binary_search",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the outcome for Binary Search",
+      "parameters": {
+        "array": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31,
+          35,
+          39
+        ],
+        "target": 23
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Binary search requires a sorted array",
+        "Each comparison eliminates half the search space"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Predict iterations to find target",
+      "objective": "Apply Binary Search independently",
       "parameters": {},
       "allowed_actions": [
+        "run_tests",
         "submit"
       ],
-      "assessment_ref": "dsa.searching.binary.01.assess",
+      "assessment_ref": "dsa.searching.binary.01.construct.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "dsa.binary_search",
+    "objective_hint": "Binary Search",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": [
-    "dsa.arrays"
+    "dsa.arrays.traversal.01"
   ]
 }
