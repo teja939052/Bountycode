@@ -17,20 +17,43 @@
       "parameters": {
         "program": [
           {
-            "line": 1,
-            "statement": "x = 5"
+            "op": "assign",
+            "variable": "x",
+            "expression": {
+              "kind": "literal",
+              "value": 5
+            }
           },
           {
-            "line": 2,
-            "statement": "y = 10"
+            "op": "assign",
+            "variable": "y",
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
           },
           {
-            "line": 3,
-            "statement": "x = x + y"
+            "op": "assign",
+            "variable": "sum",
+            "expression": {
+              "kind": "binary_op",
+              "left": {
+                "kind": "variable",
+                "name": "x"
+              },
+              "operator": "+",
+              "right": {
+                "kind": "variable",
+                "name": "y"
+              }
+            }
           },
           {
-            "line": 4,
-            "statement": "return x"
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "sum"
+            }
           }
         ],
         "variables": {}
@@ -44,7 +67,7 @@
         "Record variable values after each statement executes"
       ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -61,7 +84,7 @@
       "assessment_ref": "pseudocode.tracing.01.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],

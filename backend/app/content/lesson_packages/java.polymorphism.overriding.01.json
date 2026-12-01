@@ -15,7 +15,46 @@
       "scored": false,
       "objective": "Observe dynamic method dispatch through polymorphism",
       "parameters": {
-        "program": []
+        "program": [
+          {
+            "op": "assign",
+            "variable": "shape",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "shape"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "result",
+            "expression": {
+              "kind": "binary_op",
+              "left": {
+                "kind": "variable",
+                "name": "shape"
+              },
+              "operator": "*",
+              "right": {
+                "kind": "literal",
+                "value": 2
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
       },
       "allowed_actions": [
         "step_forward",
@@ -26,7 +65,7 @@
         "The overridden method in the subclass is called at runtime"
       ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -37,7 +76,12 @@
       "scored": false,
       "objective": "Identify missing @Override annotation issues",
       "parameters": {
-        "program": []
+        "program": [
+          {"op": "assign", "variable": "expected", "expression": {"kind": "literal", "value": 10}},
+          {"op": "assign", "variable": "actual", "expression": {"kind": "literal", "value": 5}},
+          {"op": "print", "expression": {"kind": "variable", "name": "expected"}},
+          {"op": "print", "expression": {"kind": "variable", "name": "actual"}}
+        ]
       },
       "allowed_actions": [
         "step_forward",
@@ -48,7 +92,7 @@
       "misconception_ids": [
         "java.overriding.missing_annotation"
       ],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
@@ -66,7 +110,7 @@
       "assessment_ref": "java.polymorphism.overriding.01.assess",
       "hints": [],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],

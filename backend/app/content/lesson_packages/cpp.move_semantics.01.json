@@ -1,103 +1,125 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.move_semantics.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "cpp.move_semantics",
-  "title": "C++ Move Semantics \u2014 rvalue References",
+  "title": "C++ Move Semantics \u00e2\u20ac\u201d rvalue References",
   "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "execution_stepper",
+      "widget_id": "memory_pointer",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Observe move semantics transferring resources without deep copy",
+      "objective": "Understand that move semantics transfers resource ownership \u00e2\u20ac\u201d the source is left empty",
       "parameters": {
-        "program": [
-          {
-            "op": "assign",
-            "variable": "resource_a",
-            "expression": {
-              "kind": "literal",
-              "value": 100
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "resource_b",
-            "expression": {
-              "kind": "variable",
-              "name": "resource_a"
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "resource_a"
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "resource_b"
-            }
-          }
+        "array_size": 3,
+        "element_size": 8,
+        "base_address": 2000,
+        "initial_values": [
+          100,
+          0,
+          0
         ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read",
+        "print_address",
+        "print_value"
       ],
       "assessment_ref": null,
       "hints": [
-        "Move transfers ownership \u2014 the source is left in a valid but unspecified state"
+        "Move copies the pointer address, then clears the source \u00e2\u20ac\u201d ownership transfers, not the data"
       ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the state after a move operation",
+      "parameters": {
+        "array_size": 3,
+        "element_size": 8,
+        "base_address": 3000,
+        "initial_values": [
+          42,
+          0,
+          0
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read",
+        "print_address"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "After move: source pointer is NULL, target pointer holds the resource address"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "debug",
       "intent": "debug",
-      "widget_id": "execution_stepper",
+      "widget_id": "memory_pointer",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Identify unnecessary copy overhead",
+      "objective": "Identify double-free from missing null-after-move",
       "parameters": {
-        "program": []
+        "array_size": 3,
+        "element_size": 8,
+        "base_address": 3000,
+        "initial_values": [
+          42,
+          0,
+          0
+        ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "declare_pointer",
+        "assign_pointer",
+        "dereference_read"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "If source is not cleared to NULL, both pointers may try to free the same resource"
+      ],
       "misconception_ids": [
         "cpp.move.unnecessary_copy"
       ],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement move constructor and move assignment",
+      "objective": "Implement move constructor and move assignment operator",
       "parameters": {},
       "allowed_actions": [
         "run_tests",
         "submit"
       ],
       "assessment_ref": "cpp.move_semantics.01.assess",
-      "hints": [],
+      "hints": [
+        "In move constructor: copy the pointer, then set source pointer to nullptr"
+      ],
       "misconception_ids": [],
-      "completion_condition": null,
+      "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
@@ -106,7 +128,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "cpp.move_semantics",
-    "objective_hint": "C++ Move Semantics \u2014 rvalue References",
+    "objective_hint": "C++ move semantics \u00e2\u20ac\u201d resource ownership transfer via rvalue references",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
