@@ -24,22 +24,22 @@ const Timeline = forwardRef<HTMLDivElement, TimelineProps>(
           animate={{ left: [`0px`, `${currentTime * scale}px`] }}
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
         />
-        {markers.map((m, i) => {
-          const toneColor = m.tone === "running" ? "bg-primary" : "bg-text-muted";
-          return (
-            <motion.div
-              key={i}
-              className="absolute -top-4 flex flex-col items-center"
-              style={{ left: `${m.time * scale}px` }}
-              animate={{ scale: [1, 1, 1] }}
-            >
-              <div className={`w-2 h-2 rounded-full border-2 ${toneColor}`} />
-              <span className="text-[10px] font-mono text-text-muted mt-1 whitespace-nowrap">
-                {m.label}
-              </span>
-            </motion.div>
-          )}
-        })}
+{markers.map((m, i) => {
+            const toneColor = m.tone === "running" ? "bg-primary" : "bg-text-muted";
+            return (
+              <motion.div
+                key={i}
+                className="absolute -top-4 flex flex-col items-center"
+                style={{ left: `${m.time * scale}px` }}
+                animate={{ scale: [1, 1, 1] }}
+              >
+                <div className={`w-2 h-2 rounded-full border-2 ${toneColor}`} />
+                <span className="text-[10px] font-mono text-text-muted mt-1 whitespace-nowrap">
+                  {m.label}
+                </span>
+              </motion.div>
+            );
+          })}
       </motion.div>
     );
   }
