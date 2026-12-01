@@ -1,13 +1,12 @@
-import { useState, useCallback, useMemo, useRef } from "react";
+import { useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import api from "@/services/api";
 import { Card } from "@/components/design-system/Card";
 import { Button } from "@/components/design-system/Button";
 import { QuestionRenderer } from "@/components/QuestionRenderer";
-import { QuestionHint } from "@/components/QuestionRenderer";
 import { useAuthStore } from "@/store/authStore";
-import { QuestionItem, QuestionDetail } from "@/services/api/types";
+import { QuestionItem } from "@/services/api/types";
 import { ChevronDown, Clock, BookOpen, ExternalLink, ArrowRight, CheckCircle, XCircle, RotateCcw, AlertCircle } from "lucide-react";
 
 const DIFFICULTY_COLORS: Record<string, string> = {
@@ -18,17 +17,17 @@ const DIFFICULTY_COLORS: Record<string, string> = {
 };
 
 const MOCK_TEMPLATES = [
-  { id: "full-stack-coding", label: "Full-Stack Coding Mock", icon: <ArrowRight size={12} />, questions: 5, time: 60 },
-  { id: "aptitude-quick", label: "Aptitude Quick Test", icon: <Clock size={12} />, questions: 10, time: 20 },
-  { id: "sql-practitioner", label: "SQL Practitioner", icon: <BookOpen size={12} />, questions: 8, time: 30 },
-  { id: "reasoning-challenge", label: "Reasoning Challenge", icon: <ArrowRight size={12} />, questions: 6, time: 25 },
+  { id: "full-stack-coding", label: "Full-Stack Coding Mock", icon: <ArrowRight size={12} />, questions: 5, minutes: 60 },
+  { id: "aptitude-quick", label: "Aptitude Quick Test", icon: <Clock size={12} />, questions: 10, minutes: 20 },
+  { id: "sql-practitioner", label: "SQL Practitioner", icon: <BookOpen size={12} />, questions: 8, minutes: 30 },
+  { id: "reasoning-challenge", label: "Reasoning Challenge", icon: <ArrowRight size={12} />, questions: 6, minutes: 25 },
 ];
 
 export default function MockArena() {
   const { user } = useAuthStore();
   const navigate = useNavigate();
   const [selectedMock, setSelectedMock] = useState<string | null>(null);
-  const [questions, setQuestions] = useState<QuestionItem[]>([]);
+  const [session, setSession] = useState<{ id: string; questions: QuestionItem[]; timeLimitSeconds: number } | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState<string[]>([]);
@@ -38,10 +37,12 @@ export default function MockArena() {
   const [timerSeconds, setTimerSeconds] = useState(0);
   const timerRef = useRef<number | null>(null);
   const [loading, setLoading] = useState(false);
+  const [sessionError, setSessionError] = useState<string | null>(null);
 
-  const currentQuestion = questions[currentQuestionIndex];
-  const totalQuestions = questions.length;
+  const currentQuestion = session?.questions[currentQuestionIndex];
+  const totalQuestions = session?.questions.length ?? 0;
   const answeredCount = Object.keys(answers).length;
+  const submittedCount = submitted.length;
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -50,33 +51,31 @@ export default function MockArena() {
   };
 
   const startMock = async (mockId: string) => {
-    setSelectedMock(mockId);
     setLoading(true);
+    setSessionError(null);
     try {
-      const params: any = { limit: 20 };
-      if (mockId === "aptitude-quick") params.difficulty = "easy";
-      if (mockId === "sql-practitioner") params.type = "sql";
-      if (mockId === "reasoning-challenge") params.type = "reasoning";
-      const data = await api.questions.browse(params);
-      setQuestions(data.questions.slice(0, data.questions.length > 0 ? data.questions.length : 5));
+      const response = await api.questions.startAssessment(mockId);
+      const { sessionId, questions, timeLimitSeconds } = response;
+      setSession({ id: sessionId, questions: questions as QuestionItem[], timeLimitSeconds });
       setCurrentQuestionIndex(0);
       setAnswers({});
       setSubmitted([]);
       setFeedback({});
       setShowResults(false);
-      setTimerSeconds(params.type === "sql" ? 1800 : params.difficulty === "easy" ? 600 : 900);
+      setTimerSeconds(timeLimitSeconds);
       setTimerActive(true);
       timerRef.current = window.setInterval(() => {
         setTimerSeconds((prev) => {
           if (prev <= 1) {
             if (timerRef.current) window.clearInterval(timerRef.current);
+            setTimerActive(false);
             return 0;
           }
           return prev - 1;
         });
       }, 1000);
-    } catch (err) {
-      console.error(err);
+    } catch (err: any) {
+      setSessionError(err.message || "Failed to start assessment");
     } finally {
       setLoading(false);
     }
@@ -89,7 +88,7 @@ export default function MockArena() {
   const submitQuestion = async (questionId: string, answer: string) => {
     if (submitted.includes(questionId)) return;
     try {
-      const result = await api.submitQuestionAnswer(questionId, answer);
+      const result = await api.submitQuestionAnswer(questionId, answer, session?.id);
       setFeedback((prev) => ({ ...prev, [questionId]: result }));
       setSubmitted((prev) => [...prev, questionId]);
     } catch (err) {
@@ -102,12 +101,25 @@ export default function MockArena() {
   };
 
   const calculateScore = () => {
-    const total = feedback ? Object.values(feedback).reduce((sum, f) => sum + f.score, 0) : 0;
-    const max = answeredCount * 10;
-    return max > 0 ? Math.round((total / max) * 100) : 0;
+    const maxScore = totalQuestions * 10;
+    if (maxScore === 0) return 0;
+    const total = Object.values(feedback).reduce((sum, f) => sum + f.score, 0);
+    return Math.round((total / maxScore) * 100);
   };
 
-  if (loading) {
+  const submitAssessment = async () => {
+    setLoading(true);
+    try {
+      await api.submitAssessment(session!.id, answers);
+      setShowResults(true);
+    } catch (err: any) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading && !selectedMock) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
@@ -150,7 +162,7 @@ export default function MockArena() {
                       </span>
                     </div>
                     <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
-                      {mock.time} min
+                      {mock.minutes} min
                     </span>
                   </div>
                   <h3 className="text-lg font-black text-text-primary mb-1">{mock.label}</h3>
@@ -173,7 +185,7 @@ export default function MockArena() {
         <div className="mx-auto max-w-3xl">
           <div className="flex items-center justify-between mb-6">
             <Button variant="outline" asChild>
-              <Link to="/practice-arena">Back to Practice</Link>
+              <Link to="/practice-arena">Back to Practice Arena</Link>
             </Button>
           </div>
           <Card tone="coding">
@@ -205,7 +217,7 @@ export default function MockArena() {
               <div className="mt-6 space-y-4">
                 <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">Question Review</h3>
                 <div className="space-y-2">
-                  {questions.map((q) => {
+                  {session?.questions.map((q) => {
                     const fb = feedback[q.id];
                     return (
                       <Card key={q.id} pad="sm">
@@ -315,4 +327,4 @@ export default function MockArena() {
   );
 }
 
-const reduced = typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+const ClockIcon = Clock;

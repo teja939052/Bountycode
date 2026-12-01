@@ -1,15 +1,65 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { Card } from "@/components/design-system/Card";
 import { Button } from "@/components/design-system/Button";
 import { QuestionItem, QuestionDetail } from "@/services/api/types";
 
-// Base renderer - single-choice MCQ
+type QuestionRendererProps = {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+};
+
+// ============================================================================
+// Helper: Word chip for drag-and-drop interactions
+// ============================================================================
+function WordChip({
+  word,
+  index,
+  selected,
+  onClick,
+  disabled,
+}: {
+  word: string;
+  index: number;
+  selected: boolean;
+  onClick: (index: number) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      key={index}
+      type="button"
+      onClick={() => onClick(index)}
+      disabled={disabled}
+      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+        selected
+          ? "bg-primary/10 border-primary text-primary"
+          : "border-border/50 bg-white text-text-secondary hover:border-primary/50"
+      }`}
+    >
+      <span className="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] font-bold">
+        {index + 1}
+      </span>
+      {word}
+    </button>
+  );
+}
+
+// ============================================================================
+// 1. Single-choice MCQ - Clean A/B/C/D layout
+// ============================================================================
 function SingleChoiceRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const options = question.options || [];
   const selectedIndex = answer ? parseInt(answer, 10) : -1;
 
@@ -25,7 +75,7 @@ function SingleChoiceRenderer({
             type="button"
             onClick={() => setAnswer(String(i))}
             disabled={disabled}
-            className={`flex items-start gap-3 p-3 rounded-xl text-left border transition-all ${
+            className={`flex items-center gap-3 p-3 rounded-xl text-left border transition-all ${
               selectedIndex === i
                 ? "bg-primary/10 border-primary text-primary"
                 : "border-border/50 bg-white text-text-secondary hover:border-primary/50"
@@ -44,13 +94,20 @@ function SingleChoiceRenderer({
   );
 }
 
-// Multiple-select MCQ renderer
+// ============================================================================
+// 2. Multiple-select MCQ - Checkbox-style
+// ============================================================================
 function MultipleChoiceRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const options = question.options || [];
   const selected = new Set(answer ? answer.split(",").map(String) : []);
 
@@ -73,7 +130,7 @@ function MultipleChoiceRenderer({
                 setAnswer(Array.from(next).join(","));
               }}
               disabled={disabled}
-              className={`flex items-start gap-3 p-3 rounded-xl text-left border transition-all ${
+              className={`flex items-center gap-3 p-3 rounded-xl text-left border transition-all ${
                 isSelected
                   ? "bg-primary/10 border-primary text-primary"
                   : "border-border/50 bg-white text-text-secondary hover:border-primary/50"
@@ -93,12 +150,18 @@ function MultipleChoiceRenderer({
   );
 }
 
-// Numerical entry renderer
+// ============================================================================
+// 3. Numerical entry - With unit support
+// ============================================================================
 function NumericalEntryRenderer({
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "answer" | "setAnswer" | "disabled">) {
+}: {
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   return (
     <div className="space-y-3">
       <div className="text-[10px] font-bold uppercase tracking-wider text-text-muted mb-1">
@@ -116,13 +179,20 @@ function NumericalEntryRenderer({
   );
 }
 
-// Coding renderer
+// ============================================================================
+// 4. Coding - Professional editor
+// ============================================================================
 function CodingRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const starterCode = question.starter_code || "";
   const language = question.language || "python";
 
@@ -155,13 +225,20 @@ function CodingRenderer({
   );
 }
 
-// Output prediction renderer
+// ============================================================================
+// 5. Output prediction - Code + output prediction
+// ============================================================================
 function OutputPredictionRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const code = question.code_snippet || "";
 
   return (
@@ -180,19 +257,29 @@ function OutputPredictionRenderer({
         placeholder="What will this code output?"
       />
       <div className="text-[10px] text-text-muted">
-        Example format: <span className="font-mono text-text">42</span> or <span className="font-mono text-text">Hello, World!</span>
+        Example format:{" "}
+        <span className="font-mono text-text">42</span>{" "}
+        or{" "}
+        <span className="font-mono text-text">Hello, World!</span>
       </div>
     </div>
   );
 }
 
-// Debugging renderer
+// ============================================================================
+// 6. Debugging - Line-by-line code with line selection
+// ============================================================================
 function DebuggingRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const buggyCode = question.buggy_code || "";
   const lines = buggyCode.split("\n");
 
@@ -232,13 +319,20 @@ function DebuggingRenderer({
   );
 }
 
-// Parsons problem renderer
+// ============================================================================
+// 7. Parsons problem - Drag-and-drop code blocks
+// ============================================================================
 function ParsonsRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const blocks = question.code_blocks || [];
   const selected = answer ? JSON.parse(answer) : [];
 
@@ -283,13 +377,20 @@ function ParsonsRenderer({
   );
 }
 
-// Algorithm tracing renderer
+// ============================================================================
+// 8. Algorithm tracing - Step-by-step visualization
+// ============================================================================
 function AlgorithmTracingRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const traceSteps = question.trace_steps || [];
 
   return (
@@ -325,13 +426,20 @@ function AlgorithmTracingRenderer({
   );
 }
 
-// SQL renderer
+// ============================================================================
+// 9. SQL renderer - Query editor with schema
+// ============================================================================
 function SQLRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const schema = question.schema || "";
   const starterQuery = question.starter_query || "SELECT * FROM ";
 
@@ -356,13 +464,20 @@ function SQLRenderer({
   );
 }
 
-// SQL result prediction renderer
+// ============================================================================
+// 10. SQL result prediction - Predict result table
+// ============================================================================
 function SQLResultRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const query = question.query || "";
   const tableData = question.table_data || [];
 
@@ -411,13 +526,20 @@ function SQLResultRenderer({
   );
 }
 
-// Constraint construction renderer
+// ============================================================================
+// 11. Constraint construction - Build arrangements
+// ============================================================================
 function ConstraintRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const entities = question.entities || [];
   const constraints = question.constraints || [];
 
@@ -445,14 +567,22 @@ function ConstraintRenderer({
   );
 }
 
-// Sentence construction renderer
+// ============================================================================
+// 12. Sentence construction - Word tiles
+// ============================================================================
 function SentenceRenderer({
   question,
   answer,
   setAnswer,
   disabled,
-}: Pick<QuestionRendererProps, "question" | "answer" | "setAnswer" | "disabled">) {
+}: {
+  question: QuestionDetail;
+  answer: string;
+  setAnswer: (answer: string) => void;
+  disabled?: boolean;
+}) {
   const words = question.words || [];
+  const currentWords = answer ? answer.split(" ") : [];
 
   return (
     <div className="space-y-3">
@@ -460,21 +590,30 @@ function SentenceRenderer({
         Construct a correct sentence
       </div>
       <div className="flex flex-wrap gap-2">
-        {words.map((word: string, i: number) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => setAnswer(answer ? answer + " " + word : word)}
-            disabled={disabled}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-              answer.split(" ").includes(word)
-                ? "bg-primary/10 border-primary text-primary"
-                : "border-border/50 bg-white text-text-secondary hover:border-primary/50"
-            }`}
-          >
-            {word}
-          </button>
-        ))}
+        {words.map((word: string, i: number) => {
+          const alreadyUsed = currentWords.includes(word);
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => {
+                if (alreadyUsed) {
+                  setAnswer(answer.split(" ").filter((w) => w !== word).join(" "));
+                } else {
+                  setAnswer(answer ? answer + " " + word : word);
+                }
+              }}
+              disabled={disabled}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                alreadyUsed
+                  ? "bg-primary/10 border-primary text-primary"
+                  : "border-border/50 bg-white text-text-secondary hover:border-primary/50"
+              }`}
+            >
+              {word}
+            </button>
+          );
+        })}
       </div>
       <textarea
         value={answer}
@@ -487,27 +626,22 @@ function SentenceRenderer({
   );
 }
 
-// Map of question type to renderer component
-interface QuestionRendererProps {
-  question: QuestionDetail;
-  answer: string;
-  setAnswer: (answer: string) => void;
-  disabled?: boolean;
-}
-
-const RENDERER_MAP: Record<string, React.FC<QuestionRendererProps>> = {
-  "single_choice": SingleChoiceRenderer,
-  "multiple_choice": MultipleChoiceRenderer,
-  "numerical_entry": NumericalEntryRenderer,
-  "coding": CodingRenderer,
-  "output_prediction": OutputPredictionRenderer,
-  "debugging": DebuggingRenderer,
-  "parsons": ParsonsRenderer,
-  "algorithm_trace": AlgorithmTracingRenderer,
-  "sql": SQLRenderer,
-  "sql_result": SQLResultRenderer,
-  "constraint": ConstraintRenderer,
-  "sentence": SentenceRenderer,
+// ============================================================================
+// Renderer map
+// ============================================================================
+const RENDERER_MAP: Record<string, React.FC<any>> = {
+  single_choice: SingleChoiceRenderer,
+  multiple_choice: MultipleChoiceRenderer,
+  numerical_entry: NumericalEntryRenderer,
+  coding: CodingRenderer,
+  output_prediction: OutputPredictionRenderer,
+  debugging: DebuggingRenderer,
+  parsons: ParsonsRenderer,
+  algorithm_trace: AlgorithmTracingRenderer,
+  sql: SQLRenderer,
+  sql_result: SQLResultRenderer,
+  constraint: ConstraintRenderer,
+  sentence: SentenceRenderer,
 };
 
 export function QuestionRenderer({
@@ -529,7 +663,9 @@ export function QuestionRenderer({
   );
 }
 
+// ============================================================================
 // Hint display component
+// ============================================================================
 export function QuestionHint({
   question,
   level = 1,

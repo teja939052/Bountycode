@@ -4,7 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import api from "@/services/api";
 import { Card } from "@/components/design-system/Card";
 import { Button } from "@/components/design-system/Button";
-import { QuestionCardSkeleton } from "@/components/ui/Skeleton";
 import {
   BookOpen, Search, Filter, Hash, ExternalLink, ArrowRight, Lock, Clock,
   Target, Flame, Award, BarChart, Sparkles, ChevronDown, ChevronLeft, ChevronRight,
@@ -81,7 +80,7 @@ export default function PracticeArena() {
   const [page, setPage] = useState(1);
   const [quickFilter, setQuickFilter] = useState("all");
   const [category, setCategory] = useState("all");
-  const [showStats, setShowStats] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState("newest");
   const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -127,7 +126,6 @@ export default function PracticeArena() {
         source: filters.source || undefined,
         search: filters.search || undefined,
       };
-      // Remove undefined values
       Object.keys(params).forEach((key) => {
         if (params[key] === undefined || params[key] === "") delete params[key];
       });
@@ -142,10 +140,14 @@ export default function PracticeArena() {
 
   const handlePracticeClick = (questionId: string) => {
     if (reachedFreeLimit) {
-      // Show paywall or redirect
       return;
     }
-    navigate(`/solve/${questionId}`);
+    navigate(`/practice/${questionId}/code`);
+  };
+
+  const handleFilterChange = (key: string, value: string) => {
+    setFilters((prev) => ({ ...prev, [key]: value }));
+    setPage(1);
   };
 
   const filteredQuestions = useMemo(() => {
@@ -179,11 +181,6 @@ export default function PracticeArena() {
     }
     return list;
   }, [questions, quickFilter, category, sortBy]);
-
-  const handleFilterChange = (key: string, value: string) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
-    setPage(1);
-  };
 
   return (
     <div className="page-surface min-h-screen py-6 px-3 sm:px-4">
@@ -287,18 +284,18 @@ export default function PracticeArena() {
             )}
           </div>
           <Button
-            variant={showStats || filters.difficulty || filters.category ? "primary" : "outline"}
-            onClick={() => setShowStats(!showStats)}
+            variant={showFilters || filters.difficulty || filters.category ? "primary" : "outline"}
+            onClick={() => setShowFilters(!showFilters)}
             size="md"
             leftIcon={<Filter size={18} />}
-            className={`flex items-center gap-2 ${showStats || filters.difficulty || filters.category ? "" : "text-text-secondary"}`}
+            className={`flex items-center gap-2 ${showFilters || filters.difficulty || filters.category ? "" : "text-text-secondary"}`}
           >
             Filters
           </Button>
         </div>
 
         {/* Advanced Filters */}
-        {showStats && (
+        {showFilters && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
@@ -427,14 +424,11 @@ export default function PracticeArena() {
                         <span className={`rounded px-1.5 py-0.5 text-[10px] ${DIFFICULTY_COLORS[q.difficulty] || ""}`}>
                           {q.difficulty}
                         </span>
-                        {(() => {
-                          const companies = Array.isArray(q.company) ? q.company.slice(0, 2) : [q.company].filter(Boolean).slice(0, 2);
-                          return companies.map((co) => (
-                            <span key={co} className="rounded-full bg-border/50 px-1.5 py-0.5 text-[10px] font-medium text-text-secondary">
-                              {co}
-                            </span>
-                          ));
-                        })()}
+                        {(Array.isArray(q.company) ? q.company.slice(0, 2) : [q.company].filter(Boolean).slice(0, 2)).map((co: string) => (
+                          <span key={co} className="rounded-full bg-border/50 px-1.5 py-0.5 text-[10px] font-medium text-text-secondary">
+                            {co}
+                          </span>
+                        ))}
                         <span className="text-[10px] text-text-muted">{q.topic}{q.sub_topic ? ` · ${q.sub_topic}` : ""}</span>
                         <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium ${TYPE_COLORS[q.type] || ""}`}>
                           {TYPE_LABELS[q.type] || q.type}
@@ -499,3 +493,4 @@ export default function PracticeArena() {
   );
 }
 
+const reduced2 = typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
