@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.repetition_and_loops.01",
+  "content_version": 1,
+  "skill_id": "coding.loops",
+  "title": "Repetition: Why Loops Exist",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A loop repeats a block of instructions instead of writing them out by hand each time.",
+      "parameters": {
+        "question": "To print \"Hello\" 5 times, which is better?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write print(\"Hello\") five separate times"
+          },
+          {
+            "id": "b",
+            "text": "Use one loop that repeats 5 times"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Writing the same line five times is tedious and error-prone; a loop says it once."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict how many times a loop with counter 1 to 3 runs.",
+      "parameters": {
+        "question": "The loop runs while counter is 1, 2, 3. How many iterations?",
+        "expected": 3
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count the values: 1, 2, 3 — that is three iterations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "parsons_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Order the parts of a counting loop: start, check condition, run body, update counter.",
+      "parameters": {
+        "blocks": [
+          {
+            "id": "p1",
+            "code": "Check: is counter <= 3?"
+          },
+          {
+            "id": "p2",
+            "code": "Print counter"
+          },
+          {
+            "id": "p3",
+            "code": "counter = counter + 1"
+          },
+          {
+            "id": "p4",
+            "code": "counter = 1"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "reorder_block",
+        "submit_order"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Start by initializing the counter, then check, act, update, and repeat."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Describe a loop that prints each day of the week in order.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// for each day in [Mon, Tue, Wed, Thu, Fri, Sat, Sun]:\n//   print day\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A loop goes through each item one after another."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.loops",
+    "objective_hint": "Repetition: Why Loops Exist",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

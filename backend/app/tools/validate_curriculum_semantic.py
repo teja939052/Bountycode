@@ -16,7 +16,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.services.skill_taxonomy import all_canonical_ids
-from app.content.curriculum_manifest import WIDGET_TYPES
+from app.content.curriculum_manifest import (
+    SIMULATION_ENGINE_TYPES,
+    WIDGET_TYPES,
+)
 
 
 @dataclass
@@ -279,6 +282,54 @@ def validate_semantic(lesson: LessonPackage) -> list[SemanticError]:
                 message=f"Intent '{act.intent}' should have hints for student guidance",
                 severity="warning",
             ))
+
+        # ── Negative regression checks (Part 23) ──
+        # Reject known educationally-incorrect substitution patterns found in c5eab7e.
+
+        skill = lesson.skill_id or ""
+        params = act.parameters or {}
+
+        # Probability must not be represented by a generic percentage slider.
+        if "probability" in skill and widget_id == "math_slider":
+            if params.get("problem_type") == "percentage":
+                errors.append(SemanticError(
+                    lesson_id=lesson.lesson_id,
+                    activity_id=act.id,
+                    field_path="parameters.problem_type",
+                    message="Probability must not be represented by a generic percentage slider; use probability_lab with draws from a finite population",
+                    severity="error",
+                ))
+
+        # Dynamic dispatch / polymorphism must not be reduced to bare variable
+        # assignment and printing. A dispatch lesson must include method/class
+        # operations that actually exhibit dynamic dispatch.
+        if ("dispatch" in skill or "polymorphism" in skill) and widget_id == "execution_stepper":
+            program = params.get("program", [])
+            dispatch_ops = {"method_call", "virtual_call", "dispatch", "invoke",
+                            "class_def", "object_create", "override", "super_call",
+                            "dynamic_dispatch"}
+            if isinstance(program, list) and not any(
+                isinstance(step, dict) and step.get("op") in dispatch_ops
+                for step in program
+            ):
+                errors.append(SemanticError(
+                    lesson_id=lesson.lesson_id,
+                    activity_id=act.id,
+                    field_path="parameters.program",
+                    message="Dynamic dispatch/polymorphism must not be represented by variable assignment and printing alone; include method dispatch or class operations",
+                    severity="error",
+                ))
+
+        # A referenced simulation engine must be a known, available engine.
+        if act.simulation_engine_id is not None:
+            if act.simulation_engine_id not in SIMULATION_ENGINE_TYPES:
+                errors.append(SemanticError(
+                    lesson_id=lesson.lesson_id,
+                    activity_id=act.id,
+                    field_path="simulation_engine_id",
+                    message=f"Simulation engine '{act.simulation_engine_id}' is not available; expected one of {sorted(SIMULATION_ENGINE_TYPES)}",
+                    severity="error",
+                ))
 
     return errors
 

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.testing_debugging.01",
+  "content_version": 1,
+  "skill_id": "computational_thinking.debugging_approach",
+  "title": "Testing and Debugging: Find the Root Cause",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Testing runs the program on chosen inputs to find mistakes. Debugging finds why the mistake happened and fixes the root cause.",
+      "parameters": {
+        "question": "Debugging is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Finding and fixing the real cause of an error"
+          },
+          {
+            "id": "b",
+            "text": "Changing random lines until it works"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Random changes hide the real problem; root-cause fixing removes it for good."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the output of a buggy average: total = 10 + 20; average = total / 2.",
+      "parameters": {
+        "question": "average = ____.",
+        "expected": 15
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "(10 + 20) / 2 = 15."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose the better debugging step when a sum is wrong.",
+      "parameters": {
+        "question": "Which helps find the bug?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trace each variable's value step by step"
+          },
+          {
+            "id": "b",
+            "text": "Delete the whole program and rewrite from memory"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Tracing reveals exactly where the value stops being what you expect."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Describe how you would test a function that converts rupees to paise (multiply by 100).",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// Try ₹1 → expect 100 paise; try ₹0 → expect 0 paise\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Test simple cases where you already know the answer."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "computational_thinking.debugging_approach",
+    "objective_hint": "Testing and Debugging: Find the Root Cause",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

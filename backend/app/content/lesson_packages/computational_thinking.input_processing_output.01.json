@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.input_processing_output.01",
+  "content_version": 1,
+  "skill_id": "computational_thinking.algorithmic_thinking",
+  "title": "Input, Processing, and Output",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Every program takes input, processes it, and produces output.",
+      "parameters": {
+        "question": "A calculator shows 15 after you press 7 + 8 =. Which part is the processing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pressing 7, +, 8, = (the input)"
+          },
+          {
+            "id": "b",
+            "text": "Computing 7 + 8 = 15 (the processing)"
+          },
+          {
+            "id": "c",
+            "text": "Showing 15 on the screen (the output)"
+          },
+          {
+            "id": "d",
+            "text": "The calculator's battery"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Input is what goes in. Processing is what the computer does with it. Output is what comes out."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Given input 12 and processing 'multiply by 3', predict the output.",
+      "parameters": {
+        "question": "If input is 12 and the rule is 'multiply by 3', what is the output?",
+        "expected": 36
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Apply the rule to the input: 12 x 3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Label each part of a temperature converter as input, processing, or output.",
+      "parameters": {
+        "text": "Enter [CELSIUS], then compute [CELSIUS * 9/5 + 32], then show [FAHRENHEIT].",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "CELSIUS",
+            "options": [
+              "input",
+              "processing",
+              "output"
+            ]
+          },
+          {
+            "id": "t2",
+            "text": "CELSIUS * 9/5 + 32",
+            "options": [
+              "input",
+              "processing",
+              "output"
+            ]
+          },
+          {
+            "id": "t3",
+            "text": "FAHRENHEIT",
+            "options": [
+              "input",
+              "processing",
+              "output"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The value you provide is the input. The formula is the processing. The result shown is the output."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Describe the input, processing, and output for a program that computes the area of a rectangle.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// Input: ______\n// Processing: ______\n// Output: ______\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Input: length and width. Processing: multiply them. Output: the area."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "computational_thinking.algorithmic_thinking",
+    "objective_hint": "Input, Processing, and Output",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

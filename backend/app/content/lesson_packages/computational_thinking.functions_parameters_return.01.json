@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.functions_parameters_return.01",
+  "content_version": 1,
+  "skill_id": "coding.functions",
+  "title": "Functions: Parameters and Return Values",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A function is a named, reusable computation. Parameters are its inputs; the return value is the result it sends back.",
+      "parameters": {
+        "question": "A function square(n) receives 4 and returns 16. What is the parameter and what is the return value?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Parameter: 4; return value: 16"
+          },
+          {
+            "id": "b",
+            "text": "Parameter: 16; return value: 4"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The parameter is what goes in (n = 4); the return value is what comes out (16)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict double(7) if double(n) returns 2 * n.",
+      "parameters": {
+        "question": "double(7) = ____.",
+        "expected": 14
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "2 * 7 = 14."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Complete: triple(n) returns ____ * n.",
+      "parameters": {
+        "text": "triple(n) returns ____ * n.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "3",
+            "options": [
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "triple means three times."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write a function that takes a price and returns the price with 10% tax added.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// function add_tax(price):\n//   return price * 1.10\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Multiply the price by 1.10 and return the result."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.functions",
+    "objective_hint": "Functions: Parameters and Return Values",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

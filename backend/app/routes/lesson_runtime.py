@@ -16,6 +16,7 @@ from app.middleware.auth import get_current_user
 from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
 from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
+from app.content.curriculum_quarantine import is_servable
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -38,6 +39,9 @@ if _LESSON_PACKAGE_DIR.exists():
                 skill_ids=set(),
             )
             if _errors:
+                continue
+            if not is_servable(_pkg.lesson_id):
+                # Quarantined lessons are excluded from production serving.
                 continue
             LESSON_CONTENT_CACHE[_pkg.lesson_id] = {
                 **_pkg.model_dump(),

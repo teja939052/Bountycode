@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.decomposition_abstraction.01",
+  "content_version": 1,
+  "skill_id": "computational_thinking.problem_decomposition",
+  "title": "Decomposition and Abstraction",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Decomposition breaks a big problem into smaller parts. Abstraction hides unimportant detail.",
+      "parameters": {
+        "question": "Which is decomposition?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Breaking \"make a sandwich\" into get bread, add filling, close"
+          },
+          {
+            "id": "b",
+            "text": "Drawing a realistic picture of the sandwich"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Decomposition splits the whole into steps; abstraction ignores irrelevant detail."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict how many sub-tasks make up \"get ready for school\" if decomposed into wake up, dress, eat, pack.",
+      "parameters": {
+        "question": "Number of sub-tasks = ____.",
+        "expected": 4
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count: wake up, dress, eat, pack = 4."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Complete: abstraction means focusing on the ____ and ignoring the ____.",
+      "parameters": {
+        "text": "abstraction means focusing on the ____ and ignoring the ____.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "essential",
+            "options": [
+              "essential",
+              "unimportant"
+            ]
+          },
+          {
+            "id": "t2",
+            "text": "unimportant",
+            "options": [
+              "essential",
+              "unimportant"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Keep what matters for solving the problem; drop what does not."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Decompose the task \"borrow a library book\" into three steps.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// 1. ______\n// 2. ______\n// 3. ______\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Examples: find the book, go to the desk, check it out."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "computational_thinking.problem_decomposition",
+    "objective_hint": "Decomposition and Abstraction",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

@@ -381,7 +381,7 @@ const HashTableLab = ({
           <div className="w-full lg:w-72 space-y-3">
             <OperationCounter label="Size" value={size} tone="neutral" />
             <OperationCounter label="Capacity" value={capacity} tone="success" />
-            <OperationCounter label="Load Factor" value={Math.round((size / capacity) * 100)} + "%" tone="warn" />
+            <OperationCounter label="Load Factor" value={Math.round((size / capacity) * 100) + "%"} tone="warn" />
             <OperationCounter label="Resizes" value={resizeCount} tone="neutral" />
             <OperationCounter label="Max Chain" value={maxChainLength} tone="warn" />
             <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">

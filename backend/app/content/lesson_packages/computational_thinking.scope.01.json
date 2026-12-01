@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.scope.01",
+  "content_version": 1,
+  "skill_id": "coding.scope",
+  "title": "Scope: Where a Variable Is Visible",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Scope determines where a variable name can be seen. A variable made inside a function is not visible outside it.",
+      "parameters": {
+        "question": "A variable declared inside a function can be used ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "only inside that function"
+          },
+          {
+            "id": "b",
+            "text": "everywhere in the program"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Local variables belong to the function that created them."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict whether code outside a function can read a variable declared inside it.",
+      "parameters": {
+        "question": "Can code outside the function see its local variable?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No"
+          },
+          {
+            "id": "b",
+            "text": "Yes"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Local scope hides the variable from the outside."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Complete: variables declared inside a function have ____ scope.",
+      "parameters": {
+        "text": "variables declared inside a function have ____ scope.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "local",
+            "options": [
+              "local",
+              "global"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Scope inside one function is called local scope."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Explain why two different functions can both use a variable named count without conflict.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// Each function has its own local count.\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Each function's local count lives only inside that function."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.scope",
+    "objective_hint": "Scope: Where a Variable Is Visible",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

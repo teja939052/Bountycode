@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.arithmetic_expressions.01",
+  "content_version": 1,
+  "skill_id": "coding.expressions",
+  "title": "Arithmetic Expressions",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "An expression combines values and operators (+, -, *, /) to produce a result.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "total",
+            "expression": {
+              "kind": "arithmetic",
+              "left": 7,
+              "op": "+",
+              "right": 3
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate the operators to get a single value.",
+        "The result is stored in the variable on the left of =."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the value of an arithmetic expression.",
+      "parameters": {
+        "question": "What is 6 * 4 - 2?",
+        "expected": 22
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Multiplication happens before subtraction. 6 * 4 = 24, then 24 - 2 = 22."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write the expression for the total cost of 3 notebooks at ₹40 each plus ₹12 delivery.",
+      "parameters": {
+        "question": "Enter the total cost as a number.",
+        "expected": 132
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "3 notebooks x ₹40 = ₹120. Add ₹12 delivery. ₹120 + ₹12 = ₹132."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write an expression for the average of three test scores and state what it represents.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// average = (s1 + s2 + s3) / 3\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Add all three scores, then divide by 3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.expressions",
+    "objective_hint": "Arithmetic Expressions",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

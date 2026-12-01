@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.counters_and_accumulators.01",
+  "content_version": 1,
+  "skill_id": "pseudocode.counter_patterns",
+  "title": "Counters and Accumulators",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A counter tracks how many times something happens (count = count + 1). An accumulator builds up a running total (total = total + value).",
+      "parameters": {
+        "question": "Which counts how many numbers are greater than 5?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A counter"
+          },
+          {
+            "id": "b",
+            "text": "An accumulator"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Counting occurrences uses a counter; adding up values uses an accumulator."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the counter after counting items [3, 8, 2, 9] that are greater than 5.",
+      "parameters": {
+        "question": "Count of values > 5 = ____.",
+        "expected": 2
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "8 and 9 are greater than 5; that is 2 values."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compute the accumulator: sum of [4, 7, 2].",
+      "parameters": {
+        "question": "4 + 7 + 2 = ____.",
+        "expected": 13
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Start total at 0, add each value in turn."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write pseudocode that counts how many of five test scores are above 75.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// count = 0\n// for each score:\n//   if score > 75: count = count + 1\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use a counter; increment only when the condition is true."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "pseudocode.counter_patterns",
+    "objective_hint": "Counters and Accumulators",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

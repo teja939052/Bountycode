@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.loop_tracing.01",
+  "content_version": 1,
+  "skill_id": "pseudocode.tracing",
+  "title": "Loop Tracing: Watch the Counter Change",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Trace a loop by writing down the counter and any other variables after each iteration.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "total",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "loop",
+            "condition": {
+              "kind": "comparison",
+              "left": "i",
+              "op": "<=",
+              "right": 3
+            },
+            "body": [
+              {
+                "op": "assign",
+                "variable": "total",
+                "expression": {
+                  "kind": "arithmetic",
+                  "left": "total",
+                  "op": "+",
+                  "right": "i"
+                }
+              },
+              {
+                "op": "assign",
+                "variable": "i",
+                "expression": {
+                  "kind": "arithmetic",
+                  "left": "i",
+                  "op": "+",
+                  "right": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Record total and i at the start of every iteration. total grows by i each time."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the final value of total after the loop i = 1 to 3 adding i each time.",
+      "parameters": {
+        "question": "Final total = 1 + 2 + 3 = ____.",
+        "expected": 6
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Add the counter value each iteration: 1, then 1+2=3, then 3+3=6."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Fill in the trace: after iteration 2, i = __ and total = __.",
+      "parameters": {
+        "text": "After iteration 2: i = ____, total = ____.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "3",
+            "options": [
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          {
+            "id": "t2",
+            "text": "3",
+            "options": [
+              "1",
+              "3",
+              "6"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Iteration 1: i=1,total=1. Iteration 2: i=2,total=3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Trace a loop that multiplies: factor starts at 1, loop i = 1 to 4, factor = factor * i.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// factor = 1; for i = 1 to 4: factor = factor * i\n// final factor = ______\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "1*1=1, 1*2=2, 2*3=6, 6*4=24."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "pseudocode.tracing",
+    "objective_hint": "Loop Tracing: Watch the Counter Change",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

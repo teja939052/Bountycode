@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.variables_and_state.01",
+  "content_version": 1,
+  "skill_id": "coding.variables",
+  "title": "Variables and State",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A variable is a named container that holds a value; assignment stores a value in it.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "score",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "score",
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Think of a variable as a labeled box. Assignment puts a value in the box.",
+        "Reassigning replaces the old value."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the value held by a variable after two assignments.",
+      "parameters": {
+        "question": "x = 5, then x = 12. What is x now?",
+        "expected": 12
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The last assignment wins. The earlier value is overwritten."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Complete the assignment that stores a student's name in a variable.",
+      "parameters": {
+        "text": "Store \"Aman\" in the variable name: name = ____.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "\"Aman\"",
+            "options": [
+              "\"Aman\"",
+              "Aman",
+              "name"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Text values must be wrapped in quotation marks."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write assignments to store your age and your best friend's age, then name the older person.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// my_age = ______\n// friend_age = ______\n// older = ______\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Give each variable a clear name and store a number in it."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.variables",
+    "objective_hint": "Variables and State",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

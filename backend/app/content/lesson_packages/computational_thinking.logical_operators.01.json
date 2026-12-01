@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.logical_operators.01",
+  "content_version": 1,
+  "skill_id": "coding.boolean",
+  "title": "Logical Operators: AND, OR, NOT",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "AND is true only when both parts are true; OR is true when either is true; NOT flips true/false.",
+      "parameters": {
+        "question": "true AND false is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "true"
+          },
+          {
+            "id": "b",
+            "text": "false"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "AND needs both sides true. One side is false, so the result is false."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict NOT (false OR true).",
+      "parameters": {
+        "question": "NOT (false OR true) is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "true"
+          },
+          {
+            "id": "b",
+            "text": "false"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "false OR true = true. NOT true = false."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Complete the truth table row: true OR false = ____.",
+      "parameters": {
+        "text": "true OR false = ____.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "true",
+            "options": [
+              "true",
+              "false"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "OR is true when at least one side is true."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write a condition that is true only when a student has an ID card AND is on the list.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// has_id_card AND on_list\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use AND because both requirements must hold at once."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.boolean",
+    "objective_hint": "Logical Operators: AND, OR, NOT",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

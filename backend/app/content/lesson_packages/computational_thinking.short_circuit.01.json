@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.short_circuit.01",
+  "content_version": 1,
+  "skill_id": "coding.boolean",
+  "title": "Short-Circuit Reasoning",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "With AND, if the first part is false the whole result is false without checking the rest. With OR, if the first part is true the whole result is true without checking the rest.",
+      "parameters": {
+        "question": "In false AND expensive_check, does the computer run expensive_check?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No — it stops because the result is already false"
+          },
+          {
+            "id": "b",
+            "text": "Yes — it always runs every part"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "AND short-circuits: false AND anything is false, so the rest is skipped."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict whether the right side of true OR slow_function runs.",
+      "parameters": {
+        "question": "In true OR slow_function, does slow_function run?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No — OR short-circuits on the first true"
+          },
+          {
+            "id": "b",
+            "text": "Yes — both sides always run"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "OR short-circuits: true OR anything is true, so the rest is skipped."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Identify the expression that avoids dividing by zero using short-circuit AND.",
+      "parameters": {
+        "question": "Which safely checks \"x is not zero and 10/x equals 2\"?",
+        "options": [
+          {
+            "id": "a",
+            "text": "x != 0 AND 10 / x == 2"
+          },
+          {
+            "id": "b",
+            "text": "10 / x == 2 AND x != 0"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check x != 0 first. If it is false, the division is never reached."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write a condition that reads a file only if the file exists AND the user has permission.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// file_exists AND has_permission\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check file_exists first so the read is not attempted on a missing file."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.boolean",
+    "objective_hint": "Short-Circuit Reasoning",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

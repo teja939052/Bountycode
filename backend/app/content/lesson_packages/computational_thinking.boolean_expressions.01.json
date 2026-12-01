@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.boolean_expressions.01",
+  "content_version": 1,
+  "skill_id": "coding.comparisons",
+  "title": "Comparisons and Boolean Expressions",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A comparison (==, !=, >, <, >=, <=) produces true or false.",
+      "parameters": {
+        "question": "Is 8 > 5 true or false?",
+        "options": [
+          {
+            "id": "a",
+            "text": "true"
+          },
+          {
+            "id": "b",
+            "text": "false"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "8 is greater than 5, so the comparison is true."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict whether the comparison 10 == 11 is true or false.",
+      "parameters": {
+        "question": "10 == 11 is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "true"
+          },
+          {
+            "id": "b",
+            "text": "false"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "10 and 11 are not equal, so == gives false."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose the comparison that checks whether age is at least 18.",
+      "parameters": {
+        "question": "Which comparison means \"age is 18 or older\"?",
+        "options": [
+          {
+            "id": "a",
+            "text": "age >= 18"
+          },
+          {
+            "id": "b",
+            "text": "age <= 18"
+          },
+          {
+            "id": "c",
+            "text": "age > 18"
+          },
+          {
+            "id": "d",
+            "text": "age < 18"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "\"At least 18\" means 18 or more, so use >=."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write a comparison that is true exactly when a number is negative.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// number < 0\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A negative number is less than zero."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.comparisons",
+    "objective_hint": "Comparisons and Boolean Expressions",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

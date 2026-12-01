@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.conditional_execution.01",
+  "content_version": 1,
+  "skill_id": "coding.conditionals",
+  "title": "Conditional Execution: if / else",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "An if-statement runs a block only when its condition is true; an else block runs otherwise.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "score",
+            "expression": {
+              "kind": "literal",
+              "value": 85
+            }
+          },
+          {
+            "op": "if",
+            "condition": {
+              "kind": "comparison",
+              "left": "score",
+              "op": ">=",
+              "right": 60
+            },
+            "then": [
+              {
+                "op": "assign",
+                "variable": "result",
+                "expression": {
+                  "kind": "literal",
+                  "value": "pass"
+                }
+              }
+            ],
+            "else": [
+              {
+                "op": "assign",
+                "variable": "result",
+                "expression": {
+                  "kind": "literal",
+                  "value": "fail"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Trace the condition. If it is true, run the then-branch; otherwise the else-branch."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the result when score is 55 with the rule \"pass if score >= 60\".",
+      "parameters": {
+        "question": "score = 55. result is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "pass"
+          },
+          {
+            "id": "b",
+            "text": "fail"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "55 >= 60 is false, so the else branch runs."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write the condition for \"a number is even\".",
+      "parameters": {
+        "question": "Which condition checks whether n is even?",
+        "options": [
+          {
+            "id": "a",
+            "text": "n % 2 == 0"
+          },
+          {
+            "id": "b",
+            "text": "n % 2 == 1"
+          },
+          {
+            "id": "c",
+            "text": "n / 2 == 0"
+          },
+          {
+            "id": "d",
+            "text": "n == 0"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "An even number has remainder 0 when divided by 2."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write an if/else that prints \"Adult\" when age >= 18 and \"Minor\" otherwise.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// if age >= 18 then ... else ...\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use >= 18 for the adult check; the else covers everyone younger."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.conditionals",
+    "objective_hint": "Conditional Execution: if / else",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

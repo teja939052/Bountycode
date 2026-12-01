@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.values_and_representations.01",
+  "content_version": 1,
+  "skill_id": "coding.variables",
+  "title": "Values and Representations",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A value is data the program works with; the representation is how it is stored.",
+      "parameters": {
+        "question": "The score 100 and the name \"Riya\" are both values. What differs between them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their type — a number versus text"
+          },
+          {
+            "id": "b",
+            "text": "The color they are printed in"
+          },
+          {
+            "id": "c",
+            "text": "The size of the monitor"
+          },
+          {
+            "id": "d",
+            "text": "Nothing; they are identical"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Computers distinguish kinds of data: numbers, text, true/false.",
+        "The kind of a value determines what you can do with it."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict how many characters are stored for the text \"BountyCode\".",
+      "parameters": {
+        "question": "Count the letters in \"BountyCode\".",
+        "expected": 10
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count each character: B-o-u-n-t-y-C-o-d-e."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Classify each value as number or text.",
+      "parameters": {
+        "text": "The values 42, \"Hello\", 7, \"World\" are ____, ____, ____, ____.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "42",
+            "options": [
+              "number",
+              "text"
+            ]
+          },
+          {
+            "id": "t2",
+            "text": "\"Hello\"",
+            "options": [
+              "number",
+              "text"
+            ]
+          },
+          {
+            "id": "t3",
+            "text": "7",
+            "options": [
+              "number",
+              "text"
+            ]
+          },
+          {
+            "id": "t4",
+            "text": "\"World\"",
+            "options": [
+              "number",
+              "text"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Numbers are written bare. Text is wrapped in quotation marks."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "List three values from your daily life and say whether each is a number or text.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// 1. ______ is a ______\n// 2. ______ is a ______\n// 3. ______ is a ______\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Examples: your age (number), your name (text), today's date (text or number)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.variables",
+    "objective_hint": "Values and Representations",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

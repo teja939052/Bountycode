@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.correctness_invariants.01",
+  "content_version": 1,
+  "skill_id": "pseudocode.invariant_identification",
+  "title": "Correctness Reasoning and Invariants",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "An invariant is something that stays true throughout the execution of a loop. It helps you reason that a program is correct.",
+      "parameters": {
+        "question": "In a sum loop, \"total holds the sum of items seen so far\" is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "an invariant (true at every step)"
+          },
+          {
+            "id": "b",
+            "text": "only true at the very end"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "An invariant must hold before, during, and after each iteration."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict total after processing [2, 4] if the invariant is \"total = sum seen so far\".",
+      "parameters": {
+        "question": "total after [2, 4] = ____.",
+        "expected": 6
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "2 + 4 = 6."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Complete: the loop invariant must be true ____.",
+      "parameters": {
+        "text": "the loop invariant must be true ____ each iteration.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "before and after",
+            "options": [
+              "before and after",
+              "only at the end"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "An invariant holds at the start and end of every iteration."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "State an invariant for a loop that counts how many values are even.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// count equals the number of even values seen so far\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "count tracks the running tally of even values."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "pseudocode.invariant_identification",
+    "objective_hint": "Correctness Reasoning and Invariants",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

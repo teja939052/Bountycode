@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.pseudocode_flowcharts.01",
+  "content_version": 1,
+  "skill_id": "computational_thinking.flowcharts",
+  "title": "Pseudocode and Flowcharts",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Pseudocode is a plain-language description of steps. A flowchart draws those steps as boxes and arrows.",
+      "parameters": {
+        "question": "Pseudocode is best described as ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Steps written in plain language, not a real programming language"
+          },
+          {
+            "id": "b",
+            "text": "Executable Java code"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Pseudocode is meant for humans to read; it is not compiled or run."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Count the steps in this pseudocode: read n; if n > 0 then print positive; else print not positive.",
+      "parameters": {
+        "question": "Number of steps = ____.",
+        "expected": 4
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "read n (1), if check (2), print positive (3), print not positive (4)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "parsons_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Order the flowchart steps: start, read age, check age >= 18, print result, end.",
+      "parameters": {
+        "blocks": [
+          {
+            "id": "f1",
+            "code": "start"
+          },
+          {
+            "id": "f2",
+            "code": "read age"
+          },
+          {
+            "id": "f3",
+            "code": "is age >= 18?"
+          },
+          {
+            "id": "f4",
+            "code": "print result"
+          },
+          {
+            "id": "f5",
+            "code": "end"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "reorder_block",
+        "submit_order"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Start comes first, then input, then the decision, then output, then end."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write pseudocode for a flowchart that checks whether a number is zero, positive, or negative.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// read n\n// if n == 0: print zero\n// else if n > 0: print positive\n// else: print negative\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Handle zero first, then positive, then everything else is negative."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "computational_thinking.flowcharts",
+    "objective_hint": "Pseudocode and Flowcharts",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

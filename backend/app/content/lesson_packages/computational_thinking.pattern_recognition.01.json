@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.pattern_recognition.01",
+  "content_version": 1,
+  "skill_id": "computational_thinking.pattern_recognition",
+  "title": "Pattern Recognition: Seeing Repeated Structure",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Pattern recognition means noticing that a new problem is like one you have solved before.",
+      "parameters": {
+        "question": "Adding 2 repeatedly (2, 4, 6, 8) is like which earlier idea?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A loop that adds the same amount each time"
+          },
+          {
+            "id": "b",
+            "text": "Drawing shapes"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The repeated addition is a loop pattern you can reuse."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the next number in 5, 10, 15, 20, __.",
+      "parameters": {
+        "question": "Next number = ____.",
+        "expected": 25
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Each step adds 5; 20 + 5 = 25."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose the problem that uses the same \"add repeatedly\" pattern.",
+      "parameters": {
+        "question": "Which uses repeated addition?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Finding the total of 5 items priced at ₹40 each"
+          },
+          {
+            "id": "b",
+            "text": "Naming five different fruits"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "₹40 five times is repeated addition: 40 + 40 + 40 + 40 + 40."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Apply the \"repeat until\" pattern to describe counting down from 10 to 1.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// n = 10; while n >= 1: print n; n = n - 1\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Repeat while n is at least 1, then decrease n."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "computational_thinking.pattern_recognition",
+    "objective_hint": "Pattern Recognition: Seeing Repeated Structure",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

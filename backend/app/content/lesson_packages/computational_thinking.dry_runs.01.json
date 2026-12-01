@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.dry_runs.01",
+  "content_version": 1,
+  "skill_id": "pseudocode.dry_run_techniques",
+  "title": "Dry Runs: Execute on Paper Before the Computer",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A dry run means stepping through the code by hand, writing down each variable's value at every step.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "x",
+            "expression": {
+              "kind": "literal",
+              "value": 2
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "y",
+            "expression": {
+              "kind": "literal",
+              "value": 3
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "x",
+            "expression": {
+              "kind": "arithmetic",
+              "left": "x",
+              "op": "+",
+              "right": "y"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write x and y down after each line so you can see exactly how they change."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict x after x = 2; y = 3; x = x + y.",
+      "parameters": {
+        "question": "Final x = ____.",
+        "expected": 5
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "2 + 3 = 5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Complete the dry-run table row: after x = x + y, x = __.",
+      "parameters": {
+        "text": "after x = x + y: x = ____.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "5",
+            "options": [
+              "2",
+              "3",
+              "5"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "x was 2, y was 3, so x becomes 5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Dry-run on paper: a = 7; b = 2; a = a - b; what is a?",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// a = 7, b = 2\n// a = a - b  →  a = ______\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "7 - 2 = 5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "pseudocode.dry_run_techniques",
+    "objective_hint": "Dry Runs: Execute on Paper Before the Computer",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

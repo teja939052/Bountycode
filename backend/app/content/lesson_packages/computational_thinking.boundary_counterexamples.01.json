@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.boundary_counterexamples.01",
+  "content_version": 1,
+  "skill_id": "coding.debugging",
+  "title": "Boundary Conditions and Counterexamples",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A boundary condition is an input at the edge of what is allowed (smallest, largest, empty, zero). A counterexample is an input that makes a rule or program fail.",
+      "parameters": {
+        "question": "Which is a boundary input for \"numbers from 1 to 100\"?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 or 100"
+          },
+          {
+            "id": "b",
+            "text": "50"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Boundaries are the edges: the smallest and largest allowed values."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the result when a loop is supposed to run 1..n but n = 0.",
+      "parameters": {
+        "question": "How many iterations when n = 0?",
+        "expected": 0
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "No valid values exist from 1 to 0, so the loop body never runs."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose a counterexample to \"every number is positive\".",
+      "parameters": {
+        "question": "Counterexample: ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "-3"
+          },
+          {
+            "id": "b",
+            "text": "7"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "-3 is a number that is not positive, so it disproves the rule."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Name two boundary inputs to test for a function that computes the average of a list.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// 1. an empty list\n// 2. a list with one number\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Empty and single-element lists are classic boundaries."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.debugging",
+    "objective_hint": "Boundary Conditions and Counterexamples",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

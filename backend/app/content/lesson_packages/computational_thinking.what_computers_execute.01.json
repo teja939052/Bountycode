@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.what_computers_execute.01",
+  "content_version": 1,
+  "skill_id": "computational_thinking.algorithmic_thinking",
+  "title": "What Computers Execute: Instructions and Programs",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A program is a precise sequence of instructions a computer follows, one step at a time.",
+      "parameters": {
+        "question": "Which of these is a computer program?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A list of step-by-step instructions for the computer"
+          },
+          {
+            "id": "b",
+            "text": "A picture of a computer"
+          },
+          {
+            "id": "c",
+            "text": "A power cable"
+          },
+          {
+            "id": "d",
+            "text": "A spoken description of an idea"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Computers do exactly what they are told, step by step.",
+        "A program is written instructions, not hardware."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the order in which the computer will carry out three given instructions.",
+      "parameters": {
+        "question": "If the instructions are: (1) take bread, (2) spread jam, (3) eat the sandwich, which instruction runs second?",
+        "expected": 2
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Computers follow instructions in the order written, top to bottom.",
+        "Count the steps: first = 1, second = 2."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "parsons_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Order the instructions for making a cup of tea in the correct execution order.",
+      "parameters": {
+        "blocks": [
+          {
+            "id": "b1",
+            "code": "Pour hot water into the cup"
+          },
+          {
+            "id": "b2",
+            "code": "Put a tea bag in the cup"
+          },
+          {
+            "id": "b3",
+            "code": "Drink the tea"
+          },
+          {
+            "id": "b4",
+            "code": "Place the cup on the table"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "reorder_block",
+        "submit_order"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "You must put the tea bag in before pouring water.",
+        "You cannot drink before the tea is made."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write the ordered steps for brushing your teeth as a short program in plain English.",
+      "parameters": {
+        "language": "pseudocode",
+        "starter_code": "// Write your steps here, one per line\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Each line should be one instruction the computer could follow.",
+        "Order matters: put toothpaste on the brush before brushing."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "computational_thinking.algorithmic_thinking",
+    "objective_hint": "What Computers Execute: Instructions and Programs",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}
