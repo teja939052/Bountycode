@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.polymorphism.dispatch.01",
+  "content_version": 1,
+  "skill_id": "cpp.polymorphism",
+  "title": "Java Dynamic Method Dispatch",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe overridden method called through superclass reference",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "x",
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "x"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Follow the simulation step by step to understand the concept."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement virtual function dispatch with @Override",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.polymorphism.dispatch.01.assess",
+      "hints": [
+        "@Override annotation enables dynamic dispatch at runtime"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "cpp.polymorphism",
+    "objective_hint": "Java Dynamic Method Dispatch",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "java.inheritance.extends.01"
+  ]
+}

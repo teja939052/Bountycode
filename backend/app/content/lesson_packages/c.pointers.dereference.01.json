@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.pointers.dereference.01",
+  "content_version": 1,
+  "skill_id": "c.pointers",
+  "title": "C Pointer Dereferencing",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand that pointers store addresses and dereferencing reads values",
+      "parameters": {
+        "array_size": 5,
+        "element_size": 4,
+        "base_address": 1000,
+        "initial_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer_address",
+        "dereference_read"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A pointer holds an address; *ptr reads the value at that address"
+      ],
+      "misconception_ids": [
+        "c.pointers.null_dereference"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write code that safely dereferences pointers with NULL checks",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.pointers.dereference.01.assess",
+      "hints": [
+        "Always check pointer != NULL before dereferencing"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "c.pointers",
+    "objective_hint": "C Pointer Dereferencing",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.variables"
+  ]
+}

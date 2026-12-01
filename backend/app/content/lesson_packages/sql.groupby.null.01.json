@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.groupby.null.01",
+  "content_version": 1,
+  "skill_id": "sql.group_by_aggregation",
+  "title": "SQL GROUP BY and NULL Handling",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand GROUP BY groups rows; NULL values are excluded from aggregates",
+      "parameters": {
+        "operation": "aggregate",
+        "tables": {
+          "employees": [
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10,
+              "salary": 50000
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": null,
+              "salary": 60000
+            },
+            {
+              "id": 3,
+              "name": "Ravi",
+              "dept_id": 10,
+              "salary": 55000
+            }
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "NULL dept_id is excluded from GROUP BY; COUNT(*) counts all rows including NULLs"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write GROUP BY queries with NULL handling",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "sql.groupby.null.01.assess",
+      "hints": [
+        "COUNT(*) counts all rows; COUNT(column) excludes NULLs"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "sql.group_by_aggregation",
+    "objective_hint": "SQL GROUP BY and NULL Handling",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "sql.select.fundamentals.01"
+  ]
+}

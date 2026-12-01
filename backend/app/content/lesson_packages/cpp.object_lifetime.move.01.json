@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "lesson_id": "cpp.object_lifetime.move.01",
+  "content_version": 1,
+  "skill_id": "cpp.move_semantics",
+  "title": "C++ Move Semantics",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe move semantics transferring ownership - source left empty",
+      "parameters": {
+        "array_size": 3,
+        "element_size": 8,
+        "base_address": 3000,
+        "initial_values": [
+          100,
+          0,
+          0
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer_address",
+        "dereference_read"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Move copies the pointer address then clears source to nullptr"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Identify double-free when source not nulled after move",
+      "parameters": {
+        "array_size": 3,
+        "element_size": 8,
+        "base_address": 3000,
+        "initial_values": [
+          100,
+          0,
+          0
+        ]
+      },
+      "allowed_actions": [
+        "declare_pointer",
+        "assign_pointer_address"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "If source isn't cleared to nullptr, both pointers free same memory"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement move constructor transferring heap resources",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "cpp.move_semantics.01.assess",
+      "hints": [
+        "In move constructor: copy pointer, then set source pointer to nullptr"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "cpp.move_semantics",
+    "objective_hint": "C++ Move Semantics",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "cpp.classes.constructors.01"
+  ]
+}

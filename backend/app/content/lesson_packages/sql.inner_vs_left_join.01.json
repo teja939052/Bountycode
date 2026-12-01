@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.inner_vs_left_join.01",
+  "content_version": 1,
+  "skill_id": "sql.inner_join",
+  "title": "SQL INNER JOIN vs LEFT JOIN",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe INNER JOIN keeps only matching rows; LEFT JOIN retains all left table rows",
+      "parameters": {
+        "operation": "left_join",
+        "tables": {
+          "employees": [
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20
+            },
+            {
+              "id": 3,
+              "name": "Ravi",
+              "dept_id": 99
+            }
+          ],
+          "departments": [
+            {
+              "id": 10,
+              "name": "Engineering"
+            },
+            {
+              "id": 20,
+              "name": "Finance"
+            }
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "change_operation"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "INNER JOIN drops unmatched rows; LEFT JOIN keeps all left rows with NULL for missing right"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write INNER JOIN and LEFT JOIN queries",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "sql.inner_vs_left_join.01.assess",
+      "hints": [
+        "LEFT JOIN: FROM employees LEFT JOIN departments ON employees.dept_id = departments.id"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "sql.inner_join",
+    "objective_hint": "SQL INNER JOIN vs LEFT JOIN",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "sql.select.fundamentals.01"
+  ]
+}

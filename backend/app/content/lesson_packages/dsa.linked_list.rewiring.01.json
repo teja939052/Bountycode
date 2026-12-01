@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.linked_list.rewiring.01",
+  "content_version": 1,
+  "skill_id": "dsa.linked_list",
+  "title": "Linked List Pointer Rewiring",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "linked_list_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe pointer updates when inserting/deleting nodes",
+      "parameters": {
+        "operation": "insert",
+        "initial_values": [
+          10,
+          20,
+          30
+        ],
+        "insert_after": 1,
+        "insert_value": 15
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Insertion: new_node.next = current.next; current.next = new_node"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement linked list insert and delete",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.linked_list.rewiring.01.assess",
+      "hints": [
+        "Update links without losing existing nodes"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.linked_list",
+    "objective_hint": "Linked List Pointer Rewiring",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.linked_list.traversal.01"
+  ]
+}

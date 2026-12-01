@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.seating.constraint.01",
+  "content_version": 1,
+  "skill_id": "reasoning.constraint_satisfaction",
+  "title": "Seating Arrangement Constraints",
+  "estimated_minutes": 35,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Place entities satisfying all linear seating constraints",
+      "parameters": {
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "constraints": [],
+        "seats": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "place",
+        "remove",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Linear arrangements have clear left-to-right order"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Solve seating arrangement independently",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reasoning.seating.constraint.01.assess",
+      "hints": [
+        "Place constrained entities first, then fill remaining"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.constraint_satisfaction",
+    "objective_hint": "Seating Arrangement Constraints",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

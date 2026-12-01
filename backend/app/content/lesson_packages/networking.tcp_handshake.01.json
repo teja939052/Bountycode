@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "lesson_id": "networking.tcp_handshake.01",
+  "content_version": 1,
+  "skill_id": "networking.tcp_ip_stack",
+  "title": "TCP Handshake and Retransmission",
+  "estimated_minutes": 35,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand TCP three-way handshake: SYN, SYN-ACK, ACK",
+      "parameters": {
+        "protocol": "tcp",
+        "scenario": {}
+      },
+      "allowed_actions": [
+        "configure",
+        "run",
+        "observe"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "SYN: client initiates; SYN-ACK: server acknowledges; ACK: client confirms"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Simulate TCP connection with packet loss",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "networking.tcp_handshake.01.assess",
+      "hints": [
+        "Retransmission: sender resends unacknowledged segments after timeout"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "networking.tcp_ip_stack",
+    "objective_hint": "TCP Handshake and Retransmission",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

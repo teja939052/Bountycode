@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.dp.state_construction.01",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "DP State Construction",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "dp_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Build DP table cell by cell - each cell depends on previous states",
+      "parameters": {
+        "problem_type": "fibonacci",
+        "n": 6
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "dp[n] = dp[n-1] + dp[n-2] - build bottom-up"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement DP with tabulation for Fibonacci",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.dp.state_construction.01.assess",
+      "hints": [
+        "Initialize base cases, iterate from 2 to n"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.dp",
+    "objective_hint": "DP State Construction",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.recursion"
+  ]
+}

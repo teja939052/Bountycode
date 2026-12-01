@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.probability.without_replacement.01",
+  "content_version": 1,
+  "skill_id": "aptitude.probability",
+  "title": "Probability Without Replacement",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand probability changes when sampling without replacement",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 100,
+        "percentage": 30
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Without replacement: P(second red | first red) = (red-1)/(total-1)"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Calculate probability without replacement",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.probability.without_replacement.01.assess",
+      "hints": [
+        "P(both red) = (red/total) \u00d7 ((red-1)/(total-1))"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.probability",
+    "objective_hint": "Probability Without Replacement",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "aptitude.probability.basic.01"
+  ]
+}

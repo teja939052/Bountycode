@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.sliding_window.discovery.01",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Sliding Window Discovery",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "array_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe sliding window - compare naive O(n*k) vs incremental O(n)",
+      "parameters": {
+        "algorithm": "sliding_window",
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window_size": 3
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Moving window: subtract outgoing, add incoming"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement sliding window maximum sum",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.sliding_window.discovery.01.assess",
+      "hints": [
+        "Window[i..i+k-1] sum = previous sum - arr[i-1] + arr[i+k-1]"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.two_pointers",
+    "objective_hint": "Sliding Window Discovery",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.arrays.traversal.01"
+  ]
+}

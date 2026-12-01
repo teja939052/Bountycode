@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "lesson_id": "os.cpu_scheduling.comparison.01",
+  "content_version": 1,
+  "skill_id": "os.cpu_scheduling_algorithms",
+  "title": "CPU Scheduling Comparison",
+  "estimated_minutes": 35,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare FCFS, SJF, Priority, Round Robin scheduling",
+      "parameters": {
+        "scenario": "cpu_scheduling",
+        "parameters": {}
+      },
+      "allowed_actions": [
+        "configure",
+        "run",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "FCFS: first come first served; SJF: shortest job first; RR: time quantum slicing"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement Round Robin scheduling algorithm",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "os.cpu_scheduling.comparison.01.assess",
+      "hints": [
+        "Ready queue; time quantum; context switching; waiting time = start - arrival"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "os.cpu_scheduling_algorithms",
+    "objective_hint": "CPU Scheduling Comparison",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}
