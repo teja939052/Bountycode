@@ -326,7 +326,7 @@ export function CMemoryLab({
         <div className="flex items-center gap-4">
           <div className="rounded-xl border p-4 bg-surface">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] text-text-muted">Pointer p</p>
+              <span className="text-[10px] text-text-muted">Pointer p</span>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] text-text-muted">Address:</span>{" "}
                 <span className="font-mono font-bold text-text-primary">

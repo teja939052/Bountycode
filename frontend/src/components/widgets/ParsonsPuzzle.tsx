@@ -1,16 +1,9 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, Reorder } from "framer-motion";
 import { GripVertical, CheckCircle, XCircle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
-
-/**
- * ParsonsPuzzle — Code-ordering construction challenge.
- *
- * Students drag code blocks into the correct order.
- * Connects to backend for server-authoritative evaluation.
- */
 
 interface CodeBlock {
   id: string;
@@ -38,27 +31,12 @@ export default function ParsonsPuzzle({
   onAction,
 }: ParsonsPuzzleProps) {
   const [items, setItems] = useState<CodeBlock[]>(() =>
-    [...blocks].sort(() => Math.random() - 0.5)
+    [...blocks].sort(() => Math.random() - 0.5),
   );
   const [submitted, setSubmitted] = useState(false);
   const [correct, setCorrect] = useState<boolean | null>(null);
   const [attempts, setAttempts] = useState(0);
   const [feedback, setFeedback] = useState("");
-  const [sessionId, setSessionId] = useState<string | null>(null);
-
-  useEffect(() => {
-    const init = async () => {
-      try {
-        if (sessionId && sessionStudentId) return;
-        const started = await api.lessonRuntime.startSession(skillId);
-        setSessionId(started.session_id);
-        setSessionStudentId(started.student_id);
-      } catch {
-        // Local fallback
-      }
-    };
-    init();
-  }, [skillId, sessionId, sessionStudentId]);
 
   const handleSubmit = useCallback(async () => {
     const isCorrect = items.every((item, idx) => item.order === idx + 1);
@@ -75,20 +53,17 @@ export default function ParsonsPuzzle({
           {
             submission_id: `pp_${Date.now()}`,
             order: items.map((item) => item.id),
-          }
+          },
         );
       } catch {
         // fail-open
       }
     }
 
-    if (isCorrect) {
-      setFeedback("Correct order! You've constructed the solution.");
-      onAction?.("complete", {});
-    } else {
-      setFeedback("Incorrect order. Review the logic flow.");
-      onAction?.("submit_answer", { order: items.map((item) => item.id), correct: false });
-    }
+    onAction?.("submit_answer", {
+      order: items.map((item) => item.id),
+      correct: isCorrect,
+    });
   }, [sessionId, sessionStudentId, items, onAction]);
 
   const handleReset = useCallback(() => {
@@ -107,39 +82,45 @@ export default function ParsonsPuzzle({
           <div>
             <h3 className="font-bold text-text-primary text-sm">{title}</h3>
             <p className="text-xs text-text-muted">
-              Drag code blocks into the correct order
+              Drag code blocks into the correct execution order:
             </p>
           </div>
         </div>
       </div>
 
       <div className="p-6">
-        <p className="text-sm text-text-secondary mb-4">
-          Arrange the code blocks in the correct execution order:
-        </p>
-
         <Reorder.Group
           axis="y"
           values={items}
           onReorder={setItems}
-          className="space-y-2"
+          className={
+            "flex items-center gap-3 px-4 py-3 rounded-xl border cursor-grab active:cursor-grabbing transition-colors " +
+            (isCorrectResult
+              ? "bg-emerald-50/10 border-emerald-500/20"
+              : "border border-slate-200")
+          }
         >
           {items.map((item, idx) => {
             const isCorrectPos = submitted && item.order === idx + 1;
             const isWrongPos = submitted && item.order !== idx + 1;
+            const boxClass = isCorrectPos
+              ? "bg-emerald-50/10 border-emerald-500/20"
+              : isWrongPos
+                ? "border-rose-400 bg-rose-500/10"
+                : "border border-slate-200";
             return (
               <Reorder.Item
                 key={item.id}
                 value={item}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-grab active:cursor-grabbing transition-colors ${
-                  isCorrectPos
-                    ? "border-emerald-400 bg-emerald-500/10"
-                    : isWrongPos
-                    ? "border-rose-400 bg-rose-500/10"
-                    : "border-border bg-surface-elevated hover:border-primary/30"
-                }`}
+                className={
+                  "flex items-center gap-3 px-4 py-3 rounded-xl border cursor-grab active:cursor-grabbing transition-colors " +
+                  boxClass
+                }
               >
-                <GripVertical size={16} className="text-text-muted flex-shrink-0" />
+                <GripVertical
+                  size={16}
+                  className="text-text-muted flex-shrink-0"
+                />
                 <span className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center flex-shrink-0">
                   {idx + 1}
                 </span>
@@ -147,55 +128,52 @@ export default function ParsonsPuzzle({
                   {item.code}
                 </span>
                 {isCorrectPos && (
-                  <CheckCircle size={16} className="text-emerald-600 flex-shrink-0" />
+                  <CheckCircle
+                    size={16}
+                    className="text-emerald-600 flex-shrink-0"
+                  />
                 )}
                 {isWrongPos && (
                   <XCircle size={16} className="text-rose-600 flex-shrink-0" />
                 )}
               </Reorder.Item>
-            )}
-          </Reorder.Group>
+            );
+          })}
+        </Reorder.Group>
 
-          {submitted && isCorrectResult && explanation && (
-            <div className="mt-4 p-3 rounded-lg bg-emerald-50/10 border border-emerald-500/20">
-              <p className="text-xs text-emerald-600 leading-relaxed">
-                {explanation}
-              </p>
-            </div>
-          )}
-
-          {submitted && !isCorrectResult && feedback && (
-            <div className="mt-4 p-3 rounded-lg bg-rose-50/10 border border-rose-400/20">
-              <p className="text-xs text-rose-600 leading-relaxed">
-                {feedback}
-              </p>
-            </div>
-          )}
-
-          <div className="mt-4 flex justify-between">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleReset}
-            >
-              <RotateCcw size={14} /> Shuffle
-            </Button>
-            {!isCorrectResult && (
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={handleSubmit}
-                disabled={submitted && attempts >= 3}
-              >
-                Check Order
-              </Button>
-            )}
-            {isCorrectResult && (
-              <span className="text-sm font-bold text-emerald-600 flex items-center gap-1">
-                <CheckCircle size={16} /> Correct order!
-              </span>
-            )}
+        {submitted && isCorrectResult && explanation && (
+          <div className="mt-4 p-3 rounded-lg bg-emerald-50/10 border border-emerald-500/20">
+            <p className="text-xs text-emerald-600 leading-relaxed">
+              {explanation}
+            </p>
           </div>
+        )}
+
+        {submitted && !isCorrectResult && feedback && (
+          <div className="mt-4 p-3 rounded-lg bg-rose-50/10 border border-rose-400/20">
+            <p className="text-xs text-rose-600 leading-relaxed">{feedback}</p>
+          </div>
+        )}
+
+        <div className="mt-4 flex justify-between">
+          <Button variant="outline" size="sm" onClick={handleReset}>
+            <RotateCcw size={14} /> Shuffle
+          </Button>
+          {!isCorrectResult && (
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={handleSubmit}
+              disabled={submitted && attempts >= 3}
+            >
+              Check Order
+            </Button>
+          )}
+          {isCorrectResult && (
+            <span className="text-sm font-bold text-emerald-600 flex items-center gap-1">
+              <CheckCircle size={16} /> Correct order!
+            </span>
+          )}
         </div>
       </div>
     </Card>

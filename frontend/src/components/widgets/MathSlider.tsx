@@ -247,9 +247,9 @@ export function MathSlider({
               </span>
             </div>
             <div className="text-right">
-              <p className="text-xs text-text-muted">Base</span>
+              <p className="text-xs text-text-muted">Base</p>
               <span className="font-mono text-text-primary">{baseValue}</span>
-              <p className="text-xs text-text-muted">Current</span>
+              <p className="text-xs text-text-muted">Current</p>
               <span className="font-mono text-text-primary">{currentValue.toFixed(2)}</span>
             </div>
           </div>

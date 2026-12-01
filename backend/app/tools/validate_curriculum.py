@@ -1,234 +1,165 @@
-"""Content authoring pipeline — executable validation tooling.
+"""CLI curriculum validator for BountyCode lesson packages.
 
-Run with:
-    python -m app.tools.validate_curriculum
+Usage:
+    python -m app.tools.validate_curriculum <path> [--skills skills.json]
 
-This tool validates the curriculum manifest, lesson definitions, question
-skill references, and prerequisite graph. It reports all issues without
-modifying any files.
+Validates every ``*.json`` lesson package under ``path`` (file or directory)
+against the versioned lesson-package schema and the canonical registries
+(skill contract, widget types, simulation engines, instructional intents).
 
-Exit code 0 = all checks passed. Exit code 1 = issues found.
+Returns exit code 0 if all packages are valid, nonzero otherwise. Errors are
+actionable: lesson_id, activity_id, field_path, category, message, expected.
 """
-
 from __future__ import annotations
 
+import argparse
 import json
 import sys
-from typing import Any, Dict, List, Optional
+from pathlib import Path
+from typing import Any, Dict, List, Set
 
-from app.content.curriculum_manifest import (
-    CURRICULUM_MANIFEST,
-    validate_manifest,
-    INTERACTION_TYPES,
-    LEARNING_DIMENSIONS,
-)
-from app.content.curriculum_quarantine import QUARANTINE_REGISTRY, is_servable
-from app.content.world_registry import (
-    ALL_WORLDS,
-    get_world,
-    all_lessons,
-    get_lesson_by_id,
-    total_lesson_count,
-    world_count,
-)
-from app.services.skill_taxonomy import (
-    canonical_skill_id,
-    is_canonical,
-    all_canonical_ids,
-    CANONICAL_SKILL_DOMAINS,
-)
-from app.services.prerequisite_graph import (
-    SKILL_PREREQUISITES,
-    validate_prerequisite_graph,
-)
-
-
-# ─── Validation checks ───────────────────────────────────────────────────
-
-
-def check_skill_graph() -> List[str]:
-    """Validate the canonical skill graph."""
-    errors: List[str] = []
-    errors.extend(validate_manifest(CURRICULUM_MANIFEST))
-    return errors
-
-
-def check_duplicate_lesson_ids() -> List[str]:
-    """Detect lesson IDs that appear in multiple world content files."""
-    errors: List[str] = []
-    seen: Dict[str, str] = {}  # lesson_id -> source file
-    for world_id, world in ALL_WORLDS.items():
-        for town in world.towns:
-            for lesson in town.lessons:
-                lid = lesson.id
-                if lid in seen:
-                    errors.append(
-                        f"Duplicate lesson ID '{lid}' in world '{world_id}' "
-                        f"(already in '{seen[lid]}')"
-                    )
-                    QUARANTINE_REGISTRY.register_duplicate_id(lid, world_id, seen[lid])
-                else:
-                    seen[lid] = world_id
-    return errors
-
-
-def check_lesson_skill_ids() -> List[str]:
-    """Ensure every lesson's canonical_skill maps to a canonical skill ID."""
-    errors: List[str] = []
-    for lesson in all_lessons():
-        cs = lesson.canonical_skill
-        if cs and not is_canonical(cs):
-            mapped = canonical_skill_id(cs)
-            if mapped is None:
-                errors.append(
-                    f"Lesson '{lesson.id}': canonical_skill '{cs}' "
-                    f"is not canonical and cannot be mapped"
-                )
-            else:
-                errors.append(
-                    f"Lesson '{lesson.id}': canonical_skill '{cs}' maps to '{mapped}' "
-                    f"— use canonical ID directly"
-                )
-    return errors
-
-
-def check_prerequisite_graph() -> List[str]:
-    """Validate the prerequisite graph for broken refs and cycles."""
-    errors: List[str] = []
-    graph_errors = validate_prerequisite_graph(SKILL_PREREQUISITES)
-    for ge in graph_errors:
-        errors.append(f"Prerequisite graph: {ge}")
-        # Record unresolved refs in quarantine
-        if "unknown prerequisite" in ge:
-            parts = ge.split()
-            if len(parts) >= 4:
-                ref = parts[-1]
-                QUARANTINE_REGISTRY.register(
-                    item_id=ref,
-                    category="unresolved",
-                    reason=f"Broken prerequisite reference: {ge}",
-                    item_type="skill",
-                    source_file="prerequisite_graph.py",
-                )
-    return errors
-
-
-def check_orphaned_skills() -> List[str]:
-    """Find skills in prerequisite_graph.py not in curriculum manifest."""
-    errors: List[str] = []
-    manifest_ids = set(CURRICULUM_MANIFEST.all_skill_ids())
-    for skill_id in SKILL_PREREQUISITES:
-        if skill_id not in manifest_ids:
-            errors.append(
-                f"Prerequisite graph skill '{skill_id}' not in curriculum manifest"
-            )
-    return errors
-
-
-def check_unused_manifest_skills() -> List[str]:
-    """Find manifest skills not in prerequisite_graph.py."""
-    errors: List[str] = []
-    graph_ids = set(SKILL_PREREQUISITES.keys())
-    for skill_id in CURRICULUM_MANIFEST.all_skill_ids():
-        if skill_id not in graph_ids:
-            errors.append(
-                f"Manifest skill '{skill_id}' not in prerequisite graph — "
-                f"cannot be used for prerequisite planning"
-            )
-    return errors
-
-
-def check_world_content() -> List[str]:
-    """Validate world content files against canonical skill IDs."""
-    errors: List[str] = []
-    for lesson in all_lessons():
-        # Check canonical_skill
-        if lesson.canonical_skill:
-            mapped = canonical_skill_id(lesson.canonical_skill)
-            if mapped is None:
-                errors.append(
-                    f"Lesson '{lesson.id}': non-canonical skill '{lesson.canonical_skill}' "
-                    f"cannot be mapped"
-                )
-        # Check town canonical_skills
-    return errors
-
-
-def check_trust_leakage() -> List[str]:
-    """Check that non-TRUSTED content isn't being served."""
-    errors: List[str] = []
-    # lesson_definitions.py doesn't have trust status — lessons are content,
-    # trust applies to questions. Check question banks instead.
-    return errors
-
-
-# ─── Report ─────────────────────────────────────────────────────────────
-
-
-def generate_report() -> Dict[str, Any]:
-    """Generate a full validation report."""
-    manifest_errors = check_skill_graph()
-    dup_errors = check_duplicate_lesson_ids()
-    skill_errors = check_lesson_skill_ids()
-    prereq_errors = check_prerequisite_graph()
-    orphan_errors = check_orphaned_skills()
-    unused_errors = check_unused_manifest_skills()
-    world_errors = check_world_content()
-
-    all_errors = (
-        manifest_errors + dup_errors + skill_errors +
-        prereq_errors + orphan_errors + unused_errors + world_errors
+# Allow running as ``python -m app.tools.validate_curriculum`` from the backend
+# root or installed package.
+try:  # pragma: no cover - executed when invoked as a module
+    from app.content.lesson_package import (
+        LessonPackage,
+        PackageValidationError,
+        validate_lesson_package,
+    )
+    from app.content.curriculum_manifest import (
+        INSTRUCTIONAL_INTENT,
+        SIMULATION_ENGINE_TYPES,
+        WIDGET_TYPES,
+    )
+except Exception:  # pragma: no cover - fallback for direct script execution
+    from content.lesson_package import (  # type: ignore[no-redef]
+        LessonPackage,
+        PackageValidationError,
+        validate_lesson_package,
+    )
+    from content.curriculum_manifest import (  # type: ignore[no-redef]
+        INSTRUCTIONAL_INTENT,
+        SIMULATION_ENGINE_TYPES,
+        WIDGET_TYPES,
     )
 
-    quarantine_summary = QUARANTINE_REGISTRY.summary()
 
-    return {
-        "manifest_version": CURRICULUM_MANIFEST.version,
-        "total_skills": len(CURRICULUM_MANIFEST.all_skill_ids()),
-        "published_skills": len(CURRICULUM_MANIFEST.published_skill_ids()),
-        "planned_skills": len(CURRICULUM_MANIFEST.planned_skill_ids()),
-        "skill_counts_by_domain": {
-            d.id: sum(len(t.atomic_skills) for t in d.topics)
-            for d in CURRICULUM_MANIFEST.domains
-        },
-        "total_lessons_in_registry": total_lesson_count(),
-        "world_count": world_count(),
-        "errors": all_errors,
-        "error_count": len(all_errors),
-        "quarantine": quarantine_summary,
-        "servable_skills": len(CURRICULUM_MANIFEST.published_skill_ids()),
-        "non_servable_skills": len(CURRICULUM_MANIFEST.planned_skill_ids()),
-    }
+def _load_skill_ids(path: str | None) -> Set[str]:
+    if not path:
+        return set()
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"warning: could not read skills file {path}: {exc}", file=sys.stderr)
+        return set()
+    ids: Set[str] = set()
+    domains = data.get("domains", {}) if isinstance(data, dict) else {}
+    for domain in domains.values():
+        for skill in domain.get("skills", []) if isinstance(domain, dict) else []:
+            sid = skill.get("id")
+            if sid:
+                ids.add(sid)
+    return ids
 
 
-def main() -> int:
-    report = generate_report()
+def _iter_json_files(path: Path) -> List[Path]:
+    if path.is_file():
+        return [path]
+    return sorted(p for p in path.rglob("*.json") if p.is_file())
 
-    print("=" * 60)
-    print("BOUNTYCODE — CURRICULUM VALIDATION REPORT")
-    print("=" * 60)
-    print(f"Manifest version: {report['manifest_version']}")
-    print(f"Total skills: {report['total_skills']}")
-    print(f"  Published: {report['published_skills']}")
-    print(f"  Planned:   {report['planned_skills']}")
-    print(f"Skill counts by domain:")
-    for domain, count in report["skill_counts_by_domain"].items():
-        print(f"    {domain}: {count}")
-    print(f"Total lessons in world registry: {report['total_lessons_in_registry']}")
-    print(f"World count: {report['world_count']}")
-    print(f"Quarantine summary: {json.dumps(report['quarantine'], indent=2)}")
-    print()
-    print(f"Errors found: {report['error_count']}")
-    if report["errors"]:
-        print()
-        for i, err in enumerate(report["errors"], 1):
-            print(f"  {i}. {err}")
-        print()
-        print("VALIDATION FAILED — fix errors before publishing content.")
-        return 1
-    print("VALIDATION PASSED — curriculum manifest is consistent.")
-    return 0
+
+def validate_package_file(
+    file_path: Path, skill_ids: Set[str]
+) -> List[PackageValidationError]:
+    try:
+        raw = json.loads(file_path.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as exc:
+        return [
+            PackageValidationError(
+                lesson_id=file_path.stem,
+                activity_id=None,
+                field_path="",
+                category="schema",
+                message=f"invalid JSON: {exc}",
+                expected="a valid JSON lesson package",
+            )
+        ]
+    except Exception as exc:  # pragma: no cover - defensive
+        return [
+            PackageValidationError(
+                lesson_id=file_path.stem,
+                activity_id=None,
+                field_path="",
+                category="schema",
+                message=f"could not read file: {exc}",
+                expected="a readable JSON lesson package",
+            )
+        ]
+
+    try:
+        package = LessonPackage.model_validate(raw)
+    except Exception as exc:  # pydantic ValidationError -> structured
+        return [
+            PackageValidationError(
+                lesson_id=raw.get("lesson_id", file_path.stem) if isinstance(raw, dict) else file_path.stem,
+                activity_id=None,
+                field_path="",
+                category="schema",
+                message=str(exc),
+                expected="a lesson package conforming to the schema",
+            )
+        ]
+
+    return validate_lesson_package(
+        package,
+        skill_ids=skill_ids,
+        widget_ids=set(WIDGET_TYPES),
+        engine_ids=set(SIMULATION_ENGINE_TYPES),
+        intent_ids=set(INSTRUCTIONAL_INTENT),
+    )
+
+
+def main(argv: List[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate BountyCode lesson packages")
+    parser.add_argument("path", help="Lesson package file or directory to validate")
+    parser.add_argument(
+        "--skills",
+        default=None,
+        help="Path to skill_contract.json (validates skill_id references)",
+    )
+    args = parser.parse_args(argv)
+
+    root = Path(args.path)
+    if not root.exists():
+        print(f"error: path not found: {root}", file=sys.stderr)
+        return 2
+
+    skill_ids = _load_skill_ids(args.skills)
+    files = _iter_json_files(root)
+
+    if not files:
+        print(f"no JSON lesson packages found under {root}")
+        return 0
+
+    total_errors = 0
+    for file_path in files:
+        errors = validate_package_file(file_path, skill_ids)
+        if errors:
+            total_errors += len(errors)
+            print(f"\n{file_path}")
+            for e in errors:
+                act = f" [{e.activity_id}]" if e.activity_id else ""
+                field = f" -> {e.field_path}" if e.field_path else ""
+                expected = f" (expected: {e.expected})" if e.expected else ""
+                print(
+                    f"  [{e.category}]{act}{field}: {e.message}{expected}"
+                )
+        else:
+            print(f"ok: {file_path}")
+
+    print(f"\n{len(files)} package(s) validated, {total_errors} error(s).")
+    return 1 if total_errors else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

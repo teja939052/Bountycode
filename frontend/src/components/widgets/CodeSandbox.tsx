@@ -108,7 +108,7 @@ export default function CodeSandbox({
       } catch (err: any) {
         setError(err?.message || "Submission failed");
       }
-    } catch {
+    } else {
       // Local evaluation fallback
       let passed = true;
       const testResults = testCases.map((tc) => ({

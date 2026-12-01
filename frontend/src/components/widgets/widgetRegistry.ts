@@ -7,26 +7,32 @@
  */
 
 import { lazy, Suspense } from "react";
-import { WidgetRegistryEntry } from "./types";
 
 // Lazy-load widgets to keep bundle size manageable
-const MemoryPointer = lazy(() => import("./widgets/MemoryPointerLab"));
-const ExecutionStepper = lazy(() => import("./widgets/ExecutionStepperLab"));
-const BinarySearchLab = lazy(() => import("./widgets/BinarySearchLab"));
-const MathSlider = lazy(() => import("./widgets/MathSlider"));
-const ConstraintArranger = lazy(() => import("./widgets/ConstraintArranger"));
-const TableManipulator = lazy(() => import("./widgets/TableManipulator"));
-const NumericalEntry = lazy(() => import("./widgets/NumericalEntry"));
-const DecisionCard = lazy(() => import("./widgets/DecisionCard"));
-const CodeSandbox = lazy(() => import("./widgets/CodeSandbox"));
-const ParsonsPuzzle = lazy(() => import("./widgets/ParsonsPuzzle"));
-const ClozeTokens = lazy(() => import("./widgets/ClozeTokens"));
-const TreeVisualizer = lazy(() => import("./widgets/TreeVisualizer"));
+const MemoryPointer = lazy(() => import("./MemoryPointerLab"));
+const ExecutionStepper = lazy(() => import("./ExecutionStepperLab"));
+const BinarySearchLab = lazy(() => import("./BinarySearchLab"));
+const MathSlider = lazy(() => import("./MathSlider"));
+const ConstraintArranger = lazy(() => import("./ConstraintArranger"));
+const TableManipulator = lazy(() => import("./TableManipulator"));
+const NumericalEntry = lazy(() => import("./NumericalEntry"));
+const DecisionCard = lazy(() => import("./DecisionCard"));
+const CodeSandbox = lazy(() => import("./CodeSandbox"));
+const ParsonsPuzzle = lazy(() => import("./ParsonsPuzzle"));
+const ClozeTokens = lazy(() => import("./ClozeTokens"));
+const TreeVisualizer = lazy(() => import("./TreeVisualizer"));
 
 export interface WidgetRegistryEntry {
   component: React.ComponentType<any>;
   description: string;
-  category: "programming" | "dsa" | "aptitude" | "reasoning" | "sql" | "internet" | "general";
+  category:
+    | "programming"
+    | "dsa"
+    | "aptitude"
+    | "reasoning"
+    | "sql"
+    | "internet"
+    | "general";
 }
 
 export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
