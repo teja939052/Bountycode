@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useRef } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import {
@@ -24,6 +24,8 @@ interface TreeNode {
   parent: string | null;
   address: number;
   depth: number;
+  balanceFactor?: number;
+  height?: number;
 }
 
 const TreeLab = ({
@@ -34,22 +36,33 @@ const TreeLab = ({
   onAction,
   className,
 }: TreeLabProps) => {
-  const treeType = (parameters?.tree_type as string) || "bst"; // bst, avl, heap
+  const treeType = (parameters?.tree_type as string) || "bst"; // bst, heap
   const operation = (parameters?.operation as string) || "insert"; // insert, delete, search, traverse, balance
   const initialValues = Array.isArray(parameters?.initial_values)
     ? (parameters.initial_values as number[]).slice()
     : [50, 30, 70, 20, 40, 60, 80];
 
-  const [nodes, setNodes] = useState<TreeNode[]>(() => {
+  const nodeIdCounter = useRef(0);
+  const generateId = useCallback((prefix = "node") => {
+    nodeIdCounter.current += 1;
+    return `${prefix}_${nodeIdCounter.current}`;
+  }, []);
+
+  const deepCloneNodes = useCallback((nodes: TreeNode[]): TreeNode[] => {
+    return nodes.map(n => ({ ...n }));
+  }, []);
+
+  const buildInitialTree = useCallback((values: number[]): { nodes: TreeNode[]; rootId: string | null } => {
+    nodeIdCounter.current = 0;
     const result: TreeNode[] = [];
-    const buildTree = (values: number[], parent: string | null, depth: number): string | null => {
-      if (values.length === 0) return null;
-      const mid = Math.floor(values.length / 2);
-      const id = `node_${Date.now()}_${mid}_${depth}`;
+    const buildTree = (vals: number[], parent: string | null, depth: number): string | null => {
+      if (vals.length === 0) return null;
+      const mid = Math.floor(vals.length / 2);
+      const id = generateId();
       const address = 1000 + result.length * 24;
       const node: TreeNode = {
         id,
-        value: values[mid],
+        value: vals[mid],
         left: null,
         right: null,
         parent,
@@ -57,14 +70,18 @@ const TreeLab = ({
         depth,
       };
       result.push(node);
-      node.left = buildTree(values.slice(0, mid), id, depth + 1);
-      node.right = buildTree(values.slice(mid + 1), id, depth + 1);
+      node.left = buildTree(vals.slice(0, mid), id, depth + 1);
+      node.right = buildTree(vals.slice(mid + 1), id, depth + 1);
       return id;
     };
-    const rootId = buildTree([...initialValues].sort((a, b) => a - b), null, 0);
-    return result;
-  });
-  const [rootId, setRootId] = useState<string | null>(nodes[0]?.id || null);
+    const rootId = buildTree([...values].sort((a, b) => a - b), null, 0);
+    return { nodes: result, rootId };
+  }, [generateId]);
+
+  const initialTree = useMemo(() => buildInitialTree(initialValues), [buildInitialTree, initialValues.join(",")]);
+
+  const [nodes, setNodes] = useState<TreeNode[]>(initialTree.nodes);
+  const [rootId, setRootId] = useState<string | null>(initialTree.rootId);
   const [stepIndex, setStepIndex] = useState(0);
   const [frames, setFrames] = useState<Array<{
     nodes: TreeNode[];
@@ -83,7 +100,32 @@ const TreeLab = ({
     ? "This scored activity requires an authorized server session. Please refresh the lesson."
     : null;
 
-  const findNode = useCallback((id: string) => nodes.find(n => n.id === id), [nodes]);
+  const findNode = useCallback((id: string, nodeList: TreeNode[]) => nodeList.find(n => n.id === id), []);
+
+  const computeHeight = useCallback((id: string | null, nodeList: TreeNode[]): number => {
+    if (!id) return -1;
+    const node = findNode(id, nodeList);
+    if (!node) return -1;
+    return 1 + Math.max(
+      computeHeight(node.left, nodeList),
+      computeHeight(node.right, nodeList)
+    );
+  }, [findNode]);
+
+  const computeBalanceFactor = useCallback((id: string | null, nodeList: TreeNode[]): number => {
+    if (!id) return 0;
+    const node = findNode(id, nodeList);
+    if (!node) return 0;
+    return computeHeight(node.left, nodeList) - computeHeight(node.right, nodeList);
+  }, [computeHeight, findNode]);
+
+  const updateNodeMetrics = useCallback((nodeList: TreeNode[]): TreeNode[] => {
+    return nodeList.map(node => ({
+      ...node,
+      height: computeHeight(node.id, nodeList),
+      balanceFactor: computeBalanceFactor(node.id, nodeList),
+    }));
+  }, [computeHeight, computeBalanceFactor]);
 
   const buildFrames = useCallback((op: string) => {
     const newFrames: Array<{
@@ -95,18 +137,21 @@ const TreeLab = ({
       path?: string[];
     }> = [];
 
+    const baseNodes = updateNodeMetrics(deepCloneNodes(nodes));
+
     if (op === "insert") {
       const insertValue = Number(parameters?.insert_value) || 25;
       let curr = rootId;
       let parent: string | null = null;
       const path: string[] = [];
 
+      // Search for insertion point
       while (curr) {
-        const node = findNode(curr);
+        const node = findNode(curr, baseNodes);
         if (node) {
           path.push(curr);
           newFrames.push({
-            nodes: [...nodes],
+            nodes: deepCloneNodes(baseNodes),
             root: rootId,
             current: curr,
             action: "compare",
@@ -118,44 +163,57 @@ const TreeLab = ({
         curr = insertValue < (node?.value || 0) ? node?.left : node?.right;
       }
 
-      const newId = `node_${Date.now()}`;
-      const newAddress = 1000 + nodes.length * 24;
-      const newNode: TreeNode = {
-        id: newId,
-        value: insertValue,
-        left: null,
-        right: null,
-        parent,
-        address: newAddress,
-        depth: (parent ? findNode(parent)?.depth || 0 : -1) + 1,
-      };
-
-      const updatedNodes = [...nodes, newNode];
-      if (parent) {
-        const parentNode = updatedNodes.find(n => n.id === parent);
-        if (parentNode) {
-          if (insertValue < parentNode.value) parentNode.left = newId;
-          else parentNode.right = newId;
-        }
-      } else {
+      // Handle duplicate: don't insert if value already exists
+      if (curr) {
         newFrames.push({
-          nodes: updatedNodes,
-          root: newId,
-          current: newId,
-          action: "insert_root",
-          description: `Inserted ${insertValue} as new root`,
-        });
-      }
-
-      if (parent) {
-        newFrames.push({
-          nodes: updatedNodes,
+          nodes: deepCloneNodes(baseNodes),
           root: rootId,
-          current: newId,
-          action: "insert",
-          description: `Inserted ${insertValue} as ${insertValue < (findNode(parent)?.value || 0) ? "left" : "right"} child of ${findNode(parent)?.value}`,
-          path: [...path, newId],
+          current: null,
+          action: "duplicate",
+          description: `Value ${insertValue} already exists in tree — duplicates not inserted`,
+          path,
         });
+      } else {
+        const newId = generateId();
+        const newAddress = 1000 + baseNodes.length * 24;
+        const newDepth = (parent ? findNode(parent, baseNodes)?.depth || 0 : -1) + 1;
+        const newNode: TreeNode = {
+          id: newId,
+          value: insertValue,
+          left: null,
+          right: null,
+          parent,
+          address: newAddress,
+          depth: newDepth,
+        };
+
+        const updatedNodes = [...baseNodes, newNode];
+        const updatedNodesWithMetrics = updateNodeMetrics(updatedNodes);
+
+        if (parent) {
+          const parentNode = updatedNodesWithMetrics.find(n => n.id === parent);
+          if (parentNode) {
+            if (insertValue < parentNode.value) parentNode.left = newId;
+            else parentNode.right = newId;
+          }
+          newFrames.push({
+            nodes: updatedNodesWithMetrics,
+            root: rootId,
+            current: newId,
+            action: "insert",
+            description: `Inserted ${insertValue} as ${insertValue < (findNode(parent, updatedNodesWithMetrics)?.value || 0) ? "left" : "right"} child of ${findNode(parent, updatedNodesWithMetrics)?.value}`,
+            path: [...path, newId],
+          });
+        } else {
+          newFrames.push({
+            nodes: updatedNodesWithMetrics,
+            root: newId,
+            current: newId,
+            action: "insert_root",
+            description: `Inserted ${insertValue} as new root`,
+            path: [newId],
+          });
+        }
       }
     }
 
@@ -165,11 +223,11 @@ const TreeLab = ({
       const path: string[] = [];
 
       while (curr) {
-        const node = findNode(curr);
+        const node = findNode(curr, baseNodes);
         if (node) {
           path.push(curr);
           newFrames.push({
-            nodes: [...nodes],
+            nodes: deepCloneNodes(baseNodes),
             root: rootId,
             current: curr,
             action: "compare",
@@ -178,7 +236,7 @@ const TreeLab = ({
           });
           if (node.value === searchValue) {
             newFrames.push({
-              nodes: [...nodes],
+              nodes: deepCloneNodes(baseNodes),
               root: rootId,
               current: curr,
               action: "found",
@@ -193,7 +251,7 @@ const TreeLab = ({
 
       if (!curr) {
         newFrames.push({
-          nodes: [...nodes],
+          nodes: deepCloneNodes(baseNodes),
           root: rootId,
           current: null,
           action: "not_found",
@@ -207,47 +265,47 @@ const TreeLab = ({
       const traversalType = (parameters?.traversal_type as string) || "inorder";
       const result: number[] = [];
 
-      const inorder = (id: string | null) => {
+      const traverseInorder = (id: string | null, nodeList: TreeNode[]) => {
         if (!id) return;
-        const node = findNode(id);
+        const node = findNode(id, nodeList);
         if (!node) return;
-        inorder(node.left);
+        traverseInorder(node.left, nodeList);
         result.push(node.value);
         newFrames.push({
-          nodes: [...nodes],
+          nodes: deepCloneNodes(nodeList),
           root: rootId,
           current: id,
           action: "visit",
           description: `Visiting ${node.value} (inorder)`,
         });
-        inorder(node.right);
+        traverseInorder(node.right, nodeList);
       };
 
-      const preorder = (id: string | null) => {
+      const traversePreorder = (id: string | null, nodeList: TreeNode[]) => {
         if (!id) return;
-        const node = findNode(id);
+        const node = findNode(id, nodeList);
         if (!node) return;
         result.push(node.value);
         newFrames.push({
-          nodes: [...nodes],
+          nodes: deepCloneNodes(nodeList),
           root: rootId,
           current: id,
           action: "visit",
           description: `Visiting ${node.value} (preorder)`,
         });
-        preorder(node.left);
-        preorder(node.right);
+        traversePreorder(node.left, nodeList);
+        traversePreorder(node.right, nodeList);
       };
 
-      const postorder = (id: string | null) => {
+      const traversePostorder = (id: string | null, nodeList: TreeNode[]) => {
         if (!id) return;
-        const node = findNode(id);
+        const node = findNode(id, nodeList);
         if (!node) return;
-        postorder(node.left);
-        postorder(node.right);
+        traversePostorder(node.left, nodeList);
+        traversePostorder(node.right, nodeList);
         result.push(node.value);
         newFrames.push({
-          nodes: [...nodes],
+          nodes: deepCloneNodes(nodeList),
           root: rootId,
           current: id,
           action: "visit",
@@ -255,12 +313,12 @@ const TreeLab = ({
         });
       };
 
-      if (traversalType === "inorder") inorder(rootId);
-      else if (traversalType === "preorder") preorder(rootId);
-      else if (traversalType === "postorder") postorder(rootId);
+      if (traversalType === "inorder") traverseInorder(rootId, baseNodes);
+      else if (traversalType === "preorder") traversePreorder(rootId, baseNodes);
+      else if (traversalType === "postorder") traversePostorder(rootId, baseNodes);
 
       newFrames.push({
-        nodes: [...nodes],
+        nodes: deepCloneNodes(baseNodes),
         root: rootId,
         current: null,
         action: "complete",
@@ -275,11 +333,11 @@ const TreeLab = ({
       const path: string[] = [];
 
       while (curr) {
-        const node = findNode(curr);
+        const node = findNode(curr, baseNodes);
         if (node) {
           path.push(curr);
           newFrames.push({
-            nodes: [...nodes],
+            nodes: deepCloneNodes(baseNodes),
             root: rootId,
             current: curr,
             action: "search",
@@ -294,7 +352,7 @@ const TreeLab = ({
 
       if (!curr) {
         newFrames.push({
-          nodes: [...nodes],
+          nodes: deepCloneNodes(baseNodes),
           root: rootId,
           current: null,
           action: "not_found",
@@ -302,84 +360,110 @@ const TreeLab = ({
           path,
         });
       } else {
-        const node = findNode(curr);
-        // Case 1: No children
+        const node = findNode(curr, baseNodes);
+        // Case 1: No children (leaf)
         if (!node?.left && !node?.right) {
+          const updatedNodes = baseNodes.filter(n => n.id !== curr).map(n => ({ ...n }));
           if (parent) {
-            const parentNode = nodes.find(n => n.id === parent);
+            const parentNode = updatedNodes.find(n => n.id === parent);
             if (parentNode) {
               if (parentNode.left === curr) parentNode.left = null;
               else parentNode.right = null;
             }
+            newFrames.push({
+              nodes: updateNodeMetrics(updatedNodes),
+              root: rootId,
+              current: null,
+              action: "delete_leaf",
+              description: `Deleted leaf node ${deleteValue}`,
+              path,
+            });
           } else {
-            setRootId(null);
+            newFrames.push({
+              nodes: updateNodeMetrics(updatedNodes),
+              root: null,
+              current: null,
+              action: "delete_leaf",
+              description: `Deleted root leaf node ${deleteValue} — tree is now empty`,
+              path,
+            });
           }
-          newFrames.push({
-            nodes: nodes.filter(n => n.id !== curr),
-            root: parent ? rootId : null,
-            current: null,
-            action: "delete_leaf",
-            description: `Deleted leaf node ${deleteValue}`,
-            path,
-          });
         }
         // Case 2: One child
         else if (!node?.left || !node?.right) {
           const child = node?.left || node?.right!;
+          const updatedNodes = baseNodes.filter(n => n.id !== curr).map(n => ({ ...n }));
+          const childNode = updatedNodes.find(n => n.id === child);
+          if (childNode) childNode.parent = parent;
+
           if (parent) {
-            const parentNode = nodes.find(n => n.id === parent);
+            const parentNode = updatedNodes.find(n => n.id === parent);
             if (parentNode) {
               if (parentNode.left === curr) parentNode.left = child;
               else parentNode.right = child;
             }
+            newFrames.push({
+              nodes: updateNodeMetrics(updatedNodes),
+              root: rootId,
+              current: child,
+              action: "delete_one_child",
+              description: `Deleted ${deleteValue} with one child, promoted ${childNode?.value}`,
+              path,
+            });
           } else {
-            setRootId(child);
+            newFrames.push({
+              nodes: updateNodeMetrics(updatedNodes),
+              root: child,
+              current: child,
+              action: "delete_one_child",
+              description: `Deleted root ${deleteValue} with one child, new root is ${childNode?.value}`,
+              path,
+            });
           }
-          const childNode = nodes.find(n => n.id === child);
-          if (childNode) childNode.parent = parent;
-          newFrames.push({
-            nodes: nodes.filter(n => n.id !== curr),
-            root: parent ? rootId : child,
-            current: child,
-            action: "delete_one_child",
-            description: `Deleted ${deleteValue} with one child, promoted ${childNode?.value}`,
-            path,
-          });
         }
         // Case 3: Two children - find inorder successor
         else {
+          const updatedNodes = baseNodes.map(n => ({ ...n }));
           let successor = node?.right!;
           let succParent = curr;
           const succPath = [...path, curr];
-          while (findNode(successor)?.left) {
+
+          while (findNode(successor, updatedNodes)?.left) {
             succParent = successor;
-            successor = findNode(successor)!.left!;
+            successor = findNode(successor, updatedNodes)!.left!;
             succPath.push(successor);
           }
-          const succNode = findNode(successor);
-          node!.value = succNode!.value;
-          newFrames.push({
-            nodes: [...nodes],
-            root: rootId,
-            current: curr,
-            action: "replace",
-            description: `Replaced ${deleteValue} with inorder successor ${succNode!.value}`,
-            path: succPath,
-          });
-          // Now delete successor (which has at most one child)
-          if (succParent === curr) {
-            const currNode = nodes.find(n => n.id === curr);
-            if (currNode) currNode.right = succNode!.right;
-          } else {
-            const spNode = nodes.find(n => n.id === succParent);
-            if (spNode) spNode.left = succNode!.right;
+
+          const succNode = findNode(successor, updatedNodes);
+          const targetNode = updatedNodes.find(n => n.id === curr);
+          if (targetNode && succNode) {
+            targetNode.value = succNode.value;
+            newFrames.push({
+              nodes: updateNodeMetrics(updatedNodes),
+              root: rootId,
+              current: curr,
+              action: "replace",
+              description: `Replaced ${deleteValue} with inorder successor ${succNode.value}`,
+              path: succPath,
+            });
           }
-          if (succNode!.right) {
-            const rightNode = nodes.find(n => n.id === succNode!.right);
+
+          // Now delete successor (which has at most one child: right child)
+          if (succParent === curr) {
+            const currNode = updatedNodes.find(n => n.id === curr);
+            if (currNode && succNode) currNode.right = succNode.right;
+          } else {
+            const spNode = updatedNodes.find(n => n.id === succParent);
+            if (spNode && succNode) spNode.left = succNode.right;
+          }
+          if (succNode?.right) {
+            const rightNode = updatedNodes.find(n => n.id === succNode.right);
             if (rightNode) rightNode.parent = succParent;
           }
+
+          const finalNodes = updatedNodes.filter(n => n.id !== successor);
           newFrames.push({
-            nodes: nodes.filter(n => n.id !== successor),
+            nodes: updateNodeMetrics(finalNodes),
             root: rootId,
             current: null,
             action: "delete_successor",
@@ -391,20 +475,30 @@ const TreeLab = ({
     }
 
     if (op === "balance") {
-      // Simple AVL-style balance demonstration
+      // Show balance factors for all nodes
+      const nodesWithMetrics = updateNodeMetrics(deepCloneNodes(baseNodes));
+      let isBalanced = true;
+      nodesWithMetrics.forEach(n => {
+        const bf = Math.abs(n.balanceFactor || 0);
+        if (bf > 1) isBalanced = false;
+      });
+
       newFrames.push({
-        nodes: [...nodes],
+        nodes: nodesWithMetrics,
         root: rootId,
         current: rootId,
         action: "check_balance",
-        description: "Checking balance factors from leaves up...",
+        description: `Checking balance factors: ${nodesWithMetrics.map(n => `${n.value}(bf=${n.balanceFactor})`).join(", ")}`,
       });
+
       newFrames.push({
-        nodes: [...nodes],
+        nodes: nodesWithMetrics,
         root: rootId,
         current: rootId,
-        action: "balanced",
-        description: "Tree is balanced (all balance factors in [-1, 1])",
+        action: isBalanced ? "balanced" : "unbalanced",
+        description: isBalanced
+          ? "Tree is balanced (all balance factors in [-1, 1])"
+          : "Tree is unbalanced — some balance factors outside [-1, 1]",
       });
     }
 
@@ -412,7 +506,7 @@ const TreeLab = ({
     setStepIndex(0);
     setCompleted(false);
     setCurrentNode(rootId);
-  }, [nodes, rootId, findNode, parameters]);
+  }, [nodes, rootId, findNode, parameters, deepCloneNodes, updateNodeMetrics, generateId]);
 
   const stepForward = useCallback(() => {
     if (stepIndex >= frames.length - 1) return;
@@ -439,38 +533,24 @@ const TreeLab = ({
   }, [stepIndex, frames, onAction]);
 
   const reset = useCallback(() => {
-    setNodes(initialValues.map((value, index) => ({
-      id: `node_${index}`,
-      value,
-      left: null,
-      right: null,
-      parent: null,
-      address: 1000 + index * 24,
-      depth: 0,
-    })));
-    setRootId(nodes[0]?.id || null);
+    const initial = buildInitialTree(initialValues);
+    setNodes(initial.nodes);
+    setRootId(initial.rootId);
     setStepIndex(0);
     setFrames([]);
     setCompleted(false);
     setError(null);
+    setCurrentNode(initial.rootId);
+    nodeIdCounter.current = 0;
     onAction?.("reset", {});
-  }, [initialValues, nodes, onAction]);
+  }, [initialValues, buildInitialTree, onAction]);
 
   const runOperation = useCallback((op: string) => {
     setError(null);
     buildFrames(op);
   }, [buildFrames]);
 
-  const height = useMemo(() => {
-    const computeHeight = (id: string | null): number => {
-      if (!id) return -1;
-      const node = findNode(id);
-      if (!node) return -1;
-      return 1 + Math.max(computeHeight(node.left), computeHeight(node.right));
-    };
-    return computeHeight(rootId);
-  }, [rootId, findNode]);
-
+  const height = useMemo(() => computeHeight(rootId, nodes), [rootId, nodes, computeHeight]);
   const nodeCount = useMemo(() => nodes.length, [nodes]);
 
   const renderTree = useCallback(() => {
@@ -479,7 +559,7 @@ const TreeLab = ({
     const levels: Map<number, TreeNode[]> = new Map();
     const assignLevels = (id: string | null, depth: number) => {
       if (!id) return;
-      const node = findNode(id);
+      const node = findNode(id, nodes);
       if (!node) return;
       if (!levels.has(depth)) levels.set(depth, []);
       levels.get(depth)!.push(node);
@@ -526,7 +606,7 @@ const TreeLab = ({
         ))}
       </div>
     );
-  }, [rootId, findNode, currentNode]);
+  }, [rootId, findNode, currentNode, nodes]);
 
   return (
     <Card tone="coding" interactive className={["max-w-4xl mx-auto", className].filter(Boolean).join(" ")}>
@@ -535,7 +615,7 @@ const TreeLab = ({
           <div>
             <h3 className="font-bold text-text-primary text-sm">Tree Laboratory</h3>
             <p className="text-xs text-text-muted">
-              BST, AVL, Heap — insertion, deletion, search, traversal, balancing
+              BST, Heap — insertion, deletion, search, traversal, balance factors
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -546,7 +626,6 @@ const TreeLab = ({
               disabled={sessionError !== null}
             >
               <option value="bst">Binary Search Tree</option>
-              <option value="avl">AVL Tree</option>
               <option value="heap">Min/Max Heap</option>
             </select>
             <select
@@ -589,10 +668,10 @@ const TreeLab = ({
               <div className="p-4 rounded-lg border border-border bg-white">
                 <h4 className="font-bold text-text-primary text-sm mb-2">Current Node</h4>
                 <div className="grid grid-cols-4 gap-2 text-sm">
-                  <div><span className="text-text-muted">Value: </span><span className="font-bold text-text-primary">{findNode(currentNode)?.value}</span></div>
-                  <div><span className="text-text-muted">Depth: </span><span className="font-mono text-text-primary">{findNode(currentNode)?.depth}</span></div>
-                  <div><span className="text-text-muted">Left: </span><span className="font-mono text-text-primary">{findNode(currentNode)?.left ? findNode(findNode(currentNode)!.left!)?.value : "NULL"}</span></div>
-                  <div><span className="text-text-muted">Right: </span><span className="font-mono text-text-primary">{findNode(currentNode)?.right ? findNode(findNode(currentNode)!.right!)?.value : "NULL"}</span></div>
+                  <div><span className="text-text-muted">Value: </span><span className="font-bold text-text-primary">{findNode(currentNode, nodes)?.value}</span></div>
+                  <div><span className="text-text-muted">Depth: </span><span className="font-mono text-text-primary">{findNode(currentNode, nodes)?.depth}</span></div>
+                  <div><span className="text-text-muted">BF: </span><span className="font-mono text-text-primary">{findNode(currentNode, nodes)?.balanceFactor ?? "—"}</span></div>
+                  <div><span className="text-text-muted">Height: </span><span className="font-mono text-text-primary">{findNode(currentNode, nodes)?.height ?? "—"}</span></div>
                 </div>
               </div>
             )}
@@ -605,7 +684,7 @@ const TreeLab = ({
                 </div>
                 <p className="text-sm text-text-secondary mt-1">{frames[stepIndex]?.description}</p>
                 {frames[stepIndex]?.path && frames[stepIndex].path!.length > 0 && (
-                  <p className="text-xs text-text-muted mt-1">Path: {frames[stepIndex].path!.map(p => findNode(p)?.value).join(" → ")}</p>
+                  <p className="text-xs text-text-muted mt-1">Path: {frames[stepIndex].path!.map(p => findNode(p, nodes)?.value).join(" → ")}</p>
                 )}
               </div>
             )}

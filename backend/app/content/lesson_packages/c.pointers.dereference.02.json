@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.pointers.dereference.02",
+  "content_version": 1,
+  "skill_id": "c.pointers",
+  "title": "Pointer Dereferencing",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand that dereferencing reads the value at an address",
+      "parameters": {
+        "array_size": 5,
+        "element_size": 4,
+        "base_address": 1000,
+        "initial_values": [10, 20, 30, 40, 50]
+      },
+      "allowed_actions": ["declare_pointer", "assign_pointer", "dereference_read", "print_value"],
+      "assessment_ref": null,
+      "hints": ["*ptr reads the value stored at ptr's address"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Identify NULL pointer dereference errors",
+      "parameters": {
+        "array_size": 5,
+        "element_size": 4,
+        "base_address": 1000,
+        "initial_values": [10, 20, 30, 40, 50]
+      },
+      "allowed_actions": ["declare_pointer", "dereference_read"],
+      "assessment_ref": null,
+      "hints": ["Dereferencing a NULL pointer causes undefined behavior"],
+      "misconception_ids": ["c.pointers.null_dereference"],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write code that safely dereferences pointers",
+      "parameters": {},
+      "allowed_actions": ["run_tests", "submit"],
+      "assessment_ref": "c.pointers.dereference.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": ["c.pointers"]
+}

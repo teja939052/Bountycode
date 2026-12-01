@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.profit_loss.02",
+  "content_version": 1,
+  "skill_id": "aptitude.profit_loss",
+  "title": "Profit and Loss",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand profit as selling price minus cost price",
+      "parameters": {
+        "problem_type": "profit_loss",
+        "base_value": 1000,
+        "percentage": 20
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict profit/loss from percentage",
+      "parameters": {
+        "problem_type": "profit_loss",
+        "base_value": 500,
+        "percentage": 30
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Calculate profit or loss",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.profit_loss.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": [
+    "aptitude.percentage_fundamentals"
+  ]
+}

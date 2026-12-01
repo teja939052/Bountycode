@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.trees.traversal.inorder.02",
+  "content_version": 1,
+  "skill_id": "dsa.trees",
+  "title": "Tree Inorder Traversal",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "tree_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand inorder traversal visits left, root, right",
+      "parameters": {
+        "tree_type": "bst",
+        "operation": "traverse",
+        "traversal_type": "inorder",
+        "initial_values": [
+          50,
+          30,
+          70,
+          20,
+          40,
+          60,
+          80
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "tree_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the inorder traversal sequence",
+      "parameters": {
+        "tree_type": "bst",
+        "operation": "traverse",
+        "traversal_type": "inorder",
+        "initial_values": [
+          50,
+          30,
+          70,
+          20,
+          40
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement inorder traversal",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.trees.traversal.inorder.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": [
+    "dsa.trees"
+  ]
+}

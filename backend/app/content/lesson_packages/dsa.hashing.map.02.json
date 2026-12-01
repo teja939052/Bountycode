@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.hashing.map.02",
+  "content_version": 1,
+  "skill_id": "dsa.hashing",
+  "title": "Hash Table \u2014 Chaining",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "hash_table_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand how hash functions map keys to buckets",
+      "parameters": {
+        "capacity": 10,
+        "load_factor": 0.75,
+        "collision_strategy": "chaining"
+      },
+      "allowed_actions": [
+        "put",
+        "get",
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "hash_table_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict which bucket a key maps to",
+      "parameters": {
+        "capacity": 10,
+        "load_factor": 0.75,
+        "collision_strategy": "chaining"
+      },
+      "allowed_actions": [
+        "put",
+        "get",
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement hash table put and get",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.hashing.map.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": [
+    "coding.arrays"
+  ]
+}

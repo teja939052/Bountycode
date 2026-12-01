@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.sorting.bubble.02",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Bubble Sort — Comparisons and Swaps",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "sorting_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Observe how bubble sort bubbles largest elements to the end",
+      "parameters": {
+        "algorithm": "bubble_sort",
+        "array": [38, 27, 43, 3, 9]
+      },
+      "allowed_actions": ["step_forward", "step_backward"],
+      "assessment_ref": null,
+      "hints": ["Each pass moves the largest unsorted element to its final position"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "sorting_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict which elements will be compared next",
+      "parameters": {
+        "algorithm": "bubble_sort",
+        "array": [5, 3, 8, 1, 2]
+      },
+      "allowed_actions": ["step_forward", "step_backward"],
+      "assessment_ref": null,
+      "hints": ["Bubble sort compares adjacent elements"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "compare",
+      "intent": "compare",
+      "widget_id": "sorting_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare bubble sort vs selection sort operation counts",
+      "parameters": {
+        "algorithm": "bubble_sort",
+        "array": [5, 3, 8, 1, 2]
+      },
+      "allowed_actions": ["step_forward", "step_backward", "change_algorithm"],
+      "assessment_ref": null,
+      "hints": ["Count comparisons for both algorithms on the same input"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement bubble sort",
+      "parameters": {},
+      "allowed_actions": ["run_tests", "submit"],
+      "assessment_ref": "dsa.sorting.bubble.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": ["dsa.arrays", "coding.loops.for"]
+}

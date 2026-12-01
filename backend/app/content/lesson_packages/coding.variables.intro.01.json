@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "coding.variables.intro.01",
+  "content_version": 1,
+  "skill_id": "coding.variables",
+  "title": "Variables and Assignment",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand that variables store values",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "x", "expression": {"kind": "literal", "value": 10}},
+          {"op": "print", "expression": {"kind": "variable", "name": "x"}}
+        ]
+      },
+      "allowed_actions": ["step_forward", "step_backward"],
+      "assessment_ref": null,
+      "hints": ["Variables hold values that can be retrieved later"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the output of variable assignments",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "a", "expression": {"kind": "literal", "value": 5}},
+          {"op": "assign", "variable": "b", "expression": {"kind": "literal", "value": 3}},
+          {"op": "print", "expression": {"kind": "variable", "name": "a"}},
+          {"op": "print", "expression": {"kind": "variable", "name": "b"}}
+        ]
+      },
+      "allowed_actions": ["step_forward", "step_backward"],
+      "assessment_ref": null,
+      "hints": ["Print shows the current value of the variable"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Declare and use variables independently",
+      "parameters": {},
+      "allowed_actions": ["run_tests", "submit"],
+      "assessment_ref": "coding.variables.intro.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

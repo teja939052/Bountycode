@@ -101,6 +101,17 @@ WIDGET_TYPES = (
     "git_lab",              # commits, branching, merging
     "language_lab",         # grammar, sentence construction, verbal
     "interview_lab",        # technical reasoning, behavioral scenarios
+    # New laboratory widgets
+    "math_slider",          # percentage, ratio, interest, profit/loss, average
+    "dp_lab",               # dynamic programming tabulation
+    "graph_lab",            # BFS, DFS, Dijkstra, topological sort, MST
+    "tree_lab",             # BST, heap - insert, delete, search, traverse
+    "linked_list_lab",      # linked list - insert, delete, reverse, search
+    "hash_table_lab",       # hash table - chaining, probing, resizing
+    "stack_queue_lab",      # stack, queue, deque - LIFO/FIFO
+    "binary_search",        # binary search - interval visualization
+    "sql_lab",              # SQL - SELECT, WHERE, JOIN, GROUP BY
+    "recursion_lab",        # recursion - call stack visualization
 )
 
 

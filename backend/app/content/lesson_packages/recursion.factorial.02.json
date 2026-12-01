@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "lesson_id": "recursion.factorial.02",
+  "content_version": 1,
+  "skill_id": "coding.recursion",
+  "title": "Recursion — Factorial",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "recursion_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand that recursion calls itself with smaller input",
+      "parameters": {
+        "function_type": "factorial",
+        "input_value": 4,
+        "max_depth": 10
+      },
+      "allowed_actions": ["step_forward", "step_backward"],
+      "assessment_ref": null,
+      "hints": ["Each frame waits for the recursive call to return"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "recursion_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the base case return value",
+      "parameters": {
+        "function_type": "factorial",
+        "input_value": 3,
+        "max_depth": 10
+      },
+      "allowed_actions": ["step_forward", "step_backward"],
+      "assessment_ref": null,
+      "hints": ["factorial(0) = 1 — the base case stops recursion"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement recursive factorial",
+      "parameters": {},
+      "allowed_actions": ["run_tests", "submit"],
+      "assessment_ref": "recursion.factorial.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": ["coding.functions"]
+}

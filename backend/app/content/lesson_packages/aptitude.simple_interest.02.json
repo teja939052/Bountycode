@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.simple_interest.02",
+  "content_version": 1,
+  "skill_id": "aptitude.simple_interest",
+  "title": "Simple Interest",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand simple interest as principal \u00d7 rate \u00d7 time",
+      "parameters": {
+        "problem_type": "interest",
+        "base_value": 1000,
+        "percentage": 5
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict interest for different time periods",
+      "parameters": {
+        "problem_type": "interest",
+        "base_value": 1000,
+        "percentage": 5
+      },
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Calculate simple interest",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.simple_interest.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

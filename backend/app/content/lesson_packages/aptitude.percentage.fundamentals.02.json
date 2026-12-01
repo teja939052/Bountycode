@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.percentage.fundamentals.02",
+  "content_version": 1,
+  "skill_id": "aptitude.percentage_fundamentals",
+  "title": "Percentage Change",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand that percentage change scales a base value",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 1000,
+        "percentage": 20
+      },
+      "allowed_actions": ["apply", "reset", "undo"],
+      "assessment_ref": null,
+      "hints": ["20% decrease means new value = 80% of original"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the result of successive percentage changes",
+      "parameters": {
+        "problem_type": "percentage",
+        "base_value": 1000,
+        "percentage": 20
+      },
+      "allowed_actions": ["apply", "reset", "undo"],
+      "assessment_ref": null,
+      "hints": ["A 20% decrease followed by a 20% increase does not return to original"],
+      "misconception_ids": ["aptitude.percentage.successive_change"],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Calculate percentage change independently",
+      "parameters": {},
+      "allowed_actions": ["submit"],
+      "assessment_ref": "aptitude.percentage.fundamentals.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

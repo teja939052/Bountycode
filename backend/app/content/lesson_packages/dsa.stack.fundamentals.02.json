@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.stack.fundamentals.02",
+  "content_version": 1,
+  "skill_id": "dsa.stack",
+  "title": "Stack — LIFO Operations",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "stack_queue_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand that stacks are LIFO — last in, first out",
+      "parameters": {
+        "structure": "stack",
+        "max_size": 10,
+        "initial_values": [10, 20, 30]
+      },
+      "allowed_actions": ["push", "pop", "peek"],
+      "assessment_ref": null,
+      "hints": ["Push adds to top, pop removes from top"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "stack_queue_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the result of pop operations",
+      "parameters": {
+        "structure": "stack",
+        "max_size": 10,
+        "initial_values": [5, 8, 12, 20]
+      },
+      "allowed_actions": ["push", "pop", "peek"],
+      "assessment_ref": null,
+      "hints": ["The last pushed element is the first popped"],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assess",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement stack operations",
+      "parameters": {},
+      "allowed_actions": ["run_tests", "submit"],
+      "assessment_ref": "dsa.stack.fundamentals.02.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": ["coding.arrays"]
+}
