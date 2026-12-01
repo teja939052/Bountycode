@@ -1,440 +1,413 @@
-import React, { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, Play, Terminal, RefreshCw } from "lucide-react";
+import { useState, useCallback, useMemo } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
-import api from "@/services/api";
+import {
+  MemoryCell,
+  PointerArrow,
+  VariableBox,
+  OperationCounter,
+} from "@/components/visual-primitives";
 
-/**
- * CMemoryLab - C Memory & Pointer Visualization Laboratory
- *
- * Students manipulate a pointer over memory cells, dereference values,
- * and observe the distinction between pointer address and referenced value.
- * Teaches: addresses, dereferencing, pointer arithmetic, p++ vs (*p)++,
- * NULL pointers, bounds checking.
- *
- * Connects to backend: c_memory_v1 simulation engine
- */
-
-interface CMemoryLabProps {
+export interface MemoryPointerLabProps {
   skillId?: string;
-  sessionId?: string;
-  sessionStudentId?: string;
+  sessionId?: string | null;
+  sessionStudentId?: string | null;
+  parameters?: Record<string, unknown>;
   onAction?: (action: string, payload: Record<string, unknown>) => void;
+  className?: string;
 }
 
-const DEFAULT_ARRAY = [10, 20, 30, 40, 50];
-const BASE_ADDRESS = 1000;
-const ELEMENT_SIZE = 4;
+const DEFAULT_ARRAY_SIZE = 5;
+const DEFAULT_ELEMENT_SIZE = 4;
+const DEFAULT_BASE_ADDRESS = 1000;
 
-export function CMemoryLab({
-  skillId = "coding.variables",
+const CMemoryLab = ({
+  skillId,
   sessionId,
   sessionStudentId,
+  parameters,
   onAction,
-}: CMemoryLabProps) {
-  const [memory, setMemory] = useState<{ address: number; value: number }[]>(
-    DEFAULT_ARRAY.map((v, i) => ({
-      address: BASE_ADDRESS + i * ELEMENT_SIZE,
-      value: v,
-    }))
-  );
-  const [pointers, setPointers] = useState<{
-    p: { address: number | null; value: number | null };
-    q: { address: number | null; value: number | null };
-  }>({
-    p: { address: BASE_ADDRESS, value: DEFAULT_ARRAY[0] },
-    q: { address: null, value: null },
-  });
+  className,
+}: MemoryPointerLabProps) => {
+  const arraySize = Number(parameters?.array_size) || DEFAULT_ARRAY_SIZE;
+  const elementSize = Number(parameters?.element_size) || DEFAULT_ELEMENT_SIZE;
+  const baseAddress = Number(parameters?.base_address) || DEFAULT_BASE_ADDRESS;
+  const initialValues = Array.isArray(parameters?.initial_values)
+    ? (parameters.initial_values as number[]).slice(0, arraySize)
+    : Array.from({ length: arraySize }, (_, i) => i * 10);
+
+  const [memory, setMemory] = useState<Record<number, number>>({});
+  const [variables, setVariables] = useState<Record<string, number | null>>({});
+  const [pointerVars, setPointerVars] = useState<Set<string>>(new Set());
   const [output, setOutput] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [completed, setCompleted] = useState(false);
-  const [localSessionId, setLocalSessionId] = useState<string | null>(null);
-  const [localSessionStudentId, setLocalSessionStudentId] = useState<string | null>(null);
+  const [history, setHistory] = useState<Array<{
+    memory: Record<number, number>;
+    variables: Record<string, number | null>;
+    pointerVars: Set<string>;
+    output: string[];
+  }>>([]);
 
-  const effectiveSessionId = sessionId || localSessionId;
-  const effectiveStudentId = sessionStudentId || localSessionStudentId;
+  const isScored = parameters?.scored === true;
+  const sessionError = isScored && (!sessionId || !sessionStudentId)
+    ? "This scored activity requires an authorized server session. Please refresh the lesson."
+    : null;
 
-  useEffect(() => {
-    const init = async () => {
-      try {
-        if (effectiveSessionId && effectiveStudentId) return; // Use parent session
-        const started = await api.lessonRuntime.startSession(skillId);
-        setLocalSessionId(started.session_id);
-        setLocalSessionStudentId(started.student_id);
-      } catch {
-        // Local fallback works fine
-      }
-    };
-    init();
-  }, [skillId, effectiveSessionId, effectiveStudentId]);
-
-  const addressToIndex = (addr: number) => (addr - BASE_ADDRESS) / ELEMENT_SIZE;
-  const indexToAddress = (idx: number) => BASE_ADDRESS + idx * ELEMENT_SIZE;
-
-  const handleAction = useCallback(
-    async (action: string, payload: Record<string, unknown> = {}) => {
-      setError(null);
-
-      const sid = effectiveSessionId;
-      const sStudentId = effectiveStudentId;
-
-      if (sid && sStudentId) {
-        try {
-          await api.lessonRuntime.submitInteraction(
-            sid,
-            sStudentId,
-            action,
-            { ...payload, submission_id: `cm_${Date.now()}` }
-          );
-
-          const view = await api.lessonRuntime.getSimulationView(
-            sid,
-            sStudentId,
-            `${skillId}_step_0`
-          );
-
-          if (view.view.memory) {
-            setMemory(
-              view.view.memory.map(([addr, val]: [number, number]) => ({
-                address: addr,
-                value: val,
-              }))
-            );
-          }
-          if (view.view.pointers) {
-            setPointers(view.view.pointers as any);
-          }
-          if (view.view.output) {
-            setOutput(view.view.output as string[]);
-          }
-          if (view.view.error) {
-            setError(String(view.view.error));
-          }
-
-          checkCompletion();
-        } catch (err: any) {
-          setError(err?.message || "Action failed");
-        }
-      } else {
-        // Local-only simulation
-        handleLocalAction(action, payload);
-      }
-
-      // Notify parent of submission
-      onAction?.(action, payload);
-    },
-    [sessionId, sessionStudentId, skillId, memory, pointers, onAction]
-  );
-
-  const handleLocalAction = useCallback(
-    (action: string, payload: Record<string, unknown>) => {
-      setError(null);
-      const newMemory = memory.map((m) => ({ ...m }));
-      const newPointers = { ...pointers };
-
-      if (action === "pointer_increment") {
-        const name = payload.name as string;
-        const ptr = newPointers[name as keyof typeof newPointers];
-        if (ptr && ptr.address !== null) {
-          const newAddr = ptr.address + ELEMENT_SIZE;
-          if (newAddr >= BASE_ADDRESS + DEFAULT_ARRAY.length * ELEMENT_SIZE) {
-            setError("Pointer incremented past array bounds");
-          } else {
-            ptr.address = newAddr;
-            ptr.value = newMemory.find((m) => m.address === newAddr)?.value;
-          }
-        }
-      } else if (action === "pointer_decrement") {
-        const name = payload.name as string;
-        const ptr = newPointers[name as keyof typeof newPointers];
-        if (ptr && ptr.address !== null) {
-          const newAddr = ptr.address - ELEMENT_SIZE;
-          if (newAddr < BASE_ADDRESS) {
-            setError("Pointer decremented before array start");
-          } else {
-            ptr.address = newAddr;
-            ptr.value = newMemory.find((m) => m.address === newAddr)?.value;
-          }
-        }
-      } else if (action === "dereference_write") {
-        const name = payload.name as string;
-        const val = payload.value as number;
-        const ptr = newPointers[name as keyof typeof newPointers];
-        if (ptr && ptr.address !== null) {
-          const cell = newMemory.find((m) => m.address === ptr.address);
-          if (cell) {
-            cell.value = val;
-            ptr.value = val;
-          }
-        }
-      } else if (action === "assign_pointer") {
-        const name = payload.name as string;
-        const addr = payload.address as number;
-        const ptr = newPointers[name as keyof typeof newPointers];
-        if (ptr) {
-          ptr.address = addr;
-          const cell = newMemory.find((m) => m.address === addr);
-          ptr.value = cell ? cell.value : null;
-        }
-      }
-
-      setMemory(newMemory);
-      setPointers(newPointers);
-      checkCompletion();
-    },
-    [memory, pointers]
-  );
-
-  const checkCompletion = () => {
-    if (!sessionId) {
-      const targetCell = memory.find((c) => c.address === indexToAddress(2));
-      const ptr = pointers.p;
-      if (
-        targetCell?.value === 35 &&
-        ptr?.address === BASE_ADDRESS
-      ) {
-        setCompleted(true);
-        onAction?.("complete", {});
-      }
+  // Initialize memory
+  useMemo(() => {
+    const mem: Record<number, number> = {};
+    for (let i = 0; i < arraySize; i++) {
+      const addr = baseAddress + i * elementSize;
+      mem[addr] = initialValues[i] ?? 0;
     }
-  };
+    setMemory(mem);
+  }, [arraySize, elementSize, baseAddress, initialValues.join(",")]);
 
-  const reset = () => {
-    setMemory(
-      DEFAULT_ARRAY.map((v, i) => ({
-        address: BASE_ADDRESS + i * ELEMENT_SIZE,
-        value: v,
-      }))
-    );
-    setPointers({
-      p: { address: BASE_ADDRESS, value: DEFAULT_ARRAY[0] },
-      q: { address: null, value: null },
+  const validateAddress = useCallback((addr: number) => {
+    if (addr < baseAddress || addr >= baseAddress + arraySize * elementSize) {
+      return `Address ${addr} is outside array bounds [${baseAddress}, ${baseAddress + arraySize * elementSize})`;
+    }
+    if ((addr - baseAddress) % elementSize !== 0) {
+      return `Address ${addr} is not aligned to element size ${elementSize}`;
+    }
+    return null;
+  }, [baseAddress, arraySize, elementSize]);
+
+  const declarePointer = useCallback((name: string) => {
+    if (!name) return;
+    setPointerVars((prev) => {
+      const next = new Set(prev);
+      next.add(name);
+      return next;
     });
+    setVariables((prev) => ({ ...prev, [name]: null }));
+    setHistory((prev) => [...prev, { memory, variables: { ...variables, [name]: null }, pointerVars: new Set(prev.pointerVars).add(name), output }]);
+    onAction?.("declare_pointer", { name });
+  }, [memory, variables, output, onAction]);
+
+  const assignPointer = useCallback((name: string, address: number) => {
+    const err = validateAddress(address);
+    if (err) {
+      setError(err);
+      return;
+    }
+    if (!pointerVars.has(name)) {
+      setError(`Variable '${name}' is not declared as a pointer`);
+      return;
+    }
+    setVariables((prev) => ({ ...prev, [name]: address }));
+    setHistory((prev) => [...prev, { memory, variables: { ...variables, [name]: address }, pointerVars, output }]);
+    onAction?.("assign_pointer", { name, address });
+  }, [pointerVars, memory, variables, output, validateAddress, onAction]);
+
+  const dereferenceRead = useCallback((name: string, targetVar: string) => {
+    if (!pointerVars.has(name)) {
+      setError(`Variable '${name}' is not a pointer`);
+      return;
+    }
+    const addr = variables[name];
+    if (addr === null || addr === undefined) {
+      setError(`Pointer '${name}' is uninitialized (NULL)`);
+      return;
+    }
+    if (!memory.hasOwnProperty(addr)) {
+      setError(`Pointer '${name}' points to invalid address ${addr}`);
+      return;
+    }
+    setVariables((prev) => ({ ...prev, [targetVar]: memory[addr] }));
+    setHistory((prev) => [...prev, { memory, variables: { ...variables, [targetVar]: memory[addr] }, pointerVars, output }]);
+    onAction?.("dereference_read", { name, targetVar, value: memory[addr] });
+  }, [pointerVars, memory, variables, output, onAction]);
+
+  const dereferenceWrite = useCallback((name: string, value: number) => {
+    if (!pointerVars.has(name)) {
+      setError(`Variable '${name}' is not a pointer`);
+      return;
+    }
+    const addr = variables[name];
+    if (addr === null || addr === undefined) {
+      setError(`Pointer '${name}' is uninitialized (NULL)`);
+      return;
+    }
+    if (!memory.hasOwnProperty(addr)) {
+      setError(`Pointer '${name}' points to invalid address ${addr}`);
+      return;
+    }
+    setMemory((prev) => ({ ...prev, [addr]: value }));
+    setHistory((prev) => [...prev, { memory: { ...memory, [addr]: value }, variables, pointerVars, output }]);
+    onAction?.("dereference_write", { name, address: addr, value });
+  }, [pointerVars, memory, variables, output, onAction]);
+
+  const pointerIncrement = useCallback((name: string) => {
+    if (!pointerVars.has(name)) {
+      setError(`Variable '${name}' is not a pointer`);
+      return;
+    }
+    const addr = variables[name];
+    if (addr === null || addr === undefined) {
+      setError(`Pointer '${name}' is uninitialized (NULL)`);
+      return;
+    }
+    const newAddr = addr + elementSize;
+    const err = validateAddress(newAddr);
+    if (err) {
+      setError(err);
+      return;
+    }
+    setVariables((prev) => ({ ...prev, [name]: newAddr }));
+    setHistory((prev) => [...prev, { memory, variables: { ...variables, [name]: newAddr }, pointerVars, output }]);
+    onAction?.("pointer_increment", { name, oldAddress: addr, newAddress: newAddr });
+  }, [pointerVars, variables, memory, output, elementSize, validateAddress, onAction]);
+
+  const pointerDecrement = useCallback((name: string) => {
+    if (!pointerVars.has(name)) {
+      setError(`Variable '${name}' is not a pointer`);
+      return;
+    }
+    const addr = variables[name];
+    if (addr === null || addr === undefined) {
+      setError(`Pointer '${name}' is uninitialized (NULL)`);
+      return;
+    }
+    const newAddr = addr - elementSize;
+    if (newAddr < baseAddress) {
+      setError(`Pointer '${name}' decremented before array start`);
+      return;
+    }
+    setVariables((prev) => ({ ...prev, [name]: newAddr }));
+    setHistory((prev) => [...prev, { memory, variables: { ...variables, [name]: newAddr }, pointerVars, output }]);
+    onAction?.("pointer_decrement", { name, oldAddress: addr, newAddress: newAddr });
+  }, [pointerVars, variables, memory, output, baseAddress, validateAddress, onAction]);
+
+  const printValue = useCallback((name: string) => {
+    if (!variables.hasOwnProperty(name)) {
+      setError(`Variable '${name}' not declared`);
+      return;
+    }
+    const val = variables[name];
+    setOutput((prev) => [...prev, `${name} = ${val}`]);
+    onAction?.("print_value", { name, value: val });
+  }, [variables, output, onAction]);
+
+  const printAddress = useCallback((name: string) => {
+    if (!pointerVars.has(name)) {
+      setError(`Variable '${name}' is not a pointer`);
+      return;
+    }
+    const addr = variables[name];
+    setOutput((prev) => [...prev, `${name} = ${addr} (0x${addr?.toString(16) || "NULL"})`]);
+    onAction?.("print_address", { name, address: addr });
+  }, [pointerVars, variables, output, onAction]);
+
+  const reset = useCallback(() => {
+    const mem: Record<number, number> = {};
+    for (let i = 0; i < arraySize; i++) {
+      const addr = baseAddress + i * elementSize;
+      mem[addr] = initialValues[i] ?? 0;
+    }
+    setMemory(mem);
+    setVariables({});
+    setPointerVars(new Set());
     setOutput([]);
     setError(null);
-    setCompleted(false);
-  };
+    setHistory([]);
+    onAction?.("reset", {});
+  }, [arraySize, elementSize, baseAddress, initialValues, onAction]);
 
-  const isComplete = completed || (() => {
-    const targetCell = memory.find((c) => c.address === indexToAddress(2));
-    return targetCell?.value === 35 && pointers.p?.address === BASE_ADDRESS;
-  })();
+  const sortedMemory = useMemo(() => {
+    return Object.entries(memory).sort(([a], [b]) => Number(a) - Number(b));
+  }, [memory]);
 
-  const getCellColor = (addr: number) => {
-    const targetAddr = indexToAddress(2);
-    if (addr === targetAddr) return "bg-amber-50 border-amber-400 text-amber-700";
-    const ptrAt = [pointers.p, pointers.q].some((p) => p.address === addr);
-    if (ptrAt) return "bg-blue-50 border-blue-300 text-blue-700";
-    return "bg-white border-slate-200 text-text-primary";
-  };
+  const pointerStates = useMemo(() => {
+    const result: Record<string, { address: number | null; value: number | null; isNull: boolean }> = {};
+    for (const name of pointerVars) {
+      const addr = variables[name];
+      result[name] = {
+        address: addr ?? null,
+        value: addr !== null && addr !== undefined && memory.hasOwnProperty(addr) ? memory[addr] : null,
+        isNull: addr === null || addr === undefined,
+      };
+    }
+    return result;
+  }, [pointerVars, variables, memory]);
 
   return (
-    <Card tone="coding" interactive={false} className="max-w-3xl mx-auto">
+    <Card tone="coding" interactive className={["max-w-4xl mx-auto", className].filter(Boolean).join(" ")}>
       <div className="px-6 py-4 border-b border-border bg-surface-elevated">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-text-primary text-sm">Memory Laboratory</h3>
+            <h3 className="font-bold text-text-primary text-sm">C Memory & Pointers Laboratory</h3>
             <p className="text-xs text-text-muted">
-              Manipulate pointer <span className="font-mono text-primary">p</span> over memory addresses
+              Manipulate memory addresses, pointers, and dereferencing — visualize the C memory model
             </p>
           </div>
-          {completed && (
-            <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
-              <CheckCircle size={12} /> Complete
-            </span>
-          )}
+          <span className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded">
+            Array: {arraySize} elements × {elementSize} bytes @ 0x{baseAddress.toString(16)}
+          </span>
         </div>
       </div>
+
+      {sessionError && (
+        <div className="m-4 p-3 rounded-lg border border-rose-400/30 bg-rose-500/5 text-xs text-rose-600">
+          {sessionError}
+        </div>
+      )}
 
       <div className="p-6">
-        {/* Challenge */}
-        <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <div className="flex items-start gap-3">
-            <span className="text-amber-600">🎯</span>
-            <div className="flex-1">
-              <h4 className="font-bold text-text-primary text-sm mb-1">Pointer Challenge</h4>
-              <p className="text-xs text-text-muted">
-                Change element at index{" "}
-                <span className="font-mono">[2]</span> (address{" "}
-                <span className="font-mono">1008</span>) to{" "}
-                <span className="font-mono">35</span>, then return pointer to address{" "}
-                <span className="font-mono">1000</span>.
-              </p>
-              <p className="text-xs text-text-muted mt-1">
-                Constraints: do not change any other element. Pointer must end at original address.
-              </p>
+        <div className="flex flex-col lg:flex-row gap-6">
+          <div className="flex-1 min-w-0 space-y-4">
+            {/* Memory visualization */}
+            <div>
+              <h4 className="font-bold text-text-primary text-sm mb-2">Memory (address → value)</h4>
+              <div className="flex flex-wrap gap-2">
+                {sortedMemory.map(([addrStr, value]) => {
+                  const addr = Number(addrStr);
+                  const isBase = addr === baseAddress;
+                  const index = (addr - baseAddress) / elementSize;
+                  return (
+                    <MemoryCell
+                      key={addr}
+                      address={isBase ? `0x${addr.toString(16)} [0]` : `0x${addr.toString(16)} [${index}]`}
+                      value={value}
+                      highlighted={isBase}
+                      completed={false}
+                      size="sm"
+                    />
+                  );
+                })}
+              </div>
             </div>
-          </div>
-          {isComplete && (
-            <div className="mt-3 p-3 rounded-lg bg-emerald-50/10 border border-emerald-500/20">
-              <CheckCircle size={16} className="text-emerald-600 mr-2" />
-              <span className="text-sm font-bold text-emerald-600">
-                Challenge complete!
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
 
-      {/* Memory visualization */}
-      <div className="mb-6">
-        <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-          Memory Cells
-        </p>
-        <div className="flex items-center justify-center gap-2 min-h-[120px]">
-          {memory.map((cell) => {
-            const isTarget = cell.address === indexToAddress(2);
-            const ptrAt = [pointers.p, pointers.q].some((p) => p.address === cell.address);
-            return (
-              <div
-                key={cell.address}
-                className={`flex flex-col items-center gap-1 cursor-pointer transition-all duration-200 ${
-                  isTarget
-                    ? "bg-amber-500/25 border-amber-400 text-amber-700"
-                    : ptrAt
-                    ? "bg-blue-50 border-blue-300 text-blue-700"
-                    : "bg-white border border-slate-200"
-                }`}
-                onClick={() => handlePointerAction("dereference_write", { name: "p", value: 35 })}
-              >
-                <div
-                  className={`w-14 h-14 rounded-lg border flex items-center justify-center font-mono font-bold text-xs transition-all duration-200 ${
-                    isTarget ? "bg-amber-500/25 border-amber-400" : ""
-                  }`}
-                  style={{ height: "64px", width: "64px" }}
-                >
-                  {cell.value}
-                </div>
-                <span className="text-[10px] text-text-muted font-mono">
-                  [{addressToIndex(cell.address)}]
-                </span>
-                <span className="text-[10px] text-text-muted font-mono">
-                  0x{cell.address.toString(16).toUpperCase()}
-                </span>
+            {/* Pointer variables */}
+            <div>
+              <h4 className="font-bold text-text-primary text-sm mb-2">Pointer Variables</h4>
+              <div className="flex flex-wrap gap-2">
+                {pointerVars.size === 0 ? (
+                  <span className="text-text-muted text-sm">No pointers declared</span>
+                ) : (
+                  Array.from(pointerVars).map((name) => {
+                    const state = pointerStates[name];
+                    return (
+                      <div key={name} className="flex flex-col gap-1 p-3 rounded-lg border border-border bg-white min-w-[200px]">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono font-bold text-text-primary">{name}</span>
+                          <span className="text-[10px] text-text-muted px-2 py-0.5 rounded bg-primary/10 text-primary">
+                            pointer
+                          </span>
+                        </div>
+                        <VariableBox name="address" value={state.isNull ? "NULL" : `0x${state.address!.toString(16)}`} />
+                        {state.value !== null && (
+                          <VariableBox name="*value" value={state.value} highlighted />
+                        )}
+                      </div>
+                    );
+                  })
+                )}
               </div>
-            );
-          })}
-        </div>
-      </div>
+            </div>
 
-      {/* Pointer state */}
-      <div className="mb-6">
-        <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-          Pointer State
-        </p>
-        <div className="flex items-center gap-4">
-          <div className="rounded-xl border p-4 bg-surface">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] text-text-muted">Pointer p</span>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] text-text-muted">Address:</span>{" "}
-                <span className="font-mono font-bold text-text-primary">
-                  {pointers.p?.address ?? "NULL"}
-                </span>
+            {/* Scalar variables */}
+            <div>
+              <h4 className="font-bold text-text-primary text-sm mb-2">Scalar Variables</h4>
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(variables)
+                  .filter(([name]) => !pointerVars.has(name))
+                  .map(([name, value]) => (
+                    <VariableBox key={name} name={name} value={value ?? "—"} />
+                  ))}
+                {Object.keys(variables).filter((n) => !pointerVars.has(n)).length === 0 && (
+                  <span className="text-text-muted text-sm">No scalar variables</span>
+                )}
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] text-text-muted">*p:</span>{" "}
-                <span className="font-mono font-bold text-text-primary">
-                  {pointers.p?.value ?? "—"}
-                </span>
-              </div>
-              {pointers.p?.address === null && (
-                <span className="text-[10px] text-rose-600 font-mono">NULL pointer</span>
-              )}
             </div>
-            <div className="rounded-xl border p-4 bg-surface">
-              <p className="text-xs font-bold text-text-muted mb-1">Pointer q</p>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] text-text-muted">Address:</span>{" "}
-                <span className="font-mono font-bold text-text-primary">
-                  {pointers.q?.address ?? "NULL"}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] text-text-muted">*q:</span>{" "}
-                <span className="font-mono font-bold text-text-primary">
-                  {pointers.q?.value ?? "—"}
-                </span>
-              </div>
-              {pointers.q?.address === null && (
-                <span className="text-[10px] text-rose-600 font-mono">NULL pointer</span>
-              )}
+
+            {/* Output */}
+            <div>
+              <h4 className="font-bold text-text-primary text-sm mb-2">Output</h4>
+              <pre className="font-mono text-sm text-text-primary bg-slate-50 p-3 rounded min-h-[60px]">
+                {output.length === 0 ? "(no output)" : output.join("\n")}
+              </pre>
             </div>
+
             {error && (
-              <div className="mt-3 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
+              <div className="rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
                 <span className="text-xs text-rose-600">{error}</span>
               </div>
             )}
+
+            {/* Controls */}
+            <div className="flex flex-wrap gap-2 pt-2">
+              <Button variant="outline" size="sm" onClick={() => declarePointer(prompt("Pointer name:") || "")} disabled={sessionError !== null}>
+                Declare Pointer
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => {
+                const name = prompt("Pointer name:");
+                const addr = prompt("Address (hex or decimal):");
+                if (name && addr) assignPointer(name, parseInt(addr.startsWith("0x") ? addr.slice(2) : addr, addr.startsWith("0x") ? 16 : 10));
+              }} disabled={sessionError !== null || pointerVars.size === 0}>
+                Assign Pointer
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => {
+                const name = prompt("Pointer name:");
+                const target = prompt("Target variable name:");
+                if (name && target) dereferenceRead(name, target);
+              }} disabled={sessionError !== null || pointerVars.size === 0}>
+                Read *ptr
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => {
+                const name = prompt("Pointer name:");
+                const val = prompt("Value:");
+                if (name && val) dereferenceWrite(name, Number(val));
+              }} disabled={sessionError !== null || pointerVars.size === 0}>
+                Write *ptr
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => {
+                const name = prompt("Pointer name:");
+                if (name) pointerIncrement(name);
+              }} disabled={sessionError !== null || pointerVars.size === 0}>
+                ptr++
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => {
+                const name = prompt("Pointer name:");
+                if (name) pointerDecrement(name);
+              }} disabled={sessionError !== null || pointerVars.size === 0}>
+                ptr--
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => {
+                const name = prompt("Variable name:");
+                if (name) printValue(name);
+              }} disabled={sessionError !== null}>
+                Print Value
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => {
+                const name = prompt("Pointer name:");
+                if (name) printAddress(name);
+              }} disabled={sessionError !== null || pointerVars.size === 0}>
+                Print Address
+              </Button>
+              <Button variant="ghost" size="sm" onClick={reset}>
+                Reset
+              </Button>
+            </div>
+          </div>
+
+          <div className="w-full lg:w-72 space-y-3">
+            <OperationCounter label="Memory cells" value={Object.keys(memory).length} tone="neutral" />
+            <OperationCounter label="Pointers" value={pointerVars.size} tone="warn" />
+            <OperationCounter label="Scalars" value={Object.keys(variables).filter(k => !pointerVars.has(k)).length} tone="success" />
+            <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
+              <div className="font-bold text-text-primary mb-2">Memory Layout</div>
+              <div className="font-mono text-text-secondary">
+                Base: 0x{baseAddress.toString(16)}<br />
+                Size: {arraySize} × {elementSize} = {arraySize * elementSize} bytes<br />
+                Range: 0x{baseAddress.toString(16)} – 0x{(baseAddress + arraySize * elementSize - 1).toString(16)}
+              </div>
+            </div>
           </div>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => handlePointerAction("pointer_decrement", { name: "p" })}
-            disabled={!pointers.p || pointers.p.address === BASE_ADDRESS}
-          >
-            p--
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => handlePointerAction("pointer_increment", { name: "p" })}
-            disabled={
-              !pointers.p ||
-              pointers.p.address >= BASE_ADDRESS + (memory.length - 1) * ELEMENT_SIZE
-            }
-          >
-            p++
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() =>
-              handlePointerAction("dereference_write", {
-                name: "p",
-                value: 35,
-              })}
-          disabled={!pointers.p || pointers.p.address === null}
-        >
-          *p = 35
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() =>
-            handlePointerAction("assign_pointer", {
-              name: "p",
-              address: BASE_ADDRESS,
-            })}
-          disabled={!pointers.p}
-        >
-          p = &arr[0]
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => handlePointerAction("print_address", { name: "p" })}
-        >
-          Print p addr
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => handlePointerAction("print_value", { name: "p" })}
-        >
-          Print *p
-        </Button>
       </div>
-
-      <div className="flex justify-end mt-4">
-        <Button variant="ghost" size="sm" onClick={reset}>
-          Reset
-        </Button>
-      </div>
-    </div>
-  </Card>
+    </Card>
   );
-}
+};
+
+export default CMemoryLab;

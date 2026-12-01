@@ -1,270 +1,264 @@
-import React, { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Play,
-  Pause,
-  SkipBack,
-  SkipForward,
-  CheckCircle,
-  XCircle,
-  RotateCw,
-  Lightbulb,
-} from "lucide-react";
+import { useState, useCallback, useMemo } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
-import { VariableBox, ValueBadge } from "./visual-primitives";
-import api from "@/services/api";
+import {
+  VariableBox,
+  StackFrame,
+  OperationCounter,
+} from "@/components/visual-primitives";
 
-/**
- * ExecutionStepperLab - Programming state & execution laboratory
- *
- * Students step through code line by line, watching variable state,
- * call stack, and output change in real time.
- * Connects to backend: programming_state_v1 simulation engine
- */
-
-interface ExecutionStepperLabProps {
+export interface ExecutionStepperLabProps {
   skillId?: string;
-  sessionId?: string;
-  sessionStudentId?: string;
+  sessionId?: string | null;
+  sessionStudentId?: string | null;
+  parameters?: Record<string, unknown>;
   onAction?: (action: string, payload: Record<string, unknown>) => void;
+  className?: string;
 }
 
 const DEFAULT_PROGRAM = [
-  { id: 1, code: "sum = 0", type: "assign" },
-  { id: 2, code: "i = 1", type: "assign" },
-  { id: 3, code: "while i < 4:", type: "conditional" },
-  { id: 4, code: "  sum = sum + i", type: "assign" },
-  { id: 5, code: "  i = i + 1", type: "assign" },
-  { id: 6, code: "print(sum)", type: "output" },
+  { op: "assign", variable: "a", expression: { kind: "literal", value: 5 } },
+  { op: "assign", variable: "b", expression: { kind: "literal", value: 3 } },
+  { op: "assign", variable: "sum", expression: { kind: "binary_op", left: { kind: "variable", name: "a" }, right: { kind: "variable", name: "b" }, operator: "+" } },
+  { op: "print", expression: { kind: "variable", name: "sum" } },
 ];
 
-const INITIAL_VARS: Record<string, any> = {};
-const INITIAL_OUTPUT: string[] = [];
+const MAX_STEPS = 50;
 
-export function ExecutionStepperLab({
-  skillId = "coding.variables",
+const ExecutionStepperLab = ({
+  skillId,
   sessionId,
   sessionStudentId,
+  parameters,
   onAction,
-}: ExecutionStepperLabProps) {
-  const [currentLine, setCurrentLine] = useState(0);
-  const [variables, setVariables] = useState<Record<string, any>>({});
+  className,
+}: ExecutionStepperLabProps) => {
+  const initialProgram = Array.isArray(parameters?.program)
+    ? (parameters.program as any[]).slice()
+    : DEFAULT_PROGRAM;
+
+  const [program, setProgram] = useState<any[]>(initialProgram);
+  const [variables, setVariables] = useState<Record<string, number>>({});
   const [output, setOutput] = useState<string[]>([]);
-  const [callStack, setCallStack] = useState<Array<{ func: string; line: number }>>([]);
+  const [currentLine, setCurrentLine] = useState(0);
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [localSessionId, setLocalSessionId] = useState<string | null>(null);
-  const [localSessionStudentId, setLocalSessionStudentId] = useState<string | null>(null);
+  const [history, setHistory] = useState<Array<{ line: number; variables: Record<string, number>; output: string[] }>>([]);
 
-  const effectiveSessionId = sessionId || localSessionId;
-  const effectiveStudentId = sessionStudentId || localSessionStudentId;
+  const isScored = parameters?.scored === true;
+  const sessionError = isScored && (!sessionId || !sessionStudentId)
+    ? "This scored activity requires an authorized server session. Please refresh the lesson."
+    : null;
 
-  useEffect(() => {
-    const init = async () => {
-      try {
-        if (effectiveSessionId && effectiveStudentId) return; // Already have session from parent
-        const started = await api.lessonRuntime.startSession(skillId);
-        setLocalSessionId(started.session_id);
-        setLocalSessionStudentId(started.student_id);
-      } catch {
-        // Local fallback
+  const evalExpr = useCallback((expr: any, vars: Record<string, number>): number => {
+    if (expr.kind === "literal") return expr.value;
+    if (expr.kind === "variable") return vars[expr.name] ?? 0;
+    if (expr.kind === "binary_op") {
+      const left = evalExpr(expr.left, vars);
+      const right = evalExpr(expr.right, vars);
+      switch (expr.operator) {
+        case "+": return left + right;
+        case "-": return left - right;
+        case "*": return left * right;
+        case "/": return right !== 0 ? left / right : Infinity;
+        case "%": return right !== 0 ? left % right : 0;
+        case "==": return left === right ? 1 : 0;
+        case "!=": return left !== right ? 1 : 0;
+        case "<": return left < right ? 1 : 0;
+        case ">": return left > right ? 1 : 0;
+        case "<=": return left <= right ? 1 : 0;
+        case ">=": return left >= right ? 1 : 0;
+        case "and": return left && right ? 1 : 0;
+        case "or": return left || right ? 1 : 0;
+        default: return 0;
       }
-    };
-    init();
-  }, [skillId, effectiveSessionId, effectiveStudentId]);
+    }
+    return 0;
+  }, []);
 
-  const handleStep = useCallback(
-    async () => {
-      if (!effectiveSessionId) {
-        handleLocalStep();
-        return;
-      }
-
-      setError(null);
-      try {
-        const result = await api.lessonRuntime.submitInteraction(
-          effectiveSessionId,
-          effectiveStudentId,
-          "execute_line",
-          { submission_id: `es_${Date.now()}` }
-        );
-
-        const view = await api.lessonRuntime.getSimulationView(
-          effectiveSessionId,
-          effectiveStudentId,
-          `${skillId}_step_0`
-        );
-
-        if (view.view.variables) {
-          setVariables(view.view.variables as Record<string, any>);
-        }
-        if (view.view.output) {
-          setOutput(view.view.output as string[]);
-        }
-        if (view.view.current_line !== undefined) {
-          setCurrentLine(view.view.current_line as number);
-        }
-        if (view.view.completed) {
-          setCompleted(true);
-          onAction?.("complete", {});
-        }
-      } catch (err: any) {
-        setError(err?.message || "Execution failed");
-      }
-    },
-    [effectiveSessionId, effectiveStudentId, skillId, variables, output, currentLine, onAction]
-  );
-
-  const handleLocalStep = useCallback(() => {
-    const nextLine = currentLine + 1;
-    setCurrentLine(nextLine);
-
+  const executeLine = useCallback((lineIdx: number) => {
+    if (lineIdx < 0 || lineIdx >= program.length) return;
+    const line = program[lineIdx];
     const newVars = { ...variables };
     const newOutput = [...output];
 
-    if (nextLine === 1) newVars.sum = 0;
-    if (nextLine === 2) newVars.i = 1;
-    if (nextLine === 5) newVars.sum = newVars.sum + newVars.i;
-    if (nextLine === 6) newVars.i = newVars.i + 1;
-    if (nextLine === 7) newOutput.push(`print: ${newVars.sum}`);
+    try {
+      switch (line.op) {
+        case "assign": {
+          const val = evalExpr(line.expression, newVars);
+          newVars[line.variable] = val;
+          break;
+        }
+        case "print": {
+          const val = evalExpr(line.expression, newVars);
+          newOutput.push(String(val));
+          break;
+        }
+        case "if": {
+          const cond = evalExpr(line.condition, newVars);
+          if (cond) {
+            setCurrentLine(line.then_line ?? lineIdx + 1);
+            return;
+          }
+          break;
+        }
+        case "while": {
+          const cond = evalExpr(line.condition, newVars);
+          if (!cond) {
+            setCurrentLine(line.exit_line ?? lineIdx + 1);
+            return;
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    } catch (e) {
+      setError("Execution error: " + (e as Error).message);
+      return;
+    }
 
+    setHistory((prev) => [...prev, { line: lineIdx, variables: newVars, output: newOutput }]);
     setVariables(newVars);
     setOutput(newOutput);
+    setCurrentLine(lineIdx + 1);
 
-    if (nextLine >= DEFAULT_PROGRAM.length) {
+    if (lineIdx + 1 >= program.length) {
       setCompleted(true);
-      onAction?.("complete", {});
     }
-  }, [currentLine, variables, output]);
+  }, [program, variables, output, evalExpr]);
 
-  const handleReset = useCallback(() => {
-    setCurrentLine(0);
+  const stepForward = useCallback(() => {
+    if (completed || currentLine >= program.length) return;
+    executeLine(currentLine);
+    onAction?.("step_forward", { line: currentLine });
+  }, [completed, currentLine, program.length, executeLine, onAction]);
+
+  const stepBackward = useCallback(() => {
+    if (history.length === 0) return;
+    const last = history[history.length - 1];
+    setVariables(last.variables);
+    setOutput(last.output);
+    setCurrentLine(last.line);
+    setHistory((prev) => prev.slice(0, -1));
+    setCompleted(false);
+    onAction?.("step_backward", { line: last.line });
+  }, [history, onAction]);
+
+  const reset = useCallback(() => {
     setVariables({});
     setOutput([]);
-    setCallStack([]);
+    setCurrentLine(0);
     setCompleted(false);
+    setHistory([]);
     setError(null);
-  }, []);
+    onAction?.("reset", {});
+  }, [onAction]);
 
-  const currentStep = DEFAULT_PROGRAM[currentLine - 1];
-  const hasNextStep = currentLine < DEFAULT_PROGRAM.length;
+  const handleProgramChange = useCallback((value: string) => {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) {
+        setProgram(parsed);
+        reset();
+      }
+    } catch {
+      // Invalid JSON, ignore
+    }
+  }, [reset]);
+
+  const stepsExecuted = history.length;
 
   return (
-    <Card tone="coding" interactive={false} className="max-w-3xl mx-auto">
+    <Card tone="coding" interactive className={["max-w-3xl mx-auto", className].filter(Boolean).join(" ")}>
       <div className="px-6 py-4 border-b border-border bg-surface-elevated">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-text-primary text-sm">Execution Laboratory</h3>
+            <h3 className="font-bold text-text-primary text-sm">Execution Stepper Laboratory</h3>
             <p className="text-xs text-text-muted">
-              Step through code line by line — watch variables and call stack change
+              Step through program execution — observe variable state and control flow
             </p>
           </div>
-          {completed && (
-            <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
-              <CheckCircle size={12} /> Complete
-            </span>
-          )}
+          <span className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded">
+            {completed ? "Completed" : `Line ${currentLine + 1}/${program.length}`}
+          </span>
         </div>
       </div>
 
-      <div className="p-6">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between px-3 py-2 border-b border-slate-200 bg-white overflow-hidden">
-            {DEFAULT_PROGRAM.map((step) => {
-              const isActive = currentLine === step.id;
-              const isExecuted = currentLine > step.id;
-              return (
-                <div
-                  key={step.id}
-                  className={`flex items-center gap-3 px-3 py-2 border-b border-slate-50/50 last:border-0 transition-colors ${
-                    isActive
-                      ? "bg-amber-500/20 border-amber-400"
-                      : isExecuted
-                      ? "bg-emerald-500/10 border-emerald-500/30"
-                      : "hover:bg-slate-50"
-                  }`}
-                >
-                  <span className="w-6 text-[10px] font-mono text-text-muted">
-                    {step.id}
-                  </span>
-                  <span className="flex-1 font-mono text-xs text-text-primary">
-                    {step.code}
-                  </span>
-                  {isActive && (
-                    <span className="text-[10px] font-bold text-amber-600">
-                      ▶
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between px-3 py-2 border-b border-slate-200 bg-white">
-              <span className="text-xs font-bold text-text-muted uppercase tracking-wider">
-                Variable Table
-              </span>
-            </div>
-            <div className="rounded-lg border border-slate-200">
-              {Object.entries(variables).length > 0 ? (
-                <div className="space-y-1">
-                  {Object.entries(variables).map(([name, val]) => (
-                    <div key={name} className="flex items-center justify-between px-2 py-1 border-b border-slate-50/50 last:border-0">
-                      <span className="font-mono text-xs text-text-muted">{name}</span>
-                      <span className="ml-1 font-mono text-xs text-text-primary">
-                        {JSON.stringify(val)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="px-3 py-4 text-center">
-                  <span className="text-xs text-text-muted">No variables yet</span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <div className="text-xs font-bold text-text-muted uppercase tracking-wider">
-              Output
-            </div>
-            <div className="rounded-lg border border-slate-200 p-3 bg-white font-mono text-xs">
-              {output.length > 0 ? (
-                output.map((line, i) => (
-                  <div key={i} className="text-text-primary">
-                    {line}
-                  </div>
-                ))
-              ) : (
-                <span className="text-xs text-text-muted">(empty)</span>
-              )}
-            </div>
-          </div>
+      {sessionError && (
+        <div className="m-4 p-3 rounded-lg border border-rose-400/30 bg-rose-500/5 text-xs text-rose-600">
+          {sessionError}
         </div>
+      )}
 
-        {error && (
-          <div className="mt-3 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
-            <span className="text-xs text-rose-600">{error}</span>
+      <div className="p-6">
+        <div className="flex flex-col lg:flex-row gap-6">
+          <div className="flex-1 min-w-0">
+            <div className="mb-4">
+              <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-2 block">
+                Program (JSON array of operations)
+              </label>
+              <textarea
+                className="w-full px-3 py-2 rounded-lg border border-border bg-white text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary font-mono"
+                value={JSON.stringify(program, null, 2)}
+                onChange={(e) => handleProgramChange(e.target.value)}
+                rows={6}
+                disabled={sessionError !== null}
+              />
+            </div>
+
+            <div className="mb-4 p-4 rounded-lg border border-border bg-white">
+              <h4 className="font-bold text-text-primary text-sm mb-2">Variables</h4>
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(variables).length === 0 ? (
+                  <span className="text-text-muted text-sm">No variables yet</span>
+                ) : (
+                  Object.entries(variables).map(([name, value]) => (
+                    <VariableBox key={name} name={name} value={value} highlighted />
+                  ))
+                )}
+              </div>
+            </div>
+
+            <div className="mb-4 p-4 rounded-lg border border-border bg-white">
+              <h4 className="font-bold text-text-primary text-sm mb-2">Output</h4>
+              <pre className="font-mono text-sm text-text-primary bg-slate-50 p-3 rounded">
+                {output.length === 0 ? "(no output)" : output.join("\n")}
+              </pre>
+            </div>
+
+            <div className="flex gap-3 mt-4">
+              <Button variant="outline" size="sm" onClick={stepBackward} disabled={history.length === 0}>
+                Previous
+              </Button>
+              <Button variant="outline" size="sm" onClick={stepForward} disabled={completed || currentLine >= program.length}>
+                Next Line
+              </Button>
+              <Button variant="ghost" size="sm" onClick={reset}>
+                Reset
+              </Button>
+            </div>
           </div>
-        )}
 
-        <div className="mt-6 flex gap-3">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => handleStep()}
-            disabled={!hasNextStep || !effectiveSessionId}
-          >
-            <Play size={14} /> Step
-          </Button>
-          <Button variant="outline" size="sm" onClick={handleReset}>
-            <RotateCw size={14} /> Reset
-          </Button>
+          <div className="w-full lg:w-72 space-y-3">
+            <OperationCounter label="Lines executed" value={stepsExecuted} tone="neutral" />
+            <OperationCounter label="Variables" value={Object.keys(variables).length} tone="success" />
+            <OperationCounter label="Output lines" value={output.length} tone="warn" />
+            <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
+              <div className="font-bold text-text-primary mb-2">Current Line</div>
+              {currentLine < program.length ? (
+                <pre className="font-mono text-sm text-text-primary bg-slate-50 p-2 rounded overflow-auto max-h-40">
+                  {JSON.stringify(program[currentLine], null, 2)}
+                </pre>
+              ) : (
+                <span className="text-text-muted">Program completed</span>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </Card>
   );
-}
+};
+
+export default ExecutionStepperLab;

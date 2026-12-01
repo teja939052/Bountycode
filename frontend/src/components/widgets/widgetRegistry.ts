@@ -31,6 +31,7 @@ const CodeSandbox = lazy(() => import("./CodeSandbox"));
 const ParsonsPuzzle = lazy(() => import("./ParsonsPuzzle"));
 const ClozeTokens = lazy(() => import("./ClozeTokens"));
 const TreeVisualizer = lazy(() => import("./TreeVisualizer"));
+const StackQueueLab = lazy(() => import("./StackQueueLab").then((m) => ({ default: m.default as any })));
 
 export interface WidgetRegistryEntry {
   component: React.ComponentType<any>;
@@ -133,7 +134,14 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
   // DSA visual laboratories
   sorting_lab: {
     component: SortingLab,
-    description: "Interactive sorting laboratory (bubble sort, comparisons, swaps)",
+    description: "Interactive sorting laboratory (bubble, selection, insertion, merge, quick sort)",
+    category: "dsa",
+  },
+
+  // New laboratories
+  stack_queue_lab: {
+    component: StackQueueLab,
+    description: "Stack, Queue, and Deque laboratory with LIFO/FIFO visualization",
     category: "dsa",
   },
 };
