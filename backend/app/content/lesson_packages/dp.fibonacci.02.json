@@ -3,7 +3,7 @@
   "lesson_id": "dp.fibonacci.02",
   "content_version": 1,
   "skill_id": "dsa.dp",
-  "title": "Dynamic Programming — Fibonacci with Tabulation",
+  "title": "Dynamic Programming \u00e2\u20ac\u201d Fibonacci with Tabulation",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -18,9 +18,14 @@
         "problem_type": "fibonacci",
         "n": 6
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["dp[n] = dp[n-1] + dp[n-2] — build from bottom up"],
+      "hints": [
+        "dp[n] = dp[n-1] + dp[n-2] \u2014 build from bottom up"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -36,9 +41,14 @@
         "problem_type": "fibonacci",
         "n": 7
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Each cell depends on the two previous cells"],
+      "hints": [
+        "Each cell depends on the two previous cells"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -51,7 +61,10 @@
       "scored": true,
       "objective": "Implement Fibonacci with DP",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dp.fibonacci.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -62,6 +75,14 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["coding.recursion"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.dp",
+    "objective_hint": "Dynamic Programming \u00e2\u20ac\u201d Fibonacci with Tabulation",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.recursion"
+  ]
 }

@@ -13,18 +13,25 @@
       "widget_id": "network_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Simulate dns \u2014 domain name system",
+      "objective": "Understand DNS resolution process",
       "parameters": {
-        "protocol": "default",
-        "scenario": {}
+        "domain": "example.com",
+        "query_type": "A",
+        "servers": [
+          "resolver",
+          "root",
+          "tld",
+          "authoritative"
+        ]
       },
       "allowed_actions": [
-        "configure",
-        "run",
-        "observe"
+        "step_forward",
+        "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "DNS resolves domain names to IP addresses through a hierarchy of servers"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -53,9 +60,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "networking.dns",
-    "objective_hint": "dns \u2014 domain name system",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "DNS \u2014 Domain Name System",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

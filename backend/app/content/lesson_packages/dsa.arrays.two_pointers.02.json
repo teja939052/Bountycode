@@ -3,7 +3,7 @@
   "lesson_id": "dsa.arrays.two_pointers.02",
   "content_version": 1,
   "skill_id": "dsa.two_pointers",
-  "title": "Two Pointers — Pair Sum",
+  "title": "Two Pointers \u00e2\u20ac\u201d Pair Sum",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -16,12 +16,24 @@
       "objective": "Understand two-pointer technique on sorted arrays",
       "parameters": {
         "algorithm": "two_pointers",
-        "array": [2, 7, 11, 15, 19, 23],
+        "array": [
+          2,
+          7,
+          11,
+          15,
+          19,
+          23
+        ],
         "target": 26
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Left pointer moves right when sum is too small, right moves left when sum is too large"],
+      "hints": [
+        "Move left pointer right when sum is too small, right pointer left when sum is too large"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -32,15 +44,27 @@
       "widget_id": "array_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict which pointer moves next",
+      "objective": "Predict which pointer moves next based on current sum",
       "parameters": {
         "algorithm": "two_pointers",
-        "array": [1, 3, 5, 7, 9, 11],
+        "array": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
         "target": 10
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Compare current sum to target to decide"],
+      "hints": [
+        "Compare current sum to target to decide which pointer moves"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -53,7 +77,10 @@
       "scored": true,
       "objective": "Implement two-pointer pair sum solution",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dsa.arrays.two_pointers.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -64,6 +91,15 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["dsa.arrays", "dsa.sorting"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.two_pointers",
+    "objective_hint": "Two Pointers \u00e2\u20ac\u201d Pair Sum",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.arrays",
+    "dsa.sorting"
+  ]
 }

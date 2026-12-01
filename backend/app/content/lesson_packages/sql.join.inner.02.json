@@ -18,19 +18,42 @@
         "operation": "join",
         "tables": {
           "employees": [
-            {"id": 1, "name": "Arun", "dept_id": 10},
-            {"id": 2, "name": "Priya", "dept_id": 20},
-            {"id": 3, "name": "Ravi", "dept_id": 30}
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20
+            },
+            {
+              "id": 3,
+              "name": "Ravi",
+              "dept_id": 30
+            }
           ],
           "departments": [
-            {"id": 10, "name": "Engineering"},
-            {"id": 20, "name": "Finance"}
+            {
+              "id": 10,
+              "name": "Engineering"
+            },
+            {
+              "id": 20,
+              "name": "Finance"
+            }
           ]
         }
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["INNER JOIN only includes rows where the join condition matches"],
+      "hints": [
+        "INNER JOIN only includes rows where the join condition matches"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -46,19 +69,42 @@
         "operation": "join",
         "tables": {
           "employees": [
-            {"id": 1, "name": "Arun", "dept_id": 10},
-            {"id": 2, "name": "Priya", "dept_id": 20},
-            {"id": 3, "name": "Ravi", "dept_id": 99}
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20
+            },
+            {
+              "id": 3,
+              "name": "Ravi",
+              "dept_id": 99
+            }
           ],
           "departments": [
-            {"id": 10, "name": "Engineering"},
-            {"id": 20, "name": "Finance"}
+            {
+              "id": 10,
+              "name": "Engineering"
+            },
+            {
+              "id": 20,
+              "name": "Finance"
+            }
           ]
         }
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Ravi has dept_id 99 which doesn't match any department"],
+      "hints": [
+        "Ravi has dept_id 99 which doesn't match any department"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -71,7 +117,10 @@
       "scored": true,
       "objective": "Write SQL INNER JOIN queries",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "sql.join.inner.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -82,6 +131,14 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["sql.select_projection"]
+  "personalization_metadata": {
+    "canonical_skill": "sql.inner_join",
+    "objective_hint": "SQL INNER JOIN",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "sql.select_projection"
+  ]
 }

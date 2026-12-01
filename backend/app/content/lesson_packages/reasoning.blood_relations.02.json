@@ -13,18 +13,46 @@
       "widget_id": "constraint_puzzle",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand blood relations \u2014 family trees",
+      "objective": "Understand family relationships and blood relation terminology",
       "parameters": {
-        "constraints": [],
-        "entities": []
+        "people": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "relationships": [
+          {
+            "from": "A",
+            "to": "B",
+            "relation": "father"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "relation": "mother"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "relation": "brother"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "relation": "daughter"
+          }
+        ]
       },
       "allowed_actions": [
-        "place",
-        "remove",
+        "query",
         "reset"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Trace relationships through intermediate family members"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -35,7 +63,7 @@
       "widget_id": "constraint_puzzle",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Solve blood relations \u2014 family trees independently",
+      "objective": "Determine relationship between two people",
       "parameters": {},
       "allowed_actions": [
         "submit"
@@ -52,9 +80,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "reasoning.blood_relations",
-    "objective_hint": "blood relations \u2014 family trees",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Blood Relations \u2014 Family Trees",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

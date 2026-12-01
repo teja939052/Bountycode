@@ -13,19 +13,25 @@
       "widget_id": "git_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand test-driven development",
+      "objective": "Understand Test-Driven Development cycle",
       "parameters": {
-        "operation": "default",
-        "scenario": {}
+        "cycle": [
+          "red",
+          "green",
+          "refactor"
+        ],
+        "example": "sum function"
       },
       "allowed_actions": [
-        "commit",
-        "branch",
-        "merge",
-        "reset"
+        "write_test",
+        "run_test",
+        "implement",
+        "refactor"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Write a failing test first, then make it pass, then refactor"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -54,9 +60,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "software_engineering.test_driven_development",
-    "objective_hint": "test-driven development",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Test-Driven Development",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

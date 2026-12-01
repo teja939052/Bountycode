@@ -26,7 +26,9 @@
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Hash function determines which bucket a key maps to"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -77,7 +79,13 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "dsa.hashing",
+    "objective_hint": "Hash Table \u2014 Chaining",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": [
     "coding.arrays"
   ]

@@ -13,7 +13,7 @@
       "widget_id": "memory_pointer",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Observe heap allocation with malloc",
+      "objective": "Observe heap allocation with malloc and pointer dereferencing",
       "parameters": {
         "array_size": 5,
         "element_size": 4,
@@ -29,10 +29,13 @@
       "allowed_actions": [
         "declare_pointer",
         "assign_pointer",
-        "dereference_write"
+        "dereference_write",
+        "dereference_read"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "malloc allocates raw memory; free releases it back to the heap"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -92,9 +95,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "c.dynamic_memory",
-    "objective_hint": "heap allocation",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "C Dynamic Memory \u2014 malloc and free",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

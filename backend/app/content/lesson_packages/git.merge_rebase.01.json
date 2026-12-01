@@ -13,19 +13,29 @@
       "widget_id": "git_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand git merge and rebase",
+      "objective": "Understand the difference between merge and rebase",
       "parameters": {
-        "operation": "default",
-        "scenario": {}
+        "operation": "merge_rebase",
+        "branches": [
+          "main",
+          "feature"
+        ],
+        "commits": [
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ]
       },
       "allowed_actions": [
-        "commit",
-        "branch",
-        "merge",
+        "configure",
+        "run",
         "reset"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Merge preserves history; rebase rewrites it linearly"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -54,9 +64,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "software_engineering.merge_rebase",
-    "objective_hint": "git merge and rebase",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Git Merge and Rebase",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

@@ -17,7 +17,8 @@
       "parameters": {
         "problem_type": "profit_loss",
         "base_value": 1000,
-        "percentage": 20
+        "percentage": 20,
+        "operation": "increase"
       },
       "allowed_actions": [
         "apply",
@@ -25,7 +26,9 @@
         "undo"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Profit = Selling Price \u2212 Cost Price"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -74,7 +77,13 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.profit_loss",
+    "objective_hint": "Profit and Loss",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": [
     "aptitude.percentage_fundamentals"
   ]

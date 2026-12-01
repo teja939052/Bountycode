@@ -13,16 +13,49 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Observe move vs copy behavior",
+      "objective": "Observe move semantics transferring resources without deep copy",
       "parameters": {
-        "program": []
+        "program": [
+          {
+            "op": "assign",
+            "variable": "resource_a",
+            "expression": {
+              "kind": "literal",
+              "value": 100
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "resource_b",
+            "expression": {
+              "kind": "variable",
+              "name": "resource_a"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "resource_a"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "resource_b"
+            }
+          }
+        ]
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Move transfers ownership \u2014 the source is left in a valid but unspecified state"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -73,9 +106,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "cpp.move_semantics",
-    "objective_hint": "move vs copy",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "C++ Move Semantics \u2014 rvalue References",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

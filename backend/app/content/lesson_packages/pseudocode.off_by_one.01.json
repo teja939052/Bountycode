@@ -13,16 +13,33 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Trace off-by-one detection",
+      "objective": "Identify off-by-one errors in loop bounds",
       "parameters": {
-        "program": []
+        "program": [
+          {
+            "line": 1,
+            "statement": "for i = 0 to n inclusive:"
+          },
+          {
+            "line": 2,
+            "statement": "  sum = sum + arr[i]"
+          },
+          {
+            "line": 3,
+            "statement": "return sum"
+          }
+        ],
+        "array_size": 5,
+        "n": 5
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Array indices go from 0 to n-1, not 0 to n"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -33,10 +50,9 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Apply off-by-one detection",
+      "objective": "Fix off-by-one errors in pseudocode loops",
       "parameters": {},
       "allowed_actions": [
-        "run_tests",
         "submit"
       ],
       "assessment_ref": "pseudocode.off_by_one.01.assess",
@@ -51,9 +67,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "pseudocode.off_by_one_detection",
-    "objective_hint": "off-by-one detection",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Off-by-One Detection",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

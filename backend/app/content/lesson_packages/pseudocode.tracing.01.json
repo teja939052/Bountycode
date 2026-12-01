@@ -13,16 +13,36 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Trace pseudocode execution tracing",
+      "objective": "Trace pseudocode execution step by step",
       "parameters": {
-        "program": []
+        "program": [
+          {
+            "line": 1,
+            "statement": "x = 5"
+          },
+          {
+            "line": 2,
+            "statement": "y = 10"
+          },
+          {
+            "line": 3,
+            "statement": "x = x + y"
+          },
+          {
+            "line": 4,
+            "statement": "return x"
+          }
+        ],
+        "variables": {}
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Record variable values after each statement executes"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -33,10 +53,9 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Apply pseudocode execution tracing",
+      "objective": "Trace pseudocode and predict final output",
       "parameters": {},
       "allowed_actions": [
-        "run_tests",
         "submit"
       ],
       "assessment_ref": "pseudocode.tracing.01.assess",
@@ -51,9 +70,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "pseudocode.tracing",
-    "objective_hint": "pseudocode execution tracing",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Pseudocode Execution Tracing",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

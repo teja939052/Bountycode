@@ -3,7 +3,7 @@
   "lesson_id": "dsa.trees.bst.insert.02",
   "content_version": 1,
   "skill_id": "dsa.bst",
-  "title": "Binary Search Tree — Insertion",
+  "title": "Binary Search Tree \u00e2\u20ac\u201d Insertion",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -17,12 +17,23 @@
       "parameters": {
         "tree_type": "bst",
         "operation": "insert",
-        "initial_values": [50, 30, 70, 20, 40],
+        "initial_values": [
+          50,
+          30,
+          70,
+          20,
+          40
+        ],
         "insert_value": 25
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Go left if smaller, right if larger than current node"],
+      "hints": [
+        "Go left if smaller, right if larger than current node"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -37,12 +48,23 @@
       "parameters": {
         "tree_type": "bst",
         "operation": "insert",
-        "initial_values": [50, 30, 70, 20, 40],
+        "initial_values": [
+          50,
+          30,
+          70,
+          20,
+          40
+        ],
         "insert_value": 60
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Compare with each node along the path from root"],
+      "hints": [
+        "Compare with each node along the path from root"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -55,7 +77,10 @@
       "scored": true,
       "objective": "Implement BST insert function",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dsa.trees.bst.insert.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -66,6 +91,14 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["dsa.trees"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.bst",
+    "objective_hint": "Binary Search Tree \u00e2\u20ac\u201d Insertion",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.trees"
+  ]
 }

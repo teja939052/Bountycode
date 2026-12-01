@@ -13,10 +13,37 @@
       "widget_id": "constraint_puzzle",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand circular seating arrangements",
+      "objective": "Understand circular seating arrangements with relative positioning",
       "parameters": {
-        "constraints": [],
-        "entities": []
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "constraints": [
+          {
+            "type": "position",
+            "entity": "A",
+            "seat": "top"
+          },
+          {
+            "type": "immediate_clockwise",
+            "entity": "B",
+            "relative_to": "A"
+          },
+          {
+            "type": "opposite",
+            "entity": "C",
+            "relative_to": "A"
+          }
+        ],
+        "seats": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
       },
       "allowed_actions": [
         "place",
@@ -24,7 +51,9 @@
         "reset"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "In circular seating, 'opposite' means separated by half the table"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -35,7 +64,7 @@
       "widget_id": "constraint_puzzle",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Solve circular seating arrangements independently",
+      "objective": "Construct a valid circular seating arrangement",
       "parameters": {},
       "allowed_actions": [
         "submit"
@@ -52,9 +81,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "reasoning.seating_arrangements",
-    "objective_hint": "circular seating arrangements",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Circular Seating Arrangements",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

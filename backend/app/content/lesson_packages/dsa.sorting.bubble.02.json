@@ -3,7 +3,7 @@
   "lesson_id": "dsa.sorting.bubble.02",
   "content_version": 1,
   "skill_id": "dsa.sorting",
-  "title": "Bubble Sort — Comparisons and Swaps",
+  "title": "Bubble Sort \u00e2\u20ac\u201d Comparisons and Swaps",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -16,11 +16,22 @@
       "objective": "Observe how bubble sort bubbles largest elements to the end",
       "parameters": {
         "algorithm": "bubble_sort",
-        "array": [38, 27, 43, 3, 9]
+        "array": [
+          38,
+          27,
+          43,
+          3,
+          9
+        ]
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Each pass moves the largest unsorted element to its final position"],
+      "hints": [
+        "Each pass moves the largest unsorted element to its final position"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -34,11 +45,22 @@
       "objective": "Predict which elements will be compared next",
       "parameters": {
         "algorithm": "bubble_sort",
-        "array": [5, 3, 8, 1, 2]
+        "array": [
+          5,
+          3,
+          8,
+          1,
+          2
+        ]
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Bubble sort compares adjacent elements"],
+      "hints": [
+        "Bubble sort compares adjacent elements"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -52,11 +74,23 @@
       "objective": "Compare bubble sort vs selection sort operation counts",
       "parameters": {
         "algorithm": "bubble_sort",
-        "array": [5, 3, 8, 1, 2]
+        "array": [
+          5,
+          3,
+          8,
+          1,
+          2
+        ]
       },
-      "allowed_actions": ["step_forward", "step_backward", "change_algorithm"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "change_algorithm"
+      ],
       "assessment_ref": null,
-      "hints": ["Count comparisons for both algorithms on the same input"],
+      "hints": [
+        "Count comparisons for both algorithms on the same input"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -69,7 +103,10 @@
       "scored": true,
       "objective": "Implement bubble sort",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dsa.sorting.bubble.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -80,6 +117,15 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["dsa.arrays", "coding.loops.for"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.sorting",
+    "objective_hint": "Bubble Sort \u00e2\u20ac\u201d Comparisons and Swaps",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.arrays",
+    "coding.loops.for"
+  ]
 }

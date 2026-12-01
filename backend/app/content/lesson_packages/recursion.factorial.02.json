@@ -3,7 +3,7 @@
   "lesson_id": "recursion.factorial.02",
   "content_version": 1,
   "skill_id": "coding.recursion",
-  "title": "Recursion — Factorial",
+  "title": "Recursion \u00e2\u20ac\u201d Factorial",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -19,9 +19,14 @@
         "input_value": 4,
         "max_depth": 10
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Each frame waits for the recursive call to return"],
+      "hints": [
+        "Each frame waits for the recursive call to return"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -38,9 +43,14 @@
         "input_value": 3,
         "max_depth": 10
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["factorial(0) = 1 — the base case stops recursion"],
+      "hints": [
+        "factorial(0) = 1 \u00e2\u20ac\u201d the base case stops recursion"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -53,7 +63,10 @@
       "scored": true,
       "objective": "Implement recursive factorial",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "recursion.factorial.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -64,6 +77,14 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["coding.functions"]
+  "personalization_metadata": {
+    "canonical_skill": "coding.recursion",
+    "objective_hint": "Recursion \u00e2\u20ac\u201d Factorial",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.functions"
+  ]
 }

@@ -13,18 +13,39 @@
       "widget_id": "system_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Simulate cpu scheduling \u2014 round robin",
+      "objective": "Understand Round Robin scheduling with time quantum",
       "parameters": {
-        "scenario": "default",
-        "parameters": {}
+        "algorithm": "round_robin",
+        "time_quantum": 3,
+        "processes": [
+          {
+            "id": "P1",
+            "burst": 8,
+            "arrival": 0
+          },
+          {
+            "id": "P2",
+            "burst": 5,
+            "arrival": 0
+          },
+          {
+            "id": "P3",
+            "burst": 3,
+            "arrival": 0
+          }
+        ]
       },
       "allowed_actions": [
         "configure",
         "run",
+        "step_forward",
+        "step_backward",
         "reset"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Round Robin cycles through processes, giving each a time slice"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -53,9 +74,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "os.cpu_scheduling_algorithms",
-    "objective_hint": "cpu scheduling \u2014 round robin",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "CPU Scheduling \u2014 Round Robin",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

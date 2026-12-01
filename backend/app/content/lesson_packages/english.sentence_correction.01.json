@@ -13,17 +13,21 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Learn sentence correction",
+      "objective": "Identify grammatical errors in sentences",
       "parameters": {
-        "topic": "grammar",
-        "examples": []
+        "sentence": "She go to school every day.",
+        "error_type": "subject_verb_agreement",
+        "correction": "She goes to school every day."
       },
       "allowed_actions": [
-        "observe",
-        "analyze"
+        "identify",
+        "correct",
+        "submit"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Third person singular subjects require verb with -s"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -51,9 +55,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "verbal.sentence_correction",
-    "objective_hint": "sentence correction",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Sentence Correction",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

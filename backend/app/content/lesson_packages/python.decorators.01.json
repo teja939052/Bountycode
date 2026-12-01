@@ -13,16 +13,49 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Observe decorator wrapping function calls",
+      "objective": "Observe decorator wrapping and modifying function behavior",
       "parameters": {
-        "program": []
+        "program": [
+          {
+            "op": "assign",
+            "variable": "original",
+            "expression": {
+              "kind": "literal",
+              "value": 42
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "original"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "decorated",
+            "expression": {
+              "kind": "literal",
+              "value": 84
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "decorated"
+            }
+          }
+        ]
       },
       "allowed_actions": [
         "step_forward",
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "A decorator wraps a function and can modify its input or output"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -51,9 +84,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "python.decorators",
-    "objective_hint": "higher-order functions",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Python Decorators \u2014 Function Wrapping",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

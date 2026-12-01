@@ -17,11 +17,18 @@
       "parameters": {
         "problem_type": "percentage",
         "base_value": 1000,
-        "percentage": 20
+        "percentage": 20,
+        "operation": "decrease"
       },
-      "allowed_actions": ["apply", "reset", "undo"],
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
       "assessment_ref": null,
-      "hints": ["20% decrease means new value = 80% of original"],
+      "hints": [
+        "20% decrease means new value = 80% of original"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -36,12 +43,21 @@
       "parameters": {
         "problem_type": "percentage",
         "base_value": 1000,
-        "percentage": 20
+        "percentage": 20,
+        "operation": "increase"
       },
-      "allowed_actions": ["apply", "reset", "undo"],
+      "allowed_actions": [
+        "apply",
+        "reset",
+        "undo"
+      ],
       "assessment_ref": null,
-      "hints": ["A 20% decrease followed by a 20% increase does not return to original"],
-      "misconception_ids": ["aptitude.percentage.successive_change"],
+      "hints": [
+        "A 20% decrease followed by a 20% increase does not return to original"
+      ],
+      "misconception_ids": [
+        "aptitude.percentage.successive_change"
+      ],
       "completion_condition": null,
       "personalization_metadata": {}
     },
@@ -53,7 +69,9 @@
       "scored": true,
       "objective": "Calculate percentage change independently",
       "parameters": {},
-      "allowed_actions": ["submit"],
+      "allowed_actions": [
+        "submit"
+      ],
       "assessment_ref": "aptitude.percentage.fundamentals.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -64,6 +82,12 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.percentage_fundamentals",
+    "objective_hint": "Percentage Change",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

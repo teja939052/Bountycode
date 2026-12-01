@@ -3,7 +3,7 @@
   "lesson_id": "sql.select.fundamentals.02",
   "content_version": 1,
   "skill_id": "sql.select_projection",
-  "title": "SQL SELECT — Column Projection",
+  "title": "SQL SELECT \u00e2\u20ac\u201d Column Projection",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
@@ -18,19 +18,35 @@
         "operation": "select",
         "tables": {
           "employees": [
-            {"id": 1, "name": "Arun", "dept_id": 10, "salary": 50000},
-            {"id": 2, "name": "Priya", "dept_id": 20, "salary": 60000},
-            {"id": 3, "name": "Ravi", "dept_id": 10, "salary": 55000}
-          ],
-          "departments": [
-            {"id": 10, "name": "Engineering", "location": "Bangalore"},
-            {"id": 20, "name": "Finance", "location": "Mumbai"}
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10,
+              "salary": 50000
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20,
+              "salary": 60000
+            },
+            {
+              "id": 3,
+              "name": "Ravi",
+              "dept_id": 10,
+              "salary": 55000
+            }
           ]
         }
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["SELECT column_name, ... FROM table"],
+      "hints": [
+        "SELECT column_name, ... FROM table"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -46,14 +62,29 @@
         "operation": "select",
         "tables": {
           "employees": [
-            {"id": 1, "name": "Arun", "dept_id": 10, "salary": 50000},
-            {"id": 2, "name": "Priya", "dept_id": 20, "salary": 60000}
+            {
+              "id": 1,
+              "name": "Arun",
+              "dept_id": 10,
+              "salary": 50000
+            },
+            {
+              "id": 2,
+              "name": "Priya",
+              "dept_id": 20,
+              "salary": 60000
+            }
           ]
         }
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Only listed columns appear in the result"],
+      "hints": [
+        "Only listed columns appear in the result"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -66,7 +97,10 @@
       "scored": true,
       "objective": "Write SQL SELECT queries",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "sql.select.fundamentals.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -77,6 +111,12 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
+  "personalization_metadata": {
+    "canonical_skill": "sql.select_projection",
+    "objective_hint": "SQL SELECT \u00e2\u20ac\u201d Column Projection",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
   "prerequisites": []
 }

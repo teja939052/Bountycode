@@ -13,18 +13,42 @@
       "widget_id": "constraint_puzzle",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand direction sense \u2014 navigation",
+      "objective": "Understand direction sense and relative movement",
       "parameters": {
-        "constraints": [],
-        "entities": []
+        "entities": [
+          "Person"
+        ],
+        "start": {
+          "direction": "north",
+          "position": [
+            0,
+            0
+          ]
+        },
+        "moves": [
+          {
+            "direction": "north",
+            "distance": 3
+          },
+          {
+            "direction": "east",
+            "distance": 4
+          },
+          {
+            "direction": "south",
+            "distance": 2
+          }
+        ]
       },
       "allowed_actions": [
         "place",
-        "remove",
+        "move",
         "reset"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Track position changes after each directional move"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -35,7 +59,7 @@
       "widget_id": "constraint_puzzle",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Solve direction sense \u2014 navigation independently",
+      "objective": "Determine final direction and distance from start",
       "parameters": {},
       "allowed_actions": [
         "submit"
@@ -52,9 +76,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "reasoning.direction_sense",
-    "objective_hint": "direction sense \u2014 navigation",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Direction Sense \u2014 Navigation",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

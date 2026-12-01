@@ -3,7 +3,7 @@
   "lesson_id": "dsa.binary_search.fundamentals.02",
   "content_version": 1,
   "skill_id": "dsa.binary_search",
-  "title": "Binary Search — Fundamentals",
+  "title": "Binary Search \u00e2\u20ac\u201d Fundamentals",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -15,12 +15,28 @@
       "scored": false,
       "objective": "Understand that binary search halves the search interval",
       "parameters": {
-        "array": [3, 7, 11, 15, 19, 23, 27, 31, 35, 39],
+        "array": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31,
+          35,
+          39
+        ],
         "target": 23
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Binary search requires a sorted array"],
+      "hints": [
+        "Binary search requires a sorted array"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -33,12 +49,26 @@
       "scored": false,
       "objective": "Predict the mid index chosen next",
       "parameters": {
-        "array": [1, 3, 5, 7, 9, 11, 13, 15],
+        "array": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15
+        ],
         "target": 9
       },
-      "allowed_actions": ["step_forward", "step_backward"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
       "assessment_ref": null,
-      "hints": ["Mid = floor((low + high) / 2)"],
+      "hints": [
+        "Mid = floor((low + high) / 2)"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -51,7 +81,10 @@
       "scored": true,
       "objective": "Implement binary search function",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dsa.binary_search.fundamentals.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -62,6 +95,14 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["dsa.arrays"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.binary_search",
+    "objective_hint": "Binary Search \u00e2\u20ac\u201d Fundamentals",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.arrays"
+  ]
 }

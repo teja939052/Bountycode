@@ -13,7 +13,7 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Observe overridden method called through superclass reference",
+      "objective": "Observe dynamic method dispatch through polymorphism",
       "parameters": {
         "program": []
       },
@@ -22,7 +22,9 @@
         "step_backward"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "The overridden method in the subclass is called at runtime"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -73,9 +75,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "java.method_overriding",
-    "objective_hint": "dynamic method dispatch",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Java Method Overriding \u2014 Dynamic Dispatch",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

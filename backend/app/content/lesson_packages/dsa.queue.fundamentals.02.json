@@ -3,7 +3,7 @@
   "lesson_id": "dsa.queue.fundamentals.02",
   "content_version": 1,
   "skill_id": "dsa.stack",
-  "title": "Queue — FIFO Operations",
+  "title": "Queue \u00e2\u20ac\u201d FIFO Operations",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
@@ -13,15 +13,25 @@
       "widget_id": "stack_queue_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand that queues are FIFO — first in, first out",
+      "objective": "Understand that queues are FIFO \u2014 first in, first out",
       "parameters": {
         "structure": "queue",
         "max_size": 10,
-        "initial_values": [10, 20, 30]
+        "initial_values": [
+          10,
+          20,
+          30
+        ]
       },
-      "allowed_actions": ["push", "pop", "peek"],
+      "allowed_actions": [
+        "push",
+        "pop",
+        "peek"
+      ],
       "assessment_ref": null,
-      "hints": ["Enqueue adds to back, dequeue removes from front"],
+      "hints": [
+        "Enqueue adds to back, dequeue removes from front"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -36,11 +46,22 @@
       "parameters": {
         "structure": "queue",
         "max_size": 10,
-        "initial_values": [5, 8, 12, 20]
+        "initial_values": [
+          5,
+          8,
+          12,
+          20
+        ]
       },
-      "allowed_actions": ["push", "pop", "peek"],
+      "allowed_actions": [
+        "push",
+        "pop",
+        "peek"
+      ],
       "assessment_ref": null,
-      "hints": ["The first enqueued element is the first dequeued"],
+      "hints": [
+        "The first enqueued element is the first dequeued"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -53,7 +74,10 @@
       "scored": true,
       "objective": "Implement queue operations",
       "parameters": {},
-      "allowed_actions": ["run_tests", "submit"],
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "dsa.queue.fundamentals.02.assess",
       "hints": [],
       "misconception_ids": [],
@@ -64,6 +88,14 @@
   "hints": [],
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
-  "personalization_metadata": {},
-  "prerequisites": ["coding.arrays"]
+  "personalization_metadata": {
+    "canonical_skill": "dsa.stack",
+    "objective_hint": "Queue \u00e2\u20ac\u201d FIFO Operations",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays"
+  ]
 }

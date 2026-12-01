@@ -77,6 +77,7 @@ import {
   SkillMap,
 } from "../pages/lazy";
 import LessonLab from "../pages/LessonLab";
+import DiscoveryPlayground from "../pages/DiscoveryPlayground";
 import Today from "../pages/Today";
 import OnboardingPage from "../pages/OnboardingPage";
 import DiagnosticPage from "../pages/DiagnosticPage";
@@ -180,6 +181,14 @@ export function AnimatedRoutes() {
         <Route path="/lesson/:slug" element={<LessonPlayer />} />
         <Route path="/learn/lesson/:slug" element={<LessonPlayer />} />
         <Route path="/lab/:slug" element={<LessonLab />} />
+        <Route
+          path="/discovery-playground"
+          element={
+            <FeatureErrorBoundary featureName="Discovery Playground">
+              <DiscoveryPlayground />
+            </FeatureErrorBoundary>
+          }
+        />
         <Route path="/today" element={<Today />} />
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/diagnostic" element={<DiagnosticPage />} />

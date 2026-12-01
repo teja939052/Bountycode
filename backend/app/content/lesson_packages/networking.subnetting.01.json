@@ -13,18 +13,21 @@
       "widget_id": "network_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Simulate subnetting \u2014 dividing networks",
+      "objective": "Understand IPv4 subnetting and prefix borrowing",
       "parameters": {
-        "protocol": "default",
-        "scenario": {}
+        "network": "192.168.1.0",
+        "prefix": 24,
+        "new_prefix": 26
       },
       "allowed_actions": [
         "configure",
-        "run",
-        "observe"
+        "observe",
+        "reset"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "Borrowing host bits creates more subnets but fewer hosts per subnet"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -53,9 +56,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "networking.subnetting",
-    "objective_hint": "subnetting \u2014 dividing networks",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Subnetting \u2014 Dividing Networks",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

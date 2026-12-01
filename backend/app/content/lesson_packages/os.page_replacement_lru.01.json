@@ -13,18 +13,32 @@
       "widget_id": "system_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Simulate page replacement \u2014 lru",
+      "objective": "Understand LRU page replacement policy",
       "parameters": {
-        "scenario": "default",
-        "parameters": {}
+        "algorithm": "lru",
+        "frame_count": 3,
+        "reference_string": [
+          7,
+          0,
+          1,
+          2,
+          0,
+          3,
+          0,
+          4,
+          2,
+          3
+        ]
       },
       "allowed_actions": [
-        "configure",
-        "run",
+        "step_forward",
+        "step_backward",
         "reset"
       ],
       "assessment_ref": null,
-      "hints": [],
+      "hints": [
+        "LRU replaces the page that hasn't been used for the longest time"
+      ],
       "misconception_ids": [],
       "completion_condition": null,
       "personalization_metadata": {}
@@ -53,9 +67,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "os.virtual_memory_paging",
-    "objective_hint": "page replacement \u2014 lru",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Page Replacement \u2014 LRU",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
