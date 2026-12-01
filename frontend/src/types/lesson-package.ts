@@ -41,6 +41,18 @@ export const WIDGET_TYPES = [
   "constraint_puzzle",
   "memory_pointer",
   "sorting_lab",
+  "execution_lab",
+  "memory_lab",
+  "array_lab",
+  "data_structure_lab",
+  "math_lab",
+  "constraint_lab",
+  "relational_lab",
+  "system_lab",
+  "network_lab",
+  "git_lab",
+  "language_lab",
+  "interview_lab",
 ] as const;
 
 export type WidgetId = (typeof WIDGET_TYPES)[number];

@@ -23,7 +23,7 @@ type LessonStep = {
   visual?: string;
   instruction?: string;
   prompt?: string;
-  options?: Array<{ id: string; text: string; correct?: boolean }>;
+  options?: Array<{ id: string; text: string }>;
   correct_index?: number;
   correct_order?: number[];
   explanation?: string;
@@ -170,8 +170,7 @@ export default function LessonLab() {
             visual: s.visual,
             instruction: s.instruction,
             prompt: s.prompt,
-            options: s.options,
-            correct_index: s.correct_index,
+            options: (s.options || []).map(({ id, text }) => ({ id, text })),
             correct_order: s.correct_order,
             explanation: s.explanation,
             starter_code: s.starter_code || s.code,
@@ -406,15 +405,16 @@ export default function LessonLab() {
                 />
               ) : null}
 
-              {/* Fallback: decision card for steps with options but no widget */}
-              {!WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (
+              {/* Fallback: decision card for steps with options but no widget.
+                   Correctness is resolved server-authoritatively; no answer key
+                   is sent to the client. */}
+              {!WidgetComponentWithFallback && currentStep.options && (
                 <DecisionCard
                   skillId={lesson.canonical_skill}
                   sessionId={sessionId}
                   sessionStudentId={sessionStudentId}
                   question={currentStep.prompt || currentStep.title}
                   options={currentStep.options.map((o) => ({ id: o.id, text: o.text }))}
-                  correctIndex={currentStep.correct_index}
                   explanation={currentStep.explanation || ""}
                   misconceptionFeedback={currentStep.misconception_feedback}
                   onAction={(action: string, payload: Record<string, unknown>) => {
