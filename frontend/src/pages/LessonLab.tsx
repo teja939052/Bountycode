@@ -199,14 +199,20 @@ export default function LessonLab() {
 
         setLesson(lessonContent);
 
-        // Start a runtime session for this lesson
+        // Start a runtime session for this lesson.
+        // Scored activities MUST fail closed when an authorized server session
+        // cannot be established; unscored teaching activities may run locally.
+        const hasScored = lessonContent.steps.some((s) => s.step_type === "assessment");
         if (lessonContent.canonical_skill) {
           try {
             const started = await api.lessonRuntime.startSession(lessonContent.canonical_skill);
             setSessionId(started.session_id);
             setSessionStudentId(started.student_id);
           } catch {
-            // fail-open - lesson can still run without backend session
+            if (hasScored) {
+              setStepError("Unable to start a secure session for this assessed lesson. Try again.");
+            }
+            // fail-open only for explicitly unscored teaching activities
           }
         }
       } catch {
@@ -383,7 +389,12 @@ export default function LessonLab() {
               )}
 
               {/* Widget renderer */}
-              {WidgetComponentWithFallback && (
+              {currentStep.step_type === "assessment" && !sessionId ? (
+                <div className="mb-4 p-4 rounded-lg bg-rose-50/10 border border-rose-200 text-rose-800 text-sm">
+                  This activity is scored and requires an authorized server session.
+                  {stepError && <span className="block mt-1 text-xs text-rose-600">{stepError}</span>}
+                </div>
+              ) : WidgetComponentWithFallback ? (
                 <WidgetComponentWithFallback
                   skillId={lesson.canonical_skill}
                   currentValue={simulationView?.current_value}
@@ -393,7 +404,7 @@ export default function LessonLab() {
                   variables={simulationView?.variables}
                   current_line={simulationView?.current_line}
                 />
-              )}
+              ) : null}
 
               {/* Fallback: decision card for steps with options but no widget */}
               {!WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (

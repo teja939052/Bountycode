@@ -88,6 +88,7 @@ WIDGET_TYPES = (
     "code_sandbox",         # write and run code
     "constraint_puzzle",    # assign entities under constraints
     "memory_pointer",       # inspect and dereference memory addresses
+    "sorting_lab",          # interactive sorting laboratory
 )
 
 

@@ -7,12 +7,22 @@
  */
 
 import { lazy, Suspense } from "react";
+import SortingLab from "./SortingLab";
 
 // Lazy-load widgets to keep bundle size manageable
-const MemoryPointer = lazy(() => import("./MemoryPointerLab"));
-const ExecutionStepper = lazy(() => import("./ExecutionStepperLab"));
-const BinarySearchLab = lazy(() => import("./BinarySearchLab"));
-const MathSlider = lazy(() => import("./MathSlider"));
+// Widgets that use named (non-default) exports resolve them explicitly.
+const MemoryPointer = lazy(() =>
+  import("./MemoryPointerLab").then((m) => ({ default: m.CMemoryLab as any })),
+);
+const ExecutionStepper = lazy(() =>
+  import("./ExecutionStepperLab").then((m) => ({ default: m.ExecutionStepperLab as any })),
+);
+const BinarySearchLab = lazy(() =>
+  import("./BinarySearchLab").then((m) => ({ default: m.BinarySearchLab as any })),
+);
+const MathSlider = lazy(() =>
+  import("./MathSlider").then((m) => ({ default: m.MathSlider as any })),
+);
 const ConstraintArranger = lazy(() => import("./ConstraintArranger"));
 const TableManipulator = lazy(() => import("./TableManipulator"));
 const NumericalEntry = lazy(() => import("./NumericalEntry"));
@@ -118,6 +128,13 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
     component: TableManipulator,
     description: "Table manipulation for relational data",
     category: "general",
+  },
+
+  // DSA visual laboratories
+  sorting_lab: {
+    component: SortingLab,
+    description: "Interactive sorting laboratory (bubble sort, comparisons, swaps)",
+    category: "dsa",
   },
 };
 

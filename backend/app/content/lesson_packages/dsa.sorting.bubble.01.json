@@ -8,10 +8,10 @@
   "experience": "practice_arena",
   "activities": [
     {
-      "id": "trace",
-      "intent": "construct",
-      "widget_id": "code_sandbox",
-      "simulation_engine_id": "programming_state_v1",
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "sorting_lab",
+      "simulation_engine_id": "array_algorithm_v1",
       "scored": false,
       "objective": "Trace bubble sort passes",
       "parameters": {
@@ -25,7 +25,8 @@
       },
       "allowed_actions": [
         "step_forward",
-        "reset"
+        "reset",
+        "predict"
       ],
       "assessment_ref": null,
       "hints": [],
@@ -37,7 +38,7 @@
       "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
-      "simulation_engine_id": "programming_state_v1",
+      "simulation_engine_id": null,
       "scored": true,
       "objective": "Implement bubble sort",
       "parameters": {},

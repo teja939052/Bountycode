@@ -40,6 +40,7 @@ export const WIDGET_TYPES = [
   "code_sandbox",
   "constraint_puzzle",
   "memory_pointer",
+  "sorting_lab",
 ] as const;
 
 export type WidgetId = (typeof WIDGET_TYPES)[number];
