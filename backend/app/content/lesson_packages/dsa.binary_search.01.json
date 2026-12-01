@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.binary_search.01",
+  "content_version": 1,
+  "skill_id": "dsa.binary_search",
+  "title": "Binary Search Concept Journey",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "model",
+      "intent": "discover",
+      "widget_id": "array_manipulation",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Build the sorted-search mental model",
+      "parameters": {
+        "array": [2, 5, 8, 12, 16, 23, 38, 45, 56, 67, 78],
+        "target": 23,
+        "mode": "binary_search"
+      },
+      "allowed_actions": ["set_lo", "set_hi", "set_mid", "compare"],
+      "hints": ["Binary search requires a sorted array."]
+    },
+    {
+      "id": "apply",
+      "intent": "transfer",
+      "widget_id": "numerical_entry",
+      "scored": true,
+      "objective": "Find the number of iterations to locate a target",
+      "parameters": {},
+      "allowed_actions": ["submit"],
+      "assessment_ref": "dsa.binary_search.01.assess",
+      "hints": ["Each iteration halves the search range."]
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": ["dsa.arrays", "dsa.recursion"]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.ratios.01",
+  "content_version": 1,
+  "skill_id": "aptitude.foundations",
+  "title": "Ratios and Proportions",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Scale a ratio",
+      "parameters": {
+        "a": 3,
+        "b": 5,
+        "total": 800
+      },
+      "allowed_actions": [
+        "change_a",
+        "change_b",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Compute the share",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.ratios.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "internet.http.01",
+  "content_version": 1,
+  "skill_id": "internet.foundations",
+  "title": "HTTP Request-Response",
+  "estimated_minutes": 8,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "GET request lifecycle",
+      "parameters": {
+        "method": "GET",
+        "url": "/index.html",
+        "mode": "http"
+      },
+      "allowed_actions": [
+        "trace",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the status code",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "internet.http.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

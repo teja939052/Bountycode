@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python.dictionaries.01",
+  "content_version": 1,
+  "skill_id": "python.fundamentals",
+  "title": "Dictionaries and Lookup",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Look up a key in a dict",
+      "parameters": {
+        "language": "python",
+        "code": "prices = {'apple': 100, 'banana': 60}\ncost = prices['apple']"
+      },
+      "allowed_actions": [
+        "change_key",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a frequency dict",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "python.dictionaries.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

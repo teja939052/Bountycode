@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.linked_list.creation.01",
+  "content_version": 1,
+  "skill_id": "dsa.foundations",
+  "title": "Singly Linked List Creation",
+  "estimated_minutes": 10,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Link nodes together",
+      "parameters": {
+        "nodes": 4,
+        "mode": "create"
+      },
+      "allowed_actions": [
+        "add_node",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a linked list from values",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.linked_list.creation.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

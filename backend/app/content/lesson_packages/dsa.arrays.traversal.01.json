@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.arrays.traversal.01",
+  "content_version": 1,
+  "skill_id": "dsa.foundations",
+  "title": "Array Traversal",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Traverse an array with a pointer",
+      "parameters": {
+        "array": [
+          5,
+          10,
+          15,
+          20
+        ],
+        "mode": "traverse"
+      },
+      "allowed_actions": [
+        "move_pointer",
+        "read_value",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict array[index]",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "dsa.arrays.traversal.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

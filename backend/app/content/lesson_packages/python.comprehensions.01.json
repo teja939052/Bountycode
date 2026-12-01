@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python.comprehensions.01",
+  "content_version": 1,
+  "skill_id": "python.fundamentals",
+  "title": "List Comprehensions",
+  "estimated_minutes": 8,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Transform a list with comprehension",
+      "parameters": {
+        "language": "python",
+        "code": "nums = [1, 2, 3]\nsquares = [n * n for n in nums]"
+      },
+      "allowed_actions": [
+        "change_list",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the comprehension result",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "python.comprehensions.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

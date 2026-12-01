@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.cubes_dice.01",
+  "content_version": 1,
+  "skill_id": "reasoning.foundations",
+  "title": "Cubes and Dice",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Visualize cube rotations",
+      "parameters": {
+        "faces": 6,
+        "mode": "cube"
+      },
+      "allowed_actions": [
+        "rotate",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict opposite face",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reasoning.cubes_dice.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

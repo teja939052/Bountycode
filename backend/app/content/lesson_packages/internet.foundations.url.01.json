@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "internet.foundations.url.01",
+  "content_version": 1,
+  "skill_id": "internet.foundations",
+  "title": "URL Structure",
+  "estimated_minutes": 7,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Scheme, host, path, query",
+      "parameters": {
+        "url": "https://example.com/page?q=1",
+        "mode": "url"
+      },
+      "allowed_actions": [
+        "inspect_part",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Identify the component",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "internet.foundations.url.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

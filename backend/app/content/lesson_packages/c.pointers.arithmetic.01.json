@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.pointers.arithmetic.01",
+  "content_version": 1,
+  "skill_id": "c.fundamentals",
+  "title": "Pointer Arithmetic",
+  "estimated_minutes": 10,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Move a pointer through an array",
+      "parameters": {
+        "language": "c",
+        "code": "int arr[] = {10, 20, 30};\nint *p = arr;"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Sum array via pointer",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.pointers.arithmetic.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

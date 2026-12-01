@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.heap.ops.01",
+  "content_version": 1,
+  "skill_id": "dsa.foundations",
+  "title": "Min-Heap Insert and Extract",
+  "estimated_minutes": 10,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Insert and bubble up",
+      "parameters": {
+        "mode": "min_heap"
+      },
+      "allowed_actions": [
+        "insert",
+        "extract",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict root after inserts",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "dsa.heap.ops.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

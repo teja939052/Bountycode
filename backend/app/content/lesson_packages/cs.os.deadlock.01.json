@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "cs.os.deadlock.01",
+  "content_version": 1,
+  "skill_id": "cs.foundations",
+  "title": "Deadlock Conditions",
+  "estimated_minutes": 11,
+  "experience": "repair_revision",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Observe the four deadlock conditions",
+      "parameters": {
+        "resources": 2,
+        "processes": 2,
+        "mode": "deadlock"
+      },
+      "allowed_actions": [
+        "inspect",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Identify deadlock risk",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "cs.os.deadlock.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

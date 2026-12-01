@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.linked_list.reversal.01",
+  "content_version": 1,
+  "skill_id": "dsa.linked_list",
+  "title": "Reversing a Linked List",
+  "estimated_minutes": 12,
+  "experience": "practice_arena",
+  "activities": [
+    {
+      "id": "trace",
+      "intent": "construct",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Trace pointer updates during list reversal",
+      "parameters": {
+        "language": "python",
+        "code": "prev = None\ncurr = head\nwhile curr:\n    nxt = curr.next\n    curr.next = prev\n    prev = curr\n    curr = nxt\nreturn prev"
+      },
+      "allowed_actions": ["step_forward", "step_backward", "reset"],
+      "hints": ["Save the next pointer before overwriting curr.next."]
+    },
+    {
+      "id": "implement",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Implement linked list reversal",
+      "parameters": {},
+      "allowed_actions": ["run_tests", "submit"],
+      "assessment_ref": "dsa.linked_list.reversal.01.assess",
+      "hints": ["Return prev as the new head after the loop."]
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": ["dsa.arrays", "dsa.recursion"]
+}

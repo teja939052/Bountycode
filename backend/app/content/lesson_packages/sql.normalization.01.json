@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.normalization.01",
+  "content_version": 1,
+  "skill_id": "sql.foundations",
+  "title": "Database Normalization",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare 1NF vs 2NF vs 3NF",
+      "parameters": {
+        "tables": [
+          "orders",
+          "customers"
+        ],
+        "mode": "normalize"
+      },
+      "allowed_actions": [
+        "choose_form",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Identify the normal form",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "sql.normalization.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

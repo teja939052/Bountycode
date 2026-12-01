@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python.oop.inheritance.01",
+  "content_version": 1,
+  "skill_id": "python.fundamentals",
+  "title": "Inheritance",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Create a subclass",
+      "parameters": {
+        "language": "python",
+        "code": "class Animal:\n    def speak(self): pass\nclass Cat(Animal): pass"
+      },
+      "allowed_actions": [
+        "instantiate",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Override a method in subclass",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "python.oop.inheritance.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": [
+    "python.oop.classes"
+  ]
+}

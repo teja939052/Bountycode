@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "english.grammar.tenses.01",
+  "content_version": 1,
+  "skill_id": "english.foundations",
+  "title": "Verb Tenses",
+  "estimated_minutes": 8,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Identify present vs past tense",
+      "parameters": {
+        "examples": [
+          "She walks.",
+          "She walked."
+        ],
+        "mode": "tense"
+      },
+      "allowed_actions": [
+        "choose_tense",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Select the correct tense",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "english.grammar.tenses.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

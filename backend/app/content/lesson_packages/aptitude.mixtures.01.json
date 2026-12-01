@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.mixtures.01",
+  "content_version": 1,
+  "skill_id": "aptitude.foundations",
+  "title": "Mixtures and Alligation",
+  "estimated_minutes": 10,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Mix two concentrations",
+      "parameters": {
+        "a_pct": 20,
+        "b_pct": 50,
+        "target": 30
+      },
+      "allowed_actions": [
+        "change_ratio",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the mixing ratio",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.mixtures.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

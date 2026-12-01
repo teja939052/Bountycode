@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.trie.ops.01",
+  "content_version": 1,
+  "skill_id": "dsa.foundations",
+  "title": "Trie Insert and Search",
+  "estimated_minutes": 10,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Insert words into a trie",
+      "parameters": {
+        "words": [
+          "cat",
+          "car",
+          "card"
+        ],
+        "mode": "trie"
+      },
+      "allowed_actions": [
+        "insert",
+        "search",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Implement trie search",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.trie.ops.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

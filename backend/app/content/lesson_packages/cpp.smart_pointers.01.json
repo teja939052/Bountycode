@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "cpp.smart_pointers.01",
+  "content_version": 1,
+  "skill_id": "cpp.fundamentals",
+  "title": "unique_ptr Ownership",
+  "estimated_minutes": 11,
+  "experience": "repair_revision",
+  "activities": [
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Find the double-free bug",
+      "parameters": {
+        "language": "cpp",
+        "code": "int* p = new int(5);\ndelete p;\ndelete p;"
+      },
+      "allowed_actions": [
+        "inspect",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Rewrite with unique_ptr",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "cpp.smart_pointers.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

@@ -52,4 +52,11 @@ export const lessonRuntimeApi = {
     requestWithRetry<LessonRuntimeViewResponse>(
       `/api/v1/lesson-runtime/${encodeURIComponent(sessionId)}/view/${encodeURIComponent(stepId)}`,
     ),
+
+  /** Fetch a lesson package by slug for the shared renderer. */
+  getContent: (slug: string) =>
+    requestWithRetry<unknown>(
+      `/api/v1/lesson-runtime/content/${encodeURIComponent(slug)}`,
+      { method: "GET" },
+    ),
 };

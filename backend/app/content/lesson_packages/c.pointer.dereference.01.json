@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.pointer.dereference.01",
+  "content_version": 1,
+  "skill_id": "c.pointers",
+  "title": "Pointer Dereference Repair",
+  "estimated_minutes": 10,
+  "experience": "repair_revision",
+  "activities": [
+    {
+      "id": "diagnose",
+      "intent": "debug",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": false,
+      "objective": "Identify the null-pointer dereference",
+      "parameters": {
+        "code": "int *p = NULL;\nint x = *p;",
+        "address_space": ["0x1000", "0x1004", "0x0000"]
+      },
+      "allowed_actions": ["inspect_address", "dereference", "reset"],
+      "hints": ["Dereferencing NULL is undefined behavior."],
+      "misconception_ids": ["null_dereference"]
+    },
+    {
+      "id": "fix",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "scored": true,
+      "objective": "Write a null-safe pointer dereference",
+      "parameters": {},
+      "allowed_actions": ["run_tests", "submit"],
+      "assessment_ref": "c.pointer.dereference.01.assess",
+      "hints": ["Check p != NULL before dereferencing."]
+    }
+  ],
+  "hints": [],
+  "misconception_ids": ["null_dereference"],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": ["c.variables", "c.memory_model"]
+}

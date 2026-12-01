@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "lesson_id": "behavioral.conflict.01",
+  "content_version": 1,
+  "skill_id": "behavioral_interviews",
+  "title": "Conflict Resolution",
+  "estimated_minutes": 9,
+  "experience": "repair_revision",
+  "activities": [
+    {
+      "id": "compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose the constructive response",
+      "parameters": {
+        "options": [
+          "escalate",
+          "listen",
+          "ignore"
+        ]
+      },
+      "allowed_actions": [
+        "choose",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Draft a resolution",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "behavioral.conflict.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

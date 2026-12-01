@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.exceptions.01",
+  "content_version": 1,
+  "skill_id": "java.fundamentals",
+  "title": "Exception Handling",
+  "estimated_minutes": 9,
+  "experience": "repair_revision",
+  "activities": [
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Handle NullPointerException",
+      "parameters": {
+        "language": "java",
+        "code": "String s = null;\ns.length();"
+      },
+      "allowed_actions": [
+        "inspect",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Wrap in try/catch",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.exceptions.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

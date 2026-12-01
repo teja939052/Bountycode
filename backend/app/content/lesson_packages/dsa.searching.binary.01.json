@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.searching.binary.01",
+  "content_version": 1,
+  "skill_id": "dsa.foundations",
+  "title": "Binary Search",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Halve the search range",
+      "parameters": {
+        "array": [
+          2,
+          5,
+          8,
+          12,
+          16
+        ],
+        "target": 12,
+        "mode": "binary_search"
+      },
+      "allowed_actions": [
+        "set_lo",
+        "set_hi",
+        "set_mid",
+        "compare"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict iterations to find target",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "dsa.searching.binary.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": [
+    "dsa.arrays"
+  ]
+}

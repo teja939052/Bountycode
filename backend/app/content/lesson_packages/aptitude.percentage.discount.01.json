@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.percentage.discount.01",
+  "content_version": 1,
+  "skill_id": "aptitude.foundations",
+  "title": "Percentage Discount",
+  "estimated_minutes": 8,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "explore",
+      "intent": "discover",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Explore percentage reduction",
+      "parameters": {
+        "scenario": "discount",
+        "base_value": 1000,
+        "percentage": 20
+      },
+      "allowed_actions": [
+        "change_base",
+        "change_percentage",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Compute final price after discount",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "aptitude.percentage.discount.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

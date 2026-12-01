@@ -9,6 +9,7 @@ import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
 import { WIDGET_REGISTRY, getWidget } from "@/components/widgets/widgetRegistry";
+import { loadLessonPackage } from "@/services/lessonPackage";
 import DecisionCard from "@/components/widgets/DecisionCard";
 
 
@@ -104,7 +105,26 @@ export default function LessonLab() {
     const init = async () => {
       setLoading(true);
       try {
-        // Load lesson content - try the vertical slice API first
+        // 1. Try loading a versioned lesson package (data-driven path).
+        //    Any schema-conformant package renders through the shared widget
+        //    registry without lesson-specific TypeScript.
+        const pkg = await loadLessonPackage(slug);
+        if (pkg && !cancelled) {
+          setLesson(pkg);
+          if (pkg.canonical_skill) {
+            try {
+              const started = await api.lessonRuntime.startSession(pkg.canonical_skill);
+              setSessionId(started.session_id);
+              setSessionStudentId(started.student_id);
+            } catch {
+              // fail-open
+            }
+          }
+          setLoading(false);
+          return;
+        }
+
+        // 2. Fall back to the legacy vertical-slice lesson content.
         let lessonData: any = null;
         try {
           const resp = await fetch(`/api/v1/lesson/${slug}`);
@@ -115,7 +135,6 @@ export default function LessonLab() {
           // fall through
         }
 
-        // If not found in vertical slice, try lessons API
         if (!lessonData) {
           try {
             const resp = await api.lessons.get(slug);
@@ -277,7 +296,7 @@ export default function LessonLab() {
         output={simulationView?.output}
         variables={simulationView?.variables}
         current_line={simulationView?.current_line}
-        onAction={submitInteraction}
+        onAction={handleWidgetAction}
       />
     </Suspense>
   ) : null;

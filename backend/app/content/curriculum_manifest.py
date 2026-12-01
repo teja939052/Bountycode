@@ -87,6 +87,7 @@ WIDGET_TYPES = (
     "table_manipulation",   # filter, project, join, aggregate
     "code_sandbox",         # write and run code
     "constraint_puzzle",    # assign entities under constraints
+    "memory_pointer",       # inspect and dereference memory addresses
 )
 
 

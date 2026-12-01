@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.syllogisms.01",
+  "content_version": 1,
+  "skill_id": "reasoning.foundations",
+  "title": "Syllogisms and Deduction",
+  "estimated_minutes": 10,
+  "experience": "repair_revision",
+  "activities": [
+    {
+      "id": "compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare premise conclusions",
+      "parameters": {
+        "premise_a": "All A are B",
+        "premise_b": "All B are C"
+      },
+      "allowed_actions": [
+        "choose_conclusion",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Select the valid conclusion",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reasoning.syllogisms.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

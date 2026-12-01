@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.data_sufficiency.01",
+  "content_version": 1,
+  "skill_id": "reasoning.foundations",
+  "title": "Data Sufficiency",
+  "estimated_minutes": 10,
+  "experience": "assessment",
+  "activities": [
+    {
+      "id": "compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Evaluate statement sufficiency",
+      "parameters": {
+        "question": "Is x > 0?",
+        "stmt_a": "x^2 > 0",
+        "stmt_b": "x > -1"
+      },
+      "allowed_actions": [
+        "choose_option",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Select the sufficiency option",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reasoning.data_sufficiency.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}

@@ -39,6 +39,7 @@ export const WIDGET_TYPES = [
   "table_manipulation",
   "code_sandbox",
   "constraint_puzzle",
+  "memory_pointer",
 ] as const;
 
 export type WidgetId = (typeof WIDGET_TYPES)[number];
@@ -486,9 +487,26 @@ export function safeValidateLessonPackage(
   }
 }
 
-/** Convert a validated package into a LessonStep-compatible descriptor for the
+/** Convert a validated package into LessonStep-compatible descriptors for the
  *  existing runtime renderer. Scored activities expose no answers. */
-export function packageToLessonSteps(package_: LessonPackage) {
+export type LessonPackageStep = {
+  id: string;
+  step_type: "interactive" | "assessment";
+  title: string;
+  content: string;
+  instructional_intent: InstructionalIntent;
+  widget_id: WidgetId;
+  simulation_engine_id?: SimulationEngineId | null;
+  simulation_parameters: Record<string, unknown>;
+  misconception_feedback: Record<string, string>;
+  expected_assignment: Record<string, unknown>;
+  hints: string[];
+  correct_index: number | null;
+};
+
+export function packageToLessonSteps(
+  package_: LessonPackage,
+): LessonPackageStep[] {
   return package_.activities.map((act) => ({
     id: act.id,
     step_type: act.scored ? "assessment" : "interactive",

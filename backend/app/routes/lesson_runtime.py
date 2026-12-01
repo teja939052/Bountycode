@@ -15,6 +15,8 @@ from uuid import UUID
 from app.middleware.auth import get_current_user
 from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
 from app.content.representative_examples import EXAMPLE_BY_ID
+from app.content.lesson_package import LessonPackage, validate_lesson_package
+from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
 LESSON_CONTENT_CACHE: Dict[str, Dict[str, Any]] = {}
@@ -23,6 +25,28 @@ for _lesson_id, _lesson in EXAMPLE_BY_ID.items():
         LESSON_CONTENT_CACHE[_lesson_id] = _lesson.model_dump()
     except Exception:
         pass
+
+# Load versioned lesson packages from JSON authoring files.
+# These are declarative data packages; the frontend validates and adapts them.
+_LESSON_PACKAGE_DIR = Path(__file__).resolve().parent.parent / "content" / "lesson_packages"
+if _LESSON_PACKAGE_DIR.exists():
+    for _pkg_file in sorted(_LESSON_PACKAGE_DIR.glob("*.json")):
+        try:
+            _pkg = LessonPackage.model_validate_json(_pkg_file.read_text(encoding="utf-8"))
+            _errors = validate_lesson_package(
+                _pkg,
+                skill_ids=set(),
+            )
+            if _errors:
+                continue
+            LESSON_CONTENT_CACHE[_pkg.lesson_id] = {
+                **_pkg.model_dump(),
+                "slug": _pkg.lesson_id,
+            }
+        except Exception:
+            # Skip malformed packages at import time; they are caught by the
+            # content factory validator and reported to authors.
+            pass
 
 router = APIRouter(prefix="/api/v1/lesson-runtime", tags=["lesson-runtime"])
 

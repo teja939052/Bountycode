@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "lesson_id": "english.vocabulary.synonyms.01",
+  "content_version": 1,
+  "skill_id": "english.foundations",
+  "title": "Synonyms",
+  "estimated_minutes": 7,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Match word to synonym",
+      "parameters": {
+        "word": "happy",
+        "options": [
+          "joyful",
+          "sad",
+          "angry"
+        ]
+      },
+      "allowed_actions": [
+        "choose",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Select the synonym",
+      "parameters": {},
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "english.vocabulary.synonyms.01.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": null,
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {},
+  "prerequisites": []
+}
