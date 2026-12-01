@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.zero_based_indexing.01",
+  "content_version": 2,
+  "skill_id": "coding.arrays",
+  "title": "Zero-Based Indexing: First Element Is Index 0",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Arrays are zero-indexed: the first element is at index 0, last at n-1.",
+      "parameters": {
+        "question": "First element of a 5-element array is at index ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "0"
+          },
+          {
+            "id": "b",
+            "text": "1"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Indexing starts at 0."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the last valid index of a 6-element array.",
+      "parameters": {
+        "question": "Last index =",
+        "expected": 5
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "n - 1 = 5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write code to access the first and last element of array arr of length n.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "computational_thinking.zero_based_indexing.01.assess",
+      "hints": [
+        "first: arr[0]; last: arr[n-1]."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.arrays",
+    "objective_hint": "Zero-Based Indexing: First Element Is Index 0",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays"
+  ]
+}

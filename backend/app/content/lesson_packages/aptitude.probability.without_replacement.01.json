@@ -1,32 +1,70 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.probability.without_replacement.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.probability",
-  "title": "Probability Without Replacement",
+  "title": "Probability Without Replacement: Changing Sample Space",
   "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "probability_v1",
       "scored": false,
-      "objective": "Understand probability changes when sampling without replacement",
+      "objective": "Without replacement, each draw reduces the population, so later probabilities are conditional on earlier draws.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 30
+        "population": [
+          "R",
+          "R",
+          "R",
+          "B",
+          "B"
+        ],
+        "replacement": false,
+        "draws": 2,
+        "target": null
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "draw",
+        "compute_theoretical",
+        "inspect"
       ],
       "assessment_ref": null,
       "hints": [
-        "Without replacement: P(second red | first red) = (red-1)/(total-1)"
+        "P(first red) = 3/5; P(second red | first red) = 2/4."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "probability_v1",
+      "scored": false,
+      "objective": "Predict P(both red) drawing 2 without replacement from 3R, 2B.",
+      "parameters": {
+        "population": [
+          "R",
+          "R",
+          "R",
+          "B",
+          "B"
+        ],
+        "replacement": false,
+        "draws": 2,
+        "target": null
+      },
+      "allowed_actions": [
+        "compute_theoretical",
+        "inspect"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "(3/5) x (2/4) = 6/20 = 0.3."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -38,14 +76,49 @@
       "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Calculate probability without replacement",
-      "parameters": {},
+      "objective": "Enter P(both red) as a decimal.",
+      "parameters": {
+        "question": "P(both red) =",
+        "expected": 0.3
+      },
       "allowed_actions": [
+        "enter_value",
         "submit"
       ],
       "assessment_ref": "aptitude.probability.without_replacement.01.assess",
       "hints": [
-        "P(both red) = (red/total) \u00d7 ((red-1)/(total-1))"
+        "(3/5) x (2/4) = 0.3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare with replacement: P(both red) would be (3/5)x(3/5).",
+      "parameters": {
+        "question": "With replacement, does the second draw's population change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No — the ball is put back"
+          },
+          {
+            "id": "b",
+            "text": "Yes — it shrinks"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "With replacement, the population is restored after each draw."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -57,12 +130,12 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "aptitude.probability",
-    "objective_hint": "Probability Without Replacement",
+    "objective_hint": "Probability Without Replacement: Changing Sample Space",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
   "prerequisites": [
-    "aptitude.probability.basic.01"
+    "aptitude.probability.01"
   ]
 }

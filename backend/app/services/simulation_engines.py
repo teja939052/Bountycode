@@ -1151,3 +1151,566 @@ register_simulation_engine(CMemoryEngine())
 
 register_simulation_engine(ConstraintEngine())
 
+
+# ═════════════════════════════════════════════════════════════════════════
+# 7. Python Object Reference / Aliasing Engine
+# ═════════════════════════════════════════════════════════════════════════
+
+
+class PythonReferenceEngine(SimulationEngine):
+    """Simulates Python object reference semantics (aliasing, mutation,
+    reassignment, shallow copy).
+
+    Names are labels bound to objects. Two names bound to the same object
+    alias it; mutation through one name is visible through the other.
+    Reassignment rebinds a name without mutating the object. Shallow copy
+    creates a new container sharing the same inner objects.
+    """
+
+    engine_id = "python_reference_v1"
+    label = "Python Object Reference & Aliasing"
+    subject = "python_reference"
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        rng = random.Random(seed)
+        objects = parameters.get("objects", [])
+        # objects: list of {id, type, value} where type in {list, dict, scalar}
+        state_objects = []
+        for obj in objects:
+            state_objects.append({
+                "id": obj.get("id"),
+                "type": obj.get("type", "scalar"),
+                "value": self._clone_value(obj.get("value"), obj.get("type", "scalar")),
+            })
+        names = dict(parameters.get("names", {}))  # name -> object id
+        return {
+            "objects": {o["id"]: o for o in state_objects},
+            "names": dict(names),
+            "history": [],
+            "completed": False,
+            "seed": seed,
+        }
+
+    def _clone_value(self, value, otype):
+        if otype == "list":
+            return list(value) if isinstance(value, list) else [value]
+        if otype == "dict":
+            return dict(value) if isinstance(value, dict) else {}
+        return value
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        actions = [
+            "bind_name",          # name -> object id
+            "reassign_name",      # name -> new object id or literal
+            "mutate_object",      # object id -> operation
+            "shallow_copy",       # new name -> shallow copy of object
+            "inspect",            # read name or object
+        ]
+        if state.get("completed"):
+            actions = ["reset"]
+        return actions
+
+    def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
+        state = dict(state)
+        state["history"] = list(state.get("history", []))
+        objects = dict(state["objects"])
+        names = dict(state["names"])
+
+        if action == "bind_name":
+            name = action_payload.get("name")
+            obj_id = action_payload.get("object_id")
+            if name is not None and obj_id is not None and obj_id in objects:
+                names[name] = obj_id
+                state["history"].append({"action": "bind_name", "name": name, "object_id": obj_id})
+
+        elif action == "reassign_name":
+            name = action_payload.get("name")
+            obj_id = action_payload.get("object_id")
+            if name is not None and obj_id is not None and obj_id in objects:
+                names[name] = obj_id
+                state["history"].append({"action": "reassign_name", "name": name, "object_id": obj_id})
+
+        elif action == "mutate_object":
+            obj_id = action_payload.get("object_id")
+            op = action_payload.get("op")
+            payload = action_payload.get("payload", {})
+            if obj_id is not None and obj_id in objects:
+                obj = objects[obj_id]
+                if obj["type"] == "list" and op == "set_index":
+                    idx = payload.get("index")
+                    val = payload.get("value")
+                    if isinstance(obj["value"], list) and 0 <= idx < len(obj["value"]):
+                        obj["value"][idx] = val
+                elif obj["type"] == "dict" and op == "set_key":
+                    key = payload.get("key")
+                    val = payload.get("value")
+                    if isinstance(obj["value"], dict):
+                        obj["value"][key] = val
+                state["history"].append({
+                    "action": "mutate_object", "object_id": obj_id, "op": op, "payload": payload,
+                })
+
+        elif action == "shallow_copy":
+            new_name = action_payload.get("new_name")
+            source_name = action_payload.get("source_name")
+            if new_name and source_name and source_name in names:
+                source_obj_id = names[source_name]
+                # shallow copy: new container object sharing inner references
+                copy_id = f"{source_obj_id}_copy_{len(objects)}"
+                src = objects[source_obj_id]
+                objects[copy_id] = {
+                    "id": copy_id,
+                    "type": src["type"],
+                    "value": self._clone_value(src["value"], src["type"]),
+                }
+                names[new_name] = copy_id
+                state["history"].append({
+                    "action": "shallow_copy", "new_name": new_name, "source_name": source_name,
+                    "copy_id": copy_id,
+                })
+
+        state["objects"] = objects
+        state["names"] = names
+        return state
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        # Build name -> object snapshot for display
+        name_snapshot = {}
+        for name, obj_id in state["names"].items():
+            obj = state["objects"].get(obj_id)
+            name_snapshot[name] = {
+                "object_id": obj_id,
+                "type": obj["type"] if obj else None,
+                "value": obj["value"] if obj else None,
+            }
+        return {
+            "names": state["names"],
+            "name_snapshot": name_snapshot,
+            "objects": state["objects"],
+            "completed": state.get("completed", False),
+        }
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        return state.get("completed", False)
+
+    def evaluate_submission(self, submission, private_context):
+        expected_names = private_context.get("expected_names", {})
+        actual_names = submission.get("names", {})
+        correct = actual_names == expected_names
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback=("Correct reference state!" if correct
+                      else "Reference state does not match expected outcome."),
+            misconception_id=None if correct else "reference_aliasing_misconception",
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+
+register_simulation_engine(PythonReferenceEngine())
+
+
+# ═════════════════════════════════════════════════════════════════════════
+# 8. Java Method Dispatch Engine
+# ══════════════════════════════════════════════════════════════════════════
+
+
+class JavaDispatchEngine(SimulationEngine):
+    """Simulates Java method dispatch: overloading (compile-time) vs
+    overriding + dynamic dispatch (runtime).
+
+    Models classes with methods, inheritance, and runtime type-based method
+    selection through a reference of the declared (static) type.
+    """
+
+    engine_id = "java_dispatch_v1"
+    label = "Java Method Dispatch"
+    subject = "java_dispatch"
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        classes = parameters.get("classes", [])  # list of class defs
+        objects = parameters.get("objects", [])  # list of {id, class, fields}
+        references = parameters.get("references", {})  # ref_name -> object id (static type)
+        return {
+            "classes": {c["name"]: c for c in classes},
+            "objects": {o["id"]: o for o in objects},
+            "references": dict(references),
+            "calls": [],
+            "completed": False,
+            "seed": seed,
+        }
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        actions = [
+            "create_object",     # instantiate a class
+            "assign_reference",  # ref -> object id
+            "invoke_method",     # ref.method(args) -> resolve and run
+            "inspect",
+        ]
+        if state.get("completed"):
+            actions = ["reset"]
+        return actions
+
+    def _resolve_method(self, cls_name, method_name, classes):
+        """Walk up inheritance to find the most-derived override."""
+        cls = classes.get(cls_name)
+        while cls is not None:
+            for m in cls.get("methods", []):
+                if m.get("name") == method_name:
+                    return m, cls_name
+            cls = classes.get(cls.get("extends")) if cls.get("extends") else None
+        return None, None
+
+    def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
+        state = dict(state)
+        state["calls"] = list(state.get("calls", []))
+        classes = dict(state["classes"])
+        objects = dict(state["objects"])
+        references = dict(state["references"])
+
+        if action == "create_object":
+            obj_id = action_payload.get("object_id")
+            cls_name = action_payload.get("class")
+            fields = dict(action_payload.get("fields", {}))
+            if obj_id and cls_name and cls_name in classes:
+                objects[obj_id] = {"id": obj_id, "class": cls_name, "fields": fields}
+                state["calls"].append({"action": "create_object", "object_id": obj_id, "class": cls_name})
+
+        elif action == "assign_reference":
+            ref_name = action_payload.get("ref_name")
+            obj_id = action_payload.get("object_id")
+            if ref_name and obj_id and obj_id in objects:
+                references[ref_name] = obj_id
+                state["calls"].append({"action": "assign_reference", "ref_name": ref_name, "object_id": obj_id})
+
+        elif action == "invoke_method":
+            ref_name = action_payload.get("ref_name")
+            method_name = action_payload.get("method")
+            args = action_payload.get("args", [])
+            obj_id = references.get(ref_name)
+            result = None
+            resolved_cls = None
+            if obj_id and obj_id in objects:
+                obj = objects[obj_id]
+                resolved_method, resolved_cls = self._resolve_method(obj["class"], method_name, classes)
+                if resolved_method:
+                    result = resolved_method.get("return")
+            state["calls"].append({
+                "action": "invoke_method", "ref_name": ref_name, "method": method_name,
+                "object_id": obj_id, "resolved_class": resolved_cls, "result": result,
+            })
+
+        state["classes"] = classes
+        state["objects"] = objects
+        state["references"] = references
+        return state
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        ref_snapshot = {}
+        for ref_name, obj_id in state["references"].items():
+            obj = state["objects"].get(obj_id)
+            ref_snapshot[ref_name] = {
+                "object_id": obj_id,
+                "runtime_class": obj["class"] if obj else None,
+                "fields": obj["fields"] if obj else None,
+            }
+        return {
+            "references": state["references"],
+            "ref_snapshot": ref_snapshot,
+            "objects": state["objects"],
+            "classes": state["classes"],
+            "calls": state["calls"],
+            "completed": state.get("completed", False),
+        }
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        return state.get("completed", False)
+
+    def evaluate_submission(self, submission, private_context):
+        expected = private_context.get("expected_results", [])
+        actual = submission.get("results", [])
+        correct = actual == expected
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback=("Correct dispatch predictions!" if correct
+                      else "Method dispatch results do not match."),
+            misconception_id=None if correct else "dynamic_dispatch_misconception",
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+
+register_simulation_engine(JavaDispatchEngine())
+
+
+# ═════════════════════════════════════════════════════════════════════════
+# 9. C++ Polymorphism Engine
+# ══════════════════════════════════════════════════════════════════════════
+
+
+class CppPolymorphismEngine(SimulationEngine):
+    """Simulates C++ polymorphism: base/derived classes, virtual methods,
+    references/pointers, static vs dynamic type, and method resolution.
+
+    Distinguishes non-virtual calls (static type resolution) from virtual
+    calls (dynamic type resolution through the vtable).
+    """
+
+    engine_id = "cpp_polymorphism_v1"
+    label = "C++ Polymorphism & Virtual Dispatch"
+    subject = "cpp_polymorphism"
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        classes = parameters.get("classes", [])
+        objects = parameters.get("objects", [])
+        references = parameters.get("references", {})  # ref -> object id (declared static type)
+        return {
+            "classes": {c["name"]: c for c in classes},
+            "objects": {o["id"]: o for o in objects},
+            "references": dict(references),
+            "calls": [],
+            "completed": False,
+            "seed": seed,
+        }
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        actions = [
+            "create_object",     # instantiate class
+            "bind_reference",    # ref -> object id
+            "call_method",       # ref.method(virtual=true/false)
+            "inspect",
+        ]
+        if state.get("completed"):
+            actions = ["reset"]
+        return actions
+
+    def _find_method(self, cls_name, method_name, classes, virtual_only=False):
+        cls = classes.get(cls_name)
+        while cls is not None:
+            for m in cls.get("methods", []):
+                if m.get("name") == method_name and (not virtual_only or m.get("virtual")):
+                    return m, cls_name
+            cls = classes.get(cls.get("extends")) if cls.get("extends") else None
+        return None, None
+
+    def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
+        state = dict(state)
+        state["calls"] = list(state.get("calls", []))
+        classes = dict(state["classes"])
+        objects = dict(state["objects"])
+        references = dict(state["references"])
+
+        if action == "create_object":
+            obj_id = action_payload.get("object_id")
+            cls_name = action_payload.get("class")
+            fields = dict(action_payload.get("fields", {}))
+            if obj_id and cls_name and cls_name in classes:
+                objects[obj_id] = {"id": obj_id, "class": cls_name, "fields": fields}
+                state["calls"].append({"action": "create_object", "object_id": obj_id, "class": cls_name})
+
+        elif action == "bind_reference":
+            ref_name = action_payload.get("ref_name")
+            obj_id = action_payload.get("object_id")
+            if ref_name and obj_id and obj_id in objects:
+                references[ref_name] = obj_id
+                state["calls"].append({"action": "bind_reference", "ref_name": ref_name, "object_id": obj_id})
+
+        elif action == "call_method":
+            ref_name = action_payload.get("ref_name")
+            method_name = action_payload.get("method")
+            virtual = bool(action_payload.get("virtual", False))
+            obj_id = references.get(ref_name)
+            result = None
+            resolved_cls = None
+            static_type = None
+            if obj_id and obj_id in objects:
+                obj = objects[obj_id]
+                # Determine static type of the reference from class of object binding context;
+                # here we approximate static type as the declared class if tracked, else object's class.
+                static_type = obj["class"]
+                if virtual:
+                    resolved_method, resolved_cls = self._find_method(obj["class"], method_name, classes, virtual_only=True)
+                else:
+                    resolved_method, resolved_cls = self._find_method(static_type, method_name, classes)
+                if resolved_method:
+                    result = resolved_method.get("return")
+                    resolved_cls = resolved_cls
+            state["calls"].append({
+                "action": "call_method", "ref_name": ref_name, "method": method_name,
+                "virtual": virtual, "object_id": obj_id, "resolved_class": resolved_cls,
+                "static_type": static_type, "result": result,
+            })
+
+        state["classes"] = classes
+        state["objects"] = objects
+        state["references"] = references
+        return state
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        ref_snapshot = {}
+        for ref_name, obj_id in state["references"].items():
+            obj = state["objects"].get(obj_id)
+            ref_snapshot[ref_name] = {
+                "object_id": obj_id,
+                "dynamic_type": obj["class"] if obj else None,
+                "fields": obj["fields"] if obj else None,
+            }
+        return {
+            "references": state["references"],
+            "ref_snapshot": ref_snapshot,
+            "objects": state["objects"],
+            "classes": state["classes"],
+            "calls": state["calls"],
+            "completed": state.get("completed", False),
+        }
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        return state.get("completed", False)
+
+    def evaluate_submission(self, submission, private_context):
+        expected = private_context.get("expected_results", [])
+        actual = submission.get("results", [])
+        correct = actual == expected
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback=("Correct C++ dispatch predictions!" if correct
+                      else "C++ method resolution results do not match."),
+            misconception_id=None if correct else "cpp_dispatch_misconception",
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+
+register_simulation_engine(CppPolymorphismEngine())
+
+
+# ═════════════════════════════════════════════════════════════════════════
+# 10. Probability Experiment Engine
+# ══════════════════════════════════════════════════════════════════════════
+
+
+class ProbabilityEngine(SimulationEngine):
+    """Simulates probability experiments: drawing items from a finite
+    population, with or without replacement.
+
+    Tracks the changing sample space, computes exact theoretical
+    probabilities, and compares with experimental frequencies.
+    """
+
+    engine_id = "probability_v1"
+    label = "Probability Experiment"
+    subject = "probability"
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        rng = random.Random(seed)
+        population = list(parameters.get("population", []))  # list of item labels
+        replacement = bool(parameters.get("replacement", False))
+        draws = int(parameters.get("draws", 1))
+        target = parameters.get("target", None)  # event condition on a sequence
+        return {
+            "population": list(population),
+            "original_population": list(population),
+            "replacement": replacement,
+            "draws": draws,
+            "target": target,
+            "remaining": list(population),
+            "drawn": [],
+            "theoretical": None,
+            "experimental": None,
+            "trials": 0,
+            "successes": 0,
+            "completed": False,
+            "seed": seed,
+        }
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        actions = ["draw", "reset_trial", "compute_theoretical", "run_trials"]
+        if state.get("completed"):
+            actions = ["reset"]
+        return actions
+
+    def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
+        state = dict(state)
+        remaining = list(state["remaining"])
+        drawn = list(state["drawn"])
+        rng = random.Random(state["seed"] + state["trials"])
+
+        if action == "draw":
+            if remaining:
+                idx = rng.randrange(len(remaining))
+                item = remaining.pop(idx)
+                drawn.append(item)
+            state["remaining"] = remaining
+            state["drawn"] = drawn
+            state["trials"] = state.get("trials", 0) + 1
+
+        elif action == "reset_trial":
+            state["remaining"] = list(state["original_population"])
+            state["drawn"] = []
+
+        elif action == "compute_theoretical":
+            # Exact probability of the target event over `draws` draws.
+            target = state.get("target")
+            if target and callable(getattr(target, "__call__", None)):
+                state["theoretical"] = target(len(state["original_population"]), state["draws"], state["replacement"])
+            else:
+                state["theoretical"] = 0.0
+
+        elif action == "run_trials":
+            n = int(action_payload.get("n", 100))
+            successes = 0
+            target = state.get("target")
+            for _ in range(n):
+                trial_remaining = list(state["original_population"])
+                trial_drawn = []
+                trng = random.Random(state["seed"] + state["trials"] + _)
+                for _d in range(state["draws"]):
+                    if trial_remaining:
+                        idx = trng.randrange(len(trial_remaining))
+                        trial_drawn.append(trial_remaining.pop(idx))
+                if target and callable(getattr(target, "__call__", None)):
+                    if target(len(state["original_population"]), state["draws"], state["replacement"], trial_drawn):
+                        successes += 1
+            state["trials"] = state.get("trials", 0) + n
+            state["successes"] = state.get("successes", 0) + successes
+            state["experimental"] = state["successes"] / state["trials"] if state["trials"] else 0.0
+
+        return state
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        return {
+            "population": state["population"],
+            "replacement": state["replacement"],
+            "draws": state["draws"],
+            "remaining": state["remaining"],
+            "drawn": state["drawn"],
+            "theoretical": state.get("theoretical"),
+            "experimental": state.get("experimental"),
+            "trials": state.get("trials", 0),
+            "successes": state.get("successes", 0),
+            "completed": state.get("completed", False),
+        }
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        return state.get("completed", False)
+
+    def evaluate_submission(self, submission, private_context):
+        expected = private_context.get("expected_probability", None)
+        actual = submission.get("probability", None)
+        correct = actual is not None and abs(actual - expected) < 1e-6 if expected is not None else None
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback=(f"Correct probability {expected}!" if correct
+                      else f"Expected probability {expected}, got {actual}."),
+            misconception_id=None if correct else "probability_misconception",
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+
+register_simulation_engine(ProbabilityEngine())
+

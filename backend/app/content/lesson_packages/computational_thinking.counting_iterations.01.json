@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.counting_iterations.01",
+  "content_version": 2,
+  "skill_id": "coding.loops",
+  "title": "Counting: How Many Times Does the Loop Run?",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A for-loop from start to end inclusive runs (end - start + 1) times.",
+      "parameters": {
+        "question": "Loop for i = 1 to 5 runs ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 times"
+          },
+          {
+            "id": "b",
+            "text": "4 times"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "1,2,3,4,5 is five values."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict iterations for for i = 3 to 7.",
+      "parameters": {
+        "question": "Iterations =",
+        "expected": 5
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "7 - 3 + 1 = 5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a loop that prints numbers 10 down to 1 and state its count.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "computational_thinking.counting_iterations.01.assess",
+      "hints": [
+        "for i = 10 down to 1 runs 10 times."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.loops",
+    "objective_hint": "Counting: How Many Times Does the Loop Run?",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "computational_thinking.repetition_and_loops.01"
+  ]
+}

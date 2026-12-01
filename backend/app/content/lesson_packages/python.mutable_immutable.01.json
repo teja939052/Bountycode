@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python.mutable_immutable.01",
+  "content_version": 2,
+  "skill_id": "python.mutable_immutable",
+  "title": "Python: Mutable vs Immutable Objects",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Lists are mutable (can change in place); strings are immutable (cannot).",
+      "parameters": {
+        "question": "Which can be changed in place after creation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a list"
+          },
+          {
+            "id": "b",
+            "text": "a string"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "s[0] = 'x' raises an error for a string."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict: s = 'hi'; s[0] = 'H' — what happens?",
+      "parameters": {
+        "question": "Result:",
+        "options": [
+          {
+            "id": "a",
+            "text": "TypeError (strings are immutable)"
+          },
+          {
+            "id": "b",
+            "text": "s becomes 'Hi'"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Strings cannot be modified by index assignment."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write Python code showing a list mutation that is allowed, and a string mutation that raises an error.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "python.mutable_immutable.01.assess",
+      "hints": [
+        "lst[0] = 9 works; s[0] = 'x' raises TypeError."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "python.mutable_immutable",
+    "objective_hint": "Python: Mutable vs Immutable Objects",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.lists"
+  ]
+}

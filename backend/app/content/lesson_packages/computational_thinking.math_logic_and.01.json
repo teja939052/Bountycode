@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.math_logic_and.01",
+  "content_version": 2,
+  "skill_id": "coding.boolean",
+  "title": "Mathematical Logic: AND — Both Conditions Must Hold",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "AND is true only when both operands are true.",
+      "parameters": {
+        "question": "true AND true is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "true"
+          },
+          {
+            "id": "b",
+            "text": "false"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "AND needs both sides true."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Count how many rows of the AND truth table are true.",
+      "parameters": {
+        "question": "Number of true rows in AND truth table =",
+        "expected": 1
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Only true AND true gives true: 1 row out of 4."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "AND vs OR: which requires both conditions?",
+      "parameters": {
+        "question": "Which operator requires BOTH conditions true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "AND"
+          },
+          {
+            "id": "b",
+            "text": "OR"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "AND: both true. OR: at least one true."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a condition that is true only when a student has ID AND has paid fees.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "computational_thinking.math_logic_and.01.assess",
+      "hints": [
+        "Use AND between the two checks."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.boolean",
+    "objective_hint": "Mathematical Logic: AND — Both Conditions Must Hold",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "computational_thinking.boolean_expressions.01"
+  ]
+}

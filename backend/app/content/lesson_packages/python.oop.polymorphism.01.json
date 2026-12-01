@@ -1,64 +1,98 @@
 {
   "schema_version": 1,
   "lesson_id": "python.oop.polymorphism.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.polymorphism",
-  "title": "Python Polymorphism \u2014 Duck Typing",
-  "estimated_minutes": 20,
+  "title": "Python Polymorphism: Duck Typing",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "python_reference_v1",
       "scored": false,
-      "objective": "Observe duck typing \u2014 objects used by behavior not type",
+      "objective": "Python duck typing: different objects respond to the same method call; the object's behaviour, not its declared type, matters.",
       "parameters": {
-        "program": [
+        "objects": [
           {
-            "op": "assign",
-            "variable": "x",
-            "expression": {
-              "kind": "literal",
-              "value": 10
-            }
+            "id": "duck",
+            "type": "scalar",
+            "value": "quack"
           },
           {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "x"
-            }
+            "id": "person",
+            "type": "scalar",
+            "value": "I imitate a duck"
           }
-        ]
+        ],
+        "names": {}
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "bind_name",
+        "invoke_method",
+        "inspect"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Any object with a speak() method can be used where speak() is expected."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": false,
+      "objective": "Predict: a function that calls obj.speak() on a Duck and a Person that both define speak().",
+      "parameters": {
+        "objects": [
+          {
+            "id": "duck",
+            "type": "scalar",
+            "value": "quack"
+          },
+          {
+            "id": "person",
+            "type": "scalar",
+            "value": "quack-quack"
+          }
+        ],
+        "names": {}
+      },
+      "allowed_actions": [
+        "invoke_method",
+        "inspect"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Both objects implement speak(); the caller works with either."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Write polymorphic functions using duck typing",
+      "objective": "Write a Python function that accepts any object with a speak() method and call it with Duck and Person objects.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "run_tests",
         "submit"
       ],
       "assessment_ref": "python.oop.polymorphism.01.assess",
-      "hints": [],
+      "hints": [
+        "def make_it_speak(obj): obj.speak()"
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -68,15 +102,14 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "python.oop.polymorphism",
-    "objective_hint": "duck typing",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "canonical_skill": "coding.polymorphism",
+    "objective_hint": "Python Polymorphism: Duck Typing",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
   "prerequisites": [
-    "python.oop.inheritance.02"
+    "coding.classes",
+    "coding.functions"
   ]
 }

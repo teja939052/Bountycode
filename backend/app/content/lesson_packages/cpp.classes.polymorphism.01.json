@@ -1,45 +1,170 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.classes.polymorphism.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "cpp.polymorphism",
-  "title": "C++ Polymorphism \u2014 Virtual Functions",
+  "title": "C++ Polymorphism: Base Pointer to Derived Object",
   "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "cpp_polymorphism_v1",
       "scored": false,
-      "objective": "Observe virtual function dispatch through base pointer",
+      "objective": "A base pointer can address a derived object, but only members declared in the base (static) type are accessible through it.",
       "parameters": {
-        "program": [
+        "classes": [
           {
-            "op": "assign",
-            "variable": "x",
-            "expression": {
-              "kind": "literal",
-              "value": 10
+            "name": "Shape",
+            "extends": null,
+            "methods": [
+              {
+                "name": "area",
+                "return": "0",
+                "virtual": true
+              },
+              {
+                "name": "name",
+                "return": "Shape",
+                "virtual": false
+              }
+            ]
+          },
+          {
+            "name": "Circle",
+            "extends": "Shape",
+            "methods": [
+              {
+                "name": "area",
+                "return": "pi*r*r",
+                "virtual": true
+              }
+            ]
+          },
+          {
+            "name": "Square",
+            "extends": "Shape",
+            "methods": [
+              {
+                "name": "area",
+                "return": "side*side",
+                "virtual": true
+              }
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "id": "o1",
+            "class": "Circle",
+            "fields": {
+              "r": 3
             }
           },
           {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "x"
+            "id": "o2",
+            "class": "Square",
+            "fields": {
+              "side": 4
             }
           }
-        ]
+        ],
+        "references": {
+          "s1": "o1",
+          "s2": "o2"
+        }
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "bind_reference",
+        "call_method",
+        "inspect"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Through Shape* you can call virtual area(), but not Circle-only methods."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "cpp_polymorphism_v1",
+      "scored": false,
+      "objective": "Predict the output of area() through a Shape* to a Circle.",
+      "parameters": {
+        "classes": [
+          {
+            "name": "Shape",
+            "extends": null,
+            "methods": [
+              {
+                "name": "area",
+                "return": "0",
+                "virtual": true
+              },
+              {
+                "name": "name",
+                "return": "Shape",
+                "virtual": false
+              }
+            ]
+          },
+          {
+            "name": "Circle",
+            "extends": "Shape",
+            "methods": [
+              {
+                "name": "area",
+                "return": "pi*r*r",
+                "virtual": true
+              }
+            ]
+          },
+          {
+            "name": "Square",
+            "extends": "Shape",
+            "methods": [
+              {
+                "name": "area",
+                "return": "side*side",
+                "virtual": true
+              }
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "id": "o1",
+            "class": "Circle",
+            "fields": {
+              "r": 3
+            }
+          },
+          {
+            "id": "o2",
+            "class": "Square",
+            "fields": {
+              "side": 4
+            }
+          }
+        ],
+        "references": {
+          "s1": "o1",
+          "s2": "o2"
+        }
+      },
+      "allowed_actions": [
+        "call_method",
+        "inspect"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Dynamic dispatch selects Circle::area()."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -48,55 +173,20 @@
     {
       "id": "debug",
       "intent": "debug",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
-      "scored": false,
-      "objective": "Identify missing virtual keyword issues",
-      "parameters": {
-        "program": [
-          {
-            "op": "assign",
-            "variable": "x",
-            "expression": {
-              "kind": "literal",
-              "value": 10
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "x"
-            }
-          }
-        ]
-      },
-      "allowed_actions": [
-        "step_forward",
-        "step_backward"
-      ],
-      "assessment_ref": null,
-      "hints": [],
-      "misconception_ids": [
-        "cpp.polymorphism.non_virtual_dispatch"
-      ],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
-    },
-    {
-      "id": "assess",
-      "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement virtual functions and override",
+      "objective": "Find the bug: a program expects derived behaviour through a base pointer but the base method runs instead (missing virtual).",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "run_tests",
         "submit"
       ],
       "assessment_ref": "cpp.classes.polymorphism.01.assess",
-      "hints": [],
+      "hints": [
+        "Check whether the base method is declared virtual."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -107,14 +197,12 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "cpp.polymorphism",
-    "objective_hint": "dynamic dispatch",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "C++ Polymorphism: Base Pointer to Derived Object",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
   "prerequisites": [
-    "cpp.classes.inheritance.02"
+    "cpp.polymorphism.01"
   ]
 }

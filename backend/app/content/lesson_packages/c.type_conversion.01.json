@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.type_conversion.01",
+  "content_version": 2,
+  "skill_id": "c.type_casting_c",
+  "title": "C: Implicit and Explicit Type Conversion",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Integer division truncates; cast to float before dividing for a fractional result.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "literal",
+              "value": 7
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "b",
+            "expression": {
+              "kind": "literal",
+              "value": 2
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "r",
+            "expression": {
+              "kind": "arithmetic",
+              "left": "a",
+              "op": "/",
+              "right": "b"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "7 / 2 in integer arithmetic = 3, not 3.5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict 7 / 2 in C integer division.",
+      "parameters": {
+        "question": "Result =",
+        "expected": 3
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Truncates toward zero."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write C code to compute 7.0 / 2 as a floating-point result.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "c.type_conversion.01.assess",
+      "hints": [
+        "Use 7.0 / 2 or cast one operand to double."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "c.type_casting_c",
+    "objective_hint": "C: Implicit and Explicit Type Conversion",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.types_integers.01"
+  ]
+}

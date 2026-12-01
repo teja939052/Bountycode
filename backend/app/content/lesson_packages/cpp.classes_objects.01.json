@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "cpp.classes_objects.01",
+  "content_version": 2,
+  "skill_id": "cpp.classes_objects",
+  "title": "C++: Classes and Objects — State and Behaviour",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A class is a blueprint; an object is an instance with its own state.",
+      "parameters": {
+        "question": "An object holds ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "its own data (state)"
+          },
+          {
+            "id": "b",
+            "text": "only the class code"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Each object has its own member values."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict how many objects are created: Student s1, s2;",
+      "parameters": {
+        "question": "Objects =",
+        "expected": 2
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "s1 and s2 are two objects."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a C++ class Rectangle with width, height and an area() method.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "cpp.classes_objects.01.assess",
+      "hints": [
+        "class Rectangle { int w,h; int area(){return w*h;} };"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "cpp.classes_objects",
+    "objective_hint": "C++: Classes and Objects — State and Behaviour",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

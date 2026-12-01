@@ -1,38 +1,111 @@
 {
   "schema_version": 1,
   "lesson_id": "sql.normalization.02",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "sql.normalization",
-  "title": "SQL Normalization \u2014 1NF, 2NF, 3NF",
-  "estimated_minutes": 25,
+  "title": "Normalization: Decompose Into 3NF Using Attribute Closure",
+  "estimated_minutes": 35,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "sql_lab",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "relational_table_v1",
       "scored": false,
-      "objective": "Understand sql normalization \u2014 1nf, 2nf, 3nf",
+      "objective": "Normalization removes redundancy by decomposing a relation using functional dependencies: compute attribute closures, find candidate keys, split into 3NF relations that are lossless and dependency-preserving.",
       "parameters": {
-        "operation": "select",
-        "tables": {
-          "employees": [
-            {
-              "id": 1,
-              "name": "Arun",
-              "salary": 50000
-            }
-          ]
-        }
+        "operation": "project",
+        "tables": [
+          {
+            "name": "Enrolment",
+            "columns": [
+              "student_id",
+              "name",
+              "major",
+              "advisor"
+            ],
+            "rows": [
+              [
+                "s1",
+                "Aman",
+                "CS",
+                "Dr. Rao"
+              ],
+              [
+                "s2",
+                "Bina",
+                "CS",
+                "Dr. Rao"
+              ],
+              [
+                "s3",
+                "Chetan",
+                "Math",
+                "Dr. Shah"
+              ]
+            ]
+          }
+        ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "inspect"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "FDs: student_id → name, major; major → advisor."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Candidate key of Enrolment?",
+      "parameters": {
+        "operation": "project",
+        "tables": [
+          {
+            "name": "Enrolment",
+            "columns": [
+              "student_id",
+              "name",
+              "major",
+              "advisor"
+            ],
+            "rows": [
+              [
+                "s1",
+                "Aman",
+                "CS",
+                "Dr. Rao"
+              ],
+              [
+                "s2",
+                "Bina",
+                "CS",
+                "Dr. Rao"
+              ],
+              [
+                "s3",
+                "Chetan",
+                "Math",
+                "Dr. Shah"
+              ]
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "inspect"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "student_id determines all attributes → candidate key {student_id}."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -44,14 +117,48 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Write sql normalization \u2014 1nf, 2nf, 3nf query",
+      "objective": "Decompose Enrolment into 3NF: one relation for student facts, one for major→advisor.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "run_tests",
         "submit"
       ],
       "assessment_ref": "sql.normalization.02.assess",
-      "hints": [],
+      "hints": [
+        "Student(student_id, name, major); Major(major, advisor)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A decomposition must be lossless: joining the pieces recovers the original.",
+      "parameters": {
+        "question": "Lossless decomposition means ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "no information is lost on rejoin"
+          },
+          {
+            "id": "b",
+            "text": "some rows are dropped"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Lossless = the natural join reconstructs the original relation."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -62,12 +169,12 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "sql.normalization",
-    "objective_hint": "sql normalization \u2014 1nf, 2nf, 3nf",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Normalization: Decompose Into 3NF Using Attribute Closure",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
-  "prerequisites": []
+  "prerequisites": [
+    "sql.normalization.fds.01"
+  ]
 }

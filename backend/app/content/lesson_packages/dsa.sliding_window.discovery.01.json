@@ -1,21 +1,20 @@
 {
   "schema_version": 1,
   "lesson_id": "dsa.sliding_window.discovery.01",
-  "content_version": 1,
-  "skill_id": "dsa.two_pointers",
-  "title": "Sliding Window Discovery",
-  "estimated_minutes": 30,
+  "content_version": 2,
+  "skill_id": "dsa.fixed_sliding_window",
+  "title": "Sliding Window: Constructive Discovery from Naive Recomputation",
+  "estimated_minutes": 35,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "array_lab",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "array_algorithm_v1",
       "scored": false,
-      "objective": "Observe sliding window - compare naive O(n*k) vs incremental O(n)",
+      "objective": "The naive way to sum every fixed-size window recomputes from scratch each time (O(n·k)). The sliding-window insight: reuse the previous sum — subtract the outgoing element, add the incoming one (O(n)).",
       "parameters": {
-        "algorithm": "sliding_window",
         "array": [
           1,
           2,
@@ -23,15 +22,47 @@
           4,
           5
         ],
-        "window_size": 3
+        "algorithm": "traverse",
+        "pointers": {}
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "move_pointer",
+        "compare",
+        "advance"
       ],
       "assessment_ref": null,
       "hints": [
-        "Moving window: subtract outgoing, add incoming"
+        "Window [1,2,3] sum=6. Slide to [2,3,4]: subtract 1, add 4 → 9."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Predict the next window sum after sliding one step.",
+      "parameters": {
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "traverse",
+        "pointers": {}
+      },
+      "allowed_actions": [
+        "advance",
+        "inspect"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "6 - 1 + 4 = 9."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -43,15 +74,47 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement sliding window maximum sum",
+      "objective": "Implement the fixed sliding-window sum: maintain running sum, subtract outgoing, add incoming.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "run_tests",
         "submit"
       ],
       "assessment_ref": "dsa.sliding_window.discovery.01.assess",
       "hints": [
-        "Window[i..i+k-1] sum = previous sum - arr[i-1] + arr[i+k-1]"
+        "sum = sum - arr[i-k] + arr[i] on each slide."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "When is sliding window NOT appropriate?",
+      "parameters": {
+        "question": "Sliding window needs a ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "fixed-size contiguous window"
+          },
+          {
+            "id": "b",
+            "text": "random subset of elements"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Sliding window requires a fixed, contiguous window over the array."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -62,13 +125,14 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "dsa.two_pointers",
-    "objective_hint": "Sliding Window Discovery",
+    "canonical_skill": "dsa.fixed_sliding_window",
+    "objective_hint": "Sliding Window: Constructive Discovery from Naive Recomputation",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
   "prerequisites": [
-    "dsa.arrays.traversal.01"
+    "coding.arrays",
+    "coding.loops"
   ]
 }

@@ -3,30 +3,37 @@
   "lesson_id": "aptitude.probability.01",
   "content_version": 2,
   "skill_id": "aptitude.probability",
-  "title": "Basic Probability",
-  "estimated_minutes": 20,
+  "title": "Probability: Drawing from a Finite Population",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "probability_v1",
       "scored": false,
-      "objective": "Probability ranges from 0 to 1",
+      "objective": "Probability = (favourable outcomes) / (total equally likely outcomes). Drawing from a finite population changes the sample space.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 25
+        "population": [
+          "R",
+          "R",
+          "B",
+          "B",
+          "B"
+        ],
+        "replacement": false,
+        "draws": 1,
+        "target": null
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "draw",
+        "compute_theoretical",
+        "inspect"
       ],
       "assessment_ref": null,
       "hints": [
-        "Probability ranges from 0 to 1",
-        "P(event) = favorable outcomes / total outcomes"
+        "P(red) = 2 red / 5 total = 2/5 = 0.4."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -35,23 +42,29 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "probability_v1",
       "scored": false,
-      "objective": "Predict the outcome for Basic Probability",
+      "objective": "Predict P(drawing red) from 2 red and 3 blue balls.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 25
+        "population": [
+          "R",
+          "R",
+          "B",
+          "B",
+          "B"
+        ],
+        "replacement": false,
+        "draws": 1,
+        "target": null
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "compute_theoretical",
+        "inspect"
       ],
       "assessment_ref": null,
       "hints": [
-        "Probability ranges from 0 to 1",
-        "P(event) = favorable outcomes / total outcomes"
+        "2 favourable out of 5 total."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -60,17 +73,53 @@
     {
       "id": "construct",
       "intent": "construct",
-      "widget_id": "code_sandbox",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Apply Basic Probability independently",
-      "parameters": {},
+      "objective": "Compute P(both red) when drawing 2 balls without replacement.",
+      "parameters": {
+        "question": "Enter P(both red) as a decimal.",
+        "expected": 0.1
+      },
       "allowed_actions": [
-        "run_tests",
+        "enter_value",
         "submit"
       ],
-      "assessment_ref": "aptitude.probability.01.construct.assess",
-      "hints": [],
+      "assessment_ref": "aptitude.probability.01.assess",
+      "hints": [
+        "P = (2/5) x (1/4) = 2/20 = 0.1."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "With replacement the population stays the same; without it shrinks.",
+      "parameters": {
+        "question": "Without replacement, after drawing one red, reds left = ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One red was removed, so 2 - 1 = 1 red remains."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -81,7 +130,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "aptitude.probability",
-    "objective_hint": "Basic Probability",
+    "objective_hint": "Probability: Drawing from a Finite Population",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

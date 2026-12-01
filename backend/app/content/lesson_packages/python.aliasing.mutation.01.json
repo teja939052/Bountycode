@@ -1,42 +1,83 @@
 {
   "schema_version": 1,
   "lesson_id": "python.aliasing.mutation.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "python.object_references",
-  "title": "Python Aliasing vs Copying",
-  "estimated_minutes": 25,
+  "title": "Python Aliasing: Two Names, One Object",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "memory_pointer",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "python_reference_v1",
       "scored": false,
-      "objective": "Observe that Python variables are references - assigning b=a makes both point to same object",
+      "objective": "In Python, a name is a label bound to an object. Assigning a = b makes both names refer to the same object. Mutating the object through one name is visible through the other.",
       "parameters": {
-        "array_size": 3,
-        "element_size": 8,
-        "base_address": 2000,
-        "initial_values": [
-          10,
-          20,
-          30
-        ]
+        "objects": [
+          {
+            "id": "list1",
+            "type": "list",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "names": {
+          "a": "list1",
+          "b": "list1"
+        }
       },
       "allowed_actions": [
-        "declare_pointer",
-        "assign_pointer_address",
-        "dereference_read",
-        "dereference_write"
+        "bind_name",
+        "mutate_object",
+        "inspect"
       ],
       "assessment_ref": null,
       "hints": [
-        "b = a makes b point to the same list object as a"
+        "a and b both label the same list object.",
+        "Changing an element through b changes what a sees too."
       ],
-      "misconception_ids": [
-        "python.mutability.shared_reference"
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": false,
+      "objective": "Predict: a = [1, 2, 3]; b = a; b[0] = 99. What is a[0]?",
+      "parameters": {
+        "objects": [
+          {
+            "id": "list1",
+            "type": "list",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "names": {
+          "a": "list1",
+          "b": "list1"
+        }
+      },
+      "allowed_actions": [
+        "mutate_object",
+        "inspect"
       ],
+      "assessment_ref": null,
+      "hints": [
+        "b[0] = 99 mutates the shared list, so a[0] becomes 99."
+      ],
+      "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -46,15 +87,48 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Use .copy() or list() to create independent copies",
+      "objective": "Write Python code showing aliasing, then show how b = a.copy() breaks the alias so mutations are independent.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "python.aliasing.mutation.01.assess",
+      "assessment_ref": "python.aliasing.mutation.01.construct.assess",
       "hints": [
-        "b = a.copy() creates a new list; changes to b don't affect a"
+        "a = [1, 2, 3]; b = a makes aliases.",
+        "b = a.copy() creates a separate list object."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Reassignment vs mutation: reassigning b does not affect a.",
+      "parameters": {
+        "question": "a = [1, 2, 3]; b = a; b = [9, 9, 9]. Is a changed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No — b now labels a different object"
+          },
+          {
+            "id": "b",
+            "text": "Yes — a becomes [9, 9, 9]"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Reassignment rebinds b; it does not mutate the original object."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -66,12 +140,13 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "python.object_references",
-    "objective_hint": "Python Aliasing vs Copying",
+    "objective_hint": "Python Aliasing: Two Names, One Object",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
   "prerequisites": [
-    "python.variables.types.01"
+    "coding.variables",
+    "coding.lists"
   ]
 }

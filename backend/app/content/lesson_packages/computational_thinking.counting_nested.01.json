@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.counting_nested.01",
+  "content_version": 2,
+  "skill_id": "coding.nested_loops",
+  "title": "Counting Nested Loops: Total Inner-Body Executions",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Nested loops multiply: outer iterations × inner iterations.",
+      "parameters": {
+        "question": "Outer 4 times, inner 3 times → inner body runs ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "7"
+          },
+          {
+            "id": "b",
+            "text": "12"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "4 × 3 = 12."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict total prints for outer 1..3, inner 1..4.",
+      "parameters": {
+        "question": "Total prints =",
+        "expected": 12
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "3 × 4 = 12."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write nested loops that print all (row, col) pairs for 2 rows × 3 cols.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "computational_thinking.counting_nested.01.assess",
+      "hints": [
+        "Outer row 1..2, inner col 1..3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.nested_loops",
+    "objective_hint": "Counting Nested Loops: Total Inner-Body Executions",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "computational_thinking.nested_loops.01"
+  ]
+}

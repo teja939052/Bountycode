@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.types_objects.01",
+  "content_version": 2,
+  "skill_id": "java.classes_objects_java",
+  "title": "Java: Primitive Types vs Object References",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "int is a primitive holding a value; String is a reference to an object.",
+      "parameters": {
+        "question": "A String variable holds ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a reference to a String object"
+          },
+          {
+            "id": "b",
+            "text": "the characters directly"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Primitive types hold values; class types hold references."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict how many String objects: String a = \"hi\"; String b = a;",
+      "parameters": {
+        "question": "Objects =",
+        "expected": 1
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "b copies the reference, not a new object."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write Java code declaring an int and a String and printing both.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "java.types_objects.01.assess",
+      "hints": [
+        "int x = 5; String s = \"hi\";"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "java.classes_objects_java",
+    "objective_hint": "Java: Primitive Types vs Object References",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

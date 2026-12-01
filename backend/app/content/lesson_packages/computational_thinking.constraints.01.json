@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.constraints.01",
+  "content_version": 2,
+  "skill_id": "computational_thinking.problem_decomposition",
+  "title": "Problem Constraints: Eliminate Impossible Approaches",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Constraints rule out approaches that cannot satisfy requirements.",
+      "parameters": {
+        "question": "An O(n²) algorithm on n=100000 with a 1-second limit ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "is likely too slow"
+          },
+          {
+            "id": "b",
+            "text": "is always fast enough"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "n² = 10^10 operations is too many for 1 second."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which constraint favors a linear scan over sorting?",
+      "parameters": {
+        "question": "If you only need to check existence, use ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a single linear scan"
+          },
+          {
+            "id": "b",
+            "text": "sort then binary search"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Linear scan is O(n); sort is O(n log n). Existence needs just O(n)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "computational_thinking.problem_decomposition",
+    "objective_hint": "Problem Constraints: Eliminate Impossible Approaches",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "computational_thinking.operation_counting.01"
+  ]
+}

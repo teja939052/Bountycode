@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.state_trace_assignment.01",
+  "content_version": 2,
+  "skill_id": "coding.variables",
+  "title": "State Tracing: Assignment Changes Variable Values",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Trace a sequence of assignments by recording each variable's value.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "literal",
+              "value": 5
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "b",
+            "expression": {
+              "kind": "literal",
+              "value": 3
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "arithmetic",
+              "left": "a",
+              "op": "+",
+              "right": "b"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write down a and b after every line."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Predict final a after a=5; b=3; a=a+b.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "literal",
+              "value": 5
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "b",
+            "expression": {
+              "kind": "literal",
+              "value": 3
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "a",
+            "expression": {
+              "kind": "arithmetic",
+              "left": "a",
+              "op": "+",
+              "right": "b"
+            }
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "inspect"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "5 + 3 = 8."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Fix a trace bug: the intended sum is 10 but the code gives 8. Identify the wrong operand.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "computational_thinking.state_trace_assignment.01.assess",
+      "hints": [
+        "Check which variables are added."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.variables",
+    "objective_hint": "State Tracing: Assignment Changes Variable Values",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "computational_thinking.variables_and_state.01"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.types_integers.01",
+  "content_version": 2,
+  "skill_id": "c.type_casting_c",
+  "title": "C: Integer Types and Their Ranges",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "C integer types (int, short, long) have fixed ranges; values outside overflow.",
+      "parameters": {
+        "question": "Which C type typically holds the largest integer range?",
+        "options": [
+          {
+            "id": "a",
+            "text": "long"
+          },
+          {
+            "id": "b",
+            "text": "short"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "long is at least as large as int."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict sizeof(int) on a typical 32/64-bit system.",
+      "parameters": {
+        "question": "Typical sizeof(int) in bytes =",
+        "expected": 4
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "int is usually 4 bytes."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write C code declaring an int and printing its size with sizeof.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "c.types_integers.01.assess",
+      "hints": [
+        "#include <stdio.h>; sizeof(int)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "c.type_casting_c",
+    "objective_hint": "C: Integer Types and Their Ranges",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

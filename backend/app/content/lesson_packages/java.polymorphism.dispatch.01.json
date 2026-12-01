@@ -1,45 +1,126 @@
 {
   "schema_version": 1,
   "lesson_id": "java.polymorphism.dispatch.01",
-  "content_version": 1,
-  "skill_id": "cpp.polymorphism",
-  "title": "Java Dynamic Method Dispatch",
+  "content_version": 2,
+  "skill_id": "java.method_overriding",
+  "title": "Java Dynamic Dispatch: Overriding Through a Superclass Reference",
   "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
+      "simulation_engine_id": "java_dispatch_v1",
       "scored": false,
-      "objective": "Observe overridden method called through superclass reference",
+      "objective": "A reference of a superclass type can point to a subclass object. When you call an overridden method through that reference, the runtime (actual) object's method runs — this is dynamic dispatch.",
       "parameters": {
-        "program": [
+        "classes": [
           {
-            "op": "assign",
-            "variable": "x",
-            "expression": {
-              "kind": "literal",
-              "value": 10
-            }
+            "name": "Animal",
+            "extends": null,
+            "methods": [
+              {
+                "name": "makeSound",
+                "return": "Animal sound",
+                "virtual": true
+              }
+            ]
           },
           {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "x"
+            "name": "Dog",
+            "extends": "Animal",
+            "methods": [
+              {
+                "name": "makeSound",
+                "return": "Bark",
+                "virtual": true
+              },
+              {
+                "name": "fetch",
+                "return": "Fetching",
+                "virtual": false
+              }
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "id": "obj1",
+            "class": "Dog",
+            "fields": {
+              "name": "Rex"
             }
           }
-        ]
+        ],
+        "references": {
+          "pet": "obj1"
+        }
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "bind_reference",
+        "invoke_method",
+        "inspect"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "The reference pet has static type Animal but points to a Dog.",
+        "Calling pet.makeSound() runs Dog's override at runtime."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "java_dispatch_v1",
+      "scored": false,
+      "objective": "Predict which makeSound runs when pet (Animal reference to a Dog) calls it.",
+      "parameters": {
+        "classes": [
+          {
+            "name": "Animal",
+            "extends": null,
+            "methods": [
+              {
+                "name": "makeSound",
+                "return": "Animal sound",
+                "virtual": true
+              }
+            ]
+          },
+          {
+            "name": "Dog",
+            "extends": "Animal",
+            "methods": [
+              {
+                "name": "makeSound",
+                "return": "Bark",
+                "virtual": true
+              }
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "id": "obj1",
+            "class": "Dog",
+            "fields": {}
+          }
+        ],
+        "references": {
+          "pet": "obj1"
+        }
+      },
+      "allowed_actions": [
+        "invoke_method",
+        "inspect"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Dynamic dispatch uses the actual object type (Dog), not the reference type (Animal)."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -51,15 +132,48 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement virtual function dispatch with @Override",
+      "objective": "Write a small Java program with an Animal reference to a Dog and Cat, and show which makeSound runs for each.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "java.polymorphism.dispatch.01.assess",
+      "assessment_ref": "java.polymorphism.dispatch.01.construct.assess",
       "hints": [
-        "@Override annotation enables dynamic dispatch at runtime"
+        "Use a superclass reference pointing to subclass objects.",
+        "Call the overridden method through each reference."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Distinguish overloading (same name, different parameters, compile-time) from overriding (same signature in subclass, runtime dispatch).",
+      "parameters": {
+        "question": "Two methods both named makeSound: one takes no args, the other takes a String. This is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Overloading"
+          },
+          {
+            "id": "b",
+            "text": "Overriding"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Overloading = same method name, different parameter list."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -70,13 +184,14 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "cpp.polymorphism",
-    "objective_hint": "Java Dynamic Method Dispatch",
+    "canonical_skill": "java.method_overriding",
+    "objective_hint": "Java Dynamic Dispatch: Overriding Through a Superclass Reference",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
   "prerequisites": [
-    "java.inheritance.extends.01"
+    "java.classes_objects_java",
+    "java.inheritance_java"
   ]
 }

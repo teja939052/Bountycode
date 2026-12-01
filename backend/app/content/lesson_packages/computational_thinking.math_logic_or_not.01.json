@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.math_logic_or_not.01",
+  "content_version": 2,
+  "skill_id": "coding.boolean",
+  "title": "Mathematical Logic: OR and NOT",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "OR is true when at least one operand is true. NOT flips the value.",
+      "parameters": {
+        "question": "NOT false is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "true"
+          },
+          {
+            "id": "b",
+            "text": "false"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "NOT flips false to true."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Count true rows in the OR truth table.",
+      "parameters": {
+        "question": "True rows in OR truth table =",
+        "expected": 3
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "OR is false only when both are false: 3 true rows out of 4."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a condition true when a user is logged IN OR is a guest.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "computational_thinking.math_logic_or_not.01.assess",
+      "hints": [
+        "Use OR between logged_in and is_guest."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.boolean",
+    "objective_hint": "Mathematical Logic: OR and NOT",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "computational_thinking.math_logic_and.01"
+  ]
+}

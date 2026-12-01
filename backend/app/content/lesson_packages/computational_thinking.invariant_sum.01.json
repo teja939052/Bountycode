@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.invariant_sum.01",
+  "content_version": 2,
+  "skill_id": "pseudocode.invariant_identification",
+  "title": "Invariant: Running Sum Equals Sum of Seen Elements",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Loop invariant: after each iteration, total = sum of elements seen so far.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "total",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "while",
+            "condition": {
+              "kind": "comparison",
+              "left": "i",
+              "op": "<",
+              "right": 3
+            },
+            "body": [
+              {
+                "op": "assign",
+                "variable": "total",
+                "expression": {
+                  "kind": "arithmetic",
+                  "left": "total",
+                  "op": "+",
+                  "right": "i"
+                }
+              },
+              {
+                "op": "assign",
+                "variable": "i",
+                "expression": {
+                  "kind": "arithmetic",
+                  "left": "i",
+                  "op": "+",
+                  "right": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check total equals sum of processed elements each iteration."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict total after processing [2, 4, 6].",
+      "parameters": {
+        "question": "total =",
+        "expected": 12
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "2+4+6 = 12."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "State the invariant for a loop that counts even numbers.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "computational_thinking.invariant_sum.01.assess",
+      "hints": [
+        "count = number of even values seen so far."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "pseudocode.invariant_identification",
+    "objective_hint": "Invariant: Running Sum Equals Sum of Seen Elements",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "computational_thinking.correctness_invariants.01"
+  ]
+}

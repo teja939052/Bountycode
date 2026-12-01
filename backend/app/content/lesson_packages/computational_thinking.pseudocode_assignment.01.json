@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.pseudocode_assignment.01",
+  "content_version": 2,
+  "skill_id": "pseudocode.tracing",
+  "title": "Pseudocode: Assignment and Output Prediction",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "cloze_tokens",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Pseudocode describes steps in plain language. x = 5 means store 5 in x.",
+      "parameters": {
+        "text": "x = 5; y = x + 2; print y  →  y = ____.",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "7",
+            "options": [
+              "5",
+              "6",
+              "7"
+            ]
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_token_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "x=5, so y = 5 + 2 = 7."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict output: n = 4; n = n * 2; print n.",
+      "parameters": {
+        "question": "Output =",
+        "expected": 8
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "4 * 2 = 8."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write pseudocode to compute and print the average of two numbers.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "computational_thinking.pseudocode_assignment.01.assess",
+      "hints": [
+        "(a + b) / 2."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "pseudocode.tracing",
+    "objective_hint": "Pseudocode: Assignment and Output Prediction",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "computational_thinking.arithmetic_expressions.01"
+  ]
+}

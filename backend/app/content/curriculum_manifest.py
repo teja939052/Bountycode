@@ -149,6 +149,10 @@ SIMULATION_ENGINE_TYPES = (
     "relational_table_v1",    # filter, project, join, aggregate
     "constraint_v1",          # ordering, placement, relationship constraints
     "c_memory_v1",            # C memory addresses, pointers, dereferencing
+    "python_reference_v1",    # Python object references, aliasing, mutation
+    "java_dispatch_v1",       # Java method dispatch, overloading vs overriding
+    "cpp_polymorphism_v1",    # C++ virtual methods, dynamic dispatch
+    "probability_v1",         # sampling with/without replacement
 )
 
 
