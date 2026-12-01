@@ -32,6 +32,14 @@ const ParsonsPuzzle = lazy(() => import("./ParsonsPuzzle"));
 const ClozeTokens = lazy(() => import("./ClozeTokens"));
 const TreeVisualizer = lazy(() => import("./TreeVisualizer"));
 const StackQueueLab = lazy(() => import("./StackQueueLab").then((m) => ({ default: m.default as any })));
+const ArrayLab = lazy(() => import("./ArrayLab").then((m) => ({ default: m.default as any })));
+const LinkedListLab = lazy(() => import("./LinkedListLab").then((m) => ({ default: m.default as any })));
+const HashTableLab = lazy(() => import("./HashTableLab").then((m) => ({ default: m.default as any })));
+const TreeLab = lazy(() => import("./TreeLab").then((m) => ({ default: m.default as any })));
+const GraphLab = lazy(() => import("./GraphLab").then((m) => ({ default: m.default as any })));
+const RecursionLab = lazy(() => import("./RecursionLab").then((m) => ({ default: m.default as any })));
+const DPLab = lazy(() => import("./DPLab").then((m) => ({ default: m.default as any })));
+const SQLLab = lazy(() => import("./SQLLab").then((m) => ({ default: m.default as any })));
 
 export interface WidgetRegistryEntry {
   component: React.ComponentType<any>;
@@ -138,11 +146,53 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
     category: "dsa",
   },
 
-  // New laboratories
+  // Array & algorithm laboratories
   stack_queue_lab: {
     component: StackQueueLab,
     description: "Stack, Queue, and Deque laboratory with LIFO/FIFO visualization",
     category: "dsa",
+  },
+  array_lab: {
+    component: ArrayLab,
+    description: "Array laboratory (traversal, linear search, two pointers, sliding window, prefix sums, insert/delete)",
+    category: "dsa",
+  },
+  linked_list_lab: {
+    component: LinkedListLab,
+    description: "Linked list laboratory (insert, delete, reverse, search, cycle detection)",
+    category: "dsa",
+  },
+  hash_table_lab: {
+    component: HashTableLab,
+    description: "Hash table laboratory (chaining, linear probing, load factor, resizing)",
+    category: "dsa",
+  },
+  tree_lab: {
+    component: TreeLab,
+    description: "Tree laboratory (BST, AVL, heap - insert, delete, search, traverse, balance)",
+    category: "dsa",
+  },
+  graph_lab: {
+    component: GraphLab,
+    description: "Graph laboratory (BFS, DFS, Dijkstra, topological sort, MST Prim/Kruskal)",
+    category: "dsa",
+  },
+  recursion_lab: {
+    component: RecursionLab,
+    description: "Recursion laboratory (call stack, base cases, memoization, Tower of Hanoi)",
+    category: "dsa",
+  },
+  dp_lab: {
+    component: DPLab,
+    description: "Dynamic programming laboratory (fibonacci, knapsack, LCS, LIS, coin change, edit distance)",
+    category: "dsa",
+  },
+
+  // SQL laboratory
+  sql_lab: {
+    component: SQLLab,
+    description: "SQL laboratory (SELECT, WHERE, JOIN, GROUP BY, subqueries)",
+    category: "sql",
   },
 };
 
