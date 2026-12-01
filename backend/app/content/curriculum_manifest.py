@@ -112,6 +112,10 @@ WIDGET_TYPES = (
     "binary_search",        # binary search - interval visualization
     "sql_lab",              # SQL - SELECT, WHERE, JOIN, GROUP BY
     "recursion_lab",        # recursion - call stack visualization
+    # Advanced interactive laboratories
+    "dp_discovery_lab",     # DP table construction - students build DP tables cell by cell
+    "pointer_arithmetic_lab", # C pointer arithmetic - allocate, assign, dereference, increment/decrement
+    "probability_lab",        # Probability experimentation - draw balls, compare theoretical vs experimental
 )
 
 

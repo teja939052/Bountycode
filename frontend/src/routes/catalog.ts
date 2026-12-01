@@ -122,6 +122,10 @@ const AlumniExperiences = lazy(() => import("../pages/AlumniExperiences"));
 const PlacementDrives = lazy(() => import("../pages/PlacementDrives"));
 const PlacementCalendar = lazy(() => import("../pages/PlacementCalendar"));
 const IndianPlacement = lazy(() => import("../pages/IndianPlacement"));
+const CodingWorkspace = lazy(() => import("../components/CodingWorkspace"));
+const PracticeArena = lazy(() => import("../pages/PracticeArena"));
+const MockArena = lazy(() => import("../pages/MockArena"));
+const MistakeNotebook = lazy(() => import("../pages/MistakeNotebook"));
 
 const AIMentor = lazy(() => import("../pages/AIMentor"));
 const StudyTimer = lazy(() => import("../pages/StudyTimer"));
@@ -1047,6 +1051,46 @@ export const ROUTE_CATALOG: RouteDefinition[] = [
     apis: [],
     loading: "Loading calendar…",
     navLocation: "company-tracks",
+  },
+  {
+    id: "coding-workspace",
+    path: "/practice/:questionId/code",
+    hub: "practice",
+    auth: "protected",
+    component: CodingWorkspace,
+    apis: ["/api/v1/questions/:questionId"],
+    loading: "Loading problem…",
+    navLocation: "practice",
+  },
+  {
+    id: "practice-arena",
+    path: "/practice-arena",
+    hub: "practice",
+    auth: "protected",
+    component: PracticeArena,
+    apis: ["/api/v1/questions/browse"],
+    loading: "Loading problems…",
+    navLocation: "practice",
+  },
+  {
+    id: "mock-arena",
+    path: "/mock-arena",
+    hub: "practice",
+    auth: "protected",
+    component: MockArena,
+    apis: ["/api/v1/questions/browse"],
+    loading: "Loading mock…",
+    navLocation: "practice",
+  },
+  {
+    id: "mistake-notebook",
+    path: "/mistake-notebook",
+    hub: "practice",
+    auth: "protected",
+    component: MistakeNotebook,
+    apis: ["/api/v1/questions/attempts"],
+    loading: "Loading mistakes…",
+    navLocation: "practice",
   },
   {
     id: "indian-placement",

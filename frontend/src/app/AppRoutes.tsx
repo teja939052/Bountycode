@@ -1,6 +1,10 @@
 import { useRef, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { lazy } from "react";
+import CodingWorkspace from "../components/CodingWorkspace";
+import PracticeArena from "../pages/PracticeArena";
+import MockArena from "../pages/MockArena";
+import MistakeNotebook from "../pages/MistakeNotebook";
 import Landing from "../pages/Landing";
 import {
   Login,
@@ -198,6 +202,33 @@ export function AnimatedRoutes() {
         <Route path="/company-prep" element={<CompanyPrepPage />} />
         <Route path="/levels" element={<Navigate to="/skills" replace />} />
         <Route path="/role-select" element={<Navigate to="/target" replace />} />
+
+        {/* Practice Routes */}
+        <Route
+          path="/practice-arena"
+          element={
+            <FeatureErrorBoundary featureName="Practice Arena">
+              <PracticeArena />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/mock-arena"
+          element={
+            <FeatureErrorBoundary featureName="Mock Arena">
+              <MockArena />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/mistake-notebook"
+          element={
+            <FeatureErrorBoundary featureName="Mistake Notebook">
+              <MistakeNotebook />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route path="/practice/:questionId/code" element={<CodingWorkspace />} />
 
         {/* Interview Routes */}
         <Route
