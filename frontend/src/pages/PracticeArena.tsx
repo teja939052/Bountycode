@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import api from "@/services/api";
@@ -8,7 +8,7 @@ import {
   BookOpen, Search, Filter, Hash, ExternalLink, ArrowRight, Lock, Clock,
   Target, Flame, Award, BarChart, Sparkles, ChevronDown, ChevronLeft, ChevronRight,
   User, Briefcase, CheckCircle, Clock as ClockIcon, TrendingUp, RotateCcw, Eye,
-  Bookmark, SortAsc
+  Bookmark, SortAsc, ArrowUp, ArrowDown, ArrowUpDown
 } from "lucide-react";
 import useReducedMotion from "@/hooks/useReducedMotion";
 import useAuthStore from "@/store/authStore";
@@ -39,7 +39,14 @@ const TYPE_LABELS: Record<string, string> = {
   hr: "HR",
 };
 
-const PRACTICE_MODES = [
+type PracticeMode = {
+  key: "topic" | "pattern" | "company" | "mixed" | "weakness" | "bookmarked";
+  label: string;
+  desc: string;
+  icon: React.ComponentType<any>;
+};
+
+const PRACTICE_MODES: PracticeMode[] = [
   { key: "topic", label: "Topic Practice", desc: "Practice by specific topic", icon: BookOpen },
   { key: "pattern", label: "Pattern Practice", desc: "Practice by algorithmic pattern", icon: Flame },
   { key: "company", label: "Company Practice", desc: "Practice company-specific questions", icon: Briefcase },
@@ -89,6 +96,7 @@ export default function PracticeArena() {
     role: "",
     type: "",
     difficulty: "",
+    category: "",
     topic: "",
     sub_topic: "",
     pattern: "",
@@ -97,7 +105,7 @@ export default function PracticeArena() {
   });
   const reduced = useReducedMotion();
 
-  const [browseData, setBrowseData] = useState<{ questions: any[]; total: number; pages: number } | null>(null);
+  const [browseData, setBrowseData] = useState<{ questions: any[]; total: number; pages: number; stats?: any } | null>(null);
   const [filtersData, setFiltersData] = useState<any>(null);
 
   const questions = browseData?.questions || [];
@@ -213,7 +221,7 @@ export default function PracticeArena() {
         </div>
 
         {/* Practice Modes */}
-        <Card pad="md" className="mb-6">
+        <Card className="p-4 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <Hash size={16} className="text-primary" />
             <h2 className="text-sm font-bold text-text-primary">Choose Practice Mode</h2>
@@ -228,7 +236,7 @@ export default function PracticeArena() {
                 onClick={() => setSelectedMode(mode.key)}
               >
                 <div className="flex items-center gap-2 shrink-0">
-                  {mode.icon}
+                  {React.createElement(mode.icon)}
                   <span>{mode.label}</span>
                 </div>
                 <span className="ml-auto text-[10px] text-text-muted">{mode.desc}</span>
@@ -301,7 +309,7 @@ export default function PracticeArena() {
             animate={{ opacity: 1, height: "auto" }}
             className="mb-6"
           >
-            <Card pad="md">
+            <Card className="p-4">
               <div className="grid md:grid-cols-4 gap-4">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-text-muted mb-1 block">
@@ -380,10 +388,14 @@ export default function PracticeArena() {
         {/* Loading */}
         {loading ? (
           <div className="flex justify-center py-10">
-            <QuestionCardSkeleton count={5} />
+            <div className="space-y-3" style={{ width: "240px" }}>
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="h-20 rounded-xl border border-white/10 bg-white/5 animate-pulse" />
+              ))}
+            </div>
           </div>
         ) : filteredQuestions.length === 0 ? (
-          <Card tone="default" className="text-center py-12">
+          <Card className="text-center py-12">
             <BookOpen size={48} className="mx-auto text-text-muted mb-4" />
             <p className="text-text-muted mb-2">No questions found</p>
             <p className="text-[10px] text-text-muted">Try adjusting your filters or practice mode</p>

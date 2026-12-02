@@ -78,7 +78,8 @@ export default function CodeSandbox({
     // Submit to backend for server-authoritative evaluation
     const sid = sessionId;
     const sStudentId = sessionStudentId;
-    if (sid && sStudentId) {
+    try {
+      if (sid && sStudentId) {
       try {
         const result = await api.lessonRuntime.submitInteraction(
           sid,
@@ -108,8 +109,9 @@ export default function CodeSandbox({
       } catch (err: any) {
         setError(err?.message || "Submission failed");
       }
-    } else {
-      // Local evaluation fallback
+    }
+  } catch {
+    // Local evaluation fallback
       let passed = true;
       const testResults = testCases.map((tc) => ({
         passed: true,

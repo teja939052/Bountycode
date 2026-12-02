@@ -18,6 +18,11 @@ import { systemDesignApi, systemDesignTestsApi } from "./systemDesign.ts";
 import { communityApi, dailyApi, learningApi } from "./community.ts";
 import { adaptiveApi, predictorApi, readinessApi } from "./adaptive.ts";
 import {
+  diagnosticApi,
+  roadmapApi,
+  companyApi,
+} from "./adaptive.ts";
+import {
   personalDashboardApi,
   dsaFingerprintApi,
   playlistsApi,
@@ -39,6 +44,7 @@ import { metricsApi } from "./metrics.ts";
 import { flatApi } from "./flat.ts";
 import { lessonsApi } from "./lessons.ts";
 import { lessonRuntimeApi } from "./lessonRuntime.ts";
+import { journeyApi } from "./journey.ts";
 import { flatOverrides } from "./flatOverrides.ts";
 import { blogApi } from "./blog.ts";
 
@@ -68,6 +74,9 @@ const api = {
   daily: dailyApi,
   learning: learningApi,
   adaptive: adaptiveApi,
+  diagnostic: diagnosticApi,
+  roadmap: roadmapApi,
+  company: companyApi,
   predictor: predictorApi,
   readiness: readinessApi,
   personalDashboard: personalDashboardApi,
@@ -113,6 +122,7 @@ const api = {
   ...flatOverrides,
   lessons: lessonsApi,
   lessonRuntime: lessonRuntimeApi,
+  journey: journeyApi,
 };
 
 export default api;
@@ -142,6 +152,9 @@ export {
   dailyApi,
   learningApi,
   adaptiveApi,
+  diagnosticApi,
+  roadmapApi,
+  companyApi,
   predictorApi,
   readinessApi,
   personalDashboardApi,

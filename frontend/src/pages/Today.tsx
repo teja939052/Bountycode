@@ -9,8 +9,8 @@ import {
   Target as TargetIcon
 } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
-import { Card, SectionHeader } from "@/components/design-system/Card";
-import { ReadinessRing } from "@/components/design-system/Progress";
+import { Card, SectionHeader } from "@/design-system/Card";
+import { ReadinessRing } from "@/design-system/Progress";
 import api from "@/services/api";
 
 type PlanTask = {
@@ -203,7 +203,7 @@ export default function Today() {
               <SectionHeader eyebrow="Today's Missions" title="Learning plan" />
               <div className="grid gap-4 mb-8">
                 {plan.map((task, i) => (
-                  <Card key={i} interactive={true} tone={task.type === "company_mission" ? "boss" : task.type === "repair" ? "coral" : "default"} onClick={() => {
+                  <Card key={i} interactive={true} tone={task.type === "company_mission" ? "boss" : task.type === "repair" ? "boss" : "default"} onClick={() => {
                     if (task.to) navigate(task.to);
                     else if (task.question_id) navigate(`/lesson/${task.question_id}`);
                     else navigate("/academy");

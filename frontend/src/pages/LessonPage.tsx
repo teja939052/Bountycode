@@ -22,6 +22,7 @@ import { candyGradient } from "../components/candy/palette";
 import type { CandyColor } from "../components/candy/palette";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import useReducedMotion from "../hooks/useReducedMotion";
+import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import useAuthStore from "../store/authStore";
 
 type LessonStep = {
@@ -46,6 +47,7 @@ type LessonStep = {
   function_name?: string;
   signature?: string;
   description?: string;
+  description_full?: string;
   starter_code?: string;
   test_cases?: Array<{ input: unknown[]; expected: unknown }>;
   hidden_test_cases?: Array<{ input: unknown[]; expected: unknown }>;
@@ -68,6 +70,10 @@ type LessonStep = {
   languages?: string[];
   starter_code_per_language?: Record<string, string>;
   signatures_per_language?: Record<string, string>;
+  step_order?: number;
+  values?: Array<{ id: string; text: string }>;
+  prompt?: string;
+  answer?: string | number;
 };
 
 type LessonContent = {
@@ -188,7 +194,7 @@ export default function LessonPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    api.lesson.getLesson<LessonContent>(lessonSlug).then(setLesson).finally(() => setLoading(false));
+        api.lessons.get(lessonSlug).then(setLesson).finally(() => setLoading(false));
   }, [lessonSlug]);
 
   const currentBuildStep = lesson?.guided_build.steps[activeBuildStep];
@@ -267,7 +273,7 @@ export default function LessonPage() {
     setBuildResult(null);
     setShowRepair(false);
     try {
-      const result: BuildResult = await api.lesson.submitBuild(lessonSlug, {
+      const result: BuildResult = await (api as any).lesson.submitBuild(lessonSlug, {
         code,
         function_name: currentBuildStep.function_name || "",
         language: "python",
@@ -303,7 +309,7 @@ export default function LessonPage() {
   const handleAssessSubmit = useCallback(async () => {
     const timeSpent = Math.floor((Date.now() - startTime) / 1000);
     try {
-      const result = await api.lesson.checkAssessment(lessonSlug, {
+      const result = await (api as any).lesson.checkAssessment(lessonSlug, {
         answers: assessmentAnswers,
         time_spent_seconds: timeSpent,
       });
@@ -318,7 +324,7 @@ export default function LessonPage() {
     if (assessmentScore === null) return;
     const timeSpent = Math.floor((Date.now() - startTime) / 1000);
     try {
-      const result = await api.lesson.completeLesson(lessonSlug, {
+      const result = await (api as any).lesson.completeLesson(lessonSlug, {
         score: assessmentScore,
         time_spent_seconds: timeSpent,
       });
@@ -1014,7 +1020,7 @@ export default function LessonPage() {
                 setBuildResult(null);
                 setShowTransferRepair(false);
                 try {
-                  const result: BuildResult = await api.lesson.submitTransfer(lessonSlug, {
+                  const result: BuildResult = await (api as any).lesson.submitTransfer(lessonSlug, {
                     code,
                     function_name: lesson.transfer_challenge.function_name || "",
                     language: "python",

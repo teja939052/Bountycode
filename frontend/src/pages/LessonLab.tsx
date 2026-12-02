@@ -9,7 +9,6 @@ import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
 import { WIDGET_REGISTRY, getWidget } from "@/components/widgets/widgetRegistry";
-import { loadLessonPackage } from "@/services/lessonPackage";
 import DecisionCard from "@/components/widgets/DecisionCard";
 
 
@@ -23,7 +22,7 @@ type LessonStep = {
   visual?: string;
   instruction?: string;
   prompt?: string;
-  options?: Array<{ id: string; text: string }>;
+  options?: Array<{ id: string; text: string; correct?: boolean }>;
   correct_index?: number;
   correct_order?: number[];
   explanation?: string;
@@ -74,19 +73,6 @@ type AnswerResult = {
   misconception_id: string | null;
 } | null;
 
-const WIDGET_MAP: Record<string, React.ComponentType<any>> = {
-  memory_pointer: MemoryPointer,
-  execution_stepper: ExecutionStepper,
-  mathematical: MathSlider,
-  constraint_puzzle: ConstraintArranger,
-  table_manipulation: TableManipulator,
-  numerical_entry: NumericalEntry,
-  decision_card: DecisionCard,
-  code_sandbox: CodeSandbox,
-  parsons_puzzle: ParsonsPuzzle,
-  cloze_tokens: ClozeTokens,
-};
-
 export default function LessonLab() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -105,26 +91,7 @@ export default function LessonLab() {
     const init = async () => {
       setLoading(true);
       try {
-        // 1. Try loading a versioned lesson package (data-driven path).
-        //    Any schema-conformant package renders through the shared widget
-        //    registry without lesson-specific TypeScript.
-        const pkg = await loadLessonPackage(slug);
-        if (pkg && !cancelled) {
-          setLesson(pkg);
-          if (pkg.canonical_skill) {
-            try {
-              const started = await api.lessonRuntime.startSession(pkg.canonical_skill);
-              setSessionId(started.session_id);
-              setSessionStudentId(started.student_id);
-            } catch {
-              // fail-open
-            }
-          }
-          setLoading(false);
-          return;
-        }
-
-        // 2. Fall back to the legacy vertical-slice lesson content.
+        // Load lesson content - try the vertical slice API first
         let lessonData: any = null;
         try {
           const resp = await fetch(`/api/v1/lesson/${slug}`);
@@ -135,6 +102,7 @@ export default function LessonLab() {
           // fall through
         }
 
+        // If not found in vertical slice, try lessons API
         if (!lessonData) {
           try {
             const resp = await api.lessons.get(slug);
@@ -170,7 +138,8 @@ export default function LessonLab() {
             visual: s.visual,
             instruction: s.instruction,
             prompt: s.prompt,
-            options: (s.options || []).map(({ id, text }) => ({ id, text })),
+            options: s.options,
+            correct_index: s.correct_index,
             correct_order: s.correct_order,
             explanation: s.explanation,
             starter_code: s.starter_code || s.code,
@@ -198,20 +167,14 @@ export default function LessonLab() {
 
         setLesson(lessonContent);
 
-        // Start a runtime session for this lesson.
-        // Scored activities MUST fail closed when an authorized server session
-        // cannot be established; unscored teaching activities may run locally.
-        const hasScored = lessonContent.steps.some((s) => s.step_type === "assessment");
+        // Start a runtime session for this lesson
         if (lessonContent.canonical_skill) {
           try {
             const started = await api.lessonRuntime.startSession(lessonContent.canonical_skill);
             setSessionId(started.session_id);
             setSessionStudentId(started.student_id);
           } catch {
-            if (hasScored) {
-              setStepError("Unable to start a secure session for this assessed lesson. Try again.");
-            }
-            // fail-open only for explicitly unscored teaching activities
+            // fail-open - lesson can still run without backend session
           }
         }
       } catch {
@@ -328,22 +291,6 @@ export default function LessonLab() {
 
   const isLastStep = currentStepIndex >= lesson.steps.length - 1;
 
-  const skillPrefix = String(lesson.canonical_skill || "").split(".")[0];
-  const subjectColor = ({
-    coding: "text-subject-coding",
-    aptitude: "text-subject-aptitude",
-    reasoning: "text-subject-reasoning",
-    verbal: "text-subject-verbal",
-    interview: "text-subject-interview",
-    dsa: "text-subject-coding",
-    os: "text-subject-coding",
-    networking: "text-subject-coding",
-    sql: "text-subject-coding",
-    git: "text-subject-coding",
-    computational: "text-subject-reasoning",
-    pseudocode: "text-subject-reasoning",
-  } as Record<string, string>)[skillPrefix] || "text-brand-primary";
-
   return (
     <div className="min-h-screen bg-canvas">
       <header className="px-6 py-4 border-b border-border bg-canvas/95 backdrop-blur sticky top-0 z-20">
@@ -356,7 +303,7 @@ export default function LessonLab() {
             <ArrowLeft size={16} className="mr-2" /> Back to Today
           </Button>
           <div className="flex items-center gap-4">
-            <span className={`text-xs font-mono ${subjectColor}`}>{lesson.canonical_skill}</span>
+            <span className="text-xs font-mono text-text-muted">{lesson.canonical_skill}</span>
             <span className="text-xs font-bold text-text-muted">{currentStepIndex + 1} / {lesson.steps.length}</span>
           </div>
         </div>
@@ -369,9 +316,10 @@ export default function LessonLab() {
           className="max-w-3xl mx-auto"
         >
           {/* Lesson header */}
-          <Card interactive={false} className="mb-6">
+          <Card className="mb-6">
             <div className="p-6">
               <div className="flex items-start gap-3 mb-4">
+                <span className="text-2xl">{lesson.icon}</span>
                 <div className="flex-1">
                   <h2 className="font-bold text-text-primary text-xl">{lesson.title}</h2>
                   <p className="text-xs text-text-muted">{lesson.concept}</p>
@@ -379,9 +327,9 @@ export default function LessonLab() {
               </div>
               <p className="text-sm text-text-secondary mb-4">{lesson.mental_model}</p>
               <div className="flex items-center gap-4 text-xs text-text-muted">
-                <span>{lesson.estimated_minutes} min</span>
-                <span>·</span>
-                <span>{lesson.canonical_skill}</span>
+                <span>⏱️ {lesson.estimated_minutes} min</span>
+                <span>💎 {lesson.diamonds} XP</span>
+                <span>🎯 {lesson.canonical_skill}</span>
               </div>
             </div>
           </Card>
@@ -391,35 +339,20 @@ export default function LessonLab() {
             <div className="mb-8">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-text-primary text-base">{currentStep.title}</h3>
-                <span
-                  className={`text-xs font-bold uppercase tracking-wired px-2 py-0.5 rounded border border-white/5 ${
-                    currentStep.instructional_intent === "discover"
-                      ? "bg-subject-coding/10 text-subject-coding"
-                      : currentStep.instructional_intent === "predict"
-                        ? "bg-subject-reasoning/10 text-subject-reasoning"
-                        : currentStep.instructional_intent === "construct"
-                          ? "bg-subject-verbal/10 text-subject-verbal"
-                          : "bg-white/5 text-text-muted"
-                  }`}
-                >
+                <span className="text-xs font-bold text-text-muted uppercase tracking-wider">
                   {currentStep.instructional_intent || currentStep.step_type}
                 </span>
               </div>
 
               {currentStep.content && (
-                <div className="mb-4 p-4 rounded-lg bg-white/5 border border-white/10 text-sm text-text-secondary leading-relaxed">
+                <div className="mb-4 p-4 rounded-lg bg-white border border-border text-sm text-text-secondary leading-relaxed">
                   {currentStep.content}
                 </div>
               )}
 
               {/* Widget renderer */}
-              {currentStep.step_type === "assessment" && !sessionId ? (
-                <div className="mb-4 p-4 rounded-lg bg-white/5 border border-white/10 text-sm text-text-secondary">
-                  This activity is scored and requires an authorized server session.
-                  {stepError && <span className="block mt-1 text-xs text-semantic-error-text">{stepError}</span>}
-                </div>
-              ) : WidgetComponentWithFallback ? (
-                <WidgetComponentWithFallback
+              {WidgetComponent && (
+                <WidgetComponent
                   skillId={lesson.canonical_skill}
                   currentValue={simulationView?.current_value}
                   memory={simulationView?.memory}
@@ -428,18 +361,17 @@ export default function LessonLab() {
                   variables={simulationView?.variables}
                   current_line={simulationView?.current_line}
                 />
-              ) : null}
+              )}
 
-              {/* Fallback: decision card for steps with options but no widget.
-                   Correctness is resolved server-authoritatively; no answer key
-                   is sent to the client. */}
-              {!WidgetComponentWithFallback && currentStep.options && (
+              {/* Fallback: decision card for steps with options but no widget */}
+              {!WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (
                 <DecisionCard
                   skillId={lesson.canonical_skill}
                   sessionId={sessionId}
                   sessionStudentId={sessionStudentId}
                   question={currentStep.prompt || currentStep.title}
                   options={currentStep.options.map((o) => ({ id: o.id, text: o.text }))}
+                  correctIndex={currentStep.correct_index}
                   explanation={currentStep.explanation || ""}
                   misconceptionFeedback={currentStep.misconception_feedback}
                   onAction={(action: string, payload: Record<string, unknown>) => {
@@ -452,15 +384,9 @@ export default function LessonLab() {
               {answerResult && phase === "feedback" && (
                 <div className="mb-4 p-4 rounded-lg">
                   <div
-                    className={`p-3 rounded-lg ${
-                      answerResult.correct
-                        ? "bg-semantic-success-soft border border-semantic-success-soft"
-                        : "bg-semantic-error-soft border border-semantic-error-soft"
-                    }`}
+                    className={`p-3 rounded-lg ${answerResult.correct ? "bg-emerald-500/10 border border-emerald-500/20" : "bg-rose-500/10 border border-rose-400/20"}`}
                   >
-                    <span className={`text-xs font-bold flex items-center gap-1 ${
-                      answerResult.correct ? "text-semantic-success-text" : "text-semantic-error-text"
-                    }`}>
+                    <span className={`text-xs font-bold ${answerResult.correct ? "text-emerald-600" : "text-rose-600"} flex items-center gap-1`}>
                       {answerResult.correct ? <CheckCircle2 size={14} /> : <Play size={14} />}
                       {answerResult.feedback}
                     </span>
@@ -469,8 +395,8 @@ export default function LessonLab() {
               )}
 
               {stepError && (
-                <div className="mb-4 p-3 rounded-lg bg-semantic-error-soft border border-semantic-error-soft">
-                  <span className="text-xs text-semantic-error-text">{stepError}</span>
+                <div className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-400/20">
+                  <span className="text-xs text-rose-600">{stepError}</span>
                 </div>
               )}
             </div>
@@ -478,8 +404,9 @@ export default function LessonLab() {
 
           {/* Completion */}
           {phase === "completed" && (
-            <Card interactive={false} className="text-center py-12 border border-white/10 bg-white/5">
-              <h3 className="font-bold text-text-primary text-lg mb-2">Lesson Complete</h3>
+            <Card className="text-center py-12">
+              <div className="text-4xl mb-4">🎉</div>
+              <h3 className="font-bold text-text-primary text-lg mb-2">Lesson Complete!</h3>
               <p className="text-xs text-text-secondary mb-6">
                 You've mastered {lesson.canonical_skill}. Your progress has been recorded.
               </p>

@@ -130,6 +130,7 @@ import {
    SkillMap,
    RepairMission,
    ReadinessPage,
+   TwoPointersMission,
  } from "./pages/lazy";
 
 function AnimatedRoutes() {
@@ -211,6 +212,14 @@ function AnimatedRoutes() {
           element={
             <FeatureErrorBoundary featureName="Repair">
               <RepairMission />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/two-pointers"
+          element={
+            <FeatureErrorBoundary featureName="TwoPointers">
+              <TwoPointersMission />
             </FeatureErrorBoundary>
           }
         />

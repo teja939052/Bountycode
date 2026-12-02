@@ -34,6 +34,36 @@ export const journeyApi = {
   getWorldView(worldId: string) {
     return request(`/api/v1/worlds/${worldId}`);
   },
+  /** Get world by id (alias for getWorldView). */
+  getWorld(worldId: string) {
+    return request(`/api/v1/worlds/${worldId}`);
+  },
+  /** Get learner progress snapshot. */
+  getProgress() {
+    return request("/api/v1/journey/progress");
+  },
+  /** Get a specific mission. */
+  getMission(missionId: string) {
+    return request(`/api/v1/journey/missions/${encodeURIComponent(missionId)}`);
+  },
+  /** Get a specific boss mission. */
+  getBoss(missionId: string) {
+    return request(`/api/v1/journey/boss/${encodeURIComponent(missionId)}`);
+  },
+  /** Complete a mission and record evidence. */
+  completeMission(missionId: string, payload: Record<string, unknown>) {
+    return request(`/api/v1/journey/missions/${encodeURIComponent(missionId)}/complete`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+  /** Attempt a boss battle. */
+  attemptBoss(missionId: string, payload: Record<string, unknown>) {
+    return request(`/api/v1/journey/boss/${encodeURIComponent(missionId)}/attempt`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
   attemptLevel(worldId: string, levelId: string, payload: Record<string, unknown>) {
     return request(`/api/v1/worlds/${worldId}/levels/${levelId}/attempt`, {
       method: "POST",

@@ -1,8 +1,21 @@
-import { useState, useEffect, useCallback } from "react";
-import { CheckCircle, RefreshCw } from "lucide-react";
+import React, { useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle, XCircle, Plus, Minus, Terminal, Database, Play, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
+
+/**
+ * TableManipulator — SQL relational transformations laboratory.
+ *
+ * Students manipulate tables through filtering, projection, joining,
+ * aggregation, sorting, and limiting.
+ *
+ * Teaches: INNER JOIN vs LEFT JOIN, unmatched rows, NULL semantics,
+ * ON vs WHERE behavior.
+ *
+ * Connects to backend: relational_table_v1 simulation engine.
+ */
 
 interface TableManipulatorProps {
   skillId?: string;
@@ -31,82 +44,101 @@ export default function TableManipulator({
 }: TableManipulatorProps) {
   const [tables, setTables] = useState<Record<string, any[]>>(SAMPLE_TABLES);
   const [currentResult, setCurrentResult] = useState<any[] | null>(null);
-  const [operationHistory, setOperationHistory] = useState<
-    Array<{ action: string; detail: string }>
-  >([]);
+  const [operationHistory, setOperationHistory] = useState<Array<{ action: string; detail: string }>>([]);
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sessionIdFromProp, setSessionId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const init = async () => {
+      try {
+        if (sessionId && sessionStudentId) return;
+        const started = await api.lessonRuntime.startSession(skillId);
+        setSessionId(started.session_id);
+        const view = await api.lessonRuntime.getSimulationView(
+          started.session_id,
+          started.student_id,
+          `${skillId}_step_0`
+        );
+        if (view.view.current_result) {
+          setCurrentResult(view.view.current_result);
+        }
+        if (view.view.operation_history) {
+          setOperationHistory(view.view.operation_history);
+        }
+      } catch {
+        setTables(SAMPLE_TABLES);
+      }
+    };
+    init();
+  }, [skillId, sessionId, sessionStudentId]);
 
   const handleOperation = useCallback(
-    async (action: string, payload: Record<string, unknown> = {}) => {
-      if (!sessionId) return;
-      setError(null);
+    async (action: string, payload: Record<string, unknown>) => {
+      if (!sessionId) {
+        // Local fallback
+        setError(null);
+        return;
+      }
+
       try {
         await api.lessonRuntime.submitInteraction(
           sessionId,
           sessionStudentId,
           action,
-          { ...payload, submission_id: `sql_${Date.now()}` },
+          { ...payload, submission_id: `sql_${Date.now()}` }
         );
+
         const view = await api.lessonRuntime.getSimulationView(
           sessionId,
           sessionStudentId,
-          `${skillId}_step_0`,
+          `${skillId}_step_0`
         );
-        if (view.view.current_result)
-          setCurrentResult(view.view.current_result as any[]);
-        if (view.view.operation_history)
-          setOperationHistory(
-            view.view.operation_history as Array<{
-              action: string;
-              detail: string;
-            }>,
-          );
+
+        if (view.view.current_result) {
+          setCurrentResult(view.view.current_result);
+        }
+        if (view.view.operation_history) {
+          setOperationHistory(view.view.operation_history);
+        }
       } catch (err: any) {
         setError(err?.message || "Operation failed");
       }
+
       onAction?.(action, payload);
     },
-    [sessionId, sessionStudentId, skillId],
+    [sessionId, sessionStudentId, skillId]
   );
 
-  const handleFilter = useCallback(
-    () =>
-      handleOperation("filter", {
-        table: "students",
-        condition: { dept_id: 1 },
-      }),
-    [handleOperation],
-  );
-  const handleJoin = useCallback(
-    () =>
-      handleOperation("join", {
-        left_table: "students",
-        right_table: "departments",
-        on_column: "dept_id",
-        join_type: "inner",
-      }),
-    [handleOperation],
-  );
-  const handleLeftJoin = useCallback(
-    () =>
-      handleOperation("join", {
-        left_table: "students",
-        right_table: "departments",
-        on_column: "dept_id",
-        join_type: "left",
-      }),
-    [handleOperation],
-  );
-  const handleAggregate = useCallback(
-    () =>
-      handleOperation("aggregate", {
-        table: "students",
-        agg_column: "dept_id",
-        agg_func: "count",
-      }),
-    [handleOperation],
-  );
+  const handleFilter = useCallback(() => {
+    handleOperation("filter", { table: "students", condition: { dept_id: 1 } });
+  }, [handleOperation]);
+
+  const handleJoin = useCallback(() => {
+    handleOperation("join", {
+      left_table: "students",
+      right_table: "departments",
+      on_column: "dept_id",
+      join_type: "inner",
+    });
+  }, [handleOperation]);
+
+  const handleLeftJoin = useCallback(() => {
+    handleOperation("join", {
+      left_table: "students",
+      right_table: "departments",
+      on_column: "dept_id",
+      join_type: "left",
+    });
+  }, [handleOperation]);
+
+  const handleAggregate = useCallback(() => {
+    handleOperation("aggregate", {
+      table: "students",
+      agg_column: "dept_id",
+      agg_func: "count",
+    });
+  }, [handleOperation]);
 
   const reset = () => {
     setTables(SAMPLE_TABLES);
@@ -121,9 +153,7 @@ export default function TableManipulator({
       <div className="px-6 py-4 border-b border-border bg-surface-elevated">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-text-primary text-sm">
-              Relational Laboratory
-            </h3>
+            <h3 className="font-bold text-text-primary text-sm">Relational Laboratory</h3>
             <p className="text-xs text-text-muted">
               Construct JOINs, filter rows, observe result tables
             </p>
@@ -137,13 +167,11 @@ export default function TableManipulator({
       </div>
 
       <div className="p-6">
+        {/* Source tables */}
         <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-6">
           {Object.entries(tables).map(([name, rows]) => (
-            <div
-              key={name}
-              className="rounded-lg border border-border overflow-hidden"
-            >
-              <div className="px-3 py-2 border-b border-border bg-surface-elevated font-mono text-xs text-text-primary">
+            <div key={name} className="rounded-lg border border-border overflow-hidden">
+              <div className="px-3 py-2 border-b border-b border-slate-200 bg-surface-elevated font-mono text-xs text-text-primary">
                 {name} ({rows.length} rows)
               </div>
               <div className="overflow-x-auto">
@@ -151,10 +179,7 @@ export default function TableManipulator({
                   <thead>
                     <tr>
                       {Object.keys(rows[0] || {}).map((col) => (
-                        <th
-                          key={col}
-                          className="px-2 py-2 border-b border-slate-200 text-left text-slate-500"
-                        >
+                        <th key={col} className="px-2 py-2 border-b border-slate-200 text-left text-slate-500">
                           {col}
                         </th>
                       ))}
@@ -165,11 +190,7 @@ export default function TableManipulator({
                       <tr key={ri} className="border-b border-slate-50/50">
                         {Object.values(row).map((val, ci) => (
                           <td key={ci} className="px-2 py-1 text-text-primary">
-                            {val === null ? (
-                              <span className="text-text-muted">NULL</span>
-                            ) : (
-                              String(val ?? "")
-                            )}
+                            {val}
                           </td>
                         ))}
                       </tr>
@@ -181,8 +202,9 @@ export default function TableManipulator({
           ))}
         </div>
 
+        {/* Operations */}
         <div className="mb-6">
-          <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
+          <p className="text-xs font-bold text-text-muted mb-3 uppercase tracking-wider">
             Operations
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -201,6 +223,7 @@ export default function TableManipulator({
           </div>
         </div>
 
+        {/* Result */}
         <div className="mb-6">
           <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
             Result
@@ -213,48 +236,50 @@ export default function TableManipulator({
               <div className="overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    {Object.keys(currentResult[0] || {}).map((col) => (
-                      <th
-                        key={col}
-                        className="px-2 py-2 border-b border-slate-200 text-left text-slate-500"
-                      >
-                        {col}
-                      </th>
-                    ))}
-                  </thead>
-                  <tbody>
-                    {currentResult.map((row, ri) => (
-                      <tr key={ri} className="border-b border-slate-50/50">
-                        {Object.values(row).map((val, ci) => (
-                          <td key={ci} className="px-2 py-1 text-text-primary">
-                            {val === null ? (
-                              <span className="text-text-muted">NULL</span>
-                            ) : (
-                              String(val ?? "")
-                            )}
+                    <tr>
+                      {Object.keys(currentResult[0] || {}).map((col) => (
+                        <th key={col} className="px-2 py-2 border-b border-slate-200 text-left text-slate-500">
+                          {col}
+                        </th>
+                      ))}
+                    </tr>
+                    </thead>
+                    <tbody>
+                      {currentResult.map((row, ri) => (
+                        <tr key={ri} className="border-b border-slate-50/50">
+                          {Object.values(row).map((val, ci) => (
+                            <td key={ci} className="px-2 py-1 text-text-primary">
+                              {val === null ? <span className="text-text-muted">NULL</span> : val}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                      {currentResult.length === 0 && (
+                        <tr>
+                          <td colSpan={Object.keys(currentResult[0] || {}).length} className="px-2 py-2 text-center text-text-muted">
+                            (empty result)
                           </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-            </div>
           ) : (
             <div className="rounded-lg border border-border p-4 bg-white text-center">
-              <span className="text-xs text-text-muted">
-                No result yet — run an operation above
-              </span>
+              <span className="text-xs text-text-muted">No result yet — run an operation above</span>
             </div>
           )}
         </div>
 
+        {/* Error */}
         {error && (
           <div className="mb-4 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
             <span className="text-xs text-rose-600">{error}</span>
           </div>
         )}
 
+        {/* Operation history */}
         {operationHistory.length > 0 && (
           <div className="mb-6">
             <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
@@ -262,10 +287,7 @@ export default function TableManipulator({
             </p>
             <div className="rounded-lg border border-border p-3 bg-white font-mono text-xs">
               {operationHistory.map((h, i) => (
-                <div
-                  key={i}
-                  className="flex justify-between text-text-secondary"
-                >
+                <div key={i} className="flex justify-between text-text-secondary">
                   <span>{h.action}</span>
                   <span>{h.detail}</span>
                 </div>
@@ -279,7 +301,7 @@ export default function TableManipulator({
             <RefreshCw size={14} /> Reset
           </Button>
         </div>
-      </div>
+    </div>
     </Card>
   );
 }

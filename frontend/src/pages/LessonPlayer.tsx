@@ -75,6 +75,7 @@ type LessonContent = {
   common_misconceptions?: Array<{ misconception: string; correction: string }>;
   company_applications?: Array<{ company: string; skill: string; practice: string }>;
   next_lesson_slug?: string;
+  skill_id?: string;
   next_lesson_title?: string;
   quest?: {
     chapter?: string;

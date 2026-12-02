@@ -58,10 +58,6 @@ const routeImportFns = {
    ProblemOfTheDay: () => import("./ProblemOfTheDay"),
   DailyChallenge: () => import("./DailyChallenge"),
   DSAVisualizer: () => import("./DSAVisualizer"),
-  CodingWorkspace: () => import("../components/CodingWorkspace"),
-  PracticeArena: () => import("../pages/PracticeArena"),
-  MockArena: () => import("../pages/MockArena"),
-  MistakeNotebook: () => import("../pages/MistakeNotebook"),
   ChallengePacks: () => import("./ChallengePacks"),
   AIMentor: () => import("./AIMentor"),
   CodePlayground: () => import("./CodePlayground"),
@@ -231,6 +227,7 @@ const LoopsVertical = lazy(() => import('./LoopsVertical'));
 const GamificationDashboard = lazy(() => import('./GamificationDashboard'));
 const ContentBundles = lazy(() => import('./ContentBundles'));
 const SkillMap = lazy(() => import('./SkillMap'));
+const TwoPointersMission = lazy(() => import('./TwoPointersMission'));
 export {
    CurriculumHub,
    LearnTrack,
@@ -323,6 +320,7 @@ export {
   TargetPage,
   LoopsVertical,
   GamificationDashboard,
-  ContentBundles,
-  SkillMap,
+   ContentBundles,
+   SkillMap,
+   TwoPointersMission,
 };
