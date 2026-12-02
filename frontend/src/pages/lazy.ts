@@ -236,6 +236,7 @@ const ConceptWorkspace = lazy(() => import('./ConceptWorkspace'));
 const CodeWorkspace = lazy(() => import('./CodeWorkspace'));
 const SQLWorkspace = lazy(() => import('./SQLWorkspace'));
 const DebugChallengePage = lazy(() => import('./DebugChallengePage'));
+const ComponentGallery = lazy(() => import('./ComponentGallery'));
 export {
    CurriculumHub,
    LearnTrack,
@@ -331,12 +332,11 @@ export {
    ContentBundles,
    SkillMap,
    TwoPointersMission,
-   SQLPracticeStudio,
-   MistakeNotebook,
    SubjectOverview,
    ModuleOverview,
    ConceptWorkspace,
    CodeWorkspace,
    SQLWorkspace,
    DebugChallengePage,
+   ComponentGallery,
 };

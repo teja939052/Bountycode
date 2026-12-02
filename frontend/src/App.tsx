@@ -139,6 +139,7 @@ import {
    CodeWorkspace,
    SQLWorkspace,
    DebugChallengePage,
+   ComponentGallery,
  } from "./pages/lazy";
 
 function AnimatedRoutes() {
@@ -278,6 +279,14 @@ function AnimatedRoutes() {
           element={
             <FeatureErrorBoundary featureName="DebugChallengePage">
               <DebugChallengePage />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/gallery"
+          element={
+            <FeatureErrorBoundary featureName="ComponentGallery">
+              <ComponentGallery />
             </FeatureErrorBoundary>
           }
         />
