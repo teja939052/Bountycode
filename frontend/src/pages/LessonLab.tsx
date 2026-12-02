@@ -328,6 +328,22 @@ export default function LessonLab() {
 
   const isLastStep = currentStepIndex >= lesson.steps.length - 1;
 
+  const skillPrefix = String(lesson.canonical_skill || "").split(".")[0];
+  const subjectColor = ({
+    coding: "text-subject-coding",
+    aptitude: "text-subject-aptitude",
+    reasoning: "text-subject-reasoning",
+    verbal: "text-subject-verbal",
+    interview: "text-subject-interview",
+    dsa: "text-subject-coding",
+    os: "text-subject-coding",
+    networking: "text-subject-coding",
+    sql: "text-subject-coding",
+    git: "text-subject-coding",
+    computational: "text-subject-reasoning",
+    pseudocode: "text-subject-reasoning",
+  } as Record<string, string>)[skillPrefix] || "text-brand-primary";
+
   return (
     <div className="min-h-screen bg-canvas">
       <header className="px-6 py-4 border-b border-border bg-canvas/95 backdrop-blur sticky top-0 z-20">
@@ -340,7 +356,7 @@ export default function LessonLab() {
             <ArrowLeft size={16} className="mr-2" /> Back to Today
           </Button>
           <div className="flex items-center gap-4">
-            <span className="text-xs font-mono text-text-muted">{lesson.canonical_skill}</span>
+            <span className={`text-xs font-mono ${subjectColor}`}>{lesson.canonical_skill}</span>
             <span className="text-xs font-bold text-text-muted">{currentStepIndex + 1} / {lesson.steps.length}</span>
           </div>
         </div>
@@ -356,7 +372,6 @@ export default function LessonLab() {
           <Card interactive={false} className="mb-6">
             <div className="p-6">
               <div className="flex items-start gap-3 mb-4">
-                <span className="text-2xl">{lesson.icon}</span>
                 <div className="flex-1">
                   <h2 className="font-bold text-text-primary text-xl">{lesson.title}</h2>
                   <p className="text-xs text-text-muted">{lesson.concept}</p>
@@ -364,9 +379,9 @@ export default function LessonLab() {
               </div>
               <p className="text-sm text-text-secondary mb-4">{lesson.mental_model}</p>
               <div className="flex items-center gap-4 text-xs text-text-muted">
-                <span>⏱️ {lesson.estimated_minutes} min</span>
-                <span>💎 {lesson.diamonds} XP</span>
-                <span>🎯 {lesson.canonical_skill}</span>
+                <span>{lesson.estimated_minutes} min</span>
+                <span>·</span>
+                <span>{lesson.canonical_skill}</span>
               </div>
             </div>
           </Card>
@@ -376,22 +391,32 @@ export default function LessonLab() {
             <div className="mb-8">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-text-primary text-base">{currentStep.title}</h3>
-                <span className="text-xs font-bold text-text-muted uppercase tracking-wider">
+                <span
+                  className={`text-xs font-bold uppercase tracking-wired px-2 py-0.5 rounded border border-white/5 ${
+                    currentStep.instructional_intent === "discover"
+                      ? "bg-subject-coding/10 text-subject-coding"
+                      : currentStep.instructional_intent === "predict"
+                        ? "bg-subject-reasoning/10 text-subject-reasoning"
+                        : currentStep.instructional_intent === "construct"
+                          ? "bg-subject-verbal/10 text-subject-verbal"
+                          : "bg-white/5 text-text-muted"
+                  }`}
+                >
                   {currentStep.instructional_intent || currentStep.step_type}
                 </span>
               </div>
 
               {currentStep.content && (
-                <div className="mb-4 p-4 rounded-lg bg-white border border-border text-sm text-text-secondary leading-relaxed">
+                <div className="mb-4 p-4 rounded-lg bg-white/5 border border-white/10 text-sm text-text-secondary leading-relaxed">
                   {currentStep.content}
                 </div>
               )}
 
               {/* Widget renderer */}
               {currentStep.step_type === "assessment" && !sessionId ? (
-                <div className="mb-4 p-4 rounded-lg bg-rose-50/10 border border-rose-200 text-rose-800 text-sm">
+                <div className="mb-4 p-4 rounded-lg bg-white/5 border border-white/10 text-sm text-text-secondary">
                   This activity is scored and requires an authorized server session.
-                  {stepError && <span className="block mt-1 text-xs text-rose-600">{stepError}</span>}
+                  {stepError && <span className="block mt-1 text-xs text-semantic-error-text">{stepError}</span>}
                 </div>
               ) : WidgetComponentWithFallback ? (
                 <WidgetComponentWithFallback
@@ -427,9 +452,15 @@ export default function LessonLab() {
               {answerResult && phase === "feedback" && (
                 <div className="mb-4 p-4 rounded-lg">
                   <div
-                    className={`p-3 rounded-lg ${answerResult.correct ? "bg-emerald-500/10 border border-emerald-500/20" : "bg-rose-500/10 border border-rose-400/20"}`}
+                    className={`p-3 rounded-lg ${
+                      answerResult.correct
+                        ? "bg-semantic-success-soft border border-semantic-success-soft"
+                        : "bg-semantic-error-soft border border-semantic-error-soft"
+                    }`}
                   >
-                    <span className={`text-xs font-bold ${answerResult.correct ? "text-emerald-600" : "text-rose-600"} flex items-center gap-1`}>
+                    <span className={`text-xs font-bold flex items-center gap-1 ${
+                      answerResult.correct ? "text-semantic-success-text" : "text-semantic-error-text"
+                    }`}>
                       {answerResult.correct ? <CheckCircle2 size={14} /> : <Play size={14} />}
                       {answerResult.feedback}
                     </span>
@@ -438,8 +469,8 @@ export default function LessonLab() {
               )}
 
               {stepError && (
-                <div className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-400/20">
-                  <span className="text-xs text-rose-600">{stepError}</span>
+                <div className="mb-4 p-3 rounded-lg bg-semantic-error-soft border border-semantic-error-soft">
+                  <span className="text-xs text-semantic-error-text">{stepError}</span>
                 </div>
               )}
             </div>
@@ -447,9 +478,8 @@ export default function LessonLab() {
 
           {/* Completion */}
           {phase === "completed" && (
-            <Card tone="bounty" interactive={false} className="text-center py-12">
-              <div className="text-4xl mb-4">🎉</div>
-              <h3 className="font-bold text-text-primary text-lg mb-2">Lesson Complete!</h3>
+            <Card interactive={false} className="text-center py-12 border border-white/10 bg-white/5">
+              <h3 className="font-bold text-text-primary text-lg mb-2">Lesson Complete</h3>
               <p className="text-xs text-text-secondary mb-6">
                 You've mastered {lesson.canonical_skill}. Your progress has been recorded.
               </p>
