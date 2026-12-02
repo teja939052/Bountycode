@@ -1,0 +1,60 @@
+"""Public content projection for the lesson runtime.
+
+The authoring/runtime objects retain grading material. Never mutate them when
+building the student response. This is a narrow structured-field boundary,
+not a semantic review of authored prose or arbitrary simulation programs.
+"""
+from typing import Any
+
+# Explicit grading fields must not cross the pre-attempt content boundary.
+_PRIVATE_KEYS = frozenset({
+    "answer", "answers", "correct", "correct_index", "correct_answer",
+    "correct_order", "correct_option_id", "correct_option_ids",
+    "expected_assignment", "expected_output", "expected_result",
+    "hidden_testcases", "hidden_test_cases", "private_data",
+    "solution", "solutions", "answer_key", "grading_key",
+    "misconception_feedback", "fix_steps",
+})
+
+
+def _redact(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {
+            key: _redact(child)
+            for key, child in value.items()
+            if key not in _PRIVATE_KEYS
+        }
+    if isinstance(value, list):
+        return [_redact(child) for child in value]
+    return value
+
+
+def public_lesson_content(lesson: dict[str, Any]) -> dict[str, Any]:
+    """Copy public teaching data without structured pre-attempt answer keys.
+
+    Legacy authored steps may contain explanations and repair material written
+    for post-attempt feedback. Withhold these on any step carrying an answer,
+    choices, a grading task, or repair steps. Keep ordinary teaching prose.
+    Public test examples and opaque assessment references remain compatible
+    with the existing renderer. Their authorship still requires review.
+    """
+    public = _redact(lesson)
+    for original, step in zip(lesson.get("steps", []), public.get("steps", [])):
+        if not isinstance(original, dict) or not isinstance(step, dict):
+            continue
+        if (
+            original.get("answer")
+            or original.get("options")
+            or original.get("test_cases")
+            or original.get("expected_assignment")
+            or original.get("correct_index") is not None
+            or original.get("fix_steps")
+            or original.get("step_type") in {
+                "predict", "predict_output", "assessment", "mastery",
+                "retrieve", "transfer", "debug", "build", "code_lab",
+                "practice",
+            }
+        ):
+            step.pop("explanation", None)
+            step.pop("repair_steps", None)
+    return public
