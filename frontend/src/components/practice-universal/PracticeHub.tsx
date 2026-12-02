@@ -6,7 +6,8 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Search, Clock, BookOpen, Bot, Sparkles, ArrowRight, Play, RotateCcw } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Search, Clock, BookOpen, Sparkles, ArrowRight, Play, RotateCcw } from "lucide-react";
 import api from "@/services/api";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
@@ -48,7 +49,7 @@ function QuestionCard({ q }: { q: any }) {
       interactive={true}
       tone="default"
       className="hover:border-brand-primary/30 transition-colors cursor-pointer group"
-      onClick={() => { /* Navigate to practice workspace */ }}
+      onClick={() => navigate(`/solve/${q.id}`)}
     >
       <div className="p-4">
         <div className="flex items-start justify-between gap-2 mb-3">
@@ -84,6 +85,7 @@ function QuestionCard({ q }: { q: any }) {
 
 export default function PracticeHub() {
   const reduced = useReducedMotion();
+  const navigate = useNavigate();
   const [subject, setSubject] = useState<string>("coding");
   const [difficulty, setDifficulty] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -91,7 +93,6 @@ export default function PracticeHub() {
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
-  const recommended: any[] = [];
 
   useEffect(() => {
     let cancelled = false;
@@ -148,7 +149,7 @@ export default function PracticeHub() {
               <Sparkles size={14} className="mr-2" />
               Personalized
             </Button>
-            <Button variant="primary" size="sm" onClick={() => {}}>
+            <Button variant="primary" size="sm" onClick={() => navigate("/solve/" + (questions[0]?.id || "coding"))}>
               <Play size={14} className="mr-2" />
               Start Practice
             </Button>
@@ -192,28 +193,6 @@ export default function PracticeHub() {
             Refresh
           </Button>
         </div>
-
-        {recommended.length > 0 && (
-          <div className="mb-6">
-            <h3 className="text-sm font-bold text-text-primary mb-3 flex items-center gap-2">
-              <Bot size={14} />
-              Recommended for you
-            </h3>
-            <div className="flex gap-3 overflow-x-auto pb-2">
-              {recommended.slice(0, 6).map((q) => (
-                <Button
-                  key={q.id}
-                  variant="outline"
-                  size="sm"
-                  onClick={() => { setSubject(q.subject || "coding"); }}
-                  className="whitespace-nowrap px-3 py-2 text-xs rounded-lg border border-brand-primary/15 bg-brand-bg hover:border-brand-primary/30"
-                >
-                  {q.title || q.question?.slice(0, 30)}
-                </Button>
-              ))}
-            </div>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredQuestions.length === 0 && !loading ? (
