@@ -18,11 +18,6 @@ import { systemDesignApi, systemDesignTestsApi } from "./systemDesign.ts";
 import { communityApi, dailyApi, learningApi } from "./community.ts";
 import { adaptiveApi, predictorApi, readinessApi } from "./adaptive.ts";
 import {
-  diagnosticApi,
-  roadmapApi,
-  companyApi,
-} from "./adaptive.ts";
-import {
   personalDashboardApi,
   dsaFingerprintApi,
   playlistsApi,
@@ -74,9 +69,6 @@ const api = {
   daily: dailyApi,
   learning: learningApi,
   adaptive: adaptiveApi,
-  diagnostic: diagnosticApi,
-  roadmap: roadmapApi,
-  company: companyApi,
   predictor: predictorApi,
   readiness: readinessApi,
   personalDashboard: personalDashboardApi,
@@ -152,9 +144,6 @@ export {
   dailyApi,
   learningApi,
   adaptiveApi,
-  diagnosticApi,
-  roadmapApi,
-  companyApi,
   predictorApi,
   readinessApi,
   personalDashboardApi,
