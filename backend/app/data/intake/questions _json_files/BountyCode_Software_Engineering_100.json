@@ -1,0 +1,3911 @@
+{
+  "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+  "question_count": 100,
+  "content_version": 1,
+  "scope": "Software Engineering",
+  "notation_and_assumptions": "Answer the stated scenario using its explicit assumptions. Numerical estimates are simplified models, not service guarantees. Reference responses are examples of defensible answers, not the only acceptable wording. Architecture, process and risk decisions require context and evidence.",
+  "validation_summary": {
+    "unique_ids": 100,
+    "exact_duplicate_stem_and_code_count": 0,
+    "questions_with_hints": 100,
+    "questions_with_solutions": 100,
+    "selected_computational_checks_passed": 10,
+    "manual_review_required": true,
+    "repo_compatibility_verified": false,
+    "semantic_deduplication_complete": false
+  },
+  "modules": [
+    {
+      "number": 1,
+      "title": "Software engineering foundations and lifecycle",
+      "question_count": 10
+    },
+    {
+      "number": 2,
+      "title": "Requirements and product specification",
+      "question_count": 10
+    },
+    {
+      "number": 3,
+      "title": "Agile, planning and estimation",
+      "question_count": 10
+    },
+    {
+      "number": 4,
+      "title": "Architecture and design",
+      "question_count": 10
+    },
+    {
+      "number": 5,
+      "title": "Software testing and quality assurance",
+      "question_count": 10
+    },
+    {
+      "number": 6,
+      "title": "Git and collaborative development",
+      "question_count": 10
+    },
+    {
+      "number": 7,
+      "title": "CI/CD, deployment and operations",
+      "question_count": 10
+    },
+    {
+      "number": 8,
+      "title": "Maintenance, metrics and process improvement",
+      "question_count": 10
+    },
+    {
+      "number": 9,
+      "title": "Security, reliability and professional practice",
+      "question_count": 10
+    },
+    {
+      "number": 10,
+      "title": "Practical engineering case studies",
+      "question_count": 10
+    }
+  ],
+  "questions": [
+    {
+      "id": "SE-001",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "engineering discipline",
+      "skill_id": "software_engineering.engineering_discipline",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Why is software engineering more than writing working code? Explain the difference using a small payment service.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Consider requirements, quality and the entire operational lifetime."
+      ],
+      "correct_answer": "A payment service needs validated business rules, secure data handling, reproducible builds, tests, deployment, monitoring and recovery as well as implementation. Software engineering manages these activities systematically to deliver maintainable, dependable software under constraints.",
+      "explanation": "A payment service needs validated business rules, secure data handling, reproducible builds, tests, deployment, monitoring and recovery as well as implementation. Software engineering manages these activities systematically to deliver maintainable, dependable software under constraints.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-002",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "lifecycle phases",
+      "skill_id": "software_engineering.lifecycle_phases",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Describe the major activities of a software development lifecycle and identify a deliverable for each.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Separate deciding what to build from implementing and operating it."
+      ],
+      "correct_answer": "Feasibility/planning: scope and risk assessment; requirements: agreed specification; design: architecture and interfaces; implementation: code; verification: test evidence; deployment: release; operation/maintenance: monitoring, fixes and improvements. These activities can overlap and recur.",
+      "explanation": "Feasibility/planning: scope and risk assessment; requirements: agreed specification; design: architecture and interfaces; implementation: code; verification: test evidence; deployment: release; operation/maintenance: monitoring, fixes and improvements. These activities can overlap and recur.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-003",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "waterfall suitability",
+      "skill_id": "software_engineering.waterfall_suitability",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A team is replacing a stable, regulated reporting system with fixed acceptance rules. Discuss when a sequential lifecycle might be appropriate and what risk remains.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Stable requirements do not eliminate integration uncertainty."
+      ],
+      "correct_answer": "A phase-gated lifecycle can support documented approvals and traceability when requirements are stable. However, late feedback may reveal integration or usability defects; prototypes, early interface tests and incremental verification reduce this risk.",
+      "explanation": "A phase-gated lifecycle can support documented approvals and traceability when requirements are stable. However, late feedback may reveal integration or usability defects; prototypes, early interface tests and incremental verification reduce this risk.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-004",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "incremental delivery",
+      "skill_id": "software_engineering.incremental_delivery",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Compare iterative and incremental development. Can a team use both approaches simultaneously?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "One concerns refinement; the other concerns adding usable capabilities."
+      ],
+      "correct_answer": "Iteration revisits and improves existing work based on feedback; increments add functional slices. A team may deliver login, then assessment, then reporting while refining each in later iterations. An increment should be integrated and usable within its scope.",
+      "explanation": "Iteration revisits and improves existing work based on feedback; increments add functional slices. A team may deliver login, then assessment, then reporting while refining each in later iterations. An increment should be integrated and usable within its scope.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-005",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "spiral model",
+      "skill_id": "software_engineering.spiral_model",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Explain the risk-driven spiral model. Apply one cycle to a proposed online code execution service.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Identify the largest uncertainty before committing to implementation."
+      ],
+      "correct_answer": "Set objectives and alternatives, analyze risks, prototype or test mitigations, develop/verify the chosen increment, then plan the next cycle. For code execution, evaluate sandbox isolation and provider reliability before scaling the service.",
+      "explanation": "Set objectives and alternatives, analyze risks, prototype or test mitigations, develop/verify the chosen increment, then plan the next cycle. For code execution, evaluate sandbox isolation and provider reliability before scaling the service.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-006",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "prototyping",
+      "skill_id": "software_engineering.prototyping",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Compare throwaway and evolutionary prototypes. What goes wrong when a throwaway prototype is deployed as production software without redesign?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A prototype may optimize learning rather than reliability."
+      ],
+      "correct_answer": "Throwaway prototypes validate assumptions and are discarded; evolutionary prototypes are intentionally refined into the product. A quick prototype may lack authorization, error handling, test coverage and sound architecture. Reassess those properties before production use.",
+      "explanation": "Throwaway prototypes validate assumptions and are discarded; evolutionary prototypes are intentionally refined into the product. A quick prototype may lack authorization, error handling, test coverage and sound architecture. Reassess those properties before production use.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-007",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "feasibility study",
+      "skill_id": "software_engineering.feasibility_study",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A college wants a placement portal in six weeks with a small team. Identify technical, economic, operational and schedule feasibility questions.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Assess resources and constraints before promising scope."
+      ],
+      "correct_answer": "Technical: available skills, integrations and infrastructure; economic: build/operating costs versus value; operational: staff and student adoption/support; schedule: dependencies and realistic capacity. Record assumptions, high-risk experiments and a reduced viable scope if needed.",
+      "explanation": "Technical: available skills, integrations and infrastructure; economic: build/operating costs versus value; operational: staff and student adoption/support; schedule: dependencies and realistic capacity. Record assumptions, high-risk experiments and a reduced viable scope if needed.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-008",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "verification versus validation",
+      "skill_id": "software_engineering.verification_versus_validation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Distinguish verification and validation using a grade calculation feature. Give one activity for each.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Compare conformance to specification with suitability for user needs."
+      ],
+      "correct_answer": "Verification checks that implementation follows specified grading rules (e.g., boundary tests against the formula). Validation checks that those rules and resulting workflow actually meet faculty/student needs (e.g., acceptance review with real scenarios). Passing verification does not guarantee the right requirements.",
+      "explanation": "Verification checks that implementation follows specified grading rules (e.g., boundary tests against the formula). Validation checks that those rules and resulting workflow actually meet faculty/student needs (e.g., acceptance review with real scenarios). Passing verification does not guarantee the right requirements.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-009",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "quality attributes",
+      "skill_id": "software_engineering.quality_attributes",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A portal works correctly for one user but becomes unusable at 500 concurrent users. Explain why functional correctness alone is insufficient.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Consider measurable nonfunctional requirements."
+      ],
+      "correct_answer": "Correct individual outputs do not guarantee performance, availability, security or usability. Define workload, latency percentiles, error rate and resource limits, then load-test against these targets and investigate bottlenecks.",
+      "explanation": "Correct individual outputs do not guarantee performance, availability, security or usability. Define workload, latency percentiles, error rate and resource limits, then load-test against these targets and investigate bottlenecks.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-010",
+      "subject": "Software Engineering",
+      "module": 1,
+      "topic": "technical debt",
+      "skill_id": "software_engineering.technical_debt",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A team adds duplicated eligibility rules in three services to meet a deadline. Explain the debt and propose a controlled repayment plan.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Short-term delivery can create long-term change cost."
+      ],
+      "correct_answer": "Rules may diverge, fixes must be repeated and testing becomes harder. Document the debt and risk, add characterization tests, consolidate into a canonical policy boundary, migrate callers incrementally and remove duplicates. Track repayment rather than assuming all shortcuts are harmless.",
+      "explanation": "Rules may diverge, fixes must be repeated and testing becomes harder. Document the debt and risk, add characterization tests, consolidate into a canonical policy boundary, migrate callers incrementally and remove duplicates. Track repayment rather than assuming all shortcuts are harmless.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-011",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "functional requirements",
+      "skill_id": "software_engineering.functional_requirements",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Write two functional and two measurable nonfunctional requirements for a student mock-test system.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Describe observable behavior and quantifiable quality targets."
+      ],
+      "correct_answer": "Functional: students can start an eligible test and submit answers; the server computes results from a versioned key. Nonfunctional examples: under 500 concurrent active users, 95% of answer-save requests complete within 300 ms; acknowledged submissions survive a single worker restart. Targets are illustrative and require stakeholder agreement.",
+      "explanation": "Functional: students can start an eligible test and submit answers; the server computes results from a versioned key. Nonfunctional examples: under 500 concurrent active users, 95% of answer-save requests complete within 300 ms; acknowledged submissions survive a single worker restart. Targets are illustrative and require stakeholder agreement.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-012",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "requirements ambiguity",
+      "skill_id": "software_engineering.requirements_ambiguity",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Rewrite the requirement 'The application should be fast and user-friendly' into testable requirements.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Define workload, metric, threshold and user task."
+      ],
+      "correct_answer": "Example: p95 dashboard response <=500 ms at 200 concurrent users with a specified dataset; at least 90% of representative first-time users complete a mock-test start without assistance in two minutes. Specify measurement conditions and agree thresholds with stakeholders.",
+      "explanation": "Example: p95 dashboard response <=500 ms at 200 concurrent users with a specified dataset; at least 90% of representative first-time users complete a mock-test start without assistance in two minutes. Specify measurement conditions and agree thresholds with stakeholders.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-013",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "elicitation",
+      "skill_id": "software_engineering.elicitation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Students want instant feedback, faculty want secure exams, and administrators want simple reporting. How would you elicit and reconcile requirements?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Stakeholders may have legitimate conflicting goals."
+      ],
+      "correct_answer": "Interview and observe each group, map workflows and constraints, distinguish practice from assessed exams, prototype disputed flows, document trade-offs and acceptance criteria, and obtain agreement from authorized decision-makers. Keep unresolved issues visible rather than silently choosing one group's preference.",
+      "explanation": "Interview and observe each group, map workflows and constraints, distinguish practice from assessed exams, prototype disputed flows, document trade-offs and acceptance criteria, and obtain agreement from authorized decision-makers. Keep unresolved issues visible rather than silently choosing one group's preference.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-014",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "user stories",
+      "skill_id": "software_engineering.user_stories",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Write a user story and three acceptance criteria for resuming an interrupted practice session.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Specify actor, benefit and observable outcomes."
+      ],
+      "correct_answer": "As a student, I want to resume my interrupted practice session so I do not lose progress. Given an active owned session, reopening restores saved answers; a different user cannot access it; an expired session shows an explicit expiry outcome without silently altering previous results.",
+      "explanation": "As a student, I want to resume my interrupted practice session so I do not lose progress. Given an active owned session, reopening restores saved answers; a different user cannot access it; an expired session shows an explicit expiry outcome without silently altering previous results.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-015",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "use cases",
+      "skill_id": "software_engineering.use_cases",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Describe the main and alternative flows for submitting an assessment. Include preconditions and postconditions.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Consider retries, invalid ownership and expiry."
+      ],
+      "correct_answer": "Precondition: authenticated student owns an active attempt. Main flow: validate attempt and answers, finalize once, grade against pinned version, return receipt. Alternatives: unauthorized reject, expired follow stated policy, duplicate request return original result, transient failure preserve retryability. Postcondition: at most one finalized submission per attempt.",
+      "explanation": "Precondition: authenticated student owns an active attempt. Main flow: validate attempt and answers, finalize once, grade against pinned version, return receipt. Alternatives: unauthorized reject, expired follow stated policy, duplicate request return original result, transient failure preserve retryability. Postcondition: at most one finalized submission per attempt.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-016",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "requirements traceability",
+      "skill_id": "software_engineering.requirements_traceability",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A requirement R17 states that duplicate payment callbacks must not grant a subscription twice. Design a traceability record linking requirement, design, implementation and verification.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A trace should connect intent to evidence."
+      ],
+      "correct_answer": "Record R17 -> unique provider-event identity and atomic entitlement update design -> handler and database constraint references -> duplicate/concurrent callback tests -> test result and release version. Maintain links when code or requirement changes; do not mark verified merely because a test exists.",
+      "explanation": "Record R17 -> unique provider-event identity and atomic entitlement update design -> handler and database constraint references -> duplicate/concurrent callback tests -> test result and release version. Maintain links when code or requirement changes; do not mark verified merely because a test exists.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-017",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "prioritization",
+      "skill_id": "software_engineering.prioritization",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A first release has room for three of five features: authentication, assessment submission, grading, animated avatars and social sharing. Prioritize using dependencies and core value.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Which features make the main workflow possible?"
+      ],
+      "correct_answer": "Authentication, submission and grading form the minimum protected assessment flow. Avatars and sharing can follow. Confirm any legal/accessibility needs and add essential operational safeguards; the three features are not a complete production-readiness checklist.",
+      "explanation": "Authentication, submission and grading form the minimum protected assessment flow. Avatars and sharing can follow. Confirm any legal/accessibility needs and add essential operational safeguards; the three features are not a complete production-readiness checklist.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-018",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "change control",
+      "skill_id": "software_engineering.change_control",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A stakeholder requests a new grading rule after assessment development begins. Describe a change-control process that protects existing attempts.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A requirement change can affect historical results and tests."
+      ],
+      "correct_answer": "Record the request and rationale, assess impact on scoring, data, compatibility and schedule, approve or reject through the owner, version the new grading policy, preserve existing attempts under their pinned version, update tests/docs and communicate rollout.",
+      "explanation": "Record the request and rationale, assess impact on scoring, data, compatibility and schedule, approve or reject through the owner, version the new grading policy, preserve existing attempts under their pinned version, update tests/docs and communicate rollout.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-019",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "acceptance criteria versus definition of done",
+      "skill_id": "software_engineering.acceptance_criteria_versus_definition_of_done",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Differentiate story-specific acceptance criteria from a team's definition of done. Give examples for password reset.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "One describes feature behavior; the other sets a shared completion standard."
+      ],
+      "correct_answer": "Acceptance criteria: valid reset token changes password once, expired token fails, generic response avoids account disclosure. Definition of done: reviewed code, passing required tests, security checks, documentation and deployable build. Both must be satisfied for the agreed scope.",
+      "explanation": "Acceptance criteria: valid reset token changes password once, expired token fails, generic response avoids account disclosure. Definition of done: reviewed code, passing required tests, security checks, documentation and deployable build. Both must be satisfied for the agreed scope.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-020",
+      "subject": "Software Engineering",
+      "module": 2,
+      "topic": "scope boundary",
+      "skill_id": "software_engineering.scope_boundary",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A specification says 'support offline learning' but does not define whether assessments work offline. Explain how to resolve the ambiguity.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Separate explicit in-scope and out-of-scope behavior."
+      ],
+      "correct_answer": "Ask stakeholders which content/actions must work offline, how data syncs and what conflicts occur. Specify cached lessons versus server-authoritative assessment submission, network-loss behavior and acceptance tests. Record exclusions; do not infer offline grading from offline reading.",
+      "explanation": "Ask stakeholders which content/actions must work offline, how data syncs and what conflicts occur. Specify cached lessons versus server-authoritative assessment submission, network-loss behavior and acceptance tests. Record exclusions; do not infer offline grading from offline reading.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-021",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "agile principles",
+      "skill_id": "software_engineering.agile_principles",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Explain how Agile development handles changing requirements without eliminating planning or documentation.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Short feedback cycles still require decisions and records."
+      ],
+      "correct_answer": "Agile favors frequent usable increments, collaboration and adaptation. Teams plan at suitable horizons, maintain a prioritized backlog, document decisions/contracts as needed and inspect results. Changes are evaluated against value, risk and capacity, not accepted without control.",
+      "explanation": "Agile favors frequent usable increments, collaboration and adaptation. Teams plan at suitable horizons, maintain a prioritized backlog, document decisions/contracts as needed and inspect results. Changes are evaluated against value, risk and capacity, not accepted without control.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-022",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "Scrum accountabilities",
+      "skill_id": "software_engineering.scrum_accountabilities",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Describe the Product Owner, Scrum Master and Developers accountabilities. Who decides backlog ordering and who plans how to deliver selected work?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Separate value ordering from implementation planning."
+      ],
+      "correct_answer": "Product Owner is accountable for maximizing value and effective Product Backlog management; Developers create and adapt the Sprint Backlog and deliver a usable Increment; Scrum Master establishes Scrum and helps improve effectiveness. The team collaborates on the Sprint Goal.",
+      "explanation": "Product Owner is accountable for maximizing value and effective Product Backlog management; Developers create and adapt the Sprint Backlog and deliver a usable Increment; Scrum Master establishes Scrum and helps improve effectiveness. The team collaborates on the Sprint Goal.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-023",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "Scrum events",
+      "skill_id": "software_engineering.scrum_events",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Differentiate Sprint Planning, Daily Scrum, Sprint Review and Sprint Retrospective by purpose.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Inspect product outcomes separately from team process."
+      ],
+      "correct_answer": "Planning establishes why/what/how for the Sprint; Daily Scrum inspects progress toward the Sprint Goal and adapts the plan; Review inspects outcomes with stakeholders and adapts future work; Retrospective plans improvements to quality and effectiveness.",
+      "explanation": "Planning establishes why/what/how for the Sprint; Daily Scrum inspects progress toward the Sprint Goal and adapts the plan; Review inspects outcomes with stakeholders and adapts future work; Retrospective plans improvements to quality and effectiveness.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-024",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "Kanban flow",
+      "skill_id": "software_engineering.kanban_flow",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A team's board has 12 items in progress, 2 in review and only 1 completed this week. Explain how work-in-progress limits might help.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Starting more work does not necessarily increase throughput."
+      ],
+      "correct_answer": "Limit simultaneous work, expose bottlenecks and encourage finishing/reviewing before starting new tasks. Track cycle time, throughput and blocked age; tune limits empirically. A WIP limit is not a guarantee of higher throughput if underlying capacity is insufficient.",
+      "explanation": "Limit simultaneous work, expose bottlenecks and encourage finishing/reviewing before starting new tasks. Track cycle time, throughput and blocked age; tune limits empirically. A WIP limit is not a guarantee of higher throughput if underlying capacity is insufficient.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-025",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "velocity calculation",
+      "skill_id": "software_engineering.velocity_calculation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A team completed 18, 22, 20 and 16 story points over four sprints. Estimate average velocity and a rough number of sprints for a 95-point backlog, assuming stable scope and capacity.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Average historical completed points, then divide backlog by velocity."
+      ],
+      "correct_answer": "Mean=(18+22+20+16)/4=19 points per sprint; 95/19=5 sprints as a rough forecast, not a commitment. Use observed variability and dependencies for uncertainty; points are team-relative.",
+      "explanation": "Mean=(18+22+20+16)/4=19 points per sprint; 95/19=5 sprints as a rough forecast, not a commitment. Use observed variability and dependencies for uncertainty; points are team-relative.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "mean velocity 19; forecast 5 sprints",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-026",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "critical path",
+      "skill_id": "software_engineering.critical_path",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Tasks A(2 days) and B(4 days) start together. C(3) depends on A; D(2) depends on B and C. E(1) depends on D. Assume unlimited resources and no lag. Find earliest completion and critical path.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Compute earliest finish times in dependency order."
+      ],
+      "correct_answer": "A finishes day 2, B day 4, C day 5, D day 7, E day 8. Critical path A-C-D-E totals 8 days; B has one day of slack. Resource constraints could change the actual schedule.",
+      "explanation": "A finishes day 2, B day 4, C day 5, D day 7, E day 8. Critical path A-C-D-E totals 8 days; B has one day of slack. Resource constraints could change the actual schedule.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "critical path 8 days; B slack 1",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-027",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "three-point estimate",
+      "skill_id": "software_engineering.three_point_estimate",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A task has optimistic 2, most likely 5 and pessimistic 14 days. Calculate the PERT weighted estimate (O+4M+P)/6 and discuss its limitation.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Use the specified weighted mean, not a simple average."
+      ],
+      "correct_answer": "(2+20+14)/6=6 days. This is a model-based estimate, not a guaranteed completion date; dependencies, correlation, unknown work and estimate quality affect reliability.",
+      "explanation": "(2+20+14)/6=6 days. This is a model-based estimate, not a guaranteed completion date; dependencies, correlation, unknown work and estimate quality affect reliability.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "PERT estimate 6 days",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-028",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "risk management",
+      "skill_id": "software_engineering.risk_management",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A third-party compiler may become unavailable near a launch. Write a risk entry with trigger, mitigation, contingency and owner role.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Separate actions before and after the risk occurs."
+      ],
+      "correct_answer": "Risk: compiler outage blocks grading; trigger: sustained timeout/error threshold; mitigation: contract tests, circuit breaker and provider abstraction; contingency: pause submissions or queue safe retries with clear status, use a validated alternative if available; owner: integration lead. Track probability, impact and review date.",
+      "explanation": "Risk: compiler outage blocks grading; trigger: sustained timeout/error threshold; mitigation: contract tests, circuit breaker and provider abstraction; contingency: pause submissions or queue safe retries with clear status, use a validated alternative if available; owner: integration lead. Track probability, impact and review date.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-029",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "scope negotiation",
+      "skill_id": "software_engineering.scope_negotiation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A fixed launch date approaches and the team has unresolved authorization defects plus optional dashboard animations. How should scope be adjusted?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Distinguish release blockers from optional polish."
+      ],
+      "correct_answer": "Do not waive authorization defects to preserve cosmetic scope. Reduce optional features, reallocate capacity to security and end-to-end verification, and postpone release if critical gates remain unmet. Communicate changed scope and evidence to stakeholders.",
+      "explanation": "Do not waive authorization defects to preserve cosmetic scope. Reduce optional features, reallocate capacity to security and end-to-end verification, and postpone release if critical gates remain unmet. Communicate changed scope and evidence to stakeholders.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-030",
+      "subject": "Software Engineering",
+      "module": 3,
+      "topic": "retrospective action",
+      "skill_id": "software_engineering.retrospective_action",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A team repeatedly finds integration failures on the last day of each sprint. Propose a measurable retrospective experiment.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Change one workflow and observe the outcome."
+      ],
+      "correct_answer": "Integrate small changes daily with mandatory contract tests on pull requests. Track integration failure age, last-day failures and time to restore green builds over the next two sprints. Review results and adapt; avoid blaming individuals.",
+      "explanation": "Integrate small changes daily with mandatory contract tests on pull requests. Track integration failure age, last-day failures and time to restore green builds over the next two sprints. Review results and adapt; avoid blaming individuals.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-031",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "coupling cohesion",
+      "skill_id": "software_engineering.coupling_cohesion",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Explain high cohesion and low coupling using a grading service that also sends emails and updates billing.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Group responsibilities that change for related reasons."
+      ],
+      "correct_answer": "Grading should own evaluation rules; notification and billing should have separate boundaries and contracts. Cohesion keeps related behavior together; low coupling limits knowledge of other components' internals. Use events or explicit interfaces where justified, not needless service fragmentation.",
+      "explanation": "Grading should own evaluation rules; notification and billing should have separate boundaries and contracts. Cohesion keeps related behavior together; low coupling limits knowledge of other components' internals. Use events or explicit interfaces where justified, not needless service fragmentation.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-032",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "layered architecture",
+      "skill_id": "software_engineering.layered_architecture",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Design a layered backend for a course catalog API. Identify which layer should enforce business rules and which should access the database.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Separate transport, application/domain and persistence concerns."
+      ],
+      "correct_answer": "HTTP handlers parse/authenticate and translate responses; application/domain services enforce publication/eligibility rules and orchestrate use cases; repositories perform data access. Dependencies should follow explicit boundaries; database constraints reinforce invariants.",
+      "explanation": "HTTP handlers parse/authenticate and translate responses; application/domain services enforce publication/eligibility rules and orchestrate use cases; repositories perform data access. Dependencies should follow explicit boundaries; database constraints reinforce invariants.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-033",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "monolith versus microservices",
+      "skill_id": "software_engineering.monolith_versus_microservices",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A three-person startup needs to launch a placement platform quickly. Compare a modular monolith with microservices and recommend a starting point.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Consider operational complexity as well as code organization."
+      ],
+      "correct_answer": "A modular monolith simplifies deployment, transactions and debugging while retaining domain boundaries. Microservices allow independent scaling/deployment but add network failures, distributed data and operations. Start with a modular monolith unless a measured need justifies extraction; isolate untrusted execution separately for security.",
+      "explanation": "A modular monolith simplifies deployment, transactions and debugging while retaining domain boundaries. Microservices allow independent scaling/deployment but add network failures, distributed data and operations. Start with a modular monolith unless a measured need justifies extraction; isolate untrusted execution separately for security.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-034",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "API contract",
+      "skill_id": "software_engineering.api_contract",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Design an API contract for submitting an answer, including request identity, response and common error cases.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Define semantics, not only URL and JSON shape."
+      ],
+      "correct_answer": "Request carries owned attempt ID, question version, answer and idempotency key; server validates ownership and state, grades privately and returns submission/result identity and status. Same key/same payload returns original; changed payload conflicts. Document authentication, invalid input, expired attempt and transient failure behavior.",
+      "explanation": "Request carries owned attempt ID, question version, answer and idempotency key; server validates ownership and state, grades privately and returns submission/result identity and status. Same key/same payload returns original; changed payload conflicts. Document authentication, invalid input, expired attempt and transient failure behavior.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-035",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "synchronous versus asynchronous",
+      "skill_id": "software_engineering.synchronous_versus_asynchronous",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A report takes 90 seconds to generate. Compare holding an HTTP request open with returning a job ID.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Long work can outlive client connections."
+      ],
+      "correct_answer": "A synchronous response is simple but risks timeouts and resource retention. An asynchronous job can return accepted status plus job ID, expose progress/result, support cancellation and durable retries. Enforce ownership and avoid duplicate jobs; asynchronous design adds state and operational complexity.",
+      "explanation": "A synchronous response is simple but risks timeouts and resource retention. An asynchronous job can return accepted status plus job ID, expose progress/result, support cancellation and durable retries. Enforce ownership and avoid duplicate jobs; asynchronous design adds state and operational complexity.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-036",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "architecture decision record",
+      "skill_id": "software_engineering.architecture_decision_record",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Write the essential sections of an ADR choosing PostgreSQL over a document database for transactional assessment records.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Record the rationale and trade-offs, not just the choice."
+      ],
+      "correct_answer": "Include title/status/date, context (relational constraints, transactions, query patterns), considered alternatives, decision, consequences (schema migrations, SQL expertise, operational needs), and conditions for revisiting. Link evidence and owner; the ADR is not proof of a successful migration.",
+      "explanation": "Include title/status/date, context (relational constraints, transactions, query patterns), considered alternatives, decision, consequences (schema migrations, SQL expertise, operational needs), and conditions for revisiting. Link evidence and owner; the ADR is not proof of a successful migration.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-037",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "cache consistency",
+      "skill_id": "software_engineering.cache_consistency",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A service caches a user's subscription entitlement for ten minutes. A cancellation must revoke access immediately. Explain the consistency problem and propose a design.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A stale cache can preserve authorization after revocation."
+      ],
+      "correct_answer": "Use authoritative entitlement checks for sensitive actions or reliable versioned invalidation with fail-closed behavior and bounded freshness. Define cancellation semantics and handle invalidation failures; a TTL alone cannot guarantee immediate revocation.",
+      "explanation": "Use authoritative entitlement checks for sensitive actions or reliable versioned invalidation with fail-closed behavior and bounded freshness. Define cancellation semantics and handle invalidation failures; a TTL alone cannot guarantee immediate revocation.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-038",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "fault isolation",
+      "skill_id": "software_engineering.fault_isolation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A notification provider becomes slow and causes assessment submission requests to time out. Redesign the boundary.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Notifications should not hold the grading transaction open."
+      ],
+      "correct_answer": "Commit authoritative submission and a durable outbox event together; send notifications asynchronously with bounded retries, timeouts and circuit breaking. Track delivery separately and make consumers idempotent. Do not report a failed submission solely because notification delivery failed.",
+      "explanation": "Commit authoritative submission and a durable outbox event together; send notifications asynchronously with bounded retries, timeouts and circuit breaking. Track delivery separately and make consumers idempotent. Do not report a failed submission solely because notification delivery failed.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-039",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "scalability calculation",
+      "skill_id": "software_engineering.scalability_calculation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "An API receives 120 requests/s and average service time is 0.25 s in a stable system. Estimate average in-flight requests using Little's law, assuming the rate and duration describe the same system boundary.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "L=lambda*W with consistent units."
+      ],
+      "correct_answer": "L=120*0.25=30 average in-flight requests. This does not directly prescribe thread count or peak capacity; tail latency, resource contention and arrival bursts matter.",
+      "explanation": "L=120*0.25=30 average in-flight requests. This does not directly prescribe thread count or peak capacity; tail latency, resource contention and arrival bursts matter.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "Little’s law 30 in-flight",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-040",
+      "subject": "Software Engineering",
+      "module": 4,
+      "topic": "architecture fitness",
+      "skill_id": "software_engineering.architecture_fitness",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A system must keep student answer keys inaccessible to clients. Propose an architectural fitness check that detects accidental answer-key leakage.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Check public serialization and access boundaries automatically."
+      ],
+      "correct_answer": "Define separate student/admin DTOs, whitelist public fields, require admin authorization and add contract tests scanning student responses for answer keys/explanations before submission. Test nested fields and error responses; monitor regressions in CI.",
+      "explanation": "Define separate student/admin DTOs, whitelist public fields, require admin authorization and add contract tests scanning student responses for answer keys/explanations before submission. Test nested fields and error responses; monitor regressions in CI.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-041",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "test levels",
+      "skill_id": "software_engineering.test_levels",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Differentiate unit, integration, system and acceptance tests for a registration workflow.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Identify the boundary each test exercises."
+      ],
+      "correct_answer": "Unit: validate eligibility function in isolation; integration: service with real database constraints; system: deployed registration flow through API/UI; acceptance: stakeholder checks agreed behavior. Each catches different failures; mocks cannot prove database semantics.",
+      "explanation": "Unit: validate eligibility function in isolation; integration: service with real database constraints; system: deployed registration flow through API/UI; acceptance: stakeholder checks agreed behavior. Each catches different failures; mocks cannot prove database semantics.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-042",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "black box versus white box",
+      "skill_id": "software_engineering.black_box_versus_white_box",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Compare black-box and white-box testing. Give examples for a password-length validator.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "One derives tests from specification; the other examines implementation structure."
+      ],
+      "correct_answer": "Black-box tests use allowed/invalid lengths without code knowledge. White-box tests target branches and paths in implementation, such as empty-input handling. Combine both; neither alone guarantees correctness.",
+      "explanation": "Black-box tests use allowed/invalid lengths without code knowledge. White-box tests target branches and paths in implementation, such as empty-input handling. Combine both; neither alone guarantees correctness.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-043",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "equivalence partitioning",
+      "skill_id": "software_engineering.equivalence_partitioning",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "An input accepts integer ages 18 through 60 inclusive. Identify equivalence classes and boundary-value tests.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Test values immediately below, at and above each boundary."
+      ],
+      "correct_answer": "Classes: <18 invalid, 18..60 valid, >60 invalid; noninteger input invalid if contract requires integers. Boundary tests 17,18,19,59,60,61 plus representative 40 and malformed input.",
+      "explanation": "Classes: <18 invalid, 18..60 valid, >60 invalid; noninteger input invalid if contract requires integers. Boundary tests 17,18,19,59,60,61 plus representative 40 and malformed input.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-044",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "decision table testing",
+      "skill_id": "software_engineering.decision_table_testing",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A user can download a certificate only if assessment passed and payment active. Construct the four Boolean test cases and expected outcomes.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Enumerate all combinations."
+      ],
+      "correct_answer": "Passed/active: T/T allow; T/F deny; F/T deny; F/F deny. Also test missing or unknown states according to fail-closed policy and enforce the decision server-side.",
+      "explanation": "Passed/active: T/T allow; T/F deny; F/T deny; F/F deny. Also test missing or unknown states according to fail-closed policy and enforce the decision server-side.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-045",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "statement versus branch coverage",
+      "skill_id": "software_engineering.statement_versus_branch_coverage",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "For code 'if x>0: y=1; return y' with y initialized to 0 before the if, a test uses x=2. Explain coverage and add a missing test.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Executing the body does not exercise the false edge."
+      ],
+      "correct_answer": "The test can cover all executable statements but only the true branch. Add x=0 (expected 0) or a negative input to cover the false branch. Coverage measures execution, not correctness of assertions.",
+      "explanation": "The test can cover all executable statements but only the true branch. Add x=0 (expected 0) or a negative input to cover the false branch. Coverage measures execution, not correctness of assertions.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-046",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "cyclomatic complexity",
+      "skill_id": "software_engineering.cyclomatic_complexity",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A connected control-flow graph has 9 nodes and 11 edges. Calculate McCabe cyclomatic complexity V=E-N+2 and explain what the value represents.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Substitute the given graph counts."
+      ],
+      "correct_answer": "V=11-9+2=4 independent basis paths in the standard graph model. It guides structural test design and complexity review, but does not mean four tests cover every feasible path or data combination.",
+      "explanation": "V=11-9+2=4 independent basis paths in the standard graph model. It guides structural test design and complexity review, but does not mean four tests cover every feasible path or data combination.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "cyclomatic complexity 4",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-047",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "regression versus retesting",
+      "skill_id": "software_engineering.regression_versus_retesting",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A bug in a discount formula is fixed. Distinguish confirmation testing and regression testing.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Verify the specific fix and search for unintended effects separately."
+      ],
+      "correct_answer": "Confirmation testing reruns the failing discount case and relevant boundaries. Regression testing checks other pricing, tax, checkout and reporting behavior that could be affected. Both need assertions and a known expected result.",
+      "explanation": "Confirmation testing reruns the failing discount case and relevant boundaries. Regression testing checks other pricing, tax, checkout and reporting behavior that could be affected. Both need assertions and a known expected result.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-048",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "test doubles",
+      "skill_id": "software_engineering.test_doubles",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Differentiate a stub, mock and fake in a service test. Why might a fake database miss a production uniqueness race?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A test double may not reproduce real persistence semantics."
+      ],
+      "correct_answer": "A stub supplies canned responses; a mock verifies expected interactions; a fake provides a simplified working implementation. A fake may lack real transactions, locks or unique constraints. Test concurrency against the actual database engine as well.",
+      "explanation": "A stub supplies canned responses; a mock verifies expected interactions; a fake provides a simplified working implementation. A fake may lack real transactions, locks or unique constraints. Test concurrency against the actual database engine as well.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-049",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "property based testing",
+      "skill_id": "software_engineering.property_based_testing",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Design three properties for a function that sorts a list of integers, independent of a particular expected ordering implementation.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Check order, preservation and repeated application."
+      ],
+      "correct_answer": "Output is nondecreasing; output multiset equals input multiset; sorting the result again produces the same sequence. Generate empty, duplicate, negative and extreme inputs. Properties complement examples and can still miss unstated requirements.",
+      "explanation": "Output is nondecreasing; output multiset equals input multiset; sorting the result again produces the same sequence. Generate empty, duplicate, negative and extreme inputs. Properties complement examples and can still miss unstated requirements.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-050",
+      "subject": "Software Engineering",
+      "module": 5,
+      "topic": "flaky tests",
+      "skill_id": "software_engineering.flaky_tests",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A test intermittently fails because it sleeps 100 ms before checking an asynchronous job. Diagnose and repair the test.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Time-based sleeps do not guarantee a state transition."
+      ],
+      "correct_answer": "Wait for a deterministic completion signal or poll the expected condition with a bounded timeout; control clocks and dependencies where possible. Capture diagnostics on timeout. Do not simply increase sleep or ignore the failure.",
+      "explanation": "Wait for a deterministic completion signal or poll the expected condition with a bounded timeout; control clocks and dependencies where possible. Capture diagnostics on timeout. Do not simply increase sleep or ignore the failure.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-051",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "version control",
+      "skill_id": "software_engineering.version_control",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Explain the working tree, staging area and commit in Git. What is recorded when a commit is created?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Staging selects the snapshot to record."
+      ],
+      "correct_answer": "The working tree contains checked-out files; the index holds the staged snapshot; a commit records that snapshot with parent(s), metadata and message. Unstaged changes are not included. Git stores history locally until pushed to a remote.",
+      "explanation": "The working tree contains checked-out files; the index holds the staged snapshot; a commit records that snapshot with parent(s), metadata and message. Unstaged changes are not included. Git stores history locally until pushed to a remote.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-052",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "branching",
+      "skill_id": "software_engineering.branching",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Two developers independently implement login and reporting from the same main commit. Explain how branches support parallel work and why integration is still necessary.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A branch is a movable reference to a commit."
+      ],
+      "correct_answer": "Each developer commits on a separate branch without immediately changing main. Their histories diverge; merge or rebase plus review/tests integrate changes. Independent branches can still conflict semantically even if textual merge succeeds.",
+      "explanation": "Each developer commits on a separate branch without immediately changing main. Their histories diverge; merge or rebase plus review/tests integrate changes. Independent branches can still conflict semantically even if textual merge succeeds.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-053",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "merge versus rebase",
+      "skill_id": "software_engineering.merge_versus_rebase",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Compare merging and rebasing a feature branch onto updated main. Why should shared published history be rebased only with coordination?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Rebase creates new commit identities."
+      ],
+      "correct_answer": "Merge combines histories, often via a merge commit; rebase replays feature commits on a new base, rewriting their IDs. Rebasing shared history can disrupt collaborators and require coordinated force updates. Prefer the team's agreed workflow and avoid rewriting protected branches.",
+      "explanation": "Merge combines histories, often via a merge commit; rebase replays feature commits on a new base, rewriting their IDs. Rebasing shared history can disrupt collaborators and require coordinated force updates. Prefer the team's agreed workflow and avoid rewriting protected branches.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-054",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "conflict resolution",
+      "skill_id": "software_engineering.conflict_resolution",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A merge conflict occurs because two branches modify the same validation rule differently. Describe a safe resolution workflow.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A conflict is a design decision, not just marker removal."
+      ],
+      "correct_answer": "Inspect both changes and the common ancestor, determine intended rule with owners, edit the combined implementation, remove markers, run targeted and regression tests, stage and complete merge. Review semantic interactions even where Git auto-merges.",
+      "explanation": "Inspect both changes and the common ancestor, determine intended rule with owners, edit the combined implementation, remove markers, run targeted and regression tests, stage and complete merge. Review semantic interactions even where Git auto-merges.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-055",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "revert versus reset",
+      "skill_id": "software_engineering.revert_versus_reset",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A defective commit has already been merged into shared main. Compare git revert and git reset for undoing it.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Preserve shared history unless explicitly coordinated otherwise."
+      ],
+      "correct_answer": "Revert creates a new commit reversing the selected change and is usually appropriate for shared history. Reset moves a branch reference and may alter index/working tree depending on mode; rewriting shared main can disrupt others. Verify revert behavior and migrations before deployment.",
+      "explanation": "Revert creates a new commit reversing the selected change and is usually appropriate for shared history. Reset moves a branch reference and may alter index/working tree depending on mode; rewriting shared main can disrupt others. Verify revert behavior and migrations before deployment.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-056",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "pull request review",
+      "skill_id": "software_engineering.pull_request_review",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Design a review checklist for a pull request modifying authentication and database access.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Focus on correctness, security and evidence, not style alone."
+      ],
+      "correct_answer": "Check ownership/authorization, input validation, secret handling, query parameterization, transaction and migration safety, error handling, compatibility, tests and rollback. Require review of actual diff and CI results; block unresolved critical defects.",
+      "explanation": "Check ownership/authorization, input validation, secret handling, query parameterization, transaction and migration safety, error handling, compatibility, tests and rollback. Require review of actual diff and CI results; block unresolved critical defects.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-057",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "bisect",
+      "skill_id": "software_engineering.bisect",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A regression is present at commit H and absent at commit A, with many commits between. Explain how git bisect can identify the first bad commit.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A repeatable good/bad test enables binary search over history."
+      ],
+      "correct_answer": "Mark known bad and good commits, let bisect select candidates, run the same deterministic test and classify each. It narrows the range until a first bad candidate is found. Skip untestable commits and verify causality; merge histories or flaky tests complicate results.",
+      "explanation": "Mark known bad and good commits, let bisect select candidates, run the same deterministic test and classify each. It narrows the range until a first bad candidate is found. Skip untestable commits and verify causality; merge histories or flaky tests complicate results.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-058",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "commit hygiene",
+      "skill_id": "software_engineering.commit_hygiene",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A developer mixes a dependency upgrade, formatting changes and a security fix into one large commit. Explain the review and rollback problems.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Independent concerns should be independently understandable."
+      ],
+      "correct_answer": "Unrelated diffs hide the security fix and make rollback riskier. Split into coherent commits or PRs where dependencies permit, with tests and clear rationale. Do not split a single invariant-preserving change into intermediate broken commits merely for size.",
+      "explanation": "Unrelated diffs hide the security fix and make rollback riskier. Split into coherent commits or PRs where dependencies permit, with tests and clear rationale. Do not split a single invariant-preserving change into intermediate broken commits merely for size.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-059",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "secret incident",
+      "skill_id": "software_engineering.secret_incident",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "An API key was committed and pushed to a remote repository. Is deleting the line in a later commit sufficient? Describe the response.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "History and clones may still contain the key."
+      ],
+      "correct_answer": "Immediately revoke/rotate the exposed key, inspect usage and notify appropriate owners. Remove it from current code, use a secret manager, coordinate history cleanup if appropriate and add secret scanning. History rewriting cannot guarantee all copies are erased.",
+      "explanation": "Immediately revoke/rotate the exposed key, inspect usage and notify appropriate owners. Remove it from current code, use a secret manager, coordinate history cleanup if appropriate and add secret scanning. History rewriting cannot guarantee all copies are erased.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-060",
+      "subject": "Software Engineering",
+      "module": 6,
+      "topic": "release tagging",
+      "skill_id": "software_engineering.release_tagging",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Explain why a release tag and immutable build artifact help reproduce a deployed version. What additional information is needed?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A commit alone may not pin dependencies or configuration."
+      ],
+      "correct_answer": "Record source commit/tag, artifact digest, dependency lockfiles, build toolchain, migration version and relevant configuration references (not secrets). Promote the same tested artifact across environments. Tags should follow protected release policy.",
+      "explanation": "Record source commit/tag, artifact digest, dependency lockfiles, build toolchain, migration version and relevant configuration references (not secrets). Promote the same tested artifact across environments. Tags should follow protected release policy.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-061",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "CI versus CD",
+      "skill_id": "software_engineering.ci_versus_cd",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Distinguish continuous integration, continuous delivery and continuous deployment.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A deployable build is different from automatic production release."
+      ],
+      "correct_answer": "CI integrates changes frequently with automated checks. Continuous delivery keeps validated artifacts ready for release, possibly with manual approval. Continuous deployment automatically releases every change that passes defined gates. All require monitoring and rollback appropriate to risk.",
+      "explanation": "CI integrates changes frequently with automated checks. Continuous delivery keeps validated artifacts ready for release, possibly with manual approval. Continuous deployment automatically releases every change that passes defined gates. All require monitoring and rollback appropriate to risk.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-062",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "pipeline design",
+      "skill_id": "software_engineering.pipeline_design",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Design a CI pipeline for a web application with TypeScript frontend, Python backend and PostgreSQL migrations.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Run cheap checks early and real integration checks before release."
+      ],
+      "correct_answer": "Install pinned dependencies; lint/typecheck; run unit tests; start isolated PostgreSQL, apply migrations and run integration/contract tests; build frontend/backend artifacts; scan dependencies and secrets; publish immutable artifacts only after required gates. Production credentials must not be used for ordinary CI.",
+      "explanation": "Install pinned dependencies; lint/typecheck; run unit tests; start isolated PostgreSQL, apply migrations and run integration/contract tests; build frontend/backend artifacts; scan dependencies and secrets; publish immutable artifacts only after required gates. Production credentials must not be used for ordinary CI.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-063",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "deployment strategies",
+      "skill_id": "software_engineering.deployment_strategies",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Compare rolling, blue-green and canary deployment strategies. Which risks remain even with instant traffic rollback?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Database and external side effects may not be reversible by routing traffic."
+      ],
+      "correct_answer": "Rolling replaces instances gradually; blue-green switches between complete environments; canary exposes a small cohort first and expands on evidence. All need compatibility, health checks and monitoring. Traffic rollback does not undo destructive migrations or irreversible external actions.",
+      "explanation": "Rolling replaces instances gradually; blue-green switches between complete environments; canary exposes a small cohort first and expands on evidence. All need compatibility, health checks and monitoring. Traffic rollback does not undo destructive migrations or irreversible external actions.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-064",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "expand contract migration",
+      "skill_id": "software_engineering.expand_contract_migration",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A new release renames a database column while old instances still run. Design a backward-compatible migration sequence.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Old and new application versions may coexist."
+      ],
+      "correct_answer": "Expand: add new column without removing old, deploy compatible reads/writes, backfill safely and verify. Switch reads to new representation after compatibility is established; remove old writes/column only after all old instances and rollback dependencies are gone. Handle concurrent updates and ambiguous data.",
+      "explanation": "Expand: add new column without removing old, deploy compatible reads/writes, backfill safely and verify. Switch reads to new representation after compatibility is established; remove old writes/column only after all old instances and rollback dependencies are gone. Handle concurrent updates and ambiguous data.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-065",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "health probes",
+      "skill_id": "software_engineering.health_probes",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Differentiate liveness and readiness checks for an API server. Why can treating a temporary database outage as a liveness failure be harmful?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Restarting a healthy process may not fix an unavailable dependency."
+      ],
+      "correct_answer": "Liveness detects a process that needs restart; readiness indicates whether it can receive traffic. Database failure may make the service unready without making its process deadlocked. Restart loops can amplify outages; design probes and dependency checks carefully.",
+      "explanation": "Liveness detects a process that needs restart; readiness indicates whether it can receive traffic. Database failure may make the service unready without making its process deadlocked. Restart loops can amplify outages; design probes and dependency checks carefully.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-066",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "observability",
+      "skill_id": "software_engineering.observability",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Compare logs, metrics and distributed traces when diagnosing a slow request across API, database and compiler provider.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Each signal answers a different question."
+      ],
+      "correct_answer": "Metrics show aggregate latency/error trends; structured logs record discrete contextual events; traces connect spans across services to locate delay. Correlate with request IDs, sample appropriately and avoid logging secrets or student answers unnecessarily.",
+      "explanation": "Metrics show aggregate latency/error trends; structured logs record discrete contextual events; traces connect spans across services to locate delay. Correlate with request IDs, sample appropriately and avoid logging secrets or student answers unnecessarily.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-067",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "SLO calculation",
+      "skill_id": "software_engineering.slo_calculation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A 30-day month has a 99.9% time-based availability objective. Calculate the permitted downtime if every minute is included.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Multiply total minutes by the error-budget fraction."
+      ],
+      "correct_answer": "30*24*60=43,200 minutes; 0.001*43,200=43.2 minutes. Actual SLOs may use successful-request ratios or exclusions, so specify the measurement definition.",
+      "explanation": "30*24*60=43,200 minutes; 0.001*43,200=43.2 minutes. Actual SLOs may use successful-request ratios or exclusions, so specify the measurement definition.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "43.2 minutes downtime",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-068",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "incident response",
+      "skill_id": "software_engineering.incident_response",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A new deployment causes 30% of assessment submissions to fail. Describe immediate incident handling and follow-up.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Restore safe service before optimizing root-cause analysis."
+      ],
+      "correct_answer": "Declare incident, assign roles, inspect errors and scope, halt rollout/rollback if safe, protect submission integrity and communicate status. Reconcile affected attempts, verify recovery, preserve evidence and conduct a blameless review with corrective actions and owners.",
+      "explanation": "Declare incident, assign roles, inspect errors and scope, halt rollout/rollback if safe, protect submission integrity and communicate status. Reconcile affected attempts, verify recovery, preserve evidence and conduct a blameless review with corrective actions and owners.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-069",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "configuration management",
+      "skill_id": "software_engineering.configuration_management",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A staging build works but production fails because a required environment variable is missing. Propose prevention without embedding secrets in source code.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Validate configuration at startup and deployment time."
+      ],
+      "correct_answer": "Define typed required configuration with safe defaults only where appropriate, validate at startup, use environment-specific secret/config stores, test deployment manifests and fail readiness with a sanitized diagnostic. Track config versions without exposing secret values.",
+      "explanation": "Define typed required configuration with safe defaults only where appropriate, validate at startup, use environment-specific secret/config stores, test deployment manifests and fail readiness with a sanitized diagnostic. Track config versions without exposing secret values.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-070",
+      "subject": "Software Engineering",
+      "module": 7,
+      "topic": "backup recovery",
+      "skill_id": "software_engineering.backup_recovery",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A database has daily backups but nobody has tested restoration. Explain why backup success is insufficient and design a recovery exercise.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Recovery objectives must be demonstrated, not assumed."
+      ],
+      "correct_answer": "Define RPO/RTO, restore into an isolated environment, apply logs if supported, verify schema/data consistency and representative application flows, measure recovery time and data loss, document gaps and repeat. Protect backups with access control and retention.",
+      "explanation": "Define RPO/RTO, restore into an isolated environment, apply logs if supported, verify schema/data consistency and representative application flows, measure recovery time and data loss, document gaps and repeat. Protect backups with access control and retention.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-071",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "maintenance categories",
+      "skill_id": "software_engineering.maintenance_categories",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Classify fixing a crash, adapting to a new OS, improving response time and restructuring code to prevent future defects into software maintenance categories.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Distinguish correcting, adapting, improving and preventing."
+      ],
+      "correct_answer": "Crash fix: corrective; new OS compatibility: adaptive; performance improvement: perfective; restructuring to reduce future failures: preventive. Categories can overlap depending on intent; record the reason for each change.",
+      "explanation": "Crash fix: corrective; new OS compatibility: adaptive; performance improvement: perfective; restructuring to reduce future failures: preventive. Categories can overlap depending on intent; record the reason for each change.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-072",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "refactoring",
+      "skill_id": "software_engineering.refactoring",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Explain refactoring versus feature development. How can a team safely refactor a legacy scoring function?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Refactoring should preserve externally observable behavior under its contract."
+      ],
+      "correct_answer": "Capture current intended behavior with characterization tests, clarify known defects separately, make small structural changes, rerun tests and review results. Do not silently change scoring rules; feature/bug changes require explicit acceptance and versioning when appropriate.",
+      "explanation": "Capture current intended behavior with characterization tests, clarify known defects separately, make small structural changes, rerun tests and review results. Do not silently change scoring rules; feature/bug changes require explicit acceptance and versioning when appropriate.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-073",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "defect density",
+      "skill_id": "software_engineering.defect_density",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A module has 12 confirmed defects in 8,000 lines of code. Calculate defects per KLOC and explain why comparing teams solely by this metric is misleading.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Convert lines to thousands before dividing."
+      ],
+      "correct_answer": "12/8=1.5 defects/KLOC. Languages, complexity, detection effort, severity and reporting culture differ. Use the metric with context and trends, not as an individual productivity ranking.",
+      "explanation": "12/8=1.5 defects/KLOC. Languages, complexity, detection effort, severity and reporting culture differ. Use the metric with context and trends, not as an individual productivity ranking.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "1.5 defects/KLOC",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-074",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "lead time versus cycle time",
+      "skill_id": "software_engineering.lead_time_versus_cycle_time",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Define lead time and cycle time for a feature request. A request arrives day 1, work starts day 4 and finishes day 10. Calculate elapsed durations using endpoint subtraction.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Measure from different starting events."
+      ],
+      "correct_answer": "Lead time from request to completion=10-1=9 days; cycle time from work start=10-4=6 days. State conventions and whether waiting/deployment time is included.",
+      "explanation": "Lead time from request to completion=10-1=9 days; cycle time from work start=10-4=6 days. State conventions and whether waiting/deployment time is included.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "lead 9; cycle 6 days",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-075",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "defect escape rate",
+      "skill_id": "software_engineering.defect_escape_rate",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A release has 36 defects found before production and 4 found after production within a defined observation window. Calculate escaped-defect percentage using total detected defects as denominator.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Use both pre- and post-release defects."
+      ],
+      "correct_answer": "4/(36+4)*100=10%. This is a detected-defect measure, not the probability of an undiscovered defect; observation window and severity matter.",
+      "explanation": "4/(36+4)*100=10%. This is a detected-defect measure, not the probability of an undiscovered defect; observation window and severity matter.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "10% escaped defects",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-076",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "availability and reliability",
+      "skill_id": "software_engineering.availability_and_reliability",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A service runs 990 hours between failures on average and takes 10 hours to restore on average. Estimate steady-state availability using MTBF/(MTBF+MTTR), treating MTBF here as mean uptime.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Availability depends on both uptime and repair duration."
+      ],
+      "correct_answer": "990/(990+10)=0.99 or 99%. Reliability concerns failure-free operation over time; a quickly repaired service can be highly available despite frequent failures. The formula assumes the stated renewal model.",
+      "explanation": "990/(990+10)=0.99 or 99%. Reliability concerns failure-free operation over time; a quickly repaired service can be highly available despite frequent failures. The formula assumes the stated renewal model.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "checks": [
+          {
+            "type": "numeric_assertion",
+            "description": "99% availability",
+            "passed": true
+          }
+        ]
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-077",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "code review metrics",
+      "skill_id": "software_engineering.code_review_metrics",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A team rewards developers for number of lines changed and commits made. Explain possible unintended incentives and suggest healthier measures.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Activity volume is not delivered value or quality."
+      ],
+      "correct_answer": "Rewards may encourage unnecessary changes, fragmented commits and avoidance of difficult work. Assess team outcomes such as reliable delivery, defect trends, cycle time, user value and maintainability alongside qualitative review. Avoid simplistic individual rankings.",
+      "explanation": "Rewards may encourage unnecessary changes, fragmented commits and avoidance of difficult work. Assess team outcomes such as reliable delivery, defect trends, cycle time, user value and maintainability alongside qualitative review. Avoid simplistic individual rankings.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-078",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "root cause analysis",
+      "skill_id": "software_engineering.root_cause_analysis",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A production bug was caused by a missing database constraint, but the postmortem says 'developer forgot validation.' Improve the analysis.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Look for system conditions that allowed the defect to escape."
+      ],
+      "correct_answer": "Examine unclear invariant ownership, missing schema review, absent concurrent tests and CI gaps. Add a database constraint, service validation, migration checks and regression tests; assign owners and verify effectiveness. Human error is a starting observation, not a complete cause.",
+      "explanation": "Examine unclear invariant ownership, missing schema review, absent concurrent tests and CI gaps. Add a database constraint, service validation, migration checks and regression tests; assign owners and verify effectiveness. Human error is a starting observation, not a complete cause.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-079",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "dependency maintenance",
+      "skill_id": "software_engineering.dependency_maintenance",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A critical library is no longer maintained. Design a risk-based replacement plan.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Inventory usage and compatibility before changing production."
+      ],
+      "correct_answer": "Assess vulnerabilities, exposure and alternatives; pin current version and mitigate urgent risks; define adapter boundary, contract tests and migration steps; stage rollout with monitoring and rollback. Remove obsolete dependency and update SBOM/docs when migration is verified.",
+      "explanation": "Assess vulnerabilities, exposure and alternatives; pin current version and mitigate urgent risks; define adapter boundary, contract tests and migration steps; stage rollout with monitoring and rollback. Remove obsolete dependency and update SBOM/docs when migration is verified.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-080",
+      "subject": "Software Engineering",
+      "module": 8,
+      "topic": "documentation debt",
+      "skill_id": "software_engineering.documentation_debt",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "An onboarding guide describes an old database and fails on a fresh clone. Design a maintenance process that keeps setup instructions useful.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Treat setup documentation as an executable workflow where possible."
+      ],
+      "correct_answer": "Use versioned setup commands, pinned dependencies and a clean-environment CI smoke test. Assign ownership, update docs in PRs that change setup, include expected outputs and troubleshooting, and periodically test onboarding with a new contributor.",
+      "explanation": "Use versioned setup commands, pinned dependencies and a clean-environment CI smoke test. Assign ownership, update docs in PRs that change setup, include expected outputs and troubleshooting, and periodically test onboarding with a new contributor.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-081",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "threat modelling",
+      "skill_id": "software_engineering.threat_modelling",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Create a small threat model for a student assessment API. Identify assets, trust boundaries, threats and mitigations.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Follow data across client, API, database and external grader boundaries."
+      ],
+      "correct_answer": "Assets: identities, answer keys, submissions, scores. Boundaries: browser/API, API/database, grader integration. Threats: unauthorized attempt access, tampering, key leakage, replay and resource abuse. Mitigate with server authorization, private grading, idempotency, validation, quotas and auditing; verify with tests.",
+      "explanation": "Assets: identities, answer keys, submissions, scores. Boundaries: browser/API, API/database, grader integration. Threats: unauthorized attempt access, tampering, key leakage, replay and resource abuse. Mitigate with server authorization, private grading, idempotency, validation, quotas and auditing; verify with tests.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-082",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "secure design review",
+      "skill_id": "software_engineering.secure_design_review",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A frontend hides an admin button from ordinary users. Explain why this is not an authorization control and how to test the actual boundary.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Clients can call APIs directly."
+      ],
+      "correct_answer": "Enforce permissions on every protected server operation and object scope. Test direct requests from unauthenticated, ordinary, wrong-tenant and authorized users; verify denial causes no state change. UI hiding improves usability only.",
+      "explanation": "Enforce permissions on every protected server operation and object scope. Test direct requests from unauthenticated, ordinary, wrong-tenant and authorized users; verify denial causes no state change. UI hiding improves usability only.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-083",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "privacy by design",
+      "skill_id": "software_engineering.privacy_by_design",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A learning platform collects student activity and wants to retain raw submissions indefinitely. Propose a privacy-aware data lifecycle.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Collect and retain only what serves a justified purpose."
+      ],
+      "correct_answer": "Define purposes, minimize fields, restrict access, set retention/deletion policies, separate analytics from identifiable records where feasible, protect data in transit/at rest and provide appropriate user controls. Review applicable legal obligations and operational needs rather than assuming indefinite retention is justified.",
+      "explanation": "Define purposes, minimize fields, restrict access, set retention/deletion policies, separate analytics from identifiable records where feasible, protect data in transit/at rest and provide appropriate user controls. Review applicable legal obligations and operational needs rather than assuming indefinite retention is justified.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-084",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "idempotency",
+      "skill_id": "software_engineering.idempotency",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A client retries a create-submission request after a timeout. Explain why a unique request key alone is insufficient if the same key can carry different payloads.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A retry must represent the same logical operation."
+      ],
+      "correct_answer": "Store a key scoped to the caller plus a canonical payload fingerprint and original result under a unique constraint. Same key/same payload returns original; same key/different payload conflicts. Use atomic transactions to handle concurrent retries.",
+      "explanation": "Store a key scoped to the caller plus a canonical payload fingerprint and original result under a unique constraint. Same key/same payload returns original; same key/different payload conflicts. Use atomic transactions to handle concurrent retries.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-085",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "dependency failure",
+      "skill_id": "software_engineering.dependency_failure",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A third-party service returns HTTP 503 for several minutes. Design a retry policy that avoids amplifying the outage.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Bound retries and spread them over time."
+      ],
+      "correct_answer": "Use timeouts, limited exponential backoff with jitter, respect Retry-After where appropriate, retry only safe/idempotent operations, and apply a circuit breaker and concurrency limits. Surface failure or queue work durably; do not retry forever.",
+      "explanation": "Use timeouts, limited exponential backoff with jitter, respect Retry-After where appropriate, retry only safe/idempotent operations, and apply a circuit breaker and concurrency limits. Surface failure or queue work durably; do not retry forever.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-086",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "data integrity",
+      "skill_id": "software_engineering.data_integrity",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A service updates a student's mastery and rewards in separate uncoordinated writes. Explain failure modes and propose a safer architecture.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "One logical activity should not create contradictory evidence."
+      ],
+      "correct_answer": "A crash or retry can record mastery without reward or duplicate rewards. Use a canonical activity transaction for authoritative records and unique idempotency constraints; if downstream work is asynchronous, publish via transactional outbox and make consumers idempotent. Reconcile derived views against authoritative data.",
+      "explanation": "A crash or retry can record mastery without reward or duplicate rewards. Use a canonical activity transaction for authoritative records and unique idempotency constraints; if downstream work is asynchronous, publish via transactional outbox and make consumers idempotent. Reconcile derived views against authoritative data.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-087",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "accessibility",
+      "skill_id": "software_engineering.accessibility",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A test interface uses color alone to indicate correct and incorrect answers. Identify the accessibility issue and propose improvements.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Users may not distinguish the colors or use a visual interface."
+      ],
+      "correct_answer": "Add text/icon indicators with accessible names, sufficient contrast, keyboard navigation, focus management and screen-reader announcements where appropriate. Test with assistive technology and representative users; avoid assuming color alone conveys meaning.",
+      "explanation": "Add text/icon indicators with accessible names, sufficient contrast, keyboard navigation, focus management and screen-reader announcements where appropriate. Test with assistive technology and representative users; avoid assuming color alone conveys meaning.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-088",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "ethical reporting",
+      "skill_id": "software_engineering.ethical_reporting",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A team has passed unit tests but integration tests are failing. A manager asks for a 'production-ready' status. What should an engineer report?",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Evidence and uncertainty must be communicated accurately."
+      ],
+      "correct_answer": "Report exact passing/failing gates, impact, known blockers, untested areas and remediation plan. Do not label production-ready until agreed release criteria are met. Escalate material safety/security risks through appropriate channels.",
+      "explanation": "Report exact passing/failing gates, impact, known blockers, untested areas and remediation plan. Do not label production-ready until agreed release criteria are met. Escalate material safety/security risks through appropriate channels.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-089",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "licensing",
+      "skill_id": "software_engineering.licensing",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A developer copies a third-party library into a commercial project without checking its license. Identify the engineering risks and a review workflow.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Availability of source code is not permission for unrestricted reuse."
+      ],
+      "correct_answer": "Inventory origin/version/license, review obligations and compatibility with distribution model, retain required notices and obtain legal guidance for ambiguous terms. Replace or obtain permission if obligations cannot be met; track dependencies and provenance.",
+      "explanation": "Inventory origin/version/license, review obligations and compatibility with distribution model, retain required notices and obtain legal guidance for ambiguous terms. Replace or obtain permission if obligations cannot be met; track dependencies and provenance.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-090",
+      "subject": "Software Engineering",
+      "module": 9,
+      "topic": "disaster recovery tradeoff",
+      "skill_id": "software_engineering.disaster_recovery_tradeoff",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "applied_reasoning",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "A service requires RPO <=5 minutes and RTO <=1 hour. Daily snapshots alone are proposed. Evaluate the design and recommend validation.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Recovery point and recovery time are separate objectives."
+      ],
+      "correct_answer": "Daily snapshots can lose nearly 24 hours of changes, violating the RPO. Add continuous or frequent log capture/replication and tested restore procedures; measure data loss and restoration time under representative failure. Replication alone does not protect against logical corruption.",
+      "explanation": "Daily snapshots can lose nearly 24 hours of changes, violating the RPO. Add continuous or frequent log capture/replication and tested restore procedures; measure data loss and restoration time under representative failure. Replication alone does not protect against logical corruption.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": null,
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-091",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "release readiness",
+      "skill_id": "software_engineering.release_readiness",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "A placement platform has a passing frontend build, 30 failing backend integration tests, and no tested backup restore. Create a release-gate decision and remediation sequence.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A build passing is not evidence of end-to-end correctness.",
+        "Separate a restricted internal pilot from a production release with real student data."
+      ],
+      "correct_answer": "Do not approve unrestricted production release. Classify failures by impact, fix critical auth/grading/data paths, rerun real database tests, demonstrate restore and rollback, validate monitoring and obtain explicit signoff. A restricted internal pilot may be considered only with isolated data and documented risk controls.",
+      "explanation": "Do not approve unrestricted production release. Classify failures by impact, fix critical auth/grading/data paths, rerun real database tests, demonstrate restore and rollback, validate monitoring and obtain explicit signoff. A restricted internal pilot may be considered only with isolated data and documented risk controls.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Release decision tied to failed gates",
+            "points": 2
+          },
+          {
+            "criterion": "Prioritized critical fixes and integration rerun",
+            "points": 3
+          },
+          {
+            "criterion": "Restore/rollback evidence and monitoring",
+            "points": 3
+          },
+          {
+            "criterion": "Explicit signoff and restricted-pilot distinction",
+            "points": 2
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-092",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "legacy migration",
+      "skill_id": "software_engineering.legacy_migration",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "A MongoDB-to-PostgreSQL migration reports zero runtime Mongo references, but historical records have not been imported. Design a cutover checklist.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Removing old code does not prove data migration completeness.",
+        "Reconcile both record counts and domain-level invariants before switching traffic."
+      ],
+      "correct_answer": "Inventory data and mappings, rehearse import in isolation, validate counts plus record-level invariants and rejected rows, preserve source backup, plan write freeze or change capture, test app behavior, switch configuration with monitoring and rollback criteria, then retire old system only after reconciliation.",
+      "explanation": "Inventory data and mappings, rehearse import in isolation, validate counts plus record-level invariants and rejected rows, preserve source backup, plan write freeze or change capture, test app behavior, switch configuration with monitoring and rollback criteria, then retire old system only after reconciliation.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Inventory, mapping and isolated rehearsal",
+            "points": 2
+          },
+          {
+            "criterion": "Record and domain invariant reconciliation",
+            "points": 3
+          },
+          {
+            "criterion": "Cutover and write coordination",
+            "points": 3
+          },
+          {
+            "criterion": "Source backup and rollback criteria",
+            "points": 2
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-093",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "question bank governance",
+      "skill_id": "software_engineering.question_bank_governance",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "A platform has thousands of automatically generated questions and a smaller manually authored bank. Design a content intake workflow that prevents unverified answers from reaching students.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Separate authoring, verification and publication states.",
+        "Distinguish content trust from publication; a passing automated check is not human approval."
+      ],
+      "correct_answer": "Ingest with stable IDs/provenance/version; validate schema, deduplicate exact and semantic candidates, verify answers and test cases, review pedagogy and skill mappings, promote only through explicit trust review, publish approved versions and serve only trusted published records. Quarantine defects and retain audit history.",
+      "explanation": "Ingest with stable IDs/provenance/version; validate schema, deduplicate exact and semantic candidates, verify answers and test cases, review pedagogy and skill mappings, promote only through explicit trust review, publish approved versions and serve only trusted published records. Quarantine defects and retain audit history.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Stable provenance, version and schema intake",
+            "points": 2
+          },
+          {
+            "criterion": "Deduplication and answer verification",
+            "points": 3
+          },
+          {
+            "criterion": "Explicit trust and publication gate",
+            "points": 3
+          },
+          {
+            "criterion": "Quarantine and audit trail",
+            "points": 2
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-094",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "external compiler integration",
+      "skill_id": "software_engineering.external_compiler_integration",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "An external compiler API sometimes returns a timeout after accepting a student's code. Design a robust integration contract and test plan.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "A timeout may hide an accepted job; avoid duplicate grading evidence.",
+        "Consider an ambiguous timeout after provider acceptance and an eventual duplicate callback."
+      ],
+      "correct_answer": "Use a server-generated execution ID, provider idempotency/status lookup if supported, bounded deadlines and clear pending/unknown/failed states. Validate language/runtime, isolate credentials, grade from authoritative results, record evidence once. Test timeouts before/after acceptance, duplicate callbacks, malformed results and provider outages.",
+      "explanation": "Use a server-generated execution ID, provider idempotency/status lookup if supported, bounded deadlines and clear pending/unknown/failed states. Validate language/runtime, isolate credentials, grade from authoritative results, record evidence once. Test timeouts before/after acceptance, duplicate callbacks, malformed results and provider outages.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Execution identity and ambiguous timeout handling",
+            "points": 3
+          },
+          {
+            "criterion": "Runtime validation and credential isolation",
+            "points": 2
+          },
+          {
+            "criterion": "Canonical grading/evidence idempotency",
+            "points": 3
+          },
+          {
+            "criterion": "Failure and duplicate callback tests",
+            "points": 2
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-095",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "assessment versioning",
+      "skill_id": "software_engineering.assessment_versioning",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "An assessment's answer key is corrected while 100 students have active attempts. Design a versioning and remediation policy.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Do not silently change grading rules mid-attempt.",
+        "Separate preventing new exposure from remedying already affected students."
+      ],
+      "correct_answer": "Pin each attempt to question and grading versions. Quarantine the faulty version for new attempts, assess affected attempts under a documented policy (regrade, invalidate item or offer retest), preserve original and corrected evidence with audit trail, communicate outcomes and verify fairness. Avoid overwriting history.",
+      "explanation": "Pin each attempt to question and grading versions. Quarantine the faulty version for new attempts, assess affected attempts under a documented policy (regrade, invalidate item or offer retest), preserve original and corrected evidence with audit trail, communicate outcomes and verify fairness. Avoid overwriting history.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Pinned versions and quarantine for new attempts",
+            "points": 3
+          },
+          {
+            "criterion": "Fair remediation of affected attempts",
+            "points": 3
+          },
+          {
+            "criterion": "Immutable history and audit trail",
+            "points": 2
+          },
+          {
+            "criterion": "Communication and verification",
+            "points": 2
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-096",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "subscription entitlement",
+      "skill_id": "software_engineering.subscription_entitlement",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "A payment callback may arrive twice, late or out of order. Design subscription state handling and tests.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Provider events and entitlement transitions need durable identity and ordering rules.",
+        "Check what happens if a cancellation arrives before an older payment event."
+      ],
+      "correct_answer": "Verify callback authenticity, persist unique event IDs, reconcile against authoritative provider state/version, apply valid transitions atomically and prevent stale events from restoring revoked access. Test duplicate, concurrent, delayed and invalid-signature events, plus crash recovery; reconcile periodically.",
+      "explanation": "Verify callback authenticity, persist unique event IDs, reconcile against authoritative provider state/version, apply valid transitions atomically and prevent stale events from restoring revoked access. Test duplicate, concurrent, delayed and invalid-signature events, plus crash recovery; reconcile periodically.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Callback authenticity and durable unique event identity",
+            "points": 3
+          },
+          {
+            "criterion": "Ordering/reconciliation with authoritative state",
+            "points": 3
+          },
+          {
+            "criterion": "Atomic entitlement transitions",
+            "points": 2
+          },
+          {
+            "criterion": "Duplicate, delayed and crash tests",
+            "points": 2
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-097",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "performance investigation",
+      "skill_id": "software_engineering.performance_investigation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "A dashboard's p95 latency grows from 200 ms to 2 s after data volume increases tenfold. Design an investigation and acceptance test for improvements.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Measure before changing architecture.",
+        "Compare the same dataset, workload and measurement window before and after each change."
+      ],
+      "correct_answer": "Reproduce with representative data/load, trace requests, inspect query plans/indexes, N+1 calls, payload size, pool saturation and CPU/memory. Fix measured bottlenecks, compare p50/p95/p99 and errors under equivalent load, check correctness and write overhead, document regression thresholds.",
+      "explanation": "Reproduce with representative data/load, trace requests, inspect query plans/indexes, N+1 calls, payload size, pool saturation and CPU/memory. Fix measured bottlenecks, compare p50/p95/p99 and errors under equivalent load, check correctness and write overhead, document regression thresholds.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Representative workload and baseline",
+            "points": 2
+          },
+          {
+            "criterion": "Trace/query/pool/resource diagnosis",
+            "points": 3
+          },
+          {
+            "criterion": "Measured corrective changes",
+            "points": 2
+          },
+          {
+            "criterion": "Equivalent-load correctness and regression criteria",
+            "points": 3
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-098",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "incremental architecture consolidation",
+      "skill_id": "software_engineering.incremental_architecture_consolidation",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "Two services independently calculate student readiness and return conflicting results. Plan a migration to one canonical owner without breaking existing clients.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Identify contracts and consumers before removing implementations.",
+        "List all readers and writers; compatibility is not permission to retain two authorities."
+      ],
+      "correct_answer": "Define authoritative readiness contract and version, inventory writers/readers, build characterization tests, route new calls to canonical owner behind compatibility adapter, compare outputs and investigate differences, migrate clients, disable duplicate writer/logic and monitor. Do not declare consolidation until old paths are removed or explicitly isolated.",
+      "explanation": "Define authoritative readiness contract and version, inventory writers/readers, build characterization tests, route new calls to canonical owner behind compatibility adapter, compare outputs and investigate differences, migrate clients, disable duplicate writer/logic and monitor. Do not declare consolidation until old paths are removed or explicitly isolated.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Authoritative contract and consumer inventory",
+            "points": 3
+          },
+          {
+            "criterion": "Characterization and compatibility migration",
+            "points": 3
+          },
+          {
+            "criterion": "Removal/isolation of duplicate owner",
+            "points": 2
+          },
+          {
+            "criterion": "Monitoring and verification",
+            "points": 2
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-099",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "test strategy",
+      "skill_id": "software_engineering.test_strategy",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "Design a risk-based test strategy for a full placement preparation journey: login, lesson, practice, assessment, diagnosis, repair and retest.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Cover both the happy path and state integrity across failures.",
+        "Trace one user journey and then inject failures at each durable state transition."
+      ],
+      "correct_answer": "Use unit tests for scoring/diagnosis rules; real database integration for ownership, idempotency and atomic evidence; contract tests for APIs and private answer fields; end-to-end journey with versioned content; negative cases for expiry, retries, unauthorized access and provider failure. Add accessibility/load checks and release gates based on severity.",
+      "explanation": "Use unit tests for scoring/diagnosis rules; real database integration for ownership, idempotency and atomic evidence; contract tests for APIs and private answer fields; end-to-end journey with versioned content; negative cases for expiry, retries, unauthorized access and provider failure. Add accessibility/load checks and release gates based on severity.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Rule-level unit tests and real database integration",
+            "points": 3
+          },
+          {
+            "criterion": "Public contract and authorization tests",
+            "points": 2
+          },
+          {
+            "criterion": "Full learning journey and failure cases",
+            "points": 3
+          },
+          {
+            "criterion": "Accessibility/load and release gates",
+            "points": 2
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    },
+    {
+      "id": "SE-100",
+      "subject": "Software Engineering",
+      "module": 10,
+      "topic": "engineering delivery plan",
+      "skill_id": "software_engineering.engineering_delivery_plan",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "engineering_case_study",
+      "difficulty": "hard",
+      "estimated_time_seconds": 480,
+      "question": "A small team has eight days to present a working end-to-end placement product to a college. Create a realistic plan that balances scope, quality and risk without calling an untested system production-ready.",
+      "question_code": null,
+      "language": null,
+      "runtime": null,
+      "hints": [
+        "Prioritize one complete journey and protect critical invariants.",
+        "Make the release decision depend on observable gates rather than the calendar alone."
+      ],
+      "correct_answer": "Day 1 freeze scope/contracts and inventory blockers; days 2-4 implement integrated core journey with tests; days 5-6 repair failures, verify content and access, exercise realistic load; day 7 rehearse deployment/recovery and stakeholder acceptance; day 8 resolve blockers or reduce scope and present evidence. Assign owners, track daily gates, separate pilot approval from unrestricted production readiness.",
+      "explanation": "Day 1 freeze scope/contracts and inventory blockers; days 2-4 implement integrated core journey with tests; days 5-6 repair failures, verify content and access, exercise realistic load; day 7 rehearse deployment/recovery and stakeholder acceptance; day 8 resolve blockers or reduce scope and present evidence. Assign owners, track daily gates, separate pilot approval from unrestricted production readiness.",
+      "solution_trace": null,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "Original authored placement-oriented draft; not claimed to be a company exam question.",
+      "validation": {
+        "status": "draft_manual_review_required",
+        "checks": []
+      },
+      "evaluation": {
+        "kind": "reference_response_review",
+        "rubric": [
+          {
+            "criterion": "Scope freeze and critical invariants",
+            "points": 2
+          },
+          {
+            "criterion": "Sequenced integrated implementation and verification",
+            "points": 3
+          },
+          {
+            "criterion": "Deployment/recovery rehearsal",
+            "points": 2
+          },
+          {
+            "criterion": "Owners, evidence and explicit release boundary",
+            "points": 3
+          }
+        ],
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      }
+    }
+  ]
+}
