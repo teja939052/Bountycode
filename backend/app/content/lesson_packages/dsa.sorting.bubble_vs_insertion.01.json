@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.sorting.bubble_vs_insertion.01",
+  "content_version": 2,
+  "skill_id": "dsa.sorting",
+  "title": "Sorting: Bubble Sort vs Insertion Sort on Identical Input",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Bubble sort repeatedly swaps adjacent out-of-order elements. Insertion sort builds a sorted prefix by inserting each element.",
+      "parameters": {
+        "question": "Which sort builds a sorted prefix one element at a time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Insertion sort"
+          },
+          {
+            "id": "b",
+            "text": "Bubble sort"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Insertion sort grows the sorted region left to right."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict comparisons for bubble sort on 4 elements (worst case).",
+      "parameters": {
+        "question": "Comparisons =",
+        "expected": 6
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "n(n-1)/2 = 4*3/2 = 6."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Neither is good for large data; both are O(n²).",
+      "parameters": {
+        "question": "Bubble sort worst-case complexity =",
+        "options": [
+          {
+            "id": "a",
+            "text": "O(n²)"
+          },
+          {
+            "id": "b",
+            "text": "O(n log n)"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Nested loops over n elements."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.sorting",
+    "objective_hint": "Sorting: Bubble Sort vs Insertion Sort on Identical Input",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays",
+    "computational_thinking.operation_counting.01"
+  ]
+}

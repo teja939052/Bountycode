@@ -1,56 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "dsa.graph.bfs.01",
-  "content_version": 1,
-  "skill_id": "dsa.graph",
-  "title": "Graph BFS",
-  "estimated_minutes": 20,
+  "content_version": 2,
+  "skill_id": "dsa.bfs",
+  "title": "Graph BFS: Level-by-Level Exploration with a Queue",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "array_lab",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand graph bfs",
+      "objective": "BFS uses a queue to explore neighbors level by level, finding the shortest path in unweighted graphs.",
       "parameters": {
-        "program": [
+        "question": "BFS uses which structure to order exploration?",
+        "options": [
           {
-            "op": "assign",
-            "variable": "start",
-            "expression": {
-              "kind": "literal",
-              "value": 0
-            }
+            "id": "a",
+            "text": "queue"
           },
           {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "start"
-            }
+            "id": "b",
+            "text": "stack"
           }
-        ],
-        "algorithm": "traverse",
-        "array": [
-          12,
-          7,
-          19,
-          3,
-          15,
-          28,
-          9,
-          22
         ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "Queue gives FIFO level order."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -59,66 +41,22 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "array_lab",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict the output of graph bfs",
+      "objective": "Predict nodes at distance 1 from start in a 4-node star.",
       "parameters": {
-        "program": [
-          {
-            "op": "assign",
-            "variable": "start",
-            "expression": {
-              "kind": "literal",
-              "value": 0
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "start"
-            }
-          }
-        ],
-        "algorithm": "traverse",
-        "array": [
-          12,
-          7,
-          19,
-          3,
-          15,
-          28,
-          9,
-          22
-        ]
+        "question": "Neighbors =",
+        "expected": 3
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "enter_value",
+        "submit"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "Center connects to 3 leaves."
       ],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
-    },
-    {
-      "id": "construct",
-      "intent": "construct",
-      "widget_id": "code_sandbox",
-      "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Implement graph bfs independently",
-      "parameters": {},
-      "allowed_actions": [
-        "run_tests",
-        "submit"
-      ],
-      "assessment_ref": "dsa.graph.bfs.01.construct.assess",
-      "hints": [],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -128,11 +66,13 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "dsa.graph",
-    "objective_hint": "Graph BFS",
+    "canonical_skill": "dsa.bfs",
+    "objective_hint": "Graph BFS: Level-by-Level Exploration with a Queue",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
-  "prerequisites": []
+  "prerequisites": [
+    "dsa.stack_queue.lifo_fifo.01"
+  ]
 }

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.stack_queue.lifo_fifo.01",
+  "content_version": 2,
+  "skill_id": "dsa.stack",
+  "title": "Stack (LIFO) vs Queue (FIFO): Order of Removal",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Stack: last-in first-out. Queue: first-in first-out.",
+      "parameters": {
+        "question": "Removing from a stack takes the ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "most recently added"
+          },
+          {
+            "id": "b",
+            "text": "least recently added"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "LIFO = last in, first out."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict pop order after push A, push B, push C.",
+      "parameters": {
+        "question": "Pop order:",
+        "options": [
+          {
+            "id": "a",
+            "text": "C, B, A"
+          },
+          {
+            "id": "b",
+            "text": "A, B, C"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Last pushed (C) is popped first."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.stack",
+    "objective_hint": "Stack (LIFO) vs Queue (FIFO): Order of Removal",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays"
+  ]
+}

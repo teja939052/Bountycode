@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.sliding_window.max_sum.01",
+  "content_version": 2,
+  "skill_id": "dsa.fixed_sliding_window",
+  "title": "Fixed Sliding Window: Maximum Sum of k Consecutive Elements",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Naive recomputes each window sum (O(n·k)). Sliding window reuses the previous sum: subtract outgoing, add incoming (O(n)).",
+      "parameters": {
+        "array": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "algorithm": "traverse",
+        "pointers": {}
+      },
+      "allowed_actions": [
+        "advance",
+        "inspect"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "window sum = previous sum - outgoing + incoming."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict max sum of k=2 over [1, 2, 3, 4, 5].",
+      "parameters": {
+        "question": "Max 2-window sum =",
+        "expected": 9
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "windows: 3,5,7,9 → max 9."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement fixed sliding-window max sum in O(n).",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.sliding_window.max_sum.01.assess",
+      "hints": [
+        "sum -= arr[i-k]; sum += arr[i]; track max."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.fixed_sliding_window",
+    "objective_hint": "Fixed Sliding Window: Maximum Sum of k Consecutive Elements",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.sliding_window.discovery.01"
+  ]
+}

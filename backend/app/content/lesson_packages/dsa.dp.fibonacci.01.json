@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.dp.fibonacci.01",
+  "content_version": 2,
+  "skill_id": "dsa.dp",
+  "title": "Dynamic Programming: Fibonacci with Memoization",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Naive Fibonacci recomputes subproblems (O(2^n)). Memoization stores results so each subproblem is solved once (O(n)).",
+      "parameters": {
+        "question": "Memoization turns Fibonacci into ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "O(n)"
+          },
+          {
+            "id": "b",
+            "text": "O(2^n)"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Each value fib(i) computed once and stored."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict fib(5).",
+      "parameters": {
+        "question": "fib(5) =",
+        "expected": 5
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "0,1,1,2,3,5 → fib(5)=5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement Fibonacci with a memo array/dict.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.dp.fibonacci.01.assess",
+      "hints": [
+        "memo[n] = memo[n-1] + memo[n-2]."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.dp",
+    "objective_hint": "Dynamic Programming: Fibonacci with Memoization",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "dsa.recursion.factorial.01"
+  ]
+}

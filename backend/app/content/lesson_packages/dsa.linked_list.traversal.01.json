@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.linked_list.traversal.01",
+  "content_version": 2,
+  "skill_id": "dsa.linked_list",
+  "title": "Linked List: Traversal and Rewiring Pointers",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A linked list node holds a value and a next pointer. Traversal follows next pointers; reversal rewires them.",
+      "parameters": {
+        "question": "Reversing a linked list changes ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "the next pointers"
+          },
+          {
+            "id": "b",
+            "text": "the stored values"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Rewire pointers, don't move data."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict nodes visited traversing a 4-node list.",
+      "parameters": {
+        "question": "Nodes visited =",
+        "expected": 4
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One visit per node."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement linked-list reversal with prev/curr/next pointers.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.linked_list.traversal.01.assess",
+      "hints": [
+        "prev=None; while curr: next=curr.next; curr.next=prev; ..."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.linked_list",
+    "objective_hint": "Linked List: Traversal and Rewiring Pointers",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays"
+  ]
+}

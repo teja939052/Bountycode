@@ -1,56 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "dsa.recursion.factorial.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "dsa.recursion",
-  "title": "Recursion Factorial",
-  "estimated_minutes": 20,
+  "title": "Recursion: Base Case Prevents Infinite Calls",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "array_lab",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand recursion factorial",
+      "objective": "Recursion solves a problem by reducing it to a smaller instance; a base case stops the recursion.",
       "parameters": {
-        "program": [
+        "question": "Without a base case, recursion ____.",
+        "options": [
           {
-            "op": "assign",
-            "variable": "n",
-            "expression": {
-              "kind": "literal",
-              "value": 5
-            }
+            "id": "a",
+            "text": "never stops (infinite)"
           },
           {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "n"
-            }
+            "id": "b",
+            "text": "stops after one call"
           }
-        ],
-        "algorithm": "traverse",
-        "array": [
-          12,
-          7,
-          19,
-          3,
-          15,
-          28,
-          9,
-          22
         ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "No stopping condition → infinite recursion."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -59,47 +41,21 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "array_lab",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict the output of recursion factorial",
+      "objective": "Predict factorial(3) = 3 × 2 × 1.",
       "parameters": {
-        "program": [
-          {
-            "op": "assign",
-            "variable": "n",
-            "expression": {
-              "kind": "literal",
-              "value": 5
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "n"
-            }
-          }
-        ],
-        "algorithm": "traverse",
-        "array": [
-          12,
-          7,
-          19,
-          3,
-          15,
-          28,
-          9,
-          22
-        ]
+        "question": "Result =",
+        "expected": 6
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "enter_value",
+        "submit"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "3*2*1 = 6."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -111,14 +67,17 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement recursion factorial independently",
+      "objective": "Implement factorial recursively with base case n <= 1.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "run_tests",
         "submit"
       ],
-      "assessment_ref": "dsa.recursion.factorial.01.construct.assess",
-      "hints": [],
+      "assessment_ref": "dsa.recursion.factorial.01.assess",
+      "hints": [
+        "if n <= 1: return 1; else: return n * factorial(n-1)."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -129,10 +88,12 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "dsa.recursion",
-    "objective_hint": "Recursion Factorial",
+    "objective_hint": "Recursion: Base Case Prevents Infinite Calls",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
-  "prerequisites": []
+  "prerequisites": [
+    "coding.functions"
+  ]
 }

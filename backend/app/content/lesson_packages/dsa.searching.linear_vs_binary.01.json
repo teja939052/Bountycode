@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.searching.linear_vs_binary.01",
+  "content_version": 2,
+  "skill_id": "dsa.searching",
+  "title": "Searching: Linear Scan vs Binary Search on Sorted Data",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Linear search checks every element (O(n)). Binary search halves the search range each step (O(log n)) but requires sorted data.",
+      "parameters": {
+        "question": "Binary search requires the array to be ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "sorted"
+          },
+          {
+            "id": "b",
+            "text": "unsorted"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Binary search relies on order to discard half each step."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict steps for binary search on 8 elements to find a target.",
+      "parameters": {
+        "question": "Worst-case steps =",
+        "expected": 3
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "log2(8) = 3 halving steps."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement binary search: maintain low/high, compute mid, discard the half that cannot contain the target.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.searching.linear_vs_binary.01.assess",
+      "hints": [
+        "while low <= high; mid = (low+high)/2; adjust low/high."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "contrast",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "When is linear search preferable to binary search?",
+      "parameters": {
+        "question": "Use linear search when data is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "unsorted"
+          },
+          {
+            "id": "b",
+            "text": "sorted"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Binary search needs sorted data; linear works on any."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.searching",
+    "objective_hint": "Searching: Linear Scan vs Binary Search on Sorted Data",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays",
+    "computational_thinking.operation_counting.01"
+  ]
+}

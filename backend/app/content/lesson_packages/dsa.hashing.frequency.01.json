@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "lesson_id": "dsa.hashing.frequency.01",
+  "content_version": 2,
+  "skill_id": "dsa.hashing",
+  "title": "Hashing: Frequency Counting in One Pass",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A hash map stores value→count, letting you count frequencies in a single O(n) pass instead of O(n²) nested scans.",
+      "parameters": {
+        "question": "Frequency counting with a hash map is ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "O(n)"
+          },
+          {
+            "id": "b",
+            "text": "O(n²)"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One pass over n elements with O(1) map operations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict distinct values in [1, 2, 2, 3, 3, 3].",
+      "parameters": {
+        "question": "Distinct count =",
+        "expected": 3
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "{1, 2, 3} → 3 distinct."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement frequency counting: iterate, increment map[value].",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "dsa.hashing.frequency.01.assess",
+      "hints": [
+        "counts[value] = counts.get(value, 0) + 1."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "dsa.hashing",
+    "objective_hint": "Hashing: Frequency Counting in One Pass",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.arrays",
+    "coding.dicts"
+  ]
+}
