@@ -257,17 +257,17 @@ export default function CodingWorkspace({
       const result = {
         score: data.score ?? 0,
         passed: data.passed ?? false,
-        test_results: data.test_results || [],
+        results: data.test_results || [],
       };
       setSubmissionResult(result);
-      onSubmit?.({ code, language: currentLanguage, score: result.score, passed: result.passed, results: result.test_results });
+      onSubmit?.({ code, language: currentLanguage, score: result.score, passed: result.passed, results: result.results });
       onComplete?.({
         score: result.score,
         passed: result.passed,
         evidence: {
           code,
           language: currentLanguage,
-          testResults: result.testResults,
+          testResults: result.results,
           timeSpent: timeStarted.current ? Math.floor((Date.now() - timeStarted.current) / 1000) : 0,
           attempts: studentState?.attempts ?? 1,
           hintsUsed: studentState?.hintsUsed ?? 0,
