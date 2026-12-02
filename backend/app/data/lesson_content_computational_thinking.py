@@ -1757,6 +1757,805 @@ HAND_CRAFTED_CT_LESSONS.update(dict([
             "General problem-solving",
         ],
         next_steps="Computational thinking complete.",
+    _lesson(
+        lesson_id="ct-l01-06",
+        theory=(
+            "Abstraction in OOP: classes define blueprints with encapsulated data and behavior. Interfaces define contracts without implementation.",
+        ),
+        analogy=(
+            "A remote control abstracts the TV \u2014 buttons change channels, you don't see the circuit board.",
+        ),
+        sections=[
+            {
+                "heading": "Abstraction in OOP",
+                "body": (
+                    "class Shape:\n    def area(self): pass\nclass Circle(Shape):\n    def __init__(self, r): self.r = r\n    def area(self): return 3.14 * self.r * self.r",
+                ),
+            },
+        ],
+        code_example=_code(
+"class Shape:\n    def area(self): pass\n\nclass Circle(Shape):\n    def __init__(self, r): self.r = r\n    def area(self): return 3.14 * self.r * self.r"
+),
+        common_mistakes=[
+            {"mistake": 
+"Exposing internal state", "fix": 
+"Use private attributes and public methods."},
+        ],
+        exercise={
+            "description": "Create Shape base class and Circle subclass with area method.",
+            "starter_code": 
+"class Shape:\n    def area(self): pass\n\nclass Circle(Shape):\n    # TODO\n    pass"
+,
+            "hints": "Circle needs __init__ with radius and area method returning 3.14*r*r",
+            "expected_output": "(Circle class with area method)",
+        },
+        quiz={
+            "question": "Abstraction in OOP hides?",
+            "options": [
+                "implementation details",
+                "method names",
+                "class names",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Abstraction hides implementation, exposes interface.",
+        },
+        key_takeaways=[
+            "Classes are blueprints",
+            "Interfaces define contracts",
+            "Hide implementation details",
+        ],
+            next_steps="Continue decomposition.",
+    ),
+    _lesson(
+        lesson_id="ct-l02-08",
+        theory=(
+            "Functional decomposition: split code into functions with single responsibilities.",
+        ),
+        analogy=(
+            "A factory assembly line: each station does one task.",
+        ),
+        sections=[
+            {
+                "heading": "Functional decomposition",
+                "body": (
+                    "read_data() \u2192 validate() \u2192 process() \u2192 save() \u2014 each one job.",
+                ),
+            },
+        ],
+        code_example=_code(
+"def process_pipeline(data):\n    cleaned = clean(data)\n    validated = validate(cleaned)\n    result = compute(validated)\n    return result"
+),
+        common_mistakes=[
+            {"mistake": 
+"God function doing everything", "fix": 
+"Split into single-purpose functions."},
+        ],
+        exercise={
+            "description": "Decompose 'make coffee' into 4 functions.",
+            "starter_code": 
+"# TODO: boil_water(), grind_beans(), brew(), pour()"
+,
+            "hints": "boil_water(), grind_beans(), brew(), pour()",
+            "expected_output": "(4 functions listed)",
+        },
+        quiz={
+            "question": "Single responsibility means?",
+            "options": [
+                "one job per function",
+                "do everything",
+                "no functions",
+                "random",
+            ],
+            "correct": 0,
+            "explanation": "Each function does one thing well.",
+        },
+        key_takeaways=[
+            "One responsibility per function",
+            "Compose small functions",
+            "Easier to test",
+        ],
+            next_steps="Continue pattern recognition.",
+    ),
+    _lesson(
+        lesson_id="ct-l03-05",
+        theory=(
+            "Pattern recognition in algorithms: identify common solution patterns (greedy, divide and conquer, dynamic programming, backtracking).",
+        ),
+        analogy=(
+            "Pattern recognition is like recognizing musical themes \u2014 you've heard this structure before.",
+        ),
+        sections=[
+            {
+                "heading": "Pattern examples",
+                "body": (
+                    "Greedy: make change. Divide and conquer: merge sort. DP: Fibonacci with memo.",
+                ),
+            },
+        ],
+        code_example=_code(
+"# Greedy: always take largest coin\n# Divide and conquer: split array, sort halves, merge\n# DP: store results of subproblems"
+),
+        common_mistakes=[
+            {"mistake": 
+"Applying wrong pattern", "fix": 
+"Match pattern to problem structure."},
+        ],
+        exercise={
+            "description": "Identify pattern for: find shortest path in grid.",
+            "starter_code": 
+"# TODO: BFS/DFS/dynamic programming?"
+,
+            "hints": "BFS",
+            "expected_output": "BFS",
+        },
+        quiz={
+            "question": "Pattern recognition finds?",
+            "options": [
+                "reusable solution patterns",
+                "random code",
+                "only syntax",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Spot common solution patterns across problems.",
+        },
+        key_takeaways=[
+            "Spot solution patterns",
+            "Match pattern to problem",
+            "Reuse proven approaches",
+        ],
+            next_steps="Continue algorithms.",
+    ),
+    _lesson(
+        lesson_id="ct-l04-06",
+        theory=(
+            "Algorithm design: input \u2192 process \u2192 output. Steps must be unambiguous, effective, finite.",
+        ),
+        analogy=(
+            "An algorithm is like a recipe \u2014 precise steps, guaranteed result.",
+        ),
+        sections=[
+            {
+                "heading": "Algorithm properties",
+                "body": (
+                    "Input, output, definiteness, effectiveness, finiteness.",
+                ),
+            },
+        ],
+        code_example=_code(
+"def find_max(items):\n    best = items[0]\n    for x in items:\n        if x > best: best = x\n    return best"
+),
+        common_mistakes=[
+            {"mistake": 
+"Ambiguous steps", "fix": 
+"Make each step precise and executable."},
+        ],
+        exercise={
+            "description": "Write algorithm to find minimum in a list.",
+            "starter_code": 
+"# best = first item\n# for each item: if item < best: best = item\n# return best"
+,
+            "hints": "Mirror find_max but use < instead of >",
+            "expected_output": "(algorithm steps)",
+        },
+        quiz={
+            "question": "Algorithm must be?",
+            "options": [
+                "unambiguous and finite",
+                "vague and infinite",
+                "random",
+                "complex",
+            ],
+            "correct": 0,
+            "explanation": "Algorithms must be precise and terminate.",
+        },
+        key_takeaways=[
+            "Input \u2192 process \u2192 output",
+            "Unambiguous steps",
+            "Terminates",
+        ],
+            next_steps="Continue debugging.",
+    ),
+    _lesson(
+        lesson_id="ct-l05-04",
+        theory=(
+            "Debugging strategies: reproduce, isolate, binary search through code, fix, verify.",
+        ),
+        analogy=(
+            "Debugging is like troubleshooting a circuit \u2014 find where signal breaks.",
+        ),
+        sections=[
+            {
+                "heading": "Debug strategies",
+                "body": (
+                    "Print statements, debugger breakpoints, rubber duck explanation.",
+                ),
+            },
+        ],
+        code_example=_code(
+"# print intermediate values\n# use debugger breakpoints\n# explain code to rubber duck"
+),
+        common_mistakes=[
+            {"mistake": 
+"Changing multiple things at once", "fix": 
+"One change at a time, test after each."},
+        ],
+        exercise={
+            "description": "Debug: function returns wrong sum. List 3 debugging steps.",
+            "starter_code": 
+"# TODO: add print statements\n# TODO: use debugger\n# TODO: check edge cases"
+,
+            "hints": "Print intermediate sums, check loop bounds, test empty list",
+            "expected_output": "(3 debugging steps)",
+        },
+        quiz={
+            "question": "First debugging step?",
+            "options": [
+                "reproduce the bug",
+                "rewrite code",
+                "ignore it",
+                "blame others",
+            ],
+            "correct": 0,
+            "explanation": "You must reliably reproduce before you can fix.",
+        },
+        key_takeaways=[
+            "Reproduce reliably",
+            "Change one thing at a time",
+            "Verify the fix",
+        ],
+            next_steps="Continue testing.",
+    ),
+    _lesson(
+        lesson_id="ct-l06-04",
+        theory=(
+            "Testing types: unit (single function), integration (multiple components), system (whole application). Test normal, edge, invalid cases.",
+        ),
+        analogy=(
+            "Testing is like quality control \u2014 check individual parts, assembled product, final use.",
+        ),
+        sections=[
+            {
+                "heading": "Test types",
+                "body": (
+                    "Unit: test one function. Integration: test components together. System: test whole app.",
+                ),
+            },
+        ],
+        code_example=_code(
+"assert add(2, 3) == 5\nassert add(-1, -2) == -3\nassert add(0, 0) == 0"
+),
+        common_mistakes=[
+            {"mistake": 
+"Testing only happy path", "fix": 
+"Test edge and invalid cases too."},
+        ],
+        exercise={
+            "description": "Write 3 test cases for is_prime(n).",
+            "starter_code": 
+"# is_prime(2) = True\n# is_prime(1) = False\n# is_prime(17) = True"
+,
+            "hints": "Test prime, non-prime, edge cases (0, 1, 2)",
+            "expected_output": "(3 test cases)",
+        },
+        quiz={
+            "question": "Unit tests test?",
+            "options": [
+                "single functions",
+                "whole system",
+                "network",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Unit tests isolate individual functions.",
+        },
+        key_takeaways=[
+            "Unit tests individual functions",
+            "Test normal, edge, invalid",
+            "Automate with assertions",
+        ],
+            next_steps="Continue evaluation.",
+    ),
+    _lesson(
+        lesson_id="ct-l07-05",
+        theory=(
+            "Evaluation metrics: accuracy (correct/total), precision, recall, F1 score. Choose metric based on cost of errors.",
+        ),
+        analogy=(
+            "Evaluation is like grading \u2014 different criteria for different purposes.",
+        ),
+        sections=[
+            {
+                "heading": "Metrics",
+                "body": (
+                    "accuracy = correct/total. precision = tp/(tp+fp). recall = tp/(tp+fn).",
+                ),
+            },
+        ],
+        code_example=_code(
+"accuracy = correct / total\nprecision = tp / (tp + fp)\nrecall = tp / (tp + fn)"
+),
+        common_mistakes=[
+            {"mistake": 
+"Only optimizing accuracy", "fix": 
+"Consider precision/recall trade-off."},
+        ],
+        exercise={
+            "description": "Calculate accuracy: 85 correct out of 100 predictions.",
+            "starter_code": 
+"# accuracy = 85 / 100"
+,
+            "hints": "85 / 100",
+            "expected_output": "0.85",
+        },
+        quiz={
+            "question": "Accuracy =?",
+            "options": [
+                "correct / total",
+                "correct \u00d7 total",
+                "correct + total",
+                "none",
+            ],
+            "correct": 0,
+            "explanation": "Accuracy = correct predictions / total predictions.",
+        },
+        key_takeaways=[
+            "accuracy = correct/total",
+            "Choose metric based on error cost",
+            "Balance precision/recall",
+        ],
+            next_steps="Continue mental models.",
+    ),
+    _lesson(
+        lesson_id="ct-l07-06",
+        theory=(
+            "Mental model of variables: variable = named container holding a value. Assignment copies value into container.",
+        ),
+        analogy=(
+            "Variables are like labeled boxes \u2014 label outside, value inside.",
+        ),
+        sections=[
+            {
+                "heading": "Variable model",
+                "body": (
+                    "x = 5: box labeled 'x' contains 5. x = x + 1: box 'x' now contains 6.",
+                ),
+            },
+        ],
+        code_example=_code(
+"x = 5\nx = x + 1  # x now contains 6\nprint(x)  # prints 6"
+),
+        common_mistakes=[
+            {"mistake": 
+"Thinking x = x + 1 is impossible", "fix": 
+"Right side evaluates first, then assigns."},
+        ],
+        exercise={
+            "description": "Trace: x = 3; y = x; x = 7; print(y).",
+            "starter_code": 
+"# x = 3\n# y = x\n# x = 7\n# print(y)"
+,
+            "hints": "x = 3; y = x; x = 7; y stays 3",
+            "expected_output": "3",
+        },
+        quiz={
+            "question": "Variable =?",
+            "options": [
+                "named container holding value",
+                "box without label",
+                "random value",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Variable = name + value container.",
+        },
+        key_takeaways=[
+            "Variable = named container",
+            "Assignment copies value",
+            "Right side evaluates first",
+        ],
+            next_steps="Continue logical thinking.",
+    ),
+    _lesson(
+        lesson_id="ct-l08-07",
+        theory=(
+            "Logical thinking: truth tables show all possible outcomes of logical expressions. AND, OR, NOT, XOR.",
+        ),
+        analogy=(
+            "Truth tables are like multiplication tables \u2014 show result for every input combination.",
+        ),
+        sections=[
+            {
+                "heading": "Truth table AND",
+                "body": (
+                    "T\u2227T=T, T\u2227F=F, F\u2227T=F, F\u2227F=F",
+                ),
+            },
+        ],
+        code_example=_code(
+"print(True and True)   # True\nprint(True and False)  # False\nprint(False and True)  # False\nprint(False and False) # False"
+),
+        common_mistakes=[
+            {"mistake": 
+"Confusing AND with OR", "fix": 
+"Write truth table to verify."},
+        ],
+        exercise={
+            "description": "Evaluate: True and False or True.",
+            "starter_code": 
+"# and has higher precedence than or\n# True and False = False\n# False or True = True"
+,
+            "hints": "and binds tighter than or",
+            "expected_output": "True",
+        },
+        quiz={
+            "question": "True and False =?",
+            "options": [
+                "False",
+                "True",
+                "None",
+                "0",
+            ],
+            "correct": 0,
+            "explanation": "AND requires both true.",
+        },
+        key_takeaways=[
+            "Truth tables show all outcomes",
+            "and requires both true",
+            "or requires at least one true",
+        ],
+            next_steps="Continue algorithmic thinking.",
+    ),
+    _lesson(
+        lesson_id="ct-l08-08",
+        theory=(
+            "Algorithmic thinking: design step-by-step solution. Decompose, then specify each step precisely.",
+        ),
+        analogy=(
+            "Algorithmic thinking is like writing assembly instructions \u2014 clear steps, predictable result.",
+        ),
+        sections=[
+            {
+                "heading": "Algorithm design",
+                "body": (
+                    "Input \u2192 step 1 \u2192 step 2 \u2192 ... \u2192 step n \u2192 output.",
+                ),
+            },
+        ],
+        code_example=_code(
+"def find_max(items):\n    best = items[0]\n    for x in items[1:]:\n        if x > best: best = x\n    return best"
+),
+        common_mistakes=[
+            {"mistake": 
+"Skipping initialization", "fix": 
+"Initialize best to first element."},
+        ],
+        exercise={
+            "description": "Write algorithm to count even numbers in list.",
+            "starter_code": 
+"# count = 0\n# for each number: if even, count += 1\n# return count"
+,
+            "hints": "count=0, loop, check % 2 == 0, increment",
+            "expected_output": "(algorithm steps)",
+        },
+        quiz={
+            "question": "Algorithmic thinking =?",
+            "options": [
+                "step-by-step problem solving",
+                "random guessing",
+                "copying code",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Algorithmic thinking = systematic step-by-step problem solving.",
+        },
+        key_takeaways=[
+            "Step-by-step solution",
+            "Precise steps",
+            "Reusable procedure",
+        ],
+            next_steps="Continue debugging practice.",
+    ),
+    _lesson(
+        lesson_id="ct-l09-04",
+        theory=(
+            "Code tracing: execute code mentally, tracking variable values line by line.",
+        ),
+        analogy=(
+            "Tracing is like following a map \u2014 track position at each step.",
+        ),
+        sections=[
+            {
+                "heading": "Trace table",
+                "body": (
+                    "Line | x | y | output\n1    | 5 |   |\n2    | 5 | 3 |\n3    | 8 | 3 |",
+                ),
+            },
+        ],
+        code_example=_code(
+"x = 5\ny = 3\nx = x + y\nprint(x)  # prints 8"
+),
+        common_mistakes=[
+            {"mistake": 
+"Skipping lines", "fix": 
+"Trace every line in order."},
+        ],
+        exercise={
+            "description": "Trace: a = 4; b = a + 1; a = b * 2; print(a).",
+            "starter_code": 
+"# a = 4\n# b = a + 1\n# a = b * 2\n# print(a)"
+,
+            "hints": "a=4, b=5, a=10, print 10",
+            "expected_output": "10",
+        },
+        quiz={
+            "question": "Tracing =?",
+            "options": [
+                "tracking variables line by line",
+                "skipping code",
+                "guessing output",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Tracing = following execution, recording variable values.",
+        },
+        key_takeaways=[
+            "Track every line",
+            "Record variable values",
+            "Find divergence point",
+        ],
+            next_steps="Continue divide and conquer.",
+    ),
+    _lesson(
+        lesson_id="ct-l09-05",
+        theory=(
+            "Divide and conquer: split problem into sub-problems, solve independently, combine results.",
+        ),
+        analogy=(
+            "Sorting a deck: split into halves, sort each half, merge sorted halves.",
+        ),
+        sections=[
+            {
+                "heading": "Divide and conquer",
+                "body": (
+                    "Merge sort: split array, sort halves, merge sorted halves.",
+                ),
+            },
+        ],
+        code_example=_code(
+"def merge_sort(arr):\n    if len(arr) <= 1: return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    return merge(left, right)"
+),
+        common_mistakes=[
+            {"mistake": 
+"Missing base case", "fix": 
+"Base case: array of 0 or 1 element is sorted."},
+        ],
+        exercise={
+            "description": "Trace merge_sort([3, 1, 2]).",
+            "starter_code": 
+"# split: [3], [1, 2]\n# sort: [3], [1, 2]\n# merge: [1, 2, 3]"
+,
+            "hints": "Split until single elements, then merge sorted",
+            "expected_output": "[1, 2, 3]",
+        },
+        quiz={
+            "question": "Divide and conquer =?",
+            "options": [
+                "split, solve, combine",
+                "guess and check",
+                "random selection",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Split problem, solve sub-problems, combine results.",
+        },
+        key_takeaways=[
+            "Split into sub-problems",
+            "Solve independently",
+            "Combine results",
+        ],
+            next_steps="Continue heuristics.",
+    ),
+    _lesson(
+        lesson_id="ct-l10-05",
+        theory=(
+            "Heuristics: rules of thumb for good-enough solutions quickly, not always optimal.",
+        ),
+        analogy=(
+            "Heuristics are like rules of thumb \u2014 usually right, fast to apply.",
+        ),
+        sections=[
+            {
+                "heading": "Heuristic example",
+                "body": (
+                    "Nearest neighbor for TSP: always visit nearest unvisited city.",
+                ),
+            },
+        ],
+        code_example=_code(
+"# nearest neighbor: always go to closest unvisited city\n# fast but not always optimal"
+),
+        common_mistakes=[
+            {"mistake": 
+"Expecting optimal", "fix": 
+"Accept approximate solutions for hard problems."},
+        ],
+        exercise={
+            "description": "Name a heuristic for picking a checkout line.",
+            "starter_code": 
+"# shortest line, fewest items, fewest coupons"
+,
+            "hints": "shortest line, fewest items",
+            "expected_output": "(heuristic described)",
+        },
+        quiz={
+            "question": "Heuristics guarantee?",
+            "options": [
+                "good-enough quickly",
+                "always optimal",
+                "always wrong",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Heuristics trade optimality for speed.",
+        },
+        key_takeaways=[
+            "Good-enough quickly",
+            "Not always optimal",
+            "Useful for hard problems",
+        ],
+            next_steps="Continue recursion vs iteration.",
+    ),
+    _lesson(
+        lesson_id="ct-l10-06",
+        theory=(
+            "Recursion vs iteration: recursion = function calls itself; iteration = loops. Recursion elegant but uses stack; iteration efficient but can be less clear.",
+        ),
+        analogy=(
+            "Recursion = opening nested boxes. Iteration = walking a path step by step.",
+        ),
+        sections=[
+            {
+                "heading": "Recursion vs iteration",
+                "body": (
+                    "Factorial: recursive = elegant but stack-heavy; iterative = loop, efficient.",
+                ),
+            },
+        ],
+        code_example=_code(
+"def fact_rec(n): return 1 if n <= 1 else n * fact_rec(n-1)\ndef fact_it(n):\n    result = 1\n    for i in range(2, n+1): result *= i\n    return result"
+),
+        common_mistakes=[
+            {"mistake": 
+"Missing base case in recursion", "fix": 
+"Always have terminating condition."},
+        ],
+        exercise={
+            "description": "Write sum(1..n) recursively and iteratively.",
+            "starter_code": 
+"# rec: n + sum(n-1) if n > 0 else 0\n# it: loop add 1..n"
+,
+            "hints": "recursive: n + sum(n-1) base n<=0\niterative: total=0, for i in 1..n: total+=i",
+            "expected_output": "(both implementations)",
+        },
+        quiz={
+            "question": "Recursion requires?",
+            "options": [
+                "base case",
+                "infinite loop",
+                "global variable",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Base case terminates recursion.",
+        },
+        key_takeaways=[
+            "Recursion = self-reference",
+            "Iteration = loops",
+            "Base case required",
+        ],
+            next_steps="Continue full practice.",
+    ),
+    _lesson(
+        lesson_id="ct-l11-09",
+        theory=(
+            "Full problem-solving cycle: decompose \u2192 abstract \u2192 pattern-match \u2192 algorithm \u2192 code \u2192 test \u2192 debug \u2192 evaluate \u2192 refine.",
+        ),
+        analogy=(
+            "Problem-solving cycle is like engineering design \u2014 iterate until solution works.",
+        ),
+        sections=[
+            {
+                "heading": "Full cycle",
+                "body": (
+                    "Decompose \u2192 Abstract \u2192 Pattern-match \u2192 Algorithm \u2192 Code \u2192 Test \u2192 Debug \u2192 Evaluate \u2192 Refine.",
+                ),
+            },
+        ],
+        code_example=_code(
+"# Full cycle example: find most common word\n# 1. Decompose: read, split, count, find max\n# 2. Abstract: word \u2192 count mapping\n# 3. Pattern match: counting loop\n# 4. Algorithm: iterate, track max\n# 5. Code: implement\n# 6. Test: with sample text\n# 7. Debug: fix edge cases\n# 8. Evaluate: check correctness\n# 9. Refine: improve performance"
+),
+        common_mistakes=[
+            {"mistake": 
+"Skipping steps", "fix": 
+"Follow complete cycle."},
+        ],
+        exercise={
+            "description": "Apply full cycle to: find longest word in sentence.",
+            "starter_code": 
+"# decompose: split, find max length\n# abstract: word \u2192 length mapping\n# ..."
+,
+            "hints": "Split sentence, find max length word",
+            "expected_output": "(cycle applied)",
+        },
+        quiz={
+            "question": "Problem-solving cycle =?",
+            "options": [
+                "decompose \u2192 abstract \u2192 pattern-match \u2192 algorithm \u2192 code \u2192 test \u2192 debug \u2192 evaluate",
+                "guess \u2192 hope",
+                "copy code",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "Systematic problem-solving cycle.",
+        },
+        key_takeaways=[
+            "Follow complete cycle",
+            "Each step matters",
+            "Iterate until solution works",
+        ],
+            next_steps="CT complete.",
+    ),
+    _lesson(
+        lesson_id="ct-l11-10",
+        theory=(
+            "Recap: CT is a general problem-solving thought process. Decompose problems, abstract essentials, recognize patterns, design algorithms, test, debug, evaluate.",
+        ),
+        analogy=(
+            "CT is like a Swiss Army knife \u2014 versatile and readable.",
+        ),
+        sections=[
+            {
+                "heading": "CT recap",
+                "body": (
+                    "Apply all four pillars to any problem systematically.",
+                ),
+            },
+        ],
+        code_example=_code(
+"print(\"CT mastered\")"
+),
+        common_mistakes=[
+            {"mistake": 
+"Trying to learn everything at once", "fix": 
+"Build projects to solidify knowledge."},
+        ],
+        exercise={
+            "description": "Print CT mastered.",
+            "starter_code": 
+"# TODO: print(\"CT mastered\")"
+,
+            "hints": "print(\"CT mastered\")",
+            "expected_output": "CT mastered",
+        },
+        quiz={
+            "question": "CT is?",
+            "options": [
+                "problem-solving thought process",
+                "only coding",
+                "only math",
+                "nothing",
+            ],
+            "correct": 0,
+            "explanation": "CT is a general problem-solving thought process.",
+        },
+        key_takeaways=[
+            "General problem-solving",
+            "Readable",
+            "Build projects",
+        ],
+        next_steps="CT complete.",
     ),
 ]))
 
