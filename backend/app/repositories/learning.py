@@ -33,6 +33,7 @@ from app.models.learning import (
     ReviewCard,
     Skill,
     SkillPrerequisite,
+    LearningSession,
 )
 from app.models.academy import AcademyDiagnosticSession, AcademyLearningPlan, AcademyLearnerProfile
 

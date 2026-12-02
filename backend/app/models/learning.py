@@ -368,3 +368,62 @@ class BKTObservation(Base):
     )
 
     user: Mapped["User"] = relationship()
+
+
+class LearningSession(Base):
+    """Durable lesson session — PostgreSQL-backed, replaces in-memory dict.
+
+    One row per (user_id, lesson_id) active session. Tracks current step,
+    state, submissions, hints used, simulation state, and completion.
+    """
+
+    __tablename__ = "learning_sessions"
+
+    id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        primary_key=True,
+        server_default=text("gen_random_uuid()"),
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    lesson_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    content_version: Mapped[str] = mapped_column(String(100), nullable=False, default="1.0")
+    current_step_index: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    state: Mapped[str] = mapped_column(String(50), default="presenting", nullable=False)
+    step_results: Mapped[dict] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False
+    )
+    submissions: Mapped[list] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb"), nullable=False
+    )
+    hints_used: Mapped[dict] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False
+    )
+    simulation_states: Mapped[dict] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False
+    )
+    max_retries_per_step: Mapped[int] = mapped_column(Integer, default=3, nullable=False)
+    completed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    completed_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "lesson_id",
+            name="uq_learning_session_user_lesson",
+        ),
+    )
+
+    user: Mapped["User"] = relationship()

@@ -146,3 +146,11 @@ def write_lessons(filename, var, lang, prefix, lessons):
     import ast
     ast.parse(content)
     return len(lessons)
+
+
+# Write all subject files
+n_ct = write_lessons("lesson_content_computational_thinking.py", "CT_", "Computational Thinking", "ct-lXX-XX", CT)
+n_apt = write_lessons("lesson_content_aptitude.py", "APT_", "Aptitude", "apt-lXX-XX", APT)
+n_rea = write_lessons("lesson_content_reasoning.py", "REA_", "Reasoning", "rea-lXX-XX", REA)
+n_sql = write_lessons("lesson_content_sql.py", "SQL_", "SQL and DBMS", "sql-lXX-XX", SQL)
+print(f"CT: {n_ct}, Aptitude: {n_apt}, Reasoning: {n_rea}, SQL: {n_sql}")
