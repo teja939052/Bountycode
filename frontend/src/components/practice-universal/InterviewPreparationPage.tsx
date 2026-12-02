@@ -85,14 +85,35 @@ export default function InterviewPreparationPage() {
 
   useEffect(() => {
     let cancelled = false;
-    // Mock data until API is available
-    const mockQuestions = [
-      { id: "1", question: "Explain the difference between == and === in JavaScript", topic: "JavaScript", difficulty: "beginner" },
-      { id: "2", question: "What is a closure in JavaScript?", topic: "JavaScript", difficulty: "intermediate" },
-      { id: "3", question: "How does prototypal inheritance work?", topic: "JavaScript", difficulty: "advanced" },
-    ];
-    if (!cancelled) setQuestions(mockQuestions);
-    setLoading(false);
+    const load = async () => {
+      setLoading(true);
+      try {
+        // Fetch interview questions for this category via the interview API
+        const data: any = await api.interview.startInterviewV2(selectedCategory, "general", "mixed", "medium");
+        if (!cancelled) {
+          const qs = data.questions || [];
+          setQuestions(qs.map((q: any) => ({
+            id: q.id,
+            question: q.question,
+            topic: q.topic || selectedCategory,
+            difficulty: q.difficulty || "medium",
+          })));
+        }
+      } catch (err: any) {
+        console.error("Failed to load interview questions:", err);
+        // Fallback mock data
+        const mockQuestions = [
+          { id: "1", question: "Explain the difference between == and === in JavaScript", topic: "JavaScript", difficulty: "beginner" },
+          { id: "2", question: "What is a closure in JavaScript?", topic: "JavaScript", difficulty: "intermediate" },
+          { id: "3", question: "How does prototypal inheritance work?", topic: "JavaScript", difficulty: "advanced" },
+        ];
+        if (!cancelled) setQuestions(mockQuestions);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    load();
+    return () => { cancelled = true; };
   }, [selectedCategory]);
 
   const currentQuestion = questions[currentQuestionIndex];
@@ -101,7 +122,23 @@ export default function InterviewPreparationPage() {
     if (!currentQuestion || !currentAnswer.trim()) return;
     setLoading(true);
     try {
-      // Mock feedback until API is fully integrated
+      const data = await api.captainByte.respond({
+        activity_type: "interview",
+        skill_id: selectedCategory,
+        code: "",
+        output: "",
+        error_message: "",
+        student_message: currentAnswer,
+        metadata: {
+          question_id: currentQuestion.id,
+          question_text: currentQuestion.question,
+          category: selectedCategory,
+        },
+      });
+      setFeedback(data);
+      setShowFeedback(true);
+    } catch (err: any) {
+      // Fallback mock feedback
       const feedback = {
         feedback: "Good answer! You demonstrated understanding of the concept. Consider adding more specific examples.",
         strengths: ["Clear explanation", "Good terminology"],
@@ -109,12 +146,10 @@ export default function InterviewPreparationPage() {
       };
       setFeedback(feedback);
       setShowFeedback(true);
-    } catch (err: any) {
-      console.error(err);
     } finally {
       setLoading(false);
     }
-  }, [currentQuestion, currentAnswer]);
+  }, [currentQuestion, currentAnswer, selectedCategory]);
 
   const handleNextQuestion = useCallback(() => {
     setCurrentQuestionIndex((prev) => Math.min(prev + 1, questions.length - 1));

@@ -3,15 +3,15 @@
  * 
  * Personalized today's study plan with clear next action,
  * daily tasks, open repairs, due revision, and time estimates.
- * Uses the canonical orchestrator via the daily planner API.
+ * Uses the canonical orchestrator via the journey/study API.
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Clock, CheckCircle, Bot, Sparkles, Play, RefreshCw } from "lucide-react";
 import api from "@/services/api";
-import { Button } from "@/design-system/Button";
-import { Card } from "@/design-system/Card";
+import { Button } from "@/components/design-system/Button";
+import { Card } from "@/components/design-system/Card";
 import useReducedMotion from "@/hooks/useReducedMotion";
 
 export default function TodayPage() {
@@ -22,17 +22,21 @@ export default function TodayPage() {
   const [completedTasks, setCompletedTasks] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    // Mock data until API is available
-    setPlan({
-      tasks: [
-        { id: "1", type: "lesson", title: "Python Variables", description: "Learn variable basics", estimated_minutes: 15, priority: "high" },
-        { id: "2", type: "practice", title: "Variable Practice", description: "Practice variable assignments", estimated_minutes: 20, priority: "medium" },
-        { id: "3", type: "review", title: "Variable Review", description: "Review variable concepts", estimated_minutes: 10, priority: "low" },
-      ],
-      total_estimated_minutes: 45,
-      next_action: { id: "1", title: "Python Variables", description: "Start with variables", priority: "high" },
-    });
-    setLoading(false);
+    let cancelled = false;
+    const load = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const data = await api.journey.getToday();
+        if (!cancelled) setPlan(data);
+      } catch (err: any) {
+        setError(err.message || "Failed to load today's plan");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    load();
+    return () => { cancelled = true; };
   }, []);
 
   const tasks = plan?.tasks || [];
@@ -43,10 +47,24 @@ export default function TodayPage() {
   const handleTaskComplete = useCallback(async (taskId: string, taskType: string) => {
     setCompletedTasks((prev) => new Set([...prev, taskId]));
     try {
-      // Record activity via API when available
-      console.log("Recording activity:", taskId, taskType);
+      await api.journey.recordActivity({
+        attempt_id: `task-${taskId}-${Date.now()}`,
+        activity_type: taskType,
+        action: "complete",
+        activity_data: { task_id: taskId },
+      });
     } catch (err) {
       console.error(err);
+    }
+  }, []);
+
+  const handleTaskClick = useCallback((task: any) => {
+    if (task.type === "lesson") {
+      window.location.href = `/lesson/${task.id}`;
+    } else if (task.type === "practice" || task.type === "repair") {
+      window.location.href = `/solve/${task.id}`;
+    } else if (task.type === "assessment") {
+      window.location.href = `/mock-oa`;
     }
   }, []);
 
@@ -124,7 +142,7 @@ export default function TodayPage() {
             <Button
               variant="primary"
               size="sm"
-              onClick={() => { /* Navigate to next action */ }}
+              onClick={() => handleTaskClick(nextAction)}
               className="mt-4"
             >
               <ArrowRight size={14} className="mr-2" />
@@ -159,7 +177,7 @@ export default function TodayPage() {
                 className={`group cursor-pointer transition-colors hover:border-brand-primary/30 ${
                   completedTasks.has(task.id) ? "border-emerald-200 bg-emerald-50/20" : ""
                 }`}
-                onClick={() => { /* Navigate to task */ }}
+                onClick={() => handleTaskClick(task)}
               >
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-3 mb-3">

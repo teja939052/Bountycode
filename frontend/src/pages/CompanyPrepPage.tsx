@@ -38,40 +38,43 @@ type CompanySkill = {
 
 export default function CompanyPrepPage() {
   const navigate = useNavigate();
-  const [companyId, setCompanyId] = useState("tcs");
+  const [companyId, setCompanyId] = useState<string>("tcs");
   const [company, setCompany] = useState<CompanyBlueprint | null>(null);
+  const [blueprints, setBlueprints] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const COMPANIES = [
-    { id: "tcs", name: "TCS Ninja", description: "Tata Consultancy Services - Ninja Hiring" },
-    { id: "infosys", name: "Infosys", description: "Infosys Limited - Specialist Programmer" },
-    { id: "wipro", name: "Wipro", description: "Wipro Limited - ELITE/NTH" },
-    { id: "accenture", name: "Accenture", description: "Accenture PLC - Associate" },
-    { id: "cognizant", name: "Cognizant", description: "Cognizant Technology - GenC" },
-    { id: "capgemini", name: "Capgemini", description: "Capgemini Group - ASE" },
-  ];
-
-  useEffect(() => {
-    let cancelled = false;
-    const init = async () => {
-      try {
-        setLoading(true);
-        // Generate company blueprint from curriculum data
-        const company = generateCompanyBlueprint(companyId);
-        setCompany(company);
-      } catch {
-        setCompany(generateDefaultCompany(companyId));
-      } finally {
-        setLoading(false);
-      }
-    };
-    init();
-    return () => {};
-  }, [companyId]);
+  const [error, setError] = useState("");
 
   const handleCompanyChange = (id: string) => {
     setCompanyId(id);
   };
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadBlueprints = async () => {
+      try {
+        const data = await api.companyPrep.getBlueprints();
+        if (!cancelled) setBlueprints(data.blueprints || []);
+      } catch (err: any) {
+        console.error("Failed to load company blueprints:", err);
+      }
+    };
+    loadBlueprints();
+
+    const loadCompany = async () => {
+      try {
+        setLoading(true);
+        setError("");
+        const data = await api.companyPrep.getBlueprint(companyId);
+        if (!cancelled) setCompany(data);
+      } catch (err: any) {
+        setError(err.message || "Failed to load company prep");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    loadCompany();
+    return () => { cancelled = true; };
+  }, [companyId]);
 
   return (
     <div className="min-h-screen bg-canvas">
@@ -86,11 +89,15 @@ export default function CompanyPrepPage() {
               onChange={(e) => handleCompanyChange(e.target.value)}
               className="text-xs px-2 py-1 rounded-lg border border-border bg-white text-text-primary focus:outline-none focus:border-primary"
             >
-              {COMPANIES.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
+              {blueprints.length > 0 ? (
+                blueprints.map((b: any) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))
+              ) : (
+                <option value={companyId}>{companyId}</option>
+              )}
             </select>
           </div>
         </div>

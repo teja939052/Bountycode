@@ -42,7 +42,7 @@ function getDifficultyColor(difficulty?: string) {
   }
 }
 
-function QuestionCard({ q }: { q: any }) {
+function QuestionCard({ q, navigate }: { q: any; navigate: (to: string) => void }) {
   return (
     <Card
       key={q.id}
@@ -202,7 +202,7 @@ export default function PracticeHub() {
               <p className="text-sm text-brand-muted">Try adjusting your filters or search query</p>
             </div>
           ) : (
-            filteredQuestions.map((q) => <QuestionCard key={q.id} q={q} />)
+            filteredQuestions.map((q) => <QuestionCard key={q.id} q={q} navigate={navigate} />)
           )}
         </div>
 

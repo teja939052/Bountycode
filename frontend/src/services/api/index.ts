@@ -10,7 +10,7 @@ import { captainByteApi } from "./captainByte.ts";
 import { codingApi, compilerApi } from "./coding.ts";
 import { questionsApi } from "./questions.ts";
 import { toolsApi } from "./tools.ts";
-import { companyMocksApi } from "./companyPrep.ts";
+import { companyMocksApi, companyPrepApi } from "./companyPrep.ts";
 import { gamificationApi } from "./gamification.ts";
 import { enhancedApi, freePracticeApi } from "./enhanced.ts";
 import { studentApi } from "./student.ts";
@@ -136,6 +136,7 @@ export {
   questionsApi,
   toolsApi,
   companyMocksApi,
+  companyPrepApi,
   gamificationApi,
   enhancedApi,
   freePracticeApi,

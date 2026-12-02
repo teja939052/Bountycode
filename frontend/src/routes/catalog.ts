@@ -122,7 +122,7 @@ const AlumniExperiences = lazy(() => import("../pages/AlumniExperiences"));
 const PlacementDrives = lazy(() => import("../pages/PlacementDrives"));
 const PlacementCalendar = lazy(() => import("../pages/PlacementCalendar"));
 const IndianPlacement = lazy(() => import("../pages/IndianPlacement"));
-const CodingWorkspace = lazy(() => import("../components/CodingWorkspace"));
+const CodingWorkspace = lazy(() => import("../components/practice-universal/CodingWorkspace"));
 const PracticeArena = lazy(() => import("../pages/PracticeArena"));
 const MockArena = lazy(() => import("../pages/MockArena"));
 const MistakeNotebook = lazy(() => import("../pages/MistakeNotebook"));

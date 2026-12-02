@@ -339,4 +339,6 @@ export {
    SQLWorkspace,
    DebugChallengePage,
    ComponentGallery,
-};
+   SQLPracticeStudio,
+   MistakeNotebook,
+ };
