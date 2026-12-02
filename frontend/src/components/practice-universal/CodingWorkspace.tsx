@@ -1,0 +1,413 @@
+/**
+ * Coding Workspace Components - Session 2
+ * 
+ * Actual React components that render coding practice experiences.
+ * These are consumed by the Universal Practice Renderer.
+ */
+
+import { useCallback, useEffect, useMemo, useState, useRef } from "react";
+import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
+import api from "@/services/api";
+import { Button } from "@/design-system/Button";
+import { Card } from "@/design-system/Card";
+import CaptainBytePanel from "@/components/captain-byte/CaptainBytePanel";
+
+// ─── Code Editor Component ─────────────────────────────────────────────
+
+interface CodeEditorProps {
+  code: string;
+  language: string;
+  onCodeChange: (code: string) => void;
+  onLanguageChange?: (language: string) => void;
+  readOnly?: boolean;
+  fontSize?: number;
+  wrapLines?: boolean;
+  showLineNumbers?: boolean;
+  theme?: string;
+}
+
+export function CodeEditor({
+  code,
+  language,
+  onCodeChange,
+  onLanguageChange,
+  readOnly = false,
+  fontSize = 14,
+  wrapLines = true,
+  showLineNumbers = true,
+  theme = "light",
+}: CodeEditorProps) {
+  const editorRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+      onCodeChange((e.target as HTMLTextAreaElement).value);
+    },
+    [onCodeChange]
+  );
+
+  const languages = [
+    { id: "python", label: "Python", icon: "🐍" },
+    { id: "c", label: "C", icon: "🔷" },
+    { id: "cpp", label: "C++", icon: "💎" },
+    { id: "java", label: "Java", icon: "☕" },
+  ];
+
+  return (
+    <div className="flex flex-col h-full border border-brand-primary/10 rounded-2xl bg-white shadow-soft-lg overflow-hidden">
+      {/* Editor header */}
+      <div className="flex items-center justify-between gap-3 border-b border-brand-primary/5 bg-gradient-to-r from-white to-brand-gold-pale px-3 py-2">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-brand-secondary"></div>
+          <div className="w-2 h-2 rounded-full bg-brand-coral/80"></div>
+          <div className="w-2 h-2 rounded-full bg-brand-green/80"></div>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="text-[10px] font-mono text-brand-muted uppercase">{language.toUpperCase()}</span>
+        </div>
+      </div>
+
+      {/* Editor area */}
+      <div className="flex-1 p-3 font-mono text-sm text-text-primary bg-white overflow-auto" style={{ fontSize }}>
+        {code.split("\n").map((line, i) => (
+          <div key={i} className="flex" style={{ lineHeight: "1.5" }}>
+            {showLineNumbers && (
+              <span className="w-5 text-right pr-2 text-brand-muted select-none">{i + 1}</span>
+            )}
+            <span onChange={handleChange} contentEditable={!readOnly} className="block">
+              {line === "" ? <span className="text-transparent"> </span> : line}
+            </span>
+          </div>
+        ))}
+        {code.split("\n").length === 0 && <div className="text-brand-muted text-xs italic">Start typing your code here...</div>}
+      </div>
+    </div>
+  );
+}
+
+// ─── Public Test Runner Component ──────────────────────────────────────
+
+interface PublicTestRunnerProps {
+  code: string;
+  language: string;
+  testCases: Array<{ input: string; expected: string }>;
+  onRun: (code: string, language: string, testCases: Array<{ input: string; expected: string }>) => void;
+  running: boolean;
+  results?: Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>;
+  onCopy?: (text: string) => void;
+}
+
+export function PublicTestRunner({
+  code,
+  language,
+  testCases,
+  onRun,
+  running,
+  results,
+  onCopy,
+}: PublicTestRunnerProps) {
+  const [mode, setMode] = useState<"input" | "result">("input");
+
+  const passedCount = results?.filter((r) => r.passed).length ?? 0;
+  const totalCount = results?.length ?? 0;
+  const avgTime = results?.length ? results.reduce((sum, r) => sum + r.executionTime, 0) / results.length : 0;
+
+  const handleCopyResult = useCallback(() => {
+    if (onCopy && results) {
+      const text = results
+        .map((r, i) => `Test ${i + 1}: ${r.passed ? "PASS" : "FAIL"}\n  Input: ${r.input}\n  Expected: ${r.expected}\n  Actual: ${r.actual}\n  Time: ${r.executionTime.toFixed(3)}s`)
+        .join("\n");
+      onCopy(text);
+    }
+  }, [onCopy, results]);
+
+  return (
+    <div className="flex flex-col h-full gap-3 rounded-2xl border border-brand-primary/10 bg-white shadow-soft-lg overflow-hidden">
+      {/* Test controls */}
+      <div className="flex items-center justify-between gap-3 border-b border-brand-primary/5 bg-gradient-to-r from-white to-brand-gold-pale px-3 py-2">
+        <div className="flex items-center gap-2">
+          <Terminal size={14} className="text-brand-secondary" />
+          <span className="text-xs font-bold text-text-primary uppercase tracking-wider">Public Tests</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="primary"
+            size="sm"
+            disabled={running}
+            onClick={() => onRun(code, language, testCases)}
+          >
+            {running ? <StopCircle size={14} className="mr-2" /> : <Play size={14} className="mr-2" />}
+            {running ? "Running..." : "Run Tests"}
+          </Button>
+          {results && (
+            <Button variant="outline" size="sm" onClick={handleCopyResult}>
+              <Copy size={14} />
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {/* Test results */}
+      <div className="flex-1 p-4 overflow-y-auto">
+        {!results && (
+          <div className="flex flex-col items-center justify-center h-full p-8 text-center">
+            <div className="w-10 h-10 rounded-full bg-brand-bg flex items-center justify-center text-brand-muted mb-3">
+              <Terminal size={18} />
+            </div>
+            <p className="text-sm text-brand-muted">Run your code to see test results</p>
+          </div>
+        )}
+        {results && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between px-2 py-2 rounded-lg border border-brand-primary/5 bg-brand-bg/50 mb-2">
+              <span className="text-xs font-bold text-text-muted">Results</span>
+              <div className="text-xs font-mono text-brand-muted">
+                {passedCount}/{totalCount} passed • {avgTime.toFixed(3)}s avg
+              </div>
+            </div>
+            {results.map((r, i) => (
+              <div
+                key={i}
+                className={`flex items-center gap-3 rounded-xl border p-3 ${r.passed ? "border-emerald-200 bg-emerald-50" : "border-brand-coral/20 bg-brand-coral-pale"}`}
+              >
+                {r.passed ? (
+                  <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+                ) : (
+                  <XCircle size={16} className="text-brand-coral shrink-0" />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-medium text-text-primary">Test {i + 1}</div>
+                  <div className="text-[10px] font-mono text-brand-muted mb-1">Input: {r.input}</div>
+                  <div className="text-[10px] font-mono text-brand-muted">Expected: {r.expected}</div>
+                  {!r.passed && <div className="text-[10px] font-mono text-brand-coral mt-0.5">Actual: {r.actual}</div>}
+                </div>
+                <div className="text-[10px] font-mono text-brand-muted">{r.executionTime.toFixed(3)}s</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── Coding Workspace Container ────────────────────────────────────────
+
+interface CodingWorkspaceProps {
+  configuration: {
+    starterCode: string;
+    language: string;
+    testCases: Array<{ input: string; expected: string }>;
+    problemTitle: string;
+    problemStatement: string;
+    constraints: string[];
+    examples: Array<{ input: string; output: string }>;
+    functionName?: string;
+    difficulty?: string;
+    canonicalSkillId?: string;
+    questionId?: string;
+  };
+  studentState?: {
+    attempts: number;
+    hintsUsed: number;
+    timeSpentSeconds: number;
+  };
+  onSubmit: (result: { code: string; language: string; score: number; passed: boolean; results: any[] }) => void;
+  onHint: (level: number) => void;
+  onComplete: (result: { score: number; passed: boolean; evidence: Record<string, any> }) => void;
+}
+
+export default function CodingWorkspace({
+  configuration,
+  studentState,
+  onSubmit,
+  onHint,
+  onComplete,
+}: CodingWorkspaceProps) {
+  const { starterCode, language, testCases, problemTitle, problemStatement, constraints, examples, functionName } = configuration;
+  const [code, setCode] = useState(starterCode);
+  const [currentLanguage, setCurrentLanguage] = useState(language);
+  const [running, setRunning] = useState(false);
+  const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
+  const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
+  const timeStarted = useRef<number | null>(null);
+
+  const handleRun = useCallback(async () => {
+    if (!timeStarted.current) timeStarted.current = Date.now();
+    setRunning(true);
+    try {
+      const data = await api.executeCompilerTestCases({
+        code,
+        language: currentLanguage,
+        test_cases: testCases.map((tc) => ({ input: tc.input, expected: tc.expected })),
+        timeout: 10,
+      });
+      setResults(data.results || []);
+    } catch (err: any) {
+      console.error(err);
+    } finally {
+      setRunning(false);
+    }
+  }, [code, currentLanguage, testCases]);
+
+  const handleSubmit = useCallback(async () => {
+    setRunning(true);
+    try {
+      const data = await api.questions.submitCode("current-problem", { code, language: currentLanguage });
+      const result = {
+        score: data.score ?? 0,
+        passed: data.passed ?? false,
+        test_results: data.test_results || [],
+      };
+      setSubmissionResult(result);
+      onSubmit?.({ code, language: currentLanguage, score: result.score, passed: result.passed, results: result.test_results });
+      onComplete?.({
+        score: result.score,
+        passed: result.passed,
+        evidence: {
+          code,
+          language: currentLanguage,
+          testResults: result.testResults,
+          timeSpent: timeStarted.current ? Math.floor((Date.now() - timeStarted.current) / 1000) : 0,
+          attempts: studentState?.attempts ?? 1,
+          hintsUsed: studentState?.hintsUsed ?? 0,
+        },
+      });
+    } catch (err: any) {
+      console.error(err);
+    } finally {
+      setRunning(false);
+    }
+  }, [code, currentLanguage, studentState, onSubmit, onComplete]);
+
+  const handleHint = useCallback((level: number) => {
+    onHint?.(level);
+  }, [onHint]);
+
+  const timeSpent = timeStarted.current ? Math.floor((Date.now() - timeStarted.current) / 1000) : 0;
+
+  return (
+    <div className="flex flex-col h-full gap-3 rounded-2xl border border-brand-primary/10 bg-white shadow-soft-lg overflow-hidden">
+      {/* Problem header */}
+      <div className="p-4 border-b border-brand-primary/10 bg-gradient-to-r from-white to-brand-gold-pale">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex-1">
+            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.24em] text-brand-muted mb-1">
+              <span className="text-xs font-bold text-brand-primary uppercase">{configuration.difficulty || "intermediate"}</span>
+              <span className="text-xs font-bold text-brand-secondary uppercase">{currentLanguage.toUpperCase()}</span>
+            </div>
+            <h2 className="text-lg font-bold text-text-primary mb-2">{problemTitle}</h2>
+            <div className="prose-sm text-text-muted whitespace-pre-line">{problemStatement}</div>
+          </div>
+          <div className="w-1/4">
+            <div className="space-y-3">
+              <div className="rounded-xl border border-brand-primary/10 bg-brand-bg p-3">
+                <div className="text-[10px] font-mono text-brand-muted uppercase mb-1">Constraints</div>
+                <ul className="text-xs text-text-muted space-y-1">
+                  {constraints.map((c, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-[10px] text-brand-muted">•</span>
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {examples.length > 0 && (
+                <div className="rounded-xl border border-brand-primary/10 bg-brand-bg p-3">
+                  <div className="text-[10px] font-mono text-brand-muted uppercase mb-1">Examples</div>
+                  {examples.map((ex, i) => (
+                    <div key={i} className="mt-2 p-2 rounded-lg border border-brand-primary/5 bg-white">
+                      <div className="text-[10px] font-mono text-brand-muted mb-1">Input: {ex.input}</div>
+                      <div className="text-[10px] font-mono text-brand-green">Output: {ex.output}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main workspace: Editor + Test Runner side by side */}
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 p-4">
+        <div className="flex flex-col h-full">
+          <CodeEditor
+            code={code}
+            language={currentLanguage}
+            onCodeChange={setCode}
+            fontSize={14}
+            wrapLines
+            showLineNumbers
+          />
+        </div>
+        <PublicTestRunner
+          code={code}
+          language={currentLanguage}
+          testCases={testCases}
+          onRun={handleRun}
+          running={running}
+          results={results}
+        />
+      </div>
+
+      {/* Action bar */}
+      <div className="border-t border-brand-primary/10 bg-white px-4 py-3">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4 text-xs text-brand-muted">
+            <span>Attempts: {studentState?.attempts ?? 1}</span>
+            <span>Hints: {studentState?.hintsUsed ?? 0}</span>
+            <span>Time: {timeSpent}s</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" size="sm" onClick={() => setCode(starterCode)} disabled={running}>
+              <RotateCcw size={14} />
+              Reset
+            </Button>
+            <Button variant="primary" size="sm" disabled={running || submissionResult?.passed} onClick={handleSubmit}>
+              {submissionResult?.passed ? <CheckCircle2 size={14} className="mr-2" /> : <ArrowRight size={14} className="mr-2" />}
+              {submissionResult?.passed ? "Solved!" : "Submit Solution"}
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Submission result */}
+      {submissionResult && (
+        <div className={`p-4 rounded-xl border ${submissionResult.passed ? "border-emerald-200 bg-emerald-50" : "border-brand-coral/20 bg-brand-coral-pale"}`}>
+          <div className="flex items-center gap-2 mb-2">
+            {submissionResult.passed ? (
+              <CheckCircle2 size={16} className="text-emerald-600" />
+            ) : (
+              <XCircle size={16} className="text-brand-coral" />
+            )}
+            <span className={`text-sm font-semibold ${submissionResult.passed ? "text-emerald-700" : "text-brand-coral"}`}>
+              {submissionResult.passed ? "Solution Accepted" : "Solution Needs Improvement"}
+            </span>
+            <span className="text-[10px] font-mono text-brand-muted ml-auto">Score: {submissionResult.score}%</span>
+          </div>
+        </div>
+      )}
+
+      {/* Captain Byte Panel */}
+      <CaptainBytePanel
+        activityContext={{
+          activity_type: "practice",
+          skill_id: configuration.canonicalSkillId || "coding",
+          language: currentLanguage,
+          code,
+          output: results?.[0]?.actual,
+          error_message: results?.some((r) => !r.passed) ? "Test failures detected" : undefined,
+          test_results: results,
+          question_id: configuration.questionId,
+          metadata: {
+            problem_title: problemTitle,
+            difficulty: configuration.difficulty,
+            verdict: submissionResult?.passed ? "Accepted" : submissionResult ? "Needs Improvement" : "Draft",
+          },
+        }}
+        compact={false}
+        className="w-full"
+      />
+    </div>
+  );
+}
