@@ -1,6 +1,6 @@
 """Question solve routes — PostgreSQL-backed, no MongoDB."""
 from datetime import datetime, timezone
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from typing import Optional, List, Dict, Any
 from sqlalchemy import select

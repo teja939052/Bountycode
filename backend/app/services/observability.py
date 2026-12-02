@@ -5,6 +5,10 @@ from typing import Dict, List, Optional
 from app.database import get_session
 
 
+FUNNEL_EVENTS = []
+ALGO_HEALTH_EVENTS = []
+
+
 async def record_event(
     user_id: str,
     event_type: str,

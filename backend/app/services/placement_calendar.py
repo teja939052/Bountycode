@@ -4,6 +4,9 @@ from typing import Dict, List, Optional
 
 from app.database import get_session
 
+
+COMPANY_SEASON_PATTERNS = []
+
 async def get_placement_calendar(
     user_id: str,
 ) -> dict:

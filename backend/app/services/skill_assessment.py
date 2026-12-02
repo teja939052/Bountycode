@@ -261,3 +261,6 @@ async def update_skill_score(user_id: str) -> dict:
 async def SKILL_CATEGORIES_stub(user_id: str) -> dict:
     """Skill categories — kept for backward compatibility."""
     return {"user_id": user_id}
+
+
+SKILL_CATEGORIES = SKILL_CATEGORIES_stub

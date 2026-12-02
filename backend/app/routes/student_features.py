@@ -5,7 +5,7 @@ from app.middleware.auth import get_current_user
 from app.services.cheatsheet import CheatSheetGenerator
 from app.services.anti_plagiarism import AntiPlagiarismEngine
 from app.services.application_tracker import ApplicationTracker
-from app.services.daily_drill import DailyDrill
+from app.services.daily_drill import get_daily_drill as fetch_daily_drill, submit_daily_drill as submit_daily_drill_fn
 from app.services.profile_sync import ProfileSync
 
 router = APIRouter(prefix="/api/v1/student", tags=["student-features"])
@@ -14,8 +14,9 @@ router = APIRouter(prefix="/api/v1/student", tags=["student-features"])
 cheatsheet_gen = CheatSheetGenerator()
 anti_plagiarism = AntiPlagiarismEngine()
 app_tracker = ApplicationTracker()
-daily_drill = DailyDrill()
 profile_sync = ProfileSync()
+
+# Daily drill is used per-request via its function directly
 
 
 # ============================================
@@ -147,13 +148,13 @@ class SubmitDrillRequest(BaseModel):
 @router.post("/drill/daily")
 async def get_daily_drill(user=Depends(get_current_user)):
     """Get today's 5-minute placement drill."""
-    return await daily_drill.generate_daily_drill(user["id"])
+    return await get_daily_drill(user["id"])
 
 
 @router.post("/drill/submit")
 async def submit_drill(req: SubmitDrillRequest, user=Depends(get_current_user)):
     """Submit drill answers."""
-    return await daily_drill.submit_drill(user["id"], req.drill_id, req.answers)
+    return await submit_daily_drill(user["id"], req.drill_id, req.answers)
 
 
 # ============================================

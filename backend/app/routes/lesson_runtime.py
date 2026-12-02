@@ -7,7 +7,7 @@ Endpoints:
   GET   /api/v1/lesson-runtime/content/{slug}   — get lesson content by slug
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, Path as FastAPIPath, Query
 from pydantic import BaseModel, Field
 from typing import Any, Dict, Optional
 from uuid import UUID
@@ -127,7 +127,7 @@ async def start_session(
 
 @router.post("/{session_id}/interact", response_model=InteractResponse)
 async def interact(
-    session_id: str = Path(..., min_length=1),
+    session_id: str = FastAPIPath(..., min_length=1),
     req: InteractRequest = ...,
     user=Depends(get_current_user),
 ):
@@ -217,8 +217,8 @@ async def interact(
 
 @router.get("/{session_id}/view/{step_id:path}", response_model=ViewResponse)
 async def get_simulation_view(
-    session_id: str = Path(..., min_length=1),
-    step_id: str = Path(..., min_length=1),
+    session_id: str = FastAPIPath(..., min_length=1),
+    step_id: str = FastAPIPath(..., min_length=1),
     user=Depends(get_current_user),
 ):
     """Get the public view of simulation state for a step. Never leaks private data."""
@@ -253,7 +253,7 @@ async def get_simulation_view(
 
 
 @router.get("/content/{slug}")
-async def get_lesson_content(slug: str = Path(..., min_length=1)):
+async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1)):
     """Get lesson content by slug for frontend rendering."""
     lesson = LESSON_CONTENT_CACHE.get(slug)
     if lesson is None:

@@ -8,6 +8,9 @@ from app.middleware.auth import get_current_user
 from app.content.curriculum_manifest import CURRICULUM_MANIFEST
 
 
+router = APIRouter(prefix="/api/v1/diagnostic", tags=["diagnostic"])
+
+
 class DiagnosticAnswer(BaseModel):
     question_id: str
     skill_id: str
