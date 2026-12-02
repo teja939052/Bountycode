@@ -1,4 +1,4 @@
-"""Hand-crafted lesson content for Reasoning & Pseudocode batch 2.
+"""Hand-crafted lesson content for Reasoning batch 2 (lessons 11-20).
 
 Lesson ID format: rea-l{level:02d}-{lesson:02d}
 """
@@ -53,13 +53,13 @@ HAND_CRAFTED_REASONING_LESSONS.update(dict([
     # REASONING BATCH 2 (lessons 11-20)
     # =========================================================================
     _lesson(
-        lesson_id="rea-l02-11",
+        lesson_id="rea-l02-01",
         theory=(
             "Coding-decoding: transform word by rule (shift letters, reverse, substitute). "
             "Apply same rule consistently."
         ),
         analogy=(
-            "Coding is like a secret code — apply rule consistently.",
+            "Coding is like a secret code — apply rule consistently."
         ),
         sections=[
             {
@@ -68,14 +68,14 @@ HAND_CRAFTED_REASONING_LESSONS.update(dict([
             },
         ],
         code_example=_code(
-            "word = \"CAT\"\nresult = \"\"\nfor c in word:\n    result += chr(ord(c) + 1)\nprint(result)  # DBU"
+            "word = 'CAT'\nresult = ''\nfor c in word:\n    result += chr(ord(c) + 1)\nprint(result)  # DBU"
         ),
         common_mistakes=[
             {"mistake": "Inconsistent shift", "fix": "Apply same rule to all letters."},
         ],
         exercise={
             "description": "CAT → shift +1 → ?",
-            "starter_code": "word = \"CAT\"\nresult = \"\"\nfor c in word:\n    # TODO result += chr(ord(c) + 1)\n# TODO print(result)",
+            "starter_code": "word = 'CAT'\nresult = ''\nfor c in word:\n    # TODO result += chr(ord(c) + 1)\n# TODO print(result)",
             "hints": "C→D, A→B, T→U → DBU",
             "expected_output": "DBU",
         },
@@ -90,172 +90,15 @@ HAND_CRAFTED_REASONING_LESSONS.update(dict([
             "Not literal",
             "Learn common idioms",
         ],
-        next_steps="Learn reading comprehension.",
-    ),
-    _lesson(
-        lesson_id="rea-l02-12",
-        theory=(
-            "Reading comprehension: read passage and answer questions based on it."
-        ),
-        analogy=(
-            "Reading comprehension is like listening to a story and answering questions.",
-        ),
-        sections=[
-            {
-                "heading": "Reading comprehension",
-                "body": "Read passage → answer questions based on it.",
-            },
-        ],
-        code_example=_code(
-            "passage = 'The cat sat on the mat.'\nquestion = 'Where did the cat sit?'\nanswer = 'on the mat'\nprint(answer)"
-        ),
-        common_mistakes=[
-            {"mistake": "Answering without reading", "fix": "Read passage first, then answer."},
-        ],
-        exercise={
-            "description": "Passage: 'The cat sat on the mat.' Question: Where did the cat sit?",
-            "starter_code": "passage = 'The cat sat on the mat.'\nquestion = 'Where did the cat sit?'\n# TODO answer = 'on the mat'\n# TODO print(answer)",
-            "hints": "Passage says 'on the mat'",
-            "expected_output": "on the mat",
-        },
-        quiz={
-            "question": "Reading comprehension =?",
-            "options": ["read passage and answer questions", "only read", "only answer", "nothing"],
-            "correct": 0,
-            "explanation": "Reading comprehension = read passage and answer questions.",
-        },
-        key_takeaways=[
-            "Read passage first",
-            "Answer based on passage",
-            "Don't assume outside knowledge",
-        ],
-        next_steps="Learn sentence completion.",
-    ),
-    _lesson(
-        lesson_id="rea-l02-13",
-        theory=(
-            "Sentence completion: fill in blank with appropriate word.",
-        ),
-        analogy=(
-            "Sentence completion is like filling in a blank — find the missing word.",
-        ),
-        sections=[
-            {
-                "heading": "Sentence completion",
-                "body": "The _____ is blue.",
-            },
-        ],
-        code_example=_code(
-            "sentence = 'The sky is blue.'\nprint(sentence)"
-        ),
-        common_mistakes=[
-            {"mistake": "Wrong word choice", "fix": "Choose word that fits context."},
-        ],
-        exercise={
-            "description": "The _____ is blue.",
-            "starter_code": "sentence = 'The _____ is blue.'\n# TODO sentence = 'The sky is blue.'\n# TODO print(sentence)",
-            "hints": "sky is blue",
-            "expected_output": "The sky is blue.",
-        },
-        quiz={
-            "question": "The _____ is blue.",
-            "options": ["sky", "grass", "grass", "fire"],
-            "correct": 0,
-            "explanation": "Sky is blue.",
-        },
-        key_takeaways=[
-            "Fill in blank with appropriate word",
-            "Context matters",
-            "Word must fit grammatically",
-        ],
-        next_steps="Learn error spotting.",
-    ),
-    _lesson(
-        lesson_id="rea-l02-14",
-        theory=(
-            "Error spotting: find error in sentence.",
-        ),
-        analogy=(
-            "Error spotting is like proofreading — find the mistake.",
-        ),
-        sections=[
-            {
-                "heading": "Error spotting",
-                "body": "He go to school → error: 'go' should be 'goes'.",
-            },
-        ],
-        code_example=_code(
-            "sentence = 'He go to school'\nerror = 'go should be goes'\nprint(error)"
-        ),
-        common_mistakes=[
-            {"mistake": "Missing error", "fix": "Read carefully."},
-        ],
-        exercise={
-            "description": "Find error in 'He go to school'.",
-            "starter_code": "sentence = 'He go to school'\n# TODO error = 'go should be goes'\n# TODO print(error)",
-            "hints": "go → goes (singular subject)",
-            "expected_output": "go should be goes",
-        },
-        quiz={
-            "question": "Error in 'He go to school'?",
-            "options": ["go should be goes", "school", "He", "nothing"],
-            "correct": 0,
-            "explanation": "He → singular → goes.",
-        },
-        key_takeaways=[
-            "Find error in sentence",
-            "Subject-verb agreement",
-            "Careful reading",
-        ],
-        next_steps="Learn idioms.",
-    ),
-    _lesson(
-        lesson_id="rea-l02-15",
-        theory=(
-            "Idioms: phrase with figurative meaning different from literal meaning. "
-            "Kick the bucket = die. Break the ice = start conversation."
-        ),
-        analogy=(
-            "Idioms are like secret codes — meaning is not literal.",
-        ),
-        sections=[
-            {
-                "heading": "Idioms",
-                "body": "Kick the bucket = die. Break the ice = start conversation.",
-            },
-        ],
-        code_example=_code(
-            "idioms = {'kick the bucket': 'die', 'break the ice': 'start conversation'}\nprint(idioms['kick the bucket'])"
-        ),
-        common_mistakes=[
-            {"mistake": "Taking idioms literally", "fix": "Idioms are figurative, not literal."},
-        ],
-        exercise={
-            "description": "'Kick the bucket' means?",
-            "starter_code": "idioms = {'kick the bucket': 'die'}\n# TODO print(idioms['kick the bucket'])",
-            "hints": "idioms['kick the bucket'] = 'die'",
-            "expected_output": "die",
-        },
-        quiz={
-            "question": "'Kick the bucket' means?",
-            "options": ["die", "kick a bucket", "walk", "run"],
-            "correct": 0,
-            "explanation": "Idiom means die.",
-        },
-        key_takeaways=[
-            "Idioms = figurative meaning",
-            "Not literal",
-            "Learn common idioms",
-        ],
         next_steps="Learn spelling.",
     ),
     _lesson(
-        lesson_id="rea-l02-19",
+        lesson_id="rea-l01-12",
         theory=(
             "Spelling: correct spelling of words. i before e except after c."
         ),
         analogy=(
-            "Spelling is like writing words correctly — each letter in right place.",
+            "Spelling is like writing words correctly — each letter in right place."
         ),
         sections=[
             {
@@ -289,7 +132,7 @@ HAND_CRAFTED_REASONING_LESSONS.update(dict([
         next_steps="Learn idioms and phrases.",
     ),
     _lesson(
-        lesson_id="rea-l02-19",
+        lesson_id="rea-l01-17",
         theory=(
             "Idioms and phrases: common phrases with figurative meaning. "
             "Break the ice = start conversation. Barking up the wrong tree = wrong approach."
@@ -329,7 +172,7 @@ HAND_CRAFTED_REASONING_LESSONS.update(dict([
         next_steps="Learn reading comprehension.",
     ),
     _lesson(
-        lesson_id="rea-l02-19",
+        lesson_id="verbal-l01-18",
         theory=(
             "Reading comprehension: read passage and answer questions based on it."
         ),
@@ -368,12 +211,12 @@ HAND_CRAFTED_REASONING_LESSONS.update(dict([
         next_steps="Learn sentence completion.",
     ),
     _lesson(
-        lesson_id="rea-l02-19",
+        lesson_id="verbal-l01-19",
         theory=(
-            "Sentence completion: fill in blank with appropriate word.",
+            "Sentence completion: fill in blank with appropriate word."
         ),
         analogy=(
-            "Sentence completion is like filling in a blank — find the missing word.",
+            "Sentence completion is like filling in a blank — find the missing word."
         ),
         sections=[
             {
@@ -407,7 +250,7 @@ HAND_CRAFTED_REASONING_LESSONS.update(dict([
         next_steps="Learn error spotting.",
     ),
     _lesson(
-        lesson_id="rea-l02-19",
+        lesson_id="verbal-l01-20",
         theory=(
             "Error spotting: find error in sentence.",
         ),
@@ -443,6 +286,6 @@ HAND_CRAFTED_REASONING_LESSONS.update(dict([
             "Subject-verb agreement",
             "Careful reading",
         ],
-        next_steps="Learn idioms.",
+        next_steps="Verbal fundamentals complete.",
     ),
 ]))

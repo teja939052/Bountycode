@@ -1,4 +1,4 @@
-"""Hand-crafted lesson content for SQL & DBMS batch 3.
+"""Hand-crafted lesson content for SQL & DBMS batch 3 (lessons 21-30).
 
 Lesson ID format: sql-l{level:02d}-{lesson:02d}
 """
@@ -55,6 +55,204 @@ HAND_CRAFTED_SQL_BATCH3_LESSONS.update(dict([
     _lesson(
         lesson_id="sql-l03-01",
         theory=(
+            "JOIN: combine rows from two tables based on a related column. INNER JOIN returns "
+            "only matching rows from both tables."
+        ),
+        analogy=(
+            "JOIN is like matching students to classrooms using their student ID."
+        ),
+        sections=[
+            {
+                "heading": "INNER JOIN",
+                "body": "SELECT s.name, c.class_name FROM students s INNER JOIN classes c ON s.class_id = c.id;",
+            },
+        ],
+        code_example=_code(
+            "SELECT s.name, c.class_name FROM students s INNER JOIN classes c ON s.class_id = c.id;"
+        ),
+        common_mistakes=[
+            {"mistake": "Forgetting ON clause", "fix": "Always specify join condition with ON."},
+        ],
+        exercise={
+            "description": "INNER JOIN students and classes on class_id.",
+            "starter_code": "SELECT * FROM students INNER JOIN enrollments ON students.id = enrollments.student_id;",
+            "hints": "SELECT * FROM students INNER JOIN enrollments ON students.id = enrollments.student_id;",
+            "expected_output": "SELECT * FROM students INNER JOIN enrollments ON students.id = enrollments.student_id;",
+        },
+        quiz={
+            "question": "INNER JOIN returns?",
+            "options": ["matching rows from both tables", "all rows from both tables", "only right rows", "nothing"],
+            "correct": 0,
+            "explanation": "INNER JOIN returns matching rows from both tables.",
+        },
+        key_takeaways=[
+            "INNER JOIN combines rows based on join condition",
+            "Always specify ON clause",
+            "SQL rule",
+        ],
+        next_steps="Learn LEFT JOIN.",
+    ),
+    _lesson(
+        lesson_id="sql-l03-02",
+        theory=(
+            "LEFT JOIN: returns all rows from left table, and matched rows from right table. "
+            "Unmatched right columns are NULL."
+        ),
+        analogy=(
+            "LEFT JOIN is like keeping all students, filling right with NULL if no match."
+        ),
+        sections=[
+            {
+                "heading": "LEFT JOIN",
+                "body": "SELECT * FROM table1 LEFT JOIN table2 ON table1.id = table2.id;",
+            },
+        ],
+        code_example=_code(
+            "SELECT * FROM students LEFT JOIN enrollments ON students.id = enrollments.student_id;"
+        ),
+        common_mistakes=[
+            {"mistake": "Thinking LEFT JOIN drops unmatched left rows", "fix": "LEFT JOIN keeps all left table rows."},
+        ],
+        exercise={
+            "description": "LEFT JOIN students and enrollments on student_id.",
+            "starter_code": "SELECT * FROM students LEFT JOIN enrollments ON students.id = enrollments.student_id;",
+            "hints": "SELECT * FROM students LEFT JOIN enrollments ON students.id = enrollments.student_id;",
+            "expected_output": "SELECT * FROM students LEFT JOIN enrollments ON students.id = enrollments.student_id;",
+        },
+        quiz={
+            "question": "LEFT JOIN returns?",
+            "options": ["all right rows + matched left rows", "only matching rows", "only left rows", "nothing"],
+            "correct": 0,
+            "explanation": "RIGHT JOIN keeps all right table rows.",
+        },
+        key_takeaways=[
+            "LEFT JOIN keeps all left table rows",
+            "Unmatched right columns are NULL",
+            "SQL rule",
+        ],
+        next_steps="Learn RIGHT JOIN.",
+    ),
+    _lesson(
+        lesson_id="sql-l03-03",
+        theory=(
+            "RIGHT JOIN: returns all rows from right table, and matched rows from left table. "
+            "Unmatched left columns are NULL."
+        ),
+        analogy=(
+            "RIGHT JOIN is like keeping all right table rows, filling left with NULL if no match."
+        ),
+        sections=[
+            {
+                "heading": "RIGHT JOIN",
+                "body": "SELECT * FROM table1 RIGHT JOIN table2 ON table1.id = table2.id;",
+            },
+        ],
+        code_example=_code(
+            "SELECT * FROM students RIGHT JOIN enrollments ON students.id = enrollments.student_id;"
+        ),
+        common_mistakes=[
+            {"mistake": "Thinking RIGHT JOIN drops unmatched right rows", "fix": "RIGHT JOIN keeps all right table rows."},
+        ],
+        exercise={
+            "description": "RIGHT JOIN students and enrollments on student_id.",
+            "starter_code": "SELECT * FROM students RIGHT JOIN enrollments ON students.id = enrollments.student_id;",
+            "hints": "SELECT * FROM students RIGHT JOIN enrollments ON students.id = enrollments.student_id;",
+            "expected_output": "SELECT * FROM students RIGHT JOIN enrollments ON students.id = enrollments.student_id;",
+        },
+        quiz={
+            "question": "RIGHT JOIN returns?",
+            "options": ["all right rows + matched left rows", "only matching rows", "only left rows", "nothing"],
+            "correct": 0,
+            "explanation": "RIGHT JOIN keeps all right table rows.",
+        },
+        key_takeaways=[
+            "RIGHT JOIN keeps all right table rows",
+            "Unmatched left columns are NULL",
+            "SQL rule",
+        ],
+        next_steps="Learn FULL OUTER JOIN.",
+    ),
+    _lesson(
+        lesson_id="sql-l03-04",
+        theory=(
+            "FULL OUTER JOIN: returns all rows when there is a match in either left or right table."
+        ),
+        analogy=(
+            "FULL OUTER JOIN is like keeping all rows from both tables, filling missing with NULL."
+        ),
+        sections=[
+            {
+                "heading": "FULL OUTER JOIN",
+                "body": "SELECT * FROM table1 FULL OUTER JOIN table2 ON table1.id = table2.id;",
+            },
+        ],
+        code_example=_code(
+            "SELECT * FROM students FULL OUTER JOIN enrollments ON students.id = enrollments.student_id;"
+        ),
+        common_mistakes=[
+            {"mistake": "Thinking MySQL supports FULL OUTER JOIN", "fix": "MySQL does not support FULL OUTER JOIN directly."},
+        ],
+        exercise={
+            "description": "FULL OUTER JOIN students and enrollments on student_id.",
+            "starter_code": "SELECT * FROM students FULL OUTER JOIN enrollments ON students.id = enrollments.student_id;",
+            "hints": "SELECT * FROM students FULL OUTER JOIN enrollments ON students.id = enrollments.student_id;",
+            "expected_output": "SELECT * FROM students FULL OUTER JOIN enrollments ON students.id = enrollments.student_id;",
+        },
+        quiz={
+            "question": "FULL OUTER JOIN returns?",
+            "options": ["all rows from both tables", "only matching rows", "only left rows", "only right rows"],
+            "correct": 0,
+            "explanation": "FULL OUTER JOIN returns all rows from both tables.",
+        },
+        key_takeaways=[
+            "FULL OUTER JOIN returns all rows from both tables",
+            "Unmatched columns are NULL",
+            "SQL rule",
+        ],
+        next_steps="Learn CROSS JOIN.",
+    ),
+    _lesson(
+        lesson_id="sql-l03-05",
+        theory=(
+            "CROSS JOIN: returns Cartesian product of two tables — every row from first with every row from second."
+        ),
+        analogy=(
+            "CROSS JOIN is like pairing every item from one list with every item from another."
+        ),
+        sections=[
+            {
+                "heading": "CROSS JOIN",
+                "body": "SELECT * FROM table1 CROSS JOIN table2;",
+            },
+        ],
+        code_example=_code(
+            "SELECT * FROM students CROSS JOIN courses;"
+        ),
+        common_mistakes=[
+            {"mistake": "Forgetting CROSS JOIN can be large", "fix": "CROSS JOIN produces n*m rows."},
+        ],
+        exercise={
+            "description": "CROSS JOIN students and courses.",
+            "starter_code": "SELECT * FROM students CROSS JOIN courses;",
+            "hints": "SELECT * FROM students CROSS JOIN courses;",
+            "expected_output": "SELECT * FROM students CROSS JOIN courses;",
+        },
+        quiz={
+            "question": "CROSS JOIN returns?",
+            "options": ["Cartesian product of two tables", "only matching rows", "only left rows", "only right rows"],
+            "correct": 0,
+            "explanation": "CROSS JOIN returns Cartesian product.",
+        },
+        key_takeaways=[
+            "CROSS JOIN returns Cartesian product",
+            "n*m rows",
+            "SQL rule",
+        ],
+        next_steps="Learn self join.",
+    ),
+    _lesson(
+        lesson_id="sql-l03-07",
+        theory=(
             "Self JOIN: join a table with itself. Used for hierarchical data like employee-manager."
         ),
         analogy=(
@@ -89,285 +287,12 @@ HAND_CRAFTED_SQL_BATCH3_LESSONS.update(dict([
             "Use table aliases",
             "SQL rule",
         ],
-        next_steps="SQL JOINs complete.",
-    ),
-    _lesson(
-        lesson_id="sql-l03-02",
-        theory=(
-            "SQL JOIN types: INNER, LEFT, RIGHT, FULL, CROSS, SELF. Each serves different purpose."
-        ),
-        analogy=(
-            "JOIN types are like different ways to combine tables.",
-        ),
-        sections=[
-            {
-                "heading": "JOIN types",
-                "body": "INNER, LEFT, RIGHT, FULL, CROSS, SELF.",
-            },
-        ],
-        code_example=_code(
-            "joins = ['INNER', 'LEFT', 'RIGHT', 'FULL', 'CROSS', 'SELF']\nprint(joins)"
-        ),
-        common_mistakes=[
-            {"mistake": "Confusing JOIN types", "fix": "Learn each JOIN type purpose."},
-        ],
-        exercise={
-            "description": "List JOIN types.",
-            "starter_code": "joins = ['INNER', 'LEFT', 'RIGHT', 'FULL', 'CROSS', 'SELF']\n# TODO print(joins)",
-            "hints": "INNER, LEFT, RIGHT, FULL, CROSS, SELF",
-            "expected_output": "['INNER', 'LEFT', 'RIGHT', 'FULL', 'CROSS', 'SELF']",
-        },
-        quiz={
-            "question": "JOIN types include?",
-            "options": ["INNER, LEFT, RIGHT, FULL, CROSS, SELF", "only INNER", "only LEFT", "nothing"],
-            "correct": 0,
-            "explanation": "Multiple JOIN types exist.",
-        },
-        key_takeaways=[
-            "INNER, LEFT, RIGHT, FULL, CROSS, SELF",
-            "Each serves different purpose",
-            "SQL rule",
-        ],
-        next_steps="SQL JOINs complete.",
-    ),
-    _lesson(
-        lesson_id="sql-l03-03",
-        theory=(
-            "JOIN optimization: use indexes on join columns, avoid SELECT *, limit result set."
-        ),
-        analogy=(
-            "JOIN optimization is like organizing files for quick access.",
-        ),
-        sections=[
-            {
-                "heading": "JOIN optimization",
-                "body": "Use indexes on join columns, avoid SELECT *, limit result set.",
-            },
-        ],
-        code_example=_code(
-            "CREATE INDEX idx_dept ON employees(dept);\nSELECT name, dept FROM employees WHERE dept = 'Sales';"
-        ),
-        common_mistakes=[
-            {"mistake": "SELECT * on large tables", "fix": "Select only needed columns."},
-        ],
-        exercise={
-            "description": "CREATE INDEX idx_dept ON employees(dept);",
-            "starter_code": "CREATE INDEX idx_dept ON employees(dept);",
-            "hints": "CREATE INDEX idx_dept ON employees(dept);",
-            "expected_output": "CREATE INDEX idx_dept ON employees(dept);",
-        },
-        quiz={
-            "question": "JOIN optimization uses?",
-            "options": ["indexes on join columns", "no indexes", "random indexes", "nothing"],
-            "correct": 0,
-            "explanation": "Indexes on join columns speed up JOINs.",
-        },
-        key_takeaways=[
-            "Index join columns",
-            "Avoid SELECT *",
-            "Limit result set",
-        ],
-        next_steps="JOIN complete.",
-    ),
-    _lesson(
-        lesson_id="sql-l03-04",
-        theory=(
-            "SQL transactions: BEGIN; ... COMMIT; or ROLLBACK;. Ensure all-or-nothing execution."
-        ),
-        analogy=(
-            "Transaction is like an atomic operation — all succeed or all fail."
-        ),
-        sections=[
-            {
-                "heading": "Transactions",
-                "body": "BEGIN; UPDATE accounts SET bal = bal - 100 WHERE id = 1; UPDATE accounts SET bal = bal + 100 WHERE id = 2; COMMIT;",
-            },
-        ],
-        code_example=_code(
-            "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;"
-        ),
-        common_mistakes=[
-            {"mistake": "Forgetting COMMIT", "fix": "Always COMMIT or ROLLBACK after BEGIN."},
-        ],
-        exercise={
-            "description": "Transfer 100 from account 1 to account 2.",
-            "starter_code": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
-            "hints": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
-            "expected_output": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
-        },
-        quiz={
-            "question": "Transaction ensures?",
-            "options": ["all-or-nothing execution", "partial execution", "no rollback", "nothing"],
-            "correct": 0,
-            "explanation": "Transactions ensure all-or-nothing (atomicity).",
-        },
-        key_takeaways=[
-            "BEGIN; ... COMMIT;",
-            "ROLLBACK on error",
-            "transaction rule",
-        ],
-        next_steps="SQL complete.",
-    ),
-    _lesson(
-        lesson_id="sql-l03-05",
-        theory=(
-            "SQL subquery: query nested inside another query. SELECT * FROM table WHERE col IN (SELECT col FROM table2)."
-        ),
-        analogy=(
-            "Subquery is like a query inside another query.",
-        ),
-        sections=[
-            {
-                "heading": "Subquery",
-                "body": "SELECT name FROM employees WHERE dept_id IN (SELECT id FROM departments WHERE name = 'Sales');",
-            },
-        ],
-        code_example=_code(
-            "SELECT name FROM employees WHERE dept_id IN (SELECT id FROM departments WHERE name = 'Sales');"
-        ),
-        common_mistakes=[
-            {"mistake": "Missing parentheses", "fix": "Subquery must be in parentheses."},
-        ],
-        exercise={
-            "description": "SELECT name FROM employees WHERE dept_id IN (SELECT id FROM departments WHERE name = 'HR');",
-            "starter_code": "SELECT name FROM employees WHERE dept_id IN (SELECT id FROM departments WHERE name = 'HR');",
-            "hints": "SELECT name FROM employees WHERE dept_id IN (SELECT id FROM departments WHERE name = 'HR');",
-            "expected_output": "SELECT name FROM employees WHERE dept_id IN (SELECT id FROM departments WHERE name = 'HR');",
-        },
-        quiz={
-            "question": "Subquery is?",
-            "options": ["query inside another query", "two queries joined", "single query", "nothing"],
-            "correct": 0,
-            "explanation": "Subquery nests one query inside another.",
-        },
-        key_takeaways=[
-            "subquery in parentheses",
-            "used with IN/EXISTS/ANY",
-            "SQL rule",
-        ],
-        next_steps="SQL complete.",
-    ),
-    _lesson(
-        lesson_id="sql-l03-06",
-        theory=(
-            "SQL indexes: speed up queries on frequently searched columns. CREATE INDEX idx ON table(col)."
-        ),
-        analogy=(
-            "Index is like a book index — fast lookup without scanning all pages."
-        ),
-        sections=[
-            {
-                "heading": "Indexes",
-                "body": "CREATE INDEX idx_dept ON employees(dept);",
-            },
-        ],
-        code_example=_code(
-            "CREATE INDEX idx_dept ON employees(dept);"
-        ),
-        common_mistakes=[
-            {"mistake": "Over-indexing", "fix": "Index only frequently queried columns."},
-        ],
-        exercise={
-            "description": "CREATE INDEX idx_name ON employees(name);",
-            "starter_code": "CREATE INDEX idx_name ON employees(name);",
-            "hints": "CREATE INDEX idx_name ON employees(name);",
-            "expected_output": "CREATE INDEX idx_name ON employees(name);",
-        },
-        quiz={
-            "question": "Indexes speed up?",
-            "options": ["SELECT queries on indexed columns", "INSERT queries", "all queries equally", "nothing"],
-            "correct": 0,
-            "explanation": "Indexes speed up SELECT on indexed columns.",
-        },
-        key_takeaways=[
-            "CREATE INDEX idx ON table(col)",
-            "speeds up SELECT",
-            "index rule",
-        ],
-        next_steps="SQL complete.",
-    ),
-    _lesson(
-        lesson_id="sql-l03-07",
-        theory=(
-            "SQL views: saved SELECT query. CREATE VIEW name AS SELECT ... . Reuse complex queries."
-        ),
-        analogy=(
-            "View is like a saved query you can reuse.",
-        ),
-        sections=[
-            {
-                "heading": "Views",
-                "body": "CREATE VIEW high_salary AS SELECT * FROM employees WHERE salary > 50000;",
-            },
-        ],
-        code_example=_code(
-            "CREATE VIEW high_salary AS SELECT * FROM employees WHERE salary > 50000;"
-        ),
-        common_mistakes=[
-            {"mistake": "Forgetting AS keyword", "fix": "Use AS between view name and SELECT."},
-        ],
-        exercise={
-            "description": "CREATE VIEW dept_summary AS SELECT dept, COUNT(*) FROM employees GROUP BY dept;",
-            "starter_code": "CREATE VIEW dept_summary AS SELECT dept, COUNT(*) FROM employees GROUP BY dept;",
-            "hints": "CREATE VIEW dept_summary AS SELECT dept, COUNT(*) FROM employees GROUP BY dept;",
-            "expected_output": "CREATE VIEW dept_summary AS SELECT dept, COUNT(*) FROM employees GROUP BY dept;",
-        },
-        quiz={
-            "question": "View is?",
-            "options": ["saved SELECT query", "physical table", "index", "nothing"],
-            "correct": 0,
-            "explanation": "View stores a SELECT query for reuse.",
-        },
-        key_takeaways=[
-            "CREATE VIEW name AS SELECT ...",
-            "reusable query",
-            "SQL rule",
-        ],
-        next_steps="SQL complete.",
+        next_steps="Learn UNION.",
     ),
     _lesson(
         lesson_id="sql-l03-08",
         theory=(
-            "SQL transactions: BEGIN; ... COMMIT; or ROLLBACK;. Ensure all-or-nothing execution."
-        ),
-        analogy=(
-            "Transaction is like an atomic operation — all succeed or all fail."
-        ),
-        sections=[
-            {
-                "heading": "Transactions",
-                "body": "BEGIN; UPDATE accounts SET bal = bal - 100 WHERE id = 1; UPDATE accounts SET bal = bal + 100 WHERE id = 2; COMMIT;",
-            },
-        ],
-        code_example=_code(
-            "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;"
-        ),
-        common_mistakes=[
-            {"mistake": "Forgetting COMMIT", "fix": "Always COMMIT or ROLLBACK after BEGIN."},
-        ],
-        exercise={
-            "description": "Transfer 100 from account 1 to account 2.",
-            "starter_code": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
-            "hints": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
-            "expected_output": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
-        },
-        quiz={
-            "question": "Transaction ensures?",
-            "options": ["all-or-nothing execution", "partial execution", "no rollback", "nothing"],
-            "correct": 0,
-            "explanation": "Transactions ensure all-or-nothing (atomicity).",
-        },
-        key_takeaways=[
-            "BEGIN; ... COMMIT;",
-            "ROLLBACK on error",
-            "transaction rule",
-        ],
-        next_steps="SQL complete.",
-    ),
-    _lesson(
-        lesson_id="sql-l03-09",
-        theory=(
-            "SQL UNION: combines result sets of two SELECT statements. Removes duplicates. "
+            "UNION: combines result sets of two SELECT statements. Removes duplicates. "
             "UNION ALL: keeps duplicates."
         ),
         analogy=(
@@ -405,12 +330,51 @@ HAND_CRAFTED_SQL_BATCH3_LESSONS.update(dict([
         next_steps="SQL complete.",
     ),
     _lesson(
+        lesson_id="sql-l03-09",
+        theory=(
+            "SQL transactions: BEGIN; ... COMMIT; or ROLLBACK;. Ensure all-or-nothing execution."
+        ),
+        analogy=(
+            "Transaction is like an atomic operation — all succeed or all fail."
+        ),
+        sections=[
+            {
+                "heading": "Transactions",
+                "body": "BEGIN; UPDATE accounts SET bal = bal - 100 WHERE id = 1; UPDATE accounts SET bal = bal + 100 WHERE id = 2; COMMIT;",
+            },
+        ],
+        code_example=_code(
+            "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;"
+        ),
+        common_mistakes=[
+            {"mistake": "Forgetting COMMIT", "fix": "Always COMMIT or ROLLBACK after BEGIN."},
+        ],
+        exercise={
+            "description": "Transfer 100 from account 1 to account 2.",
+            "starter_code": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
+            "hints": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
+            "expected_output": "BEGIN;\nUPDATE accounts SET bal = bal - 100 WHERE id = 1;\nUPDATE accounts SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
+        },
+        quiz={
+            "question": "Transaction ensures?",
+            "options": ["all-or-nothing execution", "partial execution", "no rollback", "nothing"],
+            "correct": 0,
+            "explanation": "Transactions ensure all-or-nothing (atomicity).",
+        },
+        key_takeaways=[
+            "BEGIN; ... COMMIT;",
+            "ROLLBACK on error",
+            "transaction rule",
+        ],
+        next_steps="SQL complete.",
+    ),
+    _lesson(
         lesson_id="sql-l03-10",
         theory=(
             "SQL triggers: automatic actions on INSERT/UPDATE/DELETE. CREATE TRIGGER name AFTER INSERT ON table FOR EACH ROW ..."
         ),
         analogy=(
-            "Trigger is like an automatic action that fires on database events.",
+            "Trigger is like an automatic action that fires on database events."
         ),
         sections=[
             {
@@ -419,7 +383,7 @@ HAND_CRAFTED_SQL_BATCH3_LESSONS.update(dict([
             },
         ],
         code_example=_code(
-            "CREATE TRIGGER log_insert AFTER INSERT ON employees FOR EACH ROW BEGIN ... END;"
+            "CREATE TRIGGER log_insert AFTER INSERT ON employees FOR EACH ROW ..."
         ),
         common_mistakes=[
             {"mistake": "Forgetting FOR EACH ROW", "fix": "Use FOR EACH ROW for row-level triggers."},
