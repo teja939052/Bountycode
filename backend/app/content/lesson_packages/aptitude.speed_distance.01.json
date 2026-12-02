@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.speed_distance.01",
+  "content_version": 2,
+  "skill_id": "aptitude.relative_speed",
+  "title": "Speed, Time and Distance: Distance = Speed × Time",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Distance = speed × time. Keep units consistent (km/hr with hours).",
+      "parameters": {
+        "question": "60 km/hr for 2 hours → distance =",
+        "options": [
+          {
+            "id": "a",
+            "text": "120 km"
+          },
+          {
+            "id": "b",
+            "text": "30 km"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "60 × 2 = 120."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Time to cover 150 km at 50 km/hr.",
+      "parameters": {
+        "question": "Time (hrs) =",
+        "expected": 3
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "150 / 50 = 3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "A train covers 240 km in 4 hours. Find its speed.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "aptitude.speed_distance.01.assess",
+      "hints": [
+        "240 / 4 = 60 km/hr."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.relative_speed",
+    "objective_hint": "Speed, Time and Distance: Distance = Speed × Time",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

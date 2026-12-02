@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.number_systems.divisibility.01",
+  "content_version": 2,
+  "skill_id": "aptitude.divisibility_rules",
+  "title": "Divisibility Rules: 2, 3, 5, 9, 11",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A number is divisible by 3 iff the sum of its digits is divisible by 3.",
+      "parameters": {
+        "question": "123 is divisible by 3?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes (1+2+3=6)"
+          },
+          {
+            "id": "b",
+            "text": "No"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "6 is divisible by 3, so 123 is too."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Smallest digit to make 4_8 divisible by 3.",
+      "parameters": {
+        "question": "Digit =",
+        "expected": 0
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "4+0+8 = 12, divisible by 3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Test whether 561 is divisible by 3 and by 9.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "aptitude.number_systems.divisibility.01.assess",
+      "hints": [
+        "5+6+1=12 → divisible by 3, not by 9."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.divisibility_rules",
+    "objective_hint": "Divisibility Rules: 2, 3, 5, 9, 11",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

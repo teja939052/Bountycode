@@ -1,32 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.ratios.proportions.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.quantitative",
-  "title": "Ratios and Proportions",
-  "estimated_minutes": 15,
+  "title": "Ratios and Proportions: Unit Normalization",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand ratios and proportions",
+      "objective": "A ratio a:b compares two quantities of the same kind; units must match.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "question": "Ratio of ₹2 to 50 paise =",
+        "options": [
+          {
+            "id": "a",
+            "text": "4:1"
+          },
+          {
+            "id": "b",
+            "text": "2:50"
+          }
+        ]
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "₹2 = 200 paise; 200:50 = 4:1."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -35,41 +41,42 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of ratios and proportions",
+      "objective": "If a:b = 2:3 and b = 12, find a.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "a =",
+        "expected": 8
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "enter_value",
+        "submit"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "a/12 = 2/3 → a = 8."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "apply",
       "intent": "construct",
-      "widget_id": "numerical_entry",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Solve ratios and proportions problem independently",
+      "objective": "Divide ₹1500 in ratio 2:3 between A and B.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "submit"
       ],
       "assessment_ref": "aptitude.ratios.proportions.01.assess",
-      "hints": [],
+      "hints": [
+        "Total parts 5; A=1500×2/5=600, B=1500×3/5=900."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -80,9 +87,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "aptitude.quantitative",
-    "objective_hint": "ratios and proportions",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Ratios and Proportions: Unit Normalization",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

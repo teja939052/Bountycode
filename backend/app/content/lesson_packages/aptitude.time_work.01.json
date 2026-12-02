@@ -1,31 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.time_work.01",
-  "content_version": 1,
-  "skill_id": "aptitude.foundations",
-  "title": "Time and Work",
-  "estimated_minutes": 9,
+  "content_version": 2,
+  "skill_id": "aptitude.work_rate",
+  "title": "Time and Work: One Person's One-Day Work",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
+      "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Work rate combination",
+      "objective": "If A completes work in n days, A's one-day work = 1/n. Combined rate = sum of individual rates.",
       "parameters": {
-        "worker_a_days": 4,
-        "worker_b_days": 6,
-        "mode": "combined"
+        "question": "A finishes in 4 days → one-day work =",
+        "options": [
+          {
+            "id": "a",
+            "text": "1/4"
+          },
+          {
+            "id": "b",
+            "text": "4"
+          }
+        ]
       },
       "allowed_actions": [
-        "change_rate",
-        "reset"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Whole work divided by days."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -36,15 +43,39 @@
       "intent": "predict",
       "widget_id": "numerical_entry",
       "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A (1/6/day) and B (1/3/day) together per day =",
+      "parameters": {
+        "question": "Combined =",
+        "expected": 1
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
       "scored": true,
-      "objective": "Predict days to complete together",
+      "objective": "A in 6 days, B in 12 days. Days together?",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "submit"
       ],
       "assessment_ref": "aptitude.time_work.01.assess",
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "rate = 1/6+1/12 = 1/4 → 4 days."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -55,8 +86,8 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "aptitude.foundations",
-    "objective_hint": "Time and Work",
+    "canonical_skill": "aptitude.work_rate",
+    "objective_hint": "Time and Work: One Person's One-Day Work",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

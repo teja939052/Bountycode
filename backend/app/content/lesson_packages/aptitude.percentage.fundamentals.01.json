@@ -3,31 +3,36 @@
   "lesson_id": "aptitude.percentage.fundamentals.01",
   "content_version": 2,
   "skill_id": "aptitude.percentage_fundamentals",
-  "title": "Percentage Fundamentals",
-  "estimated_minutes": 15,
+  "title": "Percentages: Meaning and Base Identification",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Percentage expresses a value as a fraction of 100",
+      "objective": "x% means x/100. The base is the whole that 100% refers to.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 1000,
-        "percentage": 20,
-        "operation": "decrease"
+        "question": "20% of 50 =",
+        "options": [
+          {
+            "id": "a",
+            "text": "10"
+          },
+          {
+            "id": "b",
+            "text": "5"
+          }
+        ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Percentage expresses a value as a fraction of 100",
-        "20% of 1000 = 200"
+        "20/100 × 50 = 10."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -36,43 +41,42 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict the outcome for Percentage Fundamentals",
+      "objective": "What percent of 80 is 20?",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 1000,
-        "percentage": 20,
-        "operation": "decrease"
+        "question": "Percent =",
+        "expected": 25
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "enter_value",
+        "submit"
       ],
       "assessment_ref": null,
       "hints": [
-        "Percentage expresses a value as a fraction of 100",
-        "20% of 1000 = 200"
+        "20/80 = 1/4 = 25%."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "construct",
+      "id": "apply",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Apply Percentage Fundamentals independently",
+      "objective": "Find 15% of ₹2000.",
       "parameters": {},
       "allowed_actions": [
-        "run_tests",
+        "write_code",
         "submit"
       ],
-      "assessment_ref": "aptitude.percentage.fundamentals.01.construct.assess",
-      "hints": [],
+      "assessment_ref": "aptitude.percentage.fundamentals.01.assess",
+      "hints": [
+        "0.15 × 2000 = 300."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -83,7 +87,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "aptitude.percentage_fundamentals",
-    "objective_hint": "Percentage Fundamentals",
+    "objective_hint": "Percentages: Meaning and Base Identification",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

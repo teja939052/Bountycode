@@ -1,65 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.compound_interest.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.compound_interest",
-  "title": "Compound Interest",
-  "estimated_minutes": 20,
+  "title": "Compound Interest: Interest on Interest",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand compound interest",
+      "objective": "Compound interest adds interest to principal each period, so it grows faster than SI.",
       "parameters": {
-        "program": [
+        "question": "CI is generally ___ SI for same P,R,T (T>1).",
+        "options": [
           {
-            "op": "assign",
-            "variable": "principal",
-            "expression": {
-              "kind": "literal",
-              "value": 1000
-            }
+            "id": "a",
+            "text": "greater than"
           },
           {
-            "op": "assign",
-            "variable": "rate",
-            "expression": {
-              "kind": "literal",
-              "value": 5
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "time",
-            "expression": {
-              "kind": "literal",
-              "value": 2
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "amount",
-            "expression": {
-              "kind": "literal",
-              "value": 1102
-            }
+            "id": "b",
+            "text": "equal to"
           }
-        ],
-        "problem_type": "percentage",
-        "base_value": 1000,
-        "percentage": 20
+        ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "Interest earns interest in compound."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -68,75 +41,42 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict the output of compound interest",
+      "objective": "Amount on ₹1000 at 10% compounded annually for 2 years.",
       "parameters": {
-        "program": [
-          {
-            "op": "assign",
-            "variable": "principal",
-            "expression": {
-              "kind": "literal",
-              "value": 1000
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "rate",
-            "expression": {
-              "kind": "literal",
-              "value": 5
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "time",
-            "expression": {
-              "kind": "literal",
-              "value": 2
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "amount",
-            "expression": {
-              "kind": "literal",
-              "value": 1102
-            }
-          }
-        ],
-        "problem_type": "percentage",
-        "base_value": 1000,
-        "percentage": 20
+        "question": "Amount =",
+        "expected": 1210
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "enter_value",
+        "submit"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "1000×1.1² = 1210."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "construct",
+      "id": "apply",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Implement compound interest independently",
+      "objective": "Find CI on ₹1000 at 10% for 2 years (amount − principal).",
       "parameters": {},
       "allowed_actions": [
-        "run_tests",
+        "write_code",
         "submit"
       ],
-      "assessment_ref": "aptitude.compound_interest.01.construct.assess",
-      "hints": [],
+      "assessment_ref": "aptitude.compound_interest.01.assess",
+      "hints": [
+        "CI = 1210 − 1000 = 210."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -147,7 +87,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "aptitude.compound_interest",
-    "objective_hint": "Compound Interest",
+    "objective_hint": "Compound Interest: Interest on Interest",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

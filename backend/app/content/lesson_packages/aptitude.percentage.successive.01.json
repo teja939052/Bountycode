@@ -1,32 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.percentage.successive.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.successive_percentage",
-  "title": "Successive Percentage Changes",
-  "estimated_minutes": 20,
+  "title": "Successive Percentage Changes: +x% then -x% Does NOT Cancel",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand successive percentage changes",
+      "objective": "Increasing then decreasing by the same percentage gives a net decrease because the bases differ.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "question": "₹1000 increased 25% then decreased 25% → net change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Net decrease (₹937.50)"
+          },
+          {
+            "id": "b",
+            "text": "Back to ₹1000"
+          }
+        ]
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "1000 × 1.25 = 1250; 1250 × 0.75 = 937.50."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -35,41 +41,42 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of successive percentage changes",
+      "objective": "Net change for +25% then −25% using formula x²/100.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "Net decrease % =",
+        "expected": 6.25
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "enter_value",
+        "submit"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "25²/100 = 625/100 = 6.25% decrease."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "construct",
       "intent": "construct",
-      "widget_id": "numerical_entry",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Solve successive percentage changes problem independently",
+      "objective": "Compute net change for +20% then −20% on ₹1500.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "submit"
       ],
       "assessment_ref": "aptitude.percentage.successive.01.assess",
-      "hints": [],
+      "hints": [
+        "x²/100 = 4% decrease; 1500 × 0.96 = 1440."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -80,9 +87,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "aptitude.successive_percentage",
-    "objective_hint": "successive percentage changes",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "Successive Percentage Changes: +x% then -x% Does NOT Cancel",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

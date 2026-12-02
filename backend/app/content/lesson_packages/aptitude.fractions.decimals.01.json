@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.fractions.decimals.01",
+  "content_version": 2,
+  "skill_id": "aptitude.fractions_decimals",
+  "title": "Fractions and Decimals: Conversion and Comparison",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A fraction a/b represents a divided by b; decimals are fractions with denominator a power of 10.",
+      "parameters": {
+        "question": "3/4 as a decimal =",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.75"
+          },
+          {
+            "id": "b",
+            "text": "0.34"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "3 ÷ 4 = 0.75."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Convert 0.6 to a fraction in simplest form.",
+      "parameters": {
+        "question": "Fraction =",
+        "expected": 3
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "0.6 = 6/10 = 3/5; numerator 3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Convert 5/8 to a decimal and 0.375 to a fraction.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "aptitude.fractions.decimals.01.assess",
+      "hints": [
+        "5/8 = 0.625; 0.375 = 375/1000 = 3/8."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.fractions_decimals",
+    "objective_hint": "Fractions and Decimals: Conversion and Comparison",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

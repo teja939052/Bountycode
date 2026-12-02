@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.percentage.reverse.01",
+  "content_version": 2,
+  "skill_id": "aptitude.percentage_fundamentals",
+  "title": "Reverse Percentage: Find Original Value Before Change",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "After a 20% increase, the new value is 120% of the original. Divide by 1.20 to recover the original.",
+      "parameters": {
+        "question": "After +20%, value is ₹120. Original =",
+        "options": [
+          {
+            "id": "a",
+            "text": "₹100"
+          },
+          {
+            "id": "b",
+            "text": "₹96"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "120 / 1.20 = 100."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Original price before 25% increase to ₹500.",
+      "parameters": {
+        "question": "Original =",
+        "expected": 400
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "500 / 1.25 = 400."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "A shirt sells for ₹680 after a 15% discount. Find marked price.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "aptitude.percentage.reverse.01.assess",
+      "hints": [
+        "Marked × 0.85 = 680 → marked = 680/0.85 = 800."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.percentage_fundamentals",
+    "objective_hint": "Reverse Percentage: Find Original Value Before Change",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

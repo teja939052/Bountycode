@@ -1,32 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.hcf_lcm.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.hcf_lcm",
-  "title": "HCF and LCM",
-  "estimated_minutes": 20,
+  "title": "HCF and LCM: Prime Factorization Method",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand hcf and lcm",
+      "objective": "HCF = product of common prime factors (lowest powers). LCM = product of all prime factors (highest powers).",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "question": "HCF(12, 18) =",
+        "options": [
+          {
+            "id": "a",
+            "text": "6"
+          },
+          {
+            "id": "b",
+            "text": "36"
+          }
+        ]
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "12=2²×3, 18=2×3² → common 2×3=6."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -35,41 +41,42 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of hcf and lcm",
+      "objective": "LCM(12, 18) =",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "LCM =",
+        "expected": 36
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "enter_value",
+        "submit"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "2²×3² = 36."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
+      "id": "apply",
       "intent": "construct",
-      "widget_id": "numerical_entry",
+      "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": true,
-      "objective": "Solve hcf and lcm problem independently",
+      "objective": "Find HCF and LCM of 24 and 36.",
       "parameters": {},
       "allowed_actions": [
+        "write_code",
         "submit"
       ],
       "assessment_ref": "aptitude.hcf_lcm.01.assess",
-      "hints": [],
+      "hints": [
+        "HCF=12, LCM=72."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -80,9 +87,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "aptitude.hcf_lcm",
-    "objective_hint": "hcf and lcm",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "HCF and LCM: Prime Factorization Method",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true
