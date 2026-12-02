@@ -37,13 +37,8 @@ from app.content.world_registry import (
 )
 from app.content.representative_examples import EXAMPLE_BY_ID
 
-# Optional PostgreSQL integration for scored evidence persistence
-try:
-    from app.services.postgres_learning import PostgresLearningService
-    from app.database import get_session as _pg_get_session
-    _POSTGRES_AVAILABLE = True
-except Exception:  # pragma: no cover
-    _POSTGRES_AVAILABLE = False
+# This runtime currently records formative interactions in memory only.
+# Durable canonical evidence integration must be implemented transactionally.
 
 
 # ─── Runtime States ───────────────────────────────────────────────────────
@@ -83,12 +78,13 @@ class SubmissionRecord(BaseModel):
     lesson_id: str
     attempt_number: int
     payload: Dict[str, Any]
+    action: str = ""
     result: InteractionResult
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
 class LessonSession(BaseModel):
-    """Durable lesson session state."""
+    """Process-local lesson session state; not durable across workers or restarts."""
     session_id: str
     student_id: str
     lesson_id: str
@@ -228,6 +224,10 @@ class LessonRuntime:
         version: str = "1.0.0",
     ) -> LessonSession:
         """Start a new lesson session. Idempotent — returns existing if in progress."""
+        # Recheck quarantine even for resumed sessions.
+        if not is_servable(lesson_id):
+            raise ValueError(f"Lesson {lesson_id} is quarantined and cannot be served")
+
         # Check for existing incomplete session
         for session in self._sessions.values():
             if (
@@ -236,10 +236,6 @@ class LessonRuntime:
                 and not session.completed
             ):
                 return session
-
-        # Validate lesson is servable (not quarantined)
-        if not is_servable(lesson_id):
-            raise ValueError(f"Lesson {lesson_id} is quarantined and cannot be served")
 
         lesson = get_lesson_by_id(lesson_id)
         if lesson is None:
@@ -319,12 +315,20 @@ class LessonRuntime:
         if session.student_id != student_id:
             return None, "session_ownership_mismatch"
 
-        if session.completed:
-            return None, "lesson_completed"
-
-        # Content trust — validate lesson is servable before any interaction
+        # Governance precedes replay, but replay precedes progression and retry limits.
         if not is_servable(session.lesson_id):
             return None, "lesson_quarantined"
+
+        submission_id = action_payload.get("submission_id")
+        if submission_id:
+            for existing in session.submissions:
+                if existing.submission_id == submission_id:
+                    if existing.action != action or existing.payload != action_payload:
+                        return None, "submission_conflict"
+                    return existing.result.model_copy(deep=True), None
+
+        if session.completed:
+            return None, "lesson_completed"
 
         lesson = get_lesson_by_id(session.lesson_id)
         if lesson is None:
@@ -345,14 +349,6 @@ class LessonRuntime:
 
         if attempt_number > session.max_retries_per_step:
             return None, "max_retries_exceeded"
-
-        # Idempotency check — reject duplicate submission IDs
-        submission_id = action_payload.get("submission_id")
-        if submission_id:
-            for existing in session.submissions:
-                if existing.submission_id == submission_id:
-                    # Return previous result without re-recording
-                    return existing.result, None
 
         # Evaluate using simulation engine if attached, else default evaluator
         engine_id = getattr(step, "simulation_engine_id", None)
@@ -378,35 +374,17 @@ class LessonRuntime:
             lesson_id=session.lesson_id,
             attempt_number=attempt_number,
             payload=action_payload,
+            action=action,
             result=result,
         )
         session.submissions.append(submission)
         session.step_results[step_id] = result
         session.updated_at = datetime.now(timezone.utc).isoformat()
 
-        # Persist scored evidence to PostgreSQL when available.
-        # Teaching interactions (correct=None) do not generate mastery evidence.
-        if _POSTGRES_AVAILABLE and result.correct is not None:
-            try:
-                from app.database import SessionLocal
-                db = SessionLocal()
-                try:
-                    service = PostgresLearningService(db)
-                    service.record_activity(
-                        question_id=step_id,
-                        idempotency_key=submission.submission_id,
-                        submitted_answer=str(action_payload),
-                        content_version="1.0",
-                        grading_version="1.0",
-                        language=getattr(step, "language", "python"),
-                        passed=bool(result.correct),
-                        hints_used=session.hints_used.get(step_id, 0),
-                    )
-                    db.commit()
-                finally:
-                    db.close()
-            except Exception:  # pragma: no cover - PostgreSQL may be unavailable
-                pass  # In-memory submission is still recorded
+        # Formative feedback only: this process-local runtime must not write
+        # mastery, readiness, SRS or rewards through a second evidence path.
+        # The previous synchronous SessionLocal call was incompatible with the
+        # async canonical service and swallowed failures.
 
         # Transition state
         session.state = result.next_state
@@ -423,7 +401,7 @@ class LessonRuntime:
         # Strip private_data before returning to client — never leak server-side data
         result.private_data = {}
 
-        return result, None
+        return result.model_copy(deep=True), None
 
     def _evaluate_default_step(
         self,

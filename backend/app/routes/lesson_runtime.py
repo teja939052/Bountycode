@@ -104,6 +104,7 @@ class InteractResponse(BaseModel):
     misconception_id: Optional[str] = None
     hint: Optional[str] = None
     private_data: Dict[str, Any] = Field(default_factory=dict)
+    evidence_persisted: bool = False
 
 
 class ViewResponse(BaseModel):
@@ -115,7 +116,7 @@ async def start_session(
     req: StartSessionRequest,
     user=Depends(get_current_user),
 ):
-    """Start a durable lesson session for the authenticated student."""
+    """Start a process-local formative session for the authenticated student."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
     if not is_servable(req.lesson_id):
         raise HTTPException(status_code=404, detail="Lesson not found")
@@ -194,6 +195,8 @@ async def interact(
     )
 
     if error:
+        if error == "submission_conflict":
+            raise HTTPException(status_code=409, detail="Submission ID reused with different action or payload")
         if error == "session_ownership_mismatch":
             raise HTTPException(status_code=403, detail="Session ownership mismatch")
         if error == "lesson_quarantined":
