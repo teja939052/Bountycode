@@ -9,33 +9,33 @@
 import { lazy } from "react";
 
 // Lazy-load widgets to keep bundle size manageable
-const MemoryPointer = lazy(() => import("./widgets/MemoryPointerLab"));
-const ExecutionStepper = lazy(() => import("./widgets/ExecutionStepperLab"));
-const BinarySearchLab = lazy(() => import("./widgets/BinarySearchLab"));
-const MathSlider = lazy(() => import("./widgets/MathSlider"));
-const ConstraintArranger = lazy(() => import("./widgets/ConstraintArranger"));
-const TableManipulator = lazy(() => import("./widgets/TableManipulator"));
-const NumericalEntry = lazy(() => import("./widgets/NumericalEntry"));
-const DecisionCard = lazy(() => import("./widgets/DecisionCard"));
-const CodeSandbox = lazy(() => import("./widgets/CodeSandbox"));
-const ParsonsPuzzle = lazy(() => import("./widgets/ParsonsPuzzle"));
-const ClozeTokens = lazy(() => import("./widgets/ClozeTokens"));
-const TreeVisualizer = lazy(() => import("./widgets/TreeVisualizer"));
-const CodeTracer = lazy(() => import("./widgets/CodeTracer"));
-const SQLQueryBuilder = lazy(() => import("./widgets/SQLQueryBuilder"));
-const TruthTable = lazy(() => import("./widgets/TruthTable"));
-const VariableInspector = lazy(() => import("./widgets/VariableInspector"));
-const MemoryLayout = lazy(() => import("./widgets/MemoryLayout"));
-const StackVisualizer = lazy(() => import("./widgets/StackVisualizer"));
-const QueueVisualizer = lazy(() => import("./widgets/QueueVisualizer"));
-const HashTableVisualizer = lazy(() => import("./widgets/HashTableVisualizer"));
-const GraphVisualizer = lazy(() => import("./widgets/GraphVisualizer"));
-const RecursionTree = lazy(() => import("./widgets/RecursionTree"));
-const BigOCalculator = lazy(() => import("./widgets/BigOCalculator"));
-const DebugChallenge = lazy(() => import("./widgets/DebugChallenge"));
-const CodeRefactor = lazy(() => import("./widgets/CodeRefactor"));
-const FormulaSheet = lazy(() => import("./widgets/FormulaSheet"));
-const AlgorithmVisualizer = lazy(() => import("./widgets/AlgorithmVisualizer"));
+const MemoryPointer = lazy(() => import("./MemoryPointerLab"));
+const ExecutionStepper = lazy(() => import("./ExecutionStepperLab"));
+const BinarySearchLab = lazy(() => import("./BinarySearchLab"));
+const MathSlider = lazy(() => import("./MathSlider"));
+const ConstraintArranger = lazy(() => import("./ConstraintArranger"));
+const TableManipulator = lazy(() => import("./TableManipulator"));
+const NumericalEntry = lazy(() => import("./NumericalEntry"));
+const DecisionCard = lazy(() => import("./DecisionCard"));
+const CodeSandbox = lazy(() => import("./CodeSandbox"));
+const ParsonsPuzzle = lazy(() => import("./ParsonsPuzzle"));
+const ClozeTokens = lazy(() => import("./ClozeTokens"));
+const TreeVisualizer = lazy(() => import("./TreeVisualizer"));
+const CodeTracer = lazy(() => import("./CodeTracer"));
+const SQLQueryBuilder = lazy(() => import("./SQLQueryBuilder"));
+const TruthTable = lazy(() => import("./TruthTable"));
+const VariableInspector = lazy(() => import("./VariableInspector"));
+const MemoryLayout = lazy(() => import("./MemoryLayout"));
+const StackVisualizer = lazy(() => import("./StackVisualizer"));
+const QueueVisualizer = lazy(() => import("./QueueVisualizer"));
+const HashTableVisualizer = lazy(() => import("./HashTableVisualizer"));
+const GraphVisualizer = lazy(() => import("./GraphVisualizer"));
+const RecursionTree = lazy(() => import("./RecursionTree"));
+const BigOCalculator = lazy(() => import("./BigOCalculator"));
+const DebugChallenge = lazy(() => import("./DebugChallenge"));
+const CodeRefactor = lazy(() => import("./CodeRefactor"));
+const FormulaSheet = lazy(() => import("./FormulaSheet"));
+const AlgorithmVisualizer = lazy(() => import("./AlgorithmVisualizer"));
 
 export interface WidgetRegistryEntry {
   component: React.ComponentType<any>;
@@ -128,7 +128,7 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
     category: "general",
   },
 
-  // Programming - code execution
+  // Programming - code execution & debugging
   code_tracer: {
     component: CodeTracer,
     description: "Step-by-step code execution tracer with variable inspection",

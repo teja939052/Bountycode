@@ -118,6 +118,8 @@ import {
    Career,
    Community,
    Concepts,
+   SQLPracticeStudio,
+   MistakeNotebook,
    Terms,
    Privacy,
    Blogs,
@@ -131,6 +133,12 @@ import {
    RepairMission,
    ReadinessPage,
    TwoPointersMission,
+   SubjectOverview,
+   ModuleOverview,
+   ConceptWorkspace,
+   CodeWorkspace,
+   SQLWorkspace,
+   DebugChallengePage,
  } from "./pages/lazy";
 
 function AnimatedRoutes() {
@@ -202,6 +210,8 @@ function AnimatedRoutes() {
         <Route path="/hub" element={<Home />} />
         <Route path="/prepare" element={<Prepare />} />
         <Route path="/practice" element={<Practice />} />
+        <Route path="/sql-practice" element={<SQLPracticeStudio />} />
+        <Route path="/mistake-notebook" element={<MistakeNotebook />} />
         <Route path="/compete" element={<Compete />} />
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
@@ -220,6 +230,54 @@ function AnimatedRoutes() {
           element={
             <FeatureErrorBoundary featureName="TwoPointers">
               <TwoPointersMission />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/learn/subjects/:subjectKey"
+          element={
+            <FeatureErrorBoundary featureName="SubjectOverview">
+              <SubjectOverview />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/learn/module/:skillId"
+          element={
+            <FeatureErrorBoundary featureName="ModuleOverview">
+              <ModuleOverview />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/learn/lesson/:lessonId"
+          element={
+            <FeatureErrorBoundary featureName="ConceptWorkspace">
+              <ConceptWorkspace />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/learn/code-workspace"
+          element={
+            <FeatureErrorBoundary featureName="CodeWorkspace">
+              <CodeWorkspace />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/learn/sql-workspace"
+          element={
+            <FeatureErrorBoundary featureName="SQLWorkspace">
+              <SQLWorkspace />
+            </FeatureErrorBoundary>
+          }
+        />
+        <Route
+          path="/learn/debug-challenge"
+          element={
+            <FeatureErrorBoundary featureName="DebugChallengePage">
+              <DebugChallengePage />
             </FeatureErrorBoundary>
           }
         />

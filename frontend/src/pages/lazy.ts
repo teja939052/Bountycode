@@ -228,6 +228,14 @@ const GamificationDashboard = lazy(() => import('./GamificationDashboard'));
 const ContentBundles = lazy(() => import('./ContentBundles'));
 const SkillMap = lazy(() => import('./SkillMap'));
 const TwoPointersMission = lazy(() => import('./TwoPointersMission'));
+const SQLPracticeStudio = lazy(() => import('./SQLPracticeStudio'));
+const MistakeNotebook = lazy(() => import('./MistakeNotebook'));
+const SubjectOverview = lazy(() => import('./SubjectOverview'));
+const ModuleOverview = lazy(() => import('./ModuleOverview'));
+const ConceptWorkspace = lazy(() => import('./ConceptWorkspace'));
+const CodeWorkspace = lazy(() => import('./CodeWorkspace'));
+const SQLWorkspace = lazy(() => import('./SQLWorkspace'));
+const DebugChallengePage = lazy(() => import('./DebugChallengePage'));
 export {
    CurriculumHub,
    LearnTrack,
@@ -323,4 +331,12 @@ export {
    ContentBundles,
    SkillMap,
    TwoPointersMission,
+   SQLPracticeStudio,
+   MistakeNotebook,
+   SubjectOverview,
+   ModuleOverview,
+   ConceptWorkspace,
+   CodeWorkspace,
+   SQLWorkspace,
+   DebugChallengePage,
 };

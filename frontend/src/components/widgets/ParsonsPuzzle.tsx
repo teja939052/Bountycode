@@ -44,21 +44,22 @@ export default function ParsonsPuzzle({
   const [correct, setCorrect] = useState<boolean | null>(null);
   const [attempts, setAttempts] = useState(0);
   const [feedback, setFeedback] = useState("");
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [puzzleSessionId, setPuzzleSessionId] = useState<string | null>(null);
+  const [puzzleSessionStudentId, setPuzzleSessionStudentId] = useState<string | null>(null);
 
   useEffect(() => {
     const init = async () => {
       try {
-        if (sessionId && sessionStudentId) return;
+        if (puzzleSessionId && sessionStudentId) return;
         const started = await api.lessonRuntime.startSession(skillId);
-        setSessionId(started.session_id);
-        setSessionStudentId(started.student_id);
+        setPuzzleSessionId(started.session_id);
+        setPuzzleSessionStudentId(started.student_id);
       } catch {
         // Local fallback
       }
     };
     init();
-  }, [skillId, sessionId, sessionStudentId]);
+  }, [skillId, puzzleSessionId, puzzleSessionStudentId]);
 
   const handleSubmit = useCallback(async () => {
     const isCorrect = items.every((item, idx) => item.order === idx + 1);
@@ -66,11 +67,11 @@ export default function ParsonsPuzzle({
     setCorrect(isCorrect);
     setSubmitted(true);
 
-    if (sessionId && sessionStudentId) {
+    if (puzzleSessionId && puzzleSessionStudentId) {
       try {
         await api.lessonRuntime.submitInteraction(
-          sessionId,
-          sessionStudentId,
+          puzzleSessionId,
+          puzzleSessionStudentId,
           "submit_answer",
           {
             submission_id: `pp_${Date.now()}`,
@@ -89,7 +90,7 @@ export default function ParsonsPuzzle({
       setFeedback("Incorrect order. Review the logic flow.");
       onAction?.("submit_answer", { order: items.map((item) => item.id), correct: false });
     }
-  }, [sessionId, sessionStudentId, items, onAction]);
+  }, [puzzleSessionId, puzzleSessionStudentId, items, onAction]);
 
   const handleReset = useCallback(() => {
     setItems([...blocks].sort(() => Math.random() - 0.5));
