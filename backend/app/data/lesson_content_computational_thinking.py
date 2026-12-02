@@ -1757,6 +1757,7 @@ HAND_CRAFTED_CT_LESSONS.update(dict([
             "General problem-solving",
         ],
         next_steps="Computational thinking complete.",
+    ),
     _lesson(
         lesson_id="ct-l01-06",
         theory=(
