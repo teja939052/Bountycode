@@ -26,6 +26,10 @@ from app.content.curriculum.cs_git_testing import GIT_TESTING_LESSON
 from app.content.curriculum.cs_http_api import HTTP_API_LESSON
 from app.content.curriculum.css_basics import CSS_BASICS_LESSON
 from app.content.curriculum.javascript_basics import JAVASCRIPT_BASICS_LESSON
+from app.content.curriculum.c_fundamentals import C_FUNDAMENTALS_LESSON
+from app.content.curriculum.cpp_fundamentals import CPP_FUNDAMENTALS_LESSON
+from app.content.curriculum.java_fundamentals import JAVA_FUNDAMENTALS_LESSON
+from app.content.curriculum.pseudocode_fundamentals import PSEUDOCODE_FUNDAMENTALS_LESSON
 from app.content.curriculum.binary_search import BINARY_SEARCH_LESSON
 from app.content.curriculum.sorting_basics import SORTING_BASICS_LESSON
 from app.content.curriculum.linked_list import LINKED_LIST_LESSON
@@ -57,6 +61,10 @@ LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
     "css_basics_01": CSS_BASICS_LESSON,
     "javascript_basics_01": JAVASCRIPT_BASICS_LESSON,
     "python_loops_01": PYTHON_LOOPS_LESSON,
+    "c_fundamentals_01": C_FUNDAMENTALS_LESSON,
+    "cpp_fundamentals_01": CPP_FUNDAMENTALS_LESSON,
+    "java_fundamentals_01": JAVA_FUNDAMENTALS_LESSON,
+    "pseudocode_fundamentals_01": PSEUDOCODE_FUNDAMENTALS_LESSON,
     "dsa_binary_search_01": BINARY_SEARCH_LESSON,
     "dsa_sorting_basics_01": SORTING_BASICS_LESSON,
     "dsa_linked_list_01": LINKED_LIST_LESSON,
