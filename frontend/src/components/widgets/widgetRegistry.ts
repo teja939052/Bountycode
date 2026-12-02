@@ -6,55 +6,41 @@
  * the LessonPlayer looks up the component here and renders it.
  */
 
-import { lazy, Suspense } from "react";
-import SortingLab from "./SortingLab";
+import { lazy } from "react";
 
 // Lazy-load widgets to keep bundle size manageable
-// Widgets that use named (non-default) exports resolve them explicitly.
-const MemoryPointer = lazy(() =>
-  import("./MemoryPointerLab").then((m) => ({ default: m.CMemoryLab as any })),
-);
-const ExecutionStepper = lazy(() =>
-  import("./ExecutionStepperLab").then((m) => ({ default: m.ExecutionStepperLab as any })),
-);
-const BinarySearchLab = lazy(() =>
-  import("./BinarySearchLab").then((m) => ({ default: m.BinarySearchLab as any })),
-);
-const MathSlider = lazy(() =>
-  import("./MathSlider").then((m) => ({ default: m.MathSlider as any })),
-);
-const ConstraintArranger = lazy(() => import("./ConstraintArranger"));
-const TableManipulator = lazy(() => import("./TableManipulator"));
-const NumericalEntry = lazy(() => import("./NumericalEntry"));
-const DecisionCard = lazy(() => import("./DecisionCard"));
-const CodeSandbox = lazy(() => import("./CodeSandbox"));
-const ParsonsPuzzle = lazy(() => import("./ParsonsPuzzle"));
-const ClozeTokens = lazy(() => import("./ClozeTokens"));
-const TreeVisualizer = lazy(() => import("./TreeVisualizer"));
-const StackQueueLab = lazy(() => import("./StackQueueLab").then((m) => ({ default: m.default as any })));
-const ArrayLab = lazy(() => import("./ArrayLab").then((m) => ({ default: m.default as any })));
-const LinkedListLab = lazy(() => import("./LinkedListLab").then((m) => ({ default: m.default as any })));
-const HashTableLab = lazy(() => import("./HashTableLab").then((m) => ({ default: m.default as any })));
-const TreeLab = lazy(() => import("./TreeLab").then((m) => ({ default: m.default as any })));
-const GraphLab = lazy(() => import("./GraphLab").then((m) => ({ default: m.default as any })));
-const RecursionLab = lazy(() => import("./RecursionLab").then((m) => ({ default: m.default as any })));
-const DPLab = lazy(() => import("./DPLab").then((m) => ({ default: m.default as any })));
-const SQLLab = lazy(() => import("./SQLLab").then((m) => ({ default: m.default as any })));
-const DPDiscoveryLab = lazy(() => import("./DPDiscoveryLab").then((m) => ({ default: m.default as any })));
-const PointerLab = lazy(() => import("./POINTERLAB").then((m) => ({ default: m.POINTERLAB as any })));
-const ProbabilityLab = lazy(() => import("./ProbabilityLab").then((m) => ({ default: m.default as any })));
+const MemoryPointer = lazy(() => import("./widgets/MemoryPointerLab"));
+const ExecutionStepper = lazy(() => import("./widgets/ExecutionStepperLab"));
+const BinarySearchLab = lazy(() => import("./widgets/BinarySearchLab"));
+const MathSlider = lazy(() => import("./widgets/MathSlider"));
+const ConstraintArranger = lazy(() => import("./widgets/ConstraintArranger"));
+const TableManipulator = lazy(() => import("./widgets/TableManipulator"));
+const NumericalEntry = lazy(() => import("./widgets/NumericalEntry"));
+const DecisionCard = lazy(() => import("./widgets/DecisionCard"));
+const CodeSandbox = lazy(() => import("./widgets/CodeSandbox"));
+const ParsonsPuzzle = lazy(() => import("./widgets/ParsonsPuzzle"));
+const ClozeTokens = lazy(() => import("./widgets/ClozeTokens"));
+const TreeVisualizer = lazy(() => import("./widgets/TreeVisualizer"));
+const CodeTracer = lazy(() => import("./widgets/CodeTracer"));
+const SQLQueryBuilder = lazy(() => import("./widgets/SQLQueryBuilder"));
+const TruthTable = lazy(() => import("./widgets/TruthTable"));
+const VariableInspector = lazy(() => import("./widgets/VariableInspector"));
+const MemoryLayout = lazy(() => import("./widgets/MemoryLayout"));
+const StackVisualizer = lazy(() => import("./widgets/StackVisualizer"));
+const QueueVisualizer = lazy(() => import("./widgets/QueueVisualizer"));
+const HashTableVisualizer = lazy(() => import("./widgets/HashTableVisualizer"));
+const GraphVisualizer = lazy(() => import("./widgets/GraphVisualizer"));
+const RecursionTree = lazy(() => import("./widgets/RecursionTree"));
+const BigOCalculator = lazy(() => import("./widgets/BigOCalculator"));
+const DebugChallenge = lazy(() => import("./widgets/DebugChallenge"));
+const CodeRefactor = lazy(() => import("./widgets/CodeRefactor"));
+const FormulaSheet = lazy(() => import("./widgets/FormulaSheet"));
+const AlgorithmVisualizer = lazy(() => import("./widgets/AlgorithmVisualizer"));
 
 export interface WidgetRegistryEntry {
   component: React.ComponentType<any>;
   description: string;
-  category:
-    | "programming"
-    | "dsa"
-    | "aptitude"
-    | "reasoning"
-    | "sql"
-    | "internet"
-    | "general";
+  category: "programming" | "dsa" | "aptitude" | "reasoning" | "sql" | "internet" | "general";
 }
 
 export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
@@ -142,76 +128,88 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
     category: "general",
   },
 
-  // DSA visual laboratories
-  sorting_lab: {
-    component: SortingLab,
-    description: "Interactive sorting laboratory (bubble, selection, insertion, merge, quick sort)",
+  // Programming - code execution
+  code_tracer: {
+    component: CodeTracer,
+    description: "Step-by-step code execution tracer with variable inspection",
+    category: "programming",
+  },
+  debug_challenge: {
+    component: DebugChallenge,
+    description: "Find and fix bugs in code snippets",
+    category: "programming",
+  },
+  code_refactor: {
+    component: CodeRefactor,
+    description: "Refactoring exercise - improve code quality",
+    category: "programming",
+  },
+  variable_inspector: {
+    component: VariableInspector,
+    description: "Inspect variable state, type, and scope",
+    category: "programming",
+  },
+  memory_layout: {
+    component: MemoryLayout,
+    description: "Visualize stack and heap memory layout",
+    category: "programming",
+  },
+
+  // DSA - algorithms & structures
+  stack_visualizer: {
+    component: StackVisualizer,
+    description: "Stack operations visualization",
+    category: "dsa",
+  },
+  queue_visualizer: {
+    component: QueueVisualizer,
+    description: "Queue operations visualization",
+    category: "dsa",
+  },
+  hash_table_visualizer: {
+    component: HashTableVisualizer,
+    description: "Hash table with buckets and collisions",
+    category: "dsa",
+  },
+  graph_visualizer: {
+    component: GraphVisualizer,
+    description: "Graph nodes, edges, and traversal",
+    category: "dsa",
+  },
+  recursion_tree: {
+    component: RecursionTree,
+    description: "Recursion call tree visualization",
+    category: "dsa",
+  },
+  big_o_calculator: {
+    component: BigOCalculator,
+    description: "Time and space complexity reference",
+    category: "dsa",
+  },
+  algorithm_visualizer: {
+    component: AlgorithmVisualizer,
+    description: "Step-by-step algorithm execution with array state",
     category: "dsa",
   },
 
-  // Array & algorithm laboratories
-  stack_queue_lab: {
-    component: StackQueueLab,
-    description: "Stack, Queue, and Deque laboratory with LIFO/FIFO visualization",
-    category: "dsa",
-  },
-  array_lab: {
-    component: ArrayLab,
-    description: "Array laboratory (traversal, linear search, two pointers, sliding window, prefix sums, insert/delete)",
-    category: "dsa",
-  },
-  linked_list_lab: {
-    component: LinkedListLab,
-    description: "Linked list laboratory (insert, delete, reverse, search, cycle detection)",
-    category: "dsa",
-  },
-  hash_table_lab: {
-    component: HashTableLab,
-    description: "Hash table laboratory (chaining, linear probing, load factor, resizing)",
-    category: "dsa",
-  },
-  tree_lab: {
-    component: TreeLab,
-    description: "Tree laboratory (BST, AVL, heap - insert, delete, search, traverse, balance)",
-    category: "dsa",
-  },
-  graph_lab: {
-    component: GraphLab,
-    description: "Graph laboratory (BFS, DFS, Dijkstra, topological sort, MST Prim/Kruskal)",
-    category: "dsa",
-  },
-  recursion_lab: {
-    component: RecursionLab,
-    description: "Recursion laboratory (call stack, base cases, memoization, Tower of Hanoi)",
-    category: "dsa",
-  },
-  dp_lab: {
-    component: DPLab,
-    description: "Dynamic programming laboratory (fibonacci, knapsack, LCS, LIS, coin change, edit distance)",
-    category: "dsa",
-  },
-
-  // SQL laboratory
-  sql_lab: {
-    component: SQLLab,
-    description: "SQL laboratory (SELECT, WHERE, JOIN, GROUP BY, subqueries)",
+  // SQL
+  sql_query_builder: {
+    component: SQLQueryBuilder,
+    description: "Build and validate SQL queries against a schema",
     category: "sql",
   },
 
-  // Advanced interactive laboratories
-  dp_discovery_lab: {
-    component: DPDiscoveryLab,
-    description: "DP table construction laboratory — students build DP tables cell by cell",
-    category: "dsa",
+  // Reasoning
+  truth_table: {
+    component: TruthTable,
+    description: "Truth table for boolean expressions",
+    category: "reasoning",
   },
-  pointer_arithmetic_lab: {
-    component: PointerLab,
-    description: "C pointer arithmetic laboratory — allocate, assign, dereference, increment/decrement",
-    category: "programming",
-  },
-  probability_lab: {
-    component: ProbabilityLab,
-    description: "Probability experimentation laboratory — draw balls, compare theoretical vs experimental",
+
+  // Aptitude
+  formula_sheet: {
+    component: FormulaSheet,
+    description: "Searchable formula reference for quantitative aptitude",
     category: "aptitude",
   },
 };
