@@ -116,12 +116,12 @@ async def start_session(
 ):
     """Start a durable lesson session for the authenticated student."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
-    session = LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    session = await LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
     return StartSessionResponse(
-        session_id=session.session_id,
-        lesson_id=session.lesson_id,
-        student_id=session.student_id,
-        version=session.version,
+        session_id=session["session_id"],
+        lesson_id=session["lesson_id"],
+        student_id=session["student_id"],
+        version=session["version"],
     )
 
 
@@ -179,7 +179,7 @@ async def interact(
     if req.code is not None:
         action_payload["code"] = req.code
 
-    result, error = LESSON_RUNTIME.submit_interaction(
+    result, error = await LESSON_RUNTIME.submit_interaction(
         session_id=session_id,
         student_id=student_id,
         action=req.action,
@@ -224,7 +224,7 @@ async def get_simulation_view(
     """Get the public view of simulation state for a step. Never leaks private data."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
 
-    view, error = LESSON_RUNTIME.get_simulation_public_view(
+    view, error = await LESSON_RUNTIME.get_simulation_public_view(
         session_id=session_id,
         student_id=student_id,
         step_id=step_id,

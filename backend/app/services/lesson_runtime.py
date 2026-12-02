@@ -1,6 +1,7 @@
-"""Universal interactive learning runtime — backend session service.
+"""Universal interactive learning runtime — PostgreSQL-backed session service.
 
 Manages lesson sessions with server-authoritative evaluation.
+All session state is persisted to PostgreSQL via LearningSessionRepository.
 Runtime states: presenting → acting → submitting → feedback → transitioning.
 
 Preserves existing canonical learning services (auth, session ownership,
@@ -11,10 +12,10 @@ from __future__ import annotations
 
 import json
 import uuid
-from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Dict, List, Optional, Tuple
+from uuid import UUID
 
 from pydantic import BaseModel, Field
 
@@ -37,14 +38,16 @@ from app.content.world_registry import (
 )
 from app.content.representative_examples import EXAMPLE_BY_ID
 
-# Optional PostgreSQL integration for scored evidence persistence
-try:
-    from app.services.postgres_learning import PostgresLearningService
-    from app.database import get_session as _pg_get_session
-    _POSTGRES_AVAILABLE = True
-except Exception:  # pragma: no cover
-    _POSTGRES_AVAILABLE = False
-
+from app.database import AsyncSession, get_session_factory
+from app.repositories.learning import (
+    LearningSessionRepository,
+    LearningAttemptRepository,
+    LearningEvidenceRepository,
+    LearnerSkillStateRepository,
+    ReviewCardRepository,
+    RepairMissionRepository,
+    SkillRepository,
+)
 
 # ─── Runtime States ───────────────────────────────────────────────────────
 
@@ -85,25 +88,6 @@ class SubmissionRecord(BaseModel):
     payload: Dict[str, Any]
     result: InteractionResult
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-
-
-class LessonSession(BaseModel):
-    """Durable lesson session state."""
-    session_id: str
-    student_id: str
-    lesson_id: str
-    version: str = "1.0.0"
-    current_step_index: int = 0
-    state: LessonState = LessonState.PRESENTING
-    step_results: Dict[str, InteractionResult] = Field(default_factory=dict)
-    submissions: List[SubmissionRecord] = Field(default_factory=list)
-    hints_used: Dict[str, int] = Field(default_factory=dict)
-    simulation_states: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
-    max_retries_per_step: int = 3
-    completed: bool = False
-    completed_at: Optional[str] = None
-    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-    updated_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
 
 # ─── Widget Registry ──────────────────────────────────────────────────────
@@ -214,92 +198,169 @@ def get_activity_family(family_id: str) -> Optional[ActivityFamily]:
 
 
 class LessonRuntime:
-    """Manages lesson sessions with server-authoritative evaluation."""
+    """Manages lesson sessions with server-authoritative evaluation.
+
+    All session state is persisted to PostgreSQL via LearningSessionRepository.
+    No in-memory session storage — sessions survive process restarts.
+    """
 
     def __init__(self) -> None:
-        self._sessions: Dict[str, LessonSession] = {}
+        self._session_factory = get_session_factory()
 
     # ── Session lifecycle ──────────────────────────────────────────
 
-    def start_session(
+    async def start_session(
         self,
         student_id: str,
         lesson_id: str,
         version: str = "1.0.0",
-    ) -> LessonSession:
+    ) -> dict:
         """Start a new lesson session. Idempotent — returns existing if in progress."""
-        # Check for existing incomplete session
-        for session in self._sessions.values():
-            if (
-                session.student_id == student_id
-                and session.lesson_id == lesson_id
-                and not session.completed
-            ):
-                return session
+        async with get_session_factory() as session:
+            repo = LearningSessionRepository(session)
 
-        # Validate lesson is servable (not quarantined)
-        if not is_servable(lesson_id):
-            raise ValueError(f"Lesson {lesson_id} is quarantined and cannot be served")
+            # Check for existing incomplete session
+            existing = await repo.get_by_user_and_lesson(
+                UUID(student_id), lesson_id
+            )
+            if existing:
+                return {
+                    "session_id": str(existing.id),
+                    "lesson_id": existing.lesson_id,
+                    "student_id": str(existing.user_id),
+                    "version": existing.content_version,
+                    "current_step_index": existing.current_step_index,
+                    "state": existing.state,
+                    "step_results": existing.step_results,
+                    "submissions": existing.submissions,
+                    "hints_used": existing.hints_used,
+                    "simulation_states": existing.simulation_states,
+                    "completed": existing.completed,
+                }
 
-        lesson = get_lesson_by_id(lesson_id)
-        if lesson is None:
-            lesson = EXAMPLE_BY_ID.get(lesson_id)
-        if lesson is None:
-            raise ValueError(f"Lesson {lesson_id} not found")
+            # Validate lesson is servable (not quarantined)
+            if not is_servable(lesson_id):
+                raise ValueError(f"Lesson {lesson_id} is quarantined and cannot be served")
 
-        session = LessonSession(
-            session_id=str(uuid.uuid4()),
-            student_id=student_id,
-            lesson_id=lesson_id,
-            version=version,
-        )
-        self._sessions[session.session_id] = session
-        return session
+            lesson = get_lesson_by_id(lesson_id)
+            if lesson is None:
+                lesson = EXAMPLE_BY_ID.get(lesson_id)
+            if lesson is None:
+                raise ValueError(f"Lesson {lesson_id} not found")
 
-    def get_session(self, session_id: str) -> Optional[LessonSession]:
-        return self._sessions.get(session_id)
+            new_session = await repo.create({
+                "user_id": UUID(student_id),
+                "lesson_id": lesson_id,
+                "content_version": version,
+                "current_step_index": 0,
+                "state": LessonState.PRESENTING.value,
+                "step_results": {},
+                "submissions": [],
+                "hints_used": {},
+                "simulation_states": {},
+                "max_retries_per_step": 3,
+                "completed": False,
+            })
 
-    def get_session_for_student_lesson(
-        self,
-        student_id: str,
-        lesson_id: str,
-    ) -> Optional[LessonSession]:
-        for session in self._sessions.values():
-            if (
-                session.student_id == student_id
-                and session.lesson_id == lesson_id
-                and not session.completed
-            ):
-                return session
-        return None
+            return {
+                "session_id": str(new_session.id),
+                "lesson_id": new_session.lesson_id,
+                "student_id": str(new_session.user_id),
+                "version": new_session.content_version,
+                "current_step_index": new_session.current_step_index,
+                "state": new_session.state,
+                "step_results": new_session.step_results,
+                "submissions": new_session.submissions,
+                "hints_used": new_session.hints_used,
+                "simulation_states": new_session.simulation_states,
+                "completed": new_session.completed,
+            }
+
+    async def get_session(self, session_id: str) -> Optional[dict]:
+        async with get_session_factory() as session:
+            repo = LearningSessionRepository(session)
+            db_session = await repo.get_by_id(UUID(session_id))
+            if db_session is None:
+                return None
+            return {
+                "session_id": str(db_session.id),
+                "lesson_id": db_session.lesson_id,
+                "student_id": str(db_session.user_id),
+                "version": db_session.content_version,
+                "current_step_index": db_session.current_step_index,
+                "state": db_session.state,
+                "step_results": db_session.step_results,
+                "submissions": db_session.submissions,
+                "hints_used": db_session.hints_used,
+                "simulation_states": db_session.simulation_states,
+                "completed": db_session.completed,
+            }
 
     # ── Step access ──────────────────────────────────────────────
 
-    def get_current_step(
+    async def get_current_step(
         self,
         session_id: str,
-    ) -> Tuple[Optional[LessonSession], Optional[Any], Optional[str]]:
-        """Return (session, step, error). Step is the current lesson step."""
-        session = self._sessions.get(session_id)
-        if session is None:
-            return None, None, "session_not_found"
+    ) -> Tuple[Optional[dict], Optional[Any], Optional[str]]:
+        """Return (session_dict, step, error)."""
+        async with get_session_factory() as session:
+            repo = LearningSessionRepository(session)
+            db_session = await repo.get_by_id(UUID(session_id))
+            if db_session is None:
+                return None, None, "session_not_found"
 
-        lesson = get_lesson_by_id(session.lesson_id)
-        if lesson is None:
-            lesson = EXAMPLE_BY_ID.get(session.lesson_id)
-        if lesson is None:
-            return session, None, "lesson_not_found"
+            lesson = get_lesson_by_id(db_session.lesson_id)
+            if lesson is None:
+                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+            if lesson is None:
+                return {
+                    "session_id": str(db_session.id),
+                    "lesson_id": db_session.lesson_id,
+                    "student_id": str(db_session.user_id),
+                    "version": db_session.content_version,
+                    "current_step_index": db_session.current_step_index,
+                    "state": db_session.state,
+                    "step_results": db_session.step_results,
+                    "submissions": db_session.submissions,
+                    "hints_used": db_session.hints_used,
+                    "simulation_states": db_session.simulation_states,
+                    "completed": db_session.completed,
+                }, None, "lesson_not_found"
 
-        steps = lesson.steps
-        if session.current_step_index >= len(steps):
-            return session, None, "no_more_steps"
+            steps = lesson.steps
+            if db_session.current_step_index >= len(steps):
+                return {
+                    "session_id": str(db_session.id),
+                    "lesson_id": db_session.lesson_id,
+                    "student_id": str(db_session.user_id),
+                    "version": db_session.content_version,
+                    "current_step_index": db_session.current_step_index,
+                    "state": db_session.state,
+                    "step_results": db_session.step_results,
+                    "submissions": db_session.submissions,
+                    "hints_used": db_session.hints_used,
+                    "simulation_states": db_session.simulation_states,
+                    "completed": db_session.completed,
+                }, None, "no_more_steps"
 
-        step = steps[session.current_step_index]
-        return session, step, None
+            step = steps[db_session.current_step_index]
+            return {
+                "session_id": str(db_session.id),
+                "lesson_id": db_session.lesson_id,
+                "student_id": str(db_session.user_id),
+                "version": db_session.content_version,
+                "current_step_index": db_session.current_step_index,
+                "state": db_session.state,
+                "step_results": db_session.step_results,
+                "submissions": db_session.submissions,
+                "hints_used": db_session.hints_used,
+                "simulation_states": db_session.simulation_states,
+                "completed": db_session.completed,
+            }, step, None
 
     # ── Interaction handling ─────────────────────────────────────
 
-    def submit_interaction(
+    async def submit_interaction(
         self,
         session_id: str,
         student_id: str,
@@ -308,122 +369,250 @@ class LessonRuntime:
     ) -> Tuple[Optional[InteractionResult], Optional[str]]:
         """Process a student interaction. Server-authoritative evaluation.
 
-        Enforces session ownership: the authenticated student_id must match
-        the session's owner for every read, action, hint, and view request.
+        All state is persisted to PostgreSQL. Enforces session ownership.
         """
-        session = self._sessions.get(session_id)
-        if session is None:
-            return None, "session_not_found"
+        async with get_session_factory() as session:
+            repo = LearningSessionRepository(session)
+            db_session = await repo.get_by_id(UUID(session_id))
+            if db_session is None:
+                return None, "session_not_found"
 
-        # Enforce session ownership
-        if session.student_id != student_id:
-            return None, "session_ownership_mismatch"
+            # Enforce session ownership
+            if str(db_session.user_id) != student_id:
+                return None, "session_ownership_mismatch"
 
-        if session.completed:
-            return None, "lesson_completed"
+            if db_session.completed:
+                return None, "lesson_completed"
 
-        # Content trust — validate lesson is servable before any interaction
-        if not is_servable(session.lesson_id):
-            return None, "lesson_quarantined"
+            # Content trust — validate lesson is servable before any interaction
+            if not is_servable(db_session.lesson_id):
+                return None, "lesson_quarantined"
 
-        lesson = get_lesson_by_id(session.lesson_id)
-        if lesson is None:
-            # EXAMPLE_BY_ID fallback must also respect content governance
-            lesson = EXAMPLE_BY_ID.get(session.lesson_id)
-            if lesson is None or not is_servable(lesson.id):
-                return None, "lesson_not_found"
+            lesson = get_lesson_by_id(db_session.lesson_id)
+            if lesson is None:
+                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+                if lesson is None or not is_servable(lesson.id):
+                    return None, "lesson_not_found"
 
-        steps = lesson.steps
-        if session.current_step_index >= len(steps):
-            return None, "no_more_steps"
+            steps = lesson.steps
+            if db_session.current_step_index >= len(steps):
+                return None, "no_more_steps"
 
-        step = steps[session.current_step_index]
-        step_id = f"{session.lesson_id}_step_{session.current_step_index}"
-        attempt_number = len(
-            [s for s in session.submissions if s.step_id == step_id]
-        ) + 1
+            step = steps[db_session.current_step_index]
+            step_id = f"{db_session.lesson_id}_step_{db_session.current_step_index}"
+            attempt_number = len(
+                [s for s in db_session.submissions if s.get("step_id") == step_id]
+            ) + 1
 
-        if attempt_number > session.max_retries_per_step:
-            return None, "max_retries_exceeded"
+            if attempt_number > db_session.max_retries_per_step:
+                return None, "max_retries_exceeded"
 
-        # Idempotency check — reject duplicate submission IDs
-        submission_id = action_payload.get("submission_id")
-        if submission_id:
-            for existing in session.submissions:
-                if existing.submission_id == submission_id:
-                    # Return previous result without re-recording
-                    return existing.result, None
+            # Idempotency check — reject duplicate submission IDs
+            submission_id = action_payload.get("submission_id")
+            if submission_id:
+                for existing in db_session.submissions:
+                    if existing.get("submission_id") == submission_id:
+                        # Return previous result without re-recording
+                        return existing.get("result"), None
 
-        # Evaluate using simulation engine if attached, else default evaluator
-        engine_id = getattr(step, "simulation_engine_id", None)
-        if engine_id:
-            result = self._evaluate_simulation_step(
-                step, action, action_payload, session, step_id, engine_id
+            # Evaluate using simulation engine if attached, else default evaluator
+            engine_id = getattr(step, "simulation_engine_id", None)
+            if engine_id:
+                result = self._evaluate_simulation_step(
+                    step, action, action_payload, db_session, step_id, engine_id
+                )
+            else:
+                result = self._evaluate_default_step(step, action, action_payload)
+
+            # Deliver misconception-specific feedback when authored and result is incorrect
+            if not result.correct and result.misconception_id:
+                step_feedback = getattr(step, "misconception_feedback", {}) or {}
+                authored = step_feedback.get(result.misconception_id)
+                if authored:
+                    result.feedback = authored
+
+            # Record submission (single authoritative path — idempotent)
+            submission = SubmissionRecord(
+                submission_id=submission_id or str(uuid.uuid4()),
+                step_id=step_id,
+                student_id=student_id,
+                lesson_id=db_session.lesson_id,
+                attempt_number=attempt_number,
+                payload=action_payload,
+                result=result,
             )
-        else:
-            result = self._evaluate_default_step(step, action, action_payload)
 
-        # Deliver misconception-specific feedback when authored and result is incorrect
-        if not result.correct and result.misconception_id:
-            step_feedback = getattr(step, "misconception_feedback", {}) or {}
-            authored = step_feedback.get(result.misconception_id)
-            if authored:
-                result.feedback = authored
+            # Persist submission to DB session state
+            submissions = list(db_session.submissions or [])
+            submissions.append(submission.model_dump())
 
-        # Record submission (single authoritative path — idempotent)
-        submission = SubmissionRecord(
-            submission_id=submission_id or str(uuid.uuid4()),
-            step_id=step_id,
-            student_id=session.student_id,
-            lesson_id=session.lesson_id,
-            attempt_number=attempt_number,
-            payload=action_payload,
-            result=result,
-        )
-        session.submissions.append(submission)
-        session.step_results[step_id] = result
-        session.updated_at = datetime.now(timezone.utc).isoformat()
-
-        # Persist scored evidence to PostgreSQL when available.
-        # Teaching interactions (correct=None) do not generate mastery evidence.
-        if _POSTGRES_AVAILABLE and result.correct is not None:
-            try:
-                from app.database import SessionLocal
-                db = SessionLocal()
+            # Persist scored evidence to PostgreSQL when result is scored
+            if result.correct is not None:
                 try:
-                    service = PostgresLearningService(db)
-                    service.record_activity(
+                    skill_id_val = getattr(step, "canonical_skill_id", None) or (
+                        getattr(step, "canonical_skill_ids", [None])[0]
+                        if getattr(step, "canonical_skill_ids", None)
+                        else None
+                    )
+                    skill_id_uuid = None
+                    if skill_id_val:
+                        try:
+                            skill_id_uuid = UUID(skill_id_val)
+                        except (ValueError, AttributeError):
+                            skill_id_uuid = None
+                    await self._persist_scored_evidence(
+                        session=session,
+                        user_id=db_session.user_id,
+                        skill_id=skill_id_uuid,
                         question_id=step_id,
-                        idempotency_key=submission.submission_id,
-                        submitted_answer=str(action_payload),
+                        submission_id=submission.submission_id,
+                        action_payload=action_payload,
                         content_version="1.0",
                         grading_version="1.0",
                         language=getattr(step, "language", "python"),
                         passed=bool(result.correct),
-                        hints_used=session.hints_used.get(step_id, 0),
+                        hints_used=db_session.hints_used.get(step_id, 0),
+                        attempt_number=attempt_number,
+                        score=result.score,
                     )
-                    db.commit()
-                finally:
-                    db.close()
-            except Exception:  # pragma: no cover - PostgreSQL may be unavailable
-                pass  # In-memory submission is still recorded
+                except Exception:  # pragma: no cover - PostgreSQL may be unavailable
+                    pass  # In-memory submission is still recorded
 
-        # Transition state
-        session.state = result.next_state
-        if result.next_state == LessonState.TRANSITIONING:
-            session.current_step_index += 1
-            session.state = LessonState.PRESENTING
+            # Update session state
+            db_session.submissions = submissions
+            db_session.step_results[step_id] = result.model_dump()
+            db_session.hints_used = db_session.hints_used or {}
+            db_session.simulation_states = db_session.simulation_states or {}
 
-        # Check completion using the actual lesson definition
-        if session.current_step_index >= len(steps):
-            session.completed = True
-            session.completed_at = datetime.now(timezone.utc).isoformat()
-            session.state = LessonState.COMPLETED
+            await repo.update(str(db_session.id), {
+                "submissions": submissions,
+                "step_results": db_session.step_results,
+                "hints_used": db_session.hints_used,
+                "simulation_states": db_session.simulation_states,
+                "updated_at": datetime.now(timezone.utc),
+            })
 
-        # Strip private_data before returning to client — never leak server-side data
-        result.private_data = {}
+            # Transition state
+            new_state = result.next_state
+            if new_state == LessonState.TRANSITIONING:
+                db_session.current_step_index += 1
+                new_state = LessonState.PRESENTING
 
-        return result, None
+            # Check completion using the actual lesson definition
+            if db_session.current_step_index >= len(steps):
+                db_session.completed = True
+                new_state = LessonState.COMPLETED
+
+            await repo.update(str(db_session.id), {
+                "current_step_index": db_session.current_step_index,
+                "state": new_state.value,
+                "completed": db_session.completed,
+                "updated_at": datetime.now(timezone.utc),
+            })
+
+            # Strip private_data before returning to client — never leak server-side data
+            result.private_data = {}
+
+            return result, None
+
+    # ── Persistence ──────────────────────────────────────────────────────
+
+    async def _persist_scored_evidence(
+        self,
+        session: AsyncSession,
+        user_id: UUID,
+        skill_id: Optional[UUID],
+        question_id: str,
+        submission_id: str,
+        action_payload: Dict[str, Any],
+        content_version: str,
+        grading_version: str,
+        language: str,
+        passed: bool,
+        hints_used: int,
+        attempt_number: int,
+        score: float,
+    ) -> None:
+        """Persist scored activity evidence through PostgresLearningService."""
+        from app.services.postgres_learning import PostgresLearningService
+
+        service = PostgresLearningService(session)
+        await service.record_activity(
+            session=session,
+            user_id=user_id,
+            activity_type="practice",
+            score=score,
+            activity_data={
+                "idempotency_key": submission_id,
+                "skill_id": str(skill_id) if skill_id else None,
+                "question_id": question_id,
+                "content_version": content_version,
+                "grading_version": grading_version,
+                "language": language,
+                "submitted_answer": str(action_payload),
+                "passed": passed,
+                "hints_used": hints_used,
+                "attempt_number": attempt_number,
+                "time_spent_seconds": 0,
+                "diagnosis_codes": [],
+            },
+            award_reward=True,
+            encounter_id=None,
+            assessment_session_id=None,
+        )
+
+    async def get_simulation_public_view(
+        self,
+        session_id: str,
+        student_id: str,
+        step_id: str,
+    ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+        """Return the public view of simulation state for a step.
+
+        Used by the frontend to render the current visualization state.
+        Never returns private data. Enforces session ownership.
+        """
+        async with get_session_factory() as session:
+            repo = LearningSessionRepository(session)
+            db_session = await repo.get_by_id(UUID(session_id))
+            if db_session is None:
+                return None, "session_not_found"
+
+            # Enforce session ownership
+            if str(db_session.user_id) != student_id:
+                return None, "session_ownership_mismatch"
+
+            state = db_session.simulation_states.get(step_id)
+            if state is None:
+                return None, "no_simulation_state"
+
+            lesson = get_lesson_by_id(db_session.lesson_id)
+            if lesson is None:
+                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+            if lesson is None:
+                return None, "lesson_not_found"
+
+            steps = lesson.steps
+            try:
+                step_index = int(step_id.rsplit("_", 1)[-1])
+            except (ValueError, IndexError):
+                return None, "invalid_step_id"
+
+            if step_index >= len(steps):
+                return None, "step_not_found"
+
+            step = steps[step_index]
+            engine_id = getattr(step, "simulation_engine_id", None)
+            if engine_id is None:
+                return None, "no_simulation_engine"
+
+            engine = get_simulation_engine(engine_id)
+            if engine is None:
+                return None, "engine_not_available"
+
+            return engine.public_view(state), None
+
+    # ── Evaluation ───────────────────────────────────────────────
 
     def _evaluate_default_step(
         self,
@@ -431,15 +620,7 @@ class LessonRuntime:
         action: str,
         action_payload: Dict[str, Any],
     ) -> InteractionResult:
-        """Default evaluation for steps without a simulation engine.
-
-        Separates instructional intents into the appropriate evaluator:
-        - predict_output, fill_blank, debug_choice → choice evaluator
-        - code_lab → code evaluator
-        - sql_lab → SQL evaluator
-        - order_steps → ordering evaluator
-        - explain, interactive, practice → teaching interaction (no mastery)
-        """
+        """Default evaluation for steps without a simulation engine."""
         step_type = getattr(step, "step_type", "explain")
 
         if step_type in ("predict_output", "fill_blank", "debug_choice"):
@@ -458,47 +639,55 @@ class LessonRuntime:
             next_state=LessonState.TRANSITIONING,
         )
 
-    def get_hint(
+    async def get_hint(
         self,
         session_id: str,
         step_id: str,
     ) -> Tuple[Optional[str], Optional[str]]:
         """Get progressive hint for a step. Returns (hint, error)."""
-        session = self._sessions.get(session_id)
-        if session is None:
-            return None, "session_not_found"
+        async with get_session_factory() as session:
+            repo = LearningSessionRepository(session)
+            db_session = await repo.get_by_id(UUID(session_id))
+            if db_session is None:
+                return None, "session_not_found"
 
-        lesson = get_lesson_by_id(session.lesson_id)
-        if lesson is None:
-            lesson = EXAMPLE_BY_ID.get(session.lesson_id)
-        if lesson is None:
-            return None, "lesson_not_found"
+            lesson = get_lesson_by_id(db_session.lesson_id)
+            if lesson is None:
+                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+            if lesson is None:
+                return None, "lesson_not_found"
 
-        # Parse step index from step_id (format: lesson_id_step_index)
-        try:
-            step_index = int(step_id.rsplit("_", 1)[-1])
-        except (ValueError, IndexError):
-            return None, "invalid_step_id"
+            # Parse step index from step_id (format: lesson_id_step_index)
+            try:
+                step_index = int(step_id.rsplit("_", 1)[-1])
+            except (ValueError, IndexError):
+                return None, "invalid_step_id"
 
-        if step_index >= len(lesson.steps):
-            return None, "step_not_found"
+            if step_index >= len(lesson.steps):
+                return None, "step_not_found"
 
-        step = lesson.steps[step_index]
+            step = lesson.steps[step_index]
 
-        # LessonStep has singular 'hint' for manipulate steps; use empty list otherwise
-        hints = getattr(step, "hints", None) or (
-            [step.hint] if getattr(step, "hint", None) else []
-        )
-        current_hints_used = session.hints_used.get(step_id, 0)
+            # LessonStep has singular 'hint' for manipulate steps; use empty list otherwise
+            hints = getattr(step, "hints", None) or (
+                [step.hint] if getattr(step, "hint", None) else []
+            )
+            current_hints_used = db_session.hints_used.get(step_id, 0)
 
-        if current_hints_used >= len(hints):
-            return None, "no_more_hints"
+            if current_hints_used >= len(hints):
+                return None, "no_more_hints"
 
-        hint = hints[current_hints_used]
-        session.hints_used[step_id] = current_hints_used + 1
-        session.updated_at = datetime.now(timezone.utc).isoformat()
+            hint = hints[current_hints_used]
 
-        return hint, None
+            # Update hints_used
+            db_session.hints_used = db_session.hints_used or {}
+            db_session.hints_used[step_id] = current_hints_used + 1
+            await repo.update(str(db_session.id), {
+                "hints_used": db_session.hints_used,
+                "updated_at": datetime.now(timezone.utc),
+            })
+
+            return hint, None
 
     # ── Evaluation ───────────────────────────────────────────────
 
@@ -507,16 +696,11 @@ class LessonRuntime:
         step: Any,
         action: str,
         action_payload: Dict[str, Any],
-        session: LessonSession,
+        db_session: Any,
         step_id: str,
         engine_id: str,
     ) -> InteractionResult:
-        """Evaluate a step that uses a deterministic simulation engine.
-
-        Separates exploration (state transition) from submission (graded).
-        Seeds are generated server-side — client-supplied seeds are ignored
-        for scored activities.
-        """
+        """Evaluate a step that uses a deterministic simulation engine."""
         engine = get_simulation_engine(engine_id)
         if engine is None:
             return InteractionResult(
@@ -528,14 +712,14 @@ class LessonRuntime:
             )
 
         # Initialize simulation state if this is the first interaction with this step.
-        # Seed is generated server-side; client-supplied seeds are rejected.
-        if step_id not in session.simulation_states:
+        # Seed is generated server-side; client-supplied seeds are ignored.
+        simulation_states = db_session.simulation_states or {}
+        if step_id not in simulation_states:
             parameters = getattr(step, "simulation_parameters", {}) or {}
             seed = uuid.uuid4().int & 0xFFFFFFFF
-            session.simulation_states[step_id] = engine.initialize(parameters, seed)
-            session.updated_at = datetime.now(timezone.utc).isoformat()
+            simulation_states[step_id] = engine.initialize(parameters, seed)
 
-        state = session.simulation_states[step_id]
+        state = simulation_states[step_id]
 
         # ── Determine if this is a submission (scored) or exploration (teaching) ──
         submission_actions = {"predict_variable", "submit_answer", "submit_array",
@@ -571,8 +755,7 @@ class LessonRuntime:
                 )
 
             new_state = engine.transition(state, action, action_payload)
-            session.simulation_states[step_id] = new_state
-            session.updated_at = datetime.now(timezone.utc).isoformat()
+            simulation_states[step_id] = new_state
 
             # Return public view — no private data leaks to client
             public_view = engine.public_view(new_state)
@@ -629,52 +812,11 @@ class LessonRuntime:
 
         return private_context
 
-    def get_simulation_public_view(
+    def _evaluate_choice_step(
         self,
-        session_id: str,
-        student_id: str,
-        step_id: str,
-    ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-        """Return the public view of simulation state for a step.
-
-        Used by the frontend to render the current visualization state.
-        Never returns private data. Enforces session ownership.
-        """
-        session = self._sessions.get(session_id)
-        if session is None:
-            return None, "session_not_found"
-
-        # Enforce session ownership
-        if session.student_id != student_id:
-            return None, "session_ownership_mismatch"
-
-        state = session.simulation_states.get(step_id)
-        if state is None:
-            return None, "no_simulation_state"
-
-        lesson = get_lesson_by_id(session.lesson_id)
-        if lesson is None:
-            lesson = EXAMPLE_BY_ID.get(session.lesson_id)
-        if lesson is None:
-            return None, "lesson_not_found"
-
-        steps = lesson.steps
-        step_index = int(step_id.rsplit("_", 1)[-1]) if "_" in step_id else 0
-        if step_index >= len(steps):
-            return None, "step_not_found"
-
-        step = steps[step_index]
-        engine_id = getattr(step, "simulation_engine_id", None)
-        if engine_id is None:
-            return None, "no_simulation_engine"
-
-        engine = get_simulation_engine(engine_id)
-        if engine is None:
-            return None, "engine_not_available"
-
-        return engine.public_view(state), None
-
-    def _evaluate_choice_step(self, step: Any, payload: Dict[str, Any]) -> InteractionResult:
+        step: Any,
+        payload: Dict[str, Any],
+    ) -> InteractionResult:
         selected = payload.get("selected_index")
         correct_index = getattr(step, "correct_index", None)
         options = getattr(step, "options", [])

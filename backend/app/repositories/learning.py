@@ -919,3 +919,67 @@ class AcademyLearningPlanRepository(RepositoryBase):
         plan_doc.updated_at = datetime.now(timezone.utc)
         await self.flush()
         return plan_doc
+
+# ═════════════════════════════════════════════════════════════════════════════════
+# LEARNING SESSION REPOSITORY
+# ═════════════════════════════════════════════════════════════════════════════════
+
+
+class LearningSessionRepository(RepositoryBase):
+    """Repository for durable learning sessions — replaces in-memory dict."""
+
+    async def get_by_id(self, session_id: UUID) -> Optional[LearningSession]:
+        result = await self.session.execute(
+            select(LearningSession).where(LearningSession.id == session_id)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_by_user_and_lesson(
+        self, user_id: UUID, lesson_id: str
+    ) -> Optional[LearningSession]:
+        """Get active (not completed) session for user+lesson."""
+        result = await self.session.execute(
+            select(LearningSession).where(
+                LearningSession.user_id == user_id,
+                LearningSession.lesson_id == lesson_id,
+                LearningSession.completed == False,
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def get_by_user(self, user_id: UUID, limit: int = 50) -> List[LearningSession]:
+        result = await self.session.execute(
+            select(LearningSession)
+            .where(LearningSession.user_id == user_id)
+            .order_by(desc(LearningSession.updated_at))
+            .limit(limit)
+        )
+        return result.scalars().all()
+
+    async def create(self, session_data: dict) -> LearningSession:
+        session = LearningSession(**session_data)
+        self.session.add(session)
+        await self.flush()
+        return session
+
+    async def update(
+        self,
+        session_id: UUID,
+        updates: dict,
+    ) -> Optional[LearningSession]:
+        result = await self.session.execute(
+            update(LearningSession)
+            .where(LearningSession.id == session_id)
+            .values(**updates)
+            .returning(LearningSession)
+        )
+        return result.scalar_one_or_none()
+
+    async def complete(self, session_id: UUID) -> Optional[LearningSession]:
+        return await self.update(
+            session_id,
+            {
+                "completed": True,
+                "completed_at": datetime.now(timezone.utc),
+            },
+        )
