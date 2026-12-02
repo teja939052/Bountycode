@@ -91,7 +91,7 @@ export default function PracticeHub() {
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
-  const [recommended, setRecommended] = useState<any[]>([]);
+  const recommended: any[] = [];
 
   useEffect(() => {
     let cancelled = false;
@@ -99,7 +99,7 @@ export default function PracticeHub() {
       setLoading(true);
       try {
         const data = await api.questions.browse({
-          subject,
+          topic: subject,
           difficulty: difficulty !== "all" ? difficulty : undefined,
           search: searchQuery || undefined,
           page,
@@ -107,7 +107,7 @@ export default function PracticeHub() {
         });
         if (!cancelled) {
           setQuestions((prev) => (page === 1 ? data.questions || [] : [...prev, ...(data.questions || [])]));
-          setHasMore(Boolean(data.hasMore));
+          setHasMore(page < data.pages);
         }
       } catch (err) {
         console.error(err);
@@ -118,20 +118,6 @@ export default function PracticeHub() {
     load();
     return () => { cancelled = true; };
   }, [subject, difficulty, searchQuery, page]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const loadRecommended = async () => {
-      try {
-        const data = await api.questions.recommended();
-        if (!cancelled) setRecommended(data.questions || []);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    loadRecommended();
-    return () => { cancelled = true; };
-  }, []);
 
   const loadMore = useCallback(() => {
     if (!loading && hasMore) setPage((p) => p + 1);

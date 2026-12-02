@@ -1,11 +1,7 @@
 import { useState, useCallback, useMemo } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
-import {
-  StackFrame,
-  MemoryCell,
-  OperationCounter,
-} from "@/components/visual-primitives";
+import { Play, RefreshCw } from "lucide-react";
 
 export interface RecursionLabProps {
   skillId?: string;
@@ -16,6 +12,23 @@ export interface RecursionLabProps {
   className?: string;
 }
 
+const factorialTrace = (n: number) => {
+  const frames: Array<{ n: number; phase: "call" | "return"; result: number | null; depth: number }> = [];
+  const recurse = (k: number, depth: number) => {
+    frames.push({ n: k, phase: "call", result: null, depth });
+    if (k <= 1) {
+      frames.push({ n: k, phase: "return", result: 1, depth });
+      return 1;
+    }
+    const sub = recurse(k - 1, depth + 1);
+    const result = k * sub;
+    frames.push({ n: k, phase: "return", result, depth });
+    return result;
+  };
+  recurse(n, 0);
+  return frames;
+};
+
 const RecursionLab = ({
   skillId,
   sessionId,
@@ -24,610 +37,113 @@ const RecursionLab = ({
   onAction,
   className,
 }: RecursionLabProps) => {
-  const functionType = (parameters?.function_type as string) || "factorial"; // factorial, fibonacci, sum_array, binary_search, subsets, permutations, towers_of_hanoi
-  const inputValue = Number(parameters?.input_value) || 5;
-  const maxDepth = Number(parameters?.max_depth) || 10;
-
-  const [callStack, setCallStack] = useState<Array<{
-    id: string;
-    functionName: string;
-    params: Record<string, any>;
-    localVars: Record<string, any>;
-    returnValue: any;
-    status: "active" | "returning" | "completed";
-    depth: number;
-  }>>([]);
+  const [n, setN] = useState<number>(
+    parameters?.n != null ? Number(parameters.n) : 5
+  );
+  const frames = useMemo(() => factorialTrace(n), [n]);
   const [stepIndex, setStepIndex] = useState(0);
-  const [frames, setFrames] = useState<Array<{
-    callStack: Array<{
-      id: string;
-      functionName: string;
-      params: Record<string, any>;
-      localVars: Record<string, any>;
-      returnValue: any;
-      status: "active" | "returning" | "completed";
-      depth: number;
-    }>;
-    action: string;
-    description: string;
-    currentDepth: number;
-  }>>([]);
-  const [result, setResult] = useState<any>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [completed, setCompleted] = useState(false);
 
-  const isScored = parameters?.scored === true;
-  const sessionError = isScored && (!sessionId || !sessionStudentId)
-    ? "This scored activity requires an authorized server session. Please refresh the lesson."
-    : null;
-
-  const buildFrames = useCallback((fn: string, input: number) => {
-    const newFrames: Array<{
-      callStack: Array<{
-        id: string;
-        functionName: string;
-        params: Record<string, any>;
-        localVars: Record<string, any>;
-        returnValue: any;
-        status: "active" | "returning" | "completed";
-        depth: number;
-      }>;
-      action: string;
-      description: string;
-      currentDepth: number;
-    }> = [];
-
-    const stack: Array<{
-      id: string;
-      functionName: string;
-      params: Record<string, any>;
-      localVars: Record<string, any>;
-      returnValue: any;
-      status: "active" | "returning" | "completed";
-      depth: number;
-      returnAddress: number;
-    }> = [];
-
-    if (fn === "factorial") {
-      let frameId = 0;
-      const pushFrame = (n: number, depth: number) => {
-        const id = `frame_${frameId++}`;
-        stack.push({
-          id,
-          functionName: "factorial",
-          params: { n },
-          localVars: {},
-          returnValue: undefined,
-          status: "active",
-          depth,
-          returnAddress: stack.length,
-        });
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "call",
-          description: `factorial(${n}) called`,
-          currentDepth: depth,
-        });
-      };
-
-      const popFrame = (returnValue: any, depth: number) => {
-        const frame = stack[stack.length - 1];
-        if (frame) {
-          frame.status = "returning";
-          frame.returnValue = returnValue;
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "return",
-            description: `factorial(${frame.params.n}) returns ${returnValue}`,
-            currentDepth: depth,
-          });
-          frame.status = "completed";
-          stack.pop();
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "pop",
-            description: `Frame for factorial(${frame.params.n}) popped`,
-            currentDepth: depth - 1,
-          });
-        }
-      };
-
-      pushFrame(input, 0);
-
-      // Simulate recursion
-      const simulate = (n: number, depth: number): number => {
-        if (depth > maxDepth) {
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "error",
-            description: `Maximum recursion depth (${maxDepth}) exceeded`,
-            currentDepth: depth,
-          });
-          return 0;
-        }
-
-        if (n <= 1) {
-          popFrame(1, depth);
-          return 1;
-        }
-
-        // Before recursive call
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "before_call",
-          description: `factorial(${n}) calling factorial(${n - 1})`,
-          currentDepth: depth,
-        });
-
-        pushFrame(n - 1, depth + 1);
-        const recursiveResult = simulate(n - 1, depth + 1);
-
-        // After recursive call returns
-        const result = n * recursiveResult;
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "compute",
-          description: `factorial(${n}) = ${n} × ${recursiveResult} = ${result}`,
-          currentDepth: depth,
-        });
-
-        popFrame(result, depth);
-        return result;
-      };
-
-      const finalResult = simulate(input, 0);
-      newFrames.push({
-        callStack: [],
-        action: "complete",
-        description: `factorial(${input}) = ${finalResult}`,
-        currentDepth: 0,
-      });
-      setResult(finalResult);
-    }
-
-    if (fn === "fibonacci") {
-      let frameId = 0;
-      const pushFrame = (n: number, depth: number) => {
-        const id = `frame_${frameId++}`;
-        stack.push({
-          id,
-          functionName: "fibonacci",
-          params: { n },
-          localVars: {},
-          returnValue: undefined,
-          status: "active",
-          depth,
-          returnAddress: stack.length,
-        });
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "call",
-          description: `fibonacci(${n}) called`,
-          currentDepth: depth,
-        });
-      };
-
-      const popFrame = (returnValue: any, depth: number) => {
-        const frame = stack[stack.length - 1];
-        if (frame) {
-          frame.status = "returning";
-          frame.returnValue = returnValue;
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "return",
-            description: `fibonacci(${frame.params.n}) returns ${returnValue}`,
-            currentDepth: depth,
-          });
-          frame.status = "completed";
-          stack.pop();
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "pop",
-            description: `Frame for fibonacci(${frame.params.n}) popped`,
-            currentDepth: depth - 1,
-          });
-        }
-      };
-
-      const simulate = (n: number, depth: number): number => {
-        if (depth > maxDepth) {
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "error",
-            description: `Maximum recursion depth (${maxDepth}) exceeded`,
-            currentDepth: depth,
-          });
-          return 0;
-        }
-
-        if (n <= 1) {
-          popFrame(n, depth);
-          return n;
-        }
-
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "before_call",
-          description: `fibonacci(${n}) calling fibonacci(${n - 1}) and fibonacci(${n - 2})`,
-          currentDepth: depth,
-        });
-
-        pushFrame(n - 1, depth + 1);
-        const result1 = simulate(n - 1, depth + 1);
-
-        pushFrame(n - 2, depth + 1);
-        const result2 = simulate(n - 2, depth + 1);
-
-        const result = result1 + result2;
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "compute",
-          description: `fibonacci(${n}) = ${result1} + ${result2} = ${result}`,
-          currentDepth: depth,
-        });
-
-        popFrame(result, depth);
-        return result;
-      };
-
-      pushFrame(input, 0);
-      const finalResult = simulate(input, 0);
-      newFrames.push({
-        callStack: [],
-        action: "complete",
-        description: `fibonacci(${input}) = ${finalResult}`,
-        currentDepth: 0,
-      });
-      setResult(finalResult);
-    }
-
-    if (fn === "sum_array") {
-      const array = Array.from({ length: input }, (_, i) => i + 1);
-      let frameId = 0;
-
-      const pushFrame = (index: number, depth: number) => {
-        const id = `frame_${frameId++}`;
-        stack.push({
-          id,
-          functionName: "sum_array",
-          params: { index, array: array.slice(0, index + 1) },
-          localVars: { partialSum: 0 },
-          returnValue: undefined,
-          status: "active",
-          depth,
-          returnAddress: stack.length,
-        });
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "call",
-          description: `sum_array called with index ${index} (element ${array[index]})`,
-          currentDepth: depth,
-        });
-      };
-
-      const popFrame = (returnValue: any, depth: number) => {
-        const frame = stack[stack.length - 1];
-        if (frame) {
-          frame.status = "returning";
-          frame.returnValue = returnValue;
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "return",
-            description: `sum_array(index=${frame.params.index}) returns ${returnValue}`,
-            currentDepth: depth,
-          });
-          frame.status = "completed";
-          stack.pop();
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "pop",
-            description: `Frame for sum_array(index=${frame.params.index}) popped`,
-            currentDepth: depth - 1,
-          });
-        }
-      };
-
-      const simulate = (index: number, depth: number): number => {
-        if (depth > maxDepth) return 0;
-        if (index < 0) {
-          popFrame(0, depth);
-          return 0;
-        }
-
-        pushFrame(index, depth);
-        const current = simulate(index - 1, depth + 1);
-        const result = array[index] + current;
-
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "compute",
-          description: `sum_array(${index}) = ${array[index]} + ${current} = ${result}`,
-          currentDepth: depth,
-        });
-
-        popFrame(result, depth);
-        return result;
-      };
-
-      pushFrame(input - 1, 0);
-      const finalResult = simulate(input - 1, 0);
-      newFrames.push({
-        callStack: [],
-        action: "complete",
-        description: `sum of [${array.join(", ")}] = ${finalResult}`,
-        currentDepth: 0,
-      });
-      setResult(finalResult);
-    }
-
-    if (fn === "towers_of_hanoi") {
-      const n = Math.min(input, 4); // Limit for visualization
-      let frameId = 0;
-
-      const pushFrame = (n: number, from: string, to: string, aux: string, depth: number) => {
-        const id = `frame_${frameId++}`;
-        stack.push({
-          id,
-          functionName: "hanoi",
-          params: { n, from, to, aux },
-          localVars: {},
-          returnValue: undefined,
-          status: "active",
-          depth,
-          returnAddress: stack.length,
-        });
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "call",
-          description: `hanoi(${n}, ${from}, ${to}, ${aux})`,
-          currentDepth: depth,
-        });
-      };
-
-      const popFrame = (depth: number) => {
-        const frame = stack[stack.length - 1];
-        if (frame) {
-          frame.status = "returning";
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "return",
-            description: `hanoi(${frame.params.n}, ${frame.params.from}, ${frame.params.to}, ${frame.params.aux}) returns`,
-            currentDepth: depth,
-          });
-          frame.status = "completed";
-          stack.pop();
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "pop",
-            description: `Frame for hanoi(${frame.params.n}) popped`,
-            currentDepth: depth - 1,
-          });
-        }
-      };
-
-      const simulate = (n: number, from: string, to: string, aux: string, depth: number) => {
-        if (depth > maxDepth || n === 0) return;
-        if (n === 1) {
-          pushFrame(1, from, to, aux, depth);
-          newFrames.push({
-            callStack: stack.map(s => ({ ...s })),
-            action: "move",
-            description: `Move disk 1 from ${from} to ${to}`,
-            currentDepth: depth,
-          });
-          popFrame(depth);
-          return;
-        }
-
-        pushFrame(n, from, to, aux, depth);
-
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "before_call",
-          description: `hanoi(${n}, ${from}, ${to}, ${aux}) — move ${n-1} from ${from} to ${aux}`,
-          currentDepth: depth,
-        });
-
-        simulate(n - 1, from, aux, to, depth + 1);
-
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "move",
-          description: `Move disk ${n} from ${from} to ${to}`,
-          currentDepth: depth,
-        });
-
-        newFrames.push({
-          callStack: stack.map(s => ({ ...s })),
-          action: "before_call",
-          description: `hanoi(${n}, ${from}, ${to}, ${aux}) — move ${n-1} from ${aux} to ${to}`,
-          currentDepth: depth,
-        });
-
-        simulate(n - 1, aux, to, from, depth + 1);
-
-        popFrame(depth);
-      };
-
-      pushFrame(n, "A", "C", "B", 0);
-      simulate(n, "A", "C", "B", 0);
-      newFrames.push({
-        callStack: [],
-        action: "complete",
-        description: `Tower of Hanoi (${n} disks) solved in ${Math.pow(2, n) - 1} moves`,
-        currentDepth: 0,
-      });
-      setResult(Math.pow(2, n) - 1);
-    }
-
-    setFrames(newFrames);
-    setStepIndex(0);
-    setCompleted(false);
-    setCallStack([]);
-  }, [maxDepth]);
+  const current = frames[stepIndex];
+  const maxDepth = useMemo(() => Math.max(...frames.map(f => f.depth)), [frames]);
 
   const stepForward = useCallback(() => {
-    if (stepIndex >= frames.length - 1) return;
-    const nextFrame = frames[stepIndex + 1];
-    setStepIndex(i => i + 1);
-    setCallStack(nextFrame.callStack);
-    onAction?.("step_forward", { step: stepIndex + 1, action: nextFrame.action });
-  }, [stepIndex, frames, onAction]);
+    if (stepIndex < frames.length - 1) setStepIndex((i) => i + 1);
+  }, [frames, stepIndex]);
 
   const stepBackward = useCallback(() => {
-    if (stepIndex <= 0) return;
-    const prevFrame = frames[stepIndex - 1];
-    setStepIndex(i => i - 1);
-    setCallStack(prevFrame.callStack);
-    onAction?.("step_backward", { step: stepIndex - 1, action: prevFrame.action });
-  }, [stepIndex, frames, onAction]);
+    if (stepIndex > 0) setStepIndex((i) => i - 1);
+  }, [stepIndex]);
 
   const reset = useCallback(() => {
-    setCallStack([]);
-    setFrames([]);
     setStepIndex(0);
-    setResult(null);
-    setError(null);
-    setCompleted(false);
-    onAction?.("reset", {});
-  }, [onAction]);
-
-  const runOperation = useCallback((fn: string) => {
-    setError(null);
-    buildFrames(fn, inputValue);
-  }, [buildFrames, inputValue]);
-
-  const maxStackDepth = useMemo(() => {
-    if (callStack.length === 0) return 0;
-    return Math.max(...callStack.map(f => f.depth));
-  }, [callStack]);
+    onAction?.("reset", { n });
+  }, [n, onAction]);
 
   return (
-    <Card tone="coding" interactive className={["max-w-4xl mx-auto", className].filter(Boolean).join(" ")}>
+    <Card tone="coding" interactive className={["max-w-3xl mx-auto", className].filter(Boolean).join(" ")}>
       <div className="px-6 py-4 border-b border-border bg-surface-elevated">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-bold text-text-primary text-sm">Recursion Laboratory</h3>
             <p className="text-xs text-text-muted">
-              Call stack visualization, base cases, return values, memoization
+              Factorial recursion — watch the call stack grow and unwind
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <input
-              type="number"
-              min="0"
-              max={maxDepth}
-              value={inputValue}
-              onChange={(e) => {
-                const val = Number(e.target.value);
-                if (!Number.isNaN(val)) onAction?.("change_input", { input_value: val });
-              }}
-              className="w-20 px-2 py-1 rounded border border-border bg-white text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary"
-              disabled={sessionError !== null}
-            />
-            <select
-              className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded border border-border"
-              value={functionType}
-              onChange={(e) => {
-                onAction?.("change_function", { function_type: e.target.value });
-                runOperation(e.target.value);
-              }}
-              disabled={sessionError !== null}
-            >
-              <option value="factorial">Factorial</option>
-              <option value="fibonacci">Fibonacci</option>
-              <option value="sum_array">Sum Array</option>
-              <option value="towers_of_hanoi">Tower of Hanoi</option>
-            </select>
-          </div>
+          <span className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded">
+            O(n) time · O(n) stack
+          </span>
         </div>
       </div>
 
-      {sessionError && (
-        <div className="m-4 p-3 rounded-lg border border-rose-400/30 bg-rose-500/5 text-xs text-rose-600">
-          {sessionError}
-        </div>
-      )}
-
       <div className="p-6">
         <div className="flex flex-col lg:flex-row gap-6">
-          <div className="flex-1 min-w-0 space-y-4">
-            {/* Call Stack Visualization */}
-            <div>
-              <h4 className="font-bold text-text-primary text-sm mb-2">Call Stack</h4>
-              <div className="space-y-2 max-h-96 overflow-y-auto">
-                {callStack.length === 0 ? (
-                  <div className="text-text-muted text-center py-8">
-                    {completed ? "Execution complete" : "No active calls — click a function to start"}
-                  </div>
-                ) : (
-                  [...callStack].reverse().map((frame, idx) => (
-                    <StackFrame
-                      key={frame.id}
-                      functionName={frame.functionName}
-                      args={frame.params}
-                      locals={frame.localVars}
-                      active={frame.status === "active" && idx === 0}
-                      completed={frame.status === "completed"}
-                      returned={frame.returnValue !== undefined && frame.returnValue !== null ? frame.returnValue : undefined}
-                    />
-                  ))
-                )}
-              </div>
+          <div className="flex-1 min-w-0">
+            <div className="mb-4">
+              <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-2 block">
+                Input n
+              </label>
+              <input
+                type="number"
+                min="0"
+                max="10"
+                className="w-full px-3 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary font-mono"
+                value={n}
+                onChange={(e) => setN(Math.max(0, Math.min(10, Number(e.target.value) || 0)))}
+              />
             </div>
-
-            {frames.length > 0 && (
-              <div className="p-3 rounded-lg bg-blue-50 border border-blue-200">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-text-primary text-sm">Step {stepIndex + 1} / {frames.length}</span>
-                  <span className="text-xs font-mono text-blue-600">{frames[stepIndex]?.action}</span>
-                </div>
-                <p className="text-sm text-text-secondary mt-1">{frames[stepIndex]?.description}</p>
-                <div className="text-xs text-text-muted mt-1">
-                  Depth: {frames[stepIndex]?.currentDepth} / {maxStackDepth}
-                </div>
+            <div className="mb-4 p-4 rounded-lg border border-border bg-white space-y-2">
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={stepBackward} disabled={stepIndex <= 0}>
+                  Previous
+                </Button>
+                <Button variant="outline" size="sm" onClick={stepForward} disabled={stepIndex >= frames.length - 1 || frames.length === 0}>
+                  Next
+                </Button>
+                <Button variant="outline" size="sm" onClick={reset}>
+                  <RefreshCw size={12} />
+                </Button>
               </div>
-            )}
-
-            {result !== null && (
-              <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
-                <span className="font-bold text-emerald-800">Result: </span>
-                <span className="font-mono text-emerald-600">{result}</span>
-              </div>
-            )}
-
-            {error && (
-              <div className="rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
-                <span className="text-xs text-rose-600">{error}</span>
-              </div>
-            )}
-
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={stepBackward} disabled={stepIndex <= 0}>
-                Previous
-              </Button>
-              <Button variant="outline" size="sm" onClick={stepForward} disabled={stepIndex >= frames.length - 1}>
-                Next Step
-              </Button>
-              <Button variant="ghost" size="sm" onClick={reset}>
-                Reset
-              </Button>
             </div>
           </div>
 
           <div className="w-full lg:w-72 space-y-3">
-            <OperationCounter label="Frames" value={callStack.length} tone="neutral" />
-            <OperationCounter label="Max Depth" value={maxStackDepth} tone="warn" />
-            <OperationCounter label="Steps" value={frames.length} tone="success" />
-            <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
-              <div className="font-bold text-text-primary mb-2">Function Controls</div>
-              <div className="space-y-1">
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("factorial")} disabled={sessionError !== null}>Factorial</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("fibonacci")} disabled={sessionError !== null}>Fibonacci</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("sum_array")} disabled={sessionError !== null}>Sum Array</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("towers_of_hanoi")} disabled={sessionError !== null}>Tower of Hanoi</Button>
+            <div className="space-y-2">
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">n</span>
+                <span className="font-mono text-text-primary">{n}</span>
+              </div>
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">Max depth</span>
+                <span className="font-mono text-text-primary">{maxDepth}</span>
+              </div>
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">Step</span>
+                <span className="font-mono text-text-primary">{stepIndex + 1} / {frames.length}</span>
               </div>
             </div>
+            <div className="h-64 flex flex-col items-center gap-1 overflow-y-auto border border-border rounded-lg p-2 bg-white/5">
+              {frames.map((f, i) => (
+                <div key={i} className={`flex items-center gap-2 transition-all ${
+                  i === stepIndex ? "ring-2 ring-primary" : ""
+                }`}>
+                  <div className="w-8 text-[10px] text-text-muted text-right">{`depth ${f.depth}`}</div>
+                  <div className={`flex-1 h-6 rounded border flex items-center justify-center font-mono text-xs ${
+                    f.phase === "call"
+                      ? "bg-blue-50 border-blue-300 text-blue-700"
+                      : "bg-emerald-50 border-emerald-300 text-emerald-700"
+                  }`}>
+                    {f.phase === "call" ? `fact(${f.n})` : `fact(${f.n}) = ${f.result}`}
+                  </div>
+                </div>
+              ))}
+            </div>
+            {current && (
+              <div className="p-3 rounded-lg border border-border/10 bg-white">
+                <div className="text-[10px] font-bold text-text-primary mb-1">
+                  {current.phase === "call" ? `Calling fact(${current.n})` : `Returning ${current.result} from fact(${current.n})`}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

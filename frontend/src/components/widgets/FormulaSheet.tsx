@@ -60,7 +60,7 @@ export default function FormulaSheet({
             filtered.map((f) => (
               <div key={f.name} className="p-3 rounded border border-border/10 bg-white/5">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-bold text-xs text-text-primary">{f.name}</h4>
+                  <span className="font-bold text-xs text-text-primary">{f.name}</span>
                   <span className="text-[10px] text-text-muted">{f.category}</span>
                 </div>
                 <div className="font-mono text-xs text-emerald-600 bg-black/10 px-2 py-1 rounded inline-block">

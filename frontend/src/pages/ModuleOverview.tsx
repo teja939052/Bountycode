@@ -29,12 +29,16 @@ export default function ModuleOverview({ skillId }: ModuleOverviewProps) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    Promise.all([
-      api.lessonRuntime.getSkillLessons(skillId).catch(() => null),
-      api.lessonRuntime.getSkillInfo(skillId).catch(() => null),
-    ]).then(([lessonsData, infoData]) => {
-      setLessons(lessonsData?.lessons || lessonsData || []);
-      setModuleInfo(infoData);
+    api.lessons.list(skillId).then((data: any) => {
+      const lessons = Array.isArray(data) ? data : data?.lessons || [];
+      setLessons(lessons);
+      setModuleInfo({
+        name: skillId.replace(/_/g, " ").replace(/\b\w/g, l => l.toUpperCase()),
+        description: `Master ${skillId} through guided lessons and practice`,
+        current_total: lessons.length,
+        question_target: lessons.length,
+        coverage_percent: 0,
+      });
       setLoading(false);
     }).catch(() => setLoading(false));
   }, [skillId]);

@@ -61,8 +61,8 @@ export default function AlgorithmVisualizer({
                   <div
                     key={idx}
                     className={`w-8 flex flex-col items-center justify-end transition-all duration-300 ${isSwapping ? "bg-rose-500/30 border-rose-500" : isComparing ? "bg-amber-500/30 border-amber-500" : isActive ? "bg-emerald-500/30 border-emerald-500" : "bg-white/10 border-border"}`}
-                    style: { height: `${Math.max(20, (val / 100) * 160)}px` }
-                    className="border rounded-t border"
+                    style={{ height: `${Math.max(20, (val / 100) * 160)}px` }}
+                    className={`border rounded-t border ${isSwapping ? "border-rose-500" : isComparing ? "border-amber-500" : isActive ? "border-emerald-500" : "border-border"}`}
                   >
                     <span className="text-[10px] text-text-muted mt-1">{val}</span>
                   </div>

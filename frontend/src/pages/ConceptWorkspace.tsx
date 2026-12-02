@@ -222,12 +222,12 @@ export default function ConceptWorkspace({ lessonId }: ConceptWorkspaceProps) {
             {isLastStep ? (
               <div className="text-center py-4">
                 <Button variant="primary" className="w-full" onClick={() => navigate("/learn")}>
-                  <Trophy size={14} className="mr-2" /> Complete Lesson
+                  <Trophy size={14} /> Complete Lesson
                 </Button>
               </div>
             ) : (
               <Button variant="outline" className="w-full" onClick={() => setCurrentStepIndex(currentStepIndex + 1)}>
-                <ChevronRight size={14} className="mr-2" /> Next Step
+                <ChevronRight size={14} /> Next Step
               </Button>
             )}
           </Card>

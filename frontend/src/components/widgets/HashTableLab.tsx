@@ -1,10 +1,7 @@
 import { useState, useCallback, useMemo } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
-import {
-  MemoryCell,
-  OperationCounter,
-} from "@/components/visual-primitives";
+import { Play, RefreshCw, Plus, Trash2, Search } from "lucide-react";
 
 export interface HashTableLabProps {
   skillId?: string;
@@ -15,17 +12,18 @@ export interface HashTableLabProps {
   className?: string;
 }
 
-const DEFAULT_CAPACITY = 10;
-const DEFAULT_LOAD_FACTOR = 0.75;
+const DEFAULT_ENTRIES: Record<string, string> = {
+  "alice": "555-1234",
+  "bob": "555-5678",
+  "carol": "555-9012",
+};
 
-const hashFunction = (key: string | number, capacity: number): number => {
-  const str = String(key);
+const hashCode = (key: string, buckets: number) => {
   let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = ((hash << 5) - hash) + str.charCodeAt(i);
-    hash |= 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = (hash * 31 + key.charCodeAt(i)) % buckets;
   }
-  return Math.abs(hash) % capacity;
+  return hash;
 };
 
 const HashTableLab = ({
@@ -36,363 +34,198 @@ const HashTableLab = ({
   onAction,
   className,
 }: HashTableLabProps) => {
-  const capacity = Number(parameters?.capacity) || DEFAULT_CAPACITY;
-  const loadFactor = Number(parameters?.load_factor) || DEFAULT_LOAD_FACTOR;
-  const collisionStrategy = (parameters?.collision_strategy as string) || "chaining"; // chaining, linear_probing
-
-  const [buckets, setBuckets] = useState<Array<Array<{ key: string | number; value: any }>>>(() =>
-    Array.from({ length: capacity }, () => [])
+  const BUCKETS = 10;
+  const [entries, setEntries] = useState<Record<string, string>>(
+    parameters?.entries ? { ...(parameters.entries as Record<string, string>) } : { ...DEFAULT_ENTRIES }
   );
-  const [size, setSize] = useState(0);
-  const [stepIndex, setStepIndex] = useState(0);
-  const [frames, setFrames] = useState<Array<{
-    buckets: Array<Array<{ key: string | number; value: any }>>;
-    size: number;
-    action: string;
-    description: string;
-    key?: string | number;
-    index?: number;
-  }>>([]);
+  const [key, setKey] = useState("");
+  const [value, setValue] = useState("");
+  const [lookupKey, setLookupKey] = useState("");
+  const [lookupResult, setLookupResult] = useState<{ found: boolean; value?: string; bucket?: number } | null>(null);
+  const [output, setOutput] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [resizeCount, setResizeCount] = useState(0);
 
-  const isScored = parameters?.scored === true;
-  const sessionError = isScored && (!sessionId || !sessionStudentId)
-    ? "This scored activity requires an authorized server session. Please refresh the lesson."
-    : null;
-
-  const checkResize = useCallback(() => {
-    if (size / capacity > loadFactor) {
-      const newCapacity = capacity * 2;
-      const newBuckets = Array.from({ length: newCapacity }, () => []);
-      for (const bucket of buckets) {
-        for (const entry of bucket) {
-          const idx = hashFunction(entry.key, newCapacity);
-          newBuckets[idx].push(entry);
-        }
-      }
-      setBuckets(newBuckets);
-      setResizeCount(c => c + 1);
-      return true;
+  const buckets = useMemo(() => {
+    const b: Array<{ index: number; entries: Array<[string, string]> }> = [];
+    for (let i = 0; i < BUCKETS; i++) {
+      b.push({ index: i, entries: [] });
     }
-    return false;
-  }, [buckets, capacity, loadFactor, size]);
-
-  const put = useCallback((key: string | number, value: any) => {
-    setError(null);
-    const newFrames: typeof frames = [];
-    const idx = hashFunction(key, capacity);
-    const bucket = buckets[idx];
-
-    newFrames.push({
-      buckets: [...buckets.map(b => [...b])],
-      size,
-      action: "hash",
-      description: `Hash(${key}) = ${idx}`,
-      key,
-      index: idx,
+    Object.entries(entries).forEach(([k, v]) => {
+      const bucket = hashCode(k, BUCKETS);
+      b[bucket].entries.push([k, v]);
     });
+    return b;
+  }, [entries]);
 
-    const existing = bucket.findIndex(e => e.key === key);
-    if (existing >= 0) {
-      const newBuckets = buckets.map((b, i) => i === idx ? b.map((e, j) => j === existing ? { key, value } : e) : [...b]);
-      newFrames.push({
-        buckets: newBuckets,
-        size,
-        action: "update",
-        description: `Updated existing key ${key} at bucket ${idx}`,
-        key,
-        index: idx,
-      });
-      setBuckets(newBuckets);
-    } else {
-      const newBuckets = buckets.map((b, i) => i === idx ? [...b, { key, value }] : [...b]);
-      newFrames.push({
-        buckets: newBuckets,
-        size: size + 1,
-        action: "insert",
-        description: `Inserted (${key}, ${value}) at bucket ${idx}`,
-        key,
-        index: idx,
-      });
-      setBuckets(newBuckets);
-      setSize(s => s + 1);
-      checkResize();
+  const handlePut = useCallback(() => {
+    if (!key.trim()) {
+      setError("Enter a key");
+      return;
     }
-    setFrames(newFrames);
-    setStepIndex(0);
-    onAction?.("put", { key, value, index: idx });
-  }, [buckets, capacity, size, checkResize, onAction]);
-
-  const get = useCallback((key: string | number) => {
     setError(null);
-    const newFrames: typeof frames = [];
-    const idx = hashFunction(key, capacity);
-    const bucket = buckets[idx];
+    const next = { ...entries, [key]: value || "" };
+    setEntries(next);
+    setOutput([`Put "${key}" → "${value}" at bucket ${hashCode(key, BUCKETS)}`]);
+    setKey("");
+    setValue("");
+    onAction?.("put", { key, value, entries: next });
+  }, [entries, key, value, onAction]);
 
-    newFrames.push({
-      buckets: [...buckets.map(b => [...b])],
-      size,
-      action: "hash",
-      description: `Hash(${key}) = ${idx}, searching bucket ${idx}`,
-      key,
-      index: idx,
-    });
-
-    const found = bucket.find(e => e.key === key);
-    if (found) {
-      newFrames.push({
-        buckets: [...buckets.map(b => [...b])],
-        size,
-        action: "found",
-        description: `Found key ${key} with value ${found.value} at bucket ${idx}`,
-        key,
-        index: idx,
-      });
-    } else {
-      newFrames.push({
-        buckets: [...buckets.map(b => [...b])],
-        size,
-        action: "not_found",
-        description: `Key ${key} not found in bucket ${idx}`,
-        key,
-        index: idx,
-      });
+  const handleGet = useCallback(() => {
+    if (!lookupKey.trim()) {
+      setError("Enter a key to look up");
+      return;
     }
-    setFrames(newFrames);
-    setStepIndex(0);
-    onAction?.("get", { key, found: !!found });
-  }, [buckets, capacity, size, onAction]);
-
-  const remove = useCallback((key: string | number) => {
     setError(null);
-    const newFrames: typeof frames = [];
-    const idx = hashFunction(key, capacity);
-    const bucket = buckets[idx];
+    const bucket = hashCode(lookupKey, BUCKETS);
+    const found = Object.prototype.hasOwnProperty.call(entries, lookupKey);
+    setLookupResult({ found, value: found ? entries[lookupKey] : undefined, bucket });
+    setOutput([found ? `Found "${lookupKey}" → "${entries[lookupKey]}" (bucket ${bucket})` : `"${lookupKey}" not found`]);
+    setLookupKey("");
+    onAction?.("get", { key: lookupKey, found, bucket });
+  }, [entries, lookupKey, onAction]);
 
-    newFrames.push({
-      buckets: [...buckets.map(b => [...b])],
-      size,
-      action: "hash",
-      description: `Hash(${key}) = ${idx}, searching bucket ${idx}`,
-      key,
-      index: idx,
-    });
-
-    const existing = bucket.findIndex(e => e.key === key);
-    if (existing >= 0) {
-      const newBuckets = buckets.map((b, i) => i === idx ? b.filter((_, j) => j !== existing) : [...b]);
-      newFrames.push({
-        buckets: newBuckets,
-        size: size - 1,
-        action: "remove",
-        description: `Removed key ${key} from bucket ${idx}`,
-        key,
-        index: idx,
-      });
-      setBuckets(newBuckets);
-      setSize(s => s - 1);
-    } else {
-      newFrames.push({
-        buckets: [...buckets.map(b => [...b])],
-        size,
-        action: "not_found",
-        description: `Key ${key} not found for removal`,
-        key,
-        index: idx,
-      });
+  const handleDelete = useCallback(() => {
+    if (!key.trim() || !Object.prototype.hasOwnProperty.call(entries, key)) {
+      setError("Key not found");
+      return;
     }
-    setFrames(newFrames);
-    setStepIndex(0);
-    onAction?.("remove", { key });
-  }, [buckets, capacity, size, onAction]);
-
-  const stepForward = useCallback(() => {
-    if (stepIndex >= frames.length - 1) return;
-    setStepIndex(i => i + 1);
-    onAction?.("step_forward", { step: stepIndex + 1 });
-  }, [stepIndex, frames, onAction]);
-
-  const stepBackward = useCallback(() => {
-    if (stepIndex <= 0) return;
-    setStepIndex(i => i - 1);
-    onAction?.("step_backward", { step: stepIndex - 1 });
-  }, [stepIndex, frames, onAction]);
+    setError(null);
+    const next = { ...entries };
+    delete next[key];
+    setEntries(next);
+    setOutput([`Deleted "${key}"`]);
+    setKey("");
+    onAction?.("delete", { key, entries: next });
+  }, [entries, key, onAction]);
 
   const reset = useCallback(() => {
-    setBuckets(Array.from({ length: capacity }, () => []));
-    setSize(0);
-    setFrames([]);
-    setStepIndex(0);
-    setResizeCount(0);
+    setEntries({ ...DEFAULT_ENTRIES });
+    setKey("");
+    setValue("");
+    setLookupKey("");
+    setLookupResult(null);
+    setOutput([]);
     setError(null);
-    onAction?.("reset", {});
-  }, [capacity, onAction]);
-
-  const totalEntries = useMemo(() => buckets.reduce((sum, b) => sum + b.length, 0), [buckets]);
-  const maxChainLength = useMemo(() => Math.max(...buckets.map(b => b.length), 0), [buckets]);
+    onAction?.("reset", { entries: DEFAULT_ENTRIES });
+  }, [onAction]);
 
   return (
-    <Card tone="coding" interactive className={["max-w-4xl mx-auto", className].filter(Boolean).join(" ")}>
+    <Card tone="coding" interactive className={["max-w-3xl mx-auto", className].filter(Boolean).join(" ")}>
       <div className="px-6 py-4 border-b border-border bg-surface-elevated">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-bold text-text-primary text-sm">Hash Table Laboratory</h3>
             <p className="text-xs text-text-muted">
-              Chaining vs linear probing, load factor, resizing, collisions
+              Key-value storage with hashing — collisions use chaining
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <select
-              className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded border border-border"
-              value={collisionStrategy}
-              onChange={(e) => onAction?.("change_strategy", { strategy: e.target.value })}
-              disabled={sessionError !== null}
-            >
-              <option value="chaining">Chaining</option>
-              <option value="linear_probing">Linear Probing</option>
-            </select>
-            <span className="text-xs text-text-muted">Cap: {capacity} | LF: {loadFactor}</span>
-          </div>
+          <span className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded">
+            O(1) avg · O(n) worst
+          </span>
         </div>
       </div>
 
-      {sessionError && (
-        <div className="m-4 p-3 rounded-lg border border-rose-400/30 bg-rose-500/5 text-xs text-rose-600">
-          {sessionError}
-        </div>
-      )}
-
       <div className="p-6">
         <div className="flex flex-col lg:flex-row gap-6">
-          <div className="flex-1 min-w-0 space-y-4">
-            {/* Hash Table Visualization */}
-            <div>
-              <h4 className="font-bold text-text-primary text-sm mb-2">Hash Table (Capacity: {capacity})</h4>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                {buckets.map((bucket, index) => (
+          <div className="flex-1 min-w-0">
+            <div className="mb-4">
+              <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-2 block">
+                Buckets
+              </label>
+              <div className="flex flex-wrap gap-1 mb-3">
+                {buckets.map((b) => (
                   <div
-                    key={index}
-                    className={`p-2 rounded-lg border ${frames[stepIndex]?.index === index ? "border-primary/50 bg-primary/5" : "border-border bg-white"}`}
+                    key={b.index}
+                    className={`rounded border p-2 text-[10px] min-w-[60px] ${b.entries.length > 0 ? "border-blue-300 bg-blue-50" : "border-border bg-white/50"}`}
                   >
-                    <div className="text-[10px] font-bold text-text-muted mb-1">Bucket {index}</div>
-                    <div className="space-y-1 max-h-32 overflow-y-auto">
-                      {bucket.length === 0 ? (
-                        <div className="text-[10px] text-text-muted text-center py-2">empty</div>
-                      ) : (
-                        bucket.map((entry, entryIndex) => (
-                          <div
-                            key={`${index}-${entryIndex}`}
-                            className={`p-1.5 rounded text-[10px] font-mono ${frames[stepIndex]?.action === "found" && frames[stepIndex]?.index === index && frames[stepIndex]?.key === entry.key ? "bg-emerald-100 text-emerald-800" : frames[stepIndex]?.action === "insert" && frames[stepIndex]?.index === index && frames[stepIndex]?.key === entry.key ? "bg-blue-100 text-blue-800" : "bg-slate-50 text-text-primary"}`}
-                          >
-                            {entry.key}: {entry.value}
-                          </div>
-                        ))
-                      )}
-                    </div>
-                    <div className="text-[9px] text-text-muted mt-1">
-                      Chain: {bucket.length}
+                    <div className="font-mono font-bold text-text-primary">{`Bucket ${b.index}`}</div>
+                    <div className="flex gap-1 mt-1">
+                      {b.entries.map(([k, v]) => (
+                        <span key={k} className="text-[9px] text-text-muted bg-white px-1 py-0.5 rounded border border-border">
+                          {`${k}:${v}`}
+                        </span>
+                      ))}
+                      {b.entries.length === 0 && <span className="text-[9px] text-text-muted">empty</span>}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Operation Controls */}
-            <div className="flex flex-wrap gap-2">
-              <div className="flex items-center gap-2">
+            <div className="mb-4 p-4 rounded-lg border border-border bg-white space-y-3">
+              <div className="flex gap-2">
                 <input
-                  type="text"
-                  placeholder="Key"
-                  className="px-2 py-1.5 rounded border border-border bg-white text-sm w-24"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      const key = e.currentTarget.value;
-                      if (key) put(isNaN(Number(key)) ? key : Number(key), `val_${key}`);
-                      e.currentTarget.value = "";
-                    }
-                  }}
-                  disabled={sessionError !== null}
+                  placeholder="key"
+                  className="flex-1 px-3 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                  value={key}
+                  onChange={(e) => setKey(e.target.value)}
                 />
                 <input
-                  type="text"
-                  placeholder="Value"
-                  className="px-2 py-1.5 rounded border border-border bg-white text-sm w-24"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      const value = e.currentTarget.value;
-                      if (value) put(`key_${Date.now()}`, value);
-                      e.currentTarget.value = "";
-                    }
-                  }}
-                  disabled={sessionError !== null}
+                  placeholder="value"
+                  className="flex-1 px-3 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                  value={value}
+                  onChange={(e) => setValue(e.target.value)}
                 />
+                <Button variant="primary" size="sm" onClick={handlePut}>
+                  <Plus size={12} className="mr-2" /> Put
+                </Button>
+                <Button variant="outline" size="sm" onClick={handleDelete} disabled={!key.trim()}>
+                  <Trash2 size={12} className="mr-2" /> Delete
+                </Button>
               </div>
-              <Button variant="primary" size="sm" onClick={() => {
-                const key = prompt("Key to insert/update:");
-                const value = prompt("Value:");
-                if (key && value) put(isNaN(Number(key)) ? key : Number(key), value);
-              }} disabled={sessionError !== null}>
-                Put
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => {
-                const key = prompt("Key to get:");
-                if (key) get(isNaN(Number(key)) ? key : Number(key));
-              }} disabled={sessionError !== null}>
-                Get
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => {
-                const key = prompt("Key to remove:");
-                if (key) remove(isNaN(Number(key)) ? key : Number(key));
-              }} disabled={sessionError !== null}>
-                Remove
-              </Button>
-            </div>
-
-            {frames.length > 0 && (
-              <div className="p-3 rounded-lg bg-blue-50 border border-blue-200">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-text-primary text-sm">Step {stepIndex + 1} / {frames.length}</span>
-                  <span className="text-xs font-mono text-blue-600">{frames[stepIndex]?.action}</span>
+              <div className="flex gap-2 mt-3">
+                <input
+                  placeholder="lookup key"
+                  className="flex-1 px-3 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                  value={lookupKey}
+                  onChange={(e) => setLookupKey(e.target.value)}
+                />
+                <Button variant="outline" size="sm" onClick={handleGet} disabled={!lookupKey.trim()}>
+                  <Search size={12} className="mr-2" /> Get
+                </Button>
+              </div>
+              {lookupResult && (
+                <div className="mt-2 p-2 rounded bg-blue-50 border border-blue-200 text-[10px]">
+                  {lookupResult.found
+                    ? `Found "${lookupResult.bucket !== undefined ? lookupResult.bucket : "?"}" → "${lookupResult.value}"`
+                    : "Not found"}
                 </div>
-                <p className="text-sm text-text-secondary mt-1">{frames[stepIndex]?.description}</p>
-              </div>
-            )}
-
-            {error && (
-              <div className="rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
-                <span className="text-xs text-rose-600">{error}</span>
-              </div>
-            )}
-
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={stepBackward} disabled={stepIndex <= 0}>
-                Previous
-              </Button>
-              <Button variant="outline" size="sm" onClick={stepForward} disabled={stepIndex >= frames.length - 1}>
-                Next
-              </Button>
-              <Button variant="ghost" size="sm" onClick={reset}>
-                Reset
-              </Button>
+              )}
             </div>
           </div>
 
           <div className="w-full lg:w-72 space-y-3">
-            <OperationCounter label="Size" value={size} tone="neutral" />
-            <OperationCounter label="Capacity" value={capacity} tone="success" />
-            <OperationCounter label="Load Factor" value={Math.round((size / capacity) * 100) + "%"} tone="warn" />
-            <OperationCounter label="Resizes" value={resizeCount} tone="neutral" />
-            <OperationCounter label="Max Chain" value={maxChainLength} tone="warn" />
-            <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
-              <div className="font-bold text-text-primary mb-2">Stats</div>
-              <div className="space-y-1">
-                <div>Entries: {totalEntries}</div>
-                <div>Empty buckets: {buckets.filter(b => b.length === 0).length}</div>
-                <div>Used buckets: {buckets.filter(b => b.length > 0).length}</div>
-                <div>Avg chain: {(totalEntries / buckets.filter(b => b.length > 0).length || 0).toFixed(2)}</div>
+            <div className="space-y-2">
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">Buckets</span>
+                <span className="font-mono text-text-primary">{BUCKETS}</span>
+              </div>
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">Entries</span>
+                <span className="font-mono text-text-primary">{Object.keys(entries).length}</span>
+              </div>
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">Put/Get</span>
+                <span className="font-mono text-text-primary">O(1) avg</span>
               </div>
             </div>
+            <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
+              <div className="font-bold text-text-primary mb-2">State</div>
+              <pre className="font-mono text-xs text-text-primary bg-slate-50 p-2 rounded overflow-auto max-h-40">
+                {JSON.stringify(entries, null, 2)}
+              </pre>
+            </div>
+            <div className="flex gap-2 mt-4">
+              <Button variant="outline" size="sm" onClick={reset}>
+                <RefreshCw size={12} /> Reset
+              </Button>
+            </div>
+            {error && (
+              <div className="mt-2 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5 text-xs text-rose-600">
+                {error}
+              </div>
+            )}
           </div>
         </div>
       </div>

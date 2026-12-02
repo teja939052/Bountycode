@@ -1,11 +1,9 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import {
-  MemoryCell,
-  PointerArrow,
-  OperationCounter,
-} from "@/components/visual-primitives";
+  Play, RefreshCw, Plus, Trash2, ArrowUp, ArrowDown, Share2
+} from "lucide-react";
 
 export interface LinkedListLabProps {
   skillId?: string;
@@ -16,15 +14,7 @@ export interface LinkedListLabProps {
   className?: string;
 }
 
-interface Node {
-  id: string;
-  value: number;
-  next: string | null;
-  address: number;
-}
-
-const BASE_ADDRESS = 1000;
-const NODE_SIZE = 16;
+const DEFAULT_VALUES = [10, 20, 30, 40, 50];
 
 const LinkedListLab = ({
   skillId,
@@ -34,547 +24,239 @@ const LinkedListLab = ({
   onAction,
   className,
 }: LinkedListLabProps) => {
-  const operation = (parameters?.operation as string) || "traverse"; // traverse, insert, delete, reverse, search, cycle_detect
-  const initialValues = Array.isArray(parameters?.initial_values)
-    ? (parameters.initial_values as number[]).slice()
-    : [10, 20, 30, 40, 50];
-
-  const [nodes, setNodes] = useState<Node[]>(() => {
-    return initialValues.map((value, index) => ({
-      id: `node_${index}`,
-      value,
-      next: index < initialValues.length - 1 ? `node_${index + 1}` : null,
-      address: BASE_ADDRESS + index * NODE_SIZE,
-    }));
-  });
-  const [head, setHead] = useState<string | null>(nodes[0]?.id || null);
-  const [stepIndex, setStepIndex] = useState(0);
-  const [currentNode, setCurrentNode] = useState<string | null>(head);
-  const [frames, setFrames] = useState<Array<{
-    nodes: Node[];
-    head: string | null;
-    current: string | null;
-    action: string;
-    description: string;
-  }>>([]);
+  const [values, setValues] = useState<number[]>(
+    Array.isArray(parameters?.values) ? (parameters.values as number[]).slice() : DEFAULT_VALUES
+  );
+  const [operation, setOperation] = useState<"traverse" | "insert" | "delete" | "search">("traverse");
+  const [index, setIndex] = useState<number | null>(null);
+  const [value, setValue] = useState("");
+  const [target, setTarget] = useState("");
+  const [searchResult, setSearchResult] = useState<{ index: number | null; found: boolean } | null>(null);
+  const [output, setOutput] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [completed, setCompleted] = useState(false);
 
-  const isScored = parameters?.scored === true;
-  const sessionError = isScored && (!sessionId || !sessionStudentId)
-    ? "This scored activity requires an authorized server session. Please refresh the lesson."
-    : null;
-
-  const findNode = useCallback((id: string) => nodes.find(n => n.id === id), [nodes]);
-
-  const buildFrames = useCallback((op: string) => {
-    const newFrames: Array<{
-      nodes: Node[];
-      head: string | null;
-      current: string | null;
-      action: string;
-      description: string;
-    }> = [];
-
-    if (op === "traverse") {
-      let curr = head;
-      while (curr) {
-        const node = findNode(curr);
-        if (node) {
-          newFrames.push({
-            nodes: [...nodes],
-            head,
-            current: curr,
-            action: "visit",
-            description: `Visiting node with value ${node.value} at address ${node.address}`,
-          });
-        }
-        curr = node?.next || null;
-      }
-      newFrames.push({
-        nodes: [...nodes],
-        head,
-        current: null,
-        action: "complete",
-        description: "Traversal complete — reached end of list (NULL)",
-      });
+  const handleInsert = useCallback(() => {
+    const idx = Number(index);
+    const val = Number(value);
+    if (index === null || isNaN(idx) || idx < 0 || idx > values.length || isNaN(val)) {
+      setError("Invalid index or value");
+      return;
     }
+    setError(null);
+    const next = [...values];
+    next.splice(idx, 0, val);
+    setValues(next);
+    setOutput([`Inserted node with value ${val} at position ${idx}`]);
+    setIndex(null);
+    setValue("");
+    onAction?.("insert", { index: idx, value: val, values: next });
+  }, [values, index, value, onAction]);
 
-    if (op === "search") {
-      const target = Number(parameters?.search_target) || 30;
-      let curr = head;
-      while (curr) {
-        const node = findNode(curr);
-        if (node) {
-          newFrames.push({
-            nodes: [...nodes],
-            head,
-            current: curr,
-            action: "compare",
-            description: `Comparing ${node.value} with target ${target}`,
-          });
-          if (node.value === target) {
-            newFrames.push({
-              nodes: [...nodes],
-              head,
-              current: curr,
-              action: "found",
-              description: `Found target ${target} at address ${node.address}`,
-            });
-            break;
-          }
-        }
-        curr = node?.next || null;
-      }
-      if (!curr || !findNode(curr)?.value === target) {
-        newFrames.push({
-          nodes: [...nodes],
-          head,
-          current: null,
-          action: "not_found",
-          description: `Target ${target} not found in list`,
-        });
-      }
+  const handleDelete = useCallback(() => {
+    const idx = Number(index);
+    if (index === null || isNaN(idx) || idx < 0 || idx >= values.length) {
+      setError("Invalid index");
+      return;
     }
+    setError(null);
+    const removed = values[idx];
+    const next = values.filter((_, i) => i !== idx);
+    setValues(next);
+    setOutput([`Deleted node with value ${removed} at position ${idx}`]);
+    setIndex(null);
+    onAction?.("delete", { index: idx, value: removed, values: next });
+  }, [values, index, onAction]);
 
-    if (op === "insert") {
-      const insertAfter = Number(parameters?.insert_after) || 1;
-      const insertValue = Number(parameters?.insert_value) || 99;
-      const newId = `node_${Date.now()}`;
-      const newAddress = BASE_ADDRESS + nodes.length * NODE_SIZE;
-
-      let curr = head;
-      let prev: string | null = null;
-      let index = 0;
-      while (curr && index < insertAfter) {
-        const node = findNode(curr);
-        if (node) {
-          newFrames.push({
-            nodes: [...nodes],
-            head,
-            current: curr,
-            action: "traverse",
-            description: `Traversing to position ${insertAfter}: visiting ${node.value}`,
-          });
-        }
-        prev = curr;
-        curr = node?.next || null;
-        index++;
-      }
-
-      const newNode: Node = { id: newId, value: insertValue, next: curr, address: newAddress };
-      const updatedNodes = [...nodes, newNode];
-
-      if (prev) {
-        const prevNode = updatedNodes.find(n => n.id === prev);
-        if (prevNode) prevNode.next = newId;
-      } else {
-        newFrames.push({
-          nodes: updatedNodes,
-          head: newId,
-          current: newId,
-          action: "insert_head",
-          description: `Inserting ${insertValue} as new head`,
-        });
-      }
-
-      if (!prev) {
-        newFrames.push({
-          nodes: updatedNodes,
-          head: newId,
-          current: newId,
-          action: "insert_head",
-          description: `Inserting ${insertValue} as new head`,
-        });
-      } else {
-        newFrames.push({
-          nodes: updatedNodes,
-          head,
-          current: newId,
-          action: "insert",
-          description: `Inserted ${insertValue} after ${prevNode?.value} (address ${newAddress})`,
-        });
-      }
+  const handleSearch = useCallback(() => {
+    const val = Number(target);
+    if (isNaN(val)) {
+      setError("Enter a valid number");
+      return;
     }
-
-    if (op === "delete") {
-      const deleteValue = Number(parameters?.delete_value) || 30;
-      let curr = head;
-      let prev: string | null = null;
-
-      while (curr) {
-        const node = findNode(curr);
-        if (node) {
-          newFrames.push({
-            nodes: [...nodes],
-            head,
-            current: curr,
-            action: "search",
-            description: `Searching for ${deleteValue}: checking ${node.value}`,
-          });
-          if (node.value === deleteValue) {
-            if (prev) {
-              const prevNode = nodes.find(n => n.id === prev);
-              if (prevNode) prevNode.next = node.next;
-            } else {
-              newFrames.push({
-                nodes: [...nodes].filter(n => n.id !== curr),
-                head: node.next,
-                current: node.next,
-                action: "delete_head",
-                description: `Deleting head node with value ${deleteValue}`,
-              });
-              break;
-            }
-            newFrames.push({
-              nodes: [...nodes].filter(n => n.id !== curr),
-              head,
-              current: node.next,
-              action: "delete",
-              description: `Deleted node with value ${deleteValue}`,
-            });
-            break;
-          }
-        }
-        prev = curr;
-        curr = node?.next || null;
-      }
-    }
-
-    if (op === "reverse") {
-      let curr = head;
-      let prev: string | null = null;
-      let next: string | null = null;
-      const updatedNodes = [...nodes];
-
-      while (curr) {
-        const node = updatedNodes.find(n => n.id === curr);
-        next = node?.next || null;
-        newFrames.push({
-          nodes: [...updatedNodes],
-          head,
-          current: curr,
-          action: "reverse_step",
-          description: `Reversing pointer: ${node?.value} -> next was ${next || "NULL"}`,
-        });
-        if (node) node.next = prev;
-        prev = curr;
-        curr = next;
-      }
-      newFrames.push({
-        nodes: updatedNodes,
-        head: prev,
-        current: prev,
-        action: "reverse_complete",
-        description: `List reversed. New head: ${updatedNodes.find(n => n.id === prev)?.value}`,
-      });
-    }
-
-    if (op === "cycle_detect") {
-      let slow = head;
-      let fast = head;
-      const updatedNodes = [...nodes];
-
-      if (parameters?.create_cycle) {
-        const last = updatedNodes[updatedNodes.length - 1];
-        const cycleTarget = updatedNodes[Number(parameters?.cycle_at) || 1];
-        if (last && cycleTarget) {
-          last.next = cycleTarget.id;
-        }
-      }
-
-      let step = 0;
-      while (slow && fast) {
-        const slowNode = updatedNodes.find(n => n.id === slow);
-        const fastNode = updatedNodes.find(n => n.id === fast);
-        const fastNext = fastNode?.next ? updatedNodes.find(n => n.id === fastNode.next)?.next : null;
-
-        newFrames.push({
-          nodes: [...updatedNodes],
-          head,
-          current: slow,
-          action: "cycle_check",
-          description: `Step ${step + 1}: slow at ${slowNode?.value}, fast at ${fastNode?.value}`,
-        });
-
-        if (slow === fast && step > 0) {
-          newFrames.push({
-            nodes: [...updatedNodes],
-            head,
-            current: slow,
-            action: "cycle_found",
-            description: `Cycle detected! Slow and fast met at ${slowNode?.value}`,
-          });
-          break;
-        }
-
-        slow = slowNode?.next || null;
-        fast = fastNext || null;
-        step++;
-
-        if (!slow || !fast) {
-          newFrames.push({
-            nodes: [...updatedNodes],
-            head,
-            current: null,
-            action: "no_cycle",
-            description: "No cycle detected — reached end of list",
-          });
-          break;
-        }
-      }
-    }
-
-    setFrames(newFrames);
-    setStepIndex(0);
-    setCompleted(false);
-  }, [head, nodes, findNode, parameters]);
-
-  const stepForward = useCallback(() => {
-    if (stepIndex >= frames.length - 1) return;
-    const nextFrame = frames[stepIndex + 1];
-    setStepIndex(i => i + 1);
-    setCurrentNode(nextFrame.current);
-    if (nextFrame.action.startsWith("insert") || nextFrame.action.startsWith("delete") || nextFrame.action === "reverse_complete") {
-      setNodes(nextFrame.nodes);
-      setHead(nextFrame.head);
-    }
-    onAction?.("step_forward", { step: stepIndex + 1, action: nextFrame.action });
-  }, [stepIndex, frames, onAction]);
-
-  const stepBackward = useCallback(() => {
-    if (stepIndex <= 0) return;
-    const prevFrame = frames[stepIndex - 1];
-    setStepIndex(i => i - 1);
-    setCurrentNode(prevFrame.current);
-    if (prevFrame.action.startsWith("insert") || prevFrame.action.startsWith("delete") || prevFrame.action === "reverse_complete") {
-      setNodes(prevFrame.nodes);
-      setHead(prevFrame.head);
-    }
-    onAction?.("step_backward", { step: stepIndex - 1, action: prevFrame.action });
-  }, [stepIndex, frames, onAction]);
+    setError(null);
+    const foundIndex = values.indexOf(val);
+    setSearchResult({ index: foundIndex, found: foundIndex >= 0 });
+    setOutput([foundIndex >= 0 ? `Found ${val} at position ${foundIndex}` : `${val} not in list`]);
+    setTarget("");
+    onAction?.("search", { target: val, found: foundIndex >= 0, index: foundIndex });
+  }, [values, target, onAction]);
 
   const reset = useCallback(() => {
-    setNodes(initialValues.map((value, index) => ({
-      id: `node_${index}`,
-      value,
-      next: index < initialValues.length - 1 ? `node_${index + 1}` : null,
-      address: BASE_ADDRESS + index * NODE_SIZE,
-    })));
-    setHead(nodes[0]?.id || null);
-    setStepIndex(0);
-    setCurrentNode(nodes[0]?.id || null);
-    setFrames([]);
-    setCompleted(false);
+    setValues([...DEFAULT_VALUES]);
+    setOperation("traverse");
+    setIndex(null);
+    setValue("");
+    setTarget("");
+    setSearchResult(null);
+    setOutput([]);
     setError(null);
-    onAction?.("reset", {});
-  }, [initialValues, nodes, onAction]);
+    onAction?.("reset", { values: DEFAULT_VALUES });
+  }, [onAction]);
 
-  const runOperation = useCallback((op: string) => {
-    setError(null);
-    buildFrames(op);
-  }, [buildFrames]);
+  const operationLabels: Record<string, string> = {
+    traverse: "Traverse",
+    insert: "Insert node",
+    delete: "Delete node",
+    search: "Search",
+  };
 
   return (
-    <Card tone="coding" interactive className={["max-w-4xl mx-auto", className].filter(Boolean).join(" ")}>
+    <Card tone="coding" interactive className={["max-w-3xl mx-auto", className].filter(Boolean).join(" ")}>
       <div className="px-6 py-4 border-b border-border bg-surface-elevated">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-bold text-text-primary text-sm">Linked List Laboratory</h3>
             <p className="text-xs text-text-muted">
-              Node creation, traversal, insertion, deletion, reversal, cycle detection
+              Nodes linked by pointers — traverse, insert, delete, search
             </p>
           </div>
-          <select
-            className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded border border-border"
-            value={operation}
-            onChange={(e) => {
-              onAction?.("change_operation", { operation: e.target.value });
-              runOperation(e.target.value);
-            }}
-            disabled={sessionError !== null}
-          >
-            <option value="traverse">Traverse</option>
-            <option value="search">Search</option>
-            <option value="insert">Insert After Position</option>
-            <option value="delete">Delete Value</option>
-            <option value="reverse">Reverse List</option>
-            <option value="cycle_detect">Cycle Detection (Floyd's)</option>
-          </select>
+          <span className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded">
+            O(n) access · O(1) insert/delete at head
+          </span>
         </div>
       </div>
 
-      {sessionError && (
-        <div className="m-4 p-3 rounded-lg border border-rose-400/30 bg-rose-500/5 text-xs text-rose-600">
-          {sessionError}
-        </div>
-      )}
-
       <div className="p-6">
         <div className="flex flex-col lg:flex-row gap-6">
-          <div className="flex-1 min-w-0 space-y-4">
-            {/* Linked List Visualization */}
-            <div>
-              <h4 className="font-bold text-text-primary text-sm mb-2">Linked List Structure</h4>
-              <div className="flex items-center gap-1 overflow-x-auto pb-4">
-                {head && (
-                  <>
-                    <div className="flex items-center">
-                      <span className="text-[10px] text-text-muted px-2 py-1 bg-primary/10 rounded text-primary">HEAD</span>
-                      <PointerArrow
-                        fromX={0}
-                        fromY={40}
-                        toX={60}
-                        toY={40}
-                        color="#3b82f6"
-                        strokeWidth={2}
-                      />
-                    </div>
-                    {(() => {
-                      const visited = new Set<string>();
-                      let curr = head;
-                      const rendered: React.ReactNode[] = [];
-                      let safety = 0;
-                      while (curr && safety < 20) {
-                        if (visited.has(curr)) {
-                          rendered.push(
-                            <div key={curr} className="flex items-center">
-                              <MemoryCell
-                                address={`0x${findNode(curr)?.address.toString(16)}`}
-                                value={`${findNode(curr)?.value} (cycle)`}
-                                highlighted={currentNode === curr}
-                                error={true}
-                                size="sm"
-                              />
-                              <span className="text-rose-500 mx-1">↻ CYCLE</span>
-                            </div>
-                          );
-                          break;
-                        }
-                        visited.add(curr);
-                        const node = findNode(curr);
-                        if (node) {
-                          rendered.push(
-                            <div key={curr} className="flex items-center">
-                              <MemoryCell
-                                address={`0x${node.address.toString(16)}`}
-                                value={node.value}
-                                highlighted={currentNode === curr}
-                                size="sm"
-                              />
-                              {node.next && (
-                                <PointerArrow
-                                  fromX={0}
-                                  fromY={40}
-                                  toX={60}
-                                  toY={40}
-                                  color="#3b82f6"
-                                  strokeWidth={2}
-                                />
-                              )}
-                            </div>
-                          );
-                        }
-                        curr = node?.next || null;
-                        safety++;
-                      }
-                      if (curr === null) {
-                        rendered.push(
-                          <div key="null" className="flex items-center">
-                            <div className="w-20 h-20 rounded-lg border-2 border-dashed border-slate-300 flex items-center justify-center">
-                              <span className="text-[10px] text-text-muted">NULL</span>
-                            </div>
-                          </div>
-                        );
-                      }
-                      return <>{rendered}</>;
-                    })()}
-                  </>
-                )}
-                {!head && (
-                  <div className="text-text-muted text-center py-8">
-                    Empty list
-                  </div>
-                )}
+          <div className="flex-1 min-w-0">
+            <div className="mb-4">
+              <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-2 block">
+                Operation
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {["traverse", "insert", "delete", "search"].map((op) => (
+                  <Button
+                    key={op}
+                    variant={operation === op ? "primary" : "outline"}
+                    size="sm"
+                    onClick={() => {
+                      setOperation(op);
+                      setIndex(null);
+                      setSearchResult(null);
+                    }}
+                  >
+                    {operationLabels[op]}
+                  </Button>
+                ))}
               </div>
             </div>
 
-            {/* Node Details */}
-            {currentNode && (
-              <div className="p-4 rounded-lg border border-border bg-white">
-                <h4 className="font-bold text-text-primary text-sm mb-2">Current Node Details</h4>
-                <div className="grid grid-cols-3 gap-2 text-sm">
-                  <div>
-                    <span className="text-text-muted">Address: </span>
-                    <span className="font-mono text-text-primary">0x{findNode(currentNode)?.address.toString(16)}</span>
-                  </div>
-                  <div>
-                    <span className="text-text-muted">Value: </span>
-                    <span className="font-bold text-text-primary">{findNode(currentNode)?.value}</span>
-                  </div>
-                  <div>
-                    <span className="text-text-muted">Next: </span>
-                    <span className="font-mono text-text-primary">
-                      {findNode(currentNode)?.next ? `0x${findNode(findNode(currentNode)?.next!)?.address.toString(16)}` : "NULL"}
-                    </span>
-                  </div>
+            {operation === "insert" && (
+              <div className="mb-4 p-4 rounded-lg border border-border bg-white space-y-3">
+                <div className="flex gap-2">
+                  <input
+                    type="number"
+                    placeholder="position"
+                    className="w-24 px-3 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                    value={index !== null ? String(index) : ""}
+                    onChange={(e) => setIndex(Number(e.target.value) || null)}
+                  />
+                  <input
+                    type="number"
+                    placeholder="value"
+                    className="w-24 px-3 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
+                  />
+                  <Button variant="primary" size="sm" onClick={handleInsert}>
+                    <Plus size={12} className="mr-2" /> Insert
+                  </Button>
                 </div>
               </div>
             )}
 
-            {frames.length > 0 && (
-              <div className="p-4 rounded-lg bg-blue-50 border border-blue-200">
-                <h4 className="font-bold text-text-primary text-sm mb-1">Step Description</h4>
-                <p className="text-sm text-text-secondary">{frames[stepIndex]?.description || "Starting..."}</p>
+            {operation === "delete" && (
+              <div className="mb-4 p-4 rounded-lg border border-border bg-white space-y-3">
+                <div className="flex gap-2">
+                  <input
+                    type="number"
+                    placeholder="position"
+                    className="w-32 px-3 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                    value={index !== null ? String(index) : ""}
+                    onChange={(e) => setIndex(Number(e.target.value) || null)}
+                  />
+                  <Button variant="outline" size="sm" onClick={handleDelete} disabled={index === null}>
+                    <Trash2 size={12} className="mr-2" /> Delete
+                  </Button>
+                </div>
               </div>
             )}
 
-            {error && (
-              <div className="rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
-                <span className="text-xs text-rose-600">{error}</span>
+            {operation === "search" && (
+              <div className="mb-4 p-4 rounded-lg border border-border bg-white space-y-3">
+                <div className="flex gap-2">
+                  <input
+                    type="number"
+                    placeholder="target value"
+                    className="w-32 px-3 py-2 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                    value={target}
+                    onChange={(e) => setTarget(e.target.value)}
+                  />
+                  <Button variant="outline" size="sm" onClick={handleSearch}>
+                    Search
+                  </Button>
+                </div>
+                {searchResult && (
+                  <div className="mt-2 p-2 rounded bg-blue-50 border border-blue-200 text-[10px]">
+                    {searchResult.found
+                      ? `Found at position ${searchResult.index}`
+                      : "Not found"}
+                  </div>
+                )}
               </div>
             )}
 
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={stepBackward} disabled={stepIndex <= 0}>
-                Previous
-              </Button>
-              <Button variant="outline" size="sm" onClick={stepForward} disabled={stepIndex >= frames.length - 1}>
-                Next Step
-              </Button>
-              <Button variant="ghost" size="sm" onClick={reset}>
-                Reset
-              </Button>
+            <div className="mb-4 p-4 rounded-lg border border-border bg-white">
+              <div className="flex items-center gap-4 min-h-[60px]">
+                {values.map((v, i) => (
+                  <div key={i} className="flex items-center gap-1">
+                    <div className="w-12 h-12 rounded border border-border flex items-center justify-center font-mono text-xs bg-white">
+                      {v}
+                    </div>
+                    {i < values.length - 1 && (
+                      <div className="text-text-muted text-[10px]">→</div>
+                    )}
+                  </div>
+                ))}
+                <span className="text-text-muted text-[10px]">→ NULL</span>
+              </div>
+              <div className="mt-3 text-[10px] font-mono text-text-secondary">
+                {values.map((v, i) => `Node[${i}]: ${v}`).join("  |  ")}
+              </div>
             </div>
           </div>
 
           <div className="w-full lg:w-72 space-y-3">
-            <OperationCounter label="Nodes" value={nodes.length} tone="neutral" />
-            <OperationCounter label="Steps" value={frames.length} tone="success" />
-            <OperationCounter label="Current Step" value={stepIndex + 1} tone="warn" />
-            <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
-              <div className="font-bold text-text-primary mb-2">Operations</div>
-              <div className="space-y-1">
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("traverse")} disabled={sessionError !== null}>
-                  Traverse
-                </Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("search")} disabled={sessionError !== null}>
-                  Search
-                </Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("insert")} disabled={sessionError !== null}>
-                  Insert
-                </Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("delete")} disabled={sessionError !== null}>
-                  Delete
-                </Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("reverse")} disabled={sessionError !== null}>
-                  Reverse
-                </Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("cycle_detect")} disabled={sessionError !== null}>
-                  Detect Cycle
-                </Button>
+            <div className="space-y-2">
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">Length</span>
+                <span className="font-mono text-text-primary">{values.length}</span>
+              </div>
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">Access</span>
+                <span className="font-mono text-text-primary">O(n)</span>
+              </div>
+              <div className="flex justify-between text-[10px]">
+                <span className="text-text-muted">Insert/Delete (head)</span>
+                <span className="font-mono text-text-primary">O(1)</span>
               </div>
             </div>
+            <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
+              <div className="font-bold text-text-primary mb-2">List State</div>
+              <pre className="font-mono text-sm text-text-primary bg-slate-50 p-2 rounded overflow-auto">
+                [{values.join(" → ")} → null]
+              </pre>
+            </div>
+            <div className="flex gap-2 mt-4">
+              <Button variant="outline" size="sm" onClick={reset}>
+                <RefreshCw size={12} /> Reset
+              </Button>
+            </div>
+            {error && (
+              <div className="mt-2 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5 text-xs text-rose-600">
+                {error}
+              </div>
+            )}
           </div>
         </div>
       </div>

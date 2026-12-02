@@ -37,6 +37,19 @@ const CodeRefactor = lazy(() => import("./CodeRefactor"));
 const FormulaSheet = lazy(() => import("./FormulaSheet"));
 const AlgorithmVisualizer = lazy(() => import("./AlgorithmVisualizer"));
 
+// New programming widgets
+const ArrayManipulationLab = lazy(() => import("./ArrayManipulationLab"));
+const LinkedListLab = lazy(() => import("./LinkedListLab"));
+const StackLab = lazy(() => import("./StackLab"));
+const QueueLab = lazy(() => import("./QueueLab"));
+const HashTableLab = lazy(() => import("./HashTableLab"));
+
+// New DSA widgets
+const GraphLab = lazy(() => import("./GraphLab"));
+const SortingLab = lazy(() => import("./SortingLab"));
+const DPLab = lazy(() => import("./DPLab"));
+const RecursionLab = lazy(() => import("./RecursionLab"));
+
 export interface WidgetRegistryEntry {
   component: React.ComponentType<any>;
   description: string;
@@ -211,6 +224,55 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
     component: FormulaSheet,
     description: "Searchable formula reference for quantitative aptitude",
     category: "aptitude",
+  },
+
+  // Programming - array & collections
+  array_manipulation: {
+    component: ArrayManipulationLab,
+    description: "Array insert, delete, search, update with index tracking",
+    category: "programming",
+  },
+  linked_list: {
+    component: LinkedListLab,
+    description: "Linked list traverse, insert, delete, search",
+    category: "dsa",
+  },
+  stack_operations: {
+    component: StackLab,
+    description: "Stack push, pop, peek LIFO operations",
+    category: "dsa",
+  },
+  queue_operations: {
+    component: QueueLab,
+    description: "Queue enqueue, dequeue, peek FIFO operations",
+    category: "dsa",
+  },
+  hash_table: {
+    component: HashTableLab,
+    description: "Hash table with chaining, put/get/delete",
+    category: "dsa",
+  },
+
+  // DSA - graph, sorting, DP, recursion
+  graph_traversal: {
+    component: GraphLab,
+    description: "BFS and DFS graph traversal",
+    category: "dsa",
+  },
+  sorting: {
+    component: SortingLab,
+    description: "Sorting algorithm visualization with comparisons and swaps",
+    category: "dsa",
+  },
+  dynamic_programming: {
+    component: DPLab,
+    description: "Dynamic programming coin change bottom-up table",
+    category: "dsa",
+  },
+  recursion: {
+    component: RecursionLab,
+    description: "Recursion call stack visualization for factorial",
+    category: "dsa",
   },
 };
 

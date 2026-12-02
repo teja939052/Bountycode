@@ -51,7 +51,7 @@ export default function TruthTable({
             </thead>
             <tbody>
               {rows.map((row, rowIdx) => (
-                <tr key={rowIdx} className={rowIdx % 2 === 0 ? "bg-white/5" : ""} border-b border-border/10}>
+                <tr key={rowIdx} className={rowIdx % 2 === 0 ? "bg-white/5 border-b border-border/10" : "border-b border-border/10"}>
                   {variables.map((v) => (
                     <td key={v} className="px-3 py-2 text-sm text-text-secondary font-mono">
                       {row[v] ? "1" : "0"}

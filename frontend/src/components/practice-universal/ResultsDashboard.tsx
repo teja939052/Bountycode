@@ -30,7 +30,7 @@ export default function ResultsDashboard({
     const load = async () => {
       setLoading(true);
       try {
-        const data = await api.companyMocksApi.getResults(assessmentId);
+        const data = await api.companyMocks.getResults(assessmentId);
         if (!cancelled) setResults(data);
       } catch (err: any) {
         setError(err.message || "Failed to load results");
