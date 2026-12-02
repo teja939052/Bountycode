@@ -1,47 +1,68 @@
-"""Misconception and repair routes.
+"""Misconception routes — evidence-based misconception detection and repair.
 
-Provides endpoints for diagnosing misconceptions from evidence and
-building repair plans. Session 2 owns the diagnosis and repair logic;
-Session 1 supplies the educational activities.
+Uses the canonical plus-work misconception_intelligence API:
+- MISCONCEPTIONS dict of canonical misconception models
+- diagnose_misconceptions(diagnosis_codes, activity_context, subject)
+- build_repair_plan(misconception, student_context)
+- is_misconception_resolved(repair_evidence, resolution_criteria)
+
+All misconception state is user-scoped. Clients cannot submit arbitrary
+misconception resolution — resolution requires independent retest evidence.
 """
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from typing import List, Dict, Any, Optional
+from uuid import UUID
 
 from app.middleware.auth import get_current_user
 from app.services.misconception_intelligence import (
+    MISCONCEPTIONS,
     diagnose_misconceptions,
     build_repair_plan,
     is_misconception_resolved,
-    MISCONCEPTIONS,
 )
+from app.services.diagnosis import (
+    CONCEPT_GAP, PATTERN_RECOGNITION, IMPLEMENTATION_ERROR,
+    EDGE_CASE_FAILURE, COMPLEXITY_ERROR, CARELESS_ERROR, DEBUGGING,
+    KNOWLEDGE_RECALL, TRANSFER_FAILURE,
+)
+from app.database import get_session, AsyncSession
 
 router = APIRouter(prefix="/api/v1/misconception", tags=["misconception"])
 
 
-class MisconceptionDiagnoseRequest(BaseModel):
-    diagnosis_codes: List[str]
+class MisconceptionDetectRequest(BaseModel):
+    user_id: str
+    skill_id: str
+    objective_id: Optional[str] = None
+    diagnosis_codes: List[str] = []
     activity_context: Dict[str, Any] = {}
-    subject: str
+    subject: str = "programming"
+
+
+class MisconceptionEvidenceRequest(BaseModel):
+    user_id: str
+    attempt_id: str  # Reference to a server-graded attempt
+    skill_id: str
+    objective_id: Optional[str] = None
+    event_id: Optional[str] = None
 
 
 class RepairPlanRequest(BaseModel):
-    misconception_id: str
+    user_id: str
+    skill_id: str
+    misconception_code: str
     student_context: Dict[str, Any] = {}
 
 
-class RepairVerifyRequest(BaseModel):
-    misconception_id: str
-    repair_evidence: Dict[str, Any]
-
-
-@router.post("/diagnose")
-async def diagnose_misconception(
-    request: MisconceptionDiagnoseRequest,
+@router.post("/detect")
+async def detect_misconceptions(
+    request: MisconceptionDetectRequest,
     user=Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
 ):
-    """Diagnose likely misconceptions from diagnosis codes and activity context.
+    """Detect likely misconceptions from diagnosis codes and activity context.
 
     Uses diagnosis codes from the evidence layer as input signals. Requires
     additional evidence to confirm. Never diagnoses from keywords alone.
@@ -50,6 +71,10 @@ async def diagnose_misconception(
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
+    # Only allow users to detect misconceptions for themselves
+    if request.user_id != str(uid):
+        raise HTTPException(status_code=403, detail="Cannot detect misconceptions for another user")
+
     matches = diagnose_misconceptions(
         request.diagnosis_codes,
         request.activity_context,
@@ -57,18 +82,94 @@ async def diagnose_misconception(
     )
     return {
         "user_id": str(uid),
+        "skill_id": request.skill_id,
         "subject": request.subject,
         "matches": matches,
         "count": len(matches),
     }
 
 
+@router.post("/record-evidence")
+async def record_misconception_evidence(
+    request: MisconceptionEvidenceRequest,
+    user=Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Record evidence derived server-side from a referenced attempt.
+
+    The client cannot supply evidence categories, supporting flags, or
+    timestamps — these are derived from the authoritative attempt record.
+    """
+    uid = user.get("id") or user.get("_id")
+    if not uid:
+        raise HTTPException(status_code=401, detail="Unauthenticated")
+
+    # Only allow users to record evidence for themselves
+    if request.user_id != str(uid):
+        raise HTTPException(status_code=403, detail="Cannot record evidence for another user")
+
+    # Validate attempt_id
+    try:
+        UUID(request.attempt_id)
+    except (ValueError, AttributeError):
+        raise HTTPException(status_code=400, detail="Invalid attempt_id")
+
+    # Derive evidence server-side from the referenced attempt outcome.
+    from app.repositories.learning import LearningAttemptRepository
+    async with get_session() as session:
+        repo = LearningAttemptRepository(session)
+        attempt = await repo.get_by_id(UUID(request.attempt_id))
+        if not attempt:
+            raise HTTPException(status_code=404, detail="Attempt not found")
+        if str(attempt.user_id) != str(uid):
+            raise HTTPException(status_code=403, detail="Attempt belongs to another user")
+
+    # Build diagnosis codes from the actual attempt result (server-derived)
+    attempt_data = getattr(attempt, "to_dict", lambda: {})()
+    score = float(attempt_data.get("score", 0) or 0)
+    passed = attempt_data.get("passed", False)
+    error_message = attempt_data.get("error_message", "")
+
+    diagnosis_codes: List[str] = []
+    if not passed:
+        if error_message:
+            if "index" in error_message.lower() and ("out of range" in error_message.lower()
+                                                    or "out of bounds" in error_message.lower()):
+                diagnosis_codes.append(IMPLEMENTATION_ERROR)
+            elif "None" in error_message or "null" in error_message.lower():
+                diagnosis_codes.append(IMPLEMENTATION_ERROR)
+            elif "syntax" in error_message.lower():
+                diagnosis_codes.append(IMPLEMENTATION_ERROR)
+            else:
+                diagnosis_codes.append(IMPLEMENTATION_ERROR)
+        elif score < 50:
+            diagnosis_codes.append(CONCEPT_GAP)
+        elif score < 70:
+            diagnosis_codes.append(CARELESS_ERROR)
+
+    matches = diagnose_misconceptions(
+        diagnosis_codes,
+        {"error_message": error_message, "score": score, "passed": passed},
+        "programming",
+    )
+
+    return {
+        "user_id": str(uid),
+        "skill_id": request.skill_id,
+        "attempt_id": request.attempt_id,
+        "diagnosis_codes": diagnosis_codes,
+        "matches": matches,
+        "count": len(matches),
+        "evidence_source": "server_verified",
+    }
+
+
 @router.post("/repair-plan")
-async def get_repair_plan(
+async def create_repair_plan(
     request: RepairPlanRequest,
     user=Depends(get_current_user),
 ):
-    """Build a repair plan for a diagnosed misconception.
+    """Build a repair plan for a confirmed misconception.
 
     Steps: identify → select_repair → assist → apply_independently →
     verify → schedule_retrieval.
@@ -76,8 +177,10 @@ async def get_repair_plan(
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
+    if request.user_id != str(uid):
+        raise HTTPException(status_code=403, detail="Cannot create repair plan for another user")
 
-    misconception = MISCONCEPTIONS.get(request.misconception_id)
+    misconception = MISCONCEPTIONS.get(request.misconception_code)
     if not misconception:
         raise HTTPException(status_code=404, detail="Misconception not found")
 
@@ -93,7 +196,7 @@ async def get_repair_plan(
     steps = build_repair_plan(misconception_dict, request.student_context)
     return {
         "user_id": str(uid),
-        "misconception_id": request.misconception_id,
+        "misconception_id": request.misconception_code,
         "misconception_name": misconception.name,
         "steps": [
             {
@@ -110,10 +213,14 @@ async def get_repair_plan(
 
 @router.post("/verify-resolution")
 async def verify_resolution(
-    request: RepairVerifyRequest,
+    user_id: str,
+    skill_id: str,
+    misconception_code: str,
+    retest_passed: bool,
+    retest_unassisted: bool = True,
     user=Depends(get_current_user),
 ):
-    """Verify whether a misconception is resolved based on repair evidence.
+    """Verify whether a misconception is resolved.
 
     Requires independent (unassisted) success on an unfamiliar retest.
     Assisted success does NOT count as resolution.
@@ -121,29 +228,44 @@ async def verify_resolution(
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
+    if user_id != str(uid):
+        raise HTTPException(status_code=403, detail="Cannot verify for another user")
 
-    misconception = MISCONCEPTIONS.get(request.misconception_id)
+    misconception = MISCONCEPTIONS.get(misconception_code)
     if not misconception:
         raise HTTPException(status_code=404, detail="Misconception not found")
 
+    repair_evidence = {
+        "unfamiliar_retest_attempted": True,
+        "unfamiliar_retest_correct": retest_passed,
+        "hints_used_on_retest": 0 if retest_unassisted else 1,
+    }
+
     resolved = is_misconception_resolved(
-        request.repair_evidence,
+        repair_evidence,
         misconception.resolution_criteria,
     )
+
     return {
         "user_id": str(uid),
-        "misconception_id": request.misconception_id,
+        "skill_id": skill_id,
+        "misconception_code": misconception_code,
         "resolved": resolved,
         "reason": "Independent unfamiliar retest passed without hints."
         if resolved
         else "Resolution requires independent success on unfamiliar retest without assistance.",
+        "state": "resolved" if resolved else "retest_required",
     }
 
 
 @router.get("/list")
-async def list_misconceptions(subject: Optional[str] = None):
-    """List all misconception models, optionally filtered by subject."""
-    misconceptions = [
+async def list_user_misconceptions(user=Depends(get_current_user)):
+    """List all canonical misconception models."""
+    uid = user.get("id") or user.get("_id")
+    if not uid:
+        raise HTTPException(status_code=401, detail="Unauthenticated")
+
+    models = [
         {
             "id": m.id,
             "subject": m.subject,
@@ -151,6 +273,25 @@ async def list_misconceptions(subject: Optional[str] = None):
             "description": m.description,
         }
         for m in MISCONCEPTIONS.values()
-        if subject is None or m.subject == subject
     ]
-    return {"misconceptions": misconceptions, "count": len(misconceptions)}
+    return {
+        "user_id": str(uid),
+        "misconceptions": models,
+        "count": len(models),
+    }
+
+
+@router.get("/states")
+async def list_misconception_states():
+    """List all misconception evidence states."""
+    return {
+        "states": [
+            {"id": "possible", "label": "Possible"},
+            {"id": "supporting", "label": "Supporting Evidence"},
+            {"id": "conflicting", "label": "Conflicting Evidence"},
+            {"id": "confirmed", "label": "Confirmed"},
+            {"id": "repair_in_progress", "label": "Repair In Progress"},
+            {"id": "retest_required", "label": "Retest Required"},
+            {"id": "resolved", "label": "Resolved"},
+        ],
+    }

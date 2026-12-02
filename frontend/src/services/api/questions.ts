@@ -159,6 +159,18 @@ export const questionsApi = {
     return request(`/api/v1/questions/company/${encodeURIComponent(company)}`);
   },
 
+  startAssessment(
+    definitionId: string,
+    aiMode: string = "prohibited",
+  ): Promise<{ sessionId: string; questions: QuestionItem[]; timeLimitSeconds: number }> {
+    return request(
+      `/api/v1/assessments/start/${encodeURIComponent(definitionId)}?ai_mode=${encodeURIComponent(aiMode)}`,
+      {
+        method: "POST",
+      },
+    );
+  },
+
   getCompanyQuestionList(
     company: string,
     category: string | null = null,

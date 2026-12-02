@@ -1,16 +1,27 @@
 """Captain Byte routes — contextual personal teacher backend.
 
-Provides /api/v1/captain-byte/respond for contextual teaching assistance.
+Uses the canonical plus-work CaptainByte service:
+
+class CaptainByte:
+    def __init__(self) -> None
+    async def respond(user_id, context: ActivityContext,
+                      student_message=None) -> CaptainByteResponse
+
+Singleton: captain_byte = CaptainByte()
+Convenience: get_captain_byte_response(user_id, context, student_message)
+
 Captain Byte never awards mastery, never reveals private answers, and
 respects activity-type assistance restrictions.
 """
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 
 from app.middleware.auth import get_current_user
-from app.services.captain_byte import get_captain_byte_response, ActivityContext
+from app.services.captain_byte import (
+    CaptainByte, ActivityContext, get_captain_byte_response,
+)
 
 router = APIRouter(prefix="/api/v1/captain-byte", tags=["captain-byte"])
 
@@ -79,5 +90,7 @@ async def captain_byte_respond(
         metadata=request.metadata,
     )
 
-    response = await get_captain_byte_response(str(uid), context, request.student_message)
+    response = await get_captain_byte_response(
+        str(uid), context, request.student_message
+    )
     return {"success": True, **response}
