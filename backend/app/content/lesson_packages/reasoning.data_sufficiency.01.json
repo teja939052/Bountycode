@@ -1,48 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.data_sufficiency.01",
-  "content_version": 1,
-  "skill_id": "reasoning.foundations",
-  "title": "Data Sufficiency",
-  "estimated_minutes": 10,
-  "experience": "assessment",
+  "content_version": 2,
+  "skill_id": "reasoning.data_sufficiency",
+  "title": "Data Sufficiency: Is the Information Enough?",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
   "activities": [
     {
-      "id": "compare",
-      "intent": "compare",
+      "id": "discover",
+      "intent": "discover",
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Evaluate statement sufficiency",
+      "objective": "Answer whether statement(s) alone or together are sufficient to answer.",
       "parameters": {
-        "question": "Is x > 0?",
-        "stmt_a": "x^2 > 0",
-        "stmt_b": "x > -1"
+        "question": "Is x > 0? Statement 1: x² > 0. Sufficient alone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No — x could be negative"
+          },
+          {
+            "id": "b",
+            "text": "Yes"
+          }
+        ]
       },
       "allowed_actions": [
-        "choose_option",
-        "reset"
+        "select_option"
       ],
       "assessment_ref": null,
-      "hints": [],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
-    },
-    {
-      "id": "predict",
-      "intent": "predict",
-      "widget_id": "numerical_entry",
-      "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Select the sufficiency option",
-      "parameters": {},
-      "allowed_actions": [
-        "submit"
-      ],
-      "assessment_ref": "reasoning.data_sufficiency.01.assess",
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "x² > 0 for both positive and negative x, so not sufficient alone."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -53,8 +43,8 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "reasoning.foundations",
-    "objective_hint": "Data Sufficiency",
+    "canonical_skill": "reasoning.data_sufficiency",
+    "objective_hint": "Data Sufficiency: Is the Information Enough?",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

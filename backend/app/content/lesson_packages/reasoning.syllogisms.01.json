@@ -3,34 +3,36 @@
   "lesson_id": "reasoning.syllogisms.01",
   "content_version": 2,
   "skill_id": "reasoning.syllogisms",
-  "title": "Syllogisms",
-  "estimated_minutes": 20,
+  "title": "Syllogisms: Deductive Elimination from Premises",
+  "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "constraint_puzzle",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Syllogisms draw conclusions from premises",
+      "objective": "If all A are B and all B are C, then all A are C (valid).",
       "parameters": {
-        "entities": [
-          "A",
-          "B",
-          "C"
-        ],
-        "constraints": [],
-        "seats": []
+        "question": "All men are mortal; Socrates is a man → Socrates is mortal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Valid"
+          },
+          {
+            "id": "b",
+            "text": "Invalid"
+          }
+        ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Syllogisms draw conclusions from premises",
-        "Valid conclusions must follow from all premises"
+        "Socrates is a man (A) and all men are mortal (B), so Socrates is mortal."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -39,46 +41,30 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "constraint_puzzle",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict the outcome for Syllogisms",
+      "objective": "All A are B. Some B are C. Can we conclude some A are C?",
       "parameters": {
-        "entities": [
-          "A",
-          "B",
-          "C"
-        ],
-        "constraints": [],
-        "seats": []
+        "question": "Conclusion valid?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No — not necessarily"
+          },
+          {
+            "id": "b",
+            "text": "Yes — always"
+          }
+        ]
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Syllogisms draw conclusions from premises",
-        "Valid conclusions must follow from all premises"
+        "The C's might not overlap with A's."
       ],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
-    },
-    {
-      "id": "construct",
-      "intent": "construct",
-      "widget_id": "code_sandbox",
-      "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Apply Syllogisms independently",
-      "parameters": {},
-      "allowed_actions": [
-        "run_tests",
-        "submit"
-      ],
-      "assessment_ref": "reasoning.syllogisms.01.construct.assess",
-      "hints": [],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -89,7 +75,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "reasoning.syllogisms",
-    "objective_hint": "Syllogisms",
+    "objective_hint": "Syllogisms: Deductive Elimination from Premises",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

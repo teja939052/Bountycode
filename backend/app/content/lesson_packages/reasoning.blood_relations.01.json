@@ -1,30 +1,38 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.blood_relations.01",
-  "content_version": 1,
-  "skill_id": "reasoning.foundations",
-  "title": "Blood Relations",
-  "estimated_minutes": 9,
-  "experience": "concept_journey",
+  "content_version": 2,
+  "skill_id": "reasoning.blood_relations",
+  "title": "Blood Relations: Decode Family Descriptions",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "numerical_entry",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Map family relationships",
+      "objective": "Break the phrase from the end: 'my father's son' = me (if male).",
       "parameters": {
-        "relation": "father",
-        "target": "self"
+        "question": "\"My father's only son's sister\" is my ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "sister"
+          },
+          {
+            "id": "b",
+            "text": "cousin"
+          }
+        ]
       },
       "allowed_actions": [
-        "trace",
-        "reset"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Father's only son = me; my sister."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -33,17 +41,29 @@
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Identify the relationship",
-      "parameters": {},
+      "scored": false,
+      "objective": "\"A is B's father; B is C's mother.\" A is C's ____.",
+      "parameters": {
+        "question": "Relationship =",
+        "options": [
+          {
+            "id": "a",
+            "text": "grandfather"
+          },
+          {
+            "id": "b",
+            "text": "uncle"
+          }
+        ]
+      },
       "allowed_actions": [
-        "submit"
+        "select_option"
       ],
-      "assessment_ref": "reasoning.blood_relations.01.assess",
+      "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "A → B → C: A is grandfather of C."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -54,8 +74,8 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "reasoning.foundations",
-    "objective_hint": "Blood Relations",
+    "canonical_skill": "reasoning.blood_relations",
+    "objective_hint": "Blood Relations: Decode Family Descriptions",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

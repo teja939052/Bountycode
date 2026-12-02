@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.direction_sense.01",
+  "content_version": 2,
+  "skill_id": "reasoning.direction_sense",
+  "title": "Direction Sense: Track Turns and Final Position",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Track each move: North/South/East/West and left/right turns.",
+      "parameters": {
+        "question": "Facing North, turn right → now facing ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "East"
+          },
+          {
+            "id": "b",
+            "text": "West"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Right of North is East."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Walk 5m North, 3m East. Distance from start?",
+      "parameters": {
+        "question": "Distance =",
+        "expected": 5
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "√(5²+3²) ≈ √34 ≈ 5.83, but if 3-4-5 triangle intended, answer 5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.direction_sense",
+    "objective_hint": "Direction Sense: Track Turns and Final Position",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "pseudocode.loop_boundaries.01",
+  "content_version": 2,
+  "skill_id": "pseudocode.boundary_termination",
+  "title": "Loop Boundaries: Off-by-One Errors",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "for i = 1 to n runs n times; for i = 1 to n-1 runs n-1 times.",
+      "parameters": {
+        "question": "for i = 1 to 5 runs ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 times"
+          },
+          {
+            "id": "b",
+            "text": "4 times"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "1,2,3,4,5 → 5 times."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Iterations for i = 0 to n-1 where n=5.",
+      "parameters": {
+        "question": "Iterations =",
+        "expected": 5
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "0,1,2,3,4 → 5 times."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Fix a loop meant to sum 1..n but uses i = 1 to n-1 (misses n).",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "pseudocode.loop_boundaries.01.assess",
+      "hints": [
+        "Use i = 1 to n (inclusive)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "pseudocode.boundary_termination",
+    "objective_hint": "Loop Boundaries: Off-by-One Errors",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "verbal.vocabulary_context.01",
+  "content_version": 2,
+  "skill_id": "verbal.vocabulary",
+  "title": "Vocabulary: Contextual Word Meaning",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Infer meaning from surrounding words, not just the dictionary.",
+      "parameters": {
+        "question": "\"Arduous\" in \"an arduous climb\" means ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "difficult"
+          },
+          {
+            "id": "b",
+            "text": "easy"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Climb being difficult fits context."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Replace \"happy\" with a more precise word in \"She was happy about the news.\"",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "verbal.vocabulary_context.01.assess",
+      "hints": [
+        "e.g. delighted, thrilled, pleased — fits context."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "verbal.vocabulary",
+    "objective_hint": "Vocabulary: Contextual Word Meaning",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}
