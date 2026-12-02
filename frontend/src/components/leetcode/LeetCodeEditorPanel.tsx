@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Editor from "@monaco-editor/react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Copy, Play, RotateCcw, Send, Terminal, Timer, XCircle } from "lucide-react";
+import { CheckCircle2, Copy, Play, RotateCcw, Send, Terminal, Timer, XCircle, Bot, Sparkles } from "lucide-react";
 import api from "../../services/api";
 import useReducedMotion from "../../hooks/useReducedMotion";
+import { Mentor } from "../../design-system/Mentor";
 
 const LANGUAGES = [
   { id: "python", label: "Python" },
@@ -88,6 +89,9 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState<string>("");
   const [mode, setMode] = useState<"sample" | "result" | "submissions">("sample");
+  const [captainMessage, setCaptainMessage] = useState<string>("");
+  const [captainLoading, setCaptainLoading] = useState(false);
+  const [captainMood, setCaptainMood] = useState<"welcome" | "briefing" | "proud" | "encouraging" | "serious" | "celebrating">("encouraging");
 
   const samples = useMemo(() => {
     const visible = Array.isArray(problem?.visible_test_cases) ? problem.visible_test_cases : [];
@@ -162,7 +166,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
       const data = await api.questions.submitCode(problemId, { code, language });
       setResult({ kind: "submit", ...data });
       setMode("result");
-      if (data?.solved) onSolved?.(data);
+      if (data?.passed || data?.all_passed) onSolved?.(data);
     } catch (err: any) {
       setError(err?.message || "Failed to submit solution");
       setMode("result");
@@ -170,6 +174,37 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
       setSubmitting(false);
     }
   }, [code, language, problemId, onSolved]);
+
+  const askCaptainByte = useCallback(async () => {
+    setCaptainLoading(true);
+    setCaptainMood("encouraging");
+    try {
+      const data = await api.captainByte.respond({
+        activity_type: "practice",
+        skill_id: problem?.skill_id || problem?.topic || "coding",
+        language,
+        code,
+        output: result?.stdout || result?.output || undefined,
+        expected_output: problem?.visible_test_cases?.[0]?.expected || undefined,
+        error_message: error || undefined,
+        test_results: result?.results || undefined,
+        hints_used: 0,
+        attempt_number: 1,
+        time_spent_seconds: 0,
+        question_id: problemId,
+        metadata: {
+          problem_title: problem?.title || problem?.question_title,
+          difficulty: problem?.difficulty,
+          verdict: summarizeVerdict(result).label,
+        },
+      });
+      setCaptainMessage(data.message || "Captain Byte is thinking...");
+    } catch (err: any) {
+      setCaptainMessage("Captain Byte is taking a break. Try running your code first, then ask for help.");
+    } finally {
+      setCaptainLoading(false);
+    }
+  }, [code, language, problem, problemId, result, error, summarizeVerdict]);
 
   const verdict = summarizeVerdict(result);
   const completedCount = result?.results?.filter((r: any) => r.passed).length || 0;
@@ -229,6 +264,14 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
           >
             <Copy size={12} />
             Copy
+          </button>
+          <button
+            onClick={askCaptainByte}
+            disabled={captainLoading}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-brand-primary/15 bg-white px-3 py-2 text-xs font-semibold text-brand-muted transition-colors hover:text-text-primary disabled:opacity-50"
+          >
+            <Bot size={12} />
+            Captain Byte
           </button>
         </div>
       </div>
@@ -319,9 +362,17 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
                   {error}
                 </div>
               )}
-              {result && !error && (
-                <div className="space-y-3">
-                  <div className={`rounded-2xl border p-4 ${result.solved || result.all_passed ? "border-emerald-200 bg-emerald-50" : "border-brand-gold/20 bg-brand-gold-pale"}`}>
+                  {result && !error && (
+                    <div className="space-y-3">
+                      {captainMessage && (
+                        <Mentor
+                          mood={captainMood}
+                          message={captainMessage}
+                          size="compact"
+                          className="rounded-2xl border border-brand-primary/10 bg-brand-bg p-4"
+                        />
+                      )}
+                      <div className={`rounded-2xl border p-4 ${result.solved || result.all_passed ? "border-emerald-200 bg-emerald-50" : "border-brand-gold/20 bg-brand-gold-pale"}`}>
                     <div className={`text-sm font-semibold ${result.solved || result.all_passed ? "text-emerald-700" : "text-brand-coral"}`}>
                       {result.summary || verdict.detail}
                     </div>

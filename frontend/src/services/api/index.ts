@@ -6,6 +6,7 @@ import { aptitudeApi } from "./aptitude.ts";
 import { behavioralApi } from "./behavioral.ts";
 import { hrApi } from "./hr.ts";
 
+import { captainByteApi } from "./captainByte.ts";
 import { codingApi, compilerApi } from "./coding.ts";
 import { questionsApi } from "./questions.ts";
 import { toolsApi } from "./tools.ts";
@@ -54,6 +55,7 @@ const api = {
   hr: hrApi,
   coding: codingApi,
   compiler: compilerApi,
+  captainByte: captainByteApi,
   questions: questionsApi,
   tools: toolsApi,
   companyMocks: companyMocksApi,
