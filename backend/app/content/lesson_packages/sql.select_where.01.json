@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.select_where.01",
+  "content_version": 2,
+  "skill_id": "sql.where_filtering",
+  "title": "SQL SELECT & WHERE: Filter Rows by Condition",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "SELECT retrieves columns; WHERE filters rows by a condition.",
+      "parameters": {
+        "question": "Which clause filters rows?",
+        "options": [
+          {
+            "id": "a",
+            "text": "WHERE"
+          },
+          {
+            "id": "b",
+            "text": "ORDER BY"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "WHERE applies a row-level condition."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Rows where salary > 50000 in a 4-row table with 2 qualifying.",
+      "parameters": {
+        "question": "Qualifying rows =",
+        "expected": 2
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count rows meeting the condition."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write SQL: select name from Employees where department = 'Sales'.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "sql.select_where.01.assess",
+      "hints": [
+        "SELECT name FROM Employees WHERE department = 'Sales';"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "sql.where_filtering",
+    "objective_hint": "SQL SELECT & WHERE: Filter Rows by Condition",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

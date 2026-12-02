@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.null_three_valued.01",
+  "content_version": 2,
+  "skill_id": "sql.where_filtering",
+  "title": "SQL NULL: Three-Valued Logic (TRUE/FALSE/UNKNOWN)",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "NULL is unknown, not a value. col = NULL is UNKNOWN, not TRUE.",
+      "parameters": {
+        "question": "NULL = NULL evaluates to ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "UNKNOWN"
+          },
+          {
+            "id": "b",
+            "text": "TRUE"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use IS NULL to test for NULL."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which correctly tests for missing salary?",
+      "parameters": {
+        "question": "Correct test:",
+        "options": [
+          {
+            "id": "a",
+            "text": "salary IS NULL"
+          },
+          {
+            "id": "b",
+            "text": "salary = NULL"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "IS NULL is the correct predicate."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "sql.where_filtering",
+    "objective_hint": "SQL NULL: Three-Valued Logic (TRUE/FALSE/UNKNOWN)",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

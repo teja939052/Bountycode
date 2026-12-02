@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.group_by_having.01",
+  "content_version": 2,
+  "skill_id": "sql.group_by_aggregation",
+  "title": "SQL GROUP BY & HAVING: Aggregate Then Filter Groups",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "GROUP BY groups rows; HAVING filters groups after aggregation.",
+      "parameters": {
+        "question": "HAVING filters ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "groups after aggregation"
+          },
+          {
+            "id": "b",
+            "text": "rows before grouping"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "WHERE filters rows; HAVING filters groups."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write SQL: department, count(*) from Employees group by department having count(*) > 2.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "sql.group_by_having.01.assess",
+      "hints": [
+        "SELECT department, count(*) FROM Employees GROUP BY department HAVING count(*) > 2;"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "sql.group_by_aggregation",
+    "objective_hint": "SQL GROUP BY & HAVING: Aggregate Then Filter Groups",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

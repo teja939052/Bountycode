@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "git.basics_commit_graph.01",
+  "content_version": 2,
+  "skill_id": "software_engineering.git_version_control",
+  "title": "Git Basics: Commits Form a Directed Graph",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Each commit points to its parent(s), forming a commit graph.",
+      "parameters": {
+        "question": "A commit with two parents is a ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "merge commit"
+          },
+          {
+            "id": "b",
+            "text": "normal commit"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Two parents = merge."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Describe: git init creates a repo; git add stages; git commit saves.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "git.basics_commit_graph.01.assess",
+      "hints": [
+        "init → add → commit workflow."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "software_engineering.git_version_control",
+    "objective_hint": "Git Basics: Commits Form a Directed Graph",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "lesson_id": "testing.unit_vs_integration.01",
+  "content_version": 2,
+  "skill_id": "software_engineering.testing_unit",
+  "title": "Testing: Unit vs Integration Tests",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Unit tests check one function in isolation; integration tests check components together.",
+      "parameters": {
+        "question": "Unit tests target ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a single function/module"
+          },
+          {
+            "id": "b",
+            "text": "the whole system"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Unit = isolated piece."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "apply",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a unit test for a function add(a, b) returning a+b.",
+      "parameters": {},
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": "testing.unit_vs_integration.01.assess",
+      "hints": [
+        "assert add(2, 3) == 5."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "software_engineering.testing_unit",
+    "objective_hint": "Testing: Unit vs Integration Tests",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

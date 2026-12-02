@@ -1,50 +1,62 @@
 {
   "schema_version": 1,
   "lesson_id": "os.cpu_scheduling_fcfs.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "os.cpu_scheduling_algorithms",
-  "title": "CPU Scheduling \u2014 FCFS",
-  "estimated_minutes": 20,
+  "title": "OS CPU Scheduling: First-Come-First-Served (FCFS)",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "system_lab",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Simulate cpu scheduling \u2014 fcfs",
+      "objective": "FCFS runs processes in arrival order. Waiting time = start − arrival; turnaround = completion − arrival.",
       "parameters": {
-        "scenario": "default",
-        "parameters": {}
+        "question": "FCFS schedules by ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "arrival order"
+          },
+          {
+            "id": "b",
+            "text": "shortest job first"
+          }
+        ]
       },
       "allowed_actions": [
-        "configure",
-        "run",
-        "reset"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "First come, first served."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
-      "intent": "construct",
-      "widget_id": "code_sandbox",
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Implement cpu scheduling \u2014 fcfs",
-      "parameters": {},
+      "scored": false,
+      "objective": "Process P1 arrives 0, burst 5; P2 arrives 1, burst 2. P1 waiting time.",
+      "parameters": {
+        "question": "P1 waiting =",
+        "expected": 0
+      },
       "allowed_actions": [
-        "run_tests",
+        "enter_value",
         "submit"
       ],
-      "assessment_ref": "os.cpu_scheduling_fcfs.01.assess",
-      "hints": [],
+      "assessment_ref": null,
+      "hints": [
+        "P1 starts at 0 → waiting 0."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -55,9 +67,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "os.cpu_scheduling_algorithms",
-    "objective_hint": "cpu scheduling \u2014 fcfs",
-    "misconception_reference": null,
-    "hint_reference": null,
+    "objective_hint": "OS CPU Scheduling: First-Come-First-Served (FCFS)",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

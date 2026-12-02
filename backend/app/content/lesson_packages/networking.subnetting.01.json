@@ -1,51 +1,62 @@
 {
   "schema_version": 1,
   "lesson_id": "networking.subnetting.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "networking.subnetting",
-  "title": "Subnetting \u2014 Dividing Networks",
-  "estimated_minutes": 25,
+  "title": "Subnetting: Divide a Network into Smaller Subnets",
+  "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "network_lab",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand IPv4 subnetting and prefix borrowing",
+      "objective": "A subnet mask splits an IP into network and host portions.",
       "parameters": {
-        "network": "192.168.1.0",
-        "prefix": 24,
-        "new_prefix": 26
+        "question": "/24 leaves ___ bits for hosts.",
+        "options": [
+          {
+            "id": "a",
+            "text": "8"
+          },
+          {
+            "id": "b",
+            "text": "16"
+          }
+        ]
       },
       "allowed_actions": [
-        "configure",
-        "observe",
-        "reset"
+        "select_option"
       ],
       "assessment_ref": null,
       "hints": [
-        "Borrowing host bits creates more subnets but fewer hosts per subnet"
+        "32 − 24 = 8 host bits."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
-      "id": "assess",
-      "intent": "construct",
-      "widget_id": "code_sandbox",
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
       "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Apply subnetting \u2014 dividing networks",
-      "parameters": {},
+      "scored": false,
+      "objective": "Usable hosts in a /24 subnet.",
+      "parameters": {
+        "question": "Usable hosts =",
+        "expected": 254
+      },
       "allowed_actions": [
-        "run_tests",
+        "enter_value",
         "submit"
       ],
-      "assessment_ref": "networking.subnetting.01.assess",
-      "hints": [],
+      "assessment_ref": null,
+      "hints": [
+        "2^8 − 2 = 254 (subtract network and broadcast)."
+      ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -56,7 +67,7 @@
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "networking.subnetting",
-    "objective_hint": "Subnetting \u2014 Dividing Networks",
+    "objective_hint": "Subnetting: Divide a Network into Smaller Subnets",
     "repair_suitable": false,
     "transfer_suitable": true,
     "independent_assessment_eligible": true

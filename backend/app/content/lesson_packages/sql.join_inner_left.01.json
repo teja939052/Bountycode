@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "lesson_id": "sql.join_inner_left.01",
+  "content_version": 2,
+  "skill_id": "sql.inner_join",
+  "title": "SQL JOINs: INNER vs LEFT — Matching vs Preserving Rows",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "INNER JOIN keeps only matching rows; LEFT JOIN keeps all left rows.",
+      "parameters": {
+        "question": "LEFT JOIN preserves ____.",
+        "options": [
+          {
+            "id": "a",
+            "text": "all rows from the left table"
+          },
+          {
+            "id": "b",
+            "text": "only matching rows"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "LEFT = keep all left, match where possible."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "INNER JOIN of 3 left rows all matching right → result rows.",
+      "parameters": {
+        "question": "Rows =",
+        "expected": 3
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "All 3 match → 3 rows."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "sql.inner_join",
+    "objective_hint": "SQL JOINs: INNER vs LEFT — Matching vs Preserving Rows",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}
