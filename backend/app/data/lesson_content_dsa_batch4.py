@@ -290,7 +290,7 @@ HAND_CRAFTED_DSA_BATCH4_LESSONS.update(dict([
             "BFS/DFS O(V + E)",
             "Adjacency list/matrix",
         ],
-        next_steps="DSA batch 3 complete.",
+        next_steps="Learn Heap.",
     ),
     _lesson(
         lesson_id="dsa-l03-05",
