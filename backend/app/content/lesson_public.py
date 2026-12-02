@@ -13,7 +13,9 @@ _PRIVATE_KEYS = frozenset({
     "expected_assignment", "expected_output", "expected_result",
     "hidden_testcases", "hidden_test_cases", "private_data",
     "solution", "solutions", "answer_key", "grading_key",
-    "misconception_feedback", "fix_steps",
+    "misconception_feedback", "fix_steps", "correctIndex", "tests",
+    "correctAnswer", "correctOrder", "hiddenTests", "hiddenTestCases",
+    "expected_failure", "reference_solution", "grading",
 })
 
 
@@ -43,7 +45,8 @@ def public_lesson_content(lesson: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(original, dict) or not isinstance(step, dict):
             continue
         if (
-            original.get("answer")
+            original.get("type") in {"quiz", "exercise"}
+            or original.get("answer")
             or original.get("options")
             or original.get("test_cases")
             or original.get("expected_assignment")
