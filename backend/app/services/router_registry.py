@@ -43,6 +43,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     RouteEntry("app.routes.onboarding_launch", "router", "/api/v1/onboarding", ["onboarding-launch"], True),
     RouteEntry("app.routes.onboarding_diagnostic", "router", "/api/v1/onboarding/diagnostic", ["onboarding-diagnostic"], True),
     RouteEntry("app.routes.onboarding_doors", "router", "/api/v1/onboarding/doors", ["onboarding-doors"], True),
+    RouteEntry("app.routes.onboarding_intelligence", "router", "/api/v1/onboarding", ["onboarding-intelligence"], True),
 
     # Academy
     RouteEntry("app.routes.academy_diagnostic", "router", "/api/v1/academy/diagnostic", ["academy-diagnostic"], True),
@@ -77,6 +78,9 @@ ROUTE_REGISTRY: list[RouteEntry] = [
 
     # Blog
     RouteEntry("app.routes.blog", "router", "/api/v1/blog", ["blog"], True),
+
+    # Captain Byte
+    RouteEntry("app.routes.captain_byte", "router", "/api/v1/captain-byte", ["captain-byte"], True),
 
     # Career profile
     RouteEntry("app.routes.career_profile", "router", "/api/v1/profile", ["career-profile"], True),
@@ -189,6 +193,9 @@ ROUTE_REGISTRY: list[RouteEntry] = [
 
     # Metrics
     RouteEntry("app.routes.metrics", "router", "/api/v1/metrics", ["metrics"], True),
+
+    # Misconception
+    RouteEntry("app.routes.misconception", "router", "/api/v1/misconception", ["misconception"], True),
 
     # Mock interview
     RouteEntry("app.routes.mock_interview", "router", "/api/v1/interview", ["mock-interview"], True),

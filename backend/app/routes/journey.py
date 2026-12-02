@@ -1,122 +1,122 @@
-"""Journey routes — today's plan and personalized roadmap."""
+"""Journey routes — today's plan and personalized roadmap.
 
-from fastapi import APIRouter, Depends
-from pydantic import BaseModel, Field
-from typing import List, Optional, Dict, Any
+Uses Session 2 intelligence services: daily planner, skill assessment,
+and adaptive learning. Session 1 owns the curriculum content; Session 2
+owns the personalized sequencing and presentation.
+"""
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
+from typing import Optional, Dict, Any
 
 from app.middleware.auth import get_current_user
-from app.content.curriculum_manifest import CURRICULUM_MANIFEST
-
+from app.services.daily_planner import get_daily_plan
+from app.services.skill_assessment import get_user_skills, get_readiness_score
+from app.services.adaptive_learning import get_next_action
 
 router = APIRouter(prefix="/api/v1/journey", tags=["journey"])
 
 
-@router.get("/today")
-async def get_today(user=Depends(get_current_user)):
-    """Get today's personalized learning plan."""
-    skills = {}
-    for domain in CURRICULUM_MANIFEST.domains:
-        for topic in domain.topics:
-            for skill in topic.atomic_skills:
-                skills[skill.id] = {
-                    "id": skill.id,
-                    "name": skill.atomic_skill,
-                    "domain": skill.domain,
-                    "topic": topic.id,
-                    "concept": skill.concept,
-                    "score": 0,
-                    "mastery_level": "not_assessed",
-                    "status": skill.status,
-                }
+@router.get("/state")
+async def get_journey_state(user=Depends(get_current_user)):
+    """Get the complete journey state for a user.
 
-    # Build today's plan from weak skills
-    weak_skills = [
-        (sid, s) for sid, s in skills.items()
-        if s.get("score", 0) < 70
-    ]
-    weak_skills.sort(key=lambda x: x[1].get("score", 0))
+    Includes today's plan, skill assessment, readiness, and next action.
+    This is the single entry point for the Journey page.
+    """
+    uid = user.get("id") or user.get("_id")
+    if not uid:
+        raise HTTPException(status_code=401, detail="Unauthenticated")
 
-    missions = []
-    for sid, skill in weak_skills[:5]:
-        missions.append({
-            "id": f"mission_{sid}",
-            "type": "lesson",
-            "title": f"Master {skill.get('name', sid)}",
-            "description": f"Improve your {skill.get('concept', 'skill')} understanding",
-            "reason": f"Current score: {skill.get('score', 0)}% - needs improvement",
-            "estimated_minutes": 25,
-            "skill_id": sid,
-            "question_id": sid,
-            "to": f"/lab/{sid}",
-        })
+    # Today's plan
+    today = await get_daily_plan(str(uid))
 
-    if not missions:
-        missions.append({
-            "id": "mission_review",
-            "type": "review",
-            "title": "Review strong skills",
-            "description": "Maintain your mastery through spaced repetition",
-            "reason": "All core skills are above 70% - time for review",
-            "estimated_minutes": 15,
-            "skill_id": None,
-            "question_id": None,
-            "to": "/academy",
-        })
+    # Skill assessment
+    skills = await get_user_skills(str(uid))
+
+    # Readiness
+    readiness = await get_readiness_score(str(uid))
+
+    # Determine next action from today's plan
+    next_action = today.get("next_action")
 
     return {
-        "user_id": user["id"],
-        "date": "2026-11-30",
-        "missions": missions,
-        "total_estimated_minutes": sum(m["estimated_minutes"] for m in missions),
+        "user_id": str(uid),
+        "today": today,
+        "skills": skills,
+        "readiness": readiness,
+        "next_action": next_action,
         "total_skills": len(skills),
-        "completed_skills": sum(1 for s in skills.values() if s.get("score", 0) >= 70),
+        "mastered_skills": sum(1 for s in skills if s.get("mastery_probability", 0) >= 0.80),
+        "assessed_skills": sum(1 for s in skills if s.get("status") != "insufficient_evidence"),
     }
+
+
+@router.get("/today")
+async def get_journey_today(user=Depends(get_current_user)):
+    """Get today's personalized learning plan (alias for /api/v1/study/today)."""
+    from app.routes.study import get_study_today
+    return await get_study_today(user)
 
 
 @router.get("/roadmap")
-async def get_roadmap(company: str = None, user=Depends(get_current_user)):
-    """Get personalized learning roadmap."""
-    skills = {}
-    for domain in CURRICULUM_MANIFEST.domains:
-        for topic in domain.topics:
-            for skill in topic.atomic_skills:
-                skills[skill.id] = {
-                    "id": skill.id,
-                    "name": skill.atomic_skill,
-                    "domain": skill.domain,
-                    "topic": topic.id,
-                    "concept": skill.concept,
-                    "score": 0,
-                    "mastery_level": "not_assessed",
-                    "status": skill.status,
-                }
+async def get_roadmap(company: Optional[str] = None, user=Depends(get_current_user)):
+    """Get personalized learning roadmap based on BKT mastery.
 
-    path = []
-    for domain in CURRICULUM_MANIFEST.domains:
-        for topic in domain.topics:
-            for skill in topic.atomic_skills:
-                current_score = skills.get(skill.id, {}).get("score", 0)
-                path.append({
-                    "skill_id": skill.id,
-                    "skill_name": skill.atomic_skill,
-                    "domain": domain.id,
-                    "topic": topic.id,
-                    "concept": skill.concept,
-                    "current_score": current_score,
-                    "target_score": 70,
-                    "estimated_minutes": skill.estimated_minutes,
-                    "prerequisites": skill.prerequisite_skills,
-                    "status": "completed" if current_score >= 70 else ("in_progress" if current_score > 0 else "not_started"),
-                    "pattern_family": skill.pattern_family,
-                    "misconceptions": skill.misconceptions,
-                })
+    Uses real skill data from the learner state, not stubbed scores.
+    """
+    uid = user.get("id") or user.get("_id")
+    if not uid:
+        raise HTTPException(status_code=401, detail="Unauthenticated")
+
+    skills = await get_user_skills(str(uid))
+
+    roadmap = []
+    for s in skills:
+        roadmap.append({
+            "skill_id": s["skill_id"],
+            "skill_name": s["name"],
+            "domain": s.get("topic", ""),
+            "topic": s.get("topic", ""),
+            "current_score": round(s.get("mastery_probability", 0) * 100, 1),
+            "target_score": 80,
+            "status": "mastered" if s.get("mastery_probability", 0) >= 0.80
+                       else ("developing" if s.get("mastery_probability", 0) >= 0.30
+                            else ("assessed" if s.get("status") != "insufficient_evidence"
+                                 else "not_started")),
+            "mastery_probability": s.get("mastery_probability", 0),
+            "distinct_questions": s.get("distinct_questions", 0),
+            "total_attempts": s.get("total_attempts", 0),
+        })
+
+    roadmap.sort(key=lambda x: x["current_score"])
 
     return {
-        "user_id": user["id"],
+        "user_id": str(uid),
         "company": company,
-        "total_skills": len(path),
-        "completed": sum(1 for s in path if s["status"] == "completed"),
-        "in_progress": sum(1 for s in path if s["status"] == "in_progress"),
-        "not_started": sum(1 for s in path if s["status"] == "not_started"),
-        "path": path,
+        "total_skills": len(roadmap),
+        "mastered": sum(1 for s in roadmap if s["status"] == "mastered"),
+        "developing": sum(1 for s in roadmap if s["status"] == "developing"),
+        "not_started": sum(1 for s in roadmap if s["status"] == "not_started"),
+        "roadmap": roadmap,
     }
+
+
+@router.get("/next-action")
+async def get_next_action(
+    target_skill_id: str,
+    time_budget_minutes: float = 30.0,
+    user=Depends(get_current_user),
+):
+    """Get the canonical next action for a target skill.
+
+    Uses BKT + prerequisite graph + BALMA action ranking.
+    """
+    uid = user.get("id") or user.get("_id")
+    if not uid:
+        raise HTTPException(status_code=401, detail="Unauthenticated")
+
+    result = await get_next_action(
+        str(uid), target_skill_id, time_budget_minutes
+    )
+    return result
