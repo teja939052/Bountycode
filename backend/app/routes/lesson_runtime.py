@@ -17,6 +17,7 @@ from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
 from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
+from app.content.lesson_public import public_lesson_content
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -103,6 +104,7 @@ class InteractResponse(BaseModel):
     misconception_id: Optional[str] = None
     hint: Optional[str] = None
     private_data: Dict[str, Any] = Field(default_factory=dict)
+    evidence_persisted: bool = False
 
 
 class ViewResponse(BaseModel):
@@ -114,9 +116,15 @@ async def start_session(
     req: StartSessionRequest,
     user=Depends(get_current_user),
 ):
-    """Start a durable lesson session for the authenticated student."""
+    """Start a process-local formative session for the authenticated student."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
-    session = LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    if not is_servable(req.lesson_id):
+        raise HTTPException(status_code=404, detail="Lesson not found")
+    try:
+        session = LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    except ValueError as exc:
+        # The existing runtime rejects unknown or quarantined lessons.
+        raise HTTPException(status_code=404, detail="Lesson not found") from exc
     return StartSessionResponse(
         session_id=session.session_id,
         lesson_id=session.lesson_id,
@@ -187,6 +195,8 @@ async def interact(
     )
 
     if error:
+        if error == "submission_conflict":
+            raise HTTPException(status_code=409, detail="Submission ID reused with different action or payload")
         if error == "session_ownership_mismatch":
             raise HTTPException(status_code=403, detail="Session ownership mismatch")
         if error == "lesson_quarantined":
@@ -211,7 +221,7 @@ async def interact(
         next_state=result.next_state.value,
         misconception_id=result.misconception_id,
         hint=result.hint,
-        private_data=result.private_data,
+        private_data={},  # Never expose internal evaluator payloads.
     )
 
 
@@ -256,9 +266,9 @@ async def get_simulation_view(
 async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1)):
     """Get lesson content by slug for frontend rendering."""
     lesson = LESSON_CONTENT_CACHE.get(slug)
-    if lesson is None:
-        raise HTTPException(status_code=404, detail=f"Lesson not found: {slug}")
-    return lesson
+    if lesson is None or not is_servable(slug):
+        raise HTTPException(status_code=404, detail="Lesson not found")
+    return public_lesson_content(lesson)
 
 
 @router.get("/content")
@@ -270,9 +280,10 @@ async def list_lesson_content():
                 "id": lid,
                 "title": ldict.get("title", lid),
                 "concept": ldict.get("concept", ""),
-                "canonical_skill": ldict.get("canonical_skill", ""),
+                "canonical_skill": ldict.get("canonical_skill", ldict.get("skill_id", "")),
                 "estimated_minutes": ldict.get("estimated_minutes", 15),
             }
             for lid, ldict in LESSON_CONTENT_CACHE.items()
+            if is_servable(lid)
         ]
     }
