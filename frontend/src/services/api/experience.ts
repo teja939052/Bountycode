@@ -1,5 +1,5 @@
 import { requestWithRetry as request } from "./request";
-import type { ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile } from "@/components/learning/experience/contracts";
+import type { ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile, ActivityCard } from "@/components/learning/experience/contracts";
 import type { DailyPlan } from "@/components/learning/PreparationWorkspace";
 
 type EvidenceRow = { skill_id: string; name: string; domain: string; mastery_level: unknown; distinct_questions: number };
@@ -28,6 +28,16 @@ async function today(minutes?: number): Promise<Screen> {
 async function profile(): Promise<StudyProfile> {
   return request<StudyProfile>("/api/v1/study/preferences", fresh);
 }
+type ReleasedQuestion = { id: string; title: string; skill_id: string; type: string; difficulty: string; estimated_minutes: number; companies: string[] };
+async function releasedActivities(company?: string): Promise<ActivityCard[]> {
+  const query = new URLSearchParams({ limit: "100" });
+  if (company) query.set("company", company);
+  const first = await request<{ questions: ReleasedQuestion[]; pages: number; total: number }>("/api/v1/questions/browse?" + query, fresh);
+  // Bound the initial workspace payload. The catalog route supports pagination.
+  return first.questions.map(q => ({ id: q.id, title: q.title, domain: q.skill_id.split(".")[0],
+    kind: q.type, minutes: q.estimated_minutes, difficulty: q.difficulty, launchable: false,
+    reason: "Released catalog item. Server-owned practice session integration pending." }));
+}
 function unavailable(feature: string): never {
   throw new Error(feature + " is not connected to a verified, server-owned activity session yet.");
 }
@@ -50,16 +60,16 @@ export const experienceApi: ExperiencePort = {
       }
       case "companies": {
         const p = await profile();
-        return { kind: "companies", targets: p.targets.map(t => {
+        return { kind: "companies", targets: await Promise.all(p.targets.map(async t => {
           const company = p.options.find(c => c.id === t.company_id);
           const role = company?.roles.find(r => r.id === t.role_id);
           return { id: t.company_id + ":" + t.role_id, company: company?.name ?? t.company_id,
             role: role?.name ?? t.role_id, deadline: t.deadline,
             readiness: { status: "blueprint_unverified", score: null },
-            activities: [], blueprint_note: "Target saved. Verified role blueprint and released activities required." };
-        }) };
+            activities: await releasedActivities(t.company_id), blueprint_note: "Released company-tagged content (up to 100 items). Role blueprint and sessions still require verification." };
+        })) };
       }
-      case "practice": return unavailable("Trusted question practice");
+      case "practice": return { kind: "practice", activities: await releasedActivities() };
       case "assessments": return unavailable("Mock assessment");
       case "interview": return unavailable("Adaptive interview");
     }
