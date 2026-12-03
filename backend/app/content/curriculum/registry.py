@@ -9,6 +9,18 @@ from typing import Dict, Any, Optional, List
 
 from app.content.curriculum.vertical_slice_variables import VERTICAL_SLICE
 from app.content.curriculum.control_flow import CONTROL_FLOW_SLICE
+from app.content.curriculum.c_control_flow import C_CONTROL_FLOW_LESSONS
+from app.content.curriculum.c_loops import C_LOOPS_LESSONS
+from app.content.curriculum.c_functions import C_FUNCTIONS_LESSONS
+from app.content.curriculum.c_arrays_strings import C_ARRAYS_LESSONS
+from app.content.curriculum.c_pointers_memory import C_POINTERS_LESSONS
+from app.content.curriculum.c_structs_files import C_STRUCTS_LESSONS
+from app.content.curriculum.cpp_classes import CPP_CLASSES_LESSONS
+from app.content.curriculum.cpp_inheritance import CPP_INHERITANCE_LESSONS
+from app.content.curriculum.cpp_templates import CPP_TEMPLATES_LESSONS
+from app.content.curriculum.python_fundamentals import PYTHON_FUNDAMENTALS_LESSONS
+from app.content.curriculum.python_collections import PYTHON_COLLECTIONS_LESSONS
+from app.content.curriculum.python_oop import PYTHON_OOP_LESSONS
 from app.content.curriculum.quant_percentages import PERCENTAGES_LESSON
 from app.content.curriculum.quant_ratio_proportion import RATIO_PROPORTION_LESSON
 from app.content.curriculum.quant_averages import AVERAGES_LESSON
@@ -33,7 +45,6 @@ from app.content.curriculum.pseudocode_fundamentals import PSEUDOCODE_FUNDAMENTA
 from app.content.curriculum.binary_search import BINARY_SEARCH_LESSON
 from app.content.curriculum.sorting_basics import SORTING_BASICS_LESSON
 from app.content.curriculum.linked_list import LINKED_LIST_LESSON
-from app.content.curriculum.python_loops import PYTHON_LOOPS_LESSON
 from app.content.curriculum.computational_thinking import CT_LESSONS, get_lesson as get_ct_lesson
 from app.data.worlds_data import WORLD_REGISTRY
 
@@ -79,6 +90,38 @@ LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
     "blood_relations": BLOOD_RELATIONS_LESSON,
     "reading_comprehension": READING_COMPREHENSION_LESSON,
     "data_structures_intro": ARRAYS_STRINGS_LESSON,
+    # C Programming lessons
+    "c.fundamentals.intro.01": C_FUNDAMENTALS_LESSON,
+    "c.control_flow.if_else.01": C_CONTROL_FLOW_LESSONS["c.control_flow.if_else.01"],
+    "c.loops.for.02": C_LOOPS_LESSONS["c.loops.for.02"],
+    "c.loops.while.02": C_LOOPS_LESSONS["c.loops.while.02"],
+    "c.functions.intro.02": C_FUNCTIONS_LESSONS["c.functions.intro.02"],
+    "c.functions.pass_by_value.02": C_FUNCTIONS_LESSONS["c.functions.pass_by_value.02"],
+    "c.arrays.declaration.02": C_ARRAYS_LESSONS["c.arrays.declaration.02"],
+    "c.arrays.multidimensional.02": C_ARRAYS_LESSONS["c.arrays.multidimensional.01"],
+    "c.pointers.intro.02": C_POINTERS_LESSONS["c.pointers.intro.02"],
+    "c.pointers.arithmetic.02": C_POINTERS_LESSONS["c.pointers.arithmetic.01"],
+    "c.structs.definition.02": C_STRUCTS_LESSONS["c.structs.definition.01"],
+    "c.structs.fileio.01": C_STRUCTS_LESSONS["c.structs.fileio.01"],
+    # C++ Programming lessons
+    "cpp.fundamentals.intro.01": CPP_FUNDAMENTALS_LESSONS["cpp.fundamentals.intro.01"],
+    "cpp.functions.intro.01": CPP_FUNDAMENTALS_LESSONS["cpp.functions.intro.01"],
+    "cpp.classes.objects.01": CPP_CLASSES_LESSONS["cpp.classes.objects.01"],
+    "cpp.constructors.destructors.01": CPP_CLASSES_LESSONS["cpp.constructors.destructors.01"],
+    "cpp.inheritance.intro.01": CPP_INHERITANCE_LESSONS["cpp.inheritance.intro.01"],
+    "cpp.inheritance.virtual.01": CPP_INHERITANCE_LESSONS["cpp.inheritance.virtual.01"],
+    "cpp.templates.intro.01": CPP_TEMPLATES_LESSONS["cpp.templates.intro.01"],
+    "cpp.stl.vector.01": CPP_TEMPLATES_LESSONS["cpp.stl.vector.01"],
+    # Python Programming lessons
+    "python.basics.intro.01": PYTHON_FUNDAMENTALS_LESSONS["python.basics.intro.01"],
+    "python.control_flow.if_else.01": PYTHON_FUNDAMENTALS_LESSONS["python.control_flow.if_else.01"],
+    "python.collections.lists.01": PYTHON_COLLECTIONS_LESSONS["python.collections.lists.01"],
+    "python.collections.dicts.01": PYTHON_COLLECTIONS_LESSONS["python.collections.dicts.01"],
+    "python.oop.classes.01": PYTHON_OOP_LESSONS["python.oop.classes.01"],
+    "python.oop.inheritance.01": PYTHON_OOP_LESSONS["python.oop.inheritance.01"],
+    # Java Programming lessons
+    "java.fundamentals.intro.01": JAVA_FUNDAMENTALS_LESSONS["java.fundamentals.intro.01"],
+    "java.classes.objects.01": JAVA_FUNDAMENTALS_LESSONS["java.classes.objects.01"],
 }
 
 # Register Computational Thinking lessons (50 lessons, Session 1 + Session 2 integrated)
