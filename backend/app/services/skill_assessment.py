@@ -164,7 +164,7 @@ async def get_user_skills(
                 ),
             })
 
-        skills.sort(key=lambda s: s["mastery_probability"])
+        skills.sort(key=lambda s: (s["mastery_probability"] is not None, s["mastery_probability"] or 0))
         return skills
 
 
