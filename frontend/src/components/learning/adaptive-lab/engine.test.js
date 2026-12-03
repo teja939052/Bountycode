@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildLab, controls, diagnose, contextualHint, nextChallenge } from "./engine.js";
+import { buildLab, controls, diagnose, contextualHint, nextChallenge, modelFromObservations, selectContrast } from "./engine.js";
 
 describe("adaptive formative runtime", () => {
   it("matches independent reference implementations for all bounded inputs", () => {
@@ -49,5 +49,28 @@ describe("adaptive formative runtime", () => {
     expect(()=>buildLab("search",{size:1000})).toThrow();
     expect(()=>buildLab("sum",{},"arbitrary")).toThrow();
     expect(()=>diagnose(buildLab("sum"),NaN)).toThrow();
+  });
+});
+
+describe("cross-case formative inference",()=>{
+  it("preserves ambiguity until a distinct observation separates hypotheses",()=>{
+    const kind="sum",p={start:1,end:5,stride:1};
+    const lab=buildLab(kind,p);
+    const first={kind,params:p,answer:10,assisted:false};
+    const state=modelFromObservations(kind,[first]);
+    expect(state.leading.map(m=>m.id)).toContain("exclusive");
+    const next=selectContrast(lab,[first]);
+    expect(next.params).not.toEqual(p);
+    const second={kind,params:next.params,answer:buildLab(kind,next.params,"exclusive").result,assisted:false};
+    const combined=modelFromObservations(kind,[first,second]);
+    expect(combined.observations).toBe(2);
+    expect(combined.leading.map(m=>m.id)).toEqual(["exclusive"]);
+  });
+  it("does not count repeated or initially assisted cases",()=>{
+    const kind="sum",p={start:1,end:5,stride:1};
+    const assisted={kind,params:p,answer:10,assisted:true};
+    const repeat={...assisted,assisted:false};
+    expect(modelFromObservations(kind,[assisted,repeat]).observations).toBe(0);
+    expect(modelFromObservations(kind,[repeat,repeat]).observations).toBe(1);
   });
 });
