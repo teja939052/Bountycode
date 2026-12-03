@@ -27,6 +27,7 @@ from app.content.curriculum_manifest import (
     WIDGET_TYPES,
     validate_manifest,
 )
+from app.content.curriculum.registry import get_lesson_dict
 from app.content.curriculum_quarantine import is_servable
 from app.content.world_registry import (
     ALL_WORLDS,
@@ -246,6 +247,8 @@ class LessonRuntime:
             if lesson is None:
                 lesson = EXAMPLE_BY_ID.get(lesson_id)
             if lesson is None:
+                lesson = get_lesson_dict(lesson_id)
+            if lesson is None:
                 raise ValueError(f"Lesson {lesson_id} not found")
 
             new_session = await repo.create({
@@ -261,6 +264,8 @@ class LessonRuntime:
                 "max_retries_per_step": 3,
                 "completed": False,
             })
+            await session.commit()
+            await session.refresh(new_session)
 
             return {
                 "session_id": str(new_session.id),
@@ -391,10 +396,16 @@ class LessonRuntime:
             lesson = get_lesson_by_id(db_session.lesson_id)
             if lesson is None:
                 lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
-                if lesson is None or not is_servable(lesson.id):
-                    return None, "lesson_not_found"
+            if lesson is None:
+                lesson = get_lesson_dict(db_session.lesson_id)
+            if lesson is None:
+                return None, "lesson_not_found"
 
-            steps = lesson.steps
+            # Normalize lesson access (object or dict)
+            lesson_id_val = getattr(lesson, "id", lesson.get("id", db_session.lesson_id))
+            if not is_servable(lesson_id_val):
+                return None, "lesson_quarantined"
+            steps = getattr(lesson, "steps", lesson.get("steps", []))
             if db_session.current_step_index >= len(steps):
                 return None, "no_more_steps"
 
@@ -416,7 +427,7 @@ class LessonRuntime:
                         return existing.get("result"), None
 
             # Evaluate using simulation engine if attached, else default evaluator
-            engine_id = getattr(step, "simulation_engine_id", None)
+            engine_id = getattr(step, "simulation_engine_id", step.get("simulation_engine_id") if isinstance(step, dict) else None)
             if engine_id:
                 result = self._evaluate_simulation_step(
                     step, action, action_payload, db_session, step_id, engine_id
