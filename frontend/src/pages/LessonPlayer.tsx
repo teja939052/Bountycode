@@ -1370,7 +1370,7 @@ export default function LessonPlayer() {
               disabled={saving || (
                 ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "debug_choice", "api_scenario"].includes(step.step_type)
                 && !answerResult
-              ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct) || (step.step_type === "ct_interactive" && !ctInteracted)}
+              ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct) || (step.step_type === "ct_interactive" && !ctInteracted))}
               className="rounded-xl bg-brand-sky px-4 py-2 text-sm text-white hover:bg-brand-sky/90 disabled:opacity-50"
             >
               {saving ? (
