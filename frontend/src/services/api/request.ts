@@ -4,12 +4,8 @@ let authToken: string | null = null;
 let authEpoch = 0;
 
 export function setAuthToken(token: string | null) {
-  if (authToken !== token) {
-    authToken = token;
-    authEpoch++;
-    memoryCache.clear();
-    inFlight.clear();
-  }
+  authToken = token;
+  clearApiCache();
 }
 
 export function getAuthToken(): string | null {
@@ -53,7 +49,9 @@ async function ensureAuth() {
 }
 
 export function clearApiCache() {
+  authEpoch++;
   memoryCache.clear();
+  inFlight.clear();
 }
 
 function pruneCache() {
@@ -312,8 +310,7 @@ export async function requestWithRetry<T = any>(
         if (cacheable && epoch === authEpoch) {
           memoryCache.set(key, { data, timestamp: now });
         } else if (!cacheable) {
-          memoryCache.clear();
-          inFlight.clear();
+          clearApiCache();
         }
         return data;
       } catch (err) {
