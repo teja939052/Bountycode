@@ -168,8 +168,8 @@ async def lifespan(app: FastAPI):
         # Rule); the old load_from_mongo() path was removed in 5d0bc5b.
         try:
             from app.services import question_store
-            question_store.load_all()
-            logger.info("Question store loaded into memory")
+            released = await question_store.count_trusted_questions()
+            logger.info("Question releases available: %d", released)
         except Exception as e:
             logger.warning(f"Question store initialization failed: {e}")
 
