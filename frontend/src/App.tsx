@@ -213,7 +213,6 @@ function AnimatedRoutes() {
         />
         <Route path="/home" element={<Home />} />
         <Route path="/hub" element={<Home />} />
-        <Route path="/prepare" element={<Prepare />} />
         <Route path="/practice" element={<Practice />} />
         <Route path="/sql-practice" element={<SQLPracticeStudio />} />
         <Route path="/mistake-notebook" element={<MistakeNotebook />} />
@@ -221,7 +220,7 @@ function AnimatedRoutes() {
         <Route path="/compete" element={<Compete />} />
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
-        <Route path="/lessons/:lessonId" element={<LessonPlayer />} />
+        <Route path="/lessons/:slug" element={<LessonPlayer />} />
         <Route path="/skills" element={<SkillMap />} />
         <Route
           path="/repair/:skillId"
@@ -639,13 +638,13 @@ function AnimatedRoutes() {
                 navigate={(t) => {
                   const areaMap: Record<string, string> = {
                     today: "/prepare",
-                    journey: "/prepare",
-                    practice: "/prepare",
-                    companies: "/prepare",
-                    assessments: "/prepare",
-                    interview: "/prepare",
-                    progress: "/prepare",
-                    profile: "/prepare",
+                    journey: "/learn",
+                    practice: "/practice",
+                    companies: "/company-prep",
+                    assessments: "/mock-oa",
+                    interview: "/interview",
+                    progress: "/readiness",
+                    profile: "/settings",
                   };
                   window.location.href = areaMap[t.area] ?? "/prepare";
                 }}
