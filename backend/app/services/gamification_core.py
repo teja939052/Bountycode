@@ -180,6 +180,15 @@ PROOF_BY_ACTIVITY = {
     "streak_monthly": 500,         # 30-day streak bonus
     "onboarding_complete": 50,     # completing onboarding quest
     "first_mission": 50,           # first mission ever completed
+
+    # ── Language-specific activities ──
+    "language_lesson_complete": 50,      # completing a language lesson
+    "language_practice_correct": 25,     # per correct language practice answer
+    "language_debug_solved": 30,         # solving a debugging challenge
+    "language_misconception_resolved": 60,  # resolving a misconception via retest
+    "language_retest_pass": 80,          # passing a language retest
+    "language_skill_mastered": 100,      # scoring 80%+ on language skill assessment
+    "language_daily_streak": 15,         # per day of language-specific streak
 }
 
 BOUNTY_BY_ACTIVITY = {
@@ -197,6 +206,15 @@ BOUNTY_BY_ACTIVITY = {
     "streak_monthly": 200,
     "onboarding_complete": 25,
     "first_mission": 25,
+
+    # ── Language-specific activities ──
+    "language_lesson_complete": 25,      # completing a language lesson
+    "language_practice_correct": 10,     # per correct language practice answer
+    "language_debug_solved": 20,         # solving a debugging challenge
+    "language_misconception_resolved": 40,  # resolving a misconception via retest
+    "language_retest_pass": 40,          # passing a language retest
+    "language_skill_mastered": 75,       # scoring 80%+ on language skill assessment
+    "language_daily_streak": 10,         # per day of language-specific streak
 }
 
 
@@ -426,6 +444,17 @@ BADGES = {
     "first_exam_memory": {"name": "Memory Keeper", "description": "Submit your first exam memory", "icon": "🧠", "category": "exam_memory", "rarity": "common"},
     "exam_memory_5": {"name": "Memory Archiver", "description": "Submit 5 exam memories", "icon": "📚", "category": "exam_memory", "rarity": "uncommon"},
     "exam_memory_10": {"name": "Memory Vault", "description": "Submit 10 exam memories", "icon": "🏛️", "category": "exam_memory", "rarity": "rare"},
+
+    # ── Language-specific badges ──
+    "language_c_first": {"name": "C Starter", "description": "Complete first C lesson", "icon": "🔷", "category": "language", "rarity": "common"},
+    "language_c_master": {"name": "C Master", "description": "Master all C skills", "icon": "🔷", "category": "language", "rarity": "rare"},
+    "language_cpp_first": {"name": "C++ Starter", "description": "Complete first C++ lesson", "icon": "⚡", "category": "language", "rarity": "common"},
+    "language_cpp_master": {"name": "C++ Master", "description": "Master all C++ skills", "icon": "⚡", "category": "language", "rarity": "rare"},
+    "language_python_first": {"name": "Python Starter", "description": "Complete first Python lesson", "icon": "🐍", "category": "language", "rarity": "common"},
+    "language_python_master": {"name": "Python Master", "description": "Master all Python skills", "icon": "🐍", "category": "language", "rarity": "rare"},
+    "language_java_first": {"name": "Java Starter", "description": "Complete first Java lesson", "icon": "☕", "category": "language", "rarity": "common"},
+    "language_java_master": {"name": "Java Master", "description": "Master all Java skills", "icon": "☕", "category": "language", "rarity": "rare"},
+    "language_polyglot": {"name": "Polyglot", "description": "Start all 4 language paths", "icon": "🌐", "category": "language", "rarity": "epic"},
 }
 
 
@@ -471,6 +500,7 @@ ACTIVITY_COUNTER_FIELD = {
     "learning_path": "total_learning_paths",
     "company_track": "total_company_tracks",
     "assignment": "total_assignments",
+    "language": "total_language",
 }
 
 # ─── Declarative badge conditions ───
@@ -549,6 +579,17 @@ BADGE_CONDITIONS = {
     "exam_memory_10": ("counter", "total_exam_memorys", 10),
     "first_system_design": ("counter", "total_system_design", 1),
     "system_design_master": ("score", "system_design", 9),
+
+    # ── Language-specific badge conditions ──
+    "language_c_first": ("counter", "total_language", 1),
+    "language_c_master": ("counter", "total_language", 10),
+    "language_cpp_first": ("counter", "total_language", 1),
+    "language_cpp_master": ("counter", "total_language", 10),
+    "language_python_first": ("counter", "total_language", 1),
+    "language_python_master": ("counter", "total_language", 10),
+    "language_java_first": ("counter", "total_language", 1),
+    "language_java_master": ("counter", "total_language", 10),
+    "language_polyglot": ("counter", "total_language", 4),
 }
 
 

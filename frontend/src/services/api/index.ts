@@ -10,7 +10,7 @@ import { captainByteApi } from "./captainByte.ts";
 import { codingApi, compilerApi } from "./coding.ts";
 import { questionsApi } from "./questions.ts";
 import { toolsApi } from "./tools.ts";
-import { companyMocksApi, companyPrepApi } from "./companyPrep.ts";
+import { companyMocksApi } from "./companyPrep.ts";
 import { gamificationApi } from "./gamification.ts";
 import { enhancedApi, freePracticeApi } from "./enhanced.ts";
 import { studentApi } from "./student.ts";
@@ -34,6 +34,7 @@ import {
 import { learningModulesApi } from "./learningModules.ts";
 import { misconceptionApi } from "./misconception.ts";
 import { ctDiagnosticApi } from "./ctDiagnostic.ts";
+import { languagePlannerApi } from "./languagePlanner.ts";
 import { studyApi } from "./study.ts";
 import { freeTrialApi } from "./freeTrial.ts";
 import { onboardingApi } from "./onboarding.ts";
@@ -89,6 +90,7 @@ const api = {
   learningModules: learningModulesApi,
   misconception: misconceptionApi,
   ctDiagnostic: ctDiagnosticApi,
+  languagePlanner: languagePlannerApi,
   study: studyApi,
   freeTrial: freeTrialApi,
   onboarding: onboardingApi,
@@ -138,7 +140,6 @@ export {
   questionsApi,
   toolsApi,
   companyMocksApi,
-  companyPrepApi,
   gamificationApi,
   enhancedApi,
   freePracticeApi,

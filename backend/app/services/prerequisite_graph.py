@@ -32,6 +32,10 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
         "title": "Return values",
         "prerequisites": ["coding.functions", "coding.conditions"],
     },
+    "coding.return_values": {
+        "title": "Return values",
+        "prerequisites": ["coding.return"],
+    },
     "coding.loops": {
         "title": "Loops and iteration",
         "prerequisites": ["coding.variables", "coding.conditions"],
@@ -86,7 +90,495 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
         "prerequisites": ["cs_fundamentals.databases", "system_design.caching"],
     },
 
-    # ═══════════════════════════════════════════════════════════════════════
+    # ════════════════════════════════════════════════════════════════════════════
+    # SHARED CODING FOUNDATION SKILLS (language-agnostic prerequisites)
+    # ════════════════════════════════════════════════════════════════════════════
+    "coding.memory_model": {
+        "title": "Memory model",
+        "prerequisites": ["coding.variables", "coding.types"],
+    },
+    "coding.scope": {
+        "title": "Variable scope",
+        "prerequisites": ["coding.variables", "coding.functions"],
+    },
+    "coding.expressions": {
+        "title": "Arithmetic expressions",
+        "prerequisites": ["coding.variables", "coding.types"],
+    },
+    "coding.comparisons": {
+        "title": "Comparisons",
+        "prerequisites": ["coding.expressions"],
+    },
+    "coding.boolean": {
+        "title": "Boolean logic",
+        "prerequisites": ["coding.comparisons"],
+    },
+    "coding.strings": {
+        "title": "String methods",
+        "prerequisites": ["coding.variables", "coding.types"],
+    },
+    "coding.return_values": {
+        "title": "Return values",
+        "prerequisites": ["coding.return"],
+    },
+    "coding.composition": {
+        "title": "Composition",
+        "prerequisites": ["coding.classes"],
+    },
+    "coding.dictionaries": {
+        "title": "Dictionaries",
+        "prerequisites": ["coding.lists"],
+    },
+    "coding.data_organization": {
+        "title": "Data organization",
+        "prerequisites": ["coding.lists", "coding.dictionaries"],
+    },
+    "coding.collections": {
+        "title": "Collections",
+        "prerequisites": ["coding.lists", "coding.dictionaries", "coding.sets"],
+    },
+    "coding.files": {
+        "title": "File I/O",
+        "prerequisites": ["coding.functions"],
+    },
+    "coding.modules": {
+        "title": "Modules and imports",
+        "prerequisites": ["coding.files"],
+    },
+    "coding.sets": {
+        "title": "Sets",
+        "prerequisites": ["coding.lists"],
+    },
+    "coding.while": {
+        "title": "While loops",
+        "prerequisites": ["coding.loops"],
+    },
+    "coding.for_loops": {
+        "title": "For loops",
+        "prerequisites": ["coding.loops"],
+    },
+    "coding.nested_loops": {
+        "title": "Nested loops",
+        "prerequisites": ["coding.for_loops"],
+    },
+    "coding.loop_control": {
+        "title": "Loop control",
+        "prerequisites": ["coding.loops"],
+    },
+    "coding.arrays": {
+        "title": "Arrays",
+        "prerequisites": ["coding.lists"],
+    },
+    "coding.classes": {
+        "title": "Classes",
+        "prerequisites": ["coding.variables", "coding.functions"],
+    },
+    "coding.inheritance": {
+        "title": "Inheritance",
+        "prerequisites": ["coding.classes"],
+    },
+    "coding.polymorphism": {
+        "title": "Polymorphism",
+        "prerequisites": ["coding.inheritance"],
+    },
+    "coding.encapsulation": {
+        "title": "Encapsulation",
+        "prerequisites": ["coding.classes"],
+    },
+    "coding.oop": {
+        "title": "OOP concepts",
+        "prerequisites": ["coding.classes", "coding.inheritance", "coding.encapsulation"],
+    },
+    "coding.recursion": {
+        "title": "Recursion",
+        "prerequisites": ["coding.functions", "coding.parameters", "coding.return"],
+    },
+    "coding.debugging": {
+        "title": "Debugging",
+        "prerequisites": ["coding.loops", "coding.conditions"],
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # C PROGRAMMING LANGUAGE SKILLS
+    # ════════════════════════════════════════════════════════════════════════════
+    "c.variables": {
+        "title": "C variables and types",
+        "prerequisites": ["coding.variables", "coding.types"],
+    },
+    "c.operators": {
+        "title": "C operators",
+        "prerequisites": ["coding.expressions"],
+    },
+    "c.conditionals": {
+        "title": "C conditionals",
+        "prerequisites": ["coding.conditions"],
+    },
+    "c.loops": {
+        "title": "C loops",
+        "prerequisites": ["coding.loops", "c.conditionals"],
+    },
+    "c.functions": {
+        "title": "C functions",
+        "prerequisites": ["coding.functions", "coding.parameters", "coding.return", "c.variables"],
+    },
+    "c.arrays_c": {
+        "title": "C arrays",
+        "prerequisites": ["c.loops", "c.variables"],
+    },
+    "c.strings_c": {
+        "title": "C strings",
+        "prerequisites": ["c.arrays_c", "c.pointers"],
+    },
+    "c.pointers": {
+        "title": "C pointers",
+        "prerequisites": ["coding.memory_model", "c.variables"],
+    },
+    "c.memory_addresses": {
+        "title": "C memory addresses",
+        "prerequisites": ["c.pointers"],
+    },
+    "c.dynamic_memory": {
+        "title": "C dynamic memory",
+        "prerequisites": ["c.memory_addresses"],
+    },
+    "c.structs": {
+        "title": "C structs",
+        "prerequisites": ["c.variables", "c.pointers"],
+    },
+    "c.file_io_c": {
+        "title": "C file I/O",
+        "prerequisites": ["c.functions", "c.structs"],
+    },
+    "c.preprocessor": {
+        "title": "C preprocessor",
+        "prerequisites": ["c.variables"],
+    },
+    "c.bitwise_operations_c": {
+        "title": "C bitwise operations",
+        "prerequisites": ["coding.expressions", "c.operators"],
+    },
+    "c.type_casting_c": {
+        "title": "C type casting",
+        "prerequisites": ["coding.types", "c.variables"],
+    },
+    "c.undefined_behavior": {
+        "title": "C undefined behavior",
+        "prerequisites": ["c.pointers", "c.arrays_c", "c.dynamic_memory"],
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # C++ PROGRAMMING LANGUAGE SKILLS
+    # ════════════════════════════════════════════════════════════════════════════
+    "cpp.classes_objects": {
+        "title": "C++ classes and objects",
+        "prerequisites": ["coding.classes", "coding.encapsulation", "c.functions"],
+    },
+    "cpp.inheritance": {
+        "title": "C++ inheritance",
+        "prerequisites": ["cpp.classes_objects", "coding.inheritance"],
+    },
+    "cpp.polymorphism": {
+        "title": "C++ polymorphism",
+        "prerequisites": ["cpp.inheritance", "coding.polymorphism"],
+    },
+    "cpp.encapsulation": {
+        "title": "C++ encapsulation",
+        "prerequisites": ["cpp.classes_objects", "coding.encapsulation"],
+    },
+    "cpp.constructors_destructors": {
+        "title": "C++ constructors and destructors",
+        "prerequisites": ["cpp.classes_objects"],
+    },
+    "cpp.operator_overloading": {
+        "title": "C++ operator overloading",
+        "prerequisites": ["cpp.classes_objects"],
+    },
+    "cpp.templates": {
+        "title": "C++ templates",
+        "prerequisites": ["cpp.classes_objects", "coding.functions"],
+    },
+    "cpp.stl_containers": {
+        "title": "C++ STL containers",
+        "prerequisites": ["cpp.classes_objects", "coding.lists"],
+    },
+    "cpp.stl_algorithms": {
+        "title": "C++ STL algorithms",
+        "prerequisites": ["cpp.stl_containers"],
+    },
+    "cpp.object_lifetime": {
+        "title": "C++ object lifetime",
+        "prerequisites": ["cpp.constructors_destructors"],
+    },
+    "cpp.move_semantics": {
+        "title": "C++ move semantics",
+        "prerequisites": ["cpp.object_lifetime"],
+    },
+    "cpp.smart_pointers": {
+        "title": "C++ smart pointers",
+        "prerequisites": ["cpp.move_semantics", "c.pointers"],
+    },
+    "cpp.namespaces": {
+        "title": "C++ namespaces",
+        "prerequisites": ["cpp.classes_objects"],
+    },
+    "cpp.exception_handling_cpp": {
+        "title": "C++ exception handling",
+        "prerequisites": ["cpp.classes_objects"],
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # PYTHON PROGRAMMING LANGUAGE SKILLS
+    # ════════════════════════════════════════════════════════════════════════════
+    "python.variables": {
+        "title": "Python variables",
+        "prerequisites": ["coding.variables", "coding.types"],
+    },
+    "python.mutable_immutable": {
+        "title": "Python mutability",
+        "prerequisites": ["python.variables"],
+    },
+    "python.object_references": {
+        "title": "Python object references",
+        "prerequisites": ["python.mutable_immutable"],
+    },
+    "python.decorators": {
+        "title": "Python decorators",
+        "prerequisites": ["python.functions", "coding.functions"],
+    },
+    "python.iterators": {
+        "title": "Python iterators",
+        "prerequisites": ["python.lists", "python.loops"],
+    },
+    "python.generators": {
+        "title": "Python generators",
+        "prerequisites": ["python.functions", "python.iterators"],
+    },
+    "python.context_managers": {
+        "title": "Python context managers",
+        "prerequisites": ["python.functions", "python.variables"],
+    },
+    "python.list_comprehensions": {
+        "title": "Python list comprehensions",
+        "prerequisites": ["coding.lists", "coding.loops"],
+    },
+    "python.dunder_methods": {
+        "title": "Python dunder methods",
+        "prerequisites": ["python.oop_classes"],
+    },
+    "python.multiple_inheritance": {
+        "title": "Python multiple inheritance",
+        "prerequisites": ["python.inheritance"],
+    },
+    "python.garbage_collection": {
+        "title": "Python garbage collection",
+        "prerequisites": ["python.object_references", "coding.memory_model"],
+    },
+    "python.gil": {
+        "title": "Python GIL",
+        "prerequisites": ["python.garbage_collection"],
+    },
+    "python.pip_modules": {
+        "title": "Python pip modules",
+        "prerequisites": ["coding.modules"],
+    },
+    "python.virtual_environments": {
+        "title": "Python virtual environments",
+        "prerequisites": ["python.pip_modules"],
+    },
+    "python.functions": {
+        "title": "Python functions",
+        "prerequisites": ["coding.functions", "coding.parameters", "coding.return"],
+    },
+    "python.lists": {
+        "title": "Python lists",
+        "prerequisites": ["coding.lists"],
+    },
+    "python.dicts": {
+        "title": "Python dictionaries",
+        "prerequisites": ["coding.dictionaries"],
+    },
+    "python.sets": {
+        "title": "Python sets",
+        "prerequisites": ["coding.sets"],
+    },
+    "python.strings": {
+        "title": "Python strings",
+        "prerequisites": ["coding.strings"],
+    },
+    "python.conditionals": {
+        "title": "Python conditionals",
+        "prerequisites": ["coding.conditions"],
+    },
+    "python.loops": {
+        "title": "Python loops",
+        "prerequisites": ["coding.loops"],
+    },
+    "python.scope": {
+        "title": "Python scope",
+        "prerequisites": ["coding.scope"],
+    },
+    "python.expressions": {
+        "title": "Python expressions",
+        "prerequisites": ["coding.expressions"],
+    },
+    "python.comparisons": {
+        "title": "Python comparisons",
+        "prerequisites": ["coding.comparisons"],
+    },
+    "python.boolean": {
+        "title": "Python boolean logic",
+        "prerequisites": ["coding.boolean"],
+    },
+    "python.branching": {
+        "title": "Python branching",
+        "prerequisites": ["python.conditionals"],
+    },
+    "python.while": {
+        "title": "Python while loops",
+        "prerequisites": ["coding.while"],
+    },
+    "python.for_loops": {
+        "title": "Python for loops",
+        "prerequisites": ["coding.for_loops"],
+    },
+    "python.nested_loops": {
+        "title": "Python nested loops",
+        "prerequisites": ["coding.nested_loops"],
+    },
+    "python.loop_control": {
+        "title": "Python loop control",
+        "prerequisites": ["coding.loop_control"],
+    },
+    "python.arrays": {
+        "title": "Python arrays",
+        "prerequisites": ["coding.arrays"],
+    },
+    "python.return_values": {
+        "title": "Python return values",
+        "prerequisites": ["coding.return_values"],
+    },
+    "python.composition": {
+        "title": "Python composition",
+        "prerequisites": ["coding.composition"],
+    },
+    "python.dictionaries": {
+        "title": "Python dictionaries",
+        "prerequisites": ["coding.dictionaries"],
+    },
+    "python.data_organization": {
+        "title": "Python data organization",
+        "prerequisites": ["coding.data_organization"],
+    },
+    "python.collections": {
+        "title": "Python collections",
+        "prerequisites": ["coding.collections"],
+    },
+    "python.oop_classes": {
+        "title": "Python OOP classes",
+        "prerequisites": ["coding.classes"],
+    },
+    "python.inheritance": {
+        "title": "Python inheritance",
+        "prerequisites": ["coding.inheritance"],
+    },
+    "python.oop": {
+        "title": "Python OOP concepts",
+        "prerequisites": ["coding.oop"],
+    },
+    "python.recursion": {
+        "title": "Python recursion",
+        "prerequisites": ["coding.recursion"],
+    },
+    "python.debugging": {
+        "title": "Python debugging",
+        "prerequisites": ["coding.debugging"],
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA PROGRAMMING LANGUAGE SKILLS
+    # ════════════════════════════════════════════════════════════════════════════
+    "java.jvm_architecture": {
+        "title": "Java JVM architecture",
+        "prerequisites": ["coding.memory_model"],
+    },
+    "java.bytecode": {
+        "title": "Java bytecode",
+        "prerequisites": ["java.jvm_architecture"],
+    },
+    "java.jre_jdk": {
+        "title": "Java JRE/JDK",
+        "prerequisites": ["java.jvm_architecture"],
+    },
+    "java.classes_objects_java": {
+        "title": "Java classes and objects",
+        "prerequisites": ["coding.classes", "coding.encapsulation"],
+    },
+    "java.inheritance_java": {
+        "title": "Java inheritance",
+        "prerequisites": ["java.classes_objects_java", "coding.inheritance"],
+    },
+    "java.interfaces": {
+        "title": "Java interfaces",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+    "java.abstract_classes": {
+        "title": "Java abstract classes",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+    "java.method_overloading": {
+        "title": "Java method overloading",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+    "java.method_overriding": {
+        "title": "Java method overriding",
+        "prerequisites": ["java.inheritance_java"],
+    },
+    "java.exception_handling_java": {
+        "title": "Java exception handling",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+    "java.collections_framework": {
+        "title": "Java collections framework",
+        "prerequisites": ["coding.lists", "coding.dictionaries", "coding.sets"],
+    },
+    "java.streams_lambda": {
+        "title": "Java streams and lambda",
+        "prerequisites": ["java.collections_framework"],
+    },
+    "java.multithreading": {
+        "title": "Java multithreading",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+    "java.garbage_collection_java": {
+        "title": "Java garbage collection",
+        "prerequisites": ["java.jvm_architecture", "coding.memory_model"],
+    },
+    "java.access_modifiers": {
+        "title": "Java access modifiers",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+    "java.static_keyword": {
+        "title": "Java static keyword",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+    "java.final_keyword": {
+        "title": "Java final keyword",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+    "java.strings": {
+        "title": "Java strings",
+        "prerequisites": ["coding.strings"],
+    },
+    "java.arrays": {
+        "title": "Java arrays",
+        "prerequisites": ["coding.arrays"],
+    },
+    "java.packages": {
+        "title": "Java packages",
+        "prerequisites": ["java.classes_objects_java"],
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
     # COMPUTATIONAL THINKING SKILLS
     # ═══════════════════════════════════════════════════════════════════════
     "computational_thinking.problem_decomposition": {

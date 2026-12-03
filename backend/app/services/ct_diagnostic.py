@@ -131,7 +131,7 @@ async def _get_user(session: AsyncSession, user_id: str) -> Optional[User]:
 
 
 async def seed_ct_skills() -> Dict[str, Any]:
-    """Seed Computational Thinking skills and prerequisites into PostgreSQL.
+    """Seed Computational Thinking and language skills into PostgreSQL.
 
     Idempotent — existing skills are not modified.
     """
@@ -142,8 +142,10 @@ async def seed_ct_skills() -> Dict[str, Any]:
         skill_repo = SkillRepository(session)
         prereq_repo = SkillPrerequisiteRepository(session)
 
+        # Seed all skills: CT, language (c/cpp/python/java), shared coding, Session 1 canonical
         for skill_id, definition in SKILL_PREREQUISITES.items():
-            if not skill_id.startswith("computational_thinking"):
+            topic = skill_id.split(".")[0]
+            if topic not in ("computational_thinking", "c", "cpp", "python", "java"):
                 continue
 
             existing = await skill_repo.get_by_name(skill_id)
@@ -153,23 +155,26 @@ async def seed_ct_skills() -> Dict[str, Any]:
 
             skill = await skill_repo.create({
                 "name": skill_id,
-                "topic": "computational_thinking",
+                "topic": topic,
                 "sub_topic": skill_id,
                 "difficulty": "medium",
                 "prerequisites": [],
-                "content_version": "ct_v1",
+                "content_version": f"{topic}_v1",
                 "is_active": True,
             })
             created_skills[skill_id] = skill.id
 
+        # Create prerequisite relationships for all seeded skills
         for skill_id, definition in SKILL_PREREQUISITES.items():
-            if not skill_id.startswith("computational_thinking"):
+            topic = skill_id.split(".")[0]
+            if topic not in ("computational_thinking", "c", "cpp", "python", "java"):
                 continue
             skill_uuid = created_skills.get(skill_id)
             if not skill_uuid:
                 continue
             for prereq_id in definition.get("prerequisites", []):
-                if not prereq_id.startswith("computational_thinking"):
+                prereq_topic = prereq_id.split(".")[0]
+                if prereq_topic not in ("computational_thinking", "c", "cpp", "python", "java", "coding", "pseudocode"):
                     continue
                 prereq_uuid = created_skills.get(prereq_id)
                 if not prereq_uuid:

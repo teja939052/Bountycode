@@ -983,6 +983,850 @@ def is_misconception_resolved(
     return True
 
 
+# ══════════════════════════════════════════════════════════════════════════════
+# LANGUAGE-SPECIFIC MISCONCEPTIONS
+# C, C++, Python, Java — each with observable evidence, diagnostic question,
+# counterexample, targeted explanation, repair activity, retest, resolution criteria.
+# ══════════════════════════════════════════════════════════════════════════════
+
+LANGUAGE_MISCONCEPTIONS: Dict[str, Misconception] = {}
+
+# ── C MISCONCEPTIONS ──
+LANGUAGE_MISCONCEPTIONS["c.pointer_vs_value"] = Misconception(
+    id="c.pointer_vs_value",
+    subject="c",
+    name="Pointer and value are the same",
+    description="Student believes a pointer and the value it points to are interchangeable.",
+    observable_evidence=[
+        "Uses *p when p is needed, or p when *p is needed",
+        "Cannot explain what &x vs x means",
+        "Confuses address with value in output prediction",
+    ],
+    alternative_explanations=[
+        "Syntax confusion with & and *",
+        "Careless error in reading pointer code",
+    ],
+    diagnostic_question="int x = 42; int *p = &x; What is p? What is *p?",
+    confidence_threshold=0.75,
+    counterexample="p holds the address (e.g. 0x7ffe), *p holds the value (42). They are different.",
+    targeted_explanation="A pointer holds a memory address. Dereferencing (*p) gives the value stored at that address. p ≠ *p.",
+    repair_activity="Draw memory boxes: one box for x (value 42), one box for p (holds address of x). Trace &x and *p separately.",
+    unfamiliar_retest="int a = 10; int *pa = &a; *pa = 99; What is a?",
+    resolution_criteria=[
+        "Correctly distinguishes pointer value from pointed-to value",
+        "Can trace & and * operations correctly",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.array_bounds"] = Misconception(
+    id="c.array_bounds",
+    subject="c",
+    name="Array bounds confusion",
+    description="Student believes array indices can go up to size (inclusive) rather than size-1.",
+    observable_evidence=[
+        "Writes loop condition i <= n instead of i < n",
+        "Accesses arr[size] instead of arr[size-1]",
+        "Cannot explain why arr[5] is invalid for int arr[5]",
+    ],
+    alternative_explanations=[
+        "Off-by-one error from other languages",
+        "Careless loop bound typo",
+    ],
+    diagnostic_question="int arr[5]; What is the last valid index? Is arr[5] valid?",
+    confidence_threshold=0.8,
+    counterexample="int arr[5] has valid indices 0,1,2,3,4. arr[5] is out of bounds (undefined behavior).",
+    targeted_explanation="C arrays are 0-indexed. int arr[5] has indices 0 through 4. Index 5 is past the end — undefined behavior.",
+    repair_activity="Draw 5 boxes numbered 0-4. Show that box 5 doesn't exist. Trace loop with i <= 5 vs i < 5.",
+    unfamiliar_retest="int arr[3] = {10, 20, 30}; What is arr[2]? Is arr[3] valid?",
+    resolution_criteria=[
+        "Correctly states last valid index is size-1",
+        "Identifies out-of-bounds access as undefined behavior",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.string_termination"] = Misconception(
+    id="c.string_termination",
+    subject="c",
+    name="Missing null terminator",
+    description="Student believes C strings don't need a \\0 terminator or doesn't understand its role.",
+    observable_evidence=[
+        "Fails to account for \\0 in string length calculations",
+        "Believes char[5] can hold 5 characters plus terminator",
+        "Cannot explain why strlen counts differently than array size",
+    ],
+    alternative_explanations=[
+        "Confusion with other languages' strings",
+        "Not understanding C string representation",
+    ],
+    diagnostic_question="char str[6] = \"hello\"; What is strlen(str)? What is sizeof(str)?",
+    confidence_threshold=0.75,
+    counterexample="strlen(\"hello\") = 5 (counts chars before \\0). sizeof(str) = 6 (5 chars + \\0).",
+    targeted_explanation="C strings are null-terminated. The \\0 character marks the end. strlen counts characters before \\0; sizeof includes the entire array.",
+    repair_activity="Draw memory for char str[6] = \"hello\": h,e,l,l,o,\\0. Show strlen vs sizeof on paper.",
+    unfamiliar_retest="char buf[10] = \"hi\"; What is strlen(buf)? What is sizeof(buf)?",
+    resolution_criteria=[
+        "Correctly distinguishes strlen from sizeof",
+        "Understands \\0 terminates C strings",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.memory_allocation"] = Misconception(
+    id="c.memory_allocation",
+    subject="c",
+    name="Memory allocation misunderstanding",
+    description="Student believes malloc initializes memory or doesn't understand that free doesn't erase the pointer.",
+    observable_evidence=[
+        "Reads from malloc'd memory without initializing",
+        "Believes free(p) makes p = NULL",
+        "Uses memory after free (use-after-free)",
+    ],
+    alternative_explanations=[
+        "Not understanding heap vs stack",
+        "Careless error in memory management",
+    ],
+    diagnostic_question="int *p = malloc(100); free(p); printf(\"%d\", *p); What happens?",
+    confidence_threshold=0.8,
+    counterexample="After free(p), p still holds the old address but the memory is deallocated. Reading *p is undefined behavior (use-after-free).",
+    targeted_explanation="malloc allocates uninitialized memory (garbage values). free deallocates memory but doesn't change the pointer value. Accessing freed memory is undefined behavior.",
+    repair_activity="Draw heap memory: allocate, write values, free, show that pointer still points to deallocated region. Explain use-after-free.",
+    unfamiliar_retest="int *q = calloc(10, sizeof(int)); What is q[0] before any assignment?",
+    resolution_criteria=[
+        "Understands malloc doesn't initialize, calloc does",
+        "Identifies use-after-free as undefined behavior",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.dangling_pointer"] = Misconception(
+    id="c.dangling_pointer",
+    subject="c",
+    name="Dangling pointer",
+    description="Student believes a pointer remains valid after the memory it points to is freed or goes out of scope.",
+    observable_evidence=[
+        "Returns pointer to local variable from function",
+        "Uses pointer after freeing its target",
+        "Cannot explain why local variable pointers become invalid",
+    ],
+    alternative_explanations=[
+        "Not understanding stack frame lifetime",
+        "Careless error in pointer usage",
+    ],
+    diagnostic_question="int *get_ptr() { int x = 5; return &x; } Is this safe?",
+    confidence_threshold=0.8,
+    counterexample="No. x is a local variable on the stack. When get_ptr() returns, x's stack frame is destroyed. The returned pointer is dangling.",
+    targeted_explanation="Local variables exist only within their function's stack frame. Returning a pointer to a local variable gives a dangling pointer — the memory is no longer valid.",
+    repair_activity="Draw stack frames: main calls get_ptr, x lives in get_ptr's frame, frame is destroyed on return, pointer now points to invalid memory.",
+    unfamiliar_retest="int *f() { int arr[10]; return arr; } Is the returned pointer safe to use?",
+    resolution_criteria=[
+        "Correctly identifies dangling pointers as unsafe",
+        "Explains stack frame lifetime",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.pass_by_value"] = Misconception(
+    id="c.pass_by_value",
+    subject="c",
+    name="Pass-by-value misunderstanding",
+    description="Student believes C passes arguments by reference or that function parameter changes affect the caller.",
+    observable_evidence=[
+        "Expects function parameter changes to affect caller variable",
+        "Cannot explain why swap(a, b) doesn't swap without pointers",
+        "Confuses passing pointer with passing by reference",
+    ],
+    alternative_explanations=[
+        "Experience with pass-by-reference languages",
+        "Not understanding C parameter mechanism",
+    ],
+    diagnostic_question="void inc(int x) { x++; } int a = 5; inc(a); What is a?",
+    confidence_threshold=0.8,
+    counterexample="a is still 5. inc receives a copy of a's value (5), increments the copy to 6, but a is unchanged.",
+    targeted_explanation="C passes arguments by value — the function receives a copy. Changes to the parameter don't affect the original argument. Use pointers to modify caller variables.",
+    repair_activity="Trace memory: main has a=5, inc has parameter x=5 (copy). Show x++ changes only x, not a.",
+    unfamiliar_retest="void set_zero(int x) { x = 0; } int n = 7; set_zero(n); What is n?",
+    resolution_criteria=[
+        "Correctly explains pass-by-value",
+        "Understands why pointers are needed to modify caller variables",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.scope_lifetime"] = Misconception(
+    id="c.scope_lifetime",
+    subject="c",
+    name="Scope and lifetime confusion",
+    description="Student believes variables exist outside their defining block or function.",
+    observable_evidence=[
+        "References a variable outside its block",
+        "Cannot explain block scope rules",
+        "Believes variables persist after function returns",
+    ],
+    alternative_explanations=[
+        "Experience with languages with different scoping",
+        "Not understanding block structure",
+    ],
+    diagnostic_question="{ int x = 5; } printf(\"%d\", x); Is this valid?",
+    confidence_threshold=0.75,
+    counterexample="No. x is declared inside the block { } and is only valid inside that block. After the closing }, x is out of scope.",
+    targeted_explanation="Variables in C have block scope — they exist only between the { } where they're declared. Outside that block, the name is invalid.",
+    repair_activity="Draw nested blocks with variables in each. Show which names are visible in which blocks.",
+    unfamiliar_retest="if (1) { int y = 3; } printf(\"%d\", y); Valid?",
+    resolution_criteria=[
+        "Correctly identifies block scope boundaries",
+        "Explains when variables become invalid",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.undefined_behavior"] = Misconception(
+    id="c.undefined_behavior",
+    subject="c",
+    name="Undefined behavior misunderstanding",
+    description="Student believes all C behavior is predictable or that overflow/signed issues are well-defined.",
+    observable_evidence=[
+        "Expects signed int overflow to wrap predictably",
+        "Believes reading uninitialized memory gives consistent results",
+        "Cannot identify undefined behavior in code",
+    ],
+    alternative_explanations=[
+        "Experience with languages with defined overflow",
+        "Not understanding the C standard",
+    ],
+    diagnostic_question="int x = 2147483647; x++; What is x?",
+    confidence_threshold=0.75,
+    counterexample="Signed int overflow is undefined behavior. The compiler may assume it never happens, leading to unpredictable results.",
+    targeted_explanation="Signed integer overflow, reading uninitialized memory, and out-of-bounds access are undefined behavior in C — the result is unpredictable and may vary by compiler.",
+    repair_activity="List examples of undefined behavior: signed overflow, null dereference, out-of-bounds, use-after-free. Explain why each is undefined.",
+    unfamiliar_retest="int a = INT_MAX; int b = a + 1; Is this defined?",
+    resolution_criteria=[
+        "Correctly identifies undefined behavior examples",
+        "Understands unsigned vs signed overflow difference",
+    ],
+)
+
+# ── C++ MISCONCEPTIONS ──
+LANGUAGE_MISCONCEPTIONS["cpp.reference_vs_copy"] = Misconception(
+    id="cpp.reference_vs_copy",
+    subject="cpp",
+    name="Reference vs copy confusion",
+    description="Student believes C++ references are the same as copies or that & means address-of in all contexts.",
+    observable_evidence=[
+        "Uses & for address-of when declaring a reference",
+        "Cannot distinguish int& from int*",
+        "Believes reference assignment copies the value",
+    ],
+    alternative_explanations=[
+        "C pointer syntax confusion",
+        "Syntax error in declaration",
+    ],
+    diagnostic_question="int x = 5; int &r = x; r = 10; What is x?",
+    confidence_threshold=0.8,
+    counterexample="x is 10. r is a reference (alias) to x. Assigning to r modifies x directly.",
+    targeted_explanation="A C++ reference is an alias — another name for an existing variable. int &r = x makes r refer to x. Changes through r affect x. Unlike pointers, references cannot be null and cannot be reassigned.",
+    repair_activity="Draw boxes: x holds 5, r is just another label for x's box. Show r = 10 changes x's box.",
+    unfamiliar_retest="int a = 1, b = 2; int &r = a; r = b; What are a and b?",
+    resolution_criteria=[
+        "Correctly explains reference as alias",
+        "Understands references cannot be null or reseated",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["cpp.object_slicing"] = Misconception(
+    id="cpp.object_slicing",
+    subject="cpp",
+    name="Object slicing",
+    description="Student believes assigning a Derived object to a Base object by value preserves Derived-specific data.",
+    observable_evidence=[
+        "Expects Base b = derived_obj; to keep Derived parts",
+        "Cannot explain why virtual calls through sliced object use Base version",
+        "Believes object assignment copies the full derived object",
+    ],
+    alternative_explanations=[
+        "Not understanding value vs reference semantics",
+        "Careless error in type usage",
+    ],
+    diagnostic_question="Base b = derived_obj; b.show(); Which show() runs?",
+    confidence_threshold=0.8,
+    counterexample="Base::show() runs. Object slicing copies only the Base portion of derived_obj into b. Derived-specific data is lost.",
+    targeted_explanation="When a Derived object is assigned to a Base by value, only the Base sub-object is copied. Derived-specific members are sliced off — object slicing.",
+    repair_activity="Draw memory layout: Derived object with Base sub-object + Derived additions. Show copy to Base object keeps only Base portion.",
+    unfamiliar_retest="Base *bp = &derived_obj; bp->show(); Which show() runs if show is virtual?",
+    resolution_criteria=[
+        "Correctly explains object slicing",
+        "Understands value vs pointer/reference assignment differences",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["cpp.virtual_dispatch"] = Misconception(
+    id="cpp.virtual_dispatch",
+    subject="cpp",
+    name="Virtual dispatch misunderstanding",
+    description="Student believes all member functions are virtual or doesn't understand when dynamic dispatch occurs.",
+    observable_evidence=[
+        "Expects non-virtual function calls through base pointer to use derived version",
+        "Cannot explain when vtable is used",
+        "Believes override keyword makes a function virtual",
+    ],
+    alternative_explanations=[
+        "Java/C# experience where all methods are virtual",
+        "Not understanding C++ binding rules",
+    ],
+    diagnostic_question="Base *b = new Derived(); b->nonVirtual(); Which runs?",
+    confidence_threshold=0.75,
+    counterexample="Base::nonVirtual() runs. Without virtual, calls are resolved at compile time based on pointer type (Base*), not object type.",
+    targeted_explanation="Only virtual functions use dynamic dispatch (vtable). Non-virtual functions use static binding based on the compile-time type of the pointer/reference.",
+    repair_activity="Show two functions: virtual (uses vtable, runtime type) and non-virtual (uses compile-time type). Compare behavior through Base*.",
+    unfamiliar_retest="Base *b = new Derived(); b->virt(); b->nonVirt(); Which version of each runs?",
+    resolution_criteria=[
+        "Correctly distinguishes virtual vs non-virtual dispatch",
+        "Understands vtable usage",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["cpp.constructor_destructor"] = Misconception(
+    id="cpp.constructor_destructor",
+    subject="cpp",
+    name="Constructor/destructor behavior",
+    description="Student believes constructors can be virtual or doesn't understand destruction order.",
+    observable_evidence=[
+        "Declares virtual constructor",
+        "Expects base destructor to run after derived in wrong order",
+        "Cannot explain why destructors run in reverse construction order",
+    ],
+    alternative_explanations=[
+        "Not understanding C++ object lifecycle",
+        "Syntax error in declaration",
+    ],
+    diagnostic_question="Derived d; What is construction order? What is destruction order?",
+    confidence_threshold=0.8,
+    counterexample="Construction: Base first, then Derived. Destruction: Derived first, then Base (exact reverse). Constructors cannot be virtual.",
+    targeted_explanation="Construction proceeds from base to derived (base must exist before derived can use it). Destruction is the exact reverse. Constructors cannot be virtual — virtual destructors ensure proper cleanup through base pointers.",
+    repair_activity="Draw timeline: Base() → Derived() → ~Derived() → ~Base(). Explain why reverse order is necessary.",
+    unfamiliar_retest="class Base { public: virtual ~Base() {} }; class Derived : public Base { ~Derived() {} }; Delete Base* = new Derived(); Which destructors run?",
+    resolution_criteria=[
+        "Correctly states construction/destruction order",
+        "Understands why constructors can't be virtual",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["cpp.ownership_raii"] = Misconception(
+    id="cpp.ownership_raii",
+    subject="cpp",
+    name="Ownership and RAII misunderstanding",
+    description="Student believes raw pointers manage lifetime or doesn't understand RAII.",
+    observable_evidence=[
+        "Uses new without matching delete",
+        "Believes delete sets pointer to null",
+        "Cannot explain resource leak scenarios",
+    ],
+    alternative_explanations=[
+        "C memory management habits",
+        "Not understanding RAII principle",
+    ],
+    diagnostic_question="int *p = new int(5); delete p; p = nullptr; Is this correct?",
+    confidence_threshold=0.75,
+    counterexample="delete p deallocates memory but p still holds the old address. Setting p = nullptr prevents dangling pointer. Smart pointers (unique_ptr/shared_ptr) automate this.",
+    targeted_explanation="RAII (Resource Acquisition Is Initialization) ties resource lifetime to object lifetime. delete frees memory but doesn't null the pointer. Smart pointers ensure automatic cleanup.",
+    repair_activity="Show raw pointer lifecycle: new → use → delete → (optional) nullptr. Compare with unique_ptr lifecycle.",
+    unfamiliar_retest="unique_ptr<int> p(new int(5)); What happens when p goes out of scope?",
+    resolution_criteria=[
+        "Understands RAII principle",
+        "Knows when to use smart pointers vs raw pointers",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["cpp.iterator_invalidation"] = Misconception(
+    id="cpp.iterator_invalidation",
+    subject="cpp",
+    name="Iterator invalidation",
+    description="Student believes iterators remain valid after container modification.",
+    observable_evidence=[
+        "Uses iterator after vector push_back that may reallocate",
+        "Erases element then continues using iterator",
+        "Cannot explain when iterators become invalid",
+    ],
+    alternative_explanations=[
+        "Not understanding container internals",
+        "Careless error in loop logic",
+    ],
+    diagnostic_question="vector<int> v = {1,2,3}; auto it = v.begin(); v.push_back(4); Is *it valid?",
+    confidence_threshold=0.75,
+    counterexample="No. push_back may reallocate the vector's internal array, invalidating all existing iterators. *it is undefined behavior.",
+    targeted_explanation="Container modifications (insert, erase, push_back) may invalidate iterators if reallocation occurs. Always obtain fresh iterators after modifying containers.",
+    repair_activity="Show vector memory: initial array, push_back causes reallocation to new address, old iterators point to old (freed) memory.",
+    unfamiliar_retest="list<int> l; auto it = l.begin(); l.erase(it); Is it valid after erase?",
+    resolution_criteria=[
+        "Correctly identifies iterator invalidation scenarios",
+        "Understands which operations invalidate which iterators",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["cpp.templates"] = Misconception(
+    id="cpp.templates",
+    subject="cpp",
+    name="Template misunderstanding",
+    description="Student believes templates are runtime polymorphism or doesn't understand compile-time instantiation.",
+    observable_evidence=[
+        "Expects template type deduction at runtime",
+        "Believes template functions can be compiled separately",
+        "Cannot explain template instantiation errors",
+    ],
+    alternative_explanations=[
+        "Java generics experience (type erasure)",
+        "Not understanding compile-time code generation",
+    ],
+    diagnostic_question="template <typename T> T add(T a, T b) { return a + b; } When is add<int> created?",
+    confidence_threshold=0.75,
+    counterexample="add<int> is created at compile time when first used with int arguments. Templates are compile-time code generation, not runtime polymorphism.",
+    targeted_explanation="Templates are compile-time mechanisms. The compiler generates concrete function/class code for each unique type used. No runtime type information is involved.",
+    repair_activity="Show template definition and two instantiations (add<int>, add<double>). Explain compiler generates separate code for each.",
+    unfamiliar_retest="template <typename T> class Box { T value; }; Box<int> b1; Box<double> b2; How many classes does compiler generate?",
+    resolution_criteria=[
+        "Understands templates are compile-time",
+        "Explains type deduction vs runtime polymorphism",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["cpp.stl_behavior"] = Misconception(
+    id="cpp.stl_behavior",
+    subject="cpp",
+    name="STL behavior misunderstanding",
+    description="Student believes STL containers have different complexity or behavior than they do.",
+    observable_evidence=[
+        "Expects vector insert at front to be O(1)",
+        "Believes map is unordered",
+        "Cannot explain vector vs list tradeoffs",
+    ],
+    alternative_explanations=[
+        "Experience with other languages' collections",
+        "Not understanding STL complexity guarantees",
+    ],
+    diagnostic_question="vector<int> v; v.insert(v.begin(), 1); What is complexity?",
+    confidence_threshold=0.75,
+    counterexample="O(n). Inserting at vector front requires shifting all existing elements. Use list or deque for O(1) front insertion.",
+    targeted_explanation="STL containers have documented complexity guarantees. vector::insert at front is O(n) due to element shifting. map is ordered (red-black tree), unordered_map is hash-based.",
+    repair_activity="Create a table: container, insert complexity, access complexity, iteration order. Compare vector vs list vs map vs unordered_map.",
+    unfamiliar_retest="Need fast lookup by key and ordered iteration. Which container?",
+    resolution_criteria=[
+        "Correctly maps container to complexity guarantees",
+        "Chooses appropriate container for scenario",
+    ],
+)
+
+# ── PYTHON MISCONCEPTIONS ──
+LANGUAGE_MISCONCEPTIONS["python.mutability_aliasing"] = Misconception(
+    id="python.mutability_aliasing",
+    subject="python",
+    name="Mutability and aliasing",
+    description="Student believes assigning a mutable object creates a copy.",
+    observable_evidence=[
+        "Expects b = a; b.append(x) to not affect a",
+        "Cannot explain why two names see the same changes",
+        "Believes = creates a new object",
+    ],
+    alternative_explanations=[
+        "Experience with copy-on-assignment languages",
+        "Not understanding Python object model",
+    ],
+    diagnostic_question="a = [1, 2]; b = a; b.append(3); What is a?",
+    confidence_threshold=0.8,
+    counterexample="a is [1, 2, 3]. a and b are two names for the same list object. Appending through b mutates the shared object.",
+    targeted_explanation="Python variables are names bound to objects. b = a makes b another name for the same object. No copy is made. Mutating through one name affects all names bound to that object.",
+    repair_activity="Draw object model: one list object [1,2], two names a and b pointing to it. Show append through b changes the shared object.",
+    unfamiliar_retest="a = [1, 2]; b = a.copy(); b.append(3); What is a?",
+    resolution_criteria=[
+        "Correctly explains aliasing vs copying",
+        "Understands when to use .copy() or list()",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["python.identity_vs_equality"] = Misconception(
+    id="python.identity_vs_equality",
+    subject="python",
+    name="Identity vs equality",
+    description="Student believes == and is are interchangeable.",
+    observable_evidence=[
+        "Uses is to compare values",
+        "Cannot explain why [1,2] == [1,2] is True but [1,2] is [1,2] is False",
+        "Believes is checks value equality",
+    ],
+    alternative_explanations=[
+        "Not understanding object identity",
+        "Syntax confusion between operators",
+    ],
+    diagnostic_question="[1, 2] == [1, 2] and [1, 2] is [1, 2]? What are the results?",
+    confidence_threshold=0.8,
+    counterexample="[1, 2] == [1, 2] is True (same values). [1, 2] is [1, 2] is False (different objects in memory).",
+    targeted_explanation="== checks value equality (contents are the same). is checks identity (same object in memory). Two different lists with same contents are == but not is.",
+    repair_activity="Draw two separate list objects with same contents. Show == compares contents, is compares object addresses.",
+    unfamiliar_retest="a = [1]; b = a; Is a == b? Is a is b?",
+    resolution_criteria=[
+        "Correctly distinguishes == from is",
+        "Understands when to use each",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["python.mutable_default_args"] = Misconception(
+    id="python.mutable_default_args",
+    subject="python",
+    name="Mutable default arguments",
+    description="Student believes default arguments are re-evaluated on each call.",
+    observable_evidence=[
+        "Expects default list to start empty each call",
+        "Cannot explain why default argument accumulates values",
+        "Believes default args are created per-call",
+    ],
+    alternative_explanations=[
+        "Experience with languages with per-call defaults",
+        "Not understanding function definition time",
+    ],
+    diagnostic_question="def f(x, lst=[]): lst.append(x); return lst; f(1); f(2); What is second result?",
+    confidence_threshold=0.8,
+    counterexample="[1] then [1, 2]. Default arguments are evaluated once at function definition time, not per call. The same list is reused.",
+    targeted_explanation="Default argument values are evaluated when the function is defined, not when it's called. Mutable defaults (lists, dicts) are shared across all calls.",
+    repair_activity="Show function definition time vs call time. Draw the default list object being created once at definition, then shared across calls.",
+    unfamiliar_retest="def f(x, d={}): d[x] = x; return d; f(1, 'a'); f(2, 'b'); What is result?",
+    resolution_criteria=[
+        "Correctly explains default argument evaluation",
+        "Knows to use None as default sentinel",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["python.scope_closure"] = Misconception(
+    id="python.scope_closure",
+    subject="python",
+    name="Scope and closures",
+    description="Student believes nested functions can modify outer variables without nonlocal.",
+    observable_evidence=[
+        "Expects inner function assignment to affect outer variable",
+        "Cannot explain UnboundLocalError",
+        "Believes all enclosing scope variables are mutable",
+    ],
+    alternative_explanations=[
+        "Not understanding Python scoping rules",
+        "Experience with languages with different closure semantics",
+    ],
+    diagnostic_question="def outer(): x = 1; def inner(): x = 2; inner(); return x; What is result?",
+    confidence_threshold=0.8,
+    counterexample="1. inner's x = 2 creates a new local x in inner, not modifying outer's x. outer's x remains 1.",
+    targeted_explanation="In Python, assignment inside a nested function creates a local variable unless declared nonlocal. To modify an enclosing scope variable, use nonlocal x.",
+    repair_activity="Draw scope chain: outer scope has x=1, inner scope has its own x=2. Show they're different variables.",
+    unfamiliar_retest="def outer(): x = 1; def inner(): nonlocal x; x = 2; inner(); return x;",
+    resolution_criteria=[
+        "Correctly explains local vs nonlocal scoping",
+        "Knows when to use nonlocal",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["python.shallow_vs_deep_copy"] = Misconception(
+    id="python.shallow_vs_deep_copy",
+    subject="python",
+    name="Shallow vs deep copy",
+    description="Student believes .copy() creates a fully independent copy of nested structures.",
+    observable_evidence=[
+        "Expects nested changes in copy to not affect original",
+        "Cannot explain why nested lists are still shared",
+        "Believes copy() copies recursively",
+    ],
+    alternative_explanations=[
+        "Not understanding reference semantics",
+        "Careless error in copy usage",
+    ],
+    diagnostic_question="a = [[1, 2], [3, 4]]; b = a.copy(); b[0].append(5); What is a?",
+    confidence_threshold=0.8,
+    counterexample="a is [[1, 2, 5], [3, 4]]. a.copy() creates a new outer list but the inner lists are still shared references.",
+    targeted_explanation="Shallow copy copies the container but not the elements — nested mutable objects are still shared. Use copy.deepcopy() for full independence.",
+    repair_activity="Draw nested object model: outer list with references to two inner lists. Shallow copy creates new outer but same inner references.",
+    unfamiliar_retest="a = [[1], [2]]; import copy; b = copy.deepcopy(a); b[0].append(3); What is a?",
+    resolution_criteria=[
+        "Correctly distinguishes shallow vs deep copy",
+        "Knows when to use deepcopy",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["python.iterator_exhaustion"] = Misconception(
+    id="python.iterator_exhaustion",
+    subject="python",
+    name="Iterator exhaustion",
+    description="Student believes iterators can be reused after being consumed.",
+    observable_evidence=[
+        "Expects second for loop over generator to yield same values",
+        "Cannot explain why zip() results disappear after one use",
+        "Believes iterators are restartable",
+    ],
+    alternative_explanations=[
+        "Experience with restartable iterators in other languages",
+        "Not understanding iterator protocol",
+    ],
+    diagnostic_question="g = (x for x in range(3)); list(g); list(g); What is second result?",
+    confidence_threshold=0.8,
+    counterexample="[] (empty). Generators are one-time-use iterators. After first list(g) consumes all values, the generator is exhausted.",
+    targeted_explanation="Python iterators (including generators) are single-pass. Once exhausted, they produce no more values. Create a new iterator if you need to iterate again.",
+    repair_activity="Show generator object state: created → partially consumed → exhausted. Explain StopIteration.",
+    unfamiliar_retest="it = iter([1, 2, 3]); next(it); next(it); next(it); next(it); What happens?",
+    resolution_criteria=[
+        "Understands iterator exhaustion",
+        "Knows to recreate iterators for reuse",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["python.generators"] = Misconception(
+    id="python.generators",
+    subject="python",
+    name="Generator misunderstanding",
+    description="Student believes generator functions execute immediately or return all values at once.",
+    observable_evidence=[
+        "Expects generator function body to run on definition",
+        "Cannot explain lazy evaluation",
+        "Believes generators store all values in memory",
+    ],
+    alternative_explanations=[
+        "Not understanding lazy evaluation",
+        "Experience with eager collections",
+    ],
+    diagnostic_question="def gen(): print('start'); yield 1; print('middle'); yield 2. g = gen(); What prints?",
+    confidence_threshold=0.8,
+    counterexample="Nothing prints yet. Generator functions don't execute until next() is called (or iteration begins). Execution pauses at each yield.",
+    targeted_explanation="Generator functions are lazy — the body doesn't run until iteration starts. Each yield suspends execution and returns a value, resuming from that point on next call.",
+    repair_activity="Step through generator execution: call gen() (returns generator, no print), next() (prints start, yields 1), next() (prints middle, yields 2).",
+    unfamiliar_retest="def gen(): yield 1; yield 2; yield 3. list(gen()); list(gen()); What is second result?",
+    resolution_criteria=[
+        "Understands lazy evaluation",
+        "Knows generators are single-use",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["python.exception_handling"] = Misconception(
+    id="python.exception_handling",
+    subject="python",
+    name="Exception handling misunderstanding",
+    description="Student believes bare except catches all exceptions appropriately or doesn't understand exception hierarchy.",
+    observable_evidence=[
+        "Uses bare except: to catch everything",
+        "Cannot explain why except catches KeyboardInterrupt",
+        "Believes except blocks catch only expected exceptions",
+    ],
+    alternative_explanations=[
+        "Not understanding exception hierarchy",
+        "Convenience over correctness",
+    ],
+    diagnostic_question="try: 1/0; except: print('caught'). What exception is caught?",
+    confidence_threshold=0.75,
+    counterexample="ZeroDivisionError is caught. Bare except: catches all exceptions including SystemExit and KeyboardInterrupt, which is usually wrong.",
+    targeted_explanation="except: without an exception type catches every exception (BaseException subclass). Use except Exception: to catch most errors but let SystemExit/KeyboardInterrupt propagate.",
+    repair_activity="Show exception hierarchy: BaseException → Exception → ZeroDivisionError. Explain which branches catch what.",
+    unfamiliar_retest="try: exit(); except: print('caught'); Will 'caught' print?",
+    resolution_criteria=[
+        "Correctly explains exception hierarchy",
+        "Knows to catch specific exceptions",
+    ],
+)
+
+# ── JAVA MISCONCEPTIONS ──
+LANGUAGE_MISCONCEPTIONS["java.primitive_vs_reference"] = Misconception(
+    id="java.primitive_vs_reference",
+    subject="java",
+    name="Primitive vs reference values",
+    description="Student believes Java objects are passed by reference.",
+    observable_evidence=[
+        "Expects method parameter reassignment to affect caller variable",
+        "Cannot explain why object reference changes don't propagate",
+        "Believes Java has pass-by-reference for objects",
+    ],
+    alternative_explanations=[
+        "C++ reference experience",
+        "Not understanding Java parameter passing",
+    ],
+    diagnostic_question="void change(StringBuilder sb) { sb = new StringBuilder(\"x\"); } StringBuilder s = new StringBuilder(\"a\"); change(s); What is s?",
+    confidence_threshold=0.8,
+    counterexample="s still holds \"a\". change receives a copy of the reference. Reassigning the parameter doesn't affect the caller's variable.",
+    targeted_explanation="Java is pass-by-value for everything. For objects, the value is the reference (address). The method gets a copy of the reference — reassigning the parameter doesn't change the caller's variable, but modifying the object through the reference does.",
+    repair_activity="Draw: caller has variable s → object A. Method has parameter sb → copy of address → object A. sb = new object changes sb's address, not s's.",
+    unfamiliar_retest="void append(StringBuilder sb) { sb.append(\"x\"); } StringBuilder s = new StringBuilder(\"a\"); append(s); What is s?",
+    resolution_criteria=[
+        "Correctly explains pass-by-value for object references",
+        "Distinguishes reference reassignment from object mutation",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["java.string_equality"] = Misconception(
+    id="java.string_equality",
+    subject="java",
+    name="String equality",
+    description="Student believes == compares string content.",
+    observable_evidence=[
+        "Uses == to compare string values",
+        "Cannot explain why \"hello\" == \"hello\" may be True but new String(\"hello\") == new String(\"hello\") is False",
+        "Believes == checks content for all types",
+    ],
+    alternative_explanations=[
+        "Python == experience (value comparison)",
+        "Not understanding Java reference comparison",
+    ],
+    diagnostic_question="String a = new String(\"test\"); String b = new String(\"test\"); Is a == b?",
+    confidence_threshold=0.8,
+    counterexample="False. a and b are two different String objects in memory. == compares references, not content. Use .equals() for content comparison.",
+    targeted_explanation="In Java, == compares object references (memory addresses) for objects. For String content comparison, use .equals(). String literals may be interned, but new String() always creates new objects.",
+    repair_activity="Show memory: two String objects with same contents 'test' at different addresses. == is False, .equals() is True.",
+    unfamiliar_retest="String a = \"hello\"; String b = \"hello\"; Is a == b? (string interning)",
+    resolution_criteria=[
+        "Correctly distinguishes == from .equals()",
+        "Understands string interning vs new objects",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["java.pass_by_value"] = Misconception(
+    id="java.pass_by_value",
+    subject="java",
+    name="Pass-by-value semantics",
+    description="Student believes Java passes object references by reference.",
+    observable_evidence=[
+        "Expects method to modify caller's reference variable",
+        "Cannot explain swap(a, b) not working for object references",
+        "Believes objects are passed by reference",
+    ],
+    alternative_explanations=[
+        "C++ reference experience",
+        "Not understanding Java parameter mechanism",
+    ],
+    diagnostic_question="void swap(StringBuilder a, StringBuilder b) { StringBuilder t = a; a = b; b = t; } Does it swap caller variables?",
+    confidence_threshold=0.8,
+    counterexample="No. swap receives copies of the references. Swapping the local copies doesn't affect the caller's variables.",
+    targeted_explanation="Java passes the value of the reference (a copy of the address). The method can modify the object through the reference, but cannot change which object the caller's variable refers to.",
+    repair_activity="Trace memory: caller variables → objects. Method gets reference copies. Show local swap doesn't change caller's variable targets.",
+    unfamiliar_retest="void modify(StringBuilder s) { s = new StringBuilder(\"z\"); } StringBuilder x = new StringBuilder(\"a\"); modify(x); What is x?",
+    resolution_criteria=[
+        "Correctly explains Java pass-by-value",
+        "Understands reference copy vs object mutation",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["java.overloading_vs_overriding"] = Misconception(
+    id="java.overloading_vs_overriding",
+    subject="java",
+    name="Overloading vs overriding",
+    description="Student believes overloading requires inheritance or that overriding changes method signature.",
+    observable_evidence=[
+        "Expects overloaded methods to be in different classes",
+        "Cannot explain overriding requirements",
+        "Believes overriding changes return type freely",
+    ],
+    alternative_explanations=[
+        "Not understanding polymorphism concepts",
+        "Syntax confusion in method declarations",
+    ],
+    diagnostic_question="Same class, same method name, different parameters: overloading or overriding?",
+    confidence_threshold=0.75,
+    counterexample="Overloading. Same class, same name, different parameter list. Overriding requires inheritance (subclass redefining parent method with same signature).",
+    targeted_explanation="Overloading: same class, same method name, different parameters (compile-time polymorphism). Overriding: subclass redefines inherited method with same signature (runtime polymorphism).",
+    repair_activity="Show side-by-side: overloading example (same class), overriding example (parent + child). Highlight requirements for each.",
+    unfamiliar_retest="Parent p = new Child(); p.overriddenMethod(); Which version runs at runtime?",
+    resolution_criteria=[
+        "Correctly distinguishes overloading from overriding",
+        "Understands polymorphism mechanisms",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["java.static_vs_instance"] = Misconception(
+    id="java.static_vs_instance",
+    subject="java",
+    name="Static vs instance members",
+    description="Student believes static methods can access instance variables directly.",
+    observable_evidence=[
+        "Accesses instance variable from static method",
+        "Cannot explain why non-static variable cannot be referenced from static context",
+        "Believes static belongs to each object",
+    ],
+    alternative_explanations=[
+        "Not understanding class vs instance lifecycle",
+        "Syntax error in method declaration",
+    ],
+    diagnostic_question="class A { int x = 5; static void m() { System.out.println(x); } } Does this compile?",
+    confidence_threshold=0.8,
+    counterexample="No. Static method m() belongs to the class, not any instance. There's no 'this' or specific x to access. Instance variables require an object instance.",
+    targeted_explanation="Static members belong to the class itself, shared across all instances. Instance members belong to each object. Static methods cannot directly access instance variables or call instance methods.",
+    repair_activity="Draw: class has static member (one copy), each object has its own instance members. Show static method has no object context.",
+    unfamiliar_retest="class A { static int s = 1; int i = 2; static void f() { } void g() { } } Which can access s? Which can access i?",
+    resolution_criteria=[
+        "Correctly distinguishes static from instance context",
+        "Understands when 'this' is available",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["java.interfaces_inheritance"] = Misconception(
+    id="java.interfaces_inheritance",
+    subject="java",
+    name="Interfaces and inheritance",
+    description="Student believes classes can extend multiple classes or that interfaces provide implementation.",
+    observable_evidence=[
+        "Declares class extends A, B",
+        "Expects interface methods to have bodies (pre-Java 8)",
+        "Cannot explain multiple inheritance of type vs implementation",
+    ],
+    alternative_explanations=[
+        "C++ multiple inheritance experience",
+        "Not understanding Java type system",
+    ],
+    diagnostic_question="Can a Java class extend two classes?",
+    confidence_threshold=0.8,
+    counterexample="No. Java supports single inheritance of classes (extends one class) but multiple inheritance of type (implements multiple interfaces).",
+    targeted_explanation="Java classes can extend only one class but can implement multiple interfaces. Interfaces define contracts (method signatures); prior to Java 8 they had no implementation. Default methods (Java 8+) provide limited interface implementation.",
+    repair_activity="Show: class C extends A implements B1, B2 — valid. class C extends A, B — invalid. Explain why.",
+    unfamiliar_retest="interface Flyable { void fly(); } class Bird implements Flyable { } Is this valid?",
+    resolution_criteria=[
+        "Correctly explains single class inheritance",
+        "Understands multiple interface implementation",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["java.collections_generics"] = Misconception(
+    id="java.collections_generics",
+    subject="java",
+    name="Collections and generics",
+    description="Student believes generics provide runtime type safety or doesn't understand type erasure.",
+    observable_evidence=[
+        "Expects runtime type checking of generic collections",
+        "Cannot explain why new ArrayList<String>() and new ArrayList<Integer>() have same runtime class",
+        "Believes generics are reified",
+    ],
+    alternative_explanations=[
+        "C# generics experience (reified)",
+        "Not understanding type erasure",
+    ],
+    diagnostic_question="ArrayList<String> list = new ArrayList<>(); list.add(\"a\"); list.add(1); Does this compile?",
+    confidence_threshold=0.75,
+    counterexample="No. compile-time error: add(Integer) cannot be applied to String. Generics provide compile-time type safety, erased at runtime.",
+    targeted_explanation="Java generics use type erasure — generic type information is removed at runtime. All collections are effectively raw at runtime. Generics provide compile-time checks only.",
+    repair_activity="Show: compile-time generic checks vs runtime raw types. Explain List<String> becomes List at runtime with casts inserted.",
+    unfamiliar_retest="List<String> ls = new ArrayList<>(); List<Object> lo = ls; Is this valid?",
+    resolution_criteria=[
+        "Understands type erasure",
+        "Knows generics are compile-time only",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["java.exception_handling"] = Misconception(
+    id="java.exception_handling",
+    subject="java",
+    name="Exception handling",
+    description="Student believes all exceptions must be caught or doesn't understand checked vs unchecked.",
+    observable_evidence=[
+        "Expects RuntimeException to require throws declaration",
+        "Cannot explain why IOException must be caught or declared",
+        "Believes all exceptions are the same",
+    ],
+    alternative_explanations=[
+        "Not understanding exception hierarchy",
+        "Experience with unchecked-only languages",
+    ],
+    diagnostic_question="Which must be caught or declared: IOException or NullPointerException?",
+    confidence_threshold=0.75,
+    counterexample="IOException (checked) must be caught or declared. NullPointerException (unchecked/runtime) does not need to be declared.",
+    targeted_explanation="Checked exceptions (IOException, etc.) must be caught or declared in throws. Unchecked exceptions (RuntimeException subclasses) don't require declaration but can still be caught.",
+    repair_activity="Show exception hierarchy: Throwable → Exception → (RuntimeException → unchecked, IOException → checked). Explain compiler rules for each.",
+    unfamiliar_retest="void m() throws IOException { } void n() { m(); } Does n compile?",
+    resolution_criteria=[
+        "Correctly distinguishes checked vs unchecked exceptions",
+        "Understands throws vs try-catch requirements",
+    ],
+)
+
 __all__ = [
     "Misconception",
     "MISCONCEPTIONS",
@@ -990,4 +1834,5 @@ __all__ = [
     "RepairStep",
     "build_repair_plan",
     "is_misconception_resolved",
+    "LANGUAGE_MISCONCEPTIONS",
 ]

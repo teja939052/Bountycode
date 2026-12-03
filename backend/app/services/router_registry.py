@@ -197,6 +197,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     # Misconception
     RouteEntry("app.routes.misconception", "router", "/api/v1/misconception", ["misconception"], True),
     RouteEntry("app.routes.ct_diagnostic", "router", "/api/v1/ct-diagnostic", ["ct-diagnostic"], True),
+    RouteEntry("app.routes.language_planner", "router", "/api/v1/language-planner", ["language-planner"], True),
 
     # Mock interview
     RouteEntry("app.routes.mock_interview", "router", "/api/v1/interview", ["mock-interview"], True),

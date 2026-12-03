@@ -126,6 +126,7 @@ class CaptainByte:
         # Determine if assistance is restricted (independent assessment)
         restricted = context.activity_type in RESTRICTED_ACTIVITY_TYPES
         is_ct = bool(context.skill_id and str(context.skill_id).startswith("computational_thinking"))
+        is_lang = bool(context.skill_id and str(context.skill_id).split(".")[0] in ("c", "cpp", "python", "java"))
 
         # ── Computational Thinking specific paths ─────────────────────────
         if is_ct and context.error_message and context.activity_type in ("practice", "learn", "repair"):
@@ -139,6 +140,19 @@ class CaptainByte:
 
         if is_ct and student_message:
             return await self._ct_contextual_explanation(context, student_message, restricted)
+
+        # ── Language-specific paths (C, C++, Python, Java) ────────────────
+        if is_lang and context.error_message and context.activity_type in ("practice", "learn", "repair"):
+            return await self._lang_debugging_guidance(context, restricted)
+
+        if is_lang and context.output is not None and context.expected_output is not None:
+            return await self._lang_output_interpretation(context, restricted)
+
+        if is_lang and context.hints_used > 0 and context.activity_type in ("practice", "guided_practice", "repair"):
+            return await self._lang_progressive_hint(context, restricted)
+
+        if is_lang and student_message:
+            return await self._lang_contextual_explanation(context, student_message, restricted)
 
         # Build deterministic response based on context signals
         if context.error_message and context.activity_type in ("practice", "learn", "repair"):
@@ -812,6 +826,232 @@ class CaptainByte:
                 3: "Captain Byte: Solve one piece, then combine the pieces.",
                 4: "Captain Byte: Explain your solution without looking at hints.",
             },
+
+            # ═════════════════════════════════════════════════════════════════════
+            # C LANGUAGE HINTS
+            # ═════════════════════════════════════════════════════════════════════
+            "c.pointers": {
+                0: "Captain Byte: What does p hold — an address or a value?",
+                1: "Captain Byte: &x gives the address of x. *p follows that address to get the value.",
+                2: "Captain Byte: p and *p are different. p is the address; *p is what lives there.",
+                3: "Captain Byte: Draw two boxes: one for x (value), one for p (address of x).",
+                4: "Captain Byte: Trace *p = 99: follow p's address, write 99 into that box.",
+            },
+            "c.array_bounds": {
+                0: "Captain Byte: What is the first valid index of a C array?",
+                1: "Captain Byte: int arr[5] has indices 0, 1, 2, 3, 4 — not 5.",
+                2: "Captain Byte: Does your loop stop at i < 5 or i <= 5?",
+                3: "Captain Byte: arr[5] is past the end — undefined behavior.",
+                4: "Captain Byte: Count: 0, 1, 2, 3, 4 — five values, last index is 4.",
+            },
+            "c.memory_allocation": {
+                0: "Captain Byte: Does malloc initialize the memory it allocates?",
+                1: "Captain Byte: malloc gives you uninitialized memory — garbage values.",
+                2: "Captain Byte: calloc zero-initializes; malloc does not.",
+                3: "Captain Byte: After free(p), p still holds the old address — dangling pointer.",
+                4: "Captain Byte: Always check if malloc returned NULL before using the pointer.",
+            },
+            "c.scope_lifetime": {
+                0: "Captain Byte: Where is the variable declared — inside or outside this block?",
+                1: "Captain Byte: C variables have block scope — they live between { and }.",
+                2: "Captain Byte: When the block ends, the variable no longer exists.",
+                3: "Captain Byte: Returning &x from a function gives a dangling pointer.",
+                4: "Captain Byte: Draw stack frames — local variables die when the function returns.",
+            },
+            "c.undefined_behavior": {
+                0: "Captain Byte: Is signed int overflow well-defined in C?",
+                1: "Captain Byte: No — signed integer overflow is undefined behavior.",
+                2: "Captain Byte: Reading uninitialized memory is also undefined behavior.",
+                3: "Captain Byte: Undefined behavior means anything can happen — crash, wrong result, or 'works'.",
+                4: "Captain Byte: Use unsigned for well-defined wraparound; avoid signed overflow.",
+            },
+            "c.pass_by_value": {
+                0: "Captain Byte: Does C pass variables by value or by reference?",
+                1: "Captain Byte: C passes a copy of the value. The function cannot change the caller's variable.",
+                2: "Captain Byte: To modify the caller's variable, pass a pointer (&x) and dereference (*p).",
+                3: "Captain Byte: void inc(int x) { x++; } — x is a copy, incrementing it does nothing to the caller.",
+                4: "Captain Byte: void inc(int *p) { (*p)++; } — now you can change the caller's variable.",
+            },
+
+            # ═════════════════════════════════════════════════════════════════════
+            # C++ LANGUAGE HINTS
+            # ══════════════════════════════════════════════════════════════════════
+            "cpp.references": {
+                0: "Captain Byte: What is a C++ reference — an alias or a copy?",
+                1: "Captain Byte: int &r = x makes r another name for x, not a copy.",
+                2: "Captain Byte: References cannot be null and cannot be reseated to another variable.",
+                3: "Captain Byte: Unlike pointers, references don't need dereferencing with *.",
+                4: "Captain Byte: r = 10 changes x directly because r is x.",
+            },
+            "cpp.object_slicing": {
+                0: "Captain Byte: What happens when you assign a Derived object to a Base variable by value?",
+                1: "Captain Byte: Only the Base portion is copied — Derived-specific data is sliced off.",
+                2: "Captain Byte: Base b = derived_obj; loses Derived members.",
+                3: "Captain Byte: Use Base* or Base& to avoid slicing and preserve polymorphism.",
+                4: "Captain Byte: Draw the Derived object — show which parts fit into a Base box.",
+            },
+            "cpp.virtual_dispatch": {
+                0: "Captain Byte: Is the function marked virtual?",
+                1: "Captain Byte: Virtual functions use the vtable — resolved at runtime based on actual object type.",
+                2: "Captain Byte: Non-virtual functions use static binding — based on pointer type, not object type.",
+                3: "Captain Byte: Base* b = new Derived(); b->virt() calls Derived::virt() if virtual.",
+                4: "Captain Byte: Without virtual, b->virt() calls Base::virt() even if b points to Derived.",
+            },
+            "cpp.constructors_destructors": {
+                0: "Captain Byte: What is construction order — base first or derived first?",
+                1: "Captain Byte: Construction: base first, then derived. Destruction: exact reverse.",
+                2: "Captain Byte: Derived d; constructs Base(), then Derived(). Destroys ~Derived(), then ~Base().",
+                3: "Captain Byte: Constructors cannot be virtual. Destructors should be virtual for polymorphism.",
+                4: "Captain Byte: Draw the timeline: Base() → Derived() → ~Derived() → ~Base().",
+            },
+            "cpp.ownership_raii": {
+                0: "Captain Byte: Who owns the memory — the pointer or the object?",
+                1: "Captain Byte: RAII ties resource lifetime to object lifetime. smart_ptr cleans up automatically.",
+                2: "Captain Byte: new without delete is a memory leak. unique_ptr handles it for you.",
+                3: "Captain Byte: delete frees memory but doesn't set the pointer to nullptr.",
+                4: "Captain Byte: Prefer unique_ptr for sole ownership, shared_ptr for shared ownership.",
+            },
+            "cpp.iterator_invalidation": {
+                0: "Captain Byte: Does push_back invalidate vector iterators?",
+                1: "Captain Byte: Yes — push_back may reallocate, making old iterators dangling.",
+                2: "Captain Byte: After erase(), the erased iterator is invalid. Use the return value of erase().",
+                3: "Captain Byte: list iterators are more stable than vector iterators for insert/erase.",
+                4: "Captain Byte: Always obtain fresh iterators after modifying a container.",
+            },
+            "cpp.templates": {
+                0: "Captain Byte: Are templates runtime or compile-time?",
+                1: "Captain Byte: Templates are compile-time code generation — no runtime type information.",
+                2: "Captain Byte: add<int> and add<double> generate separate function code at compile time.",
+                3: "Captain Byte: Template errors appear at compile time, not runtime.",
+                4: "Captain Byte: Think of templates as a code generator, not runtime polymorphism.",
+            },
+            "cpp.stl_behavior": {
+                0: "Captain Byte: What is the complexity of vector::insert at the front?",
+                1: "Captain Byte: O(n) — all elements must shift. Use list or deque for O(1) front insertion.",
+                2: "Captain Byte: map is ordered (red-black tree). unordered_map is hash-based.",
+                3: "Captain Byte: Choose container by your access pattern: index → vector, key → map.",
+                4: "Captain Byte: Check cppreference for complexity guarantees of each operation.",
+            },
+
+            # ═════════════════════════════════════════════════════════════════════
+            # PYTHON LANGUAGE HINTS
+            # ═════════════════════════════════════════════════════════════════════
+            "python.mutable_immutable": {
+                0: "Captain Byte: Does b = a create a new list or another name for the same list?",
+                1: "Captain Byte: Python variables are names bound to objects, not boxes holding values.",
+                2: "Captain Byte: a and b refer to the same list object. Mutating through b affects a too.",
+                3: "Captain Byte: Use b = a.copy() or b = list(a) for an independent copy.",
+                4: "Captain Byte: Draw one list object with two names pointing to it.",
+            },
+            "python.identity_vs_equality": {
+                0: "Captain Byte: Does == check values or object identity?",
+                1: "Captain Byte: == checks value equality. is checks object identity (same memory address).",
+                2: "Captain Byte: [1, 2] == [1, 2] is True. [1, 2] is [1, 2] is False (different objects).",
+                3: "Captain Byte: Use == for values, is for identity (e.g., x is None).",
+                4: "Captain Byte: Draw two separate list objects — same contents, different addresses.",
+            },
+            "python.mutable_default_args": {
+                0: "Captain Byte: When is a default argument evaluated — at definition or call time?",
+                1: "Captain Byte: Default arguments are evaluated once at function definition time.",
+                2: "Captain Byte: Mutable defaults (lists, dicts) are shared across all calls.",
+                3: "Captain Byte: Use None as default: def f(x, lst=None): if lst is None: lst = []",
+                4: "Captain Byte: Draw the function definition — the default list is created once, then reused.",
+            },
+            "python.scope_closure": {
+                0: "Captain Byte: Can an inner function modify an outer variable without nonlocal?",
+                1: "Captain Byte: No — assignment inside inner creates a new local variable, not modifying outer.",
+                2: "Captain Byte: Use nonlocal x to modify the enclosing scope variable.",
+                3: "Captain Byte: x = 2 inside inner() creates inner's own x, shadowing outer's x.",
+                4: "Captain Byte: Draw scope chain — outer x and inner x are different variables.",
+            },
+            "python.shallow_vs_deep_copy": {
+                0: "Captain Byte: Does .copy() copy nested objects too?",
+                1: "Captain Byte: No — shallow copy copies the container but shares nested mutable objects.",
+                2: "Captain Byte: b = a.copy() creates new outer list, same inner list references.",
+                3: "Captain Byte: Use copy.deepcopy() for full independence of nested structures.",
+                4: "Captain Byte: Draw nested lists — shallow copy shares inner lists, deep copy doesn't.",
+            },
+            "python.iterator_exhaustion": {
+                0: "Captain Byte: Can you iterate over a generator twice?",
+                1: "Captain Byte: No — generators are single-pass iterators. Once exhausted, they're done.",
+                2: "Captain Byte: list(g) consumes all values. Second list(g) yields nothing.",
+                3: "Captain Byte: Create a new generator if you need to iterate again.",
+                4: "Captain Byte: Show the generator state: created → consuming → exhausted (StopIteration).",
+            },
+            "python.generators": {
+                0: "Captain Byte: Does a generator function run when you call it?",
+                1: "Captain Byte: No — calling gen() returns a generator object. Body runs on first next().",
+                2: "Captain Byte: yield suspends execution and returns a value. Resumes from that point next time.",
+                3: "Captain Byte: Generators are lazy — values produced one at a time, not all at once.",
+                4: "Captain Byte: Trace: gen() → next() (prints, yields) → next() (resumes, prints, yields).",
+            },
+            "python.exception_handling": {
+                0: "Captain Byte: Does except: catch all exceptions?",
+                1: "Captain Byte: Yes — bare except: catches everything including KeyboardInterrupt.",
+                2: "Captain Byte: Use except Exception: for most errors, letting SystemExit/KeyboardInterrupt propagate.",
+                3: "Captain Byte: Check the exception hierarchy: BaseException → Exception → specific errors.",
+                4: "Captain Byte: Catch specific exceptions, not everything.",
+            },
+
+            # ═════════════════════════════════════════════════════════════════════
+            # JAVA LANGUAGE HINTS
+            # ══════════════════════════════════════════════════════════════════════
+            "java.primitive_vs_reference": {
+                0: "Captain Byte: Is Java pass-by-value or pass-by-reference?",
+                1: "Captain Byte: Java is pass-by-value. For objects, the value is the reference (address).",
+                2: "Captain Byte: The method gets a copy of the reference — reassigning it doesn't affect caller.",
+                3: "Captain Byte: Modifying the object through the reference works; reassigning the parameter doesn't.",
+                4: "Captain Byte: Draw: caller variable → object. Method gets copy of the arrow.",
+            },
+            "java.string_equality": {
+                0: "Captain Byte: Does == compare string content in Java?",
+                1: "Captain Byte: No — == compares object references (memory addresses) for objects.",
+                2: "Captain Byte: Use .equals() to compare string content.",
+                3: "Captain Byte: String literals may be interned, but new String() always creates new objects.",
+                4: "Captain Byte: Draw two String objects with same content at different addresses.",
+            },
+            "java.pass_by_value": {
+                0: "Captain Byte: Can a Java method change which object the caller's variable refers to?",
+                1: "Captain Byte: No — the method gets a copy of the reference. Reassigning the parameter is local.",
+                2: "Captain Byte: Modifying the object through the reference works (sb.append()).",
+                3: "Captain Byte: Reassigning the parameter (sb = new ...) only affects the local copy.",
+                4: "Captain Byte: Draw caller reference → object, method parameter → copy of same arrow.",
+            },
+            "java.overloading_vs_overriding": {
+                0: "Captain Byte: Does overloading require inheritance?",
+                1: "Captain Byte: No — overloading is same class, same name, different parameters.",
+                2: "Captain Byte: Overriding requires inheritance — subclass redefines parent method.",
+                3: "Captain Byte: Overloading is compile-time. Overriding is runtime polymorphism.",
+                4: "Captain Byte: Show side-by-side: same class (overloading) vs parent+child (overriding).",
+            },
+            "java.static_vs_instance": {
+                0: "Captain Byte: Can a static method access instance variables directly?",
+                1: "Captain Byte: No — static methods belong to the class, not any instance. No 'this'.",
+                2: "Captain Byte: Static members are shared across all instances.",
+                3: "Captain Byte: Instance variables need an object — static context has no object.",
+                4: "Captain Byte: Draw: class has one static member, each object has its own instance members.",
+            },
+            "java.interfaces_inheritance": {
+                0: "Captain Byte: Can a Java class extend two classes?",
+                1: "Captain Byte: No — single inheritance of classes, multiple inheritance of type via interfaces.",
+                2: "Captain Byte: class C extends A implements B1, B2 is valid. class C extends A, B is not.",
+                3: "Captain Byte: Interfaces define contracts (method signatures), not implementation (pre-Java 8).",
+                4: "Captain Byte: Draw: one arrow up (extends), multiple arrows to interfaces (implements).",
+            },
+            "java.collections_generics": {
+                0: "Captain Byte: Are Java generics checked at runtime or compile time?",
+                1: "Captain Byte: Compile time only. Generics use type erasure — removed at runtime.",
+                2: "Captain Byte: ArrayList<String> and ArrayList<Integer> have the same runtime class.",
+                3: "Captain Byte: Generics provide compile-time type safety, not runtime checks.",
+                4: "Captain Byte: Show: compiler inserts casts at runtime for generic type safety.",
+            },
+            "java.exception_handling": {
+                0: "Captain Byte: Must all exceptions be caught or declared?",
+                1: "Captain Byte: No — only checked exceptions (IOException, etc.) must be caught or declared.",
+                2: "Captain Byte: Unchecked exceptions (RuntimeException) don't require declaration.",
+                3: "Captain Byte: Checked = Exception subclass but not RuntimeException. Unchecked = RuntimeException subclass.",
+                4: "Captain Byte: Draw hierarchy: Throwable → Exception → (RuntimeException, IOException).",
+            },
         }
 
         return skill_hints.get(skill_id, base_hints)
@@ -926,30 +1166,828 @@ class CaptainByte:
                         "A loop running n times with constant work is O(n). "
                         "Nested loops multiply: n × n = O(n^2).")
 
+        # ════════════════════════════════════════════════════════════════════════
+        # C LANGUAGE EXPLANATIONS
+        # ═════════════════════════════════════════════════════════════════════════
+
+        if "pointer" in msg or "address" in msg:
+            if skill_id == "c.pointers":
+                return ("Captain Byte: A pointer holds a memory address, not the value itself. "
+                        "&x gives x's address. *p follows that address to get the value stored there. "
+                        "p ≠ *p — p is the address, *p is the value at that address.")
+
+        if "null terminator" in msg or "\\0" in msg or "null" in msg and "string" in msg:
+            if skill_id == "c.string_termination":
+                return ("Captain Byte: C strings end with a null terminator \\0. "
+                        "strlen counts characters before \\0. sizeof includes the entire array including \\0.")
+
+        if "malloc" in msg or "free" in msg or "allocate" in msg:
+            if skill_id == "c.memory_allocation":
+                return ("Captain Byte: malloc allocates uninitialized memory (garbage values). "
+                        "free deallocates memory but doesn't change the pointer. "
+                        "Accessing freed memory is undefined behavior (use-after-free).")
+
+        if "dangling" in msg or "local variable" in msg and "return" in msg:
+            if skill_id == "c.scope_lifetime":
+                return ("Captain Byte: Local variables exist only in their function's stack frame. "
+                        "Returning &x gives a dangling pointer — x's memory is destroyed when the function returns.")
+
+        if "undefined behavior" in msg or "overflow" in msg:
+            if skill_id == "c.undefined_behavior":
+                return ("Captain Byte: Signed integer overflow is undefined behavior in C. "
+                        "Reading uninitialized memory or accessing freed memory is also undefined. "
+                        "The result is unpredictable — it may crash or give wrong answers.")
+
+        if "pass by value" in msg or "pass-by-value" in msg:
+            if skill_id == "c.pass_by_value":
+                return ("Captain Byte: C passes arguments by value — the function gets a copy. "
+                        "Changes to the parameter don't affect the caller's variable. "
+                        "Use pointers (*p, &x) to modify the caller's variable.")
+
+        # ════════════════════════════════════════════════════════════════════════
+        # C++ LANGUAGE EXPLANATIONS
+        # ═════════════════════════════════════════════════════════════════════════
+
+        if "reference" in msg and "alias" in msg:
+            if skill_id == "cpp.references":
+                return ("Captain Byte: A C++ reference is an alias — another name for an existing variable. "
+                        "int &r = x makes r refer to x. Changes through r affect x directly. "
+                        "References cannot be null and cannot be reseated.")
+
+        if "slicing" in msg:
+            if skill_id == "cpp.object_slicing":
+                return ("Captain Byte: Object slicing copies only the Base portion when assigning "
+                        "a Derived object to a Base by value. Derived-specific data is lost. "
+                        "Use Base* or Base& to avoid slicing.")
+
+        if "virtual" in msg and "dispatch" in msg:
+            if skill_id == "cpp.virtual_dispatch":
+                return ("Captain Byte: Only virtual functions use dynamic dispatch (vtable). "
+                        "Non-virtual functions use static binding based on the pointer type. "
+                        "Base* b = new Derived(); b->virt() calls Derived::virt() if virtual.")
+
+        if "constructor" in msg or "destructor" in msg:
+            if skill_id == "cpp.constructors_destructors":
+                return ("Captain Byte: Construction: base first, then derived. "
+                        "Destruction: exact reverse — derived first, then base. "
+                        "Constructors cannot be virtual; destructors should be virtual for polymorphism.")
+
+        if "raii" in msg or "smart pointer" in msg or "unique_ptr" in msg:
+            if skill_id == "cpp.ownership_raii":
+                return ("Captain Byte: RAII ties resource lifetime to object lifetime. "
+                        "delete frees memory but doesn't null the pointer. "
+                        "unique_ptr owns exclusively; shared_ptr shares ownership via reference counting.")
+
+        if "iterator" in msg and "invalidat" in msg:
+            if skill_id == "cpp.iterator_invalidation":
+                return ("Captain Byte: Container modifications like push_back may reallocate, "
+                        "invalidating all existing iterators. Always obtain fresh iterators after modifying containers.")
+
+        if "template" in msg:
+            if skill_id == "cpp.templates":
+                return ("Captain Byte: Templates are compile-time code generation. "
+                        "The compiler generates concrete code for each unique type used. "
+                        "No runtime type information is involved.")
+
+        if "stl" in msg or "vector" in msg or "map" in msg:
+            if skill_id == "cpp.stl_behavior":
+                return ("Captain Byte: vector::insert at front is O(n) — elements shift. "
+                        "map is ordered (red-black tree). unordered_map is hash-based. "
+                        "Choose container by your access pattern.")
+
+        # ════════════════════════════════════════════════════════════════════════
+        # PYTHON LANGUAGE EXPLANATIONS
+        # ═════════════════════════════════════════════════════════════════════════
+
+        if "alias" in msg or "same object" in msg:
+            if skill_id == "python.mutable_immutable":
+                return ("Captain Byte: Python variables are names bound to objects, not boxes holding values. "
+                        "b = a makes b another name for the same object. No copy is made. "
+                        "Mutating through one name affects all names bound to that object.")
+
+        if "==" in msg and "is" in msg:
+            if skill_id == "python.identity_vs_equality":
+                return ("Captain Byte: == checks value equality (contents are the same). "
+                        "is checks identity (same object in memory). "
+                        "Two different lists with same contents are == but not is.")
+
+        if "default argument" in msg or "mutable default" in msg:
+            if skill_id == "python.mutable_default_args":
+                return ("Captain Byte: Default arguments are evaluated once at function definition time, "
+                        "not per call. Mutable defaults (lists, dicts) are shared across all calls. "
+                        "Use None as default: def f(x, lst=None): if lst is None: lst = []")
+
+        if "nonlocal" in msg or "enclosing scope" in msg:
+            if skill_id == "python.scope_closure":
+                return ("Captain Byte: Assignment inside a nested function creates a local variable "
+                        "unless declared nonlocal. To modify an enclosing scope variable, use nonlocal x.")
+
+        if "shallow" in msg or "deep copy" in msg:
+            if skill_id == "python.shallow_vs_deep_copy":
+                return ("Captain Byte: Shallow copy copies the container but shares nested mutable objects. "
+                        "Use copy.deepcopy() for full independence of nested structures.")
+
+        if "exhaust" in msg or "single.pass" in msg:
+            if skill_id == "python.iterator_exhaustion":
+                return ("Captain Byte: Python iterators are single-pass. Once exhausted, they produce no more values. "
+                        "Create a new iterator if you need to iterate again.")
+
+        if "generator" in msg and ("lazy" in msg or "yield" in msg):
+            if skill_id == "python.generators":
+                return ("Captain Byte: Generator functions are lazy — the body doesn't run until iteration starts. "
+                        "Each yield suspends execution and returns a value, resuming from that point on next call.")
+
+        if "bare except" in msg or "except:" in msg:
+            if skill_id == "python.exception_handling":
+                return ("Captain Byte: bare except: catches all exceptions including KeyboardInterrupt. "
+                        "Use except Exception: for most errors, letting SystemExit/KeyboardInterrupt propagate.")
+
+        # ════════════════════════════════════════════════════════════════════════
+        # JAVA LANGUAGE EXPLANATIONS
+        # ═════════════════════════════════════════════════════════════════════════
+
+        if "pass by value" in msg and "java" in msg:
+            if skill_id == "java.pass_by_value":
+                return ("Captain Byte: Java is pass-by-value. For objects, the value is the reference (address). "
+                        "The method gets a copy of the reference — reassigning the parameter doesn't affect the caller. "
+                        "Modifying the object through the reference works.")
+
+        if "==" in msg and ".equals" in msg:
+            if skill_id == "java.string_equality":
+                return ("Captain Byte: == compares object references (memory addresses) for objects. "
+                        "Use .equals() to compare string content. "
+                        "String literals may be interned, but new String() always creates new objects.")
+
+        if "static" in msg and "instance" in msg:
+            if skill_id == "java.static_vs_instance":
+                return ("Captain Byte: Static members belong to the class itself, shared across all instances. "
+                        "Instance members belong to each object. Static methods cannot access instance variables directly.")
+
+        if "interface" in msg and "extends" in msg:
+            if skill_id == "java.interfaces_inheritance":
+                return ("Captain Byte: Java classes can extend only one class but implement multiple interfaces. "
+                        "class C extends A implements B1, B2 is valid. class C extends A, B is not.")
+
+        if "generic" in msg or "type erasure" in msg:
+            if skill_id == "java.collections_generics":
+                return ("Captain Byte: Java generics use type erasure — generic type information is removed at runtime. "
+                        "All collections are effectively raw at runtime. Generics provide compile-time checks only.")
+
+        if "checked exception" in msg or "throws" in msg:
+            if skill_id == "java.exception_handling":
+                return ("Captain Byte: Checked exceptions (IOException) must be caught or declared. "
+                        "Unchecked exceptions (RuntimeException subclasses) don't require declaration.")
+
         return None
 
-    def _build_ct_debug_message(
+    # ════════════════════════════════════════════════════════════════════════════
+    # Language-specific — Captain Byte (C, C++, Python, Java)
+    # ════════════════════════════════════════════════════════════════════════════
+
+    async def _lang_debugging_guidance(
+        self,
+        context: ActivityContext,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """Language-specific debugging guidance using misconception library."""
+        error = context.error_message or ""
+        code = context.code or ""
+        skill_id = context.skill_id or ""
+
+        # Map language error patterns to misconceptions
+        codes: List[str] = []
+        misconception_id: Optional[str] = None
+
+        error_lower = error.lower()
+        if "null pointer" in error_lower or "segmentation fault" in error_lower:
+            codes.append("null_pointer_dereference")
+            misconception_id = "c.pointer_vs_value"
+        if "index out of bounds" in error_lower or "array index" in error_lower:
+            codes.append("index_out_of_bounds")
+            misconception_id = "c.array_bounds"
+        if "syntax error" in error_lower:
+            codes.append("syntax_error")
+
+        # Look up language misconception for targeted explanation
+        lang_misconception = None
+        if misconception_id and misconception_id in LANGUAGE_MISCONCEPTIONS:
+            lang_misconception = LANGUAGE_MISCONCEPTIONS[misconception_id]
+
+        if restricted:
+            message = (
+                f"Captain Byte: I see a {context.language or 'programming'} execution issue. "
+                "Because this is an independent assessment, I can't give you the fix. "
+                "Read the error message carefully and trace your variables step by step."
+            )
+        elif lang_misconception:
+            message = (
+                f"Captain Byte: This looks like '{lang_misconception.name}'. "
+                f"{lang_misconception.targeted_explanation} "
+                f"Counterexample: {lang_misconception.counterexample}"
+            )
+        else:
+            message = self._build_lang_debug_message(error, code, codes)
+
+        return CaptainByteResponse(
+            message=message,
+            mood="encouraging",
+            assistance_restricted=restricted,
+            diagnosis_codes=codes,
+            suggested_next_step="Trace through each line, tracking variable values. Test with a tiny input.",
+            context_refs=self._extract_code_refs(code, error),
+            parameter_version=self._version,
+        )
+
+    async def _lang_output_interpretation(
+        self,
+        context: ActivityContext,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """Language-specific output vs expected interpretation."""
+        actual = context.output or ""
+        expected = context.expected_output or ""
+
+        if actual.strip() == expected.strip():
+            message = "Captain Byte: Your output matches the expected result. Try a trickier input to test edge cases."
+            mood = "proud"
+        else:
+            message = (
+                f"Captain Byte: Your output was '{actual[:80]}...' "
+                f"but expected '{expected[:80]}...'. "
+                "Trace through your code with a small example to find where they diverge."
+            )
+            mood = "encouraging"
+
+        if restricted:
+            message += " (Independent assessment — I can't suggest specific fixes.)"
+
+        return CaptainByteResponse(
+            message=message,
+            mood=mood,
+            assistance_restricted=restricted,
+            suggested_next_step="Compare variable states at each step with expected values.",
+            context_refs=["output", "expected_output"],
+            parameter_version=self._version,
+        )
+
+    async def _lang_progressive_hint(
+        self,
+        context: ActivityContext,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """Language-specific progressive hints mapped to skill/objective."""
+        if restricted:
+            return CaptainByteResponse(
+                message="Captain Byte: This is an independent assessment. I can't give hints here — work through it yourself.",
+                mood="serious",
+                assistance_restricted=True,
+                parameter_version=self._version,
+            )
+
+        skill_id = context.skill_id or ""
+        level = min(context.hints_used, 4)
+
+        # Language skill-specific hints
+        lang_hints = self._get_lang_hints(skill_id, level)
+
+        message = lang_hints.get(level, lang_hints.get(4, "Captain Byte: Try tracing through with a small example."))
+
+        return CaptainByteResponse(
+            message=message,
+            mood="encouraging",
+            hint_level=level,
+            hints_remaining=max(0, 4 - level),
+            assistance_restricted=False,
+            suggested_next_step="Apply the hint, then try again independently.",
+            context_refs=["code", skill_id] if skill_id else ["code"],
+            parameter_version=self._version,
+        )
+
+    async def _lang_contextual_explanation(
+        self,
+        context: ActivityContext,
+        student_message: str,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """Language-specific contextual explanation using actual language context."""
+        skill_id = context.skill_id or ""
+
+        # Provide deterministic language explanations for common questions
+        lang_answer = self._lang_deterministic_explanation(student_message, skill_id)
+        if lang_answer:
+            return CaptainByteResponse(
+                message=lang_answer,
+                mood="encouraging",
+                assistance_restricted=restricted,
+                suggested_next_step="Apply this to your current problem and trace through an example.",
+                context_refs=[skill_id] if skill_id else [],
+                parameter_version=self._version,
+            )
+
+        # Fall back to LLM with language context
+        context_summary = self._build_context_summary(context)
+        system_prompt = (
+            "You are Captain Byte, a warm, wry, encouraging programming teacher. "
+            "You never reveal answers to independent assessments. "
+            "You explain using the student's actual code, variables, and output. "
+            "Be concise. Focus on the language-specific concept being learned. "
+            "If this is an independent assessment, only offer encouragement and general strategy — never specific fixes."
+        )
+
+        user_prompt = (
+            f"Student context: {context_summary}\n"
+            f"Activity type: {context.activity_type}\n"
+            f"Language skill: {skill_id}\n"
+            f"Student asks: {student_message}\n"
+            f"Restricted (independent assessment): {restricted}\n"
+            "Respond helpfully but never reveal private answers or test cases."
+        )
+
+        cache_key = f"captain_byte:lang:{hashlib.sha256(user_prompt.encode()).hexdigest()[:16]}"
+        cached = await cache.get(cache_key)
+        if cached:
+            try:
+                data = json.loads(cached)
+                return CaptainByteResponse(**data)
+            except Exception:
+                pass
+
+        try:
+            result = await chat_completion(
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                model=None,
+                temperature=0.3,
+            )
+            content = result.get("content", "") if isinstance(result, dict) else str(result)
+        except Exception as exc:
+            logger.warning("Captain Byte language LLM call failed: %s", exc)
+            content = "Captain Byte: I'm having trouble thinking right now. Try re-reading the problem statement and tracing your code step by step."
+
+        response = CaptainByteResponse(
+            message=content,
+            mood="encouraging",
+            assistance_restricted=restricted,
+            parameter_version=self._version,
+        )
+
+        try:
+            await cache.set(cache_key, json.dumps({
+                "message": response.message,
+                "mood": response.mood,
+                "hint_level": response.hint_level,
+                "hints_remaining": response.hints_remaining,
+                "assistance_restricted": response.assistance_restricted,
+                "diagnosis_codes": response.diagnosis_codes,
+                "suggested_next_step": response.suggested_next_step,
+                "context_refs": response.context_refs,
+                "parameter_version": response.parameter_version,
+            }), ttl=CAPTAIN_BYTE_CACHE_TTL)
+        except Exception:
+            pass
+
+        return response
+
+    def _get_lang_hints(self, skill_id: str, level: int) -> Dict[int, str]:
+        """Return language skill-specific progressive hints.
+
+        Language hints are defined in the same skill_hints dict as CT hints
+        within _get_ct_hints, keyed by language skill IDs (c.*, cpp.*, python.*, java.*).
+        """
+        # _get_ct_hints returns hints for a specific skill_id; we need all hints.
+        # Rebuild the hints dict by extracting from _get_ct_hints source.
+        # For now, use a direct lookup with base fallback.
+        base_hints = {
+            0: "Captain Byte: Take a step back. What is the problem asking you to compute?",
+            1: "Captain Byte: Look at your variables — which one holds the result you need?",
+            2: "Captain Byte: Trace through with a tiny input. Write down each value as it changes.",
+            3: "Captain Byte: Consider what changes each iteration. What's your loop condition?",
+            4: "Captain Byte: Set up your accumulator before the loop, update inside, return after.",
+        }
+        # The language hints are defined inline in _get_ct_hints. For language skills,
+        # we need to access them. Since _get_ct_hints only returns hints for one skill_id,
+        # we define language hints inline here for direct lookup.
+        lang_hints_map = self._get_lang_hints_map()
+        hints = lang_hints_map.get(skill_id, base_hints)
+        return hints.get(level, hints[4])
+
+    def _get_lang_hints_map(self) -> Dict[str, Dict[int, str]]:
+        """Return the complete language hints dictionary."""
+        return {
+            "c.pointers": {
+                0: "Captain Byte: What does p hold — an address or a value?",
+                1: "Captain Byte: &x gives the address of x. *p follows that address to get the value.",
+                2: "Captain Byte: p and *p are different. p is the address; *p is what lives there.",
+                3: "Captain Byte: Draw two boxes: one for x (value), one for p (address of x).",
+                4: "Captain Byte: Trace *p = 99: follow p's address, write 99 into that box.",
+            },
+            "c.array_bounds": {
+                0: "Captain Byte: What is the first valid index of a C array?",
+                1: "Captain Byte: int arr[5] has indices 0, 1, 2, 3, 4 — not 5.",
+                2: "Captain Byte: Does your loop stop at i < 5 or i <= 5?",
+                3: "Captain Byte: arr[5] is past the end — undefined behavior.",
+                4: "Captain Byte: Count: 0, 1, 2, 3, 4 — five values, last index is 4.",
+            },
+            "c.memory_allocation": {
+                0: "Captain Byte: Does malloc initialize the memory it allocates?",
+                1: "Captain Byte: malloc gives you uninitialized memory — garbage values.",
+                2: "Captain Byte: calloc zero-initializes; malloc does not.",
+                3: "Captain Byte: After free(p), p still holds the old address — dangling pointer.",
+                4: "Captain Byte: Always check if malloc returned NULL before using the pointer.",
+            },
+            "c.scope_lifetime": {
+                0: "Captain Byte: Where is the variable declared — inside or outside this block?",
+                1: "Captain Byte: C variables have block scope — they live between { and }.",
+                2: "Captain Byte: When the block ends, the variable no longer exists.",
+                3: "Captain Byte: Returning &x from a function gives a dangling pointer.",
+                4: "Captain Byte: Draw stack frames — local variables die when the function returns.",
+            },
+            "c.undefined_behavior": {
+                0: "Captain Byte: Is signed int overflow well-defined in C?",
+                1: "Captain Byte: No — signed integer overflow is undefined behavior.",
+                2: "Captain Byte: Reading uninitialized memory is also undefined behavior.",
+                3: "Captain Byte: Undefined behavior means anything can happen — crash, wrong result, or 'works'.",
+                4: "Captain Byte: Use unsigned for well-defined wraparound; avoid signed overflow.",
+            },
+            "c.pass_by_value": {
+                0: "Captain Byte: Does C pass variables by value or by reference?",
+                1: "Captain Byte: C passes a copy of the value. The function cannot change the caller's variable.",
+                2: "Captain Byte: To modify the caller's variable, pass a pointer (&x) and dereference (*p).",
+                3: "Captain Byte: void inc(int x) { x++; } — x is a copy, incrementing it does nothing to the caller.",
+                4: "Captain Byte: void inc(int *p) { (*p)++; } — now you can change the caller's variable.",
+            },
+            "cpp.references": {
+                0: "Captain Byte: What is a C++ reference — an alias or a copy?",
+                1: "Captain Byte: int &r = x makes r another name for x, not a copy.",
+                2: "Captain Byte: References cannot be null and cannot be reseated to another variable.",
+                3: "Captain Byte: Unlike pointers, references don't need dereferencing with *.",
+                4: "Captain Byte: r = 10 changes x directly because r is x.",
+            },
+            "cpp.object_slicing": {
+                0: "Captain Byte: What happens when you assign a Derived object to a Base variable by value?",
+                1: "Captain Byte: Only the Base portion is copied — Derived-specific data is sliced off.",
+                2: "Captain Byte: Base b = derived_obj; loses Derived members.",
+                3: "Captain Byte: Use Base* or Base& to avoid slicing and preserve polymorphism.",
+                4: "Captain Byte: Draw the Derived object — show which parts fit into a Base box.",
+            },
+            "cpp.virtual_dispatch": {
+                0: "Captain Byte: Is the function marked virtual?",
+                1: "Captain Byte: Virtual functions use the vtable — resolved at runtime based on actual object type.",
+                2: "Captain Byte: Non-virtual functions use static binding — based on pointer type, not object type.",
+                3: "Captain Byte: Base* b = new Derived(); b->virt() calls Derived::virt() if virtual.",
+                4: "Captain Byte: Without virtual, b->virt() calls Base::virt() even if b points to Derived.",
+            },
+            "cpp.constructors_destructors": {
+                0: "Captain Byte: What is construction order — base first or derived first?",
+                1: "Captain Byte: Construction: base first, then derived. Destruction: exact reverse.",
+                2: "Captain Byte: Derived d; constructs Base(), then Derived(). Destroys ~Derived(), then ~Base().",
+                3: "Captain Byte: Constructors cannot be virtual. Destructors should be virtual for polymorphism.",
+                4: "Captain Byte: Draw the timeline: Base() → Derived() → ~Derived() → ~Base().",
+            },
+            "cpp.ownership_raii": {
+                0: "Captain Byte: Who owns the memory — the pointer or the object?",
+                1: "Captain Byte: RAII ties resource lifetime to object lifetime. smart_ptr cleans up automatically.",
+                2: "Captain Byte: new without delete is a memory leak. unique_ptr handles it for you.",
+                3: "Captain Byte: delete frees memory but doesn't set the pointer to nullptr.",
+                4: "Captain Byte: Prefer unique_ptr for sole ownership, shared_ptr for shared ownership.",
+            },
+            "cpp.iterator_invalidation": {
+                0: "Captain Byte: Does push_back invalidate vector iterators?",
+                1: "Captain Byte: Yes — push_back may reallocate, making old iterators dangling.",
+                2: "Captain Byte: After erase(), the erased iterator is invalid. Use the return value of erase().",
+                3: "Captain Byte: list iterators are more stable than vector iterators for insert/erase.",
+                4: "Captain Byte: Always obtain fresh iterators after modifying a container.",
+            },
+            "cpp.templates": {
+                0: "Captain Byte: Are templates runtime or compile-time?",
+                1: "Captain Byte: Templates are compile-time code generation — no runtime type information.",
+                2: "Captain Byte: add<int> and add<double> generate separate function code at compile time.",
+                3: "Captain Byte: Template errors appear at compile time, not runtime.",
+                4: "Captain Byte: Think of templates as a code generator, not runtime polymorphism.",
+            },
+            "cpp.stl_behavior": {
+                0: "Captain Byte: What is the complexity of vector::insert at the front?",
+                1: "Captain Byte: O(n) — all elements must shift. Use list or deque for O(1) front insertion.",
+                2: "Captain Byte: map is ordered (red-black tree). unordered_map is hash-based.",
+                3: "Captain Byte: Choose container by your access pattern: index → vector, key → map.",
+                4: "Captain Byte: Check cppreference for complexity guarantees of each operation.",
+            },
+            "python.mutable_immutable": {
+                0: "Captain Byte: Does b = a create a new list or another name for the same list?",
+                1: "Captain Byte: Python variables are names bound to objects, not boxes holding values.",
+                2: "Captain Byte: a and b refer to the same list object. Mutating through b affects a too.",
+                3: "Captain Byte: Use b = a.copy() or b = list(a) for an independent copy.",
+                4: "Captain Byte: Draw one list object with two names pointing to it.",
+            },
+            "python.identity_vs_equality": {
+                0: "Captain Byte: Does == check values or object identity?",
+                1: "Captain Byte: == checks value equality. is checks object identity (same memory address).",
+                2: "Captain Byte: [1, 2] == [1, 2] is True. [1, 2] is [1, 2] is False (different objects).",
+                3: "Captain Byte: Use == for values, is for identity (e.g., x is None).",
+                4: "Captain Byte: Draw two separate list objects — same contents, different addresses.",
+            },
+            "python.mutable_default_args": {
+                0: "Captain Byte: When is a default argument evaluated — at definition or call time?",
+                1: "Captain Byte: Default arguments are evaluated once at function definition time.",
+                2: "Captain Byte: Mutable defaults (lists, dicts) are shared across all calls.",
+                3: "Captain Byte: Use None as default: def f(x, lst=None): if lst is None: lst = []",
+                4: "Captain Byte: Draw the function definition — the default list is created once, then reused.",
+            },
+            "python.scope_closure": {
+                0: "Captain Byte: Can an inner function modify an outer variable without nonlocal?",
+                1: "Captain Byte: No — assignment inside inner creates a new local variable, not modifying outer.",
+                2: "Captain Byte: Use nonlocal x to modify the enclosing scope variable.",
+                3: "Captain Byte: x = 2 inside inner() creates inner's own x, shadowing outer's x.",
+                4: "Captain Byte: Draw scope chain — outer x and inner x are different variables.",
+            },
+            "python.shallow_vs_deep_copy": {
+                0: "Captain Byte: Does .copy() copy nested objects too?",
+                1: "Captain Byte: No — shallow copy copies the container but shares nested mutable objects.",
+                2: "Captain Byte: b = a.copy() creates new outer list but the inner lists are still shared references.",
+                3: "Captain Byte: Use copy.deepcopy() for full independence of nested structures.",
+                4: "Captain Byte: Draw nested object model: outer list with references to two inner lists.",
+            },
+            "python.iterator_exhaustion": {
+                0: "Captain Byte: Can you iterate over a generator twice?",
+                1: "Captain Byte: No — generators are single-pass iterators. Once exhausted, they're done.",
+                2: "Captain Byte: list(g) consumes all values. Second list(g) yields nothing.",
+                3: "Captain Byte: Create a new generator if you need to iterate again.",
+                4: "Captain Byte: Show the generator state: created → consuming → exhausted (StopIteration).",
+            },
+            "python.generators": {
+                0: "Captain Byte: Does a generator function run when you call it?",
+                1: "Captain Byte: No — calling gen() returns a generator object. Body runs on first next().",
+                2: "Captain Byte: yield suspends execution and returns a value. Resumes from that point next time.",
+                3: "Captain Byte: Generators are lazy — values produced one at a time, not all at once.",
+                4: "Captain Byte: Trace: gen() → next() (prints, yields) → next() (resumes, prints, yields).",
+            },
+            "python.exception_handling": {
+                0: "Captain Byte: Does except: catch all exceptions?",
+                1: "Captain Byte: Yes — bare except: catches everything including KeyboardInterrupt.",
+                2: "Captain Byte: Use except Exception: for most errors, letting SystemExit/KeyboardInterrupt propagate.",
+                3: "Captain Byte: Check the exception hierarchy: BaseException → Exception → specific errors.",
+                4: "Captain Byte: Catch specific exceptions, not everything.",
+            },
+            "java.primitive_vs_reference": {
+                0: "Captain Byte: Is Java pass-by-value or pass-by-reference?",
+                1: "Captain Byte: Java is pass-by-value. For objects, the value is the reference (address).",
+                2: "Captain Byte: The method gets a copy of the reference — reassigning it doesn't affect caller.",
+                3: "Captain Byte: Modifying the object through the reference works; reassigning the parameter doesn't.",
+                4: "Captain Byte: Draw: caller variable → object. Method gets copy of the arrow.",
+            },
+            "java.string_equality": {
+                0: "Captain Byte: Does == compare string content in Java?",
+                1: "Captain Byte: No — == compares object references (memory addresses) for objects.",
+                2: "Captain Byte: Use .equals() to compare string content.",
+                3: "Captain Byte: String literals may be interned, but new String() always creates new objects.",
+                4: "Captain Byte: Draw two String objects with same content at different addresses.",
+            },
+            "java.pass_by_value": {
+                0: "Captain Byte: Can a Java method change which object the caller's variable refers to?",
+                1: "Captain Byte: No — the method gets a copy of the reference. Reassigning the parameter is local.",
+                2: "Captain Byte: Modifying the object through the reference works (sb.append()).",
+                3: "Captain Byte: Reassigning the parameter (sb = new ...) only affects the local copy.",
+                4: "Captain Byte: Draw caller reference → object, method parameter → copy of same arrow.",
+            },
+            "java.overloading_vs_overriding": {
+                0: "Captain Byte: Does overloading require inheritance?",
+                1: "Captain Byte: No — overloading is same class, same name, different parameters.",
+                2: "Captain Byte: Overriding requires inheritance — subclass redefines parent method.",
+                3: "Captain Byte: Overloading is compile-time. Overriding is runtime polymorphism.",
+                4: "Captain Byte: Show side-by-side: same class (overloading) vs parent+child (overriding).",
+            },
+            "java.static_vs_instance": {
+                0: "Captain Byte: Can a static method access instance variables directly?",
+                1: "Captain Byte: No — static methods belong to the class, not any instance. No 'this'.",
+                2: "Captain Byte: Static members are shared across all instances.",
+                3: "Captain Byte: Instance variables need an object — static context has no object.",
+                4: "Captain Byte: Draw: class has one static member, each object has its own instance members.",
+            },
+            "java.interfaces_inheritance": {
+                0: "Captain Byte: Can a Java class extend two classes?",
+                1: "Captain Byte: No — single inheritance of classes, multiple inheritance of type via interfaces.",
+                2: "Captain Byte: class C extends A implements B1, B2 is valid. class C extends A, B is not.",
+                3: "Captain Byte: Interfaces define contracts (method signatures), not implementation (pre-Java 8).",
+                4: "Captain Byte: Draw: one arrow up (extends), multiple arrows to interfaces (implements).",
+            },
+            "java.collections_generics": {
+                0: "Captain Byte: Are Java generics checked at runtime or compile time?",
+                1: "Captain Byte: Compile time only. Generics use type erasure — removed at runtime.",
+                2: "Captain Byte: ArrayList<String> and ArrayList<Integer> have the same runtime class.",
+                3: "Captain Byte: Generics provide compile-time type safety, not runtime checks.",
+                4: "Captain Byte: Show: compiler inserts casts at runtime for generic type safety.",
+            },
+            "java.exception_handling": {
+                0: "Captain Byte: Must all exceptions be caught or declared?",
+                1: "Captain Byte: No — only checked exceptions (IOException, etc.) must be caught or declared.",
+                2: "Captain Byte: Unchecked exceptions (RuntimeException) don't require declaration.",
+                3: "Captain Byte: Checked = Exception subclass but not RuntimeException. Unchecked = RuntimeException subclass.",
+                4: "Captain Byte: Draw hierarchy: Throwable → Exception → (RuntimeException, IOException).",
+            },
+        }
+
+    def _build_lang_debug_message(
         self,
         error: str,
         code: str,
         codes: List[str],
     ) -> str:
-        """Build a deterministic CT debugging message."""
+        """Build a deterministic language debugging message."""
         if not error:
             return "Captain Byte: Your code ran but the result wasn't what you expected. Trace through it with a small input."
 
-        parts = ["Captain Byte: I see an issue in your CT solution."]
-        if "assignment_confusion" in codes:
-            parts.append("Check whether you're using = (assignment) when you meant == (comparison).")
+        parts = ["Captain Byte: I see an issue in your code."]
+        if "null_pointer_dereference" in codes:
+            parts.append("You're dereferencing a null or uninitialized pointer. Check for null before accessing.")
         elif "index_out_of_bounds" in codes:
-            parts.append("You're accessing an index beyond the collection's bounds. Check your loop conditions.")
+            parts.append("You're accessing an index beyond the collection's bounds. Check loop conditions.")
         elif "syntax_error" in codes:
-            parts.append("Check for missing colons, parentheses, or indentation.")
+            parts.append("Check for missing semicolons, parentheses, or braces.")
         else:
             parts.append("Read the error message — it points to the line where things went wrong.")
 
-        parts.append("Trace through with a tiny input, writing down each variable's value.")
+        parts.append("Try adding print statements to inspect variable values at each step.")
         return " ".join(parts)
+
+    def _lang_deterministic_explanation(self, message: str, skill_id: str) -> Optional[str]:
+        """Provide deterministic language explanations for common student questions."""
+        msg = message.lower()
+
+        # ════════════════════════════════════════════════════════════════════════
+        # C LANGUAGE EXPLANATIONS
+        # ═════════════════════════════════════════════════════════════════════════
+
+        if "pointer" in msg or "address" in msg:
+            if skill_id == "c.pointers":
+                return ("Captain Byte: A pointer holds a memory address, not the value itself. "
+                        "&x gives x's address. *p follows that address to get the value stored there. "
+                        "p ≠ *p — p is the address, *p is the value at that address.")
+
+        if "null terminator" in msg or "\\0" in msg or ("null" in msg and "string" in msg):
+            if skill_id == "c.string_termination":
+                return ("Captain Byte: C strings end with a null terminator \\0. "
+                        "strlen counts characters before \\0. sizeof includes the entire array including \\0.")
+
+        if "malloc" in msg or "free" in msg or "allocate" in msg:
+            if skill_id == "c.memory_allocation":
+                return ("Captain Byte: malloc allocates uninitialized memory (garbage values). "
+                        "free deallocates memory but doesn't change the pointer. "
+                        "Accessing freed memory is undefined behavior (use-after-free).")
+
+        if "dangling" in msg or ("local variable" in msg and "return" in msg):
+            if skill_id == "c.scope_lifetime":
+                return ("Captain Byte: Local variables exist only in their function's stack frame. "
+                        "Returning &x gives a dangling pointer — x's memory is destroyed when the function returns.")
+
+        if "undefined behavior" in msg or "overflow" in msg:
+            if skill_id == "c.undefined_behavior":
+                return ("Captain Byte: Signed integer overflow is undefined behavior in C. "
+                        "Reading uninitialized memory or accessing freed memory is also undefined. "
+                        "The result is unpredictable — it may crash or give wrong answers.")
+
+        if "pass by value" in msg or "pass-by-value" in msg:
+            if skill_id == "c.pass_by_value":
+                return ("Captain Byte: C passes arguments by value — the function gets a copy. "
+                        "Changes to the parameter don't affect the caller's variable. "
+                        "Use pointers (*p, &x) to modify the caller's variable.")
+
+        # ════════════════════════════════════════════════════════════════════════
+        # C++ LANGUAGE EXPLANATIONS
+        # ═════════════════════════════════════════════════════════════════════════
+
+        if "reference" in msg and "alias" in msg:
+            if skill_id == "cpp.references":
+                return ("Captain Byte: A C++ reference is an alias — another name for an existing variable. "
+                        "int &r = x makes r refer to x. Changes through r affect x directly. "
+                        "References cannot be null and cannot be reseated.")
+
+        if "slicing" in msg:
+            if skill_id == "cpp.object_slicing":
+                return ("Captain Byte: Object slicing copies only the Base portion when assigning "
+                        "a Derived object to a Base by value. Derived-specific data is lost. "
+                        "Use Base* or Base& to avoid slicing.")
+
+        if "virtual" in msg and "dispatch" in msg:
+            if skill_id == "cpp.virtual_dispatch":
+                return ("Captain Byte: Only virtual functions use dynamic dispatch (vtable). "
+                        "Non-virtual functions use static binding based on the pointer type. "
+                        "Base* b = new Derived(); b->virt() calls Derived::virt() if virtual.")
+
+        if "constructor" in msg or "destructor" in msg:
+            if skill_id == "cpp.constructors_destructors":
+                return ("Captain Byte: Construction: base first, then derived. "
+                        "Destruction: exact reverse — derived first, then base. "
+                        "Constructors cannot be virtual; destructors should be virtual for polymorphism.")
+
+        if "raii" in msg or "smart pointer" in msg or "unique_ptr" in msg:
+            if skill_id == "cpp.ownership_raii":
+                return ("Captain Byte: RAII ties resource lifetime to object lifetime. "
+                        "delete frees memory but doesn't null the pointer. "
+                        "unique_ptr owns exclusively; shared_ptr shares ownership via reference counting.")
+
+        if "iterator" in msg and "invalidat" in msg:
+            if skill_id == "cpp.iterator_invalidation":
+                return ("Captain Byte: Container modifications like push_back may reallocate, "
+                        "invalidating all existing iterators. Always obtain fresh iterators after modifying containers.")
+
+        if "template" in msg:
+            if skill_id == "cpp.templates":
+                return ("Captain Byte: Templates are compile-time code generation. "
+                        "The compiler generates concrete code for each unique type used. "
+                        "No runtime type information is involved.")
+
+        if "stl" in msg or "vector" in msg or "map" in msg:
+            if skill_id == "cpp.stl_behavior":
+                return ("Captain Byte: vector::insert at front is O(n) — elements shift. "
+                        "map is ordered (red-black tree). unordered_map is hash-based. "
+                        "Choose container by your access pattern.")
+
+        # ════════════════════════════════════════════════════════════════════════
+        # PYTHON LANGUAGE EXPLANATIONS
+        # ═════════════════════════════════════════════════════════════════════════
+
+        if "alias" in msg or "same object" in msg:
+            if skill_id == "python.mutable_immutable":
+                return ("Captain Byte: Python variables are names bound to objects, not boxes holding values. "
+                        "b = a makes b another name for the same object. No copy is made. "
+                        "Mutating through one name affects all names bound to that object.")
+
+        if "==" in msg and "is" in msg:
+            if skill_id == "python.identity_vs_equality":
+                return ("Captain Byte: == checks value equality (contents are the same). "
+                        "is checks identity (same object in memory). "
+                        "Two different lists with same contents are == but not is.")
+
+        if "default argument" in msg or "mutable default" in msg:
+            if skill_id == "python.mutable_default_args":
+                return ("Captain Byte: Default arguments are evaluated once at function definition time, "
+                        "not per call. Mutable defaults (lists, dicts) are shared across all calls. "
+                        "Use None as default: def f(x, lst=None): if lst is None: lst = []")
+
+        if "nonlocal" in msg or "enclosing scope" in msg:
+            if skill_id == "python.scope_closure":
+                return ("Captain Byte: Assignment inside a nested function creates a local variable "
+                        "unless declared nonlocal. To modify an enclosing scope variable, use nonlocal x.")
+
+        if "shallow" in msg or "deep copy" in msg:
+            if skill_id == "python.shallow_vs_deep_copy":
+                return ("Captain Byte: Shallow copy copies the container but shares nested mutable objects. "
+                        "Use copy.deepcopy() for full independence of nested structures.")
+
+        if "exhaust" in msg or "single.pass" in msg:
+            if skill_id == "python.iterator_exhaustion":
+                return ("Captain Byte: Python iterators are single-pass. Once exhausted, they produce no more values. "
+                        "Create a new iterator if you need to iterate again.")
+
+        if "generator" in msg and ("lazy" in msg or "yield" in msg):
+            if skill_id == "python.generators":
+                return ("Captain Byte: Generator functions are lazy — the body doesn't run until iteration starts. "
+                        "Each yield suspends execution and returns a value, resuming from that point on next call.")
+
+        if "bare except" in msg or "except:" in msg:
+            if skill_id == "python.exception_handling":
+                return ("Captain Byte: bare except: catches all exceptions including KeyboardInterrupt. "
+                        "Use except Exception: for most errors, letting SystemExit/KeyboardInterrupt propagate.")
+
+        # ════════════════════════════════════════════════════════════════════════
+        # JAVA LANGUAGE EXPLANATIONS
+        # ═════════════════════════════════════════════════════════════════════════
+
+        if "pass by value" in msg and "java" in msg:
+            if skill_id == "java.pass_by_value":
+                return ("Captain Byte: Java is pass-by-value. For objects, the value is the reference (address). "
+                        "The method gets a copy of the reference — reassigning the parameter doesn't affect the caller. "
+                        "Modifying the object through the reference works.")
+
+        if "==" in msg and ".equals" in msg:
+            if skill_id == "java.string_equality":
+                return ("Captain Byte: == compares object references (memory addresses) for objects. "
+                        "Use .equals() to compare string content. "
+                        "String literals may be interned, but new String() always creates new objects.")
+
+        if "static" in msg and "instance" in msg:
+            if skill_id == "java.static_vs_instance":
+                return ("Captain Byte: Static members belong to the class itself, shared across all instances. "
+                        "Instance members belong to each object. Static methods cannot access instance variables directly.")
+
+        if "interface" in msg and "extends" in msg:
+            if skill_id == "java.interfaces_inheritance":
+                return ("Captain Byte: Java classes can extend only one class but implement multiple interfaces. "
+                        "class C extends A implements B1, B2 is valid. class C extends A, B is not.")
+
+        if "generic" in msg or "type erasure" in msg:
+            if skill_id == "java.collections_generics":
+                return ("Captain Byte: Java generics use type erasure — generic type information is removed at runtime. "
+                        "All collections are effectively raw at runtime. Generics provide compile-time checks only.")
+
+        if "checked exception" in msg or "throws" in msg:
+            if skill_id == "java.exception_handling":
+                return ("Captain Byte: Checked exceptions (IOException) must be caught or declared. "
+                        "Unchecked exceptions (RuntimeException subclasses) don't require declaration.")
+
+        return None
 
     # ── Helpers ─────────────────────────────────────────────────────────
 

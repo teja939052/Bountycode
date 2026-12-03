@@ -1,0 +1,481 @@
+"""Java programming language question bank."""
+
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+JAVA_QUESTIONS: List[Dict[str, Any]] = [
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA CLASSES AND OBJECTS
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.classes_objects_java.01",
+        "domain": "java",
+        "skill_id": "java.classes_objects_java",
+        "objective_id": "java.classes_objects_java.obj.define",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "easy",
+        "question": "Which keyword defines a class in Java?",
+        "options": ["object", "class", "struct", "interface"],
+        "correct_index": 1,
+        "answer": "class",
+        "explanation": "The class keyword defines a blueprint for creating objects with fields and methods.",
+        "hints": [
+            "class is the Java keyword for defining a class.",
+            "Java does not have struct for user-defined types.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+    {
+        "id": "java.obj.classes_objects_java.02",
+        "domain": "java",
+        "skill_id": "java.classes_objects_java",
+        "objective_id": "java.classes_objects_java.obj.new",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "How do you create an object of class MyClass?",
+        "options": ["MyClass obj;", "MyClass obj = new MyClass();", "obj = new MyClass();", "create MyClass obj;"],
+        "correct_index": 1,
+        "answer": "MyClass obj = new MyClass();",
+        "explanation": "new MyClass() allocates memory on the heap and calls the constructor. The reference is stored in obj.",
+        "hints": [
+            "new allocates memory and calls the constructor.",
+            "The type goes before the variable name.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════════
+    # JAVA INHERITANCE
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.inheritance_java.01",
+        "domain": "java",
+        "skill_id": "java.inheritance_java",
+        "objective_id": "java.inheritance_java.obj.extends",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "easy",
+        "question": "Which keyword establishes inheritance in Java?",
+        "options": ["inherits", "extends", "implements", "from"],
+        "correct_index": 1,
+        "answer": "extends",
+        "explanation": "extends is used for class inheritance. implements is used for interfaces.",
+        "hints": [
+            "extends creates an is-a relationship between classes.",
+            "implements is for interfaces.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+    {
+        "id": "java.obj.inheritance_java.02",
+        "domain": "java",
+        "skill_id": "java.inheritance_java",
+        "objective_id": "java.inheritance_java.obj.super",
+        "type": "output_prediction",
+        "format": "output_prediction",
+        "difficulty": "medium",
+        "question": "What does super refer to in a subclass?",
+        "answer": "The parent class instance",
+        "explanation": "super refers to the immediate parent class object and is used to call parent methods and constructors.",
+        "hints": [
+            "super gives access to the parent class.",
+            "Use super.method() to call the parent's version.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════════
+    # JAVA INTERFACES
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.interfaces.01",
+        "domain": "java",
+        "skill_id": "java.interfaces",
+        "objective_id": "java.interfaces.obj.define",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "What keyword defines an interface in Java?",
+        "options": ["class", "interface", "extends", "implements"],
+        "correct_index": 1,
+        "answer": "interface",
+        "explanation": "The interface keyword defines a contract of methods that implementing classes must provide.",
+        "hints": [
+            "interface defines a type with abstract methods.",
+            "Classes use implements to adopt an interface.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA ABSTRACT CLASSES
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.abstract_classes.01",
+        "domain": "java",
+        "skill_id": "java.abstract_classes",
+        "objective_id": "java.abstract_classes.obj.instantiate",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "Can you instantiate an abstract class directly?",
+        "options": ["Yes", "No", "Only with static methods", "Only if it has no abstract methods"],
+        "correct_index": 1,
+        "answer": "No",
+        "explanation": "Abstract classes cannot be instantiated directly — they must be subclassed.",
+        "hints": [
+            "Abstract classes are incomplete by design.",
+            "You create a concrete subclass instead.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA METHOD OVERLOADING VS OVERRIDING
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.method_overloading.01",
+        "domain": "java",
+        "skill_id": "java.method_overloading",
+        "objective_id": "java.method_overloading.obj.define",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "Method overloading requires:",
+        "options": ["Same method name, different parameters", "Same method name, same parameters", "Different method name, same parameters", "Inheritance"],
+        "correct_index": 0,
+        "answer": "Same method name, different parameters",
+        "explanation": "Overloading means multiple methods with the same name but different parameter lists in the same class.",
+        "hints": [
+            "Same name, different signature (parameters).",
+            "No inheritance needed for overloading.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+    {
+        "id": "java.obj.method_overriding.01",
+        "domain": "java",
+        "skill_id": "java.method_overriding",
+        "objective_id": "java.method_overriding.obj.define",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "Method overriding requires:",
+        "options": ["Same method name and parameters in a subclass", "Different method name", "Static methods only", "Private methods"],
+        "correct_index": 0,
+        "answer": "Same method name and parameters in a subclass",
+        "explanation": "Overriding means a subclass provides a specific implementation of a method already defined in its parent class.",
+        "hints": [
+            "Same signature as the parent method.",
+            "Must be in a subclass (inheritance required).",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA STATIC VS INSTANCE
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.static_keyword.01",
+        "domain": "java",
+        "skill_id": "java.static_keyword",
+        "objective_id": "java.static_keyword.obj.define",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "A static member belongs to:",
+        "options": ["Each object instance", "The class itself", "Only the main method", "Nothing"],
+        "correct_index": 1,
+        "answer": "The class itself",
+        "explanation": "static members belong to the class, not to any particular instance. They are shared across all instances.",
+        "hints": [
+            "static members are shared across all objects.",
+            "You can access them without creating an instance.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+    {
+        "id": "java.obj.static_keyword.02",
+        "domain": "java",
+        "skill_id": "java.static_keyword",
+        "objective_id": "java.static_keyword.obj.instance_vs_static",
+        "type": "output_prediction",
+        "format": "output_prediction",
+        "difficulty": "hard",
+        "question": "Can a static method access instance variables directly?",
+        "answer": "No",
+        "explanation": "Static methods don't have access to 'this' and cannot access instance variables directly — they need an object reference.",
+        "hints": [
+            "Static methods run without an object instance.",
+            "Instance variables exist only inside objects.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA STRING EQUALITY
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.strings.01",
+        "domain": "java",
+        "skill_id": "java.strings",
+        "objective_id": "java.strings.obj.equality",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "How do you compare string values in Java?",
+        "options": ["str1 == str2", "str1.equals(str2)", "str1.compareTo(str2) == 0", "Both b and c"],
+        "correct_index": 3,
+        "answer": "Both b and c",
+        "explanation": "== compares object references (whether they're the same object). .equals() compares actual character content. compareTo() returns 0 when equal.",
+        "hints": [
+            "== checks if two references point to the same object.",
+            "equals() checks if the text content is the same.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA EXCEPTION HANDLING
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.exception_handling_java.01",
+        "domain": "java",
+        "skill_id": "java.exception_handling_java",
+        "objective_id": "java.exception_handling_java.obj.try_catch",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "easy",
+        "question": "Which block catches exceptions in Java?",
+        "options": ["try", "catch", "throw", "finally"],
+        "correct_index": 1,
+        "answer": "catch",
+        "explanation": "catch blocks handle exceptions thrown in the preceding try block.",
+        "hints": [
+            "try contains risky code.",
+            "catch handles the exception.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA COLLECTIONS FRAMEWORK
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.collections_framework.01",
+        "domain": "java",
+        "skill_id": "java.collections_framework",
+        "objective_id": "java.collections_framework.obj.list",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "Which Java collection stores key-value pairs?",
+        "options": ["ArrayList", "HashMap", "HashSet", "LinkedList"],
+        "correct_index": 1,
+        "answer": "HashMap",
+        "explanation": "HashMap stores key-value pairs and allows fast lookup by key.",
+        "hints": [
+            "Map collections store pairs.",
+            "ArrayList and LinkedList store single values; Set stores unique values.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # JAVA ACCESS MODIFIERS
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.obj.access_modifiers.01",
+        "domain": "java",
+        "skill_id": "java.access_modifiers",
+        "objective_id": "java.access_modifiers.obj.define",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "easy",
+        "question": "Which access modifier makes a member visible only within its class?",
+        "options": ["public", "private", "protected", "default"],
+        "correct_index": 1,
+        "answer": "private",
+        "explanation": "private members are accessible only within the same class.",
+        "hints": [
+            "private = class-only access.",
+            "public = everywhere, protected = same package + subclasses.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # RETEST QUESTIONS
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.retest.classes_objects_java.01",
+        "domain": "java",
+        "skill_id": "java.classes_objects_java",
+        "objective_id": "java.classes_objects_java.obj.new",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "What does new Scanner(System.in) do?",
+        "answer": "Creates a Scanner object that reads input from the standard input stream (keyboard).",
+        "explanation": "new allocates a Scanner object connected to System.in, allowing the program to read user input.",
+        "hints": [
+            "new creates the object.",
+            "System.in is the keyboard input stream.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "retest",
+    },
+    {
+        "id": "java.retest.method_overriding.01",
+        "domain": "java",
+        "skill_id": "java.method_overriding",
+        "objective_id": "java.method_overriding.obj.define",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "Can a private method be overridden?",
+        "options": ["Yes", "No"],
+        "correct_index": 1,
+        "answer": "No",
+        "explanation": "Private methods are not visible to subclasses, so they cannot be overridden.",
+        "hints": [
+            "Overriding requires the method to be visible to the subclass.",
+            "Private methods are hidden from subclasses.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "retest",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # TRANSFER QUESTIONS
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.transfer.collections_framework.01",
+        "domain": "java",
+        "skill_id": "java.collections_framework",
+        "objective_id": "java.collections_framework.obj.choose",
+        "type": "short_answer",
+        "format": "short_answer",
+        "difficulty": "hard",
+        "question": "When would you use ArrayList vs LinkedList vs HashSet?",
+        "answer": "ArrayList: fast random access by index, good for most list operations. LinkedList: fast insertions/deletions at ends, slow random access. HashSet: stores unique elements, fast membership testing, no order guarantee.",
+        "explanation": "Choose based on access patterns: index-based access → ArrayList, frequent insert/delete at ends → LinkedList, uniqueness/membership → HashSet.",
+        "hints": [
+            "Think about what operation you do most often.",
+            "ArrayList uses an array internally (index access is fast).",
+            "HashSet uses hashing (membership test is fast).",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "transfer",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # RETENTION QUESTIONS
+    # ════════════════════════════════════════════════════════════════════════════
+    {
+        "id": "java.retention.classes_objects_java.01",
+        "domain": "java",
+        "skill_id": "java.classes_objects_java",
+        "objective_id": "java.classes_objects_java.obj.define",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "easy",
+        "question": "Which keyword defines a class in Java?",
+        "options": ["object", "class", "struct", "interface"],
+        "correct_index": 1,
+        "answer": "class",
+        "explanation": "The class keyword defines a blueprint for creating objects.",
+        "hints": [
+            "class is the keyword.",
+            "Java doesn't use struct for classes.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "draft",
+        "source_bank": "java_questions",
+        "purpose": "retention",
+    },
+]
+
+JAVA_QUESTION_BY_ID: Dict[str, Dict[str, Any]] = {q["id"]: q for q in JAVA_QUESTIONS}
+
+
+def get_java_questions(skill_id: Optional[str] = None, limit: Optional[int] = None, purpose: Optional[str] = None) -> List[Dict[str, Any]]:
+    result = JAVA_QUESTIONS
+    if skill_id:
+        result = [q for q in result if q.get("skill_id") == skill_id]
+    if purpose:
+        result = [q for q in result if q.get("purpose", "diagnostic") == purpose]
+    if limit:
+        result = result[:limit]
+    return result
+
+
+def get_java_question(question_id: str) -> Optional[Dict[str, Any]]:
+    return JAVA_QUESTION_BY_ID.get(question_id)
+
+
+def get_java_questions_by_objective(objective_id: str, purpose: Optional[str] = None) -> List[Dict[str, Any]]:
+    result = [q for q in JAVA_QUESTIONS if q.get("objective_id") == objective_id]
+    if purpose:
+        result = [q for q in result if q.get("purpose", "diagnostic") == purpose]
+    return result
+
+
+__all__ = [
+    "JAVA_QUESTIONS",
+    "JAVA_QUESTION_BY_ID",
+    "get_java_questions",
+    "get_java_question",
+    "get_java_questions_by_objective",
+]
