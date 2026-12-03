@@ -306,31 +306,20 @@ class DailyPlanner:
         skills: List[dict],
     ) -> Dict[str, float]:
         """Distribute company readiness weight across matching skill domains."""
-        readiness = blueprint.get("readiness_weights", {})
-        competencies = blueprint.get("competencies", [])
-
-        domain_weights: Dict[str, float] = {}
-        for comp in competencies:
-            domain = _COMPETENCY_DOMAINS.get(comp)
-            if not domain:
-                continue
-            weight = readiness.get(domain, readiness.get(comp, 0.5))
-            domain_weights[domain] = weight
-
-        if not domain_weights:
+        # Only a reviewed blueprint with explicit canonical skill weights can
+        # influence company priority. Never infer weights from current evidence.
+        if blueprint.get("verified") is not True or not blueprint.get("source_urls"):
             return {}
-
-        skill_weights: Dict[str, float] = {}
-        for s in skills:
-            domain = s.get("domain", "")
-            if domain in domain_weights:
-                domain_count = sum(
-                    1 for sk in skills if sk.get("domain") == domain
-                )
-                key = s.get("name") if is_canonical(s.get("name") or "") else s["skill_id"]
-                skill_weights[key] = domain_weights[domain] / max(domain_count, 1)
-
-        return skill_weights
+        weights = blueprint.get("skill_weights")
+        if not isinstance(weights, dict) or not weights:
+            return {}
+        from math import isfinite
+        if any(not isinstance(k, str) or not is_canonical(k)
+               or type(v) not in (int, float) or not isfinite(v) or v <= 0
+               for k, v in weights.items()):
+            return {}
+        maximum = max(weights.values())
+        return {k: v / maximum for k, v in weights.items()}
 
     def _build_catalog_records(
         self,
