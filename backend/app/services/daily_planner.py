@@ -32,6 +32,9 @@ from app.services.preparation_schedule import Target, ExistingMission
 from app.services.adaptive_action_planner import score_action
 from app.data.company_blueprints import get_blueprint
 from app.content.curriculum.registry import LESSON_REGISTRY
+from app.content.curriculum_quarantine import is_servable
+from app.services.skill_taxonomy import is_canonical
+from app.services.prerequisite_graph import SKILL_PREREQUISITES
 
 logger = logging.getLogger(__name__)
 
@@ -112,6 +115,9 @@ class DailyTask:
     question_id: Optional[str] = None
     to: Optional[str] = None  # navigation target
     priority: str = "medium"  # high | medium | low
+    content_id: str = ""
+    content_version: str = ""
+    domain: str = ""
 
 
 @dataclass
@@ -126,6 +132,10 @@ class DailyPlan:
     next_action: Optional[DailyTask] = None
     missed_days: int = 0
     catch_up_note: Optional[str] = None
+    accounted_minutes: int = 0
+    unallocated_minutes: int = 0
+    over_budget_minutes: int = 0
+    targets: List[dict] = field(default_factory=list)
 
 
 class _Signal:
@@ -174,7 +184,7 @@ class DailyPlanner:
             if s.get("status") == "insufficient_evidence":
                 mp = None  # unknown, not zero
             signals.append(_Signal(
-                skill_id=s["skill_id"],
+                skill_id=s.get("name") if is_canonical(s.get("name") or "") else s["skill_id"],
                 mastery=mp,
                 independent_count=int(s.get("distinct_questions", 0)),
             ))
@@ -186,31 +196,18 @@ class DailyPlanner:
             if blueprint:
                 skill_weights = self._blueprint_skill_weights(blueprint, skills)
                 deadline = None  # no deadline field in current profile model
-                targets.append(Target(
-                    company_id=profile.target_company,
-                    role_id=profile.target_role or "general",
-                    deadline=deadline,
-                    skill_weights=skill_weights,
-                ))
+                if skill_weights and any(skill_weights.values()):
+                    targets.append(Target(
+                        company_id=profile.target_company,
+                        role_id=profile.target_role or "general",
+                        deadline=deadline,
+                        skill_weights=skill_weights,
+                    ))
 
-        # ── Existing missions: completed / in-progress lessons ─────────
+        # Skill mastery is not evidence of a completed or active mission.
+        # Until durable daily mission rows are connected, return a proposal only.
         existing: List[ExistingMission] = []
-        for s in skills:
-            attempts = int(s.get("total_attempts", 0))
-            if attempts > 0:
-                status = "completed" if s.get("status") == "mastered" else "in_progress"
-                existing.append(ExistingMission(
-                    action_id=f"lesson_{s['skill_id']}",
-                    kind="lesson",
-                    content_id=s["skill_id"],
-                    domain=s.get("domain", "programming"),
-                    skill_id=s["skill_id"],
-                    status=status,
-                    accounted_minutes=0,
-                ))
-
-        # ── Budget ─────────────────────────────────────────────────────
-        budget = study_budget_minutes or self._default_budget_from_skills(skills)
+        budget = self._default_budget_from_skills(skills) if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
         due_reviews = await get_due_reviews(user_id, limit=10)
@@ -218,6 +215,8 @@ class DailyPlanner:
 
         # ── Language ───────────────────────────────────────────────────
         language = getattr(profile, "language", None) if profile else None
+        if language not in {None, 'c', 'cpp', 'python', 'java'}:
+            language = None
 
         # ── Catalog records: real versioned content ────────────────────
         records = self._build_catalog_records(skills, due_reviews, open_repairs)
@@ -244,16 +243,17 @@ class DailyPlanner:
             tasks.append(DailyTask(
                 id=mission.action_id,
                 type=mission.kind,
-                title=mission.content_id,
-                description=mission.content_id,
+                title=LESSON_REGISTRY.get(mission.content_id, {}).get("title", mission.content_id),
+                description=LESSON_REGISTRY.get(mission.content_id, {}).get("description", ""),
                 reason="; ".join(mission.reason),
                 estimated_minutes=mission.estimated_minutes,
                 skill_id=mission.skill_id,
                 priority="high" if mission.action_id == schedule.next_action_id else "medium",
-                to=f"/lesson/{mission.content_id}",
+                to=f"/lessons/{mission.content_id}",
+                content_id=mission.content_id,
+                content_version=mission.content_version,
+                domain=mission.domain,
             ))
-            if len(tasks) >= MAX_DAILY_TASKS:
-                break
 
         next_action = None
         if schedule.next_action_id:
@@ -272,6 +272,10 @@ class DailyPlanner:
             next_action=next_action,
             missed_days=0,
             catch_up_note=None,
+            accounted_minutes=schedule.accounted_minutes,
+            unallocated_minutes=schedule.unallocated_minutes,
+            over_budget_minutes=schedule.over_budget_minutes,
+            targets=[{"company": profile.target_company, "role": profile.target_role or "general", "deadline": None}] if profile and profile.target_company else [],
         )
 
     # ── Helpers ────────────────────────────────────────────────────────
@@ -283,7 +287,8 @@ class DailyPlanner:
         assessed = sum(1 for s in skills if s.get("status") != "insufficient_evidence")
         if assessed == 0:
             return 30
-        avg = sum(s.get("mastery_probability", 0) for s in skills) / len(skills)
+        observed = [s["mastery_probability"] for s in skills if s.get("status") != "insufficient_evidence" and isinstance(s.get("mastery_probability"), (int, float))]
+        avg = sum(observed) / len(observed) if observed else 0
         if avg < 0.30:
             return 30
         if avg < 0.55:
@@ -319,7 +324,8 @@ class DailyPlanner:
                 domain_count = sum(
                     1 for sk in skills if sk.get("domain") == domain
                 )
-                skill_weights[s["skill_id"]] = domain_weights[domain] / max(domain_count, 1)
+                key = s.get("name") if is_canonical(s.get("name") or "") else s["skill_id"]
+                skill_weights[key] = domain_weights[domain] / max(domain_count, 1)
 
         return skill_weights
 
@@ -329,152 +335,60 @@ class DailyPlanner:
         due_reviews: List[dict] = None,
         open_repairs: List[dict] = None,
     ) -> List[CatalogRecord]:
-        """Build CatalogRecord objects from real versioned content.
+        """Schedule only explicitly released, versioned and launchable lessons.
 
-        Sources: curriculum registry lessons, due SRS reviews, open repairs.
-        No placeholders — only content that exists in server-owned stores.
+        Legacy human-reviewed labels, registry presence and due obligations do
+        not prove release eligibility. Review/repair candidates need a resolved
+        trusted activity and durable obligation binding before being enabled.
         """
         records: List[CatalogRecord] = []
-        skill_by_id = {s["skill_id"]: s for s in skills}
-        due_reviews = due_reviews or []
-        open_repairs = open_repairs or []
-
-        # ── Lessons from curriculum registry ───────────────────────────
+        seen = set()
         for slug, lesson in LESSON_REGISTRY.items():
-            lesson_id = lesson.get("lesson_id", slug)
-            est_minutes = int(lesson.get("est_minutes", 15))
-            skills_taught = lesson.get("skills_taught", [])
-            difficulty = lesson.get("difficulty", "beginner")
-
-            skill_id = None
-            domain = "programming"
-            for taught in skills_taught:
-                for sid, sinfo in skill_by_id.items():
-                    if taught in sid or sid.endswith(taught):
-                        skill_id = sid
-                        domain = sinfo.get("domain", domain)
-                        break
-                if skill_id:
-                    break
-
-            if not skill_id:
-                skill_id = lesson_id
-                domain = "programming"
-
+            if not isinstance(lesson, dict) or not is_servable(slug):
+                continue
+            if str(lesson.get("trust_status", "")).upper() != "TRUSTED":
+                continue
+            if str(lesson.get("serving_status", lesson.get("publication_status", ""))).upper() != "PUBLISHED":
+                continue
+            skill_id = lesson.get("canonical_skill") or lesson.get("skill_id")
+            version = lesson.get("content_version") or lesson.get("version")
+            content_id = lesson.get("lesson_id") or slug
+            if not isinstance(skill_id, str) or not is_canonical(skill_id) or not version or content_id in seen:
+                continue
+            if skill_id not in SKILL_PREREQUISITES:
+                continue
+            prerequisites = tuple(SKILL_PREREQUISITES[skill_id]["prerequisites"])
+            minutes = lesson.get("est_minutes", lesson.get("estimated_minutes"))
+            if type(minutes) is not int or minutes <= 0:
+                continue
+            language = lesson.get("language")
+            if language not in {None, "c", "cpp", "python", "java"}:
+                continue
+            seen.add(content_id)
             records.append(CatalogRecord(
-                action_id=f"lesson_{slug}",
-                content_id=slug,
-                version="v1",
-                skill_id=skill_id,
-                domain=domain,
-                kind="lesson",
-                minutes=est_minutes,
-                trust="TRUSTED",
-                publication="PUBLISHED",
-                available=True,
-                quality=0.9,
-                difficulty_fit=self._difficulty_fit(difficulty),
-                prerequisites=(),
-                language=None,
-                obligation_id=None,
-                retention_urgency=0.0,
-                repair_urgency=0.0,
-                novelty=1.0,
-                dependency_importance=0.5,
+                action_id=f"lesson_{slug}", content_id=slug, version=str(version),
+                skill_id=skill_id, domain=skill_id.split(".")[0], kind="lesson",
+                minutes=minutes, trust="TRUSTED", publication="PUBLISHED",
+                available=True, quality=0.9,
+                difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner")),
+                prerequisites=prerequisites, language=language,
             ))
-
-        # ── Due SRS reviews ────────────────────────────────────────────
-        for review in due_reviews:
-            problem_id = review.get("problem_id", review.get("id", ""))
-            card_id = review.get("id", "")
-            difficulty = review.get("difficulty", "beginner")
-            est_minutes = 10
-
-            skill_id = problem_id
-            domain = "programming"
-            for sid, sinfo in skill_by_id.items():
-                if problem_id in sid or sid.endswith(problem_id):
-                    skill_id = sid
-                    domain = sinfo.get("domain", domain)
-                    break
-
-            records.append(CatalogRecord(
-                action_id=f"review_{card_id}",
-                content_id=problem_id,
-                version="v1",
-                skill_id=skill_id,
-                domain=domain,
-                kind="review",
-                minutes=est_minutes,
-                trust="TRUSTED",
-                publication="PUBLISHED",
-                available=True,
-                quality=0.9,
-                difficulty_fit=self._difficulty_fit(difficulty),
-                prerequisites=(),
-                language=None,
-                obligation_id=card_id,
-                retention_urgency=0.7,
-                repair_urgency=0.0,
-                novelty=0.5,
-                dependency_importance=0.5,
-            ))
-
-        # ── Open repairs ───────────────────────────────────────────────
-        for repair in open_repairs:
-            repair_id = repair.get("id", "")
-            skill_id = repair.get("skill_id", repair_id)
-            domain = "programming"
-            est_minutes = int(repair.get("estimated_minutes", 15))
-            tier = repair.get("tier", 1)
-            repair_urgency = min(0.95, 0.5 + tier * 0.15)
-
-            if skill_id in skill_by_id:
-                domain = skill_by_id[skill_id].get("domain", domain)
-
-            records.append(CatalogRecord(
-                action_id=f"repair_{repair_id}",
-                content_id=repair_id,
-                version="v1",
-                skill_id=skill_id,
-                domain=domain,
-                kind="repair",
-                minutes=est_minutes,
-                trust="TRUSTED",
-                publication="PUBLISHED",
-                available=True,
-                quality=0.9,
-                difficulty_fit=0.8,
-                prerequisites=(),
-                language=None,
-                obligation_id=repair_id,
-                retention_urgency=0.0,
-                repair_urgency=repair_urgency,
-                novelty=0.3,
-                dependency_importance=0.5,
-            ))
-
         return records
 
     def _mastery_levels(self, skills: List[dict]) -> Dict[str, int]:
-        """Derive canonical discrete mastery levels (0–5) from BKT probability."""
+        """Read persisted canonical levels; never convert BKT into mastery."""
         levels: Dict[str, int] = {}
-        for s in skills:
-            p = s.get("mastery_probability", 0.0)
-            if s.get("status") == "insufficient_evidence":
-                levels[s["skill_id"]] = 0
-            elif p >= 0.90:
-                levels[s["skill_id"]] = 5
-            elif p >= 0.75:
-                levels[s["skill_id"]] = 4
-            elif p >= 0.60:
-                levels[s["skill_id"]] = 3
-            elif p >= 0.40:
-                levels[s["skill_id"]] = 2
-            elif p > 0.0:
-                levels[s["skill_id"]] = 1
-            else:
-                levels[s["skill_id"]] = 0
+        for skill in skills:
+            value = skill.get("mastery_level")
+            level = value if type(value) is int and 0 <= value <= 5 else 0
+            if isinstance(value, str) and value in {f"level_{i}" for i in range(6)}:
+                level = int(value[-1])
+            if skill.get("status") == "insufficient_evidence":
+                level = 0
+            levels[skill["skill_id"]] = level
+            name = skill.get("name")
+            if isinstance(name, str) and is_canonical(name):
+                levels[name] = level
         return levels
 
     def _difficulty_fit(self, difficulty: str) -> float:
@@ -511,24 +425,31 @@ async def get_daily_plan(
         "revision": 1,
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
-        "accounted_minutes": plan.total_estimated_minutes,
+        "accounted_minutes": plan.accounted_minutes,
         "scheduled_minutes": plan.total_estimated_minutes,
-        "unallocated_minutes": max(0, plan.study_budget_minutes - plan.total_estimated_minutes),
-        "over_budget_minutes": max(0, plan.total_estimated_minutes - plan.study_budget_minutes),
+        "unallocated_minutes": plan.unallocated_minutes,
+        "over_budget_minutes": plan.over_budget_minutes,
         "next_action_id": plan.next_action.id if plan.next_action else None,
         "missions": [
             {
                 "id": t.id,
                 "title": t.title,
-                "domain": "",
+                "domain": t.domain,
                 "kind": t.type,
-                "content_id": t.title,
-                "version": "v1",
+                "content_id": t.content_id,
+                "version": t.content_version,
+                "to": t.to,
                 "estimated_minutes": t.estimated_minutes,
                 "status": "planned",
                 "reason": t.reason.split("; ") if t.reason else [],
             }
             for t in plan.tasks
         ],
-        "targets": [],
+        "targets": plan.targets,
+        "plan_status": "proposal",
+        "persistence_available": False,
+        "tasks": [dict(vars(t)) for t in plan.tasks],
+        "study_budget_minutes": plan.study_budget_minutes,
+        "total_estimated_minutes": plan.total_estimated_minutes,
+        "next_action": dict(vars(plan.next_action)) if plan.next_action else None,
     }
