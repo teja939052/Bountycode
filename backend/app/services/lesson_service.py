@@ -3,26 +3,33 @@ Uses the curriculum registry for lesson content and PostgreSQL for student progr
 All answer evaluation is server-authoritative — answer keys never leak to the client.
 XP is not written here; it originates exclusively from the canonical gamification ledger.
 """
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional, Any, Tuple
 
-from sqlalchemy import select, desc
+from sqlalchemy import select, desc, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.content.curriculum.registry import get_lesson_dict, LESSON_REGISTRY, LESSON_SLUGS
-from app.database import get_session
+from app.database import get_session_factory
 from app.repositories.learning import UserLearningProgressRepository
 from app.models.learning import UserLearningProgress
 
 
-async def _run(session_factory, operation):
-    """Execute an operation inside a PostgreSQL session using the async generator pattern.
+async def _run(operation):
+    """Execute an operation inside a PostgreSQL session with explicit transaction ownership.
 
-    get_session() is an async generator (FastAPI dependency), not an async context manager.
-    We drive it with ``async for`` and commit/rollback explicitly inside the generator.
+    Uses get_session_factory() directly (not the FastAPI dependency get_session(),
+    which is an async generator whose commit path is bypassed when the consumer
+    returns early from the async-for body). The caller owns commit/rollback.
     """
-    async for session in get_session():
-        return await operation(session)
-    raise RuntimeError("Failed to obtain database session")
+    factory = get_session_factory()
+    async with factory() as session:
+        try:
+            result = await operation(session)
+            await session.commit()
+            return result
+        except Exception:
+            await session.rollback()
+            raise
 
 
 def _find_step(lesson: dict, step_id: str) -> Optional[dict]:
@@ -33,10 +40,13 @@ def _find_step(lesson: dict, step_id: str) -> Optional[dict]:
     return None
 
 
-def _grade_step_answer(step: dict, answer: Optional[str]) -> tuple[bool, str]:
+def _grade_step_answer(step: dict, answer: Optional[str]) -> Tuple[bool, str]:
     """Server-authoritative grading for a step answer.
 
     Returns (correct, explanation).
+
+    Fails closed for step types with no deterministic server-held key:
+    unknown formats do NOT return True.
     """
     step_type = step.get("step_type", "")
 
@@ -44,7 +54,6 @@ def _grade_step_answer(step: dict, answer: Optional[str]) -> tuple[bool, str]:
     correct_index = step.get("correct_index")
     options = step.get("options", [])
     if correct_index is not None and options:
-        # answer should be an index string
         try:
             idx = int(str(answer))
         except (TypeError, ValueError):
@@ -60,13 +69,14 @@ def _grade_step_answer(step: dict, answer: Optional[str]) -> tuple[bool, str]:
             return True, step.get("explanation", "Correct.")
         return False, f"Not quite. Expected: {expected}"
 
-    # code_lab / sql_lab / interactive — no deterministic server key here;
-    # treat as completed exposure, not demonstrated correctness.
+    # code_lab / sql_lab / ct_interactive / explain — no deterministic server key.
+    # These record educational EXPOSURE only, not demonstrated correctness.
+    # Return correct=False so they are not treated as independent mastery evidence.
     if step_type in ("code_lab", "sql_lab", "ct_interactive", "explain"):
-        return True, "Interaction recorded."
+        return False, "Interaction recorded as exposure."
 
-    # Default: no deterministic key, record as completion only.
-    return True, "Step completed."
+    # Default: unknown step type — fail closed, do not award correctness.
+    return False, "No server-authoritative grading key for this step type."
 
 
 async def get_lesson(lesson_id: str) -> dict:
@@ -101,12 +111,12 @@ async def get_user_progress(user_id: str, lesson_id: str) -> dict:
             "user_id": str(progress.user_id),
             "lesson_id": str(progress.module_id),
             "completed": bool(progress.completed_at is not None),
-            "score": progress.xp_earned,
+            "score": progress.score,
             "current_step": progress.current_step,
             "xp_earned": progress.xp_earned,
             "completed_steps": progress.completed_steps or [],
         }
-    return await _run(get_session, _op)
+    return await _run(_op)
 
 
 async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> dict:
@@ -124,23 +134,23 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
             )
         )
         progress = result.scalar_one_or_none()
-        now = None  # set inside flush via server_default
         if progress:
             progress.score = int(score)
             if score >= 70 and progress.completed_at is None:
-                from sqlalchemy import func
-                progress.completed_at = func.now()
+                progress.completed_at = desc  # placeholder; set below
         else:
             progress = UserLearningProgress(
                 user_id=user_id,
                 module_id=lesson_id,
                 score=int(score),
                 current_step=1,
-                xp_earned=0,  # XP not written here — gamification owns it
+                xp_earned=0,
                 completed_steps=[],
-                completed_at=None if score < 70 else None,
+                completed_at=None,
             )
             session.add(progress)
+        if score >= 70 and progress.completed_at is None:
+            progress.completed_at = func.now()
         await session.flush()
         await session.refresh(progress)
         return {
@@ -152,7 +162,7 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
             "xp_earned": progress.xp_earned,
             "completed_steps": progress.completed_steps or [],
         }
-    return await _run(get_session, _op)
+    return await _run(_op)
 
 
 async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", code: str = "", answer: str = "") -> dict:
@@ -160,6 +170,12 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
 
     Validates: lesson exists, step exists in that lesson, step has not already
     been completed, and grades the answer against the server-held key.
+
+    Separates:
+    - attempt: student submitted something
+    - exposure: step was viewed/interacted (always recorded)
+    - correctness: answer was correct (server-graded, may be False)
+    - completion: all steps passed (only when every step correct)
     """
     async def _op(session: AsyncSession):
         lesson = get_lesson_dict(lesson_id)
@@ -184,27 +200,45 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
 
         correct, explanation = _grade_step_answer(step, answer)
 
-        completed_steps.append(step_id)
+        # Record exposure (step was attempted) regardless of correctness.
+        # Only mark as "completed" if correct.
+        attempt_record = {
+            "step_id": step_id,
+            "correct": correct,
+            "explanation": explanation,
+        }
+        # completed_steps tracks steps the student has been exposed to,
+        # not steps they mastered.
+        exposure_steps = completed_steps + [step_id]
+
         if progress:
-            progress.completed_steps = completed_steps
-            progress.current_step = len(completed_steps)
-            # Only mark lesson complete if all steps done and last was correct
-            if correct and len(completed_steps) >= len(lesson.get("steps", [])):
-                progress.completed_at = None  # set by caller/route if needed
+            progress.completed_steps = exposure_steps
+            progress.current_step = len(exposure_steps)
         else:
             progress = UserLearningProgress(
                 user_id=user_id,
                 module_id=lesson_id,
-                completed_steps=completed_steps,
-                current_step=len(completed_steps),
+                completed_steps=exposure_steps,
+                current_step=len(exposure_steps),
                 score=0,
-                xp_earned=0,  # XP owned by gamification ledger
+                xp_earned=0,
                 badge_unlocked=None,
                 completed_at=None,
             )
             session.add(progress)
         await session.flush()
         await session.refresh(progress)
+
+        # Determine lesson completion: all steps exposed AND the last step correct.
+        all_steps = lesson.get("steps", [])
+        lesson_complete = (
+            len(exposure_steps) >= len(all_steps) and correct
+        )
+        if lesson_complete and progress.completed_at is None:
+            progress.completed_at = func.now()
+            await session.flush()
+            await session.refresh(progress)
+
         return {
             "user_id": str(progress.user_id),
             "lesson_id": str(progress.module_id),
@@ -214,8 +248,9 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
             "completed": bool(progress.completed_at is not None),
             "completed_steps": progress.completed_steps or [],
             "current_step": progress.current_step,
+            "lesson_complete": lesson_complete,
         }
-    return await _run(get_session, _op)
+    return await _run(_op)
 
 
 async def get_progress(user_id: str) -> dict:
@@ -248,7 +283,7 @@ async def get_progress(user_id: str) -> dict:
             "current_lesson": current_lesson,
             "total_completed": sum(1 for r in rows if r.completed_at is not None),
         }
-    return await _run(get_session, _op)
+    return await _run(_op)
 
 
 async def get_public_lesson(lesson_id: str) -> Optional[dict]:
@@ -339,7 +374,7 @@ async def submit_exercise(user_id: str, lesson_id: str, step_id: str, code: str 
 
     correct, explanation = _grade_step_answer(step, answer)
 
-    # Persist step completion regardless of correctness (exposure), but correctness
+    # Persist step exposure regardless of correctness (exposure), but correctness
     # reflects the actual answer evaluation.
     await complete_step(user_id, lesson_id, step_id, code, answer)
 
