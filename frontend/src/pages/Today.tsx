@@ -67,7 +67,6 @@ export default function Today() {
       try {
         const [todayRaw, skillsRaw, readinessRaw] = await Promise.all([
           api.languagePlanner.getDailyPlan({
-            user_id: "current", // Will be replaced with actual user ID from auth
             language: selectedLanguage,
             study_budget_minutes: dailyGoal,
           }).catch(() => null),

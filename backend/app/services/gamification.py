@@ -1,7 +1,13 @@
 """Gamification service — PostgreSQL-backed, no MongoDB."""
 from datetime import datetime, timezone
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Set
 from app.database import get_session
+
+
+# In-memory dedup cache for idempotency keys (survives within process lifetime).
+# Callers should supply unique idempotency keys; repeated submissions with the
+# same key are ignored after the first successful record.
+_IDEMPOTENCY_CACHE: Set[str] = set()
 
 
 def _calculate_level(xp: int) -> int:
@@ -66,8 +72,26 @@ async def record_practice(
     score: float,
     metadata: dict = None,
     role: str = "student",
+    idempotency_key: Optional[str] = None,
 ) -> dict:
-    """Record practice activity and award XP."""
+    """Record practice activity and award XP.
+
+    Idempotency: if the same idempotency_key is supplied twice, the second
+    submission returns the deduplicated result without awarding additional XP.
+    """
+    # Idempotency guard: reject duplicate submissions
+    if idempotency_key:
+        if idempotency_key in _IDEMPOTENCY_CACHE:
+            return {
+                "xp_gained": 0,
+                "coins_earned": 0,
+                "new_badges": [],
+                "new_streak": 0,
+                "level_up": False,
+                "deduplicated": True,
+            }
+        _IDEMPOTENCY_CACHE.add(idempotency_key)
+
     async with get_session() as session:
         from app.models.gamification import GamificationProfile
         from sqlalchemy import select
@@ -100,6 +124,7 @@ async def record_practice(
         "new_badges": [],
         "new_streak": profile.streak,
         "level_up": profile.level > 1,
+        "deduplicated": False,
     }
 
 

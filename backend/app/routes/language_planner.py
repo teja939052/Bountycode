@@ -21,7 +21,6 @@ router = APIRouter(prefix="/api/v1/language-planner", tags=["language-planner"])
 
 
 class DailyPlanRequest(BaseModel):
-    user_id: str = Field(..., description="Student user ID")
     language: str = Field(..., description="Programming language: c, cpp, python, java")
     study_budget_minutes: Optional[int] = Field(
         None, description="Available study time in minutes"
@@ -43,18 +42,18 @@ async def language_daily_plan(
     request: DailyPlanRequest,
     user=Depends(get_current_user),
 ):
-    """Generate a language-specific daily plan."""
+    """Generate a language-specific daily plan.
+
+    User identity is derived from the authenticated session — the frontend
+    must not supply it.
+    """
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
-    # Verify user owns the requested user_id
-    if request.user_id != uid:
-        raise HTTPException(status_code=403, detail="Access denied")
-
     try:
         result = await get_language_daily_plan(
-            user_id=request.user_id,
+            user_id=uid,
             language=request.language,
             study_budget_minutes=request.study_budget_minutes,
             target_date=request.target_date,

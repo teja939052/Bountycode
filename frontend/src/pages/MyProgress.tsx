@@ -44,18 +44,26 @@ export default function MyProgress() {
       setStats(statsData);
       setRecent(recentData.answers || []);
 
-      // Load language-specific progress
+      // Load language-specific progress using canonical skill ID mappings
+      // (exact prefix match: "c." not "c" to avoid C matching C++)
       for (const lang of ["c", "cpp", "python", "java"]) {
         try {
           const skills = await api.adaptive.getSkillAssessment().catch(() => null);
-          const langSkills = skills?.skills?.filter((s: any) => s.skill_id?.startsWith(lang)) || [];
-          const avgScore = langSkills.length > 0
-            ? langSkills.reduce((sum: number, s: any) => sum + (s.score || 0), 0) / langSkills.length
-            : 0;
+          const langSkills = skills?.skills?.filter(
+            (s: any) => s.skill_id && s.skill_id.startsWith(lang + ".")
+          ) || [];
+
+          // Distinguish insufficient evidence from actual zero performance
+          const hasEvidence = langSkills.length > 0;
+          const avgScore = hasEvidence
+            ? langSkills.reduce((sum: number, s: any) => sum + (s.mastery_probability || 0), 0) / langSkills.length
+            : null;
+
           setLangProgress((prev) => ({ ...prev, [lang]: {
-            score: Math.round(avgScore),
-            mastery_level: langSkills.length > 0 ? `level_${Math.floor(avgScore / 20)}` : "level_0",
+            score: hasEvidence ? Math.round(avgScore * 100) : null,
+            mastery_level: hasEvidence ? langSkills[0]?.mastery_level || "beginner" : null,
             skills_count: langSkills.length,
+            has_evidence: hasEvidence,
           } }));
         } catch {}
       }
@@ -113,7 +121,7 @@ export default function MyProgress() {
             { value: totalAttempted, label: "Questions Done", color: "text-primary-600", icon: TrendingUp },
             { value: strongAreas.length, label: "Strong Topics", color: "text-green-600", icon: CheckCircle },
             { value: weakAreas.length, label: "Weak Topics", color: "text-orange-600", icon: AlertCircle },
-            { value: Object.keys(langProgress).length, label: "Languages", color: "text-blue-600", icon: Globe },
+            { value: Object.values(langProgress).filter((p: any) => p?.has_evidence).length, label: "Languages", color: "text-blue-600", icon: Globe },
           ].map((s, i) => (
             <AnimatedCard key={s.label} delay={i * 0.05} className="card text-center">
               <div className="flex items-center justify-center gap-2 mb-1">
@@ -135,7 +143,8 @@ export default function MyProgress() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {["c", "cpp", "python", "java"].map((lang) => {
-              const prog = langProgress[lang] || { score: 0, mastery_level: "level_0", skills_count: 0 };
+              const prog = langProgress[lang];
+              const hasEvidence = prog?.has_evidence || false;
               const color = LANGUAGE_COLORS[lang] || "text-gray-600";
               return (
                 <AnimatedCard key={lang} className="p-4">
@@ -146,15 +155,20 @@ export default function MyProgress() {
                       </div>
                       <span className="font-semibold text-text-primary">{LANGUAGE_LABELS[lang]}</span>
                     </div>
-                    <span className="text-xs font-mono {color}">{prog.mastery_level}</span>
+                    <span className="text-xs font-mono {color}">
+                      {hasEvidence ? prog.mastery_level : "no evidence"}
+                    </span>
                   </div>
                   <div className="h-2 bg-surface-card/50 rounded-full overflow-hidden mb-2">
-                    <div className={`h-full bg-gradient-to-r from-${color.split('-')[0]}-500 to-${color.split('-')[0]}-600 h-2 rounded-full`} style={{ width: `${Math.min(prog.score, 100)}%` }} />
+                    <div className={`h-full bg-gradient-to-r from-${color.split('-')[0]}-500 to-${color.split('-')[0]}-600 h-2 rounded-full`} style={{ width: `${hasEvidence ? Math.min(prog.score, 100) : 0}%` }} />
                   </div>
                   <div className="flex justify-between text-[10px] text-text-muted">
-                    <span>{prog.score}% mastery</span>
-                    <span>{prog.skills_count} skills</span>
+                    <span>{hasEvidence ? prog.score + "% mastery" : "No data"}</span>
+                    <span>{prog?.skills_count || 0} skills</span>
                   </div>
+                  {!hasEvidence && (
+                    <p className="text-[10px] text-text-muted mt-1">Complete the diagnostic to see mastery</p>
+                  )}
                 </AnimatedCard>
               );
             })}
