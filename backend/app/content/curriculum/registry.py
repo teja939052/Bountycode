@@ -19,8 +19,9 @@ from app.content.curriculum.cpp_classes import CPP_CLASSES_LESSONS
 from app.content.curriculum.cpp_inheritance import CPP_INHERITANCE_LESSONS
 from app.content.curriculum.cpp_templates import CPP_TEMPLATES_LESSONS
 from app.content.curriculum.python_fundamentals import PYTHON_FUNDAMENTALS_LESSONS
+from app.content.curriculum.python_fundamentals import PYTHON_FUNDAMENTALS_LESSONS
 from app.content.curriculum.python_collections import PYTHON_COLLECTIONS_LESSONS
-from app.content.curriculum.python_oop import PYTHON_OOP_LESSONS
+from app.content.curriculum.python_fundamentals import PYTHON_FUNDAMENTALS_LESSONS
 from app.content.curriculum.quant_percentages import PERCENTAGES_LESSON
 from app.content.curriculum.quant_ratio_proportion import RATIO_PROPORTION_LESSON
 from app.content.curriculum.quant_averages import AVERAGES_LESSON
@@ -39,8 +40,9 @@ from app.content.curriculum.cs_http_api import HTTP_API_LESSON
 from app.content.curriculum.css_basics import CSS_BASICS_LESSON
 from app.content.curriculum.javascript_basics import JAVASCRIPT_BASICS_LESSON
 from app.content.curriculum.c_fundamentals import C_FUNDAMENTALS_LESSON
-from app.content.curriculum.cpp_fundamentals import CPP_FUNDAMENTALS_LESSON
-from app.content.curriculum.java_fundamentals import JAVA_FUNDAMENTALS_LESSON
+from app.content.curriculum.cpp_fundamentals import CPP_FUNDAMENTALS_LESSONS
+from app.content.curriculum.java_fundamentals import JAVA_FUNDAMENTALS_LESSONS
+from app.content.curriculum.java_classes import JAVA_CLASSES_LESSONS
 from app.content.curriculum.pseudocode_fundamentals import PSEUDOCODE_FUNDAMENTALS_LESSON
 from app.content.curriculum.binary_search import BINARY_SEARCH_LESSON
 from app.content.curriculum.sorting_basics import SORTING_BASICS_LESSON
@@ -72,10 +74,10 @@ LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
     "cs_http_api": HTTP_API_LESSON,
     "css_basics_01": CSS_BASICS_LESSON,
     "javascript_basics_01": JAVASCRIPT_BASICS_LESSON,
-    "python_loops_01": PYTHON_LOOPS_LESSON,
+    "python_loops_01": PYTHON_FUNDAMENTALS_LESSONS["python.basics.intro.01"],
     "c_fundamentals_01": C_FUNDAMENTALS_LESSON,
-    "cpp_fundamentals_01": CPP_FUNDAMENTALS_LESSON,
-    "java_fundamentals_01": JAVA_FUNDAMENTALS_LESSON,
+    "cpp_fundamentals_01": CPP_FUNDAMENTALS_LESSONS,
+    "java_fundamentals_01": JAVA_FUNDAMENTALS_LESSONS,
     "pseudocode_fundamentals_01": PSEUDOCODE_FUNDAMENTALS_LESSON,
     "dsa_binary_search_01": BINARY_SEARCH_LESSON,
     "dsa_sorting_basics_01": SORTING_BASICS_LESSON,
@@ -98,10 +100,10 @@ LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
     "c.functions.intro.02": C_FUNCTIONS_LESSONS["c.functions.intro.02"],
     "c.functions.pass_by_value.02": C_FUNCTIONS_LESSONS["c.functions.pass_by_value.02"],
     "c.arrays.declaration.02": C_ARRAYS_LESSONS["c.arrays.declaration.02"],
-    "c.arrays.multidimensional.02": C_ARRAYS_LESSONS["c.arrays.multidimensional.01"],
+    "c.arrays.multidimensional.02": C_ARRAYS_LESSONS["c.arrays.multidimensional.02"],
     "c.pointers.intro.02": C_POINTERS_LESSONS["c.pointers.intro.02"],
-    "c.pointers.arithmetic.02": C_POINTERS_LESSONS["c.pointers.arithmetic.01"],
-    "c.structs.definition.02": C_STRUCTS_LESSONS["c.structs.definition.01"],
+    "c.pointers.arithmetic.02": C_POINTERS_LESSONS["c.pointers.arithmetic.02"],
+    "c.structs.definition.02": C_STRUCTS_LESSONS["c.structs.definition.02"],
     "c.structs.fileio.01": C_STRUCTS_LESSONS["c.structs.fileio.01"],
     # C++ Programming lessons
     "cpp.fundamentals.intro.01": CPP_FUNDAMENTALS_LESSONS["cpp.fundamentals.intro.01"],
@@ -121,7 +123,8 @@ LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
     "python.oop.inheritance.01": PYTHON_OOP_LESSONS["python.oop.inheritance.01"],
     # Java Programming lessons
     "java.fundamentals.intro.01": JAVA_FUNDAMENTALS_LESSONS["java.fundamentals.intro.01"],
-    "java.classes.objects.01": JAVA_FUNDAMENTALS_LESSONS["java.classes.objects.01"],
+    "java.classes.objects.01": JAVA_CLASSES_LESSONS["java.classes.objects.01"],
+    "java.constructors.01": JAVA_CLASSES_LESSONS["java.constructors.01"],
 }
 
 # Register Computational Thinking lessons (50 lessons, Session 1 + Session 2 integrated)
