@@ -1,9 +1,15 @@
 export const API_BASE = import.meta.env.VITE_API_URL || "";
 
 let authToken: string | null = null;
+let authEpoch = 0;
 
 export function setAuthToken(token: string | null) {
-  authToken = token;
+  if (authToken !== token) {
+    authToken = token;
+    authEpoch++;
+    memoryCache.clear();
+    inFlight.clear();
+  }
 }
 
 export function getAuthToken(): string | null {
@@ -40,9 +46,8 @@ async function ensureAuth() {
         setAuthToken((data as { token: string }).token);
       }
     })
-    .catch((err) => {
+    .finally(() => {
       refreshPromise = null;
-      throw err;
     });
   return refreshPromise;
 }
@@ -231,10 +236,13 @@ export async function requestWithRetry<T = any>(
   options: ApiRequestOptions = {},
   maxRetries = 3
 ): Promise<T> {
-  const key = cacheKey(endpoint, options);
+  const epoch = authEpoch;
+  const method = (options.method || "GET").toUpperCase();
+  const cacheable = method === "GET" || method === "HEAD";
+  const key = `${epoch}:${cacheKey(endpoint, options)}`;
   const now = Date.now();
 
-  if (options.method !== "POST" && memoryCache.has(key)) {
+  if (cacheable && memoryCache.has(key)) {
     const cached = memoryCache.get(key)!;
     if (now - cached.timestamp < MEMORY_CACHE_TTL) {
       return cached.data as T;
@@ -245,7 +253,7 @@ export async function requestWithRetry<T = any>(
   // Single-flight: if the same idempotent request is already in flight,
   // share the promise instead of firing a duplicate network call. This
   // stops N components from each hammering the same GET on page load.
-  if (options.method !== "POST" && inFlight.has(key)) {
+  if (cacheable && inFlight.has(key)) {
     return inFlight.get(key) as Promise<T>;
   }
 
@@ -264,9 +272,12 @@ export async function requestWithRetry<T = any>(
     let lastError: unknown;
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
+        const attemptHeaders = { ...headers };
+        if (getAuthToken()) attemptHeaders.Authorization = `Bearer ${getAuthToken()}`;
+        else delete attemptHeaders.Authorization;
         const response = await fetch(`${API_BASE}${endpoint}`, {
           ...options,
-          headers,
+          headers: attemptHeaders,
           credentials: "include",
         });
 
@@ -298,8 +309,11 @@ export async function requestWithRetry<T = any>(
           "data" in raw
             ? (raw as { success: boolean; data: T }).data
             : raw;
-        if (options.method !== "POST") {
+        if (cacheable && epoch === authEpoch) {
           memoryCache.set(key, { data, timestamp: now });
+        } else if (!cacheable) {
+          memoryCache.clear();
+          inFlight.clear();
         }
         return data;
       } catch (err) {
@@ -330,7 +344,7 @@ export async function requestWithRetry<T = any>(
     throw lastError || new Error("Request failed after retries");
   })();
 
-  if (options.method !== "POST") {
+  if (cacheable) {
     inFlight.set(key, run);
     run
       .then(() => inFlight.delete(key))
