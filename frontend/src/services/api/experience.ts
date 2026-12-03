@@ -1,4 +1,4 @@
-import { requestWithRetry as request } from "./request.ts";
+import { requestWithRetry as request, clearApiCache } from "./request.ts";
 import type { ExperiencePort, LinkTarget, Screen, Command } from "@/components/learning/experience/contracts";
 import type { DailyPlan } from "@/components/learning/PreparationWorkspace";
 import type { Readiness } from "@/components/learning/CompanyReadiness";
@@ -16,15 +16,18 @@ function toLink(path: string, area: LinkTarget["area"]): LinkTarget {
   return { area, id: path };
 }
 
+let displayedPlan: DailyPlan | null = null;
+
 export const experienceApi = {
   /** Load a screen snapshot for the given target area. */
   load(target: LinkTarget): Promise<Screen> {
     switch (target.area) {
       case "today":
-        return request<DailyPlan>("/api/v1/study/today").then((p: DailyPlan) => ({
-          kind: "today",
-          plan: p,
-        }));
+        clearApiCache();
+        return request<DailyPlan>("/api/v1/study/today").then((p: DailyPlan) => {
+          displayedPlan = p;
+          return { kind: "today", plan: p };
+        });
       case "journey":
         return request("/api/v1/journey/today").then((s: { skills?: any[] }) => ({
           kind: "journey",
@@ -142,29 +145,25 @@ export const experienceApi = {
   async execute(command: Command, operationId: string): Promise<Screen> {
     switch (command.kind) {
       case "budget": {
-        await request("/api/v1/study/activity", {
-          method: "POST",
-          body: JSON.stringify({
-            activity_type: "plan",
-            action: "replan",
-            metadata: { budget_minutes: command.minutes, operation_id: operationId },
-          }),
-        });
-        // Reload today screen after budget change
-        return experienceApi.load({ area: "today" });
+        if (!Number.isInteger(command.minutes) || command.minutes < 0 || command.minutes > 720) {
+          throw new Error("Invalid study budget");
+        }
+        clearApiCache();
+        const plan = await request<DailyPlan>(`/api/v1/study/today?budget_minutes=${command.minutes}`);
+        displayedPlan = plan;
+        return { kind: "today", plan };
       }
       case "launch_mission": {
-        const start = await request<{ session_id: string; student_id: string }>(
-          `/api/v1/lesson-runtime/session`,
-          {
-            method: "POST",
-            body: JSON.stringify({ lesson_id: command.mission_id }),
-          },
-        );
-        return experienceApi.load({
-          area: "today",
-          id: start.session_id,
-        } as LinkTarget);
+        // The current planner returns proposals, not durable mission sessions.
+        // Resolve the selected server-issued mission from the displayed plan.
+        // Do not pass a mission ID as a lesson ID or fabricate a session.
+        const mission = displayedPlan?.missions.find(m => m.id === command.mission_id);
+        if (!mission || mission.kind !== "lesson" || !mission.content_id ||
+            (mission.status !== "planned" && mission.status !== "in_progress")) {
+          throw new Error("This activity is not available for launch");
+        }
+        window.location.assign(`/lessons/${encodeURIComponent(mission.content_id)}`);
+        return { kind: "today", plan: displayedPlan! };
       }
       case "launch_activity": {
         return experienceApi.load({ area: "practice", id: command.activity_id });
