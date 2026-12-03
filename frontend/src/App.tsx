@@ -39,6 +39,7 @@ const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
+import AcademyPreferences from "@/components/learning/experience/AcademyPreferences";
 
 import {
   Login,
@@ -627,6 +628,7 @@ function AnimatedRoutes() {
           path="/curriculum/:trackId/:lessonId"
           element={<Navigate to="/learn" replace />}
         />
+        <Route path="/prepare/preferences" element={<AcademyPreferences />} />
         {/* Unified student experience (A-Z + Experience V1) */}
         <Route
           path="/prepare"
@@ -644,7 +646,7 @@ function AnimatedRoutes() {
                     assessments: "/mock-oa",
                     interview: "/interview",
                     progress: "/readiness",
-                    profile: "/settings",
+                    profile: "/prepare/preferences",
                   };
                   window.location.href = areaMap[t.area] ?? "/prepare";
                 }}
