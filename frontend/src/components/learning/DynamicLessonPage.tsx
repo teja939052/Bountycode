@@ -70,8 +70,7 @@ export function DynamicLessonPage({
   const PageComponent = useMemo(() => {
     const Comp = PAGE_COMPONENTS[pageType];
     if (!Comp) {
-      console.warn(`No page component registered for page_type: ${pageType}`);
-      return ConceptStudioPage; // Fallback
+      throw new Error(`Unknown page_type: ${pageType}. No page component registered.`);
     }
     return Comp;
   }, [pageType]);

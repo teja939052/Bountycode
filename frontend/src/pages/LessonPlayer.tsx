@@ -26,6 +26,7 @@ import { Button } from "../components/design-system/Button";
 import CodeTracer from "../components/learning/CodeTracer";
 import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBuilder, MemoryDiagram, AlgorithmDesigner } from "../components/learning";
 import LearningResourcesPanel from "../components/learning/LearningResourcesPanel";
+import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
 type Step = {
   step_number: number;
@@ -52,6 +53,7 @@ type Step = {
   hints?: string[];
   component_id?: string;
   props?: Record<string, any>;
+  page_type?: PageType;
 };
 
 
@@ -1046,12 +1048,27 @@ export default function LessonPlayer() {
                         language="python"
                         className="mt-0"
                       />
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+              </div>
+            )}
+          )
+
+            {step.page_type && (
+              <DynamicLessonPage
+                pageType={step.page_type}
+                language={lesson?.language || "python"}
+                lessonId={lessonId}
+                lessonData={step}
+                onComplete={() => {
+                  setCtInteracted(true);
+                  setAnswerResult({
+                    correct: true,
+                    correctIndex: null,
+                    explanation: "Page interaction complete. Continue to the next step.",
+                  });
+                }}
+              />
+            )}
+          )
 
           {step.step_type === "sql_lab" && (
             <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
@@ -1316,15 +1333,31 @@ export default function LessonPlayer() {
               </div>
             )}
 
+            {step.page_type && (
+              <DynamicLessonPage
+                pageType={step.page_type}
+                language={lesson?.language || "python"}
+                lessonId={lessonId}
+                lessonData={step}
+                onComplete={() => {
+                  setCtInteracted(true);
+                  setAnswerResult({
+                    correct: true,
+                    correctIndex: null,
+                    explanation: "Page interaction complete. Continue to the next step.",
+                  });
+                }}
+              />
+            )}
             <div className="flex items-center justify-between mt-4">
-            <button
-              onClick={goBack}
-              disabled={currentStep === 0}
-              className="rounded-xl border border-white/10 px-4 py-2 text-sm disabled:opacity-30 hover:bg-white/5"
-            >
-              <ArrowLeft size={14} className="inline mr-1" />
-              Back
-            </button>
+              <button
+                onClick={goBack}
+                disabled={currentStep === 0}
+                className="rounded-xl border border-white/10 px-4 py-2 text-sm disabled:opacity-30 hover:bg-white/5"
+              >
+                <ArrowLeft size={14} className="inline mr-1" />
+                Back
+              </button>
 
             <div className="flex items-center gap-2 text-xs text-text-secondary">
               <span>
