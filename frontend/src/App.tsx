@@ -81,6 +81,7 @@ import {
   IndianPlacement,
   TowerDashboard,
   StudyTimer,
+  CTDiagnosticPage,
   StudyGoals,
   ProblemOfTheDay,
   DailyChallenge,
@@ -213,6 +214,7 @@ function AnimatedRoutes() {
         <Route path="/practice" element={<Practice />} />
         <Route path="/sql-practice" element={<SQLPracticeStudio />} />
         <Route path="/mistake-notebook" element={<MistakeNotebook />} />
+        <Route path="/ct-diagnostic" element={<CTDiagnosticPage />} />
         <Route path="/compete" element={<Compete />} />
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />

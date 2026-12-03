@@ -23,11 +23,12 @@ import api from "../services/api";
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import CodeTracer from "../components/learning/CodeTracer";
+import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBuilder, MemoryDiagram, AlgorithmDesigner } from "../components/learning";
 import LearningResourcesPanel from "../components/learning/LearningResourcesPanel";
 
 type Step = {
   step_number: number;
-  step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario";
+  step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive";
   title: string;
   content?: string;
   example?: string;
@@ -48,6 +49,8 @@ type Step = {
   request_preview?: string;
   log_output?: string;
   hints?: string[];
+  component_id?: string;
+  props?: Record<string, any>;
 };
 
 
@@ -138,6 +141,7 @@ export default function LessonPlayer() {
   const [attemptedCount, setAttemptedCount] = useState(0);
   const [textAnswer, setTextAnswer] = useState("");
   const [sequenceOrder, setSequenceOrder] = useState<number[]>([]);
+  const [ctInteracted, setCtInteracted] = useState(false);
   const [codeDraft, setCodeDraft] = useState("");
   const [codeLabResult, setCodeLabResult] = useState<{
     success: boolean; passed: boolean; stdout: string; stderr: string;
@@ -231,6 +235,8 @@ export default function LessonPlayer() {
     setTextAnswer("");
     setCodeLabResult(null);
     setHintsRevealed(0);
+    setCtInteracted(false);
+    setAnswerResult(null);
     const activeStep = lesson?.steps?.[currentStep];
     setSequenceOrder(
       activeStep?.step_type === "order_steps"
@@ -1174,39 +1180,101 @@ export default function LessonPlayer() {
               </div>
             )}
 
-          {showExplanation && answerResult && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`rounded-xl border p-4 mb-4 ${
-                answerResult.correct
-                  ? "border-green-500/30 bg-green-500/10"
-                  : "border-red-500/30 bg-red-500/10"
-              }`}
-            >
-              <p
-                className={`mb-1 text-xs font-bold uppercase tracking-wide ${
-                  answerResult.correct ? "text-green-300" : "text-red-300"
+            {showExplanation && answerResult && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`rounded-xl border p-4 mb-4 ${
+                  answerResult.correct
+                    ? "border-green-500/30 bg-green-500/10"
+                    : "border-red-500/30 bg-red-500/10"
                 }`}
               >
-                {answerResult.correct ? "Correct — nice work" : "Not quite — learn from the feedback"}
-              </p>
-              <p className="text-sm leading-6 text-text-primary">
-                {answerResult.explanation || "Review the worked example and try the concept again."}
-              </p>
-              {!answerResult.correct && step.step_type !== "code_lab" && (
-                <button
-                  type="button"
-                  onClick={retryCurrentStep}
-                  className="mt-3 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-text-primary hover:bg-white/5"
+                <p
+                  className={`mb-1 text-xs font-bold uppercase tracking-wide ${
+                    answerResult.correct ? "text-green-300" : "text-red-300"
+                  }`}
                 >
-                  Try again
-                </button>
-              )}
-            </motion.div>
-          )}
+                  {answerResult.correct ? "Correct — nice work" : "Not quite — learn from the feedback"}
+                </p>
+                <p className="text-sm leading-6 text-text-primary">
+                  {answerResult.explanation || "Review the worked example and try the concept again."}
+                </p>
+                {!answerResult.correct && step.step_type !== "code_lab" && (
+                  <button
+                    type="button"
+                    onClick={retryCurrentStep}
+                    className="mt-3 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-text-primary hover:bg-white/5"
+                  >
+                    Try again
+                  </button>
+                )}
+              </motion.div>
+            )}
 
-          <div className="flex items-center justify-between mt-4">
+            {step.step_type === "ct_interactive" && (
+              <div className="mb-6 rounded-2xl border border-white/10 bg-surface-base/80 p-6">
+                {step.component_id === "abstraction_builder" && (
+                  <AbstractionBuilder
+                    task={step.props?.task ?? "identify_irrelevant"}
+                    onComplete={() => {
+                      setCtInteracted(true);
+                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                    }}
+                  />
+                )}
+                {step.component_id === "decomposition_builder" && (
+                  <DecompositionBuilder
+                    task={step.props?.task ?? "split_subtasks"}
+                    onComplete={() => {
+                      setCtInteracted(true);
+                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                    }}
+                  />
+                )}
+                {step.component_id === "pattern_matcher" && (
+                  <PatternMatcher
+                    task={step.props?.task ?? "find_similarities"}
+                    onComplete={() => {
+                      setCtInteracted(true);
+                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                    }}
+                  />
+                )}
+                {step.component_id === "truth_table_builder" && (
+                  <TruthTableBuilder
+                    task={step.props?.task ?? "boolean_logic"}
+                    onComplete={() => {
+                      setCtInteracted(true);
+                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                    }}
+                  />
+                )}
+                {step.component_id === "memory_diagram" && (
+                  <MemoryDiagram
+                    task={step.props?.task ?? "variable_model"}
+                    onComplete={() => {
+                      setCtInteracted(true);
+                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                    }}
+                  />
+                )}
+                {step.component_id === "algorithm_designer" && (
+                  <AlgorithmDesigner
+                    task={step.props?.task ?? "step_by_step"}
+                    onComplete={() => {
+                      setCtInteracted(true);
+                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                    }}
+                  />
+                )}
+                {step.component_id === "code_tracer" && (
+                  <CodeTracer code={step.code ?? ""} language="python" className="mt-0" />
+                )}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between mt-4">
             <button
               onClick={goBack}
               disabled={currentStep === 0}
@@ -1227,7 +1295,7 @@ export default function LessonPlayer() {
               disabled={saving || (
                 ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "debug_choice", "api_scenario"].includes(step.step_type)
                 && !answerResult
-              ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct)}
+              ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct) || (step.step_type === "ct_interactive" && !ctInteracted)}
               className="rounded-xl bg-brand-sky px-4 py-2 text-sm text-white hover:bg-brand-sky/90 disabled:opacity-50"
             >
               {saving ? (

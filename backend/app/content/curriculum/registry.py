@@ -34,6 +34,7 @@ from app.content.curriculum.binary_search import BINARY_SEARCH_LESSON
 from app.content.curriculum.sorting_basics import SORTING_BASICS_LESSON
 from app.content.curriculum.linked_list import LINKED_LIST_LESSON
 from app.content.curriculum.python_loops import PYTHON_LOOPS_LESSON
+from app.content.curriculum.computational_thinking import CT_LESSONS, get_lesson as get_ct_lesson
 from app.data.worlds_data import WORLD_REGISTRY
 
 LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
@@ -79,6 +80,10 @@ LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
     "reading_comprehension": READING_COMPREHENSION_LESSON,
     "data_structures_intro": ARRAYS_STRINGS_LESSON,
 }
+
+# Register Computational Thinking lessons (50 lessons, Session 1 + Session 2 integrated)
+for _ct_lid, _ct_lesson in CT_LESSONS.items():
+    LESSON_REGISTRY[_ct_lesson["slug"]] = _ct_lesson
 
 
 def _world1_for_slug(slug: str) -> Optional[Dict[str, Any]]:

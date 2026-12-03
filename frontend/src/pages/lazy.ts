@@ -79,6 +79,8 @@ const routeImportFns = {
 
   StudyTimer: () => import("./StudyTimer"),
 
+  CTDiagnosticPage: () => import("./CTDiagnosticPage"),
+
   Terms: () => import("./Terms"),
   Privacy: () => import("./Privacy"),
   Blogs: () => import("./Blogs"),
@@ -210,6 +212,7 @@ const AdminContent = lazy(() => import('./AdminContent'));
 const MyAssignments = lazy(() => import('./MyAssignments'));
 const Concepts = lazy(() => import('./Concepts'));
 const StudyTimer = lazy(() => import('./StudyTimer'));
+const CTDiagnosticPage = lazy(() => import('./CTDiagnosticPage'));
 const StudyGoals = lazy(() => import('./StudyGoals'));
 const Home = lazy(() => import('./Home'));
 const Prepare = lazy(() => import('./Prepare'));
@@ -313,6 +316,7 @@ export {
   AdminContent,
   MyAssignments,
   StudyTimer,
+  CTDiagnosticPage,
   StudyGoals,
   Home,
   Prepare,

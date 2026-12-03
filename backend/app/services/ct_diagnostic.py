@@ -57,6 +57,76 @@ DIAGNOSTIC_QUESTIONS_PER_SKILL = 3
 MIN_CONFIDENCE_FOR_SKIP = 0.80
 
 
+# ══════════════════════════════════════════════════════════════════════════════
+# Session 1 canonical skill mapping
+# Session 2 skills map TO Session 1 canonical skill IDs for lesson lookup.
+# Session 1 owns curriculum/lesson identities; Session 2 owns assessment IDs.
+# ══════════════════════════════════════════════════════════════════════════════
+
+CT_TO_CANONICAL_SKILL: Dict[str, str] = {
+    "computational_thinking.understanding_problems": "computational_thinking.problem_decomposition",
+    "computational_thinking.inputs_outputs": "computational_thinking.algorithmic_thinking",
+    "computational_thinking.problem_decomposition": "computational_thinking.problem_decomposition",
+    "computational_thinking.pattern_recognition": "computational_thinking.pattern_recognition",
+    "computational_thinking.abstraction": "computational_thinking.problem_decomposition",
+    "computational_thinking.algorithmic_thinking": "computational_thinking.algorithmic_thinking",
+    "computational_thinking.sequential_execution": "computational_thinking.algorithmic_thinking",
+    "computational_thinking.variables_state": "coding.variables",
+    "computational_thinking.arithmetic_expressions": "coding.expressions",
+    "computational_thinking.boolean_logic": "coding.boolean",
+    "computational_thinking.comparisons_conditions": "coding.comparisons",
+    "computational_thinking.logical_operators": "coding.boolean",
+    "computational_thinking.short_circuit": "coding.boolean",
+    "computational_thinking.decision_making": "coding.conditionals",
+    "computational_thinking.iteration": "coding.loops",
+    "computational_thinking.loop_boundaries": "coding.loops",
+    "computational_thinking.counters_accumulators": "pseudocode.counter_patterns",
+    "computational_thinking.nested_iteration": "coding.nested_loops",
+    "computational_thinking.functions_decomposition": "coding.functions",
+    "computational_thinking.parameters_return": "coding.functions",
+    "computational_thinking.scope_state": "coding.scope",
+    "computational_thinking.pseudocode": "pseudocode.tracing",
+    "computational_thinking.flowcharts": "computational_thinking.flowcharts",
+    "computational_thinking.dry_running": "pseudocode.dry_run_techniques",
+    "computational_thinking.debugging": "coding.debugging",
+    "computational_thinking.test_case_construction": "computational_thinking.debugging_approach",
+    "computational_thinking.boundary_conditions": "coding.debugging",
+    "computational_thinking.algorithm_correctness": "computational_thinking.debugging_approach",
+    "computational_thinking.invariants": "pseudocode.invariant_identification",
+    "computational_thinking.time_space_complexity": "computational_thinking.complexity_awareness",
+    "computational_thinking.comparing_alternatives": "computational_thinking.complexity_awareness",
+    "computational_thinking.applying_to_unfamiliar": "computational_thinking.pattern_recognition",
+}
+
+# Session 1 canonical skills referenced by lesson packages that must exist in PostgreSQL
+SESSION_1_CANONICAL_SKILLS: Dict[str, Dict[str, Any]] = {
+    "coding.variables": {"topic": "coding", "sub_topic": "variables", "difficulty": "medium"},
+    "coding.expressions": {"topic": "coding", "sub_topic": "expressions", "difficulty": "medium"},
+    "coding.comparisons": {"topic": "coding", "sub_topic": "comparisons", "difficulty": "medium"},
+    "coding.conditionals": {"topic": "coding", "sub_topic": "conditionals", "difficulty": "medium"},
+    "coding.debugging": {"topic": "coding", "sub_topic": "debugging", "difficulty": "medium"},
+    "coding.loops": {"topic": "coding", "sub_topic": "loops", "difficulty": "medium"},
+    "coding.nested_loops": {"topic": "coding", "sub_topic": "nested_loops", "difficulty": "medium"},
+    "coding.functions": {"topic": "coding", "sub_topic": "functions", "difficulty": "medium"},
+    "coding.boolean": {"topic": "coding", "sub_topic": "boolean", "difficulty": "medium"},
+    "coding.scope": {"topic": "coding", "sub_topic": "scope", "difficulty": "medium"},
+    "coding.arrays": {"topic": "coding", "sub_topic": "arrays", "difficulty": "medium"},
+    "pseudocode.tracing": {"topic": "pseudocode", "sub_topic": "tracing", "difficulty": "medium"},
+    "pseudocode.dry_run_techniques": {"topic": "pseudocode", "sub_topic": "dry_run", "difficulty": "medium"},
+    "pseudocode.counter_patterns": {"topic": "pseudocode", "sub_topic": "counter_patterns", "difficulty": "medium"},
+    "pseudocode.invariant_identification": {"topic": "pseudocode", "sub_topic": "invariants", "difficulty": "medium"},
+}
+
+
+def get_canonical_skill_id(session2_skill_id: str) -> Optional[str]:
+    """Map a Session 2 CT skill ID to Session 1's canonical skill ID.
+
+    Used to look up Session 1 lesson packages and curriculum content.
+    Returns None if no mapping exists.
+    """
+    return CT_TO_CANONICAL_SKILL.get(session2_skill_id)
+
+
 # ── Diagnostic session models (in-memory state during active session) ─────
 
 class DiagnosticSession:
@@ -110,7 +180,7 @@ async def seed_ct_skills() -> Dict[str, Any]:
     created_skills: Dict[str, UUID] = {}
     created_prereqs = 0
 
-    async with get_session() as session:
+    async for session in get_session():
         skill_repo = SkillRepository(session)
         prereq_repo = SkillPrerequisiteRepository(session)
 
@@ -161,6 +231,25 @@ async def seed_ct_skills() -> Dict[str, Any]:
 
         await session.commit()
 
+    # Also seed Session 1 canonical skills referenced by lesson packages,
+    # so lesson lookup and prerequisite resolution can find them.
+    async for session in get_session():
+        skill_repo = SkillRepository(session)
+        for skill_id, meta in SESSION_1_CANONICAL_SKILLS.items():
+            existing = await skill_repo.get_by_name(skill_id)
+            if existing:
+                continue
+            await skill_repo.create({
+                "name": skill_id,
+                "topic": meta["topic"],
+                "sub_topic": meta["sub_topic"],
+                "difficulty": meta["difficulty"],
+                "prerequisites": [],
+                "content_version": "session1_v1",
+                "is_active": True,
+            })
+        await session.commit()
+
     return {
         "skills_created": len(created_skills),
         "prerequisites_created": created_prereqs,
@@ -180,7 +269,7 @@ async def create_diagnostic_session(
     # Ensure CT skills exist in PostgreSQL before any diagnostic activity
     await seed_ct_skills()
 
-    async with get_session() as session:
+    async for session in get_session():
         user = await _get_user(session, user_id)
         if not user:
             raise ValueError("user_not_found")
@@ -327,7 +416,7 @@ async def submit_diagnostic_answer(
     from app.services.postgres_learning import PostgresLearningService
     from app.database import AsyncSession
 
-    async with get_session() as session:
+    async for session in get_session():
         user = await _get_user(session, user_id)
         if not user:
             raise ValueError("user_not_found")
@@ -459,7 +548,7 @@ async def _complete_diagnostic_session(
     accuracy = correct_count / total if total > 0 else 0.0
 
     # BKT estimate for the skill
-    async with get_session() as session:
+    async for session in get_session():
         user = await _get_user(session, user_id)
         observations = []
         for qid, ans in diag.answers.items():
@@ -586,10 +675,12 @@ def _select_initial_questions(
 ) -> List[Dict[str, Any]]:
     """Select the initial diagnostic questions for a skill.
 
-    Selects questions covering different formats and difficulty levels
-    to probe understanding vs application vs transfer.
+    Selects diagnostic-purpose questions covering different formats and
+    difficulty levels to probe understanding vs application vs transfer.
+    Retest, transfer, and retention questions are reserved for repair
+    and review flows, never for initial diagnosis.
     """
-    questions = get_ct_questions(skill_id=skill_id)
+    questions = get_ct_questions(skill_id=skill_id, purpose="diagnostic")
     if not questions:
         return []
 
@@ -918,5 +1009,7 @@ __all__ = [
     "create_repair_from_diagnostic",
     "verify_misconception_resolution",
     "seed_ct_skills",
+    "get_canonical_skill_id",
+    "CT_TO_CANONICAL_SKILL",
     "DiagnosticSession",
 ]

@@ -672,6 +672,146 @@ class CaptainByte:
                 3: "Captain Byte: Is the bug in the condition, the loop, or the variable update?",
                 4: "Captain Byte: Fix one line at a time, then re-test with the same input.",
             },
+            "computational_thinking.understanding_problems": {
+                0: "Captain Byte: Read the problem statement out loud. What is it asking you to find?",
+                1: "Captain Byte: Restate the problem in your own words — what is the goal?",
+                2: "Captain Byte: What do you already know? What do you need to figure out?",
+                3: "Captain Byte: Can you draw a picture or write down what the input and output should be?",
+                4: "Captain Byte: Break the problem into its smallest pieces before solving any of them.",
+            },
+            "computational_thinking.inputs_outputs": {
+                0: "Captain Byte: What do you give to the function as input?",
+                1: "Captain Byte: What should the function give back as output?",
+                2: "Captain Byte: Name each input and output clearly.",
+                3: "Captain Byte: Does every input have a purpose? Does every output get used?",
+                4: "Captain Byte: Write the IPO statement: Input = ___, Process = ___, Output = ___.",
+            },
+            "computational_thinking.problem_decomposition": {
+                0: "Captain Byte: Can you name the smallest sub-task you could solve first?",
+                1: "Captain Byte: List the steps from start to finish.",
+                2: "Captain Byte: Which steps are independent? Which depend on earlier ones?",
+                3: "Captain Byte: Could any sub-task be its own function?",
+                4: "Captain Byte: Solve one sub-task completely before moving to the next.",
+            },
+            "computational_thinking.pattern_recognition": {
+                0: "Captain Byte: Have you solved a problem like this before?",
+                1: "Captain Byte: What is the same about this problem and that one?",
+                2: "Captain Byte: What is different? What stays the same?",
+                3: "Captain Byte: Can you reuse the same approach with different data?",
+                4: "Captain Byte: Describe the pattern in one sentence.",
+            },
+            "computational_thinking.abstraction": {
+                0: "Captain Byte: Which details matter for solving this problem?",
+                1: "Captain Byte: Which details can you ignore?",
+                2: "Captain Byte: Describe the problem without naming specific values.",
+                3: "Captain Byte: What is the essential structure of the problem?",
+                4: "Captain Byte: Replace specific details with general placeholders.",
+            },
+            "computational_thinking.algorithmic_thinking": {
+                0: "Captain Byte: What is the first step? What comes after that?",
+                1: "Captain Byte: Write each step as a separate instruction.",
+                2: "Captain Byte: Are the steps in the right order?",
+                3: "Captain Byte: Could someone follow your steps without asking questions?",
+                4: "Captain Byte: Number your steps 1, 2, 3... and check each one.",
+            },
+            "computational_thinking.sequential_execution": {
+                0: "Captain Byte: Which line runs first? Second? Last?",
+                1: "Captain Byte: Does line 3 depend on line 1 having run first?",
+                2: "Captain Byte: Write down each variable's value after every line.",
+                3: "Captain Byte: Does changing a variable later affect what happened earlier?",
+                4: "Captain Byte: Trace from top to bottom — never skip a line.",
+            },
+            "computational_thinking.arithmetic_expressions": {
+                0: "Captain Byte: Which operation happens first — +, -, *, or /?",
+                1: "Captain Byte: Multiplication and division happen before addition and subtraction.",
+                2: "Captain Byte: Use parentheses to force the order you want.",
+                3: "Captain Byte: Compute the expression inside parentheses first.",
+                4: "Captain Byte: Work from innermost parentheses outward.",
+            },
+            "computational_thinking.comparisons_conditions": {
+                0: "Captain Byte: Is the condition true or false for this input?",
+                1: "Captain Byte: What happens when the condition is true? What happens when false?",
+                2: "Captain Byte: Which branch runs — the if or the else?",
+                3: "Captain Byte: Only one branch runs, never both.",
+                4: "Captain Byte: Trace both branches separately to compare outcomes.",
+            },
+            "computational_thinking.logical_operators": {
+                0: "Captain Byte: What is the truth value of each condition?",
+                1: "Captain Byte: AND needs both true. OR needs at least one true.",
+                2: "Captain Byte: NOT flips true to false and false to true.",
+                3: "Captain Byte: Evaluate inside parentheses first.",
+                4: "Captain Byte: Write out all True/False combinations.",
+            },
+            "computational_thinking.decision_making": {
+                0: "Captain Byte: What condition determines which path to take?",
+                1: "Captain Byte: What happens on the true path? On the false path?",
+                2: "Captain Byte: Can both paths run at the same time?",
+                3: "Captain Byte: Choose the path based on the condition, not your preference.",
+                4: "Captain Byte: Test with an input that makes the condition true, then one that makes it false.",
+            },
+            "computational_thinking.iteration": {
+                0: "Captain Byte: What repeats? How many times should it repeat?",
+                1: "Captain Byte: What changes each time through the loop?",
+                2: "Captain Byte: What stays the same each iteration?",
+                3: "Captain Byte: When should the loop stop?",
+                4: "Captain Byte: Trace two iterations completely before answering.",
+            },
+            "computational_thinking.dry_running": {
+                0: "Captain Byte: Get a pencil and paper. Write down each variable.",
+                1: "Captain Byte: Execute each line and record the state after every line.",
+                2: "Captain Byte: Do not skip lines. Do not guess — compute.",
+                3: "Captain Byte: Check your trace against the expected output.",
+                4: "Captain Byte: If your trace differs from output, find the first line where they diverge.",
+            },
+            "computational_thinking.test_case_construction": {
+                0: "Captain Byte: What is a normal input for this function?",
+                1: "Captain Byte: What is the simplest possible input?",
+                2: "Captain Byte: What is the largest or edge-case input?",
+                3: "Captain Byte: What should the output be for each test case?",
+                4: "Captain Byte: Run your function on each test case and compare.",
+            },
+            "computational_thinking.boundary_conditions": {
+                0: "Captain Byte: What is the first element? What is the last?",
+                1: "Captain Byte: What happens with an empty list?",
+                2: "Captain Byte: What happens with a single element?",
+                3: "Captain Byte: Does your loop include or exclude the boundary value?",
+                4: "Captain Byte: Test index 0 and index len-1 explicitly.",
+            },
+            "computational_thinking.algorithm_correctness": {
+                0: "Captain Byte: Does your algorithm work for every input, or just one?",
+                1: "Captain Byte: What could go wrong with different data?",
+                2: "Captain Byte: One passing test does not prove correctness.",
+                3: "Captain Byte: Test typical, edge, and boundary cases.",
+                4: "Captain Byte: If any test fails, the algorithm is not correct yet.",
+            },
+            "computational_thinking.invariants": {
+                0: "Captain Byte: What stays true before every iteration of the loop?",
+                1: "Captain Byte: Name a property that never changes during the loop.",
+                2: "Captain Byte: Check the invariant at the start and end of each iteration.",
+                3: "Captain Byte: If the invariant breaks, the algorithm has a bug.",
+                4: "Captain Byte: Use the invariant to prove your loop is correct.",
+            },
+            "computational_thinking.time_space_complexity": {
+                0: "Captain Byte: How many times does the loop run as n grows?",
+                1: "Captain Byte: Does the work grow linearly, quadratically, or stay constant?",
+                2: "Captain Byte: Count operations for n = 1, n = 2, n = 10.",
+                3: "Captain Byte: Nested loops multiply: outer count times inner count.",
+                4: "Captain Byte: Express the growth as O(1), O(n), or O(n^2).",
+            },
+            "computational_thinking.comparing_alternatives": {
+                0: "Captain Byte: What is different about the two solutions?",
+                1: "Captain Byte: Which solution uses fewer steps for large input?",
+                2: "Captain Byte: Count operations for each solution.",
+                3: "Captain Byte: Does either solution fail on edge cases?",
+                4: "Captain Byte: Choose the solution that is correct and efficient.",
+            },
+            "computational_thinking.applying_to_unfamiliar": {
+                0: "Captain Byte: Restate the unfamiliar problem in your own words.",
+                1: "Captain Byte: What CT skill does this remind you of?",
+                2: "Captain Byte: Break the problem into pieces you already know how to solve.",
+                3: "Captain Byte: Solve one piece, then combine the pieces.",
+                4: "Captain Byte: Explain your solution without looking at hints.",
+            },
         }
 
         return skill_hints.get(skill_id, base_hints)
@@ -712,6 +852,79 @@ class CaptainByte:
                 return ("Captain Byte: print() shows text on screen but returns nothing. "
                         "return sends a value back to the caller. "
                         "Capture it: result = my_function().")
+
+        if "decompose" in msg or "break down" in msg or "sub-problem" in msg:
+            if skill_id == "computational_thinking.problem_decomposition":
+                return ("Captain Byte: Decomposition means splitting a big problem into smaller, "
+                        "independent sub-problems. Solve each sub-problem, then combine the answers.")
+
+        if "pattern" in msg and "recogn" in msg:
+            if skill_id == "computational_thinking.pattern_recognition":
+                return ("Captain Byte: Pattern recognition means noticing that a new problem "
+                        "resembles one you have already solved, so you can reuse the approach.")
+
+        if "abstract" in msg or "abstraction" in msg:
+            if skill_id == "computational_thinking.abstraction":
+                return ("Captain Byte: Abstraction means hiding unnecessary details and focusing "
+                        "on what is essential. Ignore the parts that do not affect the answer.")
+
+        if "loop" in msg and ("repeat" in msg or "iteration" in msg):
+            if skill_id == "computational_thinking.iteration":
+                return ("Captain Byte: Iteration means repeating a block of code. "
+                        "Each repetition is an iteration. The loop condition decides when to stop.")
+
+        if "trace" in msg or "dry run" in msg:
+            if skill_id == "computational_thinking.dry_running":
+                return ("Captain Byte: Dry running means executing code on paper, line by line, "
+                        "writing down every variable's value after each step. Never guess — compute.")
+
+        if "function" in msg and ("parameter" in msg or "argument" in msg):
+            if skill_id == "computational_thinking.parameters_return":
+                return ("Captain Byte: A parameter is the variable in the function definition. "
+                        "An argument is the value passed when you call the function. "
+                        "The argument's value is copied into the parameter.")
+
+        if "return" in msg and "value" in msg:
+            if skill_id == "computational_thinking.parameters_return":
+                return ("Captain Byte: return sends a value back to the caller. "
+                        "print only displays text. Capture the return value: result = my_function().")
+
+        if "loop" in msg and "boundary" in msg:
+            if skill_id == "computational_thinking.loop_boundaries":
+                return ("Captain Byte: Loop boundaries are the start and stop conditions. "
+                        "range(n) starts at 0 and stops before n. Check < vs <= carefully.")
+
+        if "counter" in msg or "accumulator" in msg:
+            if skill_id == "computational_thinking.counters_accumulators":
+                return ("Captain Byte: A counter adds 1 each iteration. "
+                        "An accumulator adds the item's value each iteration. "
+                        "Initialize accumulators before the loop, never reset inside.")
+
+        if "scope" in msg or "local variable" in msg:
+            if skill_id == "computational_thinking.scope_state":
+                return ("Captain Byte: Local variables exist only inside their function. "
+                        "Other functions cannot see them. Each function has its own scope.")
+
+        if "debug" in msg or "bug" in msg:
+            if skill_id == "computational_thinking.debugging":
+                return ("Captain Byte: Debugging means finding the root cause of an error. "
+                        "Trace line by line, compare actual vs expected output, and fix one line at a time.")
+
+        if "test case" in msg or "test" in msg:
+            if skill_id == "computational_thinking.test_case_construction":
+                return ("Captain Byte: Test cases should cover typical inputs, edge cases "
+                        "(empty, single element), and boundary values (first, last, min, max).")
+
+        if "invariant" in msg:
+            if skill_id == "computational_thinking.invariants":
+                return ("Captain Byte: An invariant is a condition that stays true before and after "
+                        "every loop iteration. Use it to prove your algorithm is correct.")
+
+        if "complexity" in msg or "big o" in msg or "o(" in msg:
+            if skill_id == "computational_thinking.time_space_complexity":
+                return ("Captain Byte: Time complexity measures how work grows with input size. "
+                        "A loop running n times with constant work is O(n). "
+                        "Nested loops multiply: n × n = O(n^2).")
 
         return None
 

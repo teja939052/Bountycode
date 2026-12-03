@@ -949,7 +949,7 @@ CT_QUESTIONS: List[Dict[str, Any]] = [
         "difficulty": "hard",
         "question": "You have 8 identical-looking coins, one is counterfeit and weighs less. Using a balance scale, find the counterfeit in 2 weighings. Describe your approach.",
         "answer": "Divide into 3 groups (3, 3, 2). Weigh group A vs group B. If equal, counterfeit is in group C (weigh 2 coins). If A lighter, counterfeit in A (weigh 2 of 3). If B lighter, counterfeit in B (weigh 2 of 3). Second weighing identifies the light coin.",
-        "explanation": "This is a divide-and-conquer / decision tree approach. Each weighing has 3 outcomes (left lighter, right lighter, equal), so 2 weighings give 3² = 9 outcomes, enough for 8 coins.",
+        "explanation": "Divide-and-conquer / decision tree. Each weighing has 3 outcomes, so 2 weighings give 3^2 = 9 outcomes, enough for 8 coins.",
         "hints": [
             "Split coins into groups, not one-by-one.",
             "Each weighing has 3 possible results.",
@@ -958,17 +958,372 @@ CT_QUESTIONS: List[Dict[str, Any]] = [
         "misconception_signals": ["ct.input_size_vs_value"],
         "trust_status": "unverified",
         "source_bank": "ct_questions",
+        "purpose": "diagnostic",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # RETEST QUESTIONS — Different from diagnostic questions for misconception resolution
+    # Never reuse the same question for diagnosis and independent retesting.
+    # ════════════════════════════════════════════════════════════════════════════
+
+    {
+        "id": "ct.retest.variables_state.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.variables_state",
+        "objective_id": "computational_thinking.variables_state.obj.trace",
+        "type": "variable_trace",
+        "format": "variable_state_trace",
+        "difficulty": "medium",
+        "question": "Trace: a = 7; b = a; a = 3; b = 9. What are the final values of a and b?",
+        "answer": "a = 3, b = 9",
+        "explanation": "b = a copies 7 into b. a = 3 changes only a. b = 9 changes only b. Final: a = 3, b = 9.",
+        "hints": [
+            "Track a and b after each assignment.",
+            "Does changing a after b = a affect b?",
+        ],
+        "misconception_signals": ["ct.assignment_equality", "ct.variable_permanent_first_value"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retest",
+    },
+    {
+        "id": "ct.retest.loop_boundaries.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.loop_boundaries",
+        "objective_id": "computational_thinking.loop_boundaries.obj.trace",
+        "type": "output_prediction",
+        "format": "output_prediction",
+        "difficulty": "medium",
+        "question": "How many times does range(2, 8) iterate? What values does it produce?",
+        "answer": "6 times (values 2, 3, 4, 5, 6, 7)",
+        "explanation": "range(2, 8) starts at 2 (inclusive) and stops before 8 (exclusive): 2, 3, 4, 5, 6, 7 — six values.",
+        "hints": [
+            "Start is inclusive, stop is exclusive.",
+            "List them: 2, 3, 4, 5, 6, 7 — count them.",
+        ],
+        "misconception_signals": ["ct.off_by_one_loop"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retest",
+    },
+    {
+        "id": "ct.retest.counters_accumulators.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.counters_accumulators",
+        "objective_id": "computational_thinking.counters_accumulators.obj.trace",
+        "type": "variable_trace",
+        "format": "variable_state_trace",
+        "difficulty": "medium",
+        "question": "Trace: total = 0; for x in [5, 10, 15]: total = total + x. Final total?",
+        "answer": "30",
+        "explanation": "total = 0 + 5 = 5, then 5 + 10 = 15, then 15 + 15 = 30.",
+        "hints": [
+            "Track total after each addition.",
+            "Each x value is added to the running total.",
+        ],
+        "misconception_signals": ["ct.reset_accumulator_inside_loop", "ct.counter_vs_accumulator"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retest",
+    },
+    {
+        "id": "ct.retest.boolean_logic.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.boolean_logic",
+        "objective_id": "computational_thinking.boolean_logic.obj.evaluate",
+        "type": "mcq",
+        "format": "boolean_evaluation",
+        "difficulty": "medium",
+        "question": "What is NOT (False AND True)?",
+        "options": ["True", "False", "None", "Error"],
+        "correct_index": 0,
+        "answer": "True",
+        "explanation": "False AND True = False. NOT False = True.",
+        "hints": [
+            "Evaluate inside parentheses first.",
+            "Then apply NOT to the result.",
+        ],
+        "misconception_signals": ["ct.boolean_negation_incorrect", "ct.and_or_incorrect"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retest",
+    },
+    {
+        "id": "ct.retest.short_circuit.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.short_circuit",
+        "objective_id": "computational_thinking.short_circuit.obj.evaluate",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "In True OR expensive_check(), does expensive_check() run?",
+        "options": ["Yes, always", "No, it is short-circuited", "Only if True is false", "Randomly"],
+        "correct_index": 1,
+        "answer": "No, it is short-circuited",
+        "explanation": "OR short-circuits: if the left side is True, the whole expression is True regardless of the right side. The right side is never evaluated.",
+        "hints": [
+            "OR stops at the first True.",
+            "If the result is already determined, do we need the rest?",
+        ],
+        "misconception_signals": ["ct.short_circuit_misunderstood"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retest",
+    },
+    {
+        "id": "ct.retest.nested_iteration.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.nested_iteration",
+        "objective_id": "computational_thinking.nested_iteration.obj.trace",
+        "type": "output_prediction",
+        "format": "output_prediction",
+        "difficulty": "medium",
+        "question": "How many print statements execute?\nfor i in range(3):\n    for j in range(4):\n        print(i, j)",
+        "answer": "12 prints",
+        "explanation": "Outer runs 3 times. Inner runs 4 times for each outer iteration. 3 × 4 = 12 total prints.",
+        "hints": [
+            "Inner loop completes fully for each outer iteration.",
+            "Multiply: 3 outer × 4 inner = ?",
+        ],
+        "misconception_signals": ["ct.nested_loop_iterations"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retest",
+    },
+    {
+        "id": "ct.retest.functions_decomposition.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.functions_decomposition",
+        "objective_id": "computational_thinking.functions_decomposition.obj.apply",
+        "type": "pseudocode_construction",
+        "format": "pseudocode_construction",
+        "difficulty": "medium",
+        "question": "Write pseudocode for a function that returns true if a number is positive, false otherwise.",
+        "answer": "FUNCTION is_positive(n)\n    IF n > 0 THEN RETURN true\n    ELSE RETURN false\nEND FUNCTION",
+        "explanation": "Compare n to 0, return true if greater, false otherwise.",
+        "hints": [
+            "Use IF to compare the input to 0.",
+            "Return true for positive, false for not positive.",
+        ],
+        "misconception_signals": [],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retest",
+    },
+    {
+        "id": "ct.retest.scope_state.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.scope_state",
+        "objective_id": "computational_thinking.scope_state.obj.trace",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "medium",
+        "question": "def outer(): x = 10; def inner(): print(x); Can inner access x?",
+        "options": ["Yes, always", "No, x is local to outer", "Only if inner is called inside outer", "Sometimes"],
+        "correct_index": 1,
+        "answer": "No, x is local to outer",
+        "explanation": "x is defined inside outer and is local to outer. inner cannot see outer's local variables.",
+        "hints": [
+            "Where is x defined?",
+            "Can code outside a function see its local variables?",
+        ],
+        "misconception_signals": ["ct.functions_share_locals"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retest",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # TRANSFER QUESTIONS — Unfamiliar contexts requiring application of CT skills
+    # ════════════════════════════════════════════════════════════════════════════
+
+    {
+        "id": "ct.transfer.variables_state.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.variables_state",
+        "objective_id": "computational_thinking.variables_state.obj.trace",
+        "type": "variable_trace",
+        "format": "variable_state_trace",
+        "difficulty": "hard",
+        "question": "A temperature converter: c = 25; f = c * 9 / 5 + 32; c = 30; f = c * 9 / 5 + 32. What are the two Fahrenheit values computed?",
+        "answer": "First f = 77, second f = 86",
+        "explanation": "First: f = 25 * 9 / 5 + 32 = 45 + 32 = 77. Then c = 30. Second: f = 30 * 9 / 5 + 32 = 54 + 32 = 86.",
+        "hints": [
+            "Compute the first f before c changes.",
+            "Then recompute f with the new c value.",
+        ],
+        "misconception_signals": ["ct.assignment_permanent_relationship"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "transfer",
+    },
+    {
+        "id": "ct.transfer.loop_boundaries.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.loop_boundaries",
+        "objective_id": "computational_thinking.loop_boundaries.obj.trace",
+        "type": "short_answer",
+        "format": "boundary_case_analysis",
+        "difficulty": "hard",
+        "question": "A page has 50 items. You show 10 items per page. How many pages do you need? What is the last page's item count?",
+        "answer": "5 pages needed (50 / 10 = 5). Last page has 10 items (items 41-50).",
+        "explanation": "50 items ÷ 10 per page = 5 pages exactly. Boundary: last page starts at index 40 (0-based) and has 10 items.",
+        "hints": [
+            "Divide total items by items per page.",
+            "Check if division is exact or if there's a remainder.",
+        ],
+        "misconception_signals": ["ct.off_by_one_loop", "ct.ignore_boundary_conditions"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "transfer",
+    },
+    {
+        "id": "ct.transfer.counters_accumulators.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.counters_accumulators",
+        "objective_id": "computational_thinking.counters_accumulators.obj.trace",
+        "type": "variable_trace",
+        "format": "variable_state_trace",
+        "difficulty": "hard",
+        "question": "Track both count and total: count = 0; total = 0; for x in [3, 7, 2, 8]: count = count + 1; total = total + x. Final count and total?",
+        "answer": "count = 4, total = 20",
+        "explanation": "count increments by 1 four times = 4. total = 3 + 7 + 2 + 8 = 20.",
+        "hints": [
+            "Track both variables separately.",
+            "count tracks how many items, total tracks the sum.",
+        ],
+        "misconception_signals": ["ct.counter_vs_accumulator"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "transfer",
+    },
+    {
+        "id": "ct.transfer.boolean_logic.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.boolean_logic",
+        "objective_id": "computational_thinking.boolean_logic.obj.evaluate",
+        "type": "mcq",
+        "format": "boolean_evaluation",
+        "difficulty": "hard",
+        "question": "A user gets a discount if (is_member AND purchase > 50) OR is_vip. is_member=True, purchase=30, is_vip=False. Discount?",
+        "options": ["Yes", "No"],
+        "correct_index": 1,
+        "answer": "No",
+        "explanation": "is_member AND purchase > 50 = True AND False = False. False OR is_vip (False) = False. No discount.",
+        "hints": [
+            "Evaluate purchase > 50 first: 30 > 50 is False.",
+            "Then is_member AND False = False.",
+            "Then False OR is_vip = False OR False = False.",
+        ],
+        "misconception_signals": ["ct.and_or_incorrect", "ct.short_circuit_misunderstood"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "transfer",
+    },
+    {
+        "id": "ct.transfer.nested_iteration.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.nested_iteration",
+        "objective_id": "computational_thinking.nested_iteration.obj.trace",
+        "type": "output_prediction",
+        "format": "output_prediction",
+        "difficulty": "hard",
+        "question": "A seating chart has 6 rows with 4 seats each. How many seat assignments total?",
+        "answer": "24 seat assignments",
+        "explanation": "6 rows × 4 seats per row = 24 total seats. Outer loop (rows) runs 6 times, inner loop (seats) runs 4 times per row.",
+        "hints": [
+            "Multiply rows by seats per row.",
+            "6 × 4 = ?",
+        ],
+        "misconception_signals": ["ct.nested_loop_iterations"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "transfer",
+    },
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # RETENTION QUESTIONS — Delayed review for spaced repetition
+    # ════════════════════════════════════════════════════════════════════════════
+
+    {
+        "id": "ct.retention.variables_state.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.variables_state",
+        "objective_id": "computational_thinking.variables_state.obj.trace",
+        "type": "variable_trace",
+        "format": "variable_state_trace",
+        "difficulty": "easy",
+        "question": "x = 100; x = 50. What is x?",
+        "answer": "50",
+        "explanation": "The last assignment wins. x is 50.",
+        "hints": [
+            "Reassignment replaces the previous value.",
+        ],
+        "misconception_signals": ["ct.variable_permanent_first_value"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retention",
+    },
+    {
+        "id": "ct.retention.loop_boundaries.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.loop_boundaries",
+        "objective_id": "computational_thinking.loop_boundaries.obj.trace",
+        "type": "mcq",
+        "format": "conceptual_mcq",
+        "difficulty": "easy",
+        "question": "range(5) produces how many values?",
+        "options": ["4", "5", "6", "0"],
+        "correct_index": 1,
+        "answer": "5",
+        "explanation": "range(5) produces 0, 1, 2, 3, 4 — five values.",
+        "hints": [
+            "range(n) produces n values from 0 to n-1.",
+        ],
+        "misconception_signals": ["ct.off_by_one_loop"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retention",
+    },
+    {
+        "id": "ct.retention.boolean_logic.01",
+        "domain": "computational_thinking",
+        "skill_id": "computational_thinking.boolean_logic",
+        "objective_id": "computational_thinking.boolean_logic.obj.evaluate",
+        "type": "mcq",
+        "format": "boolean_evaluation",
+        "difficulty": "easy",
+        "question": "What is True OR False?",
+        "options": ["True", "False"],
+        "correct_index": 0,
+        "answer": "True",
+        "explanation": "OR requires at least one True. True OR False = True.",
+        "hints": [
+            "OR is true if either side is true.",
+        ],
+        "misconception_signals": ["ct.and_or_incorrect"],
+        "trust_status": "unverified",
+        "source_bank": "ct_questions",
+        "purpose": "retention",
     },
 ]
 
 CT_QUESTION_BY_ID: Dict[str, Dict[str, Any]] = {q["id"]: q for q in CT_QUESTIONS}
 
 
-def get_ct_questions(skill_id: Optional[str] = None, limit: Optional[int] = None) -> List[Dict[str, Any]]:
-    """Get CT questions, optionally filtered by skill."""
+def get_ct_questions(skill_id: Optional[str] = None, limit: Optional[int] = None, purpose: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Get CT questions, optionally filtered by skill and/or purpose.
+
+    Questions without a purpose field are treated as diagnostic.
+    """
     result = CT_QUESTIONS
     if skill_id:
         result = [q for q in result if q.get("skill_id") == skill_id]
+    if purpose:
+        result = [
+            q for q in result
+            if q.get("purpose", "diagnostic") == purpose
+        ]
     if limit:
         result = result[:limit]
     return result
@@ -979,9 +1334,30 @@ def get_ct_question(question_id: str) -> Optional[Dict[str, Any]]:
     return CT_QUESTION_BY_ID.get(question_id)
 
 
-def get_ct_questions_by_objective(objective_id: str) -> List[Dict[str, Any]]:
+def get_ct_questions_by_objective(objective_id: str, purpose: Optional[str] = None) -> List[Dict[str, Any]]:
     """Get CT questions mapped to a learning objective."""
-    return [q for q in CT_QUESTIONS if q.get("objective_id") == objective_id]
+    result = [q for q in CT_QUESTIONS if q.get("objective_id") == objective_id]
+    if purpose:
+        result = [
+            q for q in result
+            if q.get("purpose", "diagnostic") == purpose
+        ]
+    return result
+
+
+def get_ct_retest_questions(skill_id: str) -> List[Dict[str, Any]]:
+    """Get retest questions for a skill (different from diagnostic questions)."""
+    return get_ct_questions(skill_id=skill_id, purpose="retest")
+
+
+def get_ct_transfer_questions(skill_id: str) -> List[Dict[str, Any]]:
+    """Get transfer questions for a skill (unfamiliar contexts)."""
+    return get_ct_questions(skill_id=skill_id, purpose="transfer")
+
+
+def get_ct_retention_questions(skill_id: str) -> List[Dict[str, Any]]:
+    """Get retention questions for a skill (delayed review)."""
+    return get_ct_questions(skill_id=skill_id, purpose="retention")
 
 
 __all__ = [
@@ -990,4 +1366,7 @@ __all__ = [
     "get_ct_questions",
     "get_ct_question",
     "get_ct_questions_by_objective",
+    "get_ct_retest_questions",
+    "get_ct_transfer_questions",
+    "get_ct_retention_questions",
 ]
