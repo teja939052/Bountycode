@@ -214,3 +214,15 @@ async def save_study_preferences(req: StudyPreferencesUpdate, user=Depends(get_c
         response = _preferences_view(account)
         await session.commit()
         return response
+
+
+@router.get("/evidence")
+async def get_study_evidence(user=Depends(get_current_user)):
+    """Return recorded learner evidence without substituting readiness estimates."""
+    from datetime import datetime, timezone
+    from app.services.skill_assessment import get_user_skills
+    uid = str(user["id"])
+    skills = await get_user_skills(uid)
+    return {"skills": skills, "reviews_due": None,
+            "completed_missions": None, "independent_attempts": None,
+            "as_of": datetime.now(timezone.utc).isoformat()}
