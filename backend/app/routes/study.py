@@ -64,7 +64,7 @@ async def create_study_session(
 
 
 @router.get("/today")
-async def get_study_today(user=Depends(get_current_user)):
+async def get_study_today(user=Depends(get_current_user), budget_minutes: Optional[int] = None):
     """Get today's personalized study plan.
 
     Returns tasks from the daily planner (new learning, practice, DSA,
@@ -74,7 +74,9 @@ async def get_study_today(user=Depends(get_current_user)):
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
-    plan = await get_daily_plan(str(uid))
+    if budget_minutes is not None and not 0 <= budget_minutes <= 720:
+        raise HTTPException(status_code=422, detail="Study budget must be between 0 and 720 minutes")
+    plan = await get_daily_plan(str(uid), study_budget_minutes=budget_minutes)
     return {
         "success": True,
         "data": plan,
