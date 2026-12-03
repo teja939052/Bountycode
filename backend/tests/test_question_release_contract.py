@@ -1,0 +1,106 @@
+"""Release contract tests. Pure validation plus async store contract tests."""
+from copy import deepcopy
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+import pytest
+
+from app.services.question_release import digest, normalize_question, public_question, resolve_release
+
+
+def raw_question():
+    return {"id": "test-mcq-1", "type": "aptitude", "topic": "percentages",
+            "difficulty": "easy", "question": "What is 20% of 50?",
+            "options": [{"text": "10", "is_correct": True, "repair_hint": "private"},
+                        {"text": "20", "is_correct": False}],
+            "correct_index": 0, "correct_answer": "10", "explanation": "private explanation",
+            "solution": {"code": "private solution"}, "hints": ["private hint"],
+            "hidden_test_cases": [{"expected": 10}], "companies": ["TCS"]}
+
+
+def metadata(q):
+    return {"question_id": q["id"], "trust_status": "TRUSTED", "serving_status": "PUBLISHED",
+            "is_active": True, "content_hash": digest(q), "content_version": "v1",
+            "canonical_skill_id": "aptitude.percentage_fundamentals", "estimated_minutes": 5}
+
+
+def test_release_and_recursive_option_projection():
+    raw = raw_question()
+    q = resolve_release(raw, metadata(raw))
+    assert q is not None and q["correct_index"] == 0
+    dto = public_question(q)
+    assert dto["options"] == ["10", "20"]
+    assert dto["companies"] == ["tcs"]
+    assert dto["version"] == "v1"
+    assert dto["hint_count"] == 1
+    for key in ("correct_index", "correct_answer", "explanation", "solution", "hints", "hidden_test_cases"):
+        assert key not in dto
+    assert "private" not in str(dto)
+    assert raw["options"][0]["is_correct"] is True
+
+
+@pytest.mark.parametrize("status", ["verified", "HUMAN_REVIEWED", "AUTOMATED_CHECKED", "UNVERIFIED", "trusted"])
+def test_legacy_or_nonfinal_trust_never_serves(status):
+    q = raw_question()
+    assert resolve_release(q, {**metadata(q), "trust_status": status}) is None
+
+
+@pytest.mark.parametrize("status", ["UNPUBLISHED", "REVOKED", "QUARANTINED", "DEPRECATED"])
+def test_publication_must_be_current(status):
+    q = raw_question()
+    assert resolve_release(q, {**metadata(q), "serving_status": status}) is None
+
+
+def test_hash_covers_grading_and_hints():
+    q = raw_question()
+    m = metadata(q)
+    for key, value in [("correct_index", 1), ("hints", ["changed"]), ("question", "changed")]:
+        assert resolve_release({**q, key: value}, m) is None
+
+
+def test_wrong_id_and_inactive_release_rejected():
+    q = raw_question()
+    assert resolve_release(q, {**metadata(q), "question_id": "different"}) is None
+    assert resolve_release(q, {**metadata(q), "is_active": False}) is None
+
+
+@pytest.mark.parametrize("patch", [
+    {"correct_index": 1}, {"correct_index": True}, {"correct_answer": "unknown"},
+    {"options": ["10", "10"]}, {"options": []},
+])
+def test_ambiguous_or_missing_answer_key_rejected(patch):
+    with pytest.raises(ValueError):
+        normalize_question({**raw_question(), **patch})
+
+
+def test_explicit_source_quarantine_overrides_metadata():
+    q = {**raw_question(), "serving_status": "QUARANTINED"}
+    assert resolve_release(q, metadata(q)) is None
+
+
+def test_no_implicit_coding_grader():
+    q = {"id": "code-1", "type": "coding", "topic": "arrays", "difficulty": "easy",
+         "question": "Return the maximum.", "testcases": [{"expected": 1}]}
+    with pytest.raises(ValueError):
+        normalize_question(q)
+
+
+@pytest.mark.asyncio
+async def test_live_metadata_read_and_revocation(monkeypatch):
+    from app.services import question_store as store
+    q = raw_question()
+    row = SimpleNamespace(**metadata(q), content_bank="test", quality_score=90)
+    monkeypatch.setattr(store, "get_source_question", lambda *args: deepcopy(q))
+    monkeypatch.setattr(store, "is_canonical", lambda _: True)
+    response = SimpleNamespace(scalar_one_or_none=lambda: row)
+    session = SimpleNamespace(execute=AsyncMock(return_value=response))
+    assert (await store.get_student_question(q["id"], session=session))["id"] == q["id"]
+    assert await store.get_student_question(q["id"], session=session, version="wrong") is None
+    row.serving_status = "REVOKED"
+    assert await store.get_student_question(q["id"], session=session) is None
+    assert session.execute.await_count == 3
+
+
+def test_intake_and_traversal_are_not_release_banks():
+    from app.services import question_store as store
+    assert store.get_source_question("app/data/intake/aptitude_generated_v2.json", "x") is None
+    assert store.get_source_question("../../etc/passwd", "x") is None
