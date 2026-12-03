@@ -308,10 +308,15 @@ async def get_diagnostic_session(session_id: str, user_id: str) -> Dict[str, Any
         diag = await _get_diagnostic_session(session, session_id, user_id)
         questions = [CT_QUESTION_BY_ID.get(qid, {}) for qid in diag.questions]
 
+        # Resolve skill name for API response
+        skill_repo = SkillRepository(session)
+        skill = await skill_repo.get_by_id(diag.skill_id)
+        skill_name = skill.name if skill else str(diag.skill_id)
+
         return {
             "session_id": str(diag.id),
             "assessment_session_id": str(diag.assessment_session_id),
-            "skill_id": None,  # resolved via skill lookup if needed
+            "skill_id": skill_name,
             "objective_id": diag.objective_id,
             "status": diag.status,
             "current_question_index": diag.current_question_index,
@@ -603,29 +608,6 @@ async def _complete_diagnostic_session_tx(
             min_distinct_questions=1,
             mastery_threshold=0.80,
         )
-
-        # Update learner skill state
-        state_repo = LearnerSkillStateRepository(session)
-        existing = await state_repo.get_by_user_and_skill(
-            UUID(user_id), skill_uuid
-        )
-        score_0_10 = accuracy * 10.0
-        if existing:
-            await state_repo.create_or_update(
-                user_id=UUID(user_id),
-                skill_id=skill_uuid,
-                score=int(score_0_10),
-                mastery_level=f"level_{_accuracy_to_level(accuracy)}",
-                total_attempts=existing.total_attempts + total,
-            )
-        else:
-            await state_repo.create_or_update(
-                user_id=UUID(user_id),
-                skill_id=skill_uuid,
-                score=int(score_0_10),
-                mastery_level=f"level_{_accuracy_to_level(accuracy)}",
-                total_attempts=total,
-            )
 
     # Determine next action via prerequisite graph
     prereq_plan = build_prerequisite_plan(diag.skill_id)
@@ -980,6 +962,11 @@ def _select_initial_questions(
     reserved for repair and review flows.
     """
     questions = get_ct_questions(skill_id=skill_id, purpose="diagnostic")
+    # P0-1: Only serve TRUSTED + PUBLISHED content to students
+    questions = [
+        q for q in questions
+        if q.get("trust_status") == "trusted"
+    ]
     if not questions:
         return []
 

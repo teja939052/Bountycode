@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Play, CheckCircle, Clock, Brain, Target, BookOpen, Shield, BarChart3, RefreshCw, Bot, Sparkles } from "lucide-react";
+import { ArrowLeft, Play, CheckCircle, Clock, Brain, Target, BookOpen, Shield, BarChart3, RefreshCw, Bot, Sparkles, AlertCircle } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
@@ -47,10 +47,14 @@ export default function CTDiagnosticPage() {
   const [captainMsg, setCaptainMsg] = useState<string | null>(null);
   const [showCaptain, setShowCaptain] = useState(false);
 
+  // Refs for text inputs/textareas that need to capture values on submit
+  const textInputRef = useRef<HTMLTextAreaElement>(null);
+  const textInputRef2 = useRef<HTMLInputElement>(null);
+
   // Initialize: create diagnostic session
   useEffect(() => {
     let cancelled = false;
-    const init = async () => {
+    const loadToday = async () => {
       try {
         setState((s) => ({ ...s, loading: true }));
         const result = await api.ctDiagnostic.createSession({
@@ -73,7 +77,9 @@ export default function CTDiagnosticPage() {
         setState((s) => ({ ...s, error: err.message || "Failed to start diagnostic", loading: false }));
       }
     };
-    init();
+
+    loadToday();
+
     return () => { cancelled = true; };
   }, [state.skillId]);
 
@@ -98,7 +104,7 @@ export default function CTDiagnosticPage() {
           time_spent_seconds: Math.round(timeSpent / 1000),
           hints_used: 0,
         });
-        if (cancelledRef.current) return;
+        if (!state.sessionId) return;
 
         const data = result?.data ?? result ?? {};
         const isCorrect = data.correct ?? false;
@@ -114,13 +120,11 @@ export default function CTDiagnosticPage() {
           loading: false,
         }));
 
-        // Show Captain Byte hint if incorrect
         if (!isCorrect && q.format !== "short_answer") {
           setCaptainMsg("Captain Byte: Not quite. Trace through step by step and try again.");
           setShowCaptain(true);
         }
 
-        // Auto-complete if all answered
         if (data.session_status === "completed") {
           await completeSession();
         }
@@ -195,7 +199,6 @@ export default function CTDiagnosticPage() {
             </Button>
           </div>
 
-          {/* Results summary */}
           <Card tone="bounty" interactive={false} className="mb-6 text-center py-10">
             <div className="text-5xl mb-4">
               {accuracy >= 80 ? "🎯" : accuracy >= 50 ? "📚" : "🌱"}
@@ -223,7 +226,6 @@ export default function CTDiagnosticPage() {
             </div>
           </Card>
 
-          {/* Misconceptions */}
           {r.misconceptions && r.misconceptions.length > 0 && (
             <div className="mb-6">
               <h3 className="font-bold text-text-primary text-lg mb-4">
@@ -260,7 +262,6 @@ export default function CTDiagnosticPage() {
             </div>
           )}
 
-          {/* Next action */}
           {r.next_action && (
             <Card interactive={false} tone="default" className="mb-6 p-6">
               <div className="flex items-start gap-3">
@@ -283,7 +284,6 @@ export default function CTDiagnosticPage() {
             </Card>
           )}
 
-          {/* Retake option */}
           <div className="mt-6 flex justify-center">
             <Button variant="outline" onClick={() => navigate("/ct-diagnostic")}>
               <RefreshCw size={14} className="mr-2" /> Retake Diagnostic
@@ -361,11 +361,12 @@ export default function CTDiagnosticPage() {
               {currentQuestion?.format === "short_answer" && (
                 <div className="space-y-3">
                   <textarea
+                    ref={textInputRef}
                     className="w-full p-3 rounded-lg border border-border bg-surface focus:ring-2 focus:ring-primary text-sm"
                     rows={4}
                     placeholder="Type your answer here…"
                   />
-                  <Button variant="primary" size="sm" onClick={() => handleAnswer("")}>
+                  <Button variant="primary" size="sm" onClick={() => handleAnswer(textInputRef.current?.value || "")}>
                     Submit Answer
                   </Button>
                 </div>
@@ -374,10 +375,11 @@ export default function CTDiagnosticPage() {
                 <div className="space-y-3">
                   <p className="text-xs text-text-muted">Order the steps (comma-separated numbers):</p>
                   <input
+                    ref={textInputRef2}
                     className="w-full p-3 rounded-lg border border-border bg-surface text-sm"
                     placeholder="e.g. 2, 4, 1, 3, 5"
                   />
-                  <Button variant="primary" size="sm" onClick={() => handleAnswer("")}>
+                  <Button variant="primary" size="sm" onClick={() => handleAnswer(textInputRef2.current?.value || "")}>
                     Submit Order
                   </Button>
                 </div>
@@ -385,11 +387,12 @@ export default function CTDiagnosticPage() {
               {currentQuestion?.format === "pseudocode_construction" && (
                 <div className="space-y-3">
                   <textarea
+                    ref={textInputRef}
                     className="w-full p-3 rounded-lg border border-border bg-surface font-mono text-sm"
                     rows={6}
                     placeholder="Write your pseudocode here…"
                   />
-                  <Button variant="primary" size="sm" onClick={() => handleAnswer("")}>
+                  <Button variant="primary" size="sm" onClick={() => handleAnswer(textInputRef.current?.value || "")}>
                     Submit Pseudocode
                   </Button>
                 </div>
@@ -397,11 +400,12 @@ export default function CTDiagnosticPage() {
               {currentQuestion?.format === "bug_identification" && (
                 <div className="space-y-3">
                   <textarea
+                    ref={textInputRef}
                     className="w-full p-3 rounded-lg border border-border bg-surface text-sm"
                     rows={4}
                     placeholder="Describe the bug and the fix…"
                   />
-                  <Button variant="primary" size="sm" onClick={() => handleAnswer("")}>
+                  <Button variant="primary" size="sm" onClick={() => handleAnswer(textInputRef.current?.value || "")}>
                     Submit Analysis
                   </Button>
                 </div>
@@ -409,11 +413,12 @@ export default function CTDiagnosticPage() {
               {currentQuestion?.format === "test_case_design" || currentQuestion?.format === "boundary_case_analysis" && (
                 <div className="space-y-3">
                   <textarea
+                    ref={textInputRef}
                     className="w-full p-3 rounded-lg border border-border bg-surface text-sm"
                     rows={4}
                     placeholder="List your test cases…"
                   />
-                  <Button variant="primary" size="sm" onClick={() => handleAnswer("")}>
+                  <Button variant="primary" size="sm" onClick={() => handleAnswer(textInputRef.current?.value || "")}>
                     Submit Test Cases
                   </Button>
                 </div>
@@ -421,11 +426,12 @@ export default function CTDiagnosticPage() {
               {currentQuestion?.format === "algorithm_comparison" || currentQuestion?.format === "unfamiliar_problem_solving" && (
                 <div className="space-y-3">
                   <textarea
+                    ref={textInputRef}
                     className="w-full p-3 rounded-lg border border-border bg-surface text-sm"
                     rows={6}
                     placeholder="Describe your approach…"
                   />
-                  <Button variant="primary" size="sm" onClick={() => handleAnswer("")}>
+                  <Button variant="primary" size="sm" onClick={() => handleAnswer(textInputRef.current?.value || "")}>
                     Submit Solution
                   </Button>
                 </div>
@@ -435,10 +441,11 @@ export default function CTDiagnosticPage() {
                 <div className="space-y-3">
                   <p className="text-xs text-text-muted">Enter your answer:</p>
                   <input
+                    ref={textInputRef2}
                     className="w-full p-3 rounded-lg border border-border bg-surface text-sm"
                     placeholder="Type your answer…"
                   />
-                  <Button variant="primary" size="sm" onClick={() => handleAnswer("")}>
+                  <Button variant="primary" size="sm" onClick={() => handleAnswer(textInputRef2.current?.value || "")}>
                     Submit Answer
                   </Button>
                 </div>
@@ -446,7 +453,6 @@ export default function CTDiagnosticPage() {
             </div>
           </Card>
 
-          {/* Captain Byte hint */}
           {showCaptain && captainMsg && (
             <Card interactive={false} tone="default" className="mb-6 p-4 border border-brand-primary/20 bg-brand-bg/50">
               <div className="flex items-start gap-3">
