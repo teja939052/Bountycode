@@ -18,6 +18,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from uuid import UUID
 
 from pydantic import BaseModel, Field
+from sqlalchemy import select
+from app.models.learning import LearningSession
 
 from app.content.curriculum_manifest import (
     CURRICULUM_MANIFEST,
@@ -378,7 +380,8 @@ class LessonRuntime:
         """
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
-            db_session = await repo.get_by_id(UUID(session_id))
+            locked = await session.execute(select(LearningSession).where(LearningSession.id == UUID(session_id)).with_for_update())
+            db_session = locked.scalar_one_or_none()
             if db_session is None:
                 return None, "session_not_found"
 
@@ -386,6 +389,16 @@ class LessonRuntime:
             if str(db_session.user_id) != student_id:
                 return None, "session_ownership_mismatch"
 
+            submission_id = action_payload.get("submission_id")
+            replay_payload = {**action_payload, "_action": action}
+            if submission_id:
+                for previous in db_session.submissions or []:
+                    if previous.get("submission_id") == submission_id:
+                        if previous.get("payload") != replay_payload:
+                            return None, "submission_id_conflict"
+                        result = InteractionResult.model_validate(previous["result"])
+                        result.private_data = {}
+                        return result, None
             if db_session.completed:
                 return None, "lesson_completed"
 
@@ -402,29 +415,19 @@ class LessonRuntime:
                 return None, "lesson_not_found"
 
             # Normalize lesson access (object or dict)
-            lesson_id_val = getattr(lesson, "id", lesson.get("id", db_session.lesson_id))
+            lesson_id_val = lesson.get("id", db_session.lesson_id) if isinstance(lesson, dict) else getattr(lesson, "id", db_session.lesson_id)
             if not is_servable(lesson_id_val):
                 return None, "lesson_quarantined"
-            steps = getattr(lesson, "steps", lesson.get("steps", []))
+            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
             if db_session.current_step_index >= len(steps):
                 return None, "no_more_steps"
 
             step = steps[db_session.current_step_index]
             step_id = f"{db_session.lesson_id}_step_{db_session.current_step_index}"
-            attempt_number = len(
-                [s for s in db_session.submissions if s.get("step_id") == step_id]
-            ) + 1
-
-            if attempt_number > db_session.max_retries_per_step:
-                return None, "max_retries_exceeded"
-
-            # Idempotency check — reject duplicate submission IDs
-            submission_id = action_payload.get("submission_id")
-            if submission_id:
-                for existing in db_session.submissions:
-                    if existing.get("submission_id") == submission_id:
-                        # Return previous result without re-recording
-                        return existing.get("result"), None
+            attempt_number = 1 + sum(
+                1 for item in db_session.submissions or []
+                if item.get("step_id") == step_id and item.get("result", {}).get("correct") is not None
+            )
 
             # Evaluate using simulation engine if attached, else default evaluator
             engine_id = getattr(step, "simulation_engine_id", step.get("simulation_engine_id") if isinstance(step, dict) else None)
@@ -434,6 +437,12 @@ class LessonRuntime:
                 )
             else:
                 result = self._evaluate_default_step(step, action, action_payload)
+
+            if result.correct is not None:
+                if not submission_id:
+                    return None, "submission_id_required"
+                if attempt_number > db_session.max_retries_per_step:
+                    return None, "max_retries_exceeded"
 
             # Deliver misconception-specific feedback when authored and result is incorrect
             if not result.correct and result.misconception_id:
@@ -453,7 +462,7 @@ class LessonRuntime:
                 student_id=student_id,
                 lesson_id=db_session.lesson_id,
                 attempt_number=attempt_number,
-                payload=action_payload,
+                payload=replay_payload,
                 result=result,
             )
 
@@ -487,6 +496,11 @@ class LessonRuntime:
                             skill_id_uuid = UUID(skill_id_val)
                         except (ValueError, AttributeError):
                             skill_id_uuid = None
+                    if skill_id_uuid is None and skill_id_val:
+                        skill = await SkillRepository(session).get_by_name(str(skill_id_val))
+                        skill_id_uuid = skill.id if skill else None
+                    if skill_id_uuid is None or result.max_score <= 0:
+                        raise ValueError("Scored activity lacks a canonical skill or score scale")
                     await self._persist_scored_evidence(
                         session=session,
                         user_id=db_session.user_id,
@@ -494,7 +508,7 @@ class LessonRuntime:
                         question_id=step_id,
                         submission_id=submission.submission_id,
                         action_payload=action_payload,
-                        content_version="1.0",
+                        content_version=db_session.content_version,
                         grading_version="1.0",
                         language=(
                             step.get("language", "python")
@@ -504,10 +518,12 @@ class LessonRuntime:
                         passed=bool(result.correct),
                         hints_used=db_session.hints_used.get(step_id, 0),
                         attempt_number=attempt_number,
-                        score=result.score,
+                        score=10.0 * result.score / result.max_score,
+                        assessment_session_id=db_session.id,
                     )
-                except Exception:  # pragma: no cover - PostgreSQL may be unavailable
-                    pass  # In-memory submission is still recorded
+                except Exception:
+                    await session.rollback()
+                    raise
 
             # Update session state
             db_session.submissions = submissions
@@ -515,7 +531,7 @@ class LessonRuntime:
             db_session.hints_used = db_session.hints_used or {}
             db_session.simulation_states = db_session.simulation_states or {}
 
-            await repo.update(str(db_session.id), {
+            await repo.update(db_session.id, {
                 "submissions": submissions,
                 "step_results": db_session.step_results,
                 "hints_used": db_session.hints_used,
@@ -534,12 +550,14 @@ class LessonRuntime:
                 db_session.completed = True
                 new_state = LessonState.COMPLETED
 
-            await repo.update(str(db_session.id), {
+            await repo.update(db_session.id, {
                 "current_step_index": db_session.current_step_index,
                 "state": new_state.value,
                 "completed": db_session.completed,
                 "updated_at": datetime.now(timezone.utc),
             })
+
+            await session.commit()
 
             # Strip private_data before returning to client — never leak server-side data
             result.private_data = {}
@@ -563,6 +581,7 @@ class LessonRuntime:
         hints_used: int,
         attempt_number: int,
         score: float,
+        assessment_session_id: UUID,
     ) -> None:
         """Persist scored activity evidence through PostgresLearningService."""
         from app.services.postgres_learning import PostgresLearningService
@@ -589,7 +608,7 @@ class LessonRuntime:
             },
             award_reward=True,
             encounter_id=None,
-            assessment_session_id=None,
+            assessment_session_id=assessment_session_id,
         )
 
     async def get_simulation_public_view(
@@ -744,11 +763,12 @@ class LessonRuntime:
 
         # Initialize simulation state if this is the first interaction with this step.
         # Seed is generated server-side; client-supplied seeds are ignored.
-        simulation_states = db_session.simulation_states or {}
+        simulation_states = dict(db_session.simulation_states or {})
         if step_id not in simulation_states:
-            parameters = getattr(step, "simulation_parameters", {}) or {}
+            parameters = (step.get("simulation_parameters", {}) if isinstance(step, dict) else getattr(step, "simulation_parameters", {})) or {}
             seed = uuid.uuid4().int & 0xFFFFFFFF
             simulation_states[step_id] = engine.initialize(parameters, seed)
+            db_session.simulation_states = simulation_states
 
         state = simulation_states[step_id]
 
@@ -787,6 +807,7 @@ class LessonRuntime:
 
             new_state = engine.transition(state, action, action_payload)
             simulation_states[step_id] = new_state
+            db_session.simulation_states = simulation_states
 
             # Return public view — no private data leaks to client
             public_view = engine.public_view(new_state)
