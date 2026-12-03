@@ -5,6 +5,9 @@ Only authenticated users can read or update their own profile.
 """
 from datetime import date, datetime, timezone
 from typing import List, Optional
+from uuid import UUID
+from sqlalchemy.dialects.postgresql import insert
+from app.models.academy import AcademyLearnerProfile
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, field_validator
@@ -126,31 +129,28 @@ ALLOWED_ASSESSMENT_TRACKS = {
 ALLOWED_DEVICES = {"laptop", "desktop", "mobile_only"}
 
 
-def _serialize(doc: Optional[dict]) -> dict:
-    if not doc:
-        return {"profile": None, "onboarding_complete": False}
-    result = {key: value for key, value in doc.items() if key not in {"_id", "user_id"}}
-    return {"profile": result, "onboarding_complete": bool(doc.get("onboarding_complete"))}
+def _serialize(row: AcademyLearnerProfile) -> dict:
+    values = {key: getattr(row, key) for key in LearnerProfileInput.model_fields}
+    return {"profile": {**values, "updated_at": row.updated_at},
+            "onboarding_complete": row.onboarding_complete}
 
 
 @router.get("")
 async def get_learner_profile(user=Depends(get_current_user)):
     async with get_session() as session:
-        profile = await _get_profile_repo(session).get_by_user(user["id"])
-    if not profile:
-        raise HTTPException(status_code=404, detail="Profile not found. Complete onboarding first.")
-    return {"success": True, "data": _serialize(vars(profile))}
+        profile = await _get_profile_repo(session).get_by_user(UUID(str(user["id"])))
+        if not profile:
+            return {"success": True, "data": {"profile": None, "onboarding_complete": False}}
+        return {"success": True, "data": _serialize(profile)}
 
 
 @router.put("")
 async def save_learner_profile(payload: LearnerProfileInput, user=Depends(get_current_user)):
-    now = datetime.now(timezone.utc).isoformat()
-    profile = payload.model_dump(mode="json")
-    profile.update({
-        "user_id": user["id"],
-        "onboarding_complete": True,
-        "updated_at": now,
-    })
+    uid = UUID(str(user["id"]))
+    now = datetime.now(timezone.utc)
+    values = {**payload.model_dump(mode="python"), "onboarding_complete": True, "updated_at": now}
     async with get_session() as session:
-        await _get_profile_repo(session).update(user["id"], profile)
-    return {"success": True, "data": _serialize(profile.model_dump(mode="json"))}
+        statement = insert(AcademyLearnerProfile).values(user_id=uid, **values)
+        statement = statement.on_conflict_do_update(index_elements=["user_id"], set_=values)
+        result = await session.execute(statement.returning(AcademyLearnerProfile))
+        return {"success": True, "data": _serialize(result.scalar_one())}
