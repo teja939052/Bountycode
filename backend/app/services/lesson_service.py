@@ -69,10 +69,12 @@ def _grade_step_answer(step: dict, answer: Optional[str]) -> Tuple[bool, str]:
             return True, step.get("explanation", "Correct.")
         return False, f"Not quite. Expected: {expected}"
 
-    # code_lab / sql_lab / ct_interactive / explain — no deterministic server key.
-    # These record educational EXPOSURE only, not demonstrated correctness.
-    # Return correct=False so they are not treated as independent mastery evidence.
-    if step_type in ("code_lab", "sql_lab", "ct_interactive", "explain"):
+    # code_lab / sql_lab / ct_interactive / explain — code executed by
+    # canonical compiler service; correctness returned as None (pending
+    # server-authoritative evaluation), not False (failed mastery).
+    if step_type in ("code_lab", "sql_lab"):
+        return None, "Code submitted for server evaluation."
+    if step_type in ("ct_interactive", "explain"):
         return False, "Interaction recorded as exposure."
 
     # Default: unknown step type — fail closed, do not award correctness.
@@ -137,7 +139,7 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
         if progress:
             progress.score = int(score)
             if score >= 70 and progress.completed_at is None:
-                progress.completed_at = desc  # placeholder; set below
+                progress.completed_at = func.now()
         else:
             progress = UserLearningProgress(
                 user_id=user_id,
