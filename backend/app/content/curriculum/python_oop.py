@@ -195,7 +195,7 @@ acc = BankAccount(100)
 acc.deposit(50)
 acc.withdraw(30)
 print(acc.get_balance())  # 120''',
-    answer_key={"py_oop_q1": 0, "py_oop_q2": 1, "py_oop_assess_1": 0, "py_oop_assess_2": 0},
+    answer_key={"py_oop_q1": 0, "py_oop_q2": 1, "py_oop_assess_1": 1, "py_oop_assess_2": 0},
     companies=["google", "microsoft", "meta", "netflix", "tcs", "infosys"],
     topic="classes_objects",
 )
@@ -303,7 +303,7 @@ class Rectangle(Shape):
 shapes = [Circle(5), Rectangle(4, 6)]
 for s in shapes:
     print(f"Area: {s.area():.2f}")''',
-    answer_key={"py_oop_q1": 0, "py_oop_q2": 1, "py_oop_assess_1": 0, "py_oop_assess_2": 0},
+    answer_key={"py_oop_q1": 0, "py_oop_q2": 1, "py_oop_assess_1": 1, "py_oop_assess_2": 0},
     companies=["google", "microsoft", "meta", "netflix", "tcs", "infosys"],
     topic="classes_objects",
 )

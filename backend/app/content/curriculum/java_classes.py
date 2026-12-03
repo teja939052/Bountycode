@@ -168,7 +168,7 @@ java_classes_objects_02 = _lesson(
     transfer_title="Student Class",
     transfer_problem="Write a Java class Student with private fields name(String), age(int), public constructor, setName(), setAge(), getName(), getAge(). Test in main().",
     transfer_code='class Student {\n    private String name;\n    private int age;\n    \n    public Student(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n    \n    public void setName(String name) {\n        this.name = name;\n    }\n    \n    public void setAge(int age) {\n        this.age = age;\n    }\n    \n    public String getName() {\n        return name;\n    }\n    \n    public int getAge() {\n        return age;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s = new Student("Alice", 20);\n        System.out.println(s.getName() + ", " + s.getAge());\n    }\n}',
-    answer_key={"java_class_q1": 1, "java_class_q2": 1, "java_class_assess_1": 0, "java_class_assess_2": 0},
+    answer_key={"java_class_q1": 1, "java_class_q2": 1, "java_class_assess_1": 1, "java_class_assess_2": 0},
     companies=["tcs", "infosys", "wipro", "cognizant", "capgemini", "accenture", "microsoft", "oracle"],
     topic="classes_objects",
 )

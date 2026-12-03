@@ -62,8 +62,13 @@ def _service(slug: str) -> LessonService:
 
 @router.get("/{slug}", response_model=None)
 async def get_lesson(slug: str, user=Depends(get_current_user)):
-    lesson = _service(slug).get_lesson()
-    return await sanitize_lesson(lesson)
+    try:
+        lesson = _service(slug).get_lesson()
+        return await sanitize_lesson(lesson)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise
 
 
 @router.get("/{slug}/step/{step_key:path}")

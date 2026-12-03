@@ -19,7 +19,7 @@ from app.content.curriculum.cpp_classes import CPP_CLASSES_LESSONS
 from app.content.curriculum.cpp_inheritance import CPP_INHERITANCE_LESSONS
 from app.content.curriculum.cpp_templates import CPP_TEMPLATES_LESSONS
 from app.content.curriculum.python_fundamentals import PYTHON_FUNDAMENTALS_LESSONS
-from app.content.curriculum.python_fundamentals import PYTHON_FUNDAMENTALS_LESSONS
+from app.content.curriculum.python_oop import PYTHON_OOP_LESSONS
 from app.content.curriculum.python_collections import PYTHON_COLLECTIONS_LESSONS
 from app.content.curriculum.python_fundamentals import PYTHON_FUNDAMENTALS_LESSONS
 from app.content.curriculum.quant_percentages import PERCENTAGES_LESSON
