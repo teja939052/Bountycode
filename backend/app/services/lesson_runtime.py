@@ -216,7 +216,7 @@ class LessonRuntime:
         version: str = "1.0.0",
     ) -> dict:
         """Start a new lesson session. Idempotent — returns existing if in progress."""
-        async with get_session_factory() as session:
+        async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
 
             # Check for existing incomplete session
@@ -277,7 +277,7 @@ class LessonRuntime:
             }
 
     async def get_session(self, session_id: str) -> Optional[dict]:
-        async with get_session_factory() as session:
+        async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
             db_session = await repo.get_by_id(UUID(session_id))
             if db_session is None:
@@ -303,7 +303,7 @@ class LessonRuntime:
         session_id: str,
     ) -> Tuple[Optional[dict], Optional[Any], Optional[str]]:
         """Return (session_dict, step, error)."""
-        async with get_session_factory() as session:
+        async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
             db_session = await repo.get_by_id(UUID(session_id))
             if db_session is None:
@@ -371,7 +371,7 @@ class LessonRuntime:
 
         All state is persisted to PostgreSQL. Enforces session ownership.
         """
-        async with get_session_factory() as session:
+        async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
             db_session = await repo.get_by_id(UUID(session_id))
             if db_session is None:
@@ -572,7 +572,7 @@ class LessonRuntime:
         Used by the frontend to render the current visualization state.
         Never returns private data. Enforces session ownership.
         """
-        async with get_session_factory() as session:
+        async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
             db_session = await repo.get_by_id(UUID(session_id))
             if db_session is None:
@@ -645,7 +645,7 @@ class LessonRuntime:
         step_id: str,
     ) -> Tuple[Optional[str], Optional[str]]:
         """Get progressive hint for a step. Returns (hint, error)."""
-        async with get_session_factory() as session:
+        async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
             db_session = await repo.get_by_id(UUID(session_id))
             if db_session is None:

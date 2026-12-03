@@ -137,16 +137,15 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
         )
         progress = result.scalar_one_or_none()
         if progress:
-            progress.score = int(score)
+            progress.xp_earned = int(score)
             if score >= 70 and progress.completed_at is None:
                 progress.completed_at = func.now()
         else:
             progress = UserLearningProgress(
                 user_id=user_id,
                 module_id=lesson_id,
-                score=int(score),
+                xp_earned=int(score),
                 current_step=1,
-                xp_earned=0,
                 completed_steps=[],
                 completed_at=None,
             )
@@ -159,7 +158,7 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
             "user_id": str(progress.user_id),
             "lesson_id": str(progress.module_id),
             "completed": bool(progress.completed_at is not None),
-            "score": progress.score,
+            "score": progress.xp_earned,
             "current_step": progress.current_step,
             "xp_earned": progress.xp_earned,
             "completed_steps": progress.completed_steps or [],
@@ -222,7 +221,6 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
                 module_id=lesson_id,
                 completed_steps=exposure_steps,
                 current_step=len(exposure_steps),
-                score=0,
                 xp_earned=0,
                 badge_unlocked=None,
                 completed_at=None,
@@ -261,7 +259,7 @@ async def get_progress(user_id: str) -> dict:
         result = await session.execute(
             select(UserLearningProgress)
             .where(UserLearningProgress.user_id == user_id)
-            .order_by(desc(UserLearningProgress.created_at))
+            .order_by(desc(UserLearningProgress.started_at))
             .limit(50)
         )
         rows = result.scalars().all()
@@ -269,7 +267,7 @@ async def get_progress(user_id: str) -> dict:
             {
                 "lesson_id": str(row.module_id),
                 "completed": bool(row.completed_at is not None),
-                "score": row.score,
+                "score": row.xp_earned,
                 "current_step": row.current_step,
             }
             for row in rows
