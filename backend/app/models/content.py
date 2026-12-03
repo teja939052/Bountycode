@@ -80,6 +80,13 @@ class QuestionMetadata(Base):
     companies: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default=text("'[]'::jsonb"), nullable=False)
     provenance: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)  # "human-verified" or "pattern-relevant"
     trust_status: Mapped[str] = mapped_column(String(50), default="unverified", nullable=False, index=True)  # unverified, automated_checked, human_reviewed, verified
+    # Explicit release metadata; legacy trust labels are not publication.
+    serving_status: Mapped[str] = mapped_column(String(32), default="UNPUBLISHED", server_default="UNPUBLISHED", nullable=False, index=True)
+    content_bank: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    content_version: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    content_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    canonical_skill_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    estimated_minutes: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     quality_score: Mapped[Optional[float]] = mapped_column(Integer, nullable=True)  # 0-100 learning object score
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
