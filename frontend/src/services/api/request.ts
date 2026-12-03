@@ -233,8 +233,9 @@ export async function requestWithRetry<T = any>(
 ): Promise<T> {
   const key = cacheKey(endpoint, options);
   const now = Date.now();
+  const useCache = (!options.method || options.method === "GET") && options.cache !== "no-store";
 
-  if (options.method !== "POST" && memoryCache.has(key)) {
+  if (useCache && memoryCache.has(key)) {
     const cached = memoryCache.get(key)!;
     if (now - cached.timestamp < MEMORY_CACHE_TTL) {
       return cached.data as T;
@@ -245,7 +246,7 @@ export async function requestWithRetry<T = any>(
   // Single-flight: if the same idempotent request is already in flight,
   // share the promise instead of firing a duplicate network call. This
   // stops N components from each hammering the same GET on page load.
-  if (options.method !== "POST" && inFlight.has(key)) {
+  if (useCache && inFlight.has(key)) {
     return inFlight.get(key) as Promise<T>;
   }
 
@@ -298,7 +299,7 @@ export async function requestWithRetry<T = any>(
           "data" in raw
             ? (raw as { success: boolean; data: T }).data
             : raw;
-        if (options.method !== "POST") {
+        if (useCache) {
           memoryCache.set(key, { data, timestamp: now });
         }
         return data;
@@ -330,7 +331,7 @@ export async function requestWithRetry<T = any>(
     throw lastError || new Error("Request failed after retries");
   })();
 
-  if (options.method !== "POST") {
+  if (useCache) {
     inFlight.set(key, run);
     run
       .then(() => inFlight.delete(key))
