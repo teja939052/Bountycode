@@ -28,7 +28,6 @@ from app.repositories.learning import (
     SkillRepository,
     MasterySnapshotRepository,
 )
-from app.services.mission_lifecycle import MissionState, transition as mission_transition
 from app.repositories.gamification import (
     GamificationProfileRepository,
     XPEventLedgerRepository,
@@ -639,60 +638,8 @@ class PostgresLearningService:
                 except Exception as exc:
                     logger.warning("Auto-repair mission failed for %s: %s", user_id, exc)
 
-            # ── Mission lifecycle transitions ──
-            # Completion driven by canonical activity completion, not client click.
-            # Start: first activity for a skill with a planned repair mission → in_progress
-            # Complete: passed activity for a skill with an in-progress repair mission → completed
-            if skill_uuid:
-                try:
-                    open_mission = await self.repair_repo.get_open_by_user_and_skill(user_id, skill_uuid)
-                    if open_mission:
-                        now = datetime.now(timezone.utc)
-                        mission_state = MissionState(
-                            id=str(open_mission.id),
-                            content_id=str(open_mission.id),
-                            version="v1",
-                            status=open_mission.status or "planned",
-                            revision=getattr(open_mission, "revision", 0),
-                            session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                            started_at=open_mission.started_at,
-                            finished_at=open_mission.finished_at,
-                            evidence_id=str(evidence.id),
-                            actual_seconds=time_spent if time_spent > 0 else None,
-                        )
-                        if passed and mission_state.status == "in_progress":
-                            mission_state = mission_transition(
-                                mission_state,
-                                event="complete",
-                                expected_revision=mission_state.revision,
-                                now=now,
-                                session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                                evidence_id=str(evidence.id),
-                                actual_seconds=time_spent if time_spent > 0 else None,
-                                canonical_completion=True,
-                            )
-                            await self.repair_repo.update(str(open_mission.id), {
-                                "status": mission_state.status,
-                                "revision": mission_state.revision,
-                                "finished_at": mission_state.finished_at,
-                            })
-                        elif not passed and mission_state.status == "planned":
-                            mission_state = mission_transition(
-                                mission_state,
-                                event="start",
-                                expected_revision=mission_state.revision,
-                                now=now,
-                                session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                                eligible=True,
-                            )
-                            await self.repair_repo.update(str(open_mission.id), {
-                                "status": mission_state.status,
-                                "revision": mission_state.revision,
-                                "session_id": str(encounter_id_obj) if encounter_id_obj else None,
-                                "started_at": mission_state.started_at,
-                            })
-                except Exception as exc:
-                    logger.warning("Mission lifecycle transition failed for %s: %s", user_id, exc)
+            # Repair completion belongs to the explicit repair/retest workflow.
+            # A generic pass for the same skill cannot close a repair obligation.
 
             # 8. Gamification / XP — shares this session, never commits independently
             diamonds = 0
