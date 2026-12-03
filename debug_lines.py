@@ -1,5 +1,9 @@
-with open('D:\\Project-Fremen\\backend\\app\\services\\question_store.py', 'r') as f:
-    content = f.read()
-# Print the exact bytes around line 583
-idx = content.find('def _audit_trust_integrity')
-print(repr(content[idx:idx+1200]))
+import sys
+sys.path.insert(0, 'backend')
+
+with open('backend/app/services/lesson_service.py', encoding='utf-8') as f:
+    lines = f.readlines()
+
+for i, line in enumerate(lines):
+    if 'safe_assessment' in line:
+        print(f'Line {i+1}: {repr(line)}')
