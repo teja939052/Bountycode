@@ -578,9 +578,148 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
         "prerequisites": ["java.classes_objects_java"],
     },
 
+    # ═════════════════════════════════════════════════════════════════════════════
+    # DATA STRUCTURES AND ALGORITHMS (DSA) SKILLS
     # ════════════════════════════════════════════════════════════════════════════
+    # Foundations
+    "dsa.complexity": {
+        "title": "Time and Space Complexity",
+        "prerequisites": ["coding.loops", "coding.functions"],
+    },
+    "dsa.big_o": {
+        "title": "Big O Notation",
+        "prerequisites": ["dsa.complexity"],
+    },
+    "dsa.recursion": {
+        "title": "Recursion",
+        "prerequisites": ["coding.functions", "coding.parameters", "coding.return"],
+    },
+    # Arrays and strings
+    "dsa.arrays": {
+        "title": "Arrays",
+        "prerequisites": ["coding.arrays"],
+    },
+    "dsa.strings": {
+        "title": "Strings",
+        "prerequisites": ["coding.strings"],
+    },
+    "dsa.two_pointers": {
+        "title": "Two Pointers",
+        "prerequisites": ["dsa.arrays"],
+    },
+    "dsa.sliding_window": {
+        "title": "Sliding Window",
+        "prerequisites": ["dsa.arrays", "dsa.two_pointers"],
+    },
+    "dsa.prefix_sums": {
+        "title": "Prefix Sums",
+        "prerequisites": ["dsa.arrays"],
+    },
+    # Searching and sorting
+    "dsa.linear_search": {
+        "title": "Linear Search",
+        "prerequisites": ["dsa.arrays"],
+    },
+    "dsa.binary_search": {
+        "title": "Binary Search",
+        "prerequisites": ["dsa.arrays", "dsa.complexity"],
+    },
+    "dsa.sorting_basic": {
+        "title": "Basic Sorting (Bubble, Selection, Insertion)",
+        "prerequisites": ["dsa.arrays", "dsa.complexity"],
+    },
+    "dsa.sorting_efficient": {
+        "title": "Efficient Sorting (Merge, Quick)",
+        "prerequisites": ["dsa.sorting_basic", "dsa.recursion", "dsa.complexity"],
+    },
+    # Linked lists
+    "dsa.linked_list_singly": {
+        "title": "Singly Linked List",
+        "prerequisites": ["coding.variables", "coding.memory_model"],
+    },
+    "dsa.linked_list_doubly": {
+        "title": "Doubly Linked List",
+        "prerequisites": ["dsa.linked_list_singly"],
+    },
+    "dsa.linked_list_circular": {
+        "title": "Circular Linked List",
+        "prerequisites": ["dsa.linked_list_singly"],
+    },
+    # Stacks and queues
+    "dsa.stack": {
+        "title": "Stack",
+        "prerequisites": ["dsa.arrays", "dsa.linked_list_singly"],
+    },
+    "dsa.queue": {
+        "title": "Queue",
+        "prerequisites": ["dsa.arrays", "dsa.linked_list_singly"],
+    },
+    "dsa.deque": {
+        "title": "Deque",
+        "prerequisites": ["dsa.queue", "dsa.stack"],
+    },
+    # Trees
+    "dsa.binary_tree": {
+        "title": "Binary Tree",
+        "prerequisites": ["dsa.linked_list_singly", "coding.recursion"],
+    },
+    "dsa.binary_search_tree": {
+        "title": "Binary Search Tree",
+        "prerequisites": ["dsa.binary_tree", "dsa.binary_search"],
+    },
+    "dsa.binary_heap": {
+        "title": "Binary Heap",
+        "prerequisites": ["dsa.binary_tree", "dsa.complexity"],
+    },
+    "dsa.trie": {
+        "title": "Trie",
+        "prerequisites": ["dsa.binary_tree", "dsa.strings"],
+    },
+    # Graphs
+    "dsa.graph_traversal": {
+        "title": "Graph Traversal (BFS/DFS)",
+        "prerequisites": ["dsa.binary_tree", "dsa.stack", "dsa.queue"],
+    },
+    "dsa.shortest_path": {
+        "title": "Shortest Path Algorithms",
+        "prerequisites": ["dsa.graph_traversal", "dsa.complexity"],
+    },
+    "dsa.topological_sort": {
+        "title": "Topological Sort",
+        "prerequisites": ["dsa.graph_traversal", "dsa.stack"],
+    },
+    "dsa.disjoint_set": {
+        "title": "Disjoint Set Union (Union-Find)",
+        "prerequisites": ["dsa.arrays"],
+    },
+    # Algorithm patterns
+    "dsa.greedy": {
+        "title": "Greedy Algorithms",
+        "prerequisites": ["dsa.sorting_efficient", "dsa.complexity"],
+    },
+    "dsa.dynamic_programming": {
+        "title": "Dynamic Programming",
+        "prerequisites": ["dsa.recursion", "dsa.invariants", "dsa.complexity"],
+    },
+    "dsa.bit_manipulation": {
+        "title": "Bit Manipulation",
+        "prerequisites": ["coding.expressions"],
+    },
+    "dsa.mathematical": {
+        "title": "Mathematical Algorithms",
+        "prerequisites": ["coding.expressions"],
+    },
+    "dsa.mixed_problems": {
+        "title": "Mixed and Unfamiliar Problems",
+        "prerequisites": ["dsa.dynamic_programming", "dsa.greedy", "dsa.graph_traversal"],
+    },
+    # Supporting concepts
+    "dsa.invariants": {
+        "title": "Loop Invariants",
+        "prerequisites": ["computational_thinking.invariants"],
+    },
+    # ═══════════════════════════════════════════════════════════════════════════
     # COMPUTATIONAL THINKING SKILLS
-    # ═══════════════════════════════════════════════════════════════════════
     "computational_thinking.problem_decomposition": {
         "title": "Problem Decomposition",
         "prerequisites": [],
