@@ -2405,6 +2405,288 @@ class CaptainByte:
                 3: "Captain Byte: Directory structure matches package structure.",
                 4: "Captain Byte: default package (no package declaration) is for small projects only.",
             },
+            # ═════════════════════════════════════════════════════════════════════
+            # APTITUDE HINTS
+            # ══════════════════════════════════════════════════════════════════════
+            "aptitude.percentages": {
+                0: "Captain Byte: What does 'percent' mean?",
+                1: "Captain Byte: Percent means 'per hundred'. x% = x/100.",
+                2: "Captain Byte: To find x% of a number: multiply the number by x/100.",
+                3: "Captain Byte: Percentage change = (New - Old) / Original × 100.",
+                4: "Captain Byte: Be careful — percentage increase and percentage decrease are not symmetric.",
+            },
+            "aptitude.profit_loss": {
+                0: "Captain Byte: What is profit and loss?",
+                1: "Captain Byte: Profit = Selling Price - Cost Price. Loss = Cost Price - Selling Price.",
+                2: "Captain Byte: Profit % = (Profit / Cost Price) × 100. Loss % = (Loss / Cost Price) × 100.",
+                3: "Captain Byte: Profit/Loss is always calculated on Cost Price, not Selling Price.",
+                4: "Captain Byte: Discount is calculated on Marked Price, not Selling Price.",
+            },
+            "aptitude.averages": {
+                0: "Captain Byte: What is an average?",
+                1: "Captain Byte: Average = Sum of values / Number of values.",
+                2: "Captain Byte: Weighted average = (w1×x1 + w2×x2 + ...) / (w1 + w2 + ...).",
+                3: "Captain Byte: The average of combined groups is NOT the average of their averages.",
+                4: "Captain Byte: Use total sum / total count for combined averages.",
+            },
+            "aptitude.ratio_proportion": {
+                0: "Captain Byte: What is a ratio?",
+                1: "Captain Byte: A ratio a:b compares two quantities of the same kind.",
+                2: "Captain Byte: To simplify a ratio, divide both terms by their GCD.",
+                3: "Captain Byte: Proportion: a:b = c:d means a/b = c/d, so a×d = b×c.",
+                4: "Captain Byte: In direct proportion, as one increases, the other increases proportionally.",
+            },
+            "aptitude.simple_interest": {
+                0: "Captain Byte: What is simple interest?",
+                1: "Captain Byte: SI = (P × R × T) / 100, where P = Principal, R = Rate, T = Time.",
+                2: "Captain Byte: Total Amount = Principal + Simple Interest.",
+                3: "Captain Byte: Simple interest is calculated only on the principal amount.",
+                4: "Captain Byte: Compound interest includes interest on interest — SI does not.",
+            },
+            "aptitude.speed_time_distance": {
+                0: "Captain Byte: What is the relationship between speed, time, and distance?",
+                1: "Captain Byte: Distance = Speed × Time.",
+                2: "Captain Byte: Speed = Distance / Time.",
+                3: "Captain Byte: Time = Distance / Speed.",
+                4: "Captain Byte: Make sure units are consistent (km/h, m/s, etc.).",
+            },
+            # ══════════════════════════════════════════════════════════════════════
+            # LOGICAL REASONING HINTS
+            # ══════════════════════════════════════════════════════════════════════
+            "reasoning.number_series": {
+                0: "Captain Byte: Look for a pattern in how numbers change.",
+                1: "Captain Byte: Check differences, ratios, squares, or cubes between consecutive terms.",
+                2: "Captain Byte: Check if the series alternates between two patterns.",
+                3: "Captain Byte: Test arithmetic, geometric, or mixed operations.",
+                4: "Captain Byte: Write down the differences between terms to find the pattern.",
+            },
+            "reasoning.analogies": {
+                0: "Captain Byte: What is the relationship between the first pair?",
+                1: "Captain Byte: Apply that same relationship to the second pair.",
+                2: "Captain Byte: Look for functional, categorical, or part-whole relationships.",
+                3: "Captain Byte: Eliminate options that don't match the relationship type.",
+                4: "Captain Byte: Read the analogy as a sentence: 'A is to B as C is to ?'",
+            },
+            "reasoning.coding_decoding": {
+                0: "Captain Byte: Look for a pattern in how letters/numbers are transformed.",
+                1: "Captain Byte: Check alphabetical position shifts (A=1, B=2, etc.).",
+                2: "Captain Byte: Check for reversal, skipping, or alternating patterns.",
+                3: "Captain Byte: Test your rule on all given examples.",
+                4: "Captain Byte: Apply the same rule to the target word/number.",
+            },
+            "reasoning.blood_relations": {
+                0: "Captain Byte: Draw a family tree to visualize relationships.",
+                1: "Captain Byte: Work backwards from the person being described.",
+                2: "Captain Byte: 'Father's only son' = the speaker himself.",
+                3: "Captain Blue: Trace relationships step by step through each generation.",
+                4: "Captain Byte: Mark gender symbols (♂/♀) to avoid confusion.",
+            },
+            "reasoning.direction_sense": {
+                0: "Captain Byte: Draw the path on paper step by step.",
+                1: "Captain Byte: Track North/South/East/West directions carefully.",
+                2: "Captain Byte: Right turn = clockwise 90°, Left turn = counter-clockwise 90°.",
+                3: "Captain Byte: Net displacement is the straight-line distance from start to end.",
+                4: "Captain Byte: Use Pythagorean theorem for diagonal distances.",
+            },
+            "reasoning.syllogisms": {
+                0: "Captain Byte: Draw Venn diagrams for each statement.",
+                1: "Captain Byte: Check if the conclusion must be true in ALL cases.",
+                2: "Captain Byte: Look for counter-examples that satisfy premises but not conclusion.",
+                3: "Captain Byte: Pay attention to 'all', 'some', 'no', 'only' quantifiers.",
+                4: "Captain Byte: Don't assume information not stated in the premises.",
+            },
+            "reasoning.blood_relations": {
+                0: "Captain Byte: Draw a family tree to visualize relationships.",
+                1: "Captain Byte: Work backwards from the person being described.",
+                2: "Captain Byte: 'My father's only son' = the speaker himself.",
+                3: "Captain Byte: Trace relationships step by step through each generation.",
+                4: "Captain Byte: Mark gender symbols (♂/♀) to avoid confusion.",
+            },
+            "reasoning.direction_sense": {
+                0: "Captain Byte: Draw the path on paper step by step.",
+                1: "Captain Byte: Track North/South/East/West directions carefully.",
+                2: "Captain Byte: Right turn = clockwise 90°, Left turn = counter-clockwise 90°.",
+                3: "Captain Byte: Net displacement is the straight-line distance from start to end.",
+                4: "Captain Byte: Use Pythagorean theorem for diagonal distances.",
+            },
+            "reasoning.syllogisms": {
+                0: "Captain Byte: Draw Venn diagrams for each statement.",
+                1: "Captain Byte: Check if the conclusion must be true in ALL cases.",
+                2: "Captain Byte: Look for counter-examples that satisfy premises but not conclusion.",
+                3: "Captain Byte: Pay attention to 'all', 'some', 'no', 'only' quantifiers.",
+                4: "Captain Byte: Don't assume information not stated in the premises.",
+            },
+            "reasoning.logical_deductions": {
+                0: "Captain Byte: Identify premises and conclusion.",
+                1: "Captain Byte: Check if conclusion follows necessarily from premises.",
+                2: "Captain Byte: Look for hidden assumptions in the argument.",
+                3: "Captain Byte: Test with counter-examples.",
+                4: "Captain Byte: Consider what must be true vs what could be true.",
+            },
+            "reasoning.data_sufficiency": {
+                0: "Captain Byte: Don't solve the problem — just check if information is sufficient.",
+                1: "Captain Byte: Evaluate each statement independently first.",
+                2: "Captain Byte: Then check if both together are sufficient.",
+                3: "Captain Byte: Don't bring outside knowledge — use only given information.",
+                4: "Captain Byte: Answer choices are about sufficiency, not the actual answer.",
+            },
+            "reasoning.clocks_calendars": {
+                0: "Captain Byte: Clock hands overlap 22 times in 12 hours.",
+                1: "Captain Byte: Minute hand gains 55 minute-spaces over hour hand per hour.",
+                2: "Captain Byte: Odd days method for calendar problems.",
+                3: "Captain Byte: Leap year has 366 days, normal year 365.",
+                4: "Captain Byte: Draw the clock face to visualize angles.",
+            },
+            "reasoning.logical_puzzles": {
+                0: "Captain Byte: Read all constraints carefully before solving.",
+                1: "Captain Byte: Draw a grid or table to track possibilities.",
+                2: "Captain Byte: Eliminate impossible options step by step.",
+                3: "Captain Byte: Look for negative constraints ('X is NOT next to Y').",
+                4: "Captain Byte: Re-read all constraints if stuck — you may have missed one.",
+            },
+            "reasoning.input_output": {
+                0: "Captain Byte: Identify the transformation rule from input to output.",
+                1: "Captain Byte: Check if the same rule applies to all given examples.",
+                2: "Captain Byte: Look for sorting, arithmetic, or reordering patterns.",
+                3: "Captain Byte: Test your rule on all examples before applying.",
+                4: "Captain Byte: Apply the same rule to the target input.",
+            },
+            "reasoning.nonverbal_reasoning": {
+                0: "Captain Byte: Look for rotation, reflection, or completion patterns.",
+                1: "Captain Byte: Track changes in number, position, size, or orientation.",
+                2: "Captain Byte: Eliminate options that break the established pattern.",
+                3: "Captain Byte: Check for rotational symmetry or mirror images.",
+                4: "Captain Byte: Look at multiple figures together to find the common rule.",
+            },
+            # ══════════════════════════════════════════════════════════════════════
+            # PSEUDOCODE HINTS
+            # ═══════════════════════════════════════════════════════════════════════
+            "pseudocode.variables_state": {
+                0: "Captain Byte: Trace variables line by line.",
+                1: "Captain Byte: Track each variable's value after each assignment.",
+                2: "Captain Byte: Write down values after each statement executes.",
+                3: "Captain Byte: Remember assignment replaces the previous value.",
+                4: "Captain Byte: Draw a table with variable names as columns.",
+            },
+            "pseudocode.arithmetic_expressions": {
+                0: "Captain Byte: Follow order of operations (PEMDAS).",
+                1: "Captain Byte: Parentheses first, then exponents, multiplication/division, addition/subtraction.",
+                2: "Captain Byte: Integer division truncates the remainder.",
+                3: "Captain Byte: Evaluate expressions inside parentheses first.",
+                4: "Captain Byte: Work from innermost parentheses outward.",
+            },
+            "pseudocode.comparisons_conditions": {
+                0: "Captain Byte: Evaluate the condition first.",
+                1: "Captain Byte: Only one branch executes in IF/ELSE.",
+                2: "Captain Byte: Check if condition is True or False.",
+                3: "Captain Byte: Trace both branches to compare outcomes.",
+                4: "Captain Byte: Only ONE branch executes — never both.",
+            },
+            "pseudocode.boolean_logic": {
+                0: "Captain Byte: What is the truth value of each part?",
+                1: "Captain Byte: AND requires both to be true. OR requires at least one true.",
+                2: "Captain Byte: NOT flips the entire result.",
+                3: "Captain Byte: Evaluate inside parentheses first.",
+                4: "Captain Byte: Write out truth tables for complex expressions.",
+            },
+            "pseudocode.conditional_execution": {
+                0: "Captain Byte: What condition determines which path to take?",
+                1: "Captain Byte: What happens on the true path? On the false path?",
+                2: "Captain Byte: Only ONE branch runs, never both.",
+                3: "Captain Byte: Choose the path based on the condition, not preference.",
+                4: "Captain Byte: Test with inputs that make condition true, then false.",
+            },
+            "pseudocode.nested_conditions": {
+                0: "Captain Byte: Outer condition is checked first.",
+                1: "Captain Byte: Inner condition only checked if outer is true.",
+                2: "Captain Byte: Trace outer condition first, then inner.",
+                3: "Captain Byte: Draw nested boxes to visualize nesting levels.",
+                4: "Captain Byte: Trace each combination of true/false for both conditions.",
+            },
+            "pseudocode.iteration": {
+                0: "Captain Byte: What repeats? How many times should it repeat?",
+                1: "Captain Byte: What changes each time through the loop?",
+                2: "Captain Byte: What stays the same each iteration?",
+                3: "Captain Byte: When should the loop stop?",
+                4: "Captain Byte: Trace two iterations completely before answering.",
+            },
+            "pseudocode.nested_loops": {
+                0: "Captain Byte: Inner loop completes fully for each outer iteration.",
+                1: "Captain Byte: Multiply outer count × inner count.",
+                2: "Captain Byte: Inner loop restarts from its start value each outer iteration.",
+                3: "Captain Byte: Draw a table showing each iteration pair.",
+                4: "Captain Byte: Total prints = outer iterations × inner iterations per outer.",
+            },
+            "pseudocode.arrays": {
+                0: "Captain Byte: What is the first valid index?",
+                1: "Captain Byte: Arrays are 0-indexed. Index n-1 is the last element.",
+                2: "Captain Byte: Accessing arr[n] for n elements is out of bounds.",
+                3: "Captain Byte: Index = position - 1 for 1-based counting.",
+                4: "Captain Byte: Draw boxes numbered 0 to n-1 for an array of size n.",
+            },
+            "pseudocode.strings": {
+                0: "Captain Byte: Strings are sequences of characters.",
+                1: "Captain Byte: Strings are 0-indexed like arrays.",
+                2: "Captain Byte: String concatenation joins strings together.",
+                3: "Captain Byte: String length = number of characters.",
+                4: "Captain Byte: Strings are immutable in most pseudocode languages.",
+            },
+            "pseudocode.functions": {
+                0: "Captain Byte: What is the function's job? One sentence.",
+                1: "Captain Byte: What inputs does it need? What does it return?",
+                2: "Captain Byte: Break the problem into steps. Each step can be pseudocode.",
+                3: "Captain Byte: Can any step be reused? That's a candidate for its own function.",
+                4: "Captain Byte: Write the function signature: name, parameters, return type.",
+            },
+            "pseudocode.recursion": {
+                0: "Captain Byte: What is the base case?",
+                1: "Captain Byte: What does each recursive call do with a smaller input?",
+                2: "Captain Byte: Trace recursion on a small input (n=3 or n=4).",
+                3: "Captain Byte: Each recursive call gets its own copy of local variables.",
+                4: "Captain Byte: Draw the call stack to visualize nested calls.",
+            },
+            "pseudocode.pseudocode.bitwise": {
+                0: "Captain Byte: Work with individual bits (0s and 1s).",
+                1: "Captain Byte: AND requires both bits 1. OR requires at least one 1.",
+                2: "Captain Byte: XOR is true when bits differ. NOT flips each bit.",
+                3: "Captain Byte: Left shift multiplies by 2. Right shift divides by 2.",
+                4: "Captain Byte: Use bitwise operations for efficient bit-level manipulation.",
+            },
+            "pseudocode.output_prediction": {
+                0: "Captain Byte: Follow each line exactly as written.",
+                1: "Captain Byte: Track variable values after each statement.",
+                2: "Captain Byte: Output is produced only by PRINT statements.",
+                3: "Captain Byte: Check loop conditions and loop termination.",
+                4: "Captain Byte: Compare your trace output with expected output.",
+            },
+            "pseudocode.dry_running": {
+                0: "Captain Byte: Get a pencil and paper. Write down each variable.",
+                1: "Captain Byte: Execute each line and record state after every line.",
+                2: "Captain Byte: Do not skip lines. Do not guess — compute.",
+                3: "Captain Byte: Check your trace against expected output.",
+                4: "Captain Byte: If trace differs from output, find first divergent line.",
+            },
+            "pseudocode.bug_identification": {
+                0: "Captain Byte: What is the first line where behavior diverges?",
+                1: "Captain Byte: Add print statements to inspect variable values at each step.",
+                2: "Captain Byte: Compare actual output vs expected output — where do they differ?",
+                3: "Captain Byte: Is the bug in condition, loop, or variable update?",
+                4: "Captain Byte: Fix one line at a time, then re-test with same input.",
+            },
+            "pseudocode.algorithm_correctness": {
+                0: "Captain Byte: Does algorithm work for EVERY input, or just one?",
+                1: "Captain Byte: What could go wrong with different data?",
+                2: "Captain Byte: One passing test does not prove correctness.",
+                3: "Captain Byte: Test typical, edge, and boundary cases.",
+                4: "Captain Byte: If any test fails, algorithm is not correct yet.",
+            },
+            "pseudocode.complexity": {
+                0: "Captain Byte: How many times does loop run as n grows?",
+                1: "Captain Byte: Does work grow linearly, quadratically, or stay constant?",
+                2: "Captain Byte: Count operations for n=1, n=2, n=10.",
+                3: "Captain Byte: Nested loops multiply: outer count × inner count.",
+                4: "Captain Byte: Express growth as O(1), O(n), or O(n²).",
+            },
         }
 
     def _build_lang_debug_message(
@@ -2672,6 +2954,59 @@ class CaptainByte:
             if skill_id == "dsa.graph_traversal":
                 return ("Captain Byte: BFS uses a queue to explore level by level. DFS uses a stack "
                         "(or recursion) to explore depth-first. Both visit each node once in O(V+E) time.")
+
+        # Aptitude explanations
+        if "percent" in msg or "percentage" in msg:
+            if skill_id == "aptitude.percentages":
+                return ("Captain Byte: Percentage means 'per hundred'. To find x% of a number: "
+                        "(x/100) × number. Percentage change = (New - Old) / Original × 100.")
+        if "profit" in msg or "profit loss" in msg or "profit_loss" in msg:
+            if skill_id == "aptitude.profit_loss":
+                return ("Captain Byte: Profit = Selling Price - Cost Price. Profit % = (Profit / Cost Price) × 100. "
+                        "Loss = Cost Price - Selling Price. Loss % = (Loss / Cost Price) × 100.")
+        if "average" in msg or "averages" in msg:
+            if skill_id == "aptitude.averages":
+                return ("Captain Byte: Average = Sum of values / Number of values. "
+                        "Weighted average = (w1×x1 + w2×x2 + ...) / (w1 + w2 + ...).")
+        if "ratio" in msg or "proportion" in msg:
+            if skill_id == "aptitude.ratio_proportion":
+                return ("Captain Byte: A ratio a:b compares two quantities. To simplify, divide both by their GCD. "
+                        "Proportion: a:b = c:d means a/b = c/d, so a×d = b×c.")
+        if "simple interest" in msg:
+            if skill_id == "aptitude.simple_interest":
+                return ("Captain Byte: Simple Interest = (Principal × Rate × Time) / 100. "
+                        "Total Amount = Principal + Simple Interest.")
+        if "speed" in msg or "time" in msg or "distance" in msg:
+            if skill_id == "aptitude.speed_time_distance":
+                return ("Captain Byte: Distance = Speed × Time. Speed = Distance / Time. Time = Distance / Speed.")
+
+        # Reasoning explanations
+        if "analogy" in msg:
+            if skill_id == "reasoning.analogies":
+                return ("Captain Byte: Analogies test relationships between word pairs. "
+                        "First identify the relationship between the first pair, then apply it to the second pair.")
+        if "syllogism" in msg:
+            if skill_id == "reasoning.syllogisms":
+                return ("Captain Byte: Syllogisms test deductive reasoning. If all A are B and B is C, "
+                        "then all A are C. Watch out for invalid syllogisms.")
+        if "blood relation" in msg or "blood relations" in msg:
+            if skill_id == "reasoning.blood_relations":
+                return ("Captain Byte: Blood relations test family relationships. "
+                        "Draw a family tree to visualize relationships between people.")
+        if "direction" in msg or "direction sense" in msg:
+            if skill_id == "reasoning.direction_sense":
+                return ("Captain Byte: Direction sense questions test spatial reasoning. "
+                        "Draw the path on paper and track directions (North, South, East, West).")
+
+        # Pseudocode explanations
+        if "pseudocode" in msg or "dry run" in msg:
+            if skill_id == "pseudocode.dry_running":
+                return ("Captain Byte: Dry running means executing pseudocode line by line on paper, "
+                        "writing down each variable's value after each step.")
+        if "flowchart" in msg:
+            if skill_id == "pseudocode.flowcharts":
+                return ("Captain Byte: Flowcharts use symbols: oval (start/end), rectangle (process), "
+                        "diamond (decision), arrow (flow).")
 
         return None
 

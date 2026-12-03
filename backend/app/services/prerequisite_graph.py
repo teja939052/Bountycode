@@ -718,11 +718,230 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
         "title": "Loop Invariants",
         "prerequisites": ["computational_thinking.invariants"],
     },
-    # ═══════════════════════════════════════════════════════════════════════════
-    # COMPUTATIONAL THINKING SKILLS
-    "computational_thinking.problem_decomposition": {
-        "title": "Problem Decomposition",
-        "prerequisites": [],
+    # ════════════════════════════════════════════════════════════════════════════
+    # QUANTITATIVE APTITUDE SKILLS
+    # ════════════════════════════════════════════════════════════════════════════
+    "aptitude.number_systems": {
+        "title": "Number Systems",
+        "prerequisites": ["coding.arithmetic_expressions"],
+    },
+    "aptitude.simplification": {
+        "title": "Simplification",
+        "prerequisites": ["aptitude.number_systems", "coding.arithmetic_expressions"],
+    },
+    "aptitude.percentages": {
+        "title": "Percentages",
+        "prerequisites": ["aptitude.simplification"],
+    },
+    "aptitude.profit_loss": {
+        "title": "Profit and Loss",
+        "prerequisites": ["aptitude.percentages"],
+    },
+    "aptitude.ratio_proportion": {
+        "title": "Ratio and Proportion",
+        "prerequisites": ["aptitude.simplification"],
+    },
+    "aptitude.averages": {
+        "title": "Averages",
+        "prerequisites": ["aptitude.simplification"],
+    },
+    "aptitude.mixtures_allegations": {
+        "title": "Mixtures and Allegations",
+        "prerequisites": ["aptitude.ratio_proportion", "aptitude.averages"],
+    },
+    "aptitude.simple_interest": {
+        "title": "Simple Interest",
+        "prerequisites": ["aptitude.percentages"],
+    },
+    "aptitude.compound_interest": {
+        "title": "Compound Interest",
+        "prerequisites": ["aptitude.simple_interest", "aptitude.percentages"],
+    },
+    "aptitude.time_work": {
+        "title": "Time and Work",
+        "prerequisites": ["aptitude.ratio_proportion", "aptitude.averages"],
+    },
+    "aptitude.pipes_cisterns": {
+        "title": "Pipes and Cisterns",
+        "prerequisites": ["aptitude.time_work"],
+    },
+    "aptitude.speed_time_distance": {
+        "title": "Speed, Time and Distance",
+        "prerequisites": ["aptitude.arithmetic_expressions"],
+    },
+    "aptitude.trains_boats_streams": {
+        "title": "Trains, Boats and Streams",
+        "prerequisites": ["aptitude.speed_time_distance"],
+    },
+    "aptitude.ages": {
+        "title": "Problems on Ages",
+        "prerequisites": ["aptitude.arithmetic_expressions"],
+    },
+    "aptitude.algebra": {
+        "title": "Algebra",
+        "prerequisites": ["coding.arithmetic_expressions"],
+    },
+    "aptitude.geometry": {
+        "title": "Geometry",
+        "prerequisites": ["aptitude.arithmetic_expressions"],
+    },
+    "aptitude.mensuration": {
+        "title": "Mensuration",
+        "prerequisites": ["aptitude.geometry"],
+    },
+    "aptitude.permutations_combinations": {
+        "title": "Permutations and Combinations",
+        "prerequisites": ["aptitude.numbers_systems"],
+    },
+    "aptitude.probability": {
+        "title": "Probability",
+        "prerequisites": ["aptitude.permutations_combinations"],
+    },
+    "aptitude.data_interpretation": {
+        "title": "Data Interpretation",
+        "prerequisites": ["aptitude.percentages", "aptitude.averages"],
+    },
+    # ════════════════════════════════════════════════════════════════════════════
+    # LOGICAL REASONING SKILLS
+    # ════════════════════════════════════════════════════════════════════════════
+    "reasoning.number_series": {
+        "title": "Number Series",
+        "prerequisites": ["coding.arithmetic_expressions"],
+    },
+    "reasoning.letter_series": {
+        "title": "Letter Series",
+        "prerequisites": ["reasoning.number_series"],
+    },
+    "reasoning.analogies": {
+        "title": "Analogies",
+        "prerequisites": ["coding.abstraction"],
+    },
+    "reasoning.classification": {
+        "title": "Classification",
+        "prerequisites": ["coding.abstraction"],
+    },
+    "reasoning.coding_decoding": {
+        "title": "Coding and Decoding",
+        "prerequisites": ["coding.pattern_recognition"],
+    },
+    "reasoning.blood_relations": {
+        "title": "Blood Relations",
+        "prerequisites": ["computational_thinking.pattern_recognition"],
+    },
+    "reasoning.direction_sense": {
+        "title": "Direction Sense",
+        "prerequisites": ["coding.arithmetic_expressions"],
+    },
+    "reasoning.ranking_ordering": {
+        "title": "Ranking and Ordering",
+        "prerequisites": ["coding.arithmetic_expressions"],
+    },
+    "reasoning.seating_arrangements": {
+        "title": "Seating Arrangements",
+        "prerequisites": ["reasoning.ranking_ordering"],
+    },
+    "reasoning.syllogisms": {
+        "title": "Syllogisms",
+        "prerequisites": ["coding.boolean_logic"],
+    },
+    "reasoning.logical_deductions": {
+        "title": "Logical Deductions",
+        "prerequisites": ["coding.boolean_logic", "reasoning.syllogisms"],
+    },
+    "reasoning.data_sufficiency": {
+        "title": "Data Sufficiency",
+        "prerequisites": ["coding.boolean_logic"],
+    },
+    "reasoning.clocks_calendars": {
+        "title": "Clocks and Calendars",
+        "prerequisites": ["coding.arithmetic_expressions"],
+    },
+    "reasoning.logical_puzzles": {
+        "title": "Logical Puzzles",
+        "prerequisites": ["coding.pattern_recognition"],
+    },
+    "reasoning.input_output": {
+        "title": "Input-Output Reasoning",
+        "prerequisites": ["coding.pattern_recognition"],
+    },
+    "reasoning.nonverbal_reasoning": {
+        "title": "Nonverbal Reasoning",
+        "prerequisites": ["coding.pattern_recognition"],
+    },
+    # ════════════════════════════════════════════════════════════════════════════
+    # PSEUDOCODE SKILLS
+    # ════════════════════════════════════════════════════════════════════════════
+    "pseudocode.variables_state": {
+        "title": "Pseudocode Variables and State",
+        "prerequisites": ["computational_thinking.variables_state"],
+    },
+    "pseudocode.arithmetic_expressions": {
+        "title": "Pseudocode Arithmetic Expressions",
+        "prerequisites": ["coding.arithmetic_expressions"],
+    },
+    "pseudocode.comparisons_conditions": {
+        "title": "Pseudocode Comparisons and Conditions",
+        "prerequisites": ["coding.comparisons_conditions"],
+    },
+    "pseudocode.boolean_logic": {
+        "title": "Pseudocode Boolean Logic",
+        "prerequisites": ["coding.boolean_logic"],
+    },
+    "pseudocode.conditional_execution": {
+        "title": "Pseudocode Conditional Execution",
+        "prerequisites": ["pseudocode.comparisons_conditions", "pseudocode.boolean_logic"],
+    },
+    "pseudocode.nested_conditions": {
+        "title": "Pseudocode Nested Conditions",
+        "prerequisites": ["pseudocode.conditional_execution"],
+    },
+    "pseudocode.iteration": {
+        "title": "Pseudocode Iteration",
+        "prerequisites": ["coding.loops"],
+    },
+    "pseudocode.nested_loops": {
+        "title": "Pseudocode Nested Loops",
+        "prerequisites": ["pseudocode.iteration", "coding.nested_loops"],
+    },
+    "pseudocode.arrays": {
+        "title": "Pseudocode Arrays",
+        "prerequisites": ["coding.arrays"],
+    },
+    "pseudocode.strings": {
+        "title": "Pseudocode Strings",
+        "prerequisites": ["coding.strings"],
+    },
+    "pseudocode.functions": {
+        "title": "Pseudocode Functions",
+        "prerequisites": ["coding.functions"],
+    },
+    "pseudocode.recursion": {
+        "title": "Pseudocode Recursion",
+        "prerequisites": ["coding.recursion"],
+    },
+    "pseudocode.bitwise": {
+        "title": "Pseudocode Bitwise Operations",
+        "prerequisites": ["coding.expressions"],
+    },
+    "pseudocode.output_prediction": {
+        "title": "Pseudocode Output Prediction",
+        "prerequisites": ["pseudocode.sequential_execution", "pseudocode.variables_state"],
+    },
+    "pseudocode.dry_running": {
+        "title": "Pseudocode Dry Running",
+        "prerequisites": ["computational_thinking.dry_running"],
+    },
+    "pseudocode.bug_identification": {
+        "title": "Pseudocode Bug Identification",
+        "prerequisites": ["coding.debugging"],
+    },
+    "pseudocode.algorithm_correctness": {
+        "title": "Pseudocode Algorithm Correctness",
+        "prerequisites": ["computational_thinking.algorithm_correctness"],
+    },
+    "pseudocode.complexity": {
+        "title": "Pseudocode Complexity Analysis",
+        "prerequisites": ["computational_thinking.time_space_complexity"],
     },
     "computational_thinking.understanding_problems": {
         "title": "Understanding Problems",

@@ -2272,12 +2272,129 @@ DSA_MISCONCEPTIONS["dsa.visited_not_reset"] = Misconception(
     unfamiliar_retest="BFS called twice on same graph — second call finds fewer reachable nodes. Why and how to fix?",
     resolution_criteria=[
         "Correctly identifies visited array reset issue",
+        "Correctly identifies visited array reset issue",
         "Implements proper visited array reset between traversals",
+    ],
+)
+
+# ══════════════════════════════════════════════════════════════════════════════
+# QUANTITATIVE APTITUDE MISCONCEPTIONS
+# ══════════════════════════════════════════════════════════════════════════════
+APTITUDE_MISCONCEPTIONS: Dict[str, Misconception] = {}
+
+APTITUDE_MISCONCEPTIONS["aptitude.percentage_confusion"] = Misconception(
+    id="aptitude.percentage_confusion",
+    subject="aptitude",
+    name="Percentage increase vs percentage points",
+    description="Student confuses percentage increase with percentage point difference.",
+    observable_evidence=[
+        "Believes 20% to 30% is a 20% increase",
+        "Cannot compute percentage change correctly",
+    ],
+    alternative_explanations=[
+        "Confusing percentage points with percent change",
+        "Arithmetic error in percentage calculation",
+    ],
+    diagnostic_question="A price increases from ₹100 to ₹120. What is the percentage increase?",
+    confidence_threshold=0.75,
+    counterexample="Percentage increase = (120-100)/100 × 100 = 20%.",
+    targeted_explanation="Percentage increase = (New - Old) / Original × 100. Not the same as percentage point difference.",
+    repair_activity="Compute percentage increase/decrease for several examples.",
+    unfamiliar_retest="Price goes from ₹80 to ₹100. What is the percentage increase?",
+    resolution_criteria=[
+        "Correctly computes percentage increase/decrease",
+        "Distinguishes percentage points from percent change",
+    ],
+)
+
+APTITUDE_MISCONCEPTIONS["aptitude.average_misconception"] = Misconception(
+    id="aptitude.average_misconception",
+    subject="aptitude",
+    name="Average misunderstanding",
+    description="Student believes average of averages equals overall average.",
+    observable_evidence=[
+        "Averages two group averages without weighting",
+        "Cannot explain why weighted average differs",
+    ],
+    alternative_explanations=[
+        "Not understanding weighted averages",
+        "Assuming simple average applies to combined groups",
+    ],
+    diagnostic_question="Group A (3 people) average age = 20. Group B (5 people) average age = 30. What is overall average?",
+    confidence_threshold=0.75,
+    counterexample="Overall = (3×20 + 5×30) / 8 = 210/8 = 26.25, not (20+30)/2 = 25.",
+    targeted_explanation="Overall average = total sum / total count, not average of averages.",
+    repair_activity="Compute weighted average for several examples.",
+    unfamiliar_retest="Group A (4 people) avg = 25. Group B (6 people) avg = 35. Overall average?",
+    resolution_criteria=[
+        "Correctly computes weighted average",
+        "Understands why simple average of averages is wrong",
+    ],
+)
+
+# ══════════════════════════════════════════════════════════════════════════════
+# LOGICAL REASONING MISCONCEPTIONS
+# ══════════════════════════════════════════════════════════════════════════════
+REASONING_MISCONCEPTIONS: Dict[str, Misconception] = {}
+
+REASONING_MISCONCEPTIONS["reasoning.analogy_misconception"] = Misconception(
+    id="reasoning.analogy_misconception",
+    subject="reasoning",
+    name="Analogy misunderstanding",
+    description="Student focuses on surface similarity rather than structural relationship in analogies.",
+    observable_evidence=[
+        "Matches words by category rather than relationship",
+        "Cannot explain the relationship between word pairs",
+    ],
+    alternative_explanations=[
+        "Not understanding analogical reasoning",
+        "Surface-level word association",
+    ],
+    diagnostic_question="Book is to Author as Song is to ______.",
+    confidence_threshold=0.75,
+    counterexample="Book is written by Author. Song is composed by Composer. Answer: Composer.",
+    targeted_explanation="Analogies require identifying the relationship between the first pair and applying it to the second pair.",
+    repair_activity="Identify the relationship in each analogy pair before selecting answer.",
+    unfamiliar_retest="Hand is to Glove as Foot is to ______.",
+    resolution_criteria=[
+        "Correctly identifies relationship between word pairs",
+        "Applies relationship correctly to find answer",
+    ],
+)
+
+REASONING_MISCONCEPTIONS["reasoning.syllogism_error"] = Misconception(
+    id="reasoning.syllogism_error",
+    subject="reasoning",
+    name="Syllogism error",
+    description="Student assumes validity of syllogism without checking logical structure.",
+    observable_evidence=[
+        "Accepts invalid syllogisms as valid",
+        "Cannot identify invalid syllogisms",
+    ],
+    alternative_explanations=[
+        "Not understanding syllogistic logic",
+        "Assuming all syllogisms are valid",
+    ],
+    diagnostic_question="All men are mortal. Socrates is mortal. Therefore Socrates is a man. Valid?",
+    confidence_threshold=0.75,
+    counterexample="Invalid. All men are mortal and Socrates is mortal does not imply Socrates is a man.",
+    targeted_explanation="Syllogism requires the middle term to be distributed. 'Socrates is mortal' does not follow from 'All men are mortal' and 'Socrates is mortal'.",
+    repair_activity="Identify valid and invalid syllogisms using Venn diagrams.",
+    unfamiliar_retest="All cats are mammals. Some mammals are dogs. Therefore some cats are dogs. Valid?",
+    resolution_criteria=[
+        "Correctly identifies valid vs invalid syllogisms",
+        "Understands syllogistic logic",
     ],
 )
 
 # Merge DSA misconceptions into MISCONCEPTIONS
 MISCONCEPTIONS.update(DSA_MISCONCEPTIONS)
+
+# Merge Aptitude misconceptions into MISCONCEPTIONS
+MISCONCEPTIONS.update(APTITUDE_MISCONCEPTIONS)
+
+# Merge Reasoning misconceptions into MISCONCEPTIONS
+MISCONCEPTIONS.update(REASONING_MISCONCEPTIONS)
 
 # Merge language misconceptions into MISCONCEPTIONS so diagnose_misconceptions
 # can find them by code.
