@@ -24,7 +24,6 @@ from app.database import get_session, AsyncSession
 from app.repositories.identity import UserRepository, UserProfileRepository
 from app.repositories.learning import AcademyLearnerProfileRepository
 from app.services.skill_assessment import get_user_skills
-from app.services.adaptive_learning import get_due_reviews, get_open_repairs
 from app.services.candidate_catalog import (
     CatalogRecord,
     plan_from_snapshot,
@@ -172,7 +171,7 @@ class DailyPlanner:
         async with get_session() as session:
             user_repo = UserRepository(session)
             profile_repo = UserProfileRepository(session)
-            user = await user_repo.get_by_id(user_id)
+            user = await user_repo.get_by_id(UUID(str(user_id)))
             if not user:
                 raise ValueError(f"user_not_found: {user_id}")
             profile = await profile_repo.get_by_user_id(user.id)
@@ -214,8 +213,8 @@ class DailyPlanner:
         budget = (academy.daily_minutes if academy else self._default_budget_from_skills(skills)) if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
-        due_reviews = await get_due_reviews(user_id, limit=10)
-        open_repairs = await get_open_repairs(user_id)
+        # Obligation-to-content bindings have not been verified; do not synthesize missions.
+        due_reviews, open_repairs = [], []
 
         # ── Language ───────────────────────────────────────────────────
         language = academy.preferred_language if academy else None
