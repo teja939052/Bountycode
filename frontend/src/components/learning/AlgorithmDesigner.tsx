@@ -34,8 +34,8 @@ const ALGORITHM_SCENARIOS: Record<string, {
       "Linear search — O(n)",
       "Constant time — O(1)",
     ],
-    correctOrder: [1, 0, 2],
-    explanation: "Constant O(1) is fastest, linear O(n) is slower, binary search O(log n) is fastest for large sorted data.",
+    correctOrder: [2, 0, 1],
+    explanation: "Slowest to fastest growth: O(1) constant is slowest growth, O(log n) logarithmic grows slowly, O(n) linear grows fastest.",
   },
   search_selection: {
     title: "Choose search algorithm",

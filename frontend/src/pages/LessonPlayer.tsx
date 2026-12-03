@@ -22,6 +22,7 @@ import { compilerApi } from "../services/api/coding";
 import api from "../services/api";
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
+import { Button } from "../components/design-system/Button";
 import CodeTracer from "../components/learning/CodeTracer";
 import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBuilder, MemoryDiagram, AlgorithmDesigner } from "../components/learning";
 import LearningResourcesPanel from "../components/learning/LearningResourcesPanel";
@@ -1217,59 +1218,100 @@ export default function LessonPlayer() {
                 {step.component_id === "abstraction_builder" && (
                   <AbstractionBuilder
                     task={step.props?.task ?? "identify_irrelevant"}
-                    onComplete={() => {
+                    onComplete={(result: any) => {
                       setCtInteracted(true);
-                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                      setAnswerResult({
+                        correct: Boolean(result?.correct),
+                        correctIndex: null,
+                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
+                      });
                     }}
                   />
                 )}
                 {step.component_id === "decomposition_builder" && (
                   <DecompositionBuilder
                     task={step.props?.task ?? "split_subtasks"}
-                    onComplete={() => {
+                    onComplete={(result: any) => {
                       setCtInteracted(true);
-                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                      setAnswerResult({
+                        correct: Boolean(result?.correct),
+                        correctIndex: null,
+                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
+                      });
                     }}
                   />
                 )}
                 {step.component_id === "pattern_matcher" && (
                   <PatternMatcher
                     task={step.props?.task ?? "find_similarities"}
-                    onComplete={() => {
+                    onComplete={(result: any) => {
                       setCtInteracted(true);
-                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                      setAnswerResult({
+                        correct: Boolean(result?.correct),
+                        correctIndex: null,
+                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
+                      });
                     }}
                   />
                 )}
                 {step.component_id === "truth_table_builder" && (
                   <TruthTableBuilder
                     task={step.props?.task ?? "boolean_logic"}
-                    onComplete={() => {
+                    onComplete={(result: any) => {
                       setCtInteracted(true);
-                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                      setAnswerResult({
+                        correct: Boolean(result?.correct),
+                        correctIndex: null,
+                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
+                      });
                     }}
                   />
                 )}
                 {step.component_id === "memory_diagram" && (
                   <MemoryDiagram
                     task={step.props?.task ?? "variable_model"}
-                    onComplete={() => {
+                    onComplete={(result: any) => {
                       setCtInteracted(true);
-                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                      setAnswerResult({
+                        correct: Boolean(result?.correct),
+                        correctIndex: null,
+                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
+                      });
                     }}
                   />
                 )}
                 {step.component_id === "algorithm_designer" && (
                   <AlgorithmDesigner
                     task={step.props?.task ?? "step_by_step"}
-                    onComplete={() => {
+                    onComplete={(result: any) => {
                       setCtInteracted(true);
-                      setAnswerResult({ correct: true, correctIndex: null, explanation: "Interaction complete. Continue to the next step." });
+                      setAnswerResult({
+                        correct: Boolean(result?.correct),
+                        correctIndex: null,
+                        explanation: result?.explanation ?? "Interaction complete. Continue to the next step.",
+                      });
                     }}
                   />
                 )}
                 {step.component_id === "code_tracer" && (
-                  <CodeTracer code={step.code ?? ""} language="python" className="mt-0" />
+                  <div className="space-y-3">
+                    <CodeTracer code={step.code ?? ""} language="python" className="mt-0" />
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setCtInteracted(true);
+                        setAnswerResult({
+                          correct: true,
+                          correctIndex: null,
+                          explanation: "Code trace reviewed. Continue to the next step.",
+                        });
+                      }}
+                      disabled={ctInteracted}
+                    >
+                      I've reviewed the trace
+                    </Button>
+                  </div>
                 )}
               </div>
             )}
