@@ -29,6 +29,7 @@ import { JuiceProvider, useJuice } from "./juice/JuiceProvider";
 import CookieBanner from "./components/CookieBanner";
 import Landing from "./pages/Landing";
 
+const AdaptiveLearningLab = lazy(() => import("./components/learning/adaptive-lab/AdaptiveLearningLab"));
 const AuthLayout = lazy(() => import("./components/AuthLayout"));
 const Onboarding = lazy(() => import("./components/Onboarding"));
 const XPPopup = lazy(() => import("./components/XPPopup"));
@@ -215,6 +216,7 @@ function AnimatedRoutes() {
         <Route path="/sql-practice" element={<SQLPracticeStudio />} />
         <Route path="/mistake-notebook" element={<MistakeNotebook />} />
         <Route path="/ct-diagnostic" element={<CTDiagnosticPage />} />
+        <Route path="/learn/adaptive-lab" element={<FeatureErrorBoundary featureName="AdaptiveLearningLab"><AdaptiveLearningLab /></FeatureErrorBoundary>} />
         <Route path="/compete" element={<Compete />} />
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
