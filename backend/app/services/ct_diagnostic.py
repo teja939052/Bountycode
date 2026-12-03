@@ -796,6 +796,13 @@ async def create_repair_from_diagnostic(
         # Create server-owned retest attempt (status=pending, not yet graded)
         assessment_session_id = uuid4()
         retest_repo = RetestAttemptRepository(session)
+        # Resolve skill UUID before creating retest attempt (P0-4: canonical evidence identities)
+        skill_repo = SkillRepository(session)
+        skill = await skill_repo.get_by_name(diag.skill_id)
+        skill_uuid = skill.id if skill else None
+        if not skill_uuid:
+            raise ValueError(f"unknown_ct_skill: {diag.skill_id}")
+
         retest_row = await retest_repo.create({
             "user_id": UUID(user_id),
             "diagnostic_session_id": diag.id,
@@ -803,25 +810,13 @@ async def create_repair_from_diagnostic(
             "question_id": retest_q["id"] if retest_q else "",
             "assessment_session_id": assessment_session_id,
             "encounter_id": uuid4(),  # placeholder; record_activity will create real encounter
-            "skill_id": None,  # resolved below
+            "skill_id": skill_uuid,
             "status": "pending",
             "correct": False,
             "hints_used": 0,
             "independence_verified": False,
             "resolved": False,
         })
-
-        # Resolve skill UUID
-        skill_repo = SkillRepository(session)
-        skill = await skill_repo.get_by_name(diag.skill_id)
-        if skill:
-            await session.execute(
-                sqlalchemy.update(RetestAttempt)
-                .where(RetestAttempt.id == retest_row.id)
-                .values(skill_id=skill.id)
-            )
-
-        await session.commit()
 
         misconception_dict = {
             "misconception_id": misconception.id,
