@@ -437,7 +437,11 @@ class LessonRuntime:
 
             # Deliver misconception-specific feedback when authored and result is incorrect
             if not result.correct and result.misconception_id:
-                step_feedback = getattr(step, "misconception_feedback", {}) or {}
+                step_feedback = (
+                    step.get("misconception_feedback", {})
+                    if isinstance(step, dict)
+                    else (getattr(step, "misconception_feedback", {}) or {})
+                )
                 authored = step_feedback.get(result.misconception_id)
                 if authored:
                     result.feedback = authored
@@ -460,9 +464,21 @@ class LessonRuntime:
             # Persist scored evidence to PostgreSQL when result is scored
             if result.correct is not None:
                 try:
-                    skill_id_val = getattr(step, "canonical_skill_id", None) or (
-                        getattr(step, "canonical_skill_ids", [None])[0]
-                        if getattr(step, "canonical_skill_ids", None)
+                    skill_id_val = (
+                        step.get("canonical_skill_id")
+                        if isinstance(step, dict)
+                        else getattr(step, "canonical_skill_id", None)
+                    ) or (
+                        (
+                            step.get("canonical_skill_ids", [None])[0]
+                            if isinstance(step, dict)
+                            else getattr(step, "canonical_skill_ids", [None])[0]
+                        )
+                        if (
+                            step.get("canonical_skill_ids")
+                            if isinstance(step, dict)
+                            else getattr(step, "canonical_skill_ids", None)
+                        )
                         else None
                     )
                     skill_id_uuid = None
@@ -480,7 +496,11 @@ class LessonRuntime:
                         action_payload=action_payload,
                         content_version="1.0",
                         grading_version="1.0",
-                        language=getattr(step, "language", "python"),
+                        language=(
+                            step.get("language", "python")
+                            if isinstance(step, dict)
+                            else getattr(step, "language", "python")
+                        ),
                         passed=bool(result.correct),
                         hints_used=db_session.hints_used.get(step_id, 0),
                         attempt_number=attempt_number,
