@@ -85,6 +85,138 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
         "title": "Scalability",
         "prerequisites": ["cs_fundamentals.databases", "system_design.caching"],
     },
+
+    # ═══════════════════════════════════════════════════════════════════════
+    # COMPUTATIONAL THINKING SKILLS
+    # ═══════════════════════════════════════════════════════════════════════
+    "computational_thinking.problem_decomposition": {
+        "title": "Problem Decomposition",
+        "prerequisites": [],
+    },
+    "computational_thinking.understanding_problems": {
+        "title": "Understanding Problems",
+        "prerequisites": [],
+    },
+    "computational_thinking.inputs_outputs": {
+        "title": "Identifying Inputs and Outputs",
+        "prerequisites": ["computational_thinking.understanding_problems"],
+    },
+    "computational_thinking.pattern_recognition": {
+        "title": "Pattern Recognition",
+        "prerequisites": ["computational_thinking.understanding_problems"],
+    },
+    "computational_thinking.abstraction": {
+        "title": "Abstraction",
+        "prerequisites": ["computational_thinking.pattern_recognition"],
+    },
+    "computational_thinking.algorithmic_thinking": {
+        "title": "Algorithmic Thinking",
+        "prerequisites": ["computational_thinking.inputs_outputs", "computational_thinking.abstraction"],
+    },
+    "computational_thinking.sequential_execution": {
+        "title": "Sequential Execution",
+        "prerequisites": ["computational_thinking.algorithmic_thinking"],
+    },
+    "computational_thinking.variables_state": {
+        "title": "Values, Variables and State",
+        "prerequisites": ["computational_thinking.sequential_execution"],
+    },
+    "computational_thinking.arithmetic_expressions": {
+        "title": "Arithmetic Expressions",
+        "prerequisites": ["computational_thinking.variables_state"],
+    },
+    "computational_thinking.boolean_logic": {
+        "title": "Boolean Logic",
+        "prerequisites": ["computational_thinking.arithmetic_expressions"],
+    },
+    "computational_thinking.comparisons_conditions": {
+        "title": "Comparisons and Conditions",
+        "prerequisites": ["computational_thinking.boolean_logic"],
+    },
+    "computational_thinking.logical_operators": {
+        "title": "Logical Operators",
+        "prerequisites": ["computational_thinking.comparisons_conditions"],
+    },
+    "computational_thinking.short_circuit": {
+        "title": "Short-Circuit Evaluation",
+        "prerequisites": ["computational_thinking.logical_operators"],
+    },
+    "computational_thinking.decision_making": {
+        "title": "Decision-Making",
+        "prerequisites": ["computational_thinking.short_circuit"],
+    },
+    "computational_thinking.iteration": {
+        "title": "Iteration and Repetition",
+        "prerequisites": ["computational_thinking.decision_making"],
+    },
+    "computational_thinking.loop_boundaries": {
+        "title": "Loop Boundaries",
+        "prerequisites": ["computational_thinking.iteration"],
+    },
+    "computational_thinking.counters_accumulators": {
+        "title": "Counters and Accumulators",
+        "prerequisites": ["computational_thinking.loop_boundaries"],
+    },
+    "computational_thinking.nested_iteration": {
+        "title": "Nested Iteration",
+        "prerequisites": ["computational_thinking.counters_accumulators"],
+    },
+    "computational_thinking.functions_decomposition": {
+        "title": "Functions and Decomposition",
+        "prerequisites": ["computational_thinking.nested_iteration"],
+    },
+    "computational_thinking.parameters_return": {
+        "title": "Parameters and Return Values",
+        "prerequisites": ["computational_thinking.functions_decomposition"],
+    },
+    "computational_thinking.scope_state": {
+        "title": "Scope and State Changes",
+        "prerequisites": ["computational_thinking.parameters_return"],
+    },
+    "computational_thinking.pseudocode": {
+        "title": "Pseudocode",
+        "prerequisites": ["computational_thinking.scope_state"],
+    },
+    "computational_thinking.flowcharts": {
+        "title": "Flowcharts",
+        "prerequisites": ["computational_thinking.pseudocode"],
+    },
+    "computational_thinking.dry_running": {
+        "title": "Dry Running and Tracing",
+        "prerequisites": ["computational_thinking.flowcharts"],
+    },
+    "computational_thinking.debugging": {
+        "title": "Debugging",
+        "prerequisites": ["computational_thinking.dry_running"],
+    },
+    "computational_thinking.test_case_construction": {
+        "title": "Test-Case Construction",
+        "prerequisites": ["computational_thinking.debugging"],
+    },
+    "computational_thinking.boundary_conditions": {
+        "title": "Boundary Conditions",
+        "prerequisites": ["computational_thinking.test_case_construction"],
+    },
+    "computational_thinking.algorithm_correctness": {
+        "title": "Algorithm Correctness",
+        "prerequisites": ["computational_thinking.boundary_conditions"],
+    },
+    "computational_thinking.invariants": {
+        "title": "Invariants",
+        "prerequisites": ["computational_thinking.algorithm_correctness"],
+    },
+    "computational_thinking.time_space_complexity": {
+        "title": "Introductory Time and Space Complexity",
+        "prerequisites": ["computational_thinking.nested_iteration", "computational_thinking.invariants"],
+    },
+    "computational_thinking.comparing_alternatives": {
+        "title": "Comparing Alternative Solutions",
+        "prerequisites": ["computational_thinking.time_space_complexity"],
+    },
+    "computational_thinking.applying_to_unfamiliar": {
+        "title": "Applying Computational Thinking to Unfamiliar Problems",
+        "prerequisites": ["computational_thinking.comparing_alternatives"],
+    },
 }
 
 

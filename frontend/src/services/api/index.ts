@@ -33,6 +33,7 @@ import {
 } from "./misc.ts";
 import { learningModulesApi } from "./learningModules.ts";
 import { misconceptionApi } from "./misconception.ts";
+import { ctDiagnosticApi } from "./ctDiagnostic.ts";
 import { studyApi } from "./study.ts";
 import { freeTrialApi } from "./freeTrial.ts";
 import { onboardingApi } from "./onboarding.ts";
@@ -87,6 +88,7 @@ const api = {
   concepts: conceptsApi,
   learningModules: learningModulesApi,
   misconception: misconceptionApi,
+  ctDiagnostic: ctDiagnosticApi,
   study: studyApi,
   freeTrial: freeTrialApi,
   onboarding: onboardingApi,
@@ -164,6 +166,7 @@ export {
   conceptsApi,
   learningModulesApi,
   misconceptionApi,
+  ctDiagnosticApi,
   studyApi,
   freeTrialApi,
   onboardingApi,

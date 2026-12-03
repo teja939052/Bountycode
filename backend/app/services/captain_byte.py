@@ -30,6 +30,7 @@ import logging
 from app.services.ai_core import chat_completion, parse_json
 from app.services.cache import cache
 from app.services.skill_assessment import _get_user
+from app.services.misconception_intelligence import MISCONCEPTIONS, diagnose_misconceptions
 from app.database import get_session, AsyncSession
 from app.repositories.identity import UserRepository
 
@@ -124,6 +125,20 @@ class CaptainByte:
         """
         # Determine if assistance is restricted (independent assessment)
         restricted = context.activity_type in RESTRICTED_ACTIVITY_TYPES
+        is_ct = bool(context.skill_id and str(context.skill_id).startswith("computational_thinking"))
+
+        # ── Computational Thinking specific paths ─────────────────────────
+        if is_ct and context.error_message and context.activity_type in ("practice", "learn", "repair"):
+            return await self._ct_debugging_guidance(context, restricted)
+
+        if is_ct and context.output is not None and context.expected_output is not None:
+            return await self._ct_output_interpretation(context, restricted)
+
+        if is_ct and context.hints_used > 0 and context.activity_type in ("practice", "guided_practice", "repair"):
+            return await self._ct_progressive_hint(context, restricted)
+
+        if is_ct and student_message:
+            return await self._ct_contextual_explanation(context, student_message, restricted)
 
         # Build deterministic response based on context signals
         if context.error_message and context.activity_type in ("practice", "learn", "repair"):
@@ -363,6 +378,365 @@ class CaptainByte:
             context_refs=[context.skill_id] if context.skill_id else [],
             parameter_version=self._version,
         )
+
+    # ════════════════════════════════════════════════════════════════════════════
+    # Computational Thinking — Captain Byte
+    # ════════════════════════════════════════════════════════════════════════════
+
+    async def _ct_debugging_guidance(
+        self,
+        context: ActivityContext,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """CT-specific debugging guidance using misconception library."""
+        error = context.error_message or ""
+        code = context.code or ""
+        skill_id = context.skill_id or ""
+
+        # Map CT error patterns to misconceptions
+        codes: List[str] = []
+        misconception_id: Optional[str] = None
+
+        error_lower = error.lower()
+        if "assignment" in error_lower or "=" in error_lower and "==" not in error_lower:
+            codes.append("assignment_confusion")
+            misconception_id = "ct.assignment_equality"
+        if "index" in error_lower and ("out of range" in error_lower or "out of bounds" in error_lower):
+            codes.append("index_out_of_bounds")
+            misconception_id = "ct.off_by_one_loop"
+        if "none" in error_lower or "null" in error_lower:
+            codes.append("null_reference")
+        if "syntax" in error_lower:
+            codes.append("syntax_error")
+
+        # Look up CT misconception for targeted explanation
+        ct_misconception = None
+        if misconception_id and misconception_id in MISCONCEPTIONS:
+            ct_misconception = MISCONCEPTIONS[misconception_id]
+
+        if restricted:
+            message = (
+                f"Captain Byte: I see a {context.language or 'CT'} execution issue. "
+                "Because this is an independent assessment, I can't give you the fix. "
+                "Read the error message carefully and trace your variables step by step."
+            )
+        elif ct_misconception:
+            message = (
+                f"Captain Byte: This looks like '{ct_misconception.name}'. "
+                f"{ct_misconception.targeted_explanation} "
+                f"Counterexample: {ct_misconception.counterexample}"
+            )
+        else:
+            message = self._build_ct_debug_message(error, code, codes)
+
+        return CaptainByteResponse(
+            message=message,
+            mood="encouraging",
+            assistance_restricted=restricted,
+            diagnosis_codes=codes,
+            suggested_next_step="Trace through each line, tracking variable values. Test with a tiny input.",
+            context_refs=self._extract_code_refs(code, error),
+            parameter_version=self._version,
+        )
+
+    async def _ct_output_interpretation(
+        self,
+        context: ActivityContext,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """CT-specific output vs expected interpretation."""
+        actual = context.output or ""
+        expected = context.expected_output or ""
+
+        if actual.strip() == expected.strip():
+            message = "Captain Byte: Your output matches the expected result. Try a trickier input to test edge cases."
+            mood = "proud"
+        else:
+            message = (
+                f"Captain Byte: Your output was '{actual[:80]}...' "
+                f"but expected '{expected[:80]}...'. "
+                "Trace through your code with a small example to find where they diverge."
+            )
+            mood = "encouraging"
+
+        if restricted:
+            message += " (Independent assessment — I can't suggest specific fixes.)"
+            assistance_restricted = True
+        else:
+            assistance_restricted = False
+
+        return CaptainByteResponse(
+            message=message,
+            mood=mood,
+            assistance_restricted=assistance_restricted,
+            suggested_next_step="Compare variable states at each step with expected values.",
+            context_refs=["output", "expected_output"],
+            parameter_version=self._version,
+        )
+
+    async def _ct_progressive_hint(
+        self,
+        context: ActivityContext,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """CT-specific progressive hints mapped to skill/objective."""
+        if restricted:
+            return CaptainByteResponse(
+                message="Captain Byte: This is an independent assessment. I can't give hints here — work through it yourself.",
+                mood="serious",
+                assistance_restricted=True,
+                parameter_version=self._version,
+            )
+
+        skill_id = context.skill_id or ""
+        level = min(context.hints_used, 4)
+
+        # CT skill-specific hints
+        ct_hints = self._get_ct_hints(skill_id, level)
+
+        message = ct_hints.get(level, ct_hints.get(4, "Captain Byte: Try tracing through with a small example."))
+
+        return CaptainByteResponse(
+            message=message,
+            mood="encouraging",
+            hint_level=level,
+            hints_remaining=max(0, 4 - level),
+            assistance_restricted=False,
+            suggested_next_step="Apply the hint, then try again independently.",
+            context_refs=["code", skill_id] if skill_id else ["code"],
+            parameter_version=self._version,
+        )
+
+    async def _ct_contextual_explanation(
+        self,
+        context: ActivityContext,
+        student_message: str,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """CT-specific contextual explanation using actual CT context."""
+        skill_id = context.skill_id or ""
+
+        # Provide deterministic CT explanations for common questions
+        ct_answer = self._ct_deterministic_explanation(student_message, skill_id)
+        if ct_answer:
+            return CaptainByteResponse(
+                message=ct_answer,
+                mood="encouraging",
+                assistance_restricted=restricted,
+                suggested_next_step="Apply this to your current problem and trace through an example.",
+                context_refs=[skill_id] if skill_id else [],
+                parameter_version=self._version,
+            )
+
+        # Fall back to LLM with CT context
+        context_summary = self._build_context_summary(context)
+        system_prompt = (
+            "You are Captain Byte, a warm, wry, encouraging computational thinking teacher. "
+            "You never reveal answers to independent assessments. "
+            "You explain using the student's actual pseudocode, variables, and output. "
+            "Be concise. Focus on CT concepts: decomposition, variables, loops, conditionals, functions, tracing. "
+            "If this is an independent assessment, only offer encouragement and general strategy — never specific fixes."
+        )
+
+        user_prompt = (
+            f"Student context: {context_summary}\n"
+            f"Activity type: {context.activity_type}\n"
+            f"CT Skill: {skill_id}\n"
+            f"Student asks: {student_message}\n"
+            f"Restricted (independent assessment): {restricted}\n"
+            "Respond helpfully but never reveal private answers or test cases."
+        )
+
+        cache_key = f"captain_byte:ct:{hashlib.sha256(user_prompt.encode()).hexdigest()[:16]}"
+        cached = await cache.get(cache_key)
+        if cached:
+            try:
+                import json as _json
+                data = _json.loads(cached)
+                return CaptainByteResponse(**data)
+            except Exception:
+                pass
+
+        try:
+            from app.services.ai_core import chat_completion
+            result = await chat_completion(
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                model=None,
+                temperature=0.3,
+            )
+            content = result.get("content", "") if isinstance(result, dict) else str(result)
+        except Exception as exc:
+            logger.warning("Captain Byte CT LLM call failed: %s", exc)
+            content = "Captain Byte: I'm having trouble thinking right now. Try re-reading the problem statement and tracing your code step by step."
+
+        response = CaptainByteResponse(
+            message=content,
+            mood="encouraging",
+            assistance_restricted=restricted,
+            parameter_version=self._version,
+        )
+
+        try:
+            import json as _json
+            await cache.set(cache_key, _json.dumps({
+                "message": response.message,
+                "mood": response.mood,
+                "hint_level": response.hint_level,
+                "hints_remaining": response.hints_remaining,
+                "assistance_restricted": response.assistance_restricted,
+                "diagnosis_codes": response.diagnosis_codes,
+                "suggested_next_step": response.suggested_next_step,
+                "context_refs": response.context_refs,
+                "parameter_version": response.parameter_version,
+            }), ttl=CAPTAIN_BYTE_CACHE_TTL)
+        except Exception:
+            pass
+
+        return response
+
+    def _get_ct_hints(self, skill_id: str, level: int) -> Dict[int, str]:
+        """Return CT skill-specific progressive hints."""
+        base_hints = {
+            0: "Captain Byte: Take a step back. What is the problem asking you to compute?",
+            1: "Captain Byte: Look at your variables — which one holds the result you need?",
+            2: "Captain Byte: Trace through with a tiny input. Write down each value as it changes.",
+            3: "Captain Byte: Consider what changes each iteration. What's your loop condition?",
+            4: "Captain Byte: Set up your accumulator before the loop, update inside, return after.",
+        }
+
+        # Skill-specific overrides
+        skill_hints: Dict[str, Dict[int, str]] = {
+            "computational_thinking.variables_state": {
+                0: "Captain Byte: What value does each variable hold right now?",
+                1: "Captain Byte: Does this variable change, or keep its first value?",
+                2: "Captain Byte: Trace line by line — write each variable's value after every assignment.",
+                3: "Captain Byte: Remember: assignment copies a value. It does not create a lasting link.",
+                4: "Captain Byte: Draw a memory diagram: boxes for variables, values inside them.",
+            },
+            "computational_thinking.loop_boundaries": {
+                0: "Captain Byte: How many times should this loop run?",
+                1: "Captain Byte: Does your loop start at 0 or 1? Does it stop at n or n-1?",
+                2: "Captain Byte: range(n) gives 0 to n-1 — n values total. The stop is exclusive.",
+                3: "Captain Byte: Check your loop condition. Should it be < or <=?",
+                4: "Captain Byte: Write out the iteration values: 0, 1, 2, ... until the condition fails.",
+            },
+            "computational_thinking.counters_accumulators": {
+                0: "Captain Byte: Are you counting items, or adding up their values?",
+                1: "Captain Byte: Where do you initialize your total? Before or inside the loop?",
+                2: "Captain Byte: A counter adds 1 each time. An accumulator adds the item's value.",
+                3: "Captain Byte: Initialize your accumulator before the loop. Update inside — never reset.",
+                4: "Captain Byte: Trace with [2, 3, 4]. What should total be after each step?",
+            },
+            "computational_thinking.boolean_logic": {
+                0: "Captain Byte: What is the truth value of each part?",
+                1: "Captain Byte: AND requires both to be true. OR requires at least one true.",
+                2: "Captain Byte: NOT flips the entire result. NOT(True AND False) = NOT(False) = True.",
+                3: "Captain Byte: Evaluate inside parentheses first, then apply operators.",
+                4: "Captain Byte: Write the truth table: all combinations of True/False for each input.",
+            },
+            "computational_thinking.short_circuit": {
+                0: "Captain Byte: Does the result depend on both sides of the operator?",
+                1: "Captain Byte: AND stops at the first False. OR stops at the first True.",
+                2: "Captain Byte: If False AND anything = False, the right side never runs.",
+                3: "Captain Byte: Short-circuit means evaluation stops early when the result is known.",
+                4: "Captain Byte: Trace: does the right side have side effects? They may be skipped.",
+            },
+            "computational_thinking.functions_decomposition": {
+                0: "Captain Byte: What is the function's job? One sentence.",
+                1: "Captain Byte: What inputs does it need? What does it return?",
+                2: "Captain Byte: Break the problem into steps. Each step can be a line of pseudocode.",
+                3: "Captain Byte: Can any step be reused? That's a candidate for its own function.",
+                4: "Captain Byte: Write the function signature: name, parameters, return type.",
+            },
+            "computational_thinking.parameters_return": {
+                0: "Captain Byte: Parameter = variable in the definition. Argument = value at the call.",
+                1: "Captain Byte: The argument's value is copied into the parameter.",
+                2: "Captain Byte: Does your function use return, or just print?",
+                3: "Captain Byte: return sends a value back. print only shows it on screen.",
+                4: "Captain Byte: Capture the result: result = my_function(arg).",
+            },
+            "computational_thinking.scope_state": {
+                0: "Captain Byte: Where is each variable defined? Inside or outside the function?",
+                1: "Captain Byte: Local variables belong only to the function that defines them.",
+                2: "Captain Byte: Can function B see function A's local variables?",
+                3: "Captain Byte: Each function has its own scope — its own box of variables.",
+                4: "Captain Byte: Draw boxes around each function. Variables stay inside their box.",
+            },
+            "computational_thinking.debugging": {
+                0: "Captain Byte: What is the first line where behavior diverges from expected?",
+                1: "Captain Byte: Add print statements to inspect variable values at each step.",
+                2: "Captain Byte: Compare actual output vs expected output — where do they differ?",
+                3: "Captain Byte: Is the bug in the condition, the loop, or the variable update?",
+                4: "Captain Byte: Fix one line at a time, then re-test with the same input.",
+            },
+        }
+
+        return skill_hints.get(skill_id, base_hints)
+
+    def _ct_deterministic_explanation(self, message: str, skill_id: str) -> Optional[str]:
+        """Provide deterministic CT explanations for common student questions."""
+        msg = message.lower()
+
+        if "assignment" in msg or "=" in msg and "==" in msg:
+            if skill_id == "computational_thinking.variables_state":
+                return ("Captain Byte: = is assignment (copy a value). == is comparison (check equality). "
+                        "x = 5 copies 5 into x. x == 5 asks 'is x equal to 5?' — it does not change x.")
+
+        if "off by one" in msg or "range" in msg:
+            if skill_id == "computational_thinking.loop_boundaries":
+                return ("Captain Byte: range(n) produces n values: 0, 1, ..., n-1. "
+                        "The stop value n is exclusive — never produced. "
+                        "range(1, n+1) produces n values: 1, 2, ..., n.")
+
+        if "accumulator" in msg or "total" in msg or "reset" in msg:
+            if skill_id == "computational_thinking.counters_accumulators":
+                return ("Captain Byte: Initialize your accumulator BEFORE the loop. "
+                        "Inside the loop, only update it — never reset it to 0. "
+                        "Resetting inside loses everything from previous iterations.")
+
+        if "short circuit" in msg or "short-circuit" in msg:
+            if skill_id == "computational_thinking.short_circuit":
+                return ("Captain Byte: AND stops at the first False. OR stops at the first True. "
+                        "Remaining operands are not evaluated — including any side effects.")
+
+        if "local" in msg or "scope" in msg:
+            if skill_id == "computational_thinking.scope_state":
+                return ("Captain Byte: Variables defined inside a function are local to that function. "
+                        "Other functions cannot see them. Each function has its own scope.")
+
+        if "return" in msg or "print" in msg:
+            if skill_id == "computational_thinking.parameters_return":
+                return ("Captain Byte: print() shows text on screen but returns nothing. "
+                        "return sends a value back to the caller. "
+                        "Capture it: result = my_function().")
+
+        return None
+
+    def _build_ct_debug_message(
+        self,
+        error: str,
+        code: str,
+        codes: List[str],
+    ) -> str:
+        """Build a deterministic CT debugging message."""
+        if not error:
+            return "Captain Byte: Your code ran but the result wasn't what you expected. Trace through it with a small input."
+
+        parts = ["Captain Byte: I see an issue in your CT solution."]
+        if "assignment_confusion" in codes:
+            parts.append("Check whether you're using = (assignment) when you meant == (comparison).")
+        elif "index_out_of_bounds" in codes:
+            parts.append("You're accessing an index beyond the collection's bounds. Check your loop conditions.")
+        elif "syntax_error" in codes:
+            parts.append("Check for missing colons, parentheses, or indentation.")
+        else:
+            parts.append("Read the error message — it points to the line where things went wrong.")
+
+        parts.append("Trace through with a tiny input, writing down each variable's value.")
+        return " ".join(parts)
 
     # ── Helpers ─────────────────────────────────────────────────────────
 
