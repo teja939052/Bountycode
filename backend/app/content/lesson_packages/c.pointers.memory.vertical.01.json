@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "lesson_id": "c.pointers.memory.vertical.01",
+  "content_version": 1,
+  "skill_id": "c.memory_model",
+  "title": "C Pointers and Memory Laboratory",
+  "description": "Learn how C pointers work: memory addresses, dereferencing, pointer arithmetic, and array boundaries through interactive simulation.",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "language": "c",
+  "activities": [
+    {
+      "id": "concept_studio",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand that a pointer holds a memory address, and dereferencing accesses the value at that address.",
+      "parameters": {
+        "explanation": "In C, every variable lives at a memory address. A pointer variable stores that address instead of a value. The & operator gets an address; the * operator dereferences it (accesses the value at the address).",
+        "diagram": "int x = 42;  int *p = &x;  // p holds &x, *p reads x's value through p"
+      },
+      "allowed_actions": ["inspect", "reset"],
+      "assessment_ref": null,
+      "hints": [
+        "Think of memory as numbered mailboxes. &x gives the mailbox number. *p opens the mailbox at p's number.",
+        "The pointer p doesn't contain 42 — it contains the address where 42 is stored."
+      ],
+      "misconception_ids": ["c.misconception.pointer_holds_value", "c.misconception.dereference_means_address"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "interactive_lab",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": false,
+      "objective": "Manipulate memory cells and pointers to observe address/dereference behavior.",
+      "parameters": {
+        "base_address": 1000,
+        "element_size": 4,
+        "array_values": [10, 20, 30, 40, 50],
+        "initial_pointers": {
+          "p": 2
+        }
+      },
+      "allowed_actions": ["move_pointer", "dereference", "pointer_arithmetic", "assign_through_pointer", "inspect", "reset"],
+      "assessment_ref": null,
+      "hints": [
+        "p points to memory cell at index 2 (address 1008, value 30).",
+        "Move p to index 0 and dereference — you should see value 10.",
+        "Assign through p to change the value at the pointed-to cell."
+      ],
+      "misconception_ids": ["c.misconception.pointer_holds_value", "c.misconception.dereference_means_address"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict_output",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Predict the value obtained through pointer dereference after pointer arithmetic.",
+      "parameters": {
+        "question": "int arr[5] = {10, 20, 30, 40, 50}; int *p = arr + 2; What is *p?",
+        "options": [
+          {"id": "a", "text": "10"},
+          {"id": "b", "text": "20"},
+          {"id": "c", "text": "30"},
+          {"id": "d", "text": "40"}
+        ],
+        "correct_index": 2,
+        "expected_answer": "30"
+      },
+      "allowed_actions": ["select_option", "submit"],
+      "assessment_ref": "c.pointers.memory.vertical.01.predict.assess",
+      "hints": [
+        "arr + 2 advances the pointer by 2 elements (2 * sizeof(int) = 8 bytes).",
+        "arr points to index 0, so arr + 2 points to index 2, which holds 30."
+      ],
+      "misconception_ids": ["c.misconception.pointer_arithmetic_bytes"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "coding_workshop",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a C function that swaps two integers using pointers.",
+      "parameters": {
+        "starter_code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    // Write your swap implementation here\n}\n\nint main() {\n    int x = 10, y = 20;\n    swap(&x, &y);\n    printf(\"x=%d, y=%d\\n\", x, y);\n    return 0;\n}",
+        "language": "c",
+        "test_cases": [
+          {"input": [], "expected": "x=20, y=10"}
+        ]
+      },
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "c.pointers.memory.vertical.01.swap.assess",
+      "hints": [
+        "Use *a to read/write the value at address a.",
+        "Use a temporary variable to hold one value during the swap."
+      ],
+      "misconception_ids": ["c.misconception.swap_without_pointers"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debugging_arena",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find and fix the null pointer dereference bug.",
+      "parameters": {
+        "buggy_code": "#include <stdio.h>\n\nint main() {\n    int *p = NULL;\n    printf(\"Value: %d\\n\", *p);  // BUG: dereferencing NULL\n    return 0;\n}",
+        "language": "c",
+        "expected_failure": "Segmentation fault (null pointer dereference)"
+      },
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "c.pointers.memory.vertical.01.debug.assess",
+      "hints": [
+        "Check if p is NULL before dereferencing it.",
+        "Add: if (p != NULL) { printf(...); } else { printf(\"p is null\\n\"); }"
+      ],
+      "misconception_ids": ["c.misconception.null_dereference"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assessment_arena",
+      "intent": "assessment",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Demonstrate independent understanding of pointers and memory.",
+      "parameters": {
+        "questions": [
+          {
+            "id": "q1",
+            "question": "What does int *p = &x; do?",
+            "options": [
+              "Stores x's value in p",
+              "Stores x's address in p",
+              "Copies x to a new location",
+              "Creates a reference to x"
+            ],
+            "correct_index": 1,
+            "explanation": "&x gets the address of x, and p stores that address."
+          },
+          {
+            "id": "q2",
+            "question": "What happens when you dereference a NULL pointer?",
+            "options": [
+              "Returns 0",
+              "Returns garbage",
+              "Segmentation fault / undefined behavior",
+              "Creates a new object"
+            ],
+            "correct_index": 2,
+            "explanation": "Dereferencing NULL is undefined behavior — typically a segmentation fault."
+          }
+        ]
+      },
+      "allowed_actions": ["select_option", "submit"],
+      "assessment_ref": "c.pointers.memory.vertical.01.assessment.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "skill_review",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Review key pointer concepts and identify gaps.",
+      "parameters": {
+        "review_points": [
+          "&x gets the memory address of x",
+          "*p accesses the value stored at the address p holds",
+          "Pointer arithmetic moves by sizeof(element) bytes",
+          "NULL pointers must not be dereferenced",
+          "Pointers enable pass-by-reference in C"
+        ]
+      },
+      "allowed_actions": ["inspect", "reset"],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [
+    "c.misconception.pointer_holds_value",
+    "c.misconception.dereference_means_address",
+    "c.misconception.pointer_arithmetic_bytes",
+    "c.misconception.swap_without_pointers",
+    "c.misconception.null_dereference"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "c.memory_model",
+    "objective_hint": "C Pointers and Memory Laboratory",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "c.variables",
+    "c.types_integers"
+  ]
+}

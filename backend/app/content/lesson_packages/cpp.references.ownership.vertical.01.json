@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "lesson_id": "cpp.references.ownership.vertical.01",
+  "content_version": 1,
+  "skill_id": "cpp.references",
+  "title": "C++ References, Ownership and Object Lifetime",
+  "description": "Learn how C++ references work, object construction/destruction, ownership transfer, and virtual dispatch through interactive simulation.",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "language": "cpp",
+  "activities": [
+    {
+      "id": "concept_studio",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand C++ references: an alias to an existing object, not a separate copy.",
+      "parameters": {
+        "explanation": "A C++ reference (&) is an alias — another name for an existing object. Unlike pointers, references cannot be null and cannot be rebound to refer to a different object after initialization. int x = 5; int &r = x; // r is another name for x",
+        "contrast": "Pointer: int *p = &x;  *p = 10;  Reference: int &r = x;  r = 10;"
+      },
+      "allowed_actions": ["inspect", "reset"],
+      "assessment_ref": null,
+      "hints": [
+        "A reference is bound at initialization and cannot be changed to refer to another object.",
+        "References must be initialized when declared.",
+        "There is no null reference."
+      ],
+      "misconception_ids": ["cpp.misconception.rebind_reference", "cpp.misconception.null_reference"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "interactive_lab",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": "cpp_polymorphism_v1",
+      "scored": false,
+      "objective": "Observe C++ object lifetime: construction, virtual dispatch, and destruction order.",
+      "parameters": {
+        "classes": [
+          {
+            "name": "Base",
+            "base": null,
+            "virtual_methods": {
+              "identify": {"class": "Base", "name": "identify", "virtual": true}
+            },
+            "non_virtual_methods": {}
+          },
+          {
+            "name": "Derived",
+            "base": "Base",
+            "virtual_methods": {
+              "identify": {"class": "Derived", "name": "identify", "virtual": true}
+            },
+            "non_virtual_methods": {}
+          }
+        ],
+        "objects": [
+          {
+            "id": "obj1",
+            "static_type": "Base",
+            "dynamic_type": "Base",
+            "fields": {}
+          },
+          {
+            "id": "obj2",
+            "static_type": "Base",
+            "dynamic_type": "Derived",
+            "fields": {}
+          }
+        ]
+      },
+      "allowed_actions": ["call_virtual", "call_non_virtual", "inspect", "reset"],
+      "assessment_ref": null,
+      "hints": [
+        "obj1 is statically and dynamically Base — identifies as Base.",
+        "obj2 is statically Base but dynamically Derived — virtual call identifies as Derived.",
+        "Non-virtual calls resolve based on static type, not dynamic type."
+      ],
+      "misconception_ids": ["cpp.misconception.static_vs_dynamic_type", "cpp.misconception.non_virtual_polymorphism"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict_output",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "cpp_polymorphism_v1",
+      "scored": true,
+      "objective": "Predict which class's virtual method is called through a base pointer to a derived object.",
+      "parameters": {
+        "question": "Base *ptr = new Derived(); ptr->identify(); Which class's identify() runs?",
+        "options": [
+          {"id": "a", "text": "Base::identify()"},
+          {"id": "b", "text": "Derived::identify()"},
+          {"id": "c", "text": "Both"},
+          {"id": "c", "text": "Compile error"}
+        ],
+        "correct_index": 1,
+        "expected_answer": "Derived::identify()"
+      },
+      "allowed_actions": ["select_option", "submit"],
+      "assessment_ref": "cpp.references.ownership.vertical.01.predict.assess",
+      "hints": [
+        "Virtual functions use dynamic dispatch — the actual object type determines which method runs.",
+        "ptr is statically Base* but dynamically points to a Derived object.",
+        "The vtable lookup finds Derived::identify()."
+      ],
+      "misconception_ids": ["cpp.misconception.static_vs_dynamic_type"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "coding_workshop",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Implement a C++ class with proper constructor, destructor, and copy semantics (Rule of Three).",
+      "parameters": {
+        "starter_code": "#include <iostream>\n\nclass Buffer {\n    int *data;\n    int size;\npublic:\n    Buffer(int s) : size(s) { data = new int[s]; }\n    // TODO: Implement copy constructor, copy assignment, destructor\n};\n",
+        "language": "cpp",
+        "test_cases": [
+          {"input": [], "expected": "No memory leak or double-free"}
+        ]
+      },
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "cpp.references.ownership.vertical.01.rule_of_three.assess",
+      "hints": [
+        "Rule of Three: if you define a destructor, you likely need copy constructor and copy assignment too.",
+        "Copy constructor: deep-copy the data array.",
+        "Destructor: delete[] data to avoid memory leak.",
+        "Copy assignment: handle self-assignment, free old data, deep-copy new data."
+      ],
+      "misconception_ids": ["cpp.misconception.shallow_copy", "cpp.misconception.memory_leak"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debugging_arena",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find and fix the dangling reference bug.",
+      "parameters": {
+        "buggy_code": "#include <iostream>\nint &getRef() {\n    int x = 42;\n    return x;  // BUG: returns reference to local variable\n}\nint main() {\n    int &r = getRef();\n    std::cout << r << std::endl;\n    return 0;\n}",
+        "language": "cpp",
+        "expected_failure": "Undefined behavior — reference to destroyed local variable"
+      },
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "cpp.references.ownership.vertical.01.debug.assess",
+      "hints": [
+        "Local variable x is destroyed when getRef() returns.",
+        "The reference r refers to destroyed memory — dangling reference.",
+        "Return by value instead of by reference, or use static/dynamic allocation."
+      ],
+      "misconception_ids": ["cpp.misconception.dangling_reference"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assessment_arena",
+      "intent": "assessment",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Demonstrate independent understanding of C++ references and object lifetime.",
+      "parameters": {
+        "questions": [
+          {
+            "id": "q1",
+            "question": "Can a C++ reference be rebound to refer to a different object after initialization?",
+            "options": ["Yes", "No"],
+            "correct_index": 1,
+            "explanation": "References are bound at initialization and cannot be changed to refer to another object."
+          },
+          {
+            "id": "q2",
+            "question": "What is object slicing in C++?",
+            "options": [
+              "Copying a derived object to a base object, losing derived parts",
+              "Deleting an object through a base pointer",
+              "Creating too many objects",
+              "None of the above"
+            ],
+            "correct_index": 0,
+            "explanation": "Object slicing occurs when a derived object is copied to a base-type variable, discarding the derived-specific members."
+          }
+        ]
+      },
+      "allowed_actions": ["select_option", "submit"],
+      "assessment_ref": "cpp.references.ownership.vertical.01.assessment.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [
+    "cpp.misconception.rebind_reference",
+    "cpp.misconception.null_reference",
+    "cpp.misconception.static_vs_dynamic_type",
+    "cpp.misconception.non_virtual_polymorphism",
+    "cpp.misconception.shallow_copy",
+    "cpp.misconception.memory_leak",
+    "cpp.misconception.dangling_reference"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "cpp.references",
+    "objective_hint": "C++ References, Ownership and Object Lifetime",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "cpp.classes_objects",
+    "cpp.constructors_destructors"
+  ]
+}

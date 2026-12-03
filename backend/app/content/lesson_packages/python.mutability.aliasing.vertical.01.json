@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "lesson_id": "python.mutability.aliasing.vertical.01",
+  "content_version": 1,
+  "skill_id": "python.object_references",
+  "title": "Python Mutability, Aliasing and Copying",
+  "description": "Learn how Python names bind to objects, how mutation through one name affects aliases, and when copies break the alias through interactive simulation.",
+  "estimated_minutes": 30,
+  "experience": "discovery_lab",
+  "language": "python",
+  "activities": [
+    {
+      "id": "concept_studio",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Understand that Python names are labels bound to objects, not containers. Multiple names can label the same object (aliasing).",
+      "parameters": {
+        "explanation": "In Python, a variable is a name that refers to an object. a = [1, 2, 3] creates a list object and binds the name a to it. b = a binds b to the same object — both names are aliases. Mutating through b (b[0] = 99) is visible through a because they share the same object. Reassignment (b = [9, 9, 9]) rebinds b to a new object, leaving a unchanged.",
+        "key_distinction": "Mutation changes the object. Reassignment changes which object a name refers to."
+      },
+      "allowed_actions": ["inspect", "reset"],
+      "assessment_ref": null,
+      "hints": [
+        "Names are labels, not boxes. Two names can label the same object.",
+        "Mutation via one name is visible through all aliases.",
+        "Reassignment only changes the one name you assign to."
+      ],
+      "misconception_ids": ["py.misconception.names_are_boxes", "py.misconception.assignment_copies"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "interactive_lab",
+      "intent": "discover",
+      "widget_id": "memory_pointer",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": false,
+      "objective": "Manipulate Python name bindings and object mutation to observe aliasing behavior.",
+      "parameters": {
+        "objects": [
+          {
+            "id": "list1",
+            "type": "list",
+            "value": [1, 2, 3]
+          }
+        ],
+        "names": {
+          "a": "list1",
+          "b": "list1"
+        }
+      },
+      "allowed_actions": ["bind_name", "mutate_object", "inspect", "reassign_name", "copy_object", "reset"],
+      "assessment_ref": null,
+      "hints": [
+        "a and b both label list1. Mutating through b changes what a sees.",
+        "b = a.copy() creates a new list object bound to b — mutations through b no longer affect a.",
+        "b = [9, 9, 9] rebinds b to a new object; a still points to the original list."
+      ],
+      "misconception_ids": ["py.misconception.names_are_boxes", "py.misconception.assignment_copies"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict_output",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Predict the result of mutation through an alias.",
+      "parameters": {
+        "question": "a = [1, 2, 3]; b = a; b[0] = 99. What is a[0]?",
+        "options": [
+          {"id": "a", "text": "1"},
+          {"id": "b", "text": "99"},
+          {"id": "c", "text": "Error"},
+          {"id": "d", "text": "None"}
+        ],
+        "correct_index": 1,
+        "expected_answer": "99"
+      },
+      "allowed_actions": ["select_option", "submit"],
+      "assessment_ref": "python.mutability.aliasing.vertical.01.predict.assess",
+      "hints": [
+        "b = a makes b an alias for the same list object.",
+        "b[0] = 99 mutates the shared list, so a[0] is also 99."
+      ],
+      "misconception_ids": ["py.misconception.assignment_copies"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "coding_workshop",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write Python code demonstrating aliasing vs. copying with lists.",
+      "parameters": {
+        "starter_code": "def demo_aliasing():\n    a = [1, 2, 3]\n    b = a\n    b.append(4)\n    print(a)  # What does this print?\n\n    # Now demonstrate copying:\n    c = [1, 2, 3]\n    d = c.copy()\n    d.append(4)\n    print(c)  # What does this print?\n\ndemo_aliasing()\n",
+        "language": "python",
+        "test_cases": [
+          {"input": [], "expected": "[1, 2, 3, 4]\\n[1, 2, 3]"}
+        ]
+      },
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "python.mutability.aliasing.vertical.01.construct.assess",
+      "hints": [
+        "b = a makes b an alias — appending to b affects a too.",
+        "d = c.copy() creates a separate list — appending to d does not affect c.",
+        "Expected output: [1, 2, 3, 4] on first print, [1, 2, 3] on second."
+      ],
+      "misconception_ids": ["py.misconception.assignment_copies"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debugging_arena",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find and fix the mutable default argument bug.",
+      "parameters": {
+        "buggy_code": "def add_item(item, my_list=[]):\n    my_list.append(item)\n    return my_list\n\nprint(add_item(1))  # [1]\nprint(add_item(2))  # BUG: [1, 2] instead of [2]\nprint(add_item(3))  # BUG: [1, 2, 3] instead of [3]",
+        "language": "python",
+        "expected_failure": "Mutable default argument retains state across calls"
+      },
+      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "assessment_ref": "python.mutability.aliasing.vertical.01.debug.assess",
+      "hints": [
+        "Default arguments are evaluated once at function definition time, not at call time.",
+        "The same list object is reused across all calls.",
+        "Use None as default and create a new list inside the function."
+      ],
+      "misconception_ids": ["py.misconception.mutable_default_argument"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "assessment_arena",
+      "intent": "assessment",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Demonstrate independent understanding of Python references and mutability.",
+      "parameters": {
+        "questions": [
+          {
+            "id": "q1",
+            "question": "After a = [1, 2, 3]; b = a; b.append(4), what is a?",
+            "options": [
+              "[1, 2, 3]",
+              "[1, 2, 3, 4]",
+              "Error",
+              "None"
+            ],
+            "correct_index": 1,
+            "explanation": "b is an alias for a's list, so mutating b affects a."
+          },
+          {
+            "id": "q2",
+            "question": "After a = [1, 2, 3]; b = a; b = [9, 9, 9], what is a?",
+            "options": [
+              "[9, 9, 9]",
+              "[1, 2, 3]",
+              "Error",
+              "None"
+            ],
+            "correct_index": 1,
+            "explanation": "b = [9, 9, 9] rebinds b to a new list; a still refers to the original list."
+          }
+        ]
+      },
+      "allowed_actions": ["select_option", "submit"],
+      "assessment_ref": "python.mutability.aliasing.vertical.01.assessment.assess",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [
+    "py.misconception.names_are_boxes",
+    "py.misconception.assignment_copies",
+    "py.misconception.mutable_default_argument"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "python.object_references",
+    "objective_hint": "Python Mutability, Aliasing and Copying",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.variables",
+    "coding.lists"
+  ]
+}
