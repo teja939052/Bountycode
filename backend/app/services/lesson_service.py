@@ -4,6 +4,7 @@ All answer evaluation is server-authoritative — answer keys never leak to the 
 XP is not written here; it originates exclusively from the canonical gamification ledger.
 """
 from typing import Dict, List, Optional, Any, Tuple
+from uuid import uuid5, UUID, NAMESPACE_URL
 
 from sqlalchemy import select, desc, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -11,7 +12,48 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.content.curriculum.registry import get_lesson_dict, LESSON_REGISTRY, LESSON_SLUGS
 from app.database import get_session_factory
 from app.repositories.learning import UserLearningProgressRepository
-from app.models.learning import UserLearningProgress
+from app.models.learning import UserLearningProgress, LearningModule
+
+
+LESSON_NAMESPACE = UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
+
+
+def _lesson_slug_to_module_id(slug: str) -> UUID:
+    """Deterministic UUID v5 from lesson slug for module_id FK."""
+    return uuid5(LESSON_NAMESPACE, slug)
+
+
+async def _get_or_create_module_id(
+    session: AsyncSession,
+    lesson_slug: str,
+) -> UUID:
+    """Get or create a learning_modules entry for a lesson slug, returning its UUID."""
+    module_id = _lesson_slug_to_module_id(lesson_slug)
+
+    # Check if entry exists
+    result = await session.execute(
+        select(LearningModule).where(LearningModule.id == module_id)
+    )
+    if result.scalar_one_or_none():
+        return module_id
+
+    # Insert minimal entry
+    lesson = get_lesson_dict(lesson_slug)
+    session.add(
+        LearningModule(
+            id=module_id,
+            question_id=lesson_slug,
+            title=lesson.get("title", lesson_slug) if lesson else lesson_slug,
+            description=lesson.get("theory", "")[:200] if lesson else "",
+            difficulty="beginner",
+            estimated_time_minutes=lesson.get("duration_min", 15) if lesson else 15,
+            steps=lesson.get("steps", []) if lesson else [],
+            xp_reward=lesson.get("xp_reward", 120) if lesson else 120,
+            topic=lesson.get("domain", "general") if lesson else "general",
+        )
+    )
+    await session.flush()
+    return module_id
 
 
 async def _run(operation):
@@ -129,10 +171,11 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
     lesson assessment score and completion flag.
     """
     async def _op(session: AsyncSession):
+        module_id = await _get_or_create_module_id(session, lesson_id)
         result = await session.execute(
             select(UserLearningProgress).where(
                 UserLearningProgress.user_id == user_id,
-                UserLearningProgress.module_id == lesson_id,
+                UserLearningProgress.module_id == module_id,
             )
         )
         progress = result.scalar_one_or_none()
@@ -143,7 +186,7 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
         else:
             progress = UserLearningProgress(
                 user_id=user_id,
-                module_id=lesson_id,
+                module_id=module_id,
                 xp_earned=int(score),
                 current_step=1,
                 completed_steps=[],
@@ -155,8 +198,8 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
         await session.flush()
         await session.refresh(progress)
         return {
-            "user_id": str(progress.user_id),
-            "lesson_id": str(progress.module_id),
+            "user_id": user_id,
+            "lesson_id": lesson_id,
             "completed": bool(progress.completed_at is not None),
             "score": progress.xp_earned,
             "current_step": progress.current_step,
@@ -183,6 +226,8 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
         if not lesson:
             raise ValueError(f"Lesson not found: {lesson_id}")
 
+        module_id = await _get_or_create_module_id(session, lesson_id)
+
         step = _find_step(lesson, step_id)
         if step is None:
             raise ValueError(f"Step not found: {step_id} in lesson {lesson_id}")
@@ -190,7 +235,7 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
         result = await session.execute(
             select(UserLearningProgress).where(
                 UserLearningProgress.user_id == user_id,
-                UserLearningProgress.module_id == lesson_id,
+                UserLearningProgress.module_id == module_id,
             )
         )
         progress = result.scalar_one_or_none()
@@ -218,7 +263,7 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
         else:
             progress = UserLearningProgress(
                 user_id=user_id,
-                module_id=lesson_id,
+                module_id=module_id,
                 completed_steps=exposure_steps,
                 current_step=len(exposure_steps),
                 xp_earned=0,

@@ -1,13 +1,8 @@
 """Gamification service — PostgreSQL-backed, no MongoDB."""
 from datetime import datetime, timezone
-from typing import Dict, List, Optional, Set
+from typing import Dict, List, Optional
+from uuid import UUID
 from app.database import get_session
-
-
-# In-memory dedup cache for idempotency keys (survives within process lifetime).
-# Callers should supply unique idempotency keys; repeated submissions with the
-# same key are ignored after the first successful record.
-_IDEMPOTENCY_CACHE: Set[str] = set()
 
 
 def _calculate_level(xp: int) -> int:
@@ -76,56 +71,26 @@ async def record_practice(
 ) -> dict:
     """Record practice activity and award XP.
 
-    Idempotency: if the same idempotency_key is supplied twice, the second
-    submission returns the deduplicated result without awarding additional XP.
+    Delegates to the canonical PostgreSQL-backed
+    PostgresGamificationService.record_practice(), which provides
+    database-enforced idempotency via the xp_event_ledger table.
+
+    All XP/coin/stars/streak writes go through this single canonical
+    writer — no in-memory caches, no competing writers.
     """
-    # Idempotency guard: reject duplicate submissions
-    if idempotency_key:
-        if idempotency_key in _IDEMPOTENCY_CACHE:
-            return {
-                "xp_gained": 0,
-                "coins_earned": 0,
-                "new_badges": [],
-                "new_streak": 0,
-                "level_up": False,
-                "deduplicated": True,
-            }
-        _IDEMPOTENCY_CACHE.add(idempotency_key)
+    from app.services.postgres_gamification import PostgresGamificationService
+    from app.database import get_session
 
     async with get_session() as session:
-        from app.models.gamification import GamificationProfile
-        from sqlalchemy import select
-        result = await session.execute(
-            select(GamificationProfile).where(GamificationProfile.user_id == user_id)
+        service = PostgresGamificationService(session)
+        return await service.record_practice(
+            user_id=UUID(user_id),
+            activity_type=activity_type,
+            score=score,
+            metadata=metadata,
+            role=role,
+            idempotency_key=idempotency_key,
         )
-        profile = result.scalar_one_or_none()
-        if not profile:
-            profile = GamificationProfile(
-                user_id=user_id,
-                xp=0,
-                level=1,
-                coins=0,
-                stars=0,
-                streak=0,
-            )
-            session.add(profile)
-        # Calculate XP gain
-        xp_gained = int(score * 10)
-        profile.xp += xp_gained
-        profile.coins += xp_gained // 10
-        # Update level based on XP
-        new_level = 1 + (profile.xp // 1000)
-        if profile.level != new_level:
-            profile.level = new_level
-        await session.commit()
-    return {
-        "xp_gained": xp_gained,
-        "coins_earned": xp_gained // 10,
-        "new_badges": [],
-        "new_streak": profile.streak,
-        "level_up": profile.level > 1,
-        "deduplicated": False,
-    }
 
 
 async def get_gamification_profile(user_id: str) -> dict:

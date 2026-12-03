@@ -53,15 +53,23 @@ export default function MyProgress() {
             (s: any) => s.skill_id && s.skill_id.startsWith(lang + ".")
           ) || [];
 
-          // Distinguish insufficient evidence from actual zero performance
+          // Consume authoritative mastery from backend - do not compute
+          // frontend-derived mastery levels. Each skill carries its own
+          // mastery_level and mastery_probability from the backend.
           const hasEvidence = langSkills.length > 0;
-          const avgScore = hasEvidence
+          const avgProbability = hasEvidence
             ? langSkills.reduce((sum: number, s: any) => sum + (s.mastery_probability || 0), 0) / langSkills.length
             : null;
 
           setLangProgress((prev) => ({ ...prev, [lang]: {
-            score: hasEvidence ? Math.round(avgScore * 100) : null,
+            score: hasEvidence ? Math.round(avgProbability * 100) : null,
             mastery_level: hasEvidence ? langSkills[0]?.mastery_level || "beginner" : null,
+            skills: langSkills.map((s: any) => ({
+              skill_id: s.skill_id,
+              name: s.name,
+              score: s.score,
+              mastery_level: s.mastery_level,
+            })),
             skills_count: langSkills.length,
             has_evidence: hasEvidence,
           } }));
@@ -146,6 +154,7 @@ export default function MyProgress() {
               const prog = langProgress[lang];
               const hasEvidence = prog?.has_evidence || false;
               const color = LANGUAGE_COLORS[lang] || "text-gray-600";
+              const skills = prog?.skills || [];
               return (
                 <AnimatedCard key={lang} className="p-4">
                   <div className="flex items-center justify-between mb-2">
@@ -166,6 +175,16 @@ export default function MyProgress() {
                     <span>{hasEvidence ? prog.score + "% mastery" : "No data"}</span>
                     <span>{prog?.skills_count || 0} skills</span>
                   </div>
+                  {hasEvidence && skills.length > 0 && (
+                    <div className="mt-2 space-y-1">
+                      {skills.map((s: any) => (
+                        <div key={s.skill_id} className="flex items-center justify-between text-[10px] text-text-muted">
+                          <span className="truncate" title={s.name}>{s.name}</span>
+                          <span className="font-mono">{s.mastery_level}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {!hasEvidence && (
                     <p className="text-[10px] text-text-muted mt-1">Complete the diagnostic to see mastery</p>
                   )}
