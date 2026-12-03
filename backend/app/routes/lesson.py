@@ -161,31 +161,16 @@ async def submit_transfer(slug: str, req: BuildSubmitRequest, user=Depends(get_c
 
 @router.post("/{slug}/predict")
 async def check_prediction(slug: str, req: PredictRequest, user=Depends(get_current_user)):
-    return _service(slug).check_prediction(req.answer)
+    return await _service(slug).check_prediction(req.answer)
 
 
 @router.post("/{slug}/assess")
 async def check_assessment(slug: str, req: AssessRequest, user=Depends(get_current_user)):
-    return _service(slug).check_assessment(req.answers)
+    return await _service(slug).check_assessment(req.answers)
 
 
 @router.post("/{slug}/complete")
 async def complete_lesson(slug: str, req: CompleteRequest, user=Depends(get_current_user)):
-    svc = _service(slug)
-    result = await svc.complete_lesson(
-        user_id=user["id"],
-        score=req.score,
-        time_spent_seconds=req.time_spent_seconds,
-        role=user.get("role") or user.get("target_role") or "sde",
-    )
-    result["lesson_completed"] = req.score >= svc.get_lesson()["assessment"]["mastery_threshold"]
-    # Record lesson completion for funnel observability.
-    try:
-        await record_event(
-            user["id"],
-            "first_lesson_completed",
-            {"lesson_slug": slug, "score": req.score},
-        )
-    except Exception:
-        pass
-    return result
+    # The legacy endpoint accepts an arbitrary client score and has no
+    # server-owned encounter identity. Do not persist it as learning evidence.
+    raise HTTPException(status_code=409, detail="Use a server-graded lesson runtime session to complete this lesson")
