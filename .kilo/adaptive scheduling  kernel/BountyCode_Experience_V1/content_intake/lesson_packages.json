@@ -1,0 +1,3442 @@
+[
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.c-array-boundary",
+    "content_version": 1,
+    "skill_id": "c.arrays_c",
+    "title": "Array boundaries and valid memory access",
+    "estimated_minutes": 14,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.c-array-boundary.predict",
+        "intent": "predict",
+        "widget_id": "numerical_entry",
+        "objective": "For int a[4], what is the largest valid index?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.c-array-boundary.predict",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "For int a[4], what is the largest valid index? Enter an integer."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.c-array-boundary.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.c-array-boundary.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Array boundaries and valid memory access",
+            "paragraphs": [
+              "An array of n elements has valid indices 0 through n−1. The loop condition is checked before each iteration; it must prevent an access at index n.",
+              "In C, out-of-bounds access has undefined behavior. A program that appears to work on one run is not evidence of safety. Check the bound before reading or writing."
+            ],
+            "example": "int a[] = {4, 7, 2};\nint sum = 0;\nfor (int i = 0; i < 3; ++i) sum += a[i];"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.c-array-boundary.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which condition safely traverses all n elements from i = 0?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.c-array-boundary.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which condition safely traverses all n elements from i = 0?",
+            "options": [
+              {
+                "id": "a",
+                "text": "i > n"
+              },
+              {
+                "id": "b",
+                "text": "i <= n"
+              },
+              {
+                "id": "c",
+                "text": "i == n"
+              },
+              {
+                "id": "d",
+                "text": "i < n"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.c-array-boundary.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.c-array-boundary.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "An empty logical array has n = 0. How many reads should a traversal perform?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.c-array-boundary.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "An empty logical array has n = 0. How many reads should a traversal perform?",
+            "options": [
+              {
+                "id": "a",
+                "text": "1"
+              },
+              {
+                "id": "b",
+                "text": "Depends on a[0]"
+              },
+              {
+                "id": "c",
+                "text": "0"
+              },
+              {
+                "id": "d",
+                "text": "Undefined even without access"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.c-array-boundary.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "C",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.cpp-reference",
+    "content_version": 1,
+    "skill_id": "cpp.stl_containers",
+    "title": "Vectors: copies, references and mutation",
+    "estimated_minutes": 14,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.cpp-reference.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "After the example, what is a?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cpp-reference.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "After the example, what is a?",
+            "options": [
+              {
+                "id": "a",
+                "text": "[9,8]"
+              },
+              {
+                "id": "b",
+                "text": "[2,8]"
+              },
+              {
+                "id": "c",
+                "text": "[2,5]"
+              },
+              {
+                "id": "d",
+                "text": "[9,5]"
+              }
+            ],
+            "context": "std::vector<int> a{2, 5};\nauto b = a;\nauto& c = a;\nb[0] = 9;\nc[1] = 8;"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cpp-reference.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.cpp-reference.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Vectors: copies, references and mutation",
+            "paragraphs": [
+              "A vector owns its elements. Copying a vector creates an independent container; binding a reference creates another name for the same container.",
+              "A reference to an element can become invalid when a vector reallocates. Do not assume an element reference survives push_back."
+            ],
+            "example": "std::vector<int> a{2, 5};\nauto b = a;\nauto& c = a;\nb[0] = 9;\nc[1] = 8;"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.cpp-reference.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which declaration aliases vector a?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cpp-reference.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which declaration aliases vector a?",
+            "options": [
+              {
+                "id": "a",
+                "text": "auto b = std::vector<int>(a);"
+              },
+              {
+                "id": "b",
+                "text": "auto b = a.size();"
+              },
+              {
+                "id": "c",
+                "text": "auto b = a;"
+              },
+              {
+                "id": "d",
+                "text": "auto& b = a;"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cpp-reference.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.cpp-reference.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "What is unsafe after push_back triggers reallocation?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cpp-reference.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "What is unsafe after push_back triggers reallocation?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Accessing a valid index again"
+              },
+              {
+                "id": "b",
+                "text": "Reading size()"
+              },
+              {
+                "id": "c",
+                "text": "Using a previously stored reference to an element"
+              },
+              {
+                "id": "d",
+                "text": "Creating a new iterator"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cpp-reference.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "C++",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.python-alias",
+    "content_version": 1,
+    "skill_id": "python.object_references",
+    "title": "Names, aliasing and shallow copies",
+    "estimated_minutes": 13,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.python-alias.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "What is a after the example?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.python-alias.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "What is a after the example?",
+            "options": [
+              {
+                "id": "a",
+                "text": "[[1],[2]]"
+              },
+              {
+                "id": "b",
+                "text": "[[1],[2],[3]]"
+              },
+              {
+                "id": "c",
+                "text": "[[1,9],[2]]"
+              },
+              {
+                "id": "d",
+                "text": "[[1,9],[2],[3]]"
+              }
+            ],
+            "context": "a = [[1], [2]]\nb = a.copy()\nb[0].append(9)\nb.append([3])"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.python-alias.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.python-alias.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Names, aliasing and shallow copies",
+            "paragraphs": [
+              "Python assignment binds a name to an object; it does not automatically copy that object. Mutating a shared list is visible through all aliases.",
+              "A shallow copy creates a new outer container but preserves references to nested objects. Rebinding a name is different from mutating its object."
+            ],
+            "example": "a = [[1], [2]]\nb = a.copy()\nb[0].append(9)\nb.append([3])"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.python-alias.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "a=[1]; b=a; b=[2]. What is a?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.python-alias.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "a=[1]; b=a; b=[2]. What is a?",
+            "options": [
+              {
+                "id": "a",
+                "text": "None"
+              },
+              {
+                "id": "b",
+                "text": "[]"
+              },
+              {
+                "id": "c",
+                "text": "[2]"
+              },
+              {
+                "id": "d",
+                "text": "[1]"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.python-alias.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.python-alias.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which operation creates an independent outer list?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.python-alias.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which operation creates an independent outer list?",
+            "options": [
+              {
+                "id": "a",
+                "text": "b=a; b[0]=0"
+              },
+              {
+                "id": "b",
+                "text": "b=a"
+              },
+              {
+                "id": "c",
+                "text": "b=a; b.append(0)"
+              },
+              {
+                "id": "d",
+                "text": "b=a.copy()"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.python-alias.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Python",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.java-dispatch",
+    "content_version": 1,
+    "skill_id": "java.method_overriding",
+    "title": "Dynamic dispatch and overriding",
+    "estimated_minutes": 15,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.java-dispatch.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "What is printed?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.java-dispatch.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "What is printed?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Compilation error"
+              },
+              {
+                "id": "b",
+                "text": "A B"
+              },
+              {
+                "id": "c",
+                "text": "B"
+              },
+              {
+                "id": "d",
+                "text": "A"
+              }
+            ],
+            "context": "class A { String speak(){ return \"A\"; } }\nclass B extends A { @Override String speak(){ return \"B\"; } }\nA x = new B();\nSystem.out.println(x.speak());"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.java-dispatch.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.java-dispatch.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Dynamic dispatch and overriding",
+            "paragraphs": [
+              "For an overridden instance method, Java selects the implementation using the runtime class of the receiver. The declared reference type still controls which members are accessible at compile time.",
+              "Overloading selects a signature at compile time; overriding selects an implementation at runtime. Static methods are hidden, not dynamically overridden."
+            ],
+            "example": "class A { String speak(){ return \"A\"; } }\nclass B extends A { @Override String speak(){ return \"B\"; } }\nA x = new B();\nSystem.out.println(x.speak());"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.java-dispatch.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "If B declares only void extra(), can x.extra() compile with x declared A?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.java-dispatch.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "If B declares only void extra(), can x.extra() compile with x declared A?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Yes, always"
+              },
+              {
+                "id": "b",
+                "text": "Yes, because x is B"
+              },
+              {
+                "id": "c",
+                "text": "No, unless A exposes it or x is appropriately cast"
+              },
+              {
+                "id": "d",
+                "text": "Only if extra is static"
+              }
+            ],
+            "context": "A x = new B(); B extends A."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.java-dispatch.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.java-dispatch.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which mechanism chooses between f(int) and f(String)?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.java-dispatch.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which mechanism chooses between f(int) and f(String)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Dynamic allocation"
+              },
+              {
+                "id": "b",
+                "text": "Overloading"
+              },
+              {
+                "id": "c",
+                "text": "Garbage collection"
+              },
+              {
+                "id": "d",
+                "text": "Overriding"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.java-dispatch.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Java",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.pseudocode-accumulator",
+    "content_version": 1,
+    "skill_id": "pseudocode.accumulator_patterns",
+    "title": "Trace an accumulator, not just the output",
+    "estimated_minutes": 12,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.pseudocode-accumulator.predict",
+        "intent": "predict",
+        "widget_id": "numerical_entry",
+        "objective": "What is printed?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.pseudocode-accumulator.predict",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "What is printed? Enter an integer.",
+            "context": "sum = 0\ni = 1\nwhile i <= 5:\n    sum = sum + i\n    i = i + 1\nprint sum"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.pseudocode-accumulator.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.pseudocode-accumulator.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Trace an accumulator, not just the output",
+            "paragraphs": [
+              "An accumulator holds the result of work already processed. At the start of iteration i, sum contains the sum of integers 1 through i−1.",
+              "The invariant explains both initialization and the final result. Changing <= to < changes the set of processed values."
+            ],
+            "example": "sum = 0\ni = 1\nwhile i <= 5:\n    sum = sum + i\n    i = i + 1\nprint sum"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.pseudocode-accumulator.experiment",
+        "intent": "discover",
+        "widget_id": "execution_lab",
+        "objective": "Step through the experiment and compare with your prediction",
+        "parameters": {
+          "kind": "program",
+          "scenario": "loop",
+          "limit": 5,
+          "inclusive": true
+        },
+        "scored": false,
+        "allowed_actions": [
+          "step_forward",
+          "step_backward",
+          "reset"
+        ],
+        "simulation_engine_id": "programming_state_v1",
+        "completion_condition": "server_verified_experiment_complete"
+      },
+      {
+        "id": "bc.exp.v1.pseudocode-accumulator.practice",
+        "intent": "construct",
+        "widget_id": "numerical_entry",
+        "objective": "If the condition becomes i < 5, what is printed?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.pseudocode-accumulator.practice",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "If the condition becomes i < 5, what is printed? Enter an integer.",
+            "context": "sum = 0\ni = 1\nwhile i <= 5:\n    sum = sum + i\n    i = i + 1\nprint sum"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.pseudocode-accumulator.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.pseudocode-accumulator.transfer",
+        "intent": "transfer",
+        "widget_id": "numerical_entry",
+        "objective": "For the inclusive loop with limit 0, what is printed?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.pseudocode-accumulator.transfer",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "For the inclusive loop with limit 0, what is printed? Enter an integer.",
+            "context": "sum = 0\ni = 1\nwhile i <= 5:\n    sum = sum + i\n    i = i + 1\nprint sum"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.pseudocode-accumulator.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Pseudocode",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.binary-search",
+    "content_version": 1,
+    "skill_id": "dsa.binary_search",
+    "title": "Binary search: preserve the search interval",
+    "estimated_minutes": 16,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.binary-search.predict",
+        "intent": "predict",
+        "widget_id": "numerical_entry",
+        "objective": "For [2,5,8,12,16,23] and target 16, first mid is 2. What is next lo?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.binary-search.predict",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "For [2,5,8,12,16,23] and target 16, first mid is 2. What is next lo? Enter an integer."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.binary-search.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.binary-search.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Binary search: preserve the search interval",
+            "paragraphs": [
+              "Binary search requires a sorted search space. Keep the invariant: if the target exists and has not been found, it lies inside the inclusive interval [lo, hi].",
+              "When a[mid] is too small, discard mid and all smaller indices. When it is too large, discard mid and all larger indices. Every iteration shrinks the interval."
+            ],
+            "example": "lo = 0; hi = len(a)-1\nwhile lo <= hi:\n    mid = (lo+hi)//2\n    if a[mid] == target: return mid\n    if a[mid] < target: lo = mid+1\n    else: hi = mid-1\nreturn -1"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.binary-search.experiment",
+        "intent": "discover",
+        "widget_id": "execution_lab",
+        "objective": "Step through the experiment and compare with your prediction",
+        "parameters": {
+          "kind": "program",
+          "scenario": "binary_search",
+          "a": [
+            2,
+            5,
+            8,
+            12,
+            16,
+            23
+          ],
+          "target": 16
+        },
+        "scored": false,
+        "allowed_actions": [
+          "step_forward",
+          "step_backward",
+          "reset"
+        ],
+        "simulation_engine_id": "programming_state_v1",
+        "completion_condition": "server_verified_experiment_complete"
+      },
+      {
+        "id": "bc.exp.v1.binary-search.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Why can lo=mid cause an infinite loop?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.binary-search.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Why can lo=mid cause an infinite loop?",
+            "options": [
+              {
+                "id": "a",
+                "text": "mid can equal lo"
+              },
+              {
+                "id": "b",
+                "text": "mid is always negative"
+              },
+              {
+                "id": "c",
+                "text": "hi becomes zero"
+              },
+              {
+                "id": "d",
+                "text": "Sorting is lost"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.binary-search.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.binary-search.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "For sorted [1,4,4,4,9], ordinary binary search finds a 4. Is it guaranteed to find the first 4?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.binary-search.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "For sorted [1,4,4,4,9], ordinary binary search finds a 4. Is it guaranteed to find the first 4?",
+            "options": [
+              {
+                "id": "a",
+                "text": "No"
+              },
+              {
+                "id": "b",
+                "text": "Yes"
+              },
+              {
+                "id": "c",
+                "text": "Only if 4 is positive"
+              },
+              {
+                "id": "d",
+                "text": "Only for odd length"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.binary-search.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "DSA",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.bfs-queue",
+    "content_version": 1,
+    "skill_id": "dsa.bfs",
+    "title": "BFS: discovery, queue and shortest paths",
+    "estimated_minutes": 16,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.bfs-queue.predict",
+        "intent": "predict",
+        "widget_id": "numerical_entry",
+        "objective": "With A→B,C; B→D; C→D,E, what is distance(A,E)?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.bfs-queue.predict",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "With A→B,C; B→D; C→D,E, what is distance(A,E)? Enter an integer."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.bfs-queue.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.bfs-queue.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "BFS: discovery, queue and shortest paths",
+            "paragraphs": [
+              "Breadth-first search processes vertices in increasing distance from a start vertex in an unweighted graph. Mark a vertex when enqueuing it, not when dequeuing it, to avoid duplicate queue entries.",
+              "The first discovery of a vertex gives a shortest unweighted distance. Adjacency order can change traversal order within a level but not shortest distances."
+            ],
+            "example": "queue = [A]; distance[A] = 0\nwhile queue:\n    u = dequeue()\n    for v in neighbors(u):\n        if v not discovered:\n            distance[v] = distance[u]+1\n            enqueue(v)"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.bfs-queue.experiment",
+        "intent": "discover",
+        "widget_id": "graph_lab",
+        "objective": "Step through the experiment and compare with your prediction",
+        "parameters": {
+          "kind": "bfs",
+          "graph": {
+            "A": [
+              "B",
+              "C"
+            ],
+            "B": [
+              "D"
+            ],
+            "C": [
+              "D",
+              "E"
+            ],
+            "D": [],
+            "E": []
+          },
+          "start": "A"
+        },
+        "scored": false,
+        "allowed_actions": [
+          "step_forward",
+          "step_backward",
+          "reset"
+        ],
+        "simulation_engine_id": "bfs_v1",
+        "completion_condition": "server_verified_experiment_complete"
+      },
+      {
+        "id": "bc.exp.v1.bfs-queue.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "When should D be marked discovered?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.bfs-queue.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "When should D be marked discovered?",
+            "options": [
+              {
+                "id": "a",
+                "text": "When dequeued for the second time"
+              },
+              {
+                "id": "b",
+                "text": "Never"
+              },
+              {
+                "id": "c",
+                "text": "When first enqueued"
+              },
+              {
+                "id": "d",
+                "text": "Only after all neighbors finish"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.bfs-queue.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.bfs-queue.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which graph property is needed for BFS distance to equal minimum total path cost?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.bfs-queue.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which graph property is needed for BFS distance to equal minimum total path cost?",
+            "options": [
+              {
+                "id": "a",
+                "text": "All edges have distinct costs"
+              },
+              {
+                "id": "b",
+                "text": "Graph is a tree"
+              },
+              {
+                "id": "c",
+                "text": "All edges have equal unit cost"
+              },
+              {
+                "id": "d",
+                "text": "Graph is complete"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.bfs-queue.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "DSA",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.sql-left-join",
+    "content_version": 1,
+    "skill_id": "sql.left_join",
+    "title": "LEFT JOIN: duplicates and missing matches",
+    "estimated_minutes": 16,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.sql-left-join.predict",
+        "intent": "predict",
+        "widget_id": "numerical_entry",
+        "objective": "Using the lab tables, how many result rows does the LEFT JOIN produce?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.sql-left-join.predict",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "Using the lab tables, how many result rows does the LEFT JOIN produce? Enter an integer.",
+            "context": "employee(name, dept_id): (Ana,1), (Ben,2), (Cy,NULL)\ndept(id,label): (1,Ops), (1,Support), (NULL,Unknown)"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.sql-left-join.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.sql-left-join.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "LEFT JOIN: duplicates and missing matches",
+            "paragraphs": [
+              "A LEFT JOIN returns each matching pair and one NULL-extended row for each left row with no match. Duplicate keys on the right can multiply output rows.",
+              "SQL equality with NULL is UNKNOWN, not TRUE. A right-table filter in WHERE can remove NULL-extended rows, unlike a condition placed in ON."
+            ],
+            "example": "SELECT e.name, d.label\nFROM employee e LEFT JOIN dept d\nON e.dept_id = d.id;"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.sql-left-join.experiment",
+        "intent": "discover",
+        "widget_id": "relational_lab",
+        "objective": "Step through the experiment and compare with your prediction",
+        "parameters": {
+          "kind": "join",
+          "left": [
+            {
+              "name": "Ana",
+              "dept_id": 1
+            },
+            {
+              "name": "Ben",
+              "dept_id": 2
+            },
+            {
+              "name": "Cy",
+              "dept_id": null
+            }
+          ],
+          "right": [
+            {
+              "id": 1,
+              "label": "Ops"
+            },
+            {
+              "id": 1,
+              "label": "Support"
+            },
+            {
+              "id": null,
+              "label": "Unknown"
+            }
+          ],
+          "left_key": "dept_id",
+          "right_key": "id",
+          "join_kind": "left"
+        },
+        "scored": false,
+        "allowed_actions": [
+          "step_forward",
+          "step_backward",
+          "reset"
+        ],
+        "simulation_engine_id": "join_v1",
+        "completion_condition": "server_verified_experiment_complete"
+      },
+      {
+        "id": "bc.exp.v1.sql-left-join.practice",
+        "intent": "construct",
+        "widget_id": "numerical_entry",
+        "objective": "How many rows would an INNER JOIN produce?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.sql-left-join.practice",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "How many rows would an INNER JOIN produce? Enter an integer.",
+            "context": "employee(name, dept_id): (Ana,1), (Ben,2), (Cy,NULL)\ndept(id,label): (1,Ops), (1,Support), (NULL,Unknown)"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.sql-left-join.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.sql-left-join.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "To retain all employees but match only Ops, where should d.label='Ops' go?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.sql-left-join.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "To retain all employees but match only Ops, where should d.label='Ops' go?",
+            "options": [
+              {
+                "id": "a",
+                "text": "ON alongside the key predicate"
+              },
+              {
+                "id": "b",
+                "text": "WHERE"
+              },
+              {
+                "id": "c",
+                "text": "GROUP BY"
+              },
+              {
+                "id": "d",
+                "text": "ORDER BY"
+              }
+            ],
+            "context": "employee(name, dept_id): (Ana,1), (Ben,2), (Cy,NULL)\ndept(id,label): (1,Ops), (1,Support), (NULL,Unknown)"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.sql-left-join.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "SQL",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.dbms-transaction",
+    "content_version": 1,
+    "skill_id": "sql.acid_transactions",
+    "title": "Transactions: atomicity and isolation",
+    "estimated_minutes": 14,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.dbms-transaction.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "If the credit fails and the transaction rolls back, what happens to the debit?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.dbms-transaction.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "If the credit fails and the transaction rolls back, what happens to the debit?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It becomes NULL"
+              },
+              {
+                "id": "b",
+                "text": "It doubles"
+              },
+              {
+                "id": "c",
+                "text": "It remains"
+              },
+              {
+                "id": "d",
+                "text": "It is rolled back"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.dbms-transaction.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.dbms-transaction.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Transactions: atomicity and isolation",
+            "paragraphs": [
+              "Atomicity means a transaction commits all its changes or none. Isolation constrains how concurrent transactions observe and interfere with one another; guarantees depend on the isolation level.",
+              "A transfer must debit and credit within the same transaction. A successful SQL statement is not necessarily a committed transaction."
+            ],
+            "example": "BEGIN;\nUPDATE account SET balance=balance-100 WHERE id=1;\nUPDATE account SET balance=balance+100 WHERE id=2;\nCOMMIT;"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.dbms-transaction.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which ACID property concerns interference between concurrent transactions?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.dbms-transaction.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which ACID property concerns interference between concurrent transactions?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Isolation"
+              },
+              {
+                "id": "b",
+                "text": "Atomicity"
+              },
+              {
+                "id": "c",
+                "text": "Durability"
+              },
+              {
+                "id": "d",
+                "text": "Consistency only"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.dbms-transaction.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.dbms-transaction.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Two clients read balance 100 and both write 90 based on that read. Which issue can occur?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.dbms-transaction.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Two clients read balance 100 and both write 90 based on that read. Which issue can occur?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Syntax error"
+              },
+              {
+                "id": "b",
+                "text": "Guaranteed serial execution"
+              },
+              {
+                "id": "c",
+                "text": "Lost update"
+              },
+              {
+                "id": "d",
+                "text": "Foreign key deletion"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.dbms-transaction.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "DBMS",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.os-round-robin",
+    "content_version": 1,
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "title": "Round robin: ready queue and waiting time",
+    "estimated_minutes": 17,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.os-round-robin.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "Which process runs from time 2 to 4?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.os-round-robin.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which process runs from time 2 to 4?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Neither"
+              },
+              {
+                "id": "b",
+                "text": "Both"
+              },
+              {
+                "id": "c",
+                "text": "P2"
+              },
+              {
+                "id": "d",
+                "text": "P1"
+              }
+            ],
+            "context": "P1: arrival 0, burst 5\nP2: arrival 1, burst 3\nQuantum: 2\nArrivals at slice boundaries join before requeue."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.os-round-robin.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.os-round-robin.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Round robin: ready queue and waiting time",
+            "paragraphs": [
+              "Round robin gives the first ready process at most one quantum, then requeues it if unfinished. Arrivals join the ready queue. In this lab, arrivals at a slice boundary enter before the preempted process.",
+              "Turnaround = completion − arrival. Waiting = turnaround − CPU burst for these CPU-only processes. Response time is different: first start − arrival."
+            ],
+            "example": "P1: arrival 0, burst 5\nP2: arrival 1, burst 3\nQuantum: 2"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.os-round-robin.experiment",
+        "intent": "discover",
+        "widget_id": "system_lab",
+        "objective": "Step through the experiment and compare with your prediction",
+        "parameters": {
+          "kind": "round_robin",
+          "processes": [
+            [
+              "P1",
+              0,
+              5
+            ],
+            [
+              "P2",
+              1,
+              3
+            ]
+          ],
+          "quantum": 2
+        },
+        "scored": false,
+        "allowed_actions": [
+          "step_forward",
+          "step_backward",
+          "reset"
+        ],
+        "simulation_engine_id": "round_robin_v1",
+        "completion_condition": "server_verified_experiment_complete"
+      },
+      {
+        "id": "bc.exp.v1.os-round-robin.practice",
+        "intent": "construct",
+        "widget_id": "numerical_entry",
+        "objective": "At what time does P2 complete?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.os-round-robin.practice",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "At what time does P2 complete? Enter an integer.",
+            "context": "P1: arrival 0, burst 5\nP2: arrival 1, burst 3\nQuantum: 2\nArrivals at slice boundaries join before requeue."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.os-round-robin.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.os-round-robin.transfer",
+        "intent": "transfer",
+        "widget_id": "numerical_entry",
+        "objective": "What is P1 waiting time?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.os-round-robin.transfer",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "What is P1 waiting time? Enter an integer.",
+            "context": "P1: arrival 0, burst 5\nP2: arrival 1, burst 3\nQuantum: 2\nArrivals at slice boundaries join before requeue."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.os-round-robin.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "OS",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.cn-dns",
+    "content_version": 1,
+    "skill_id": "networking.dns",
+    "title": "DNS resolution and caching",
+    "estimated_minutes": 13,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.cn-dns.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "Which record maps a name to an IPv6 address?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cn-dns.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which record maps a name to an IPv6 address?",
+            "options": [
+              {
+                "id": "a",
+                "text": "AAAA"
+              },
+              {
+                "id": "b",
+                "text": "A"
+              },
+              {
+                "id": "c",
+                "text": "MX"
+              },
+              {
+                "id": "d",
+                "text": "TXT"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cn-dns.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.cn-dns.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "DNS resolution and caching",
+            "paragraphs": [
+              "DNS resolves names to records such as A (IPv4) and AAAA (IPv6). A recursive resolver may use cached answers or query the DNS hierarchy to obtain records.",
+              "TTL controls how long a record can be cached. DNS resolution does not itself establish a TCP connection or guarantee the destination is reachable."
+            ],
+            "example": "Client → recursive resolver → root → TLD → authoritative server\nCached answers can skip upstream queries."
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.cn-dns.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Why might a DNS change not appear immediately to every client?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cn-dns.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Why might a DNS change not appear immediately to every client?",
+            "options": [
+              {
+                "id": "a",
+                "text": "DNS records never change"
+              },
+              {
+                "id": "b",
+                "text": "HTTPS forbids changes"
+              },
+              {
+                "id": "c",
+                "text": "Cached records may remain until TTL expires"
+              },
+              {
+                "id": "d",
+                "text": "TCP cannot connect"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cn-dns.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.cn-dns.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "DNS resolves successfully but the website fails to load. What follows?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cn-dns.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "DNS resolves successfully but the website fails to load. What follows?",
+            "options": [
+              {
+                "id": "a",
+                "text": "DNS must be wrong"
+              },
+              {
+                "id": "b",
+                "text": "The client has no IP address"
+              },
+              {
+                "id": "c",
+                "text": "Connection or application failure is still possible"
+              },
+              {
+                "id": "d",
+                "text": "DNS proves the server is healthy"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cn-dns.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "CN",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.apt-successive",
+    "content_version": 1,
+    "skill_id": "aptitude.successive_percentage",
+    "title": "Successive percentages: change the base",
+    "estimated_minutes": 13,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.apt-successive.predict",
+        "intent": "predict",
+        "widget_id": "numerical_entry",
+        "objective": "500 increases by 20%, then decreases by 20%. Final amount?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.apt-successive.predict",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "500 increases by 20%, then decreases by 20%. Final amount? Enter an integer."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.apt-successive.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.apt-successive.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Successive percentages: change the base",
+            "paragraphs": [
+              "A percentage change multiplies the current amount by 1+p/100. Consecutive changes multiply their factors, not add their percentages.",
+              "An increase and equal percentage decrease do not cancel because the second change uses a different base."
+            ],
+            "example": "Initial 500\n+20% → 600\n−20% → 480"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.apt-successive.experiment",
+        "intent": "discover",
+        "widget_id": "math_lab",
+        "objective": "Step through the experiment and compare with your prediction",
+        "parameters": {
+          "kind": "percentage",
+          "base": 500,
+          "changes": [
+            20,
+            -20
+          ]
+        },
+        "scored": false,
+        "allowed_actions": [
+          "step_forward",
+          "step_backward",
+          "reset"
+        ],
+        "simulation_engine_id": "percentage_v1",
+        "completion_condition": "server_verified_experiment_complete"
+      },
+      {
+        "id": "bc.exp.v1.apt-successive.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "What is the net percentage change?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.apt-successive.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "What is the net percentage change?",
+            "options": [
+              {
+                "id": "a",
+                "text": "4% increase"
+              },
+              {
+                "id": "b",
+                "text": "0%"
+              },
+              {
+                "id": "c",
+                "text": "4% decrease"
+              },
+              {
+                "id": "d",
+                "text": "20% decrease"
+              }
+            ],
+            "context": "Initial amount 500; increase by 20%, then decrease by 20%."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.apt-successive.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.apt-successive.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "A price decreases by 25%. What increase restores the original price?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.apt-successive.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "A price decreases by 25%. What increase restores the original price?",
+            "options": [
+              {
+                "id": "a",
+                "text": "30%"
+              },
+              {
+                "id": "b",
+                "text": "25%"
+              },
+              {
+                "id": "c",
+                "text": "33⅓%"
+              },
+              {
+                "id": "d",
+                "text": "50%"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.apt-successive.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Quantitative aptitude",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.apt-work",
+    "content_version": 1,
+    "skill_id": "aptitude.combined_work",
+    "title": "Work rates: add rates, not durations",
+    "estimated_minutes": 12,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.apt-work.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "A takes 6 days, B takes 3 days. Together?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.apt-work.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "A takes 6 days, B takes 3 days. Together?",
+            "options": [
+              {
+                "id": "a",
+                "text": "4.5 days"
+              },
+              {
+                "id": "b",
+                "text": "2 days"
+              },
+              {
+                "id": "c",
+                "text": "3 days"
+              },
+              {
+                "id": "d",
+                "text": "9 days"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.apt-work.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.apt-work.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Work rates: add rates, not durations",
+            "paragraphs": [
+              "If a worker completes one job in d days at a constant rate, the rate is 1/d job per day. Independent simultaneous workers add their rates.",
+              "Use a common unit and distinguish time from rate. This assumes both work at constant rates and do not interfere."
+            ],
+            "example": "A: 6 days → 1/6 job/day\nB: 3 days → 1/3 job/day\nTogether: 1/2 job/day"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.apt-work.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "A alone works for 2 days at 1/6 job/day. Fraction remaining?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.apt-work.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "A alone works for 2 days at 1/6 job/day. Fraction remaining?",
+            "options": [
+              {
+                "id": "a",
+                "text": "1/6"
+              },
+              {
+                "id": "b",
+                "text": "1/2"
+              },
+              {
+                "id": "c",
+                "text": "2/3"
+              },
+              {
+                "id": "d",
+                "text": "1/3"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.apt-work.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.apt-work.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "A and B together finish in 4 days; A alone in 12. B alone?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.apt-work.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "A and B together finish in 4 days; A alone in 12. B alone?",
+            "options": [
+              {
+                "id": "a",
+                "text": "16 days"
+              },
+              {
+                "id": "b",
+                "text": "6 days"
+              },
+              {
+                "id": "c",
+                "text": "8 days"
+              },
+              {
+                "id": "d",
+                "text": "3 days"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.apt-work.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Quantitative aptitude",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.reasoning-order",
+    "content_version": 1,
+    "skill_id": "reasoning.ordering_ranking",
+    "title": "Ordering constraints and unique conclusions",
+    "estimated_minutes": 12,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.reasoning-order.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "Which relation must hold?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.reasoning-order.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which relation must hold?",
+            "options": [
+              {
+                "id": "a",
+                "text": "D immediately before C"
+              },
+              {
+                "id": "b",
+                "text": "D before A"
+              },
+              {
+                "id": "c",
+                "text": "A before C"
+              },
+              {
+                "id": "d",
+                "text": "B before D"
+              }
+            ],
+            "context": "A before B; B before C; D before C. All four people occupy distinct positions."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.reasoning-order.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.reasoning-order.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Ordering constraints and unique conclusions",
+            "paragraphs": [
+              "Translate each statement into a relation, then combine only relations that logically follow. A before B and B before C imply A before C.",
+              "A partial order may allow several arrangements. Distinguish what must be true from what could be true."
+            ],
+            "example": "A before B; B before C; D before C.\nA < B < C, D < C.\nD can occur before A, between A and B, or between B and C."
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.reasoning-order.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which arrangement satisfies all constraints?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.reasoning-order.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which arrangement satisfies all constraints?",
+            "options": [
+              {
+                "id": "a",
+                "text": "D A B C"
+              },
+              {
+                "id": "b",
+                "text": "A C B D"
+              },
+              {
+                "id": "c",
+                "text": "B A D C"
+              },
+              {
+                "id": "d",
+                "text": "C A B D"
+              }
+            ],
+            "context": "A before B; B before C; D before C. All four people occupy distinct positions."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.reasoning-order.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.reasoning-order.transfer",
+        "intent": "transfer",
+        "widget_id": "numerical_entry",
+        "objective": "How many distinct valid arrangements exist?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.reasoning-order.transfer",
+            "version": "1",
+            "format": "numeric",
+            "prompt": "How many distinct valid arrangements exist? Enter an integer.",
+            "context": "A before B; B before C; D before C. All four people occupy distinct positions."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.reasoning-order.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Logical reasoning",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.verbal-evidence",
+    "content_version": 1,
+    "skill_id": "verbal.reading_comprehension",
+    "title": "Read for evidence, not plausible guesses",
+    "estimated_minutes": 12,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.verbal-evidence.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "What is explicitly supported?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.verbal-evidence.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "What is explicitly supported?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Attendance rose in month two"
+              },
+              {
+                "id": "b",
+                "text": "Scores improved"
+              },
+              {
+                "id": "c",
+                "text": "Non-attendees performed worse"
+              },
+              {
+                "id": "d",
+                "text": "Labs were compulsory"
+              }
+            ],
+            "context": "Passage: A college introduced optional weekly coding labs. Attendance rose in the second month. The report did not measure examination scores or compare attendees with non-attendees."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.verbal-evidence.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.verbal-evidence.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Read for evidence, not plausible guesses",
+            "paragraphs": [
+              "Separate explicit claims from supported inference. A statement can be plausible in the real world but unsupported by a passage.",
+              "Words such as all, always, only and must strengthen claims. Check whether the passage provides enough evidence for that strength."
+            ],
+            "example": "Passage: A college introduced optional weekly coding labs. Attendance rose in the second month. The report did not measure examination scores or compare attendees with non-attendees."
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.verbal-evidence.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which conclusion cannot be established?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.verbal-evidence.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which conclusion cannot be established?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The report omitted exam scores"
+              },
+              {
+                "id": "b",
+                "text": "Labs caused better exam performance"
+              },
+              {
+                "id": "c",
+                "text": "Attendance increased"
+              },
+              {
+                "id": "d",
+                "text": "Labs were optional"
+              }
+            ],
+            "context": "Passage: A college introduced optional weekly coding labs. Attendance rose in the second month. The report did not measure examination scores or compare attendees with non-attendees."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.verbal-evidence.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.verbal-evidence.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which is the most accurate summary?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.verbal-evidence.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which is the most accurate summary?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Labs guaranteed success"
+              },
+              {
+                "id": "b",
+                "text": "The college cancelled labs"
+              },
+              {
+                "id": "c",
+                "text": "All students attended"
+              },
+              {
+                "id": "d",
+                "text": "Optional labs drew more attendance; academic impact is unknown"
+              }
+            ],
+            "context": "Passage: A college introduced optional weekly coding labs. Attendance rose in the second month. The report did not measure examination scores or compare attendees with non-attendees."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.verbal-evidence.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Verbal ability",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.testing-boundaries",
+    "content_version": 1,
+    "skill_id": "software_engineering.testing_unit",
+    "title": "Design tests that expose boundary defects",
+    "estimated_minutes": 13,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.testing-boundaries.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "Which input exposes an accidental age > 18 condition?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.testing-boundaries.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which input exposes an accidental age > 18 condition?",
+            "options": [
+              {
+                "id": "a",
+                "text": "30"
+              },
+              {
+                "id": "b",
+                "text": "61"
+              },
+              {
+                "id": "c",
+                "text": "17"
+              },
+              {
+                "id": "d",
+                "text": "18"
+              }
+            ],
+            "context": "Specification: eligible(age) returns true for integer ages 18 through 60 inclusive, false otherwise."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.testing-boundaries.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.testing-boundaries.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Design tests that expose boundary defects",
+            "paragraphs": [
+              "Boundary-value testing exercises points where behavior changes. For a function accepting values from 18 through 60 inclusive, test 17,18,19,59,60,61.",
+              "A passing happy-path test cannot prove boundary correctness. Tests should assert observable behavior, not merely that execution did not crash."
+            ],
+            "example": "def eligible(age):\n    return 18 <= age <= 60"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.testing-boundaries.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which input exposes age < 60 instead of age <= 60?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.testing-boundaries.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which input exposes age < 60 instead of age <= 60?",
+            "options": [
+              {
+                "id": "a",
+                "text": "61"
+              },
+              {
+                "id": "b",
+                "text": "59"
+              },
+              {
+                "id": "c",
+                "text": "18"
+              },
+              {
+                "id": "d",
+                "text": "60"
+              }
+            ],
+            "context": "Specification: eligible(age) returns true for integer ages 18 through 60 inclusive, false otherwise."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.testing-boundaries.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.testing-boundaries.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which assertion tests behavior for 17?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.testing-boundaries.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which assertion tests behavior for 17?",
+            "options": [
+              {
+                "id": "a",
+                "text": "eligible(17) is True"
+              },
+              {
+                "id": "b",
+                "text": "The source has a return statement"
+              },
+              {
+                "id": "c",
+                "text": "Function returns without error"
+              },
+              {
+                "id": "d",
+                "text": "eligible(17) is False"
+              }
+            ],
+            "context": "Specification: eligible(age) returns true for integer ages 18 through 60 inclusive, false otherwise."
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.testing-boundaries.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Software engineering",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.interview-complexity",
+    "content_version": 1,
+    "skill_id": "technical_interview.complexity_explanation",
+    "title": "Explain complexity with assumptions",
+    "estimated_minutes": 13,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.interview-complexity.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "What is worst-case time complexity?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.interview-complexity.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "What is worst-case time complexity?",
+            "options": [
+              {
+                "id": "a",
+                "text": "O(n log n)"
+              },
+              {
+                "id": "b",
+                "text": "O(n²)"
+              },
+              {
+                "id": "c",
+                "text": "O(log n)"
+              },
+              {
+                "id": "d",
+                "text": "O(n)"
+              }
+            ],
+            "context": "for i in range(n):\n    j = 1\n    while j < n:\n        j *= 2"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.interview-complexity.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.interview-complexity.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Explain complexity with assumptions",
+            "paragraphs": [
+              "A strong complexity explanation identifies the input size, counts dominant work and states assumptions. A nested loop is not automatically quadratic: the iteration bounds determine the count.",
+              "Distinguish worst-case time from auxiliary space. An explanation should be backed by the algorithm, not by a memorized label."
+            ],
+            "example": "for i in range(n):\n    j = 1\n    while j < n:\n        j *= 2"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.interview-complexity.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "What is auxiliary space for the shown code?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.interview-complexity.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "What is auxiliary space for the shown code?",
+            "options": [
+              {
+                "id": "a",
+                "text": "O(1)"
+              },
+              {
+                "id": "b",
+                "text": "O(log n)"
+              },
+              {
+                "id": "c",
+                "text": "O(n²)"
+              },
+              {
+                "id": "d",
+                "text": "O(n)"
+              }
+            ],
+            "context": "for i in range(n):\n    j = 1\n    while j < n:\n        j *= 2"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.interview-complexity.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.interview-complexity.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which interview explanation is strongest?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.interview-complexity.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which interview explanation is strongest?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It is n log n because there are two loops"
+              },
+              {
+                "id": "b",
+                "text": "It is quadratic because loops are nested"
+              },
+              {
+                "id": "c",
+                "text": "For each of n outer iterations j doubles until n, so there are O(log n) inner steps"
+              },
+              {
+                "id": "d",
+                "text": "It is constant because j is one variable"
+              }
+            ],
+            "context": "for i in range(n):\n    j = 1\n    while j < n:\n        j *= 2"
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.interview-complexity.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Technical interview",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.c-pointer-alias",
+    "content_version": 1,
+    "skill_id": "c.pointers",
+    "title": "Pointers: addresses, dereferencing and lifetime",
+    "estimated_minutes": 14,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.c-pointer-alias.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "After int x=7; int *p=&x; *p=12; what is x?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.c-pointer-alias.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "After int x=7; int *p=&x; *p=12; what is x?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Undefined"
+              },
+              {
+                "id": "b",
+                "text": "12"
+              },
+              {
+                "id": "c",
+                "text": "Address of x"
+              },
+              {
+                "id": "d",
+                "text": "7"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.c-pointer-alias.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.c-pointer-alias.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Pointers: addresses, dereferencing and lifetime",
+            "paragraphs": [
+              "A pointer stores an address. Taking &x obtains the address of x; dereferencing *p accesses the object at the address held by p, provided it is valid.",
+              "A pointer is not the object itself. Dereferencing a null, dangling or otherwise invalid pointer is undefined behavior. A local variable ceases to exist when its lifetime ends."
+            ],
+            "example": "int x = 7;\nint *p = &x;\n*p = 12;"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.c-pointer-alias.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "What does &x produce for an int x?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.c-pointer-alias.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "What does &x produce for an int x?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The address of x"
+              },
+              {
+                "id": "b",
+                "text": "The value of x"
+              },
+              {
+                "id": "c",
+                "text": "A copy of x"
+              },
+              {
+                "id": "d",
+                "text": "A null pointer"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.c-pointer-alias.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.c-pointer-alias.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "A function returns the address of its non-static local int. Is dereferencing it after return safe?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.c-pointer-alias.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "A function returns the address of its non-static local int. Is dereferencing it after return safe?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Yes if the pointer is non-null"
+              },
+              {
+                "id": "b",
+                "text": "Yes if the value was positive"
+              },
+              {
+                "id": "c",
+                "text": "Yes, always"
+              },
+              {
+                "id": "d",
+                "text": "No, the object lifetime has ended"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.c-pointer-alias.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "C",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.cpp-virtual",
+    "content_version": 1,
+    "skill_id": "cpp.polymorphism",
+    "title": "Virtual dispatch and base references",
+    "estimated_minutes": 15,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.cpp-virtual.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "With virtual int A::f() returning 1, B::f() overriding to return 2, and A& r=b for B b, what is r.f()?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cpp-virtual.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "With virtual int A::f() returning 1, B::f() overriding to return 2, and A& r=b for B b, what is r.f()?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Compilation error"
+              },
+              {
+                "id": "b",
+                "text": "2"
+              },
+              {
+                "id": "c",
+                "text": "1"
+              },
+              {
+                "id": "d",
+                "text": "0"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cpp-virtual.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.cpp-virtual.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Virtual dispatch and base references",
+            "paragraphs": [
+              "A virtual member function called through a base reference or pointer can dispatch to the derived override. Non-virtual calls are selected from the static type.",
+              "Object slicing happens when a derived object is copied into a base object by value. The derived part is lost; using a base reference avoids that copy."
+            ],
+            "example": "struct A { virtual int f(){return 1;} };\nstruct B : A { int f() override {return 2;} };\nB b; A& r=b;"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.cpp-virtual.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "If A::f is non-virtual and B defines its own f, what does r.f() call?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cpp-virtual.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "If A::f is non-virtual and B defines its own f, what does r.f() call?",
+            "options": [
+              {
+                "id": "a",
+                "text": "A::f"
+              },
+              {
+                "id": "b",
+                "text": "Neither"
+              },
+              {
+                "id": "c",
+                "text": "B::f"
+              },
+              {
+                "id": "d",
+                "text": "Both"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cpp-virtual.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.cpp-virtual.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which declaration slices B b into a separate base object?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.cpp-virtual.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which declaration slices B b into a separate base object?",
+            "options": [
+              {
+                "id": "a",
+                "text": "B& a=b;"
+              },
+              {
+                "id": "b",
+                "text": "A a=b;"
+              },
+              {
+                "id": "c",
+                "text": "A& a=b;"
+              },
+              {
+                "id": "d",
+                "text": "A* a=&b;"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.cpp-virtual.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "C++",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.java-collections",
+    "content_version": 1,
+    "skill_id": "java.collections_framework",
+    "title": "Choose List, Set or Map by contract",
+    "estimated_minutes": 13,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.java-collections.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "After putting key a with value 1, then key a with value 3 into a HashMap, what is counts.get(\"a\")?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.java-collections.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "After putting key a with value 1, then key a with value 3 into a HashMap, what is counts.get(\"a\")?",
+            "options": [
+              {
+                "id": "a",
+                "text": "4"
+              },
+              {
+                "id": "b",
+                "text": "null"
+              },
+              {
+                "id": "c",
+                "text": "3"
+              },
+              {
+                "id": "d",
+                "text": "1"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.java-collections.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.java-collections.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Choose List, Set or Map by contract",
+            "paragraphs": [
+              "A List preserves positional order and permits duplicates. A Set models unique elements; its iteration order depends on the implementation. A Map associates keys with values, with one mapping per key.",
+              "Choose the abstraction from required operations, then choose an implementation. HashMap does not guarantee iteration order; TreeMap orders keys."
+            ],
+            "example": "Map<String,Integer> counts = new HashMap<>();\ncounts.put(\"a\", 1);\ncounts.put(\"a\", 3);"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.java-collections.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which abstraction is best for membership with no duplicate elements?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.java-collections.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which abstraction is best for membership with no duplicate elements?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Set"
+              },
+              {
+                "id": "b",
+                "text": "List"
+              },
+              {
+                "id": "c",
+                "text": "Array of fixed length only"
+              },
+              {
+                "id": "d",
+                "text": "Map of indices only"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.java-collections.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.java-collections.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which implementation maintains keys in sorted order?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.java-collections.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which implementation maintains keys in sorted order?",
+            "options": [
+              {
+                "id": "a",
+                "text": "HashMap"
+              },
+              {
+                "id": "b",
+                "text": "TreeMap"
+              },
+              {
+                "id": "c",
+                "text": "HashSet"
+              },
+              {
+                "id": "d",
+                "text": "ArrayList"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.java-collections.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "Java",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.prefix-sums",
+    "content_version": 1,
+    "skill_id": "dsa.prefix_sum",
+    "title": "Prefix sums: answer range queries in constant time",
+    "estimated_minutes": 14,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.prefix-sums.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "For a=[3,-2,5,4], what is the inclusive range sum from index 1 to 3?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.prefix-sums.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "For a=[3,-2,5,4], what is the inclusive range sum from index 1 to 3?",
+            "options": [
+              {
+                "id": "a",
+                "text": "3"
+              },
+              {
+                "id": "b",
+                "text": "10"
+              },
+              {
+                "id": "c",
+                "text": "9"
+              },
+              {
+                "id": "d",
+                "text": "7"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.prefix-sums.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.prefix-sums.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Prefix sums: answer range queries in constant time",
+            "paragraphs": [
+              "Define prefix[0]=0 and prefix[i+1]=prefix[i]+a[i]. Then prefix[k] is the sum of the first k elements.",
+              "For an inclusive range [l,r], subtract prefix[l] from prefix[r+1]. Preprocessing costs O(n) time and space; each range sum is O(1)."
+            ],
+            "example": "a = [3,-2,5,4]\nprefix = [0,3,1,6,10]\nsum(l,r) = prefix[r+1]-prefix[l]"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.prefix-sums.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which formula gives an inclusive range sum [l,r] using prefix[0]=0?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.prefix-sums.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which formula gives an inclusive range sum [l,r] using prefix[0]=0?",
+            "options": [
+              {
+                "id": "a",
+                "text": "prefix[r]-prefix[l+1]"
+              },
+              {
+                "id": "b",
+                "text": "prefix[r+1]-prefix[l]"
+              },
+              {
+                "id": "c",
+                "text": "prefix[r+1]+prefix[l]"
+              },
+              {
+                "id": "d",
+                "text": "prefix[r]-prefix[l]"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.prefix-sums.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.prefix-sums.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "For n values and q static range queries, what is total time using prefix sums?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.prefix-sums.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "For n values and q static range queries, what is total time using prefix sums?",
+            "options": [
+              {
+                "id": "a",
+                "text": "O(q log n) only"
+              },
+              {
+                "id": "b",
+                "text": "O(nq)"
+              },
+              {
+                "id": "c",
+                "text": "O(n+q)"
+              },
+              {
+                "id": "d",
+                "text": "O(n²)"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.prefix-sums.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "DSA",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.sql-grouping",
+    "content_version": 1,
+    "skill_id": "sql.group_by_aggregation",
+    "title": "Grouping, aggregation and HAVING",
+    "estimated_minutes": 15,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.sql-grouping.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "A group contains salaries 100, NULL, 200. What is COUNT(salary)?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.sql-grouping.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "A group contains salaries 100, NULL, 200. What is COUNT(salary)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "300"
+              },
+              {
+                "id": "b",
+                "text": "NULL"
+              },
+              {
+                "id": "c",
+                "text": "3"
+              },
+              {
+                "id": "d",
+                "text": "2"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.sql-grouping.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.sql-grouping.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Grouping, aggregation and HAVING",
+            "paragraphs": [
+              "WHERE filters input rows before grouping. GROUP BY forms groups from the remaining rows. HAVING filters groups after aggregation.",
+              "COUNT(*) counts rows; COUNT(column) counts non-NULL values. A group can contain rows but have zero non-NULL values for a particular column."
+            ],
+            "example": "SELECT dept, COUNT(*) AS n\nFROM employee\nWHERE active = 1\nGROUP BY dept\nHAVING COUNT(*) >= 2;"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.sql-grouping.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "Which clause filters departments with at least 3 employees after grouping?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.sql-grouping.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which clause filters departments with at least 3 employees after grouping?",
+            "options": [
+              {
+                "id": "a",
+                "text": "ORDER BY COUNT(*) >= 3"
+              },
+              {
+                "id": "b",
+                "text": "SELECT COUNT(*) >= 3 only"
+              },
+              {
+                "id": "c",
+                "text": "WHERE COUNT(*) >= 3"
+              },
+              {
+                "id": "d",
+                "text": "HAVING COUNT(*) >= 3"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.sql-grouping.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.sql-grouping.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which clause should exclude inactive employee rows before grouping?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.sql-grouping.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which clause should exclude inactive employee rows before grouping?",
+            "options": [
+              {
+                "id": "a",
+                "text": "GROUP BY active only"
+              },
+              {
+                "id": "b",
+                "text": "WHERE active=1"
+              },
+              {
+                "id": "c",
+                "text": "ORDER BY active"
+              },
+              {
+                "id": "d",
+                "text": "HAVING active=1"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.sql-grouping.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "SQL",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  },
+  {
+    "schema_version": 1,
+    "lesson_id": "bc.exp.v1.hr-star",
+    "content_version": 1,
+    "skill_id": "behavioral_interview.star_method",
+    "title": "Structure a truthful behavioral answer",
+    "estimated_minutes": 13,
+    "experience": "concept_journey",
+    "activities": [
+      {
+        "id": "bc.exp.v1.hr-star.predict",
+        "intent": "predict",
+        "widget_id": "decision_card",
+        "objective": "Which part should explain your own contribution?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.hr-star.predict",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which part should explain your own contribution?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Job title"
+              },
+              {
+                "id": "b",
+                "text": "Result only"
+              },
+              {
+                "id": "c",
+                "text": "Situation only"
+              },
+              {
+                "id": "d",
+                "text": "Action"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.hr-star.predict.key"
+      },
+      {
+        "id": "bc.exp.v1.hr-star.explain",
+        "intent": "discover",
+        "widget_id": "decision_card",
+        "objective": "Understand the mechanism",
+        "parameters": {
+          "block": {
+            "kind": "explain",
+            "title": "Structure a truthful behavioral answer",
+            "paragraphs": [
+              "STAR stands for Situation, Task, Action, Result. Describe the context briefly, state your responsibility, explain your own actions and report the outcome.",
+              "A useful answer is specific and truthful. If a result was not measured, describe the observable outcome without inventing metrics. Reflect on what you learned when relevant."
+            ],
+            "example": "Prompt: Tell me about a time a team deadline was at risk.\nSituation: What was happening?\nTask: What did you own?\nAction: What did you do?\nResult: What changed?"
+          }
+        },
+        "scored": false,
+        "allowed_actions": [],
+        "completion_condition": "server_acknowledged_reading"
+      },
+      {
+        "id": "bc.exp.v1.hr-star.practice",
+        "intent": "construct",
+        "widget_id": "decision_card",
+        "objective": "If you did not measure the percentage improvement, what should you do?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.hr-star.practice",
+            "version": "1",
+            "format": "single",
+            "prompt": "If you did not measure the percentage improvement, what should you do?",
+            "options": [
+              {
+                "id": "a",
+                "text": "State the observable result without a fabricated number"
+              },
+              {
+                "id": "b",
+                "text": "Avoid mentioning any result"
+              },
+              {
+                "id": "c",
+                "text": "Invent a plausible metric"
+              },
+              {
+                "id": "d",
+                "text": "Claim the team doubled performance"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.hr-star.practice.key"
+      },
+      {
+        "id": "bc.exp.v1.hr-star.transfer",
+        "intent": "transfer",
+        "widget_id": "decision_card",
+        "objective": "Which response is strongest for a missed deadline?",
+        "parameters": {
+          "question": {
+            "id": "bc.exp.v1.hr-star.transfer",
+            "version": "1",
+            "format": "single",
+            "prompt": "Which response is strongest for a missed deadline?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Claim it never happened"
+              },
+              {
+                "id": "b",
+                "text": "Give only the project name"
+              },
+              {
+                "id": "c",
+                "text": "Explain your responsibility, corrective action and lesson learned"
+              },
+              {
+                "id": "d",
+                "text": "Blame the teammate"
+              }
+            ]
+          }
+        },
+        "scored": true,
+        "allowed_actions": [
+          "submit_answer"
+        ],
+        "assessment_ref": "bc.exp.v1.hr-star.transfer.key"
+      }
+    ],
+    "personalization_metadata": {
+      "domain": "HR interview",
+      "trust": "UNVERIFIED",
+      "publication": "UNPUBLISHED",
+      "source": "original AI-authored instructional draft; not claimed as previously asked interview questions",
+      "prerequisites_status": "resolve against canonical skill graph before publication"
+    },
+    "prerequisites": []
+  }
+]

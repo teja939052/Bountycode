@@ -37,6 +37,9 @@ const CelebrationOverlay = lazy(
 );
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
+import { StudentExperience } from "@/components/learning/experience/StudentExperience";
+import { experienceApi } from "@/services/api/experience";
+
 import {
   Login,
   Register,
@@ -624,6 +627,31 @@ function AnimatedRoutes() {
         <Route
           path="/curriculum/:trackId/:lessonId"
           element={<Navigate to="/learn" replace />}
+        />
+        {/* Unified student experience (A-Z + Experience V1) */}
+        <Route
+          path="/prepare"
+          element={
+            <ProtectedRoute>
+              <StudentExperience
+                target={{ area: "today" }}
+                port={experienceApi}
+                navigate={(t) => {
+                  const areaMap: Record<string, string> = {
+                    today: "/prepare",
+                    journey: "/prepare",
+                    practice: "/prepare",
+                    companies: "/prepare",
+                    assessments: "/prepare",
+                    interview: "/prepare",
+                    progress: "/prepare",
+                    profile: "/prepare",
+                  };
+                  window.location.href = areaMap[t.area] ?? "/prepare";
+                }}
+              />
+            </ProtectedRoute>
+          }
         />
         <Route path="/study" element={<Navigate to="/learn" replace />} />
 

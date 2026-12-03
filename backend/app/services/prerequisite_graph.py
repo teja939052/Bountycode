@@ -723,11 +723,11 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
     # ════════════════════════════════════════════════════════════════════════════
     "aptitude.number_systems": {
         "title": "Number Systems",
-        "prerequisites": ["coding.arithmetic_expressions"],
+        "prerequisites": ["coding.expressions"],
     },
     "aptitude.simplification": {
         "title": "Simplification",
-        "prerequisites": ["aptitude.number_systems", "coding.arithmetic_expressions"],
+        "prerequisites": ["aptitude.number_systems", "coding.expressions"],
     },
     "aptitude.percentages": {
         "title": "Percentages",
@@ -767,7 +767,7 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
     },
     "aptitude.speed_time_distance": {
         "title": "Speed, Time and Distance",
-        "prerequisites": ["aptitude.arithmetic_expressions"],
+        "prerequisites": ["aptitude.number_systems"],
     },
     "aptitude.trains_boats_streams": {
         "title": "Trains, Boats and Streams",
@@ -775,15 +775,15 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
     },
     "aptitude.ages": {
         "title": "Problems on Ages",
-        "prerequisites": ["aptitude.arithmetic_expressions"],
+        "prerequisites": ["aptitude.number_systems"],
     },
     "aptitude.algebra": {
         "title": "Algebra",
-        "prerequisites": ["coding.arithmetic_expressions"],
+        "prerequisites": ["coding.expressions"],
     },
     "aptitude.geometry": {
         "title": "Geometry",
-        "prerequisites": ["aptitude.arithmetic_expressions"],
+        "prerequisites": ["aptitude.number_systems"],
     },
     "aptitude.mensuration": {
         "title": "Mensuration",
@@ -791,7 +791,7 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
     },
     "aptitude.permutations_combinations": {
         "title": "Permutations and Combinations",
-        "prerequisites": ["aptitude.numbers_systems"],
+        "prerequisites": ["aptitude.number_systems"],
     },
     "aptitude.probability": {
         "title": "Probability",
@@ -806,67 +806,59 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
     # ════════════════════════════════════════════════════════════════════════════
     "reasoning.number_series": {
         "title": "Number Series",
-        "prerequisites": ["coding.arithmetic_expressions"],
-    },
-    "reasoning.letter_series": {
-        "title": "Letter Series",
-        "prerequisites": ["reasoning.number_series"],
+        "prerequisites": ["coding.expressions"],
     },
     "reasoning.analogies": {
         "title": "Analogies",
-        "prerequisites": ["coding.abstraction"],
+        "prerequisites": ["coding.conditions"],
     },
     "reasoning.classification": {
         "title": "Classification",
-        "prerequisites": ["coding.abstraction"],
+        "prerequisites": ["coding.conditions"],
     },
     "reasoning.coding_decoding": {
         "title": "Coding and Decoding",
-        "prerequisites": ["coding.pattern_recognition"],
+        "prerequisites": ["coding.arrays"],
     },
     "reasoning.blood_relations": {
         "title": "Blood Relations",
-        "prerequisites": ["computational_thinking.pattern_recognition"],
+        "prerequisites": ["coding.arrays"],
     },
     "reasoning.direction_sense": {
         "title": "Direction Sense",
-        "prerequisites": ["coding.arithmetic_expressions"],
+        "prerequisites": ["coding.expressions"],
     },
     "reasoning.ranking_ordering": {
         "title": "Ranking and Ordering",
-        "prerequisites": ["coding.arithmetic_expressions"],
-    },
-    "reasoning.seating_arrangements": {
-        "title": "Seating Arrangements",
-        "prerequisites": ["reasoning.ranking_ordering"],
+        "prerequisites": ["coding.expressions"],
     },
     "reasoning.syllogisms": {
         "title": "Syllogisms",
-        "prerequisites": ["coding.boolean_logic"],
+        "prerequisites": ["coding.boolean"],
     },
     "reasoning.logical_deductions": {
         "title": "Logical Deductions",
-        "prerequisites": ["coding.boolean_logic", "reasoning.syllogisms"],
+        "prerequisites": ["coding.boolean", "reasoning.syllogisms"],
     },
     "reasoning.data_sufficiency": {
         "title": "Data Sufficiency",
-        "prerequisites": ["coding.boolean_logic"],
+        "prerequisites": ["coding.boolean"],
     },
     "reasoning.clocks_calendars": {
         "title": "Clocks and Calendars",
-        "prerequisites": ["coding.arithmetic_expressions"],
+        "prerequisites": ["coding.expressions"],
     },
     "reasoning.logical_puzzles": {
         "title": "Logical Puzzles",
-        "prerequisites": ["coding.pattern_recognition"],
+        "prerequisites": ["coding.arrays"],
     },
     "reasoning.input_output": {
         "title": "Input-Output Reasoning",
-        "prerequisites": ["coding.pattern_recognition"],
+        "prerequisites": ["coding.arrays"],
     },
     "reasoning.nonverbal_reasoning": {
         "title": "Nonverbal Reasoning",
-        "prerequisites": ["coding.pattern_recognition"],
+        "prerequisites": ["coding.arrays"],
     },
     # ════════════════════════════════════════════════════════════════════════════
     # PSEUDOCODE SKILLS
@@ -877,15 +869,15 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
     },
     "pseudocode.arithmetic_expressions": {
         "title": "Pseudocode Arithmetic Expressions",
-        "prerequisites": ["coding.arithmetic_expressions"],
+        "prerequisites": ["coding.expressions"],
     },
     "pseudocode.comparisons_conditions": {
         "title": "Pseudocode Comparisons and Conditions",
-        "prerequisites": ["coding.comparisons_conditions"],
+        "prerequisites": ["coding.comparisons"],
     },
     "pseudocode.boolean_logic": {
         "title": "Pseudocode Boolean Logic",
-        "prerequisites": ["coding.boolean_logic"],
+        "prerequisites": ["coding.boolean"],
     },
     "pseudocode.conditional_execution": {
         "title": "Pseudocode Conditional Execution",
@@ -925,7 +917,7 @@ SKILL_PREREQUISITES: Dict[str, Dict[str, Any]] = {
     },
     "pseudocode.output_prediction": {
         "title": "Pseudocode Output Prediction",
-        "prerequisites": ["pseudocode.sequential_execution", "pseudocode.variables_state"],
+        "prerequisites": ["computational_thinking.sequential_execution", "pseudocode.variables_state"],
     },
     "pseudocode.dry_running": {
         "title": "Pseudocode Dry Running",

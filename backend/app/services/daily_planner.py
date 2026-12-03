@@ -498,37 +498,37 @@ async def get_daily_plan(
     study_budget_minutes: Optional[int] = None,
     target_date: Optional[date] = None,
 ) -> dict:
-    """Convenience wrapper for route handlers."""
+    """Convenience wrapper for route handlers.
+
+    Returns the PreparationWorkspace DailyPlan shape: revision, date,
+    budget, accounted/scheduled/unallocated/over-budget minutes,
+    next_action_id, missions, and targets.
+    """
     plan = await daily_planner.generate_daily_plan(
         user_id, study_budget_minutes, target_date
     )
     return {
-        "user_id": plan.user_id,
+        "revision": 1,
         "date": plan.date,
-        "total_estimated_minutes": plan.total_estimated_minutes,
-        "study_budget_minutes": plan.study_budget_minutes,
-        "tasks": [
+        "budget_minutes": plan.study_budget_minutes,
+        "accounted_minutes": plan.total_estimated_minutes,
+        "scheduled_minutes": plan.total_estimated_minutes,
+        "unallocated_minutes": max(0, plan.study_budget_minutes - plan.total_estimated_minutes),
+        "over_budget_minutes": max(0, plan.total_estimated_minutes - plan.study_budget_minutes),
+        "next_action_id": plan.next_action.id if plan.next_action else None,
+        "missions": [
             {
                 "id": t.id,
-                "type": t.type,
                 "title": t.title,
-                "description": t.description,
-                "reason": t.reason,
+                "domain": "",
+                "kind": t.type,
+                "content_id": t.title,
+                "version": "v1",
                 "estimated_minutes": t.estimated_minutes,
-                "skill_id": t.skill_id,
-                "question_id": t.question_id,
-                "to": t.to,
-                "priority": t.priority,
+                "status": "planned",
+                "reason": t.reason.split("; ") if t.reason else [],
             }
             for t in plan.tasks
         ],
-        "balance_applied": plan.balance_applied,
-        "next_action": {
-            "id": plan.next_action.id,
-            "type": plan.next_action.type,
-            "title": plan.next_action.title,
-            "to": plan.next_action.to,
-        } if plan.next_action else None,
-        "missed_days": plan.missed_days,
-        "catch_up_note": plan.catch_up_note,
+        "targets": [],
     }

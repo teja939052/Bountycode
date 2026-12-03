@@ -201,7 +201,7 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
             "user_id": user_id,
             "lesson_id": lesson_id,
             "completed": bool(progress.completed_at is not None),
-            "score": score,
+            "score": int(score),
             "current_step": progress.current_step,
             "xp_earned": progress.xp_earned,
             "completed_steps": progress.completed_steps or [],
@@ -312,7 +312,7 @@ async def get_progress(user_id: str) -> dict:
             {
                 "lesson_id": str(row.module_id),
                 "completed": bool(row.completed_at is not None),
-                "score": row.xp_earned,
+                "score": row.score,
                 "current_step": row.current_step,
             }
             for row in rows
@@ -370,7 +370,6 @@ async def sanitize_lesson(lesson_id_or_lesson: str | dict) -> dict:
         lesson = get_lesson_dict(lesson_id_or_lesson)
     if not lesson:
         return {"lesson_id": str(lesson_id_or_lesson)}
-    print(f"DEBUG sanitize_lesson: lesson type={type(lesson)}, keys={list(lesson.keys()) if isinstance(lesson, dict) else 'not dict'}")
     sanitized = dict(lesson)
     safe_steps = []
     for step in lesson.get("steps", []):
@@ -378,12 +377,21 @@ async def sanitize_lesson(lesson_id_or_lesson: str | dict) -> dict:
         safe_steps.append(safe_step)
     sanitized["steps"] = safe_steps
     if "assessment" in sanitized:
-        safe_assessment = sanitized["assessment"]
-        safe_questions = []
-        for q in safe_assessment["questions"]:
-            safe_q = {k: v for k, v in q.items() if k not in ("correct_index", "answer")}
-            safe_questions.append(safe_q)
-        sanitized["assessment"] = safe_questions
+        assessment = sanitized["assessment"]
+        if isinstance(assessment, dict):
+            # Assessment stored as dict with "questions" list
+            safe_questions = []
+            for q in assessment.get("questions", []):
+                safe_q = {k: v for k, v in q.items() if k not in ("correct_index", "answer")}
+                safe_questions.append(safe_q)
+            sanitized["assessment"] = {"questions": safe_questions}
+        elif isinstance(assessment, list):
+            # Assessment stored as list of question dicts
+            safe_questions = []
+            for q in assessment:
+                safe_q = {k: v for k, v in q.items() if k not in ("correct_index", "answer")}
+                safe_questions.append(safe_q)
+            sanitized["assessment"] = safe_questions
     return sanitized
 
 
