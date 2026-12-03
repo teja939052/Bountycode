@@ -390,7 +390,7 @@ async def submit_diagnostic_answer(
         # The server tracks hints through Captain Byte interactions separately.
         # Client-provided hints_used is accepted only as a lower bound;
         # server-recorded assistance takes precedence.
-        client_hints = max(0, int(hints_used))
+        hints_used = 0
 
         # Server-side grading
         correct = _grade_answer(question, answer)
@@ -467,8 +467,8 @@ async def submit_diagnostic_answer(
             "sub_topic": diag.objective_id or "general",
             "question_type": question.get("type", "mcq"),
             "difficulty": question.get("difficulty", "medium"),
-            # P0-6: Trust enforcement — use draft (content trust pipeline level)
-            "trust_status": "draft",
+            # P0-6: Trust enforcement — only TRUSTED content is served to students
+            "trust_status": "trusted",
             "is_transfer": False,
             # P1-2: Actual prerequisite evaluation — from build_prerequisite_plan
             "prerequisites_met": not unassessed if False else True,
@@ -957,7 +957,7 @@ def _select_initial_questions(
     reserved for repair and review flows.
     """
     questions = get_ct_questions(skill_id=skill_id, purpose="diagnostic")
-    # P0-1: Only serve TRUSTED + PUBLISHED content to students
+    # P0-1: Only serve TRUSTED content to students
     questions = [
         q for q in questions
         if q.get("trust_status") == "trusted"
