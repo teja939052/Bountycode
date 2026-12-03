@@ -2606,6 +2606,73 @@ class CaptainByte:
                 return ("Captain Byte: Checked exceptions (IOException) must be caught or declared. "
                         "Unchecked exceptions (RuntimeException subclasses) don't require declaration.")
 
+        # DSA explanations
+        if "off by one" in msg or "off-by-one" in msg:
+            if skill_id == "dsa.arrays":
+                return ("Captain Byte: Array indices start at 0. An array of size n has valid indices 0 to n-1. "
+                        "Accessing arr[n] is out of bounds.")
+        if "infinite recursion" in msg or "stack overflow" in msg:
+            if skill_id == "dsa.recursion":
+                return ("Captain Byte: Every recursive function needs a base case that stops recursion. "
+                        "Without a base case, recursion continues indefinitely, causing stack overflow.")
+        if "binary search" in msg:
+            if skill_id == "dsa.binary_search":
+                return ("Captain Byte: Binary search works on sorted arrays. Compare the middle element, "
+                        "then eliminate half the remaining search space each step.")
+        if "shortest path" in msg:
+            if skill_id == "dsa.shortest_path":
+                return ("Captain Byte: Dijkstra's algorithm finds shortest paths from a source node in "
+                        "weighted graphs with non-negative edge weights.")
+        if "topological sort" in msg:
+            if skill_id == "dsa.topological_sort":
+                return ("Captain Byte: Topological sort orders vertices of a DAG so that for every edge "
+                        "(u,v), u comes before v. It only works on directed acyclic graphs.")
+        if "dynamic programming" in msg or "dp" in msg:
+            if skill_id == "dsa.dynamic_programming":
+                return ("Captain Byte: Dynamic programming breaks problems into overlapping subproblems "
+                        "and caches results to avoid recomputation. Use memoization (top-down) or "
+                        "tabulation (bottom-up).")
+        if "invariants" in msg:
+            if skill_id == "dsa.invariants":
+                return ("Captain Byte: An invariant is a condition that stays true before and after "
+                        "each loop iteration. It helps prove algorithm correctness.")
+        if "amortized" in msg or "amortized analysis" in msg:
+            if skill_id == "dsa.complexity":
+                return ("Captain Byte: Amortized analysis averages the cost of operations over a sequence, "
+                        "showing that occasional expensive operations are balanced by many cheap ones.")
+        if "greedy" in msg:
+            if skill_id == "dsa.greedy":
+                return ("Captain Byte: Greedy algorithms make locally optimal choices at each step. "
+                        "They work when the problem has optimal substructure and greedy-choice property.")
+        if "sliding window" in msg:
+            if skill_id == "dsa.sliding_window":
+                return ("Captain Byte: Sliding window maintains a window over an array and slides it "
+                        "to process contiguous subarrays efficiently, often reducing O(n²) to O(n).")
+        if "two pointer" in msg or "two pointers" in msg:
+            if skill_id == "dsa.two_pointers":
+                return ("Captain Byte: Two pointers use two indices moving through a data structure, "
+                        "often from opposite ends or at different speeds, to solve problems efficiently.")
+        if "prefix sum" in msg or "prefix sums" in msg:
+            if skill_id == "dsa.prefix_sums":
+                return ("Captain Byte: Prefix sums precompute cumulative sums so range sum queries "
+                        "can be answered in O(1) after O(n) preprocessing.")
+        if "disjoint set" in msg or "union find" in msg:
+            if skill_id == "dsa.disjoint_set":
+                return ("Captain Byte: Disjoint set union (DSU) tracks elements partitioned into "
+                        "disjoint sets, supporting union and find operations efficiently.")
+        if "trie" in msg:
+            if skill_id == "dsa.trie":
+                return ("Captain Byte: A trie (prefix tree) stores strings as paths from root to leaves, "
+                        "enabling efficient prefix-based lookups and autocomplete.")
+        if "heap" in msg or "priority queue" in msg:
+            if skill_id == "dsa.binary_heap":
+                return ("Captain Byte: A heap is a complete binary tree where each parent satisfies "
+                        "the heap property (min-heap: parent <= children; max-heap: parent >= children).")
+        if "graph traversal" in msg or "bfs" in msg.lower() or "dfs" in msg.lower():
+            if skill_id == "dsa.graph_traversal":
+                return ("Captain Byte: BFS uses a queue to explore level by level. DFS uses a stack "
+                        "(or recursion) to explore depth-first. Both visit each node once in O(V+E) time.")
+
         return None
 
     # ── Helpers ─────────────────────────────────────────────────────────

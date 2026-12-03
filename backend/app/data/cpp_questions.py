@@ -313,6 +313,8 @@ CPP_QUESTIONS: List[Dict[str, Any]] = [
         "format": "conceptual_mcq",
         "difficulty": "medium",
         "question": "What is the difference between struct and class default access in C++?",
+        "options": ["struct members are public by default; class members are private by default", "struct members are private by default; class members are public by default", "Both are public by default", "Both are private by default"],
+        "correct_index": 0,
         "answer": "struct members are public by default; class members are private by default.",
         "explanation": "The only difference between struct and class in C++ is default member access: struct = public, class = private.",
         "hints": [
@@ -511,7 +513,7 @@ CPP_QUESTIONS: List[Dict[str, Any]] = [
     },
     # C++ retention question
     {
-        "id": "cpp.retention.classes_objects.01",
+        "id": "cpp.retention.classes_objects.02",
         "domain": "cpp",
         "skill_id": "cpp.classes_objects",
         "objective_id": "cpp.classes_objects.obj.define",

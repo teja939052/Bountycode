@@ -144,6 +144,8 @@ C_QUESTIONS: List[Dict[str, Any]] = [
         "format": "conceptual_mcq",
         "difficulty": "medium",
         "question": "What is missing in this switch case that causes fall-through?\nswitch(x) { case 1: printf(\"one\"); case 2: printf(\"two\"); }",
+        "options": ["break statement", "continue statement", "return statement", "default case"],
+        "correct_index": 0,
         "answer": "break statement",
         "explanation": "Without break after case 1, execution falls through to case 2, printing both one and two when x is 1.",
         "hints": [

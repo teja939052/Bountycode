@@ -361,6 +361,8 @@ JAVA_QUESTIONS: List[Dict[str, Any]] = [
         "format": "conceptual_mcq",
         "difficulty": "medium",
         "question": "What does new Scanner(System.in) do?",
+        "options": ["Creates a Scanner object reading from keyboard input", "Creates a Scanner object reading from a file", "Creates a Scanner object for network input", "Creates a Scanner object for database input"],
+        "correct_index": 0,
         "answer": "Creates a Scanner object that reads input from the standard input stream (keyboard).",
         "explanation": "new allocates a Scanner object connected to System.in, allowing the program to read user input.",
         "hints": [
@@ -456,6 +458,8 @@ JAVA_QUESTIONS: List[Dict[str, Any]] = [
         "format": "conceptual_mcq",
         "difficulty": "medium",
         "question": "What does the JVM do?",
+        "options": ["Executes Java bytecode and provides runtime services", "Compiles Java source code", "Converts bytecode to source code", "Manages only memory allocation"],
+        "correct_index": 0,
         "answer": "Executes Java bytecode and provides runtime services like garbage collection.",
         "explanation": "The JVM (Java Virtual Machine) executes compiled Java bytecode and provides services like memory management, security, and JIT compilation.",
         "hints": [

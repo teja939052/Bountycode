@@ -2061,6 +2061,224 @@ LANGUAGE_MISCONCEPTIONS["java.exception_handling"] = Misconception(
     ],
 )
 
+
+# ══════════════════════════════════════════════════════════════════════════════
+# DATA STRUCTURES AND ALGORITHMS (DSA) MISCONCEPTIONS
+# ══════════════════════════════════════════════════════════════════════════════
+DSA_MISCONCEPTIONS: Dict[str, Misconception] = {}
+
+# DSA misconceptions
+DSA_MISCONCEPTIONS["dsa.off_by_one"] = Misconception(
+    id="dsa.off_by_one",
+    subject="dsa",
+    name="Off-by-one errors",
+    description="Student miscounts loop iterations or array indices, especially with boundary conditions.",
+    observable_evidence=[
+        "Uses <= instead of < in loop conditions",
+        "Accesses arr[len(arr)] instead of arr[len(arr)-1]",
+        "Binary search infinite loop with low/high boundaries",
+    ],
+    alternative_explanations=[
+        "Careless error in loop bounds",
+        "Not understanding 0-based indexing",
+    ],
+    diagnostic_question="for i in range(5): print(i) — how many iterations? What are the values?",
+    confidence_threshold=0.75,
+    counterexample="range(5) produces 0,1,2,3,4 — five values. arr[5] is out of bounds for a 5-element array.",
+    targeted_explanation="Off-by-one errors occur when loop boundaries or array indices are miscounted. range(n) produces values 0 to n-1.",
+    repair_activity="Trace loops step by step, writing down each index value. Draw array with index labels.",
+    unfamiliar_retest="for i in range(2, 7): print(i) — how many iterations? What values?",
+    resolution_criteria=[
+        "Correctly counts loop iterations",
+        "Correctly identifies valid array indices",
+    ],
+)
+
+DSA_MISCONCEPTIONS["dsa.binary_search_boundaries"] = Misconception(
+    id="dsa.binary_search_boundaries",
+    subject="dsa",
+    name="Binary search boundary errors",
+    description="Student uses incorrect boundary updates in binary search, causing infinite loops or missed elements.",
+    observable_evidence=[
+        "Sets low = mid instead of low = mid + 1",
+        "Sets high = mid instead of high = mid - 1",
+        "Infinite loop when target not in array",
+    ],
+    alternative_explanations=[
+        "Not understanding that mid has already been checked",
+        "Confusion about inclusive vs exclusive boundaries",
+    ],
+    diagnostic_question="In binary search, if arr[mid] < target, what should low be set to?",
+    confidence_threshold=0.75,
+    counterexample="If arr[mid] < target, then mid is too small. Set low = mid + 1 because mid itself has been checked and is too small.",
+    targeted_explanation="When arr[mid] < target, the target must be to the right of mid. Since mid has already been checked and is too small, set low = mid + 1 (not mid).",
+    repair_activity="Trace binary search step by step on a sorted array, showing how low and high change.",
+    unfamiliar_retest="In binary search, if arr[mid] > target, what should high be set to?",
+    resolution_criteria=[
+        "Correctly updates low = mid + 1 when arr[mid] < target",
+        "Correctly updates high = mid - 1 when arr[mid] > target",
+    ],
+)
+
+DSA_MISCONCEPTIONS["dsa.stack_vs_queue"] = Misconception(
+    id="dsa.stack_vs_queue",
+    subject="dsa",
+    name="Stack vs Queue confusion",
+    description="Student confuses LIFO (Last-In-First-Out) stack behavior with FIFO (First-In-First-Out) queue behavior.",
+    observable_evidence=[
+        "Uses stack operations when queue behavior is needed",
+        "Cannot explain order of element removal",
+        "Confuses push/pop with enqueue/dequeue",
+    ],
+    alternative_explanations=[
+        "Not understanding LIFO vs FIFO concepts",
+        "Terminology confusion",
+    ],
+    diagnostic_question="push 1, push 2, push 3, then pop — what value is returned?",
+    confidence_threshold=0.75,
+    counterexample="Stack: push 1, 2, 3 → pop returns 3 (LIFO). Queue: enqueue 1, 2, 3 → dequeue returns 1 (FIFO).",
+    targeted_explanation="Stack is LIFO (Last-In-First-Out): the last element pushed is the first popped. Queue is FIFO (First-In-First-Out): the first element enqueued is the first dequeued.",
+    repair_activity="Draw stack and queue operations step by step, showing element order at each step.",
+    unfamiliar_retest="enqueue 5, enqueue 10, enqueue 15, dequeue, dequeue — what values are dequeued?",
+    resolution_criteria=[
+        "Correctly identifies LIFO vs FIFO behavior",
+        "Correctly predicts pop/dequeue order",
+    ],
+)
+
+DSA_MISCONCEPTIONS["dsa.bfs_vs_dfs"] = Misconception(
+    id="dsa.bfs_vs_dfs",
+    subject="dsa",
+    name="BFS vs DFS confusion",
+    description="Student confuses Breadth-First Search with Depth-First Search traversal order.",
+    observable_evidence=[
+        "Uses queue for DFS or stack for BFS",
+        "Cannot explain order of element removal",
+        "Confuses push/pop with enqueue/dequeue",
+    ],
+    alternative_explanations=[
+        "Not understanding graph traversal algorithms",
+        "Confusion about queue vs stack usage",
+    ],
+    diagnostic_question="BFS uses which data structure? DFS uses which data structure?",
+    confidence_threshold=0.75,
+    counterexample="BFS uses a queue (FIFO) to explore level by level. DFS uses a stack (or recursion) to explore depth-first.",
+    targeted_explanation="BFS explores level by level using a queue. DFS explores depth-first using a stack (explicit or via recursion). BFS finds shortest path in unweighted graphs; DFS does not guarantee shortest path.",
+    repair_activity="Draw BFS and DFS traversal on a sample graph, showing the order nodes are visited.",
+    unfamiliar_retest="Given a graph, what is the BFS traversal order starting from node A? What is the DFS order?",
+    resolution_criteria=[
+        "Correctly identifies BFS uses queue, DFS uses stack",
+        "Correctly traces BFS and DFS on sample graphs",
+    ],
+)
+
+DSA_MISCONCEPTIONS["dsa.infinite_recursion"] = Misconception(
+    id="dsa.infinite_recursion",
+    subject="dsa",
+    name="Infinite recursion",
+    description="Student writes recursive functions without proper base cases, causing infinite recursion and stack overflow.",
+    observable_evidence=[
+        "Recursive function without base case",
+        "Base case never reached due to incorrect condition",
+        "Stack overflow errors",
+    ],
+    alternative_explanations=[
+        "Not understanding recursion termination",
+        "Incorrect base case condition",
+    ],
+    diagnostic_question="def fact(n): return n * fact(n-1) — what happens when fact(3) is called?",
+    confidence_threshold=0.8,
+    counterexample="fact(3) calls fact(2) calls fact(1) calls fact(0) calls fact(-1)... infinite recursion, stack overflow.",
+    targeted_explanation="Every recursive function needs a base case that stops recursion. Without a base case, recursion continues indefinitely, causing stack overflow.",
+    repair_activity="Write recursive functions with clear base cases. Trace execution on small inputs to verify termination.",
+    unfamiliar_retest="def sum(n): if n == 0: return 0; return n + sum(n-1). What does sum(3) return?",
+    resolution_criteria=[
+        "Correctly identifies need for base cases",
+        "Correctly traces recursive execution",
+    ],
+)
+
+DSA_MISCONCEPTIONS["dsa.integer_overflow"] = Misconception(
+    id="dsa.integer_overflow",
+    subject="dsa",
+    name="Integer overflow",
+    description="Student doesn't account for integer overflow in arithmetic operations, especially in languages with fixed-size integers.",
+    observable_evidence=[
+        "Unexpected negative results from addition of large positive numbers",
+        "Not using long/long long for large calculations",
+        "Unexpected results from (left + right) / 2 in binary search",
+    ],
+    alternative_explanations=[
+        "Not understanding integer representation limits",
+        "Not considering language-specific integer sizes",
+    ],
+    diagnostic_question="int a = 2000000000; int b = 2000000000; int c = a + b; what is c?",
+    confidence_threshold=0.75,
+    counterexample="2000000000 + 2000000000 = 4000000000, which overflows 32-bit signed int (max ~2147483647), resulting in -294967296.",
+    targeted_explanation="Integer overflow occurs when arithmetic results exceed the maximum value representable by the integer type. Use larger types (long, long long) or safe arithmetic to prevent overflow.",
+    repair_activity="Calculate maximum values for int, long, long long. Identify overflow scenarios in common algorithms.",
+    unfamiliar_retest="int a = 1500000000; int b = 1500000000; int c = a + b; what is c in 32-bit signed int?",
+    resolution_criteria=[
+        "Correctly identifies integer overflow scenarios",
+        "Uses appropriate data types to prevent overflow",
+    ],
+)
+
+DSA_MISCONCEPTIONS["dsa.modify_during_iteration"] = Misconception(
+    id="dsa.modify_during_iteration",
+    subject="dsa",
+    name="Modifying collection during iteration",
+    description="Student modifies a collection (array, list, etc.) while iterating over it, causing skipped elements or unexpected behavior.",
+    observable_evidence=[
+        "Removing elements from a list while iterating forward",
+        "Adding elements to a list while iterating",
+        "Skipping elements unexpectedly",
+    ],
+    alternative_explanations=[
+        "Not understanding iterator invalidation",
+        "Not understanding collection modification during iteration",
+    ],
+    diagnostic_question="for i in range(len(arr)): if arr[i] % 2 == 0: arr.pop(i) — what happens with [2, 4, 6, 8]?",
+    confidence_threshold=0.75,
+    counterexample="arr=[2,4,6,8]: i=0 removes 2 → arr=[4,6,8], i=1 removes 6 → arr=[4,8], i=2 out of range → error. Or: i=0 removes 2 → arr=[4,6,8], i=1 looks at 6 → skips 4.",
+    targeted_explanation="Modifying a collection while iterating can cause elements to be skipped or processed twice, because indices shift when elements are removed.",
+    repair_activity="Iterate over a copy of the collection, or iterate backwards, or collect indices to remove and remove after iteration.",
+    unfamiliar_retest="for i in range(len(nums)): if nums[i] < 0: nums.pop(i) — what happens with [-1, 2, -3, 4]?",
+    resolution_criteria=[
+        "Correctly identifies modification during iteration issues",
+        "Uses safe iteration patterns (iterate copy, iterate backward, collect-then-remove)",
+    ],
+)
+
+DSA_MISCONCEPTIONS["dsa.visited_not_reset"] = Misconception(
+    id="dsa.visited_not_reset",
+    subject="dsa",
+    name="Not resetting visited array in graph traversal",
+    description="Student forgets to reset visited array between graph traversals, causing incorrect traversal on subsequent calls.",
+    observable_evidence=[
+        "Second DFS/BFS traversal visits fewer nodes than expected",
+        "Some nodes never visited in subsequent traversals",
+        "Incorrect connected component counts",
+    ],
+    alternative_explanations=[
+        "Not understanding visited array purpose",
+        "Not resetting state between operations",
+    ],
+    diagnostic_question="DFS called twice on same graph — second call visits fewer nodes. Why?",
+    confidence_threshold=0.75,
+    counterexample="Visited array persists between calls. Second DFS sees all nodes as already visited and skips them.",
+    targeted_explanation="Visited arrays must be reset (reinitialized) between graph traversals. Otherwise, previously visited nodes are skipped in subsequent traversals.",
+    repair_activity="Create fresh visited array for each traversal, or reset all values to False before each traversal.",
+    unfamiliar_retest="BFS called twice on same graph — second call finds fewer reachable nodes. Why and how to fix?",
+    resolution_criteria=[
+        "Correctly identifies visited array reset issue",
+        "Implements proper visited array reset between traversals",
+    ],
+)
+
+# Merge DSA misconceptions into MISCONCEPTIONS
+MISCONCEPTIONS.update(DSA_MISCONCEPTIONS)
+
 # Merge language misconceptions into MISCONCEPTIONS so diagnose_misconceptions
 # can find them by code.
 MISCONCEPTIONS.update(LANGUAGE_MISCONCEPTIONS)

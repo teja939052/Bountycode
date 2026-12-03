@@ -159,7 +159,7 @@ PYTHON_QUESTIONS: List[Dict[str, Any]] = [
         "explanation": "Python functions always return a value. Without an explicit return, they return None.",
         "hints": [
             "Every Python function returns something.",
-            "The default return value is None.",
+            "The default is a special value meaning 'no value'.",
         ],
         "misconception_signals": ["ct.ignore_returned_value"],
         "trust_status": "draft",
@@ -463,6 +463,8 @@ PYTHON_QUESTIONS: List[Dict[str, Any]] = [
         "format": "conceptual_mcq",
         "difficulty": "easy",
         "question": "What prints?\nx = 5\nif x > 3: print('big')\nelse: print('small')",
+        "options": ["big", "small", "Error", "Nothing"],
+        "correct_index": 0,
         "answer": "big",
         "explanation": "x > 3 is True (5 > 3), so the if branch executes and prints 'big'.",
         "hints": [
@@ -651,6 +653,8 @@ PYTHON_QUESTIONS: List[Dict[str, Any]] = [
         "format": "conceptual_mcq",
         "difficulty": "medium",
         "question": "When would you use a list vs a dict?",
+        "options": ["Use list for ordered items; use dict for key-value lookup", "Use dict for ordered items; use list for key-value lookup", "They are interchangeable", "Lists are faster than dicts"],
+        "correct_index": 0,
         "answer": "Use a list for ordered collections of items. Use a dict for key-value lookups where you need fast access by key.",
         "explanation": "Lists maintain order and are indexed by position. Dicts map keys to values and provide O(1) lookup by key.",
         "hints": [
@@ -1069,6 +1073,8 @@ PYTHON_QUESTIONS: List[Dict[str, Any]] = [
         "format": "conceptual_mcq",
         "difficulty": "easy",
         "question": "What prints?\nx = 5\nif x > 3: print('big')\nelse: print('small')",
+        "options": ["big", "small", "Error", "Nothing"],
+        "correct_index": 0,
         "answer": "big",
         "explanation": "x > 3 is True (5 > 3), so the if branch executes and prints 'big'.",
         "hints": [
