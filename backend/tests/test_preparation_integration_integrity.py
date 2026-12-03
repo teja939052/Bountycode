@@ -65,3 +65,38 @@ async def test_readiness_does_not_invent_dimension_scores():
     result = await calculate_target_readiness_for_company("student", "tcs_nqt")
     assert result["score"] is None
     assert result["status"] in {"insufficient_evidence", "blueprint_unverified"}
+
+
+def test_program_machine_adapter_uses_real_kernel_and_preserves_legacy():
+    from app.services.lesson_runtime import get_simulation_engine
+    from app.services.program_machine import loop_program
+    engine = get_simulation_engine("program_machine_v1")
+    assert get_simulation_engine("programming_state_v1") is not engine
+    state = engine.initialize({"program": loop_program(3)}, 1)
+    for _ in range(100):
+        if engine.completion_condition(state):
+            break
+        state = engine.transition(state, "step_forward", {})
+    assert engine.completion_condition(state)
+    assert engine.public_view(state)["output"] == [6]
+    assert "history" not in engine.public_view(state)
+    assert engine.evaluate_submission({}, {}).correct is None
+
+
+@pytest.mark.parametrize("engine_id,parameters", [
+    ("bfs_v1", {"graph": {"A": ["B"], "B": []}, "start": "A"}),
+    ("round_robin_v1", {"processes": [["P1", 0, 3]], "quantum": 1}),
+    ("join_v1", {"left": [{"id": 1}], "right": [{"id": 1}], "left_key": "id", "right_key": "id"}),
+    ("percentage_v1", {"base": 100, "changes": [20, -20]}),
+])
+def test_domain_adapters_use_cursor_and_original_parameters(engine_id, parameters):
+    from app.services.lesson_runtime import get_simulation_engine
+    engine = get_simulation_engine(engine_id)
+    state = engine.initialize(parameters, 1)
+    assert engine.public_view(state)["cursor"] == 0
+    if "step_forward" in engine.allowed_actions(state):
+        state = engine.transition(state, "step_forward", {})
+        assert engine.public_view(state)["cursor"] == 1
+        state = engine.transition(state, "step_backward", {})
+        assert engine.public_view(state)["cursor"] == 0
+    assert engine.evaluate_submission({}, {}).correct is None
