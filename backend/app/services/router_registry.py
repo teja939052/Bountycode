@@ -164,7 +164,6 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     # Interview
     RouteEntry("app.routes.interview", "router", "/api/v1/interview", ["interview"], True),
     RouteEntry("app.routes.interview_replay", "router", "/api/v1/interview", ["interview-replay"], True),
-    RouteEntry("app.routes.mock_interview", "router", "/api/v1/interview", ["mock-interview"], True),
     RouteEntry("app.routes.interview_chat", "router", "/api/v1/interview-chat", ["interview-chat"], True),
 
     # Interview booking
@@ -200,7 +199,6 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     RouteEntry("app.routes.language_planner", "router", "/api/v1/language-planner", ["language-planner"], True),
 
     # Mock interview
-    RouteEntry("app.routes.mock_interview", "router", "/api/v1/interview", ["mock-interview"], True),
 
     # OA
     RouteEntry("app.routes.oa", "router", "/api/v1/oa", ["oa"], True),
