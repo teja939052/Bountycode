@@ -1200,6 +1200,240 @@ LANGUAGE_MISCONCEPTIONS["c.undefined_behavior"] = Misconception(
     ],
 )
 
+LANGUAGE_MISCONCEPTIONS["c.integer_division"] = Misconception(
+    id="c.integer_division",
+    subject="c",
+    name="Integer division confusion",
+    description="Student believes C division always produces a float or doesn't understand that int/int truncates.",
+    observable_evidence=[
+        "Expects 7 / 2 to equal 3.5",
+        "Cannot explain why 5 / 2 = 2 in C",
+        "Confuses integer division with float division",
+    ],
+    alternative_explanations=[
+        "Experience with languages where / always returns float",
+        "Careless arithmetic",
+    ],
+    diagnostic_question="What is 7 / 2 in C when both operands are int?",
+    confidence_threshold=0.75,
+    counterexample="7 / 2 = 3 in C (integer division truncates toward zero), not 3.5.",
+    targeted_explanation="When both operands are int, C performs integer division and discards the remainder. Use float or cast to get decimal results.",
+    repair_activity="Trace several int divisions: 7/2, 10/4, 5/2. Show the truncated results.",
+    unfamiliar_retest="What is 10 / 4 in C (int division)?",
+    resolution_criteria=[
+        "Correctly states int/int truncates in C",
+        "Explains how to get float division",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.switch_fallthrough"] = Misconception(
+    id="c.switch_fallthrough",
+    subject="c",
+    name="Switch fall-through misunderstanding",
+    description="Student believes switch cases automatically stop after matching, or doesn't understand that execution falls through without break.",
+    observable_evidence=[
+        "Expects only one case to execute in a switch",
+        "Cannot explain why multiple case bodies run",
+        "Omits break statements unintentionally",
+    ],
+    alternative_explanations=[
+        "Experience with languages that don't fall through",
+        "Careless omission of break",
+    ],
+    diagnostic_question="switch(x) { case 1: printf(\"one\"); case 2: printf(\"two\"); } with x=1, what prints?",
+    confidence_threshold=0.75,
+    counterexample="Both \"one\" and \"two\" print because execution falls through from case 1 to case 2 without break.",
+    targeted_explanation="In C, switch cases fall through — execution continues into the next case unless break is used. Use break to stop at the matched case.",
+    repair_activity="Trace switch statements with and without break, marking exactly which cases execute.",
+    unfamiliar_retest="switch(x) { case 1: printf(\"a\"); break; case 2: printf(\"b\"); } with x=1, what prints?",
+    resolution_criteria=[
+        "Correctly identifies fall-through behavior",
+        "Knows to use break to prevent fall-through",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.loop_off_by_one"] = Misconception(
+    id="c.loop_off_by_one",
+    subject="c",
+    name="C loop off-by-one boundaries",
+    description="Student miscounts C loop iterations, especially using <= instead of < for array bounds.",
+    observable_evidence=[
+        "Writes loop condition i <= n instead of i < n",
+        "Accesses arr[n] which is out of bounds",
+        "Cannot explain why arr[5] is invalid for int arr[5]",
+    ],
+    alternative_explanations=[
+        "Off-by-one from other languages",
+        "Careless loop bound typo",
+    ],
+    diagnostic_question="int arr[5]; for (int i = 0; i <= 5; i++) — what is wrong?",
+    confidence_threshold=0.8,
+    counterexample="i <= 5 makes the loop run 6 times (0-5), but arr[5] is out of bounds. Should be i < 5.",
+    targeted_explanation="C arrays are 0-indexed. int arr[5] has valid indices 0-4. The loop condition must be i < 5, not i <= 5.",
+    repair_activity="Draw 5 boxes numbered 0-4. Trace i <= 5 vs i < 5 and show the out-of-bounds access.",
+    unfamiliar_retest="int arr[3] = {10, 20, 30}; for (int i = 0; i < 3; i++) — how many iterations?",
+    resolution_criteria=[
+        "Correctly states last valid index is size-1",
+        "Identifies out-of-bounds access as undefined behavior",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.address_vs_value"] = Misconception(
+    id="c.address_vs_value",
+    subject="c",
+    name="Address vs value confusion",
+    description="Student confuses &x (address of x) with x (value of x) or *p (dereferenced value).",
+    observable_evidence=[
+        "Uses *p when p is needed, or p when *p is needed",
+        "Cannot explain what &x vs x means",
+        "Confuses address with value in output prediction",
+    ],
+    alternative_explanations=[
+        "Syntax confusion with & and *",
+        "Careless error in reading pointer code",
+    ],
+    diagnostic_question="int x = 42; int *p = &x; What is p? What is *p?",
+    confidence_threshold=0.75,
+    counterexample="p holds the address (e.g. 0x7ffe), *p holds the value (42). They are different.",
+    targeted_explanation="&x gives the memory address where x lives. *p follows the pointer to get the value at that address. p ≠ *p.",
+    repair_activity="Draw two boxes: one for x (value 42), one for p (holds address of x). Trace &x and *p separately.",
+    unfamiliar_retest="int a = 10; int *pa = &a; *pa = 99; What is a?",
+    resolution_criteria=[
+        "Correctly distinguishes pointer value from pointed-to value",
+        "Can trace & and * operations correctly",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.struct_copy"] = Misconception(
+    id="c.struct_copy",
+    subject="c",
+    name="Struct copy semantics",
+    description="Student believes copying a struct by value creates an independent copy, or doesn't understand struct member access vs pointer access.",
+    observable_evidence=[
+        "Expects struct2 = struct1 to share data",
+        "Uses . when -> is needed (or vice versa)",
+        "Cannot explain struct member access through pointers",
+    ],
+    alternative_explanations=[
+        "Not understanding C value semantics",
+        "Careless error in operator choice",
+    ],
+    diagnostic_question="struct Point p1 = {3, 4}; struct Point p2 = p1; p2.x = 99; What is p1.x?",
+    confidence_threshold=0.75,
+    counterexample="p1.x is still 3. Struct assignment copies by value — p2 is an independent copy.",
+    targeted_explanation="C structs are copied by value. struct2 = struct1 copies all members. Changes to struct2 don't affect struct1. Use . for struct variables, -> for struct pointers.",
+    repair_activity="Draw two separate struct boxes. Copy p1 to p2. Modify p2 and show p1 is unchanged.",
+    unfamiliar_retest="struct Point *pp = &p1; pp->x = 99; What is p1.x?",
+    resolution_criteria=[
+        "Correctly explains struct copy by value",
+        "Distinguishes . from -> correctly",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.file_not_closed"] = Misconception(
+    id="c.file_not_closed",
+    subject="c",
+    name="File handle not closed",
+    description="Student doesn't understand that files must be closed with fclose() or doesn't check fopen return values.",
+    observable_evidence=[
+        "Opens files but never calls fclose()",
+        "Doesn't check if fopen returned NULL",
+        "Believes files close automatically when program ends",
+    ],
+    alternative_explanations=[
+        "Experience with languages with automatic resource management",
+        "Careless error in file handling",
+    ],
+    diagnostic_question="FILE *f = fopen(\"data.txt\", \"r\"); Is it safe to read from f without checking for NULL?",
+    confidence_threshold=0.75,
+    counterexample="No. fopen can return NULL if the file doesn't exist. Reading from NULL crashes. Always check the return value.",
+    targeted_explanation="fopen returns NULL on failure. Always check the return value before using the file pointer. Call fclose() when done to flush buffers and release resources.",
+    repair_activity="Write code that opens a file, checks for NULL, reads data, and calls fclose().",
+    unfamiliar_retest="FILE *f = fopen(\"log.txt\", \"w\"); fclose(f); fprintf(f, \"test\"); Is this safe?",
+    resolution_criteria=[
+        "Correctly checks fopen return for NULL",
+        "Understands fclose releases resources",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.define_is_variable"] = Misconception(
+    id="c.define_is_variable",
+    subject="c",
+    name="#define is not a variable",
+    description="Student believes #define creates a variable that can be changed at runtime.",
+    observable_evidence=[
+        "Tries to assign to a #define macro",
+        "Believes #define MAX 100 declares a variable",
+        "Cannot explain preprocessor text substitution",
+    ],
+    alternative_explanations=[
+        "Experience with const variables in other languages",
+        "Not understanding the preprocessor",
+    ],
+    diagnostic_question="#define MAX 100; MAX = 200; Is this valid?",
+    confidence_threshold=0.75,
+    counterexample="No. #define MAX 100 is a preprocessor macro — it replaces MAX with 100 before compilation. MAX = 200 becomes 100 = 200, which is a compile error.",
+    targeted_explanation="#define is a preprocessor directive for text substitution, not a variable declaration. It happens before the compiler runs. Macros cannot be reassigned at runtime.",
+    repair_activity="Show #define MAX 100 expanded to 100 in code. Contrast with const int max = 100 which is a real variable.",
+    unfamiliar_retest="#define PI 3.14; float area = PI * r * r; What does the compiler see?",
+    resolution_criteria=[
+        "Correctly explains #define is text substitution",
+        "Understands macros cannot be reassigned",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.bitwise_vs_logical"] = Misconception(
+    id="c.bitwise_vs_logical",
+    subject="c",
+    name="Bitwise vs logical operator confusion",
+    description="Student confuses & (bitwise AND) with && (logical AND), or | (bitwise OR) with || (logical OR).",
+    observable_evidence=[
+        "Uses & where && is needed in conditions",
+        "Cannot explain the difference between bitwise and logical operators",
+        "Expects & to short-circuit like &&",
+    ],
+    alternative_explanations=[
+        "Syntax confusion between single and double operators",
+        "Not understanding evaluation rules",
+    ],
+    diagnostic_question="What is the difference between & and && in C?",
+    confidence_threshold=0.75,
+    counterexample="& is bitwise AND (operates on individual bits, never short-circuits). && is logical AND (operates on boolean truth, short-circuits).",
+    targeted_explanation="& and | are bitwise operators — they work on individual bits. && and || are logical operators — they work on boolean truth values and short-circuit.",
+    repair_activity="Compare 5 & 3 (bitwise, = 1) with 5 && 3 (logical, = true). Show short-circuit behavior with &&.",
+    unfamiliar_retest="False && crash() — does crash() run? False & crash() — does crash() run?",
+    resolution_criteria=[
+        "Correctly distinguishes bitwise from logical operators",
+        "Understands short-circuit vs no short-circuit",
+    ],
+)
+
+LANGUAGE_MISCONCEPTIONS["c.cast_truncation"] = Misconception(
+    id="c.cast_truncation",
+    subject="c",
+    name="Casting truncates, not rounds",
+    description="Student believes casting float to int rounds to nearest instead of truncating toward zero.",
+    observable_evidence=[
+        "Expects (int)(7.9) to equal 8",
+        "Cannot explain why (int)(-2.9) equals -2",
+        "Confuses casting with rounding",
+    ],
+    alternative_explanations=[
+        "Experience with languages that round on cast",
+        "Not understanding C truncation rules",
+    ],
+    diagnostic_question="What is (int)(7.9) in C?",
+    confidence_threshold=0.75,
+    counterexample="(int)(7.9) = 7, not 8. C truncates toward zero, discarding the fractional part.",
+    targeted_explanation="Casting float to int in C truncates toward zero — it discards the fractional part, it does not round. Use round() from math.h for rounding.",
+    repair_activity="Trace several casts: (int)(7.9), (int)(7.1), (int)(-2.9), (int)(-2.1). Show all truncate toward zero.",
+    unfamiliar_retest="What is (int)(-3.7) in C?",
+    resolution_criteria=[
+        "Correctly states casting truncates toward zero",
+        "Knows to use round() for rounding",
+    ],
+)
+
 # ── C++ MISCONCEPTIONS ──
 LANGUAGE_MISCONCEPTIONS["cpp.reference_vs_copy"] = Misconception(
     id="cpp.reference_vs_copy",
