@@ -41,7 +41,7 @@ def get_company_blueprint(company_name: str) -> Optional[dict]:
 @router.get("/blueprints")
 async def list_blueprints():
     """List all company preparation blueprints."""
-    return {"blueprints": list(BLUEPRINTS.values())}
+    return {"blueprints": [{**bp, "id": key} for key, bp in BLUEPRINTS.items()]}
 
 
 @router.get("/blueprints/{company_name}")
