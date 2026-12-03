@@ -50,13 +50,12 @@ class LessonService:
         stdin: str = "",
     ) -> Dict[str, Any]:
         """Execute code via the compiler service."""
-        from app.services.api.compiler import compilerApi
+        # Code execution delegates to the canonical code_executor service.
+        # Import lazily to avoid circular imports.
+        from app.services.code_executor import CodeExecutionEngine
         try:
-            result = await compilerApi.executeCode({
-                "code": code,
-                "language": language,
-                "stdin": stdin,
-            })
+            engine = CodeExecutionEngine()
+            result = await engine.execute_code(code=code, language=language, stdin=stdin)
             data = result if isinstance(result, dict) else {}
             return {
                 "success": data.get("success", False),
@@ -66,6 +65,34 @@ class LessonService:
             }
         except Exception as e:
             return {"success": False, "output": "", "error": str(e)}
+
+    async def submit_build_step(
+        self,
+        user_code: str,
+        function_name: str,
+        test_cases: List[Dict[str, Any]],
+        language: str,
+    ) -> Dict[str, Any]:
+        """Submit build step code for evaluation (alias for build)."""
+        return await self.build(code=user_code, function_name=function_name, language=language, test_cases=test_cases)
+
+    async def check_prediction(self, answer: str, step_id: Optional[str] = None) -> Dict[str, Any]:
+        """Check a prediction answer (alias for predict)."""
+        return await self.predict(answer=answer, step_id=step_id)
+
+    async def check_assessment(self, answers: Dict[str, Any]) -> Dict[str, Any]:
+        """Grade an assessment (alias for assess)."""
+        return await self.assess(answers=answers)
+
+    async def complete_lesson(
+        self,
+        user_id: str,
+        score: float,
+        time_spent_seconds: int = 0,
+        role: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Record lesson completion (alias for complete)."""
+        return await self.complete(score=score, time_spent_seconds=time_spent_seconds, user_id=user_id)
 
     async def build(
         self,

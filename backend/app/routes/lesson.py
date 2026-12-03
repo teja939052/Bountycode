@@ -16,6 +16,7 @@ from typing import List, Optional, Dict, Any
 
 from app.middleware.auth import get_current_user
 from app.services.lesson import LessonService
+from app.services.lesson_service import sanitize_lesson
 from app.content.curriculum.registry import get_lesson_dict
 from app.services.observability import record_event
 
@@ -61,7 +62,8 @@ def _service(slug: str) -> LessonService:
 
 @router.get("/{slug}", response_model=None)
 async def get_lesson(slug: str, user=Depends(get_current_user)):
-    return _service(slug).get_lesson()
+    lesson = _service(slug).get_lesson()
+    return await sanitize_lesson(lesson)
 
 
 @router.get("/{slug}/step/{step_key:path}")
