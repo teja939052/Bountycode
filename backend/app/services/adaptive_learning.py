@@ -16,7 +16,7 @@ from uuid import UUID
 
 from fastapi import HTTPException
 
-from app.database import get_session, AsyncSession
+from app.database import get_session_factory, AsyncSession
 from app.repositories.learning import (
     LearnerSkillStateRepository,
     SkillRepository,
@@ -52,7 +52,7 @@ async def record_learning_activity(user_id: str, event: dict) -> dict:
     """
     from app.services.postgres_learning import PostgresLearningService
 
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         user = await _get_user(session, user_id)
         if not user:
             raise HTTPException(status_code=404, detail="user_not_found")
@@ -78,7 +78,7 @@ async def assess_user_skills(user_id: str) -> dict:
 
 
 async def _list_user_skills(user_id: str) -> List[dict]:
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         user = await _get_user(session, user_id)
         if not user:
             return []
@@ -120,7 +120,7 @@ async def _list_user_skills(user_id: str) -> List[dict]:
 
 async def get_learning_path(user_id: str, skill_id: str) -> list:
     """Get the learning path for a user and skill using prerequisite graph."""
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         user = await _get_user(session, user_id)
         if not user:
             return []
@@ -195,7 +195,7 @@ async def get_next_action(
     action_catalog. If no catalog is provided, returns the prerequisite
     plan without an action selection.
     """
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         user = await _get_user(session, user_id)
         if not user:
             raise HTTPException(status_code=404, detail="user_not_found")
@@ -223,7 +223,7 @@ async def get_next_action(
 
 async def get_due_reviews(user_id: str, limit: int = 5) -> List[dict]:
     """Get due spaced-repetition cards for a user."""
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         user = await _get_user(session, user_id)
         if not user:
             return []
@@ -246,7 +246,7 @@ async def get_due_reviews(user_id: str, limit: int = 5) -> List[dict]:
 
 async def get_open_repairs(user_id: str) -> List[dict]:
     """Get open repair missions for a user."""
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         user = await _get_user(session, user_id)
         if not user:
             return []
