@@ -1,47 +1,53 @@
 """Daily planning and timetable system.
 
-Generates realistic daily study sessions based on:
-- Student's starting ability and skill levels (BKT mastery),
-- Available study time,
-- Placement goals and deadlines,
-- Due SRS reviews,
-- Open repair missions.
+Generates daily study sessions using the adaptive scheduling kernel
+(preparation_schedule.schedule_day) with the existing canonical scorer
+(adaptive_action_planner.score_action), wired through the package's
+candidate_catalog adapter (CatalogRecord → build_candidates → plan_from_snapshot).
 
-Balances new programming knowledge, practical application, DSA,
-aptitude, reasoning, core CS, verbal preparation, revision, projects.
+Replaces the fixed-percentage balance template loop with evidence-based,
+deadline-aware activity selection. Reuses existing scoring, learner state,
+and content infrastructure.
 
-Adapts the balance to the student's stage and goals. Respects actual study
-time. Does not overload students with dozens of tasks. Handles missed days
-without creating impossible catch-up schedules.
+Backward-compatible: DailyPlan/DailyTask dataclasses and get_daily_plan()
+dict format are unchanged.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone, date, timedelta
+from datetime import date, timedelta
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 import logging
 
 from app.database import get_session, AsyncSession
-from app.repositories.identity import UserRepository
+from app.repositories.identity import UserRepository, UserProfileRepository
 from app.services.skill_assessment import get_user_skills
 from app.services.adaptive_learning import get_due_reviews, get_open_repairs
+from app.services.candidate_catalog import (
+    CatalogRecord,
+    plan_from_snapshot,
+)
+from app.services.preparation_schedule import Target, ExistingMission
+from app.services.adaptive_action_planner import score_action
+from app.data.company_blueprints import get_blueprint
+from app.content.curriculum.registry import LESSON_REGISTRY
 
 logger = logging.getLogger(__name__)
 
-# ─── Daily balance templates by student stage ──────────────────────────────
+# ─── Daily balance templates by student stage (kept for backward compat) ──
 
 DAILY_BALANCE: Dict[str, Dict[str, float]] = {
     "absolute_beginner": {
-        "new_learning": 0.45,      # New programming concepts
-        "practical_application": 0.30,  # Guided coding practice
-        "dsa": 0.00,               # No DSA yet
+        "new_learning": 0.45,
+        "practical_application": 0.30,
+        "dsa": 0.00,
         "aptitude": 0.00,
         "reasoning": 0.00,
         "core_cs": 0.00,
         "verbal": 0.00,
-        "revision": 0.15,          # Review what was learned
-        "projects": 0.10,          # Tiny starter projects
+        "revision": 0.15,
+        "projects": 0.10,
     },
     "beginner_plus": {
         "new_learning": 0.35,
@@ -81,6 +87,17 @@ DAILY_BALANCE: Dict[str, Dict[str, float]] = {
 MAX_DAILY_TASKS = 6
 MIN_TASK_MINUTES = 10
 
+# Company competency → skill domain mapping for blueprint weight distribution
+_COMPETENCY_DOMAINS = {
+    "quantitative_aptitude": "aptitude",
+    "verbal_ability": "verbal",
+    "reasoning_ability": "reasoning",
+    "problem_solving": "programming",
+    "coding": "programming",
+    "analytical_reasoning": "reasoning",
+    "technical_fundamentals": "core_cs",
+}
+
 
 @dataclass
 class DailyTask:
@@ -111,11 +128,21 @@ class DailyPlan:
     catch_up_note: Optional[str] = None
 
 
+class _Signal:
+    """Lightweight signal wrapper for plan_from_snapshot."""
+    __slots__ = ("skill_id", "mastery", "independent_count")
+
+    def __init__(self, skill_id: str, mastery: Optional[float], independent_count: int):
+        self.skill_id = skill_id
+        self.mastery = mastery
+        self.independent_count = independent_count
+
+
 class DailyPlanner:
-    """Generates daily study plans."""
+    """Generates daily study plans using the adaptive scheduling kernel."""
 
     def __init__(self):
-        self._version = "daily-planner-v1"
+        self._version = "daily-planner-v2-adaptive"
 
     async def generate_daily_plan(
         self,
@@ -125,272 +152,339 @@ class DailyPlanner:
     ) -> DailyPlan:
         """Generate a personalized daily study plan.
 
-        Args:
-            user_id: The student's user ID.
-            study_budget_minutes: Available study time in minutes.
-            target_date: Date for the plan (defaults to today).
-
-        Returns:
-            DailyPlan with tasks, total time, and next action.
+        Uses plan_from_snapshot from candidate_catalog which wires
+        CatalogRecord → build_candidates → schedule_day with score_action.
         """
         target_date = target_date or date.today()
 
-        # Get user's skill levels
+        # ── Server-owned user context ──────────────────────────────────
+        async with get_session() as session:
+            user_repo = UserRepository(session)
+            profile_repo = UserProfileRepository(session)
+            user = await user_repo.get_by_id(user_id)
+            if not user:
+                raise ValueError(f"user_not_found: {user_id}")
+            profile = await profile_repo.get_by_user_id(user.id)
+
+        # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
         skills = await get_user_skills(user_id)
+        signals: List[_Signal] = []
+        for s in skills:
+            mp = s.get("mastery_probability")
+            if s.get("status") == "insufficient_evidence":
+                mp = None  # unknown, not zero
+            signals.append(_Signal(
+                skill_id=s["skill_id"],
+                mastery=mp,
+                independent_count=int(s.get("distinct_questions", 0)),
+            ))
 
-        # Determine student stage
-        stage = self._determine_stage(skills)
-        balance = DAILY_BALANCE.get(stage, DAILY_BALANCE["absolute_beginner"])
+        # ── Targets: company/role → verified blueprint skill weights ───
+        targets: List[Target] = []
+        if profile and profile.target_company:
+            blueprint = get_blueprint(profile.target_company)
+            if blueprint:
+                skill_weights = self._blueprint_skill_weights(blueprint, skills)
+                deadline = None  # no deadline field in current profile model
+                targets.append(Target(
+                    company_id=profile.target_company,
+                    role_id=profile.target_role or "general",
+                    deadline=deadline,
+                    skill_weights=skill_weights,
+                ))
 
-        # Get study budget
-        if study_budget_minutes is None:
-            study_budget_minutes = self._default_budget(stage)
+        # ── Existing missions: completed / in-progress lessons ─────────
+        existing: List[ExistingMission] = []
+        for s in skills:
+            attempts = int(s.get("total_attempts", 0))
+            if attempts > 0:
+                status = "completed" if s.get("status") == "mastered" else "in_progress"
+                existing.append(ExistingMission(
+                    action_id=f"lesson_{s['skill_id']}",
+                    kind="lesson",
+                    content_id=s["skill_id"],
+                    domain=s.get("domain", "programming"),
+                    skill_id=s["skill_id"],
+                    status=status,
+                    accounted_minutes=0,
+                ))
 
-        # Get due reviews and open repairs
-        due_reviews = await get_due_reviews(user_id, limit=5)
+        # ── Budget ─────────────────────────────────────────────────────
+        budget = study_budget_minutes or self._default_budget_from_skills(skills)
+
+        # ── Due reviews and open repairs (async, own sessions) ─────────
+        due_reviews = await get_due_reviews(user_id, limit=10)
         open_repairs = await get_open_repairs(user_id)
 
-        # Determine missed days (simple check - would be more sophisticated
-        # with actual daily completion tracking)
-        missed_days = 0  # TODO: track from daily_completion records
+        # ── Language ───────────────────────────────────────────────────
+        language = getattr(profile, "language", None) if profile else None
 
-        # Build tasks
-        tasks: List[DailyTask] = []
-        remaining_minutes = study_budget_minutes
+        # ── Catalog records: real versioned content ────────────────────
+        records = self._build_catalog_records(skills, due_reviews, open_repairs)
 
-        # 1. Open repairs first (highest priority - unblock learning)
-        for repair in open_repairs[:2]:
-            if remaining_minutes >= MIN_TASK_MINUTES:
-                minutes = min(repair.get("estimated_minutes", 15), remaining_minutes)
-                tasks.append(DailyTask(
-                    id=f"repair_{repair['id']}",
-                    type="repair",
-                    title=repair.get("title", "Repair mission"),
-                    description=repair.get("description", "Fix the gap before retesting."),
-                    reason="Repair mission — fix the gap before retesting.",
-                    estimated_minutes=minutes,
-                    skill_id=repair.get("skill_id"),
-                    to="/practice",
-                    priority="high",
-                ))
-                remaining_minutes -= minutes
+        # ── Canonical mastery levels (discrete 0–5 from BKT) ───────────
+        mastery_levels = self._mastery_levels(skills)
 
-        # 2. Due SRS reviews (retention)
-        for review in due_reviews[:2]:
-            if remaining_minutes >= MIN_TASK_MINUTES:
-                minutes = min(10, remaining_minutes)
-                tasks.append(DailyTask(
-                    id=f"review_{review['id']}",
-                    type="review",
-                    title=f"Review: {review.get('problem_id', 'concept')}",
-                    description="Due for spaced repetition — keep it fresh.",
-                    reason="Due for spaced repetition.",
-                    estimated_minutes=minutes,
-                    skill_id=None,
-                    to="/practice",
-                    priority="medium",
-                ))
-                remaining_minutes -= minutes
-
-        # 3. Balance remaining time across categories
-        category_minutes = self._allocate_minutes(
-            remaining_minutes, balance, stage
+        # ── Schedule via package adapter ───────────────────────────────
+        schedule = plan_from_snapshot(
+            day=target_date,
+            budget_minutes=budget,
+            language=language,
+            signals=signals,
+            targets=targets,
+            existing=existing,
+            records=records,
+            mastery_levels=mastery_levels,
+            score_action=score_action,
         )
 
-        # 4. New learning (weakest skills first)
-        weak_skills = [s for s in skills if s["mastery_probability"] < 0.60]
-        weak_skills.sort(key=lambda s: s["mastery_probability"])
-
-        new_learning_minutes = category_minutes["new_learning"]
-        if new_learning_minutes > 0 and weak_skills and remaining_minutes > 0:
-            skill = weak_skills[0]
-            minutes = min(int(new_learning_minutes), remaining_minutes, 25)
-            if minutes >= MIN_TASK_MINUTES:
-                tasks.append(DailyTask(
-                    id=f"learn_{skill['skill_id']}",
-                    type="lesson",
-                    title=f"Learn: {skill['name']}",
-                    description=f"Build your understanding of {skill['topic']}.",
-                    reason=f"Mastery at {round(skill['mastery_probability'] * 100)}% — needs reinforcement.",
-                    estimated_minutes=minutes,
-                    skill_id=skill["skill_id"],
-                    to=f"/lesson/{skill['skill_id']}",
-                    priority="high",
-                ))
-                remaining_minutes -= minutes
-
-        # 5. Practical application
-        practical_minutes = category_minutes["practical_application"]
-        if practical_minutes > 0 and remaining_minutes > 0:
-            minutes = min(int(practical_minutes), remaining_minutes, 20)
-            if minutes >= MIN_TASK_MINUTES:
-                tasks.append(DailyTask(
-                    id="practice_code",
-                    type="practice",
-                    title="Guided coding practice",
-                    description="Apply what you learned with hands-on coding.",
-                    reason="Practical application builds independence.",
-                    estimated_minutes=minutes,
-                    to="/practice",
-                    priority="medium",
-                ))
-                remaining_minutes -= minutes
-
-        # 6. DSA
-        dsa_minutes = category_minutes["dsa"]
-        if dsa_minutes > 0 and stage in ("intermediate", "placement_focused") and remaining_minutes > 0:
-            minutes = min(int(dsa_minutes), remaining_minutes, 20)
-            if minutes >= MIN_TASK_MINUTES:
-                tasks.append(DailyTask(
-                    id="dsa_practice",
-                    type="practice",
-                    title="DSA pattern practice",
-                    description="Work on algorithmic patterns and problem recognition.",
-                    reason="DSA is essential for placement interviews.",
-                    estimated_minutes=minutes,
-                    to="/practice",
-                    priority="medium",
-                ))
-                remaining_minutes -= minutes
-
-        # 7. Aptitude
-        aptitude_minutes = category_minutes["aptitude"]
-        if aptitude_minutes > 0 and stage == "placement_focused" and remaining_minutes > 0:
-            minutes = min(int(aptitude_minutes), remaining_minutes, 15)
-            if minutes >= MIN_TASK_MINUTES:
-                tasks.append(DailyTask(
-                    id="aptitude_practice",
-                    type="practice",
-                    title="Aptitude practice",
-                    description="Quantitative and logical reasoning for placement tests.",
-                    reason="Aptitude is part of most placement assessments.",
-                    estimated_minutes=minutes,
-                    to="/aptitude",
-                    priority="medium",
-                ))
-                remaining_minutes -= minutes
-
-        # 8. Revision
-        revision_minutes = category_minutes["revision"]
-        if revision_minutes > 0 and remaining_minutes > 0:
-            minutes = min(int(revision_minutes), remaining_minutes, 15)
-            if minutes >= MIN_TASK_MINUTES:
-                tasks.append(DailyTask(
-                    id="revision",
-                    type="review",
-                    title="Revision",
-                    description="Review recently learned concepts.",
-                    reason="Spaced repetition keeps knowledge durable.",
-                    estimated_minutes=minutes,
-                    to="/progress",
-                    priority="low",
-                ))
-                remaining_minutes -= minutes
-
-        # 9. Projects
-        project_minutes = category_minutes["projects"]
-        if project_minutes > 0 and remaining_minutes > 0:
-            minutes = min(int(project_minutes), remaining_minutes, 20)
-            if minutes >= MIN_TASK_MINUTES:
-                tasks.append(DailyTask(
-                    id="project",
-                    type="project",
-                    title="Practical project",
-                    description="Apply knowledge to a real mini-project.",
-                    reason="Projects build practical confidence.",
-                    estimated_minutes=minutes,
-                    to="/projects",
-                    priority="low",
-                ))
-                remaining_minutes -= minutes
-
-        # Limit to max tasks
-        tasks = tasks[:MAX_DAILY_TASKS]
-
-        # Compute total
-        total_minutes = sum(t.estimated_minutes for t in tasks)
-
-        # Determine next action (first high-priority task, or first task)
-        next_action = None
-        for t in tasks:
-            if t.priority == "high":
-                next_action = t
+        # ── Convert Schedule → DailyPlan (backward-compatible format) ──
+        tasks: List[DailyTask] = []
+        for mission in schedule.missions:
+            tasks.append(DailyTask(
+                id=mission.action_id,
+                type=mission.kind,
+                title=mission.content_id,
+                description=mission.content_id,
+                reason="; ".join(mission.reason),
+                estimated_minutes=mission.estimated_minutes,
+                skill_id=mission.skill_id,
+                priority="high" if mission.action_id == schedule.next_action_id else "medium",
+                to=f"/lesson/{mission.content_id}",
+            ))
+            if len(tasks) >= MAX_DAILY_TASKS:
                 break
-        if not next_action and tasks:
-            next_action = tasks[0]
 
-        # Build catch-up note if missed days
-        catch_up_note = None
-        if missed_days > 0:
-            catch_up_note = (
-                f"You've missed {missed_days} day(s). No need to catch up all at once — "
-                "just resume today's plan. Consistency matters more than catching up."
-            )
+        next_action = None
+        if schedule.next_action_id:
+            for t in tasks:
+                if t.id == schedule.next_action_id:
+                    next_action = t
+                    break
 
         return DailyPlan(
             user_id=user_id,
             date=target_date.isoformat(),
-            total_estimated_minutes=total_minutes,
+            total_estimated_minutes=schedule.scheduled_minutes,
             tasks=tasks,
-            study_budget_minutes=study_budget_minutes,
-            balance_applied=balance,
+            study_budget_minutes=schedule.budget_minutes,
+            balance_applied={},
             next_action=next_action,
-            missed_days=missed_days,
-            catch_up_note=catch_up_note,
+            missed_days=0,
+            catch_up_note=None,
         )
 
-    # ── Helpers ─────────────────────────────────────────────────────────
+    # ── Helpers ────────────────────────────────────────────────────────
 
-    def _determine_stage(self, skills: List[dict]) -> str:
-        """Determine the student's stage from skill mastery."""
+    def _default_budget_from_skills(self, skills: List[dict]) -> int:
+        """Default daily study budget based on assessed skills."""
         if not skills:
-            return "absolute_beginner"
-
-        probs = [s["mastery_probability"] for s in skills]
-        avg = sum(probs) / len(probs) if probs else 0
-
-        assessed = sum(1 for s in skills if s["status"] != "insufficient_evidence")
+            return 30
+        assessed = sum(1 for s in skills if s.get("status") != "insufficient_evidence")
         if assessed == 0:
-            return "absolute_beginner"
-
+            return 30
+        avg = sum(s.get("mastery_probability", 0) for s in skills) / len(skills)
         if avg < 0.30:
-            return "absolute_beginner"
+            return 30
         if avg < 0.55:
-            return "beginner_plus"
+            return 45
         if avg < 0.75:
-            return "intermediate"
-        return "placement_focused"
+            return 60
+        return 75
 
-    def _default_budget(self, stage: str) -> int:
-        """Default daily study budget by stage."""
-        return {
-            "absolute_beginner": 30,
-            "beginner_plus": 45,
-            "intermediate": 60,
-            "placement_focused": 75,
-        }.get(stage, 30)
-
-    def _allocate_minutes(
+    def _blueprint_skill_weights(
         self,
-        total_minutes: int,
-        balance: Dict[str, float],
-        stage: str,
-    ) -> Dict[str, int]:
-        """Allocate minutes across categories based on balance percentages."""
-        allocation: Dict[str, int] = {}
-        remaining = total_minutes
+        blueprint: Dict[str, Any],
+        skills: List[dict],
+    ) -> Dict[str, float]:
+        """Distribute company readiness weight across matching skill domains."""
+        readiness = blueprint.get("readiness_weights", {})
+        competencies = blueprint.get("competencies", [])
 
-        for category, pct in balance.items():
-            minutes = int(total_minutes * pct)
-            allocation[category] = minutes
-            remaining -= minutes
+        domain_weights: Dict[str, float] = {}
+        for comp in competencies:
+            domain = _COMPETENCY_DOMAINS.get(comp)
+            if not domain:
+                continue
+            weight = readiness.get(domain, readiness.get(comp, 0.5))
+            domain_weights[domain] = weight
 
-        # Distribute any rounding remainder to the largest category
-        if remaining > 0:
-            largest = max(balance, key=balance.get)
-            allocation[largest] = allocation.get(largest, 0) + remaining
+        if not domain_weights:
+            return {}
 
-        return allocation
+        skill_weights: Dict[str, float] = {}
+        for s in skills:
+            domain = s.get("domain", "")
+            if domain in domain_weights:
+                domain_count = sum(
+                    1 for sk in skills if sk.get("domain") == domain
+                )
+                skill_weights[s["skill_id"]] = domain_weights[domain] / max(domain_count, 1)
+
+        return skill_weights
+
+    def _build_catalog_records(
+        self,
+        skills: List[dict],
+        due_reviews: List[dict] = None,
+        open_repairs: List[dict] = None,
+    ) -> List[CatalogRecord]:
+        """Build CatalogRecord objects from real versioned content.
+
+        Sources: curriculum registry lessons, due SRS reviews, open repairs.
+        No placeholders — only content that exists in server-owned stores.
+        """
+        records: List[CatalogRecord] = []
+        skill_by_id = {s["skill_id"]: s for s in skills}
+        due_reviews = due_reviews or []
+        open_repairs = open_repairs or []
+
+        # ── Lessons from curriculum registry ───────────────────────────
+        for slug, lesson in LESSON_REGISTRY.items():
+            lesson_id = lesson.get("lesson_id", slug)
+            est_minutes = int(lesson.get("est_minutes", 15))
+            skills_taught = lesson.get("skills_taught", [])
+            difficulty = lesson.get("difficulty", "beginner")
+
+            skill_id = None
+            domain = "programming"
+            for taught in skills_taught:
+                for sid, sinfo in skill_by_id.items():
+                    if taught in sid or sid.endswith(taught):
+                        skill_id = sid
+                        domain = sinfo.get("domain", domain)
+                        break
+                if skill_id:
+                    break
+
+            if not skill_id:
+                skill_id = lesson_id
+                domain = "programming"
+
+            records.append(CatalogRecord(
+                action_id=f"lesson_{slug}",
+                content_id=slug,
+                version="v1",
+                skill_id=skill_id,
+                domain=domain,
+                kind="lesson",
+                minutes=est_minutes,
+                trust="TRUSTED",
+                publication="PUBLISHED",
+                available=True,
+                quality=0.9,
+                difficulty_fit=self._difficulty_fit(difficulty),
+                prerequisites=(),
+                language=None,
+                obligation_id=None,
+                retention_urgency=0.0,
+                repair_urgency=0.0,
+                novelty=1.0,
+                dependency_importance=0.5,
+            ))
+
+        # ── Due SRS reviews ────────────────────────────────────────────
+        for review in due_reviews:
+            problem_id = review.get("problem_id", review.get("id", ""))
+            card_id = review.get("id", "")
+            difficulty = review.get("difficulty", "beginner")
+            est_minutes = 10
+
+            skill_id = problem_id
+            domain = "programming"
+            for sid, sinfo in skill_by_id.items():
+                if problem_id in sid or sid.endswith(problem_id):
+                    skill_id = sid
+                    domain = sinfo.get("domain", domain)
+                    break
+
+            records.append(CatalogRecord(
+                action_id=f"review_{card_id}",
+                content_id=problem_id,
+                version="v1",
+                skill_id=skill_id,
+                domain=domain,
+                kind="review",
+                minutes=est_minutes,
+                trust="TRUSTED",
+                publication="PUBLISHED",
+                available=True,
+                quality=0.9,
+                difficulty_fit=self._difficulty_fit(difficulty),
+                prerequisites=(),
+                language=None,
+                obligation_id=card_id,
+                retention_urgency=0.7,
+                repair_urgency=0.0,
+                novelty=0.5,
+                dependency_importance=0.5,
+            ))
+
+        # ── Open repairs ───────────────────────────────────────────────
+        for repair in open_repairs:
+            repair_id = repair.get("id", "")
+            skill_id = repair.get("skill_id", repair_id)
+            domain = "programming"
+            est_minutes = int(repair.get("estimated_minutes", 15))
+            tier = repair.get("tier", 1)
+            repair_urgency = min(0.95, 0.5 + tier * 0.15)
+
+            if skill_id in skill_by_id:
+                domain = skill_by_id[skill_id].get("domain", domain)
+
+            records.append(CatalogRecord(
+                action_id=f"repair_{repair_id}",
+                content_id=repair_id,
+                version="v1",
+                skill_id=skill_id,
+                domain=domain,
+                kind="repair",
+                minutes=est_minutes,
+                trust="TRUSTED",
+                publication="PUBLISHED",
+                available=True,
+                quality=0.9,
+                difficulty_fit=0.8,
+                prerequisites=(),
+                language=None,
+                obligation_id=repair_id,
+                retention_urgency=0.0,
+                repair_urgency=repair_urgency,
+                novelty=0.3,
+                dependency_importance=0.5,
+            ))
+
+        return records
+
+    def _mastery_levels(self, skills: List[dict]) -> Dict[str, int]:
+        """Derive canonical discrete mastery levels (0–5) from BKT probability."""
+        levels: Dict[str, int] = {}
+        for s in skills:
+            p = s.get("mastery_probability", 0.0)
+            if s.get("status") == "insufficient_evidence":
+                levels[s["skill_id"]] = 0
+            elif p >= 0.90:
+                levels[s["skill_id"]] = 5
+            elif p >= 0.75:
+                levels[s["skill_id"]] = 4
+            elif p >= 0.60:
+                levels[s["skill_id"]] = 3
+            elif p >= 0.40:
+                levels[s["skill_id"]] = 2
+            elif p > 0.0:
+                levels[s["skill_id"]] = 1
+            else:
+                levels[s["skill_id"]] = 0
+        return levels
+
+    def _difficulty_fit(self, difficulty: str) -> float:
+        """Map lesson difficulty to a 0–1 fit score."""
+        return {
+            "beginner": 0.9,
+            "intermediate": 0.8,
+            "advanced": 0.7,
+            "expert": 0.6,
+        }.get(difficulty, 0.8)
 
 
 # Singleton

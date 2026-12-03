@@ -202,20 +202,15 @@ class LanguageDailyPlanner:
             user_id, study_budget_minutes, target_date
         )
 
-        # Get user's skill levels for language context
+        # Get user's skill levels for language context (projection only)
         skills = await get_user_skills(user_id)
         lang_skills = [s for s in skills if s["skill_id"] in LANGUAGE_SKILL_GROUPS.get(language, [])]
-        shared_skills = [s for s in skills if s["skill_id"] in SHARED_CODING_SKILLS]
 
-        # Determine study budget from canonical plan
-        study_budget = canonical_plan.study_budget_minutes
-
-        # Build language-specific tasks from canonical plan tasks
+        # Build language-specific tasks from canonical plan tasks (projection/filter only)
+        # No extra missions appended, no second next action picked.
         tasks: List[LanguageDailyTask] = []
         for ct in canonical_plan.tasks:
-            # Determine language context for this task
-            task_language = self._infer_task_language(ct, language, lang_skills, shared_skills)
-
+            task_language = self._infer_task_language(ct, language, lang_skills, [])
             tasks.append(LanguageDailyTask(
                 id=ct.id,
                 type=ct.type,
@@ -230,76 +225,27 @@ class LanguageDailyPlanner:
                 priority=ct.priority,
             ))
 
-        # Add language-specific learning task if no language lesson exists
-        lang_learning_exists = any(
-            t.type == "lesson" and t.language == language for t in tasks
-        )
-        remaining_minutes = study_budget - sum(t.estimated_minutes for t in tasks)
+        # Compute total from canonical plan (no modification)
+        total_minutes = canonical_plan.total_estimated_minutes
 
-        weak_lang_skills = [s for s in lang_skills if s["mastery_probability"] < 0.60]
-        weak_lang_skills.sort(key=lambda s: s["mastery_probability"])
-
-        if not lang_learning_exists and weak_lang_skills and remaining_minutes >= 10:
-            skill = weak_lang_skills[0]
-            minutes = min(25, remaining_minutes)
-            tasks.append(LanguageDailyTask(
-                id=f"lang_learn_{skill['skill_id']}",
-                type="lesson",
-                title=f"Learn: {skill['name']}",
-                description=f"Build your understanding of {skill['topic']} in {language}.",
-                reason=f"Mastery at {round(skill['mastery_probability'] * 100)}% — needs reinforcement.",
-                estimated_minutes=minutes,
-                language=language,
-                skill_id=skill["skill_id"],
-                to=f"/lesson/{skill['skill_id']}",
-                priority="high",
-            ))
-            remaining_minutes -= minutes
-
-        # Add language-specific debugging practice
-        debug_minutes = min(15, remaining_minutes)
-        if debug_minutes >= 10:
-            tasks.append(LanguageDailyTask(
-                id="lang_debug_challenge",
-                type="practice",
-                title=f"{language} debugging challenge",
-                description="Find and fix bugs in code snippets.",
-                reason="Debugging builds deep understanding.",
-                estimated_minutes=debug_minutes,
-                language=language,
-                to="/practice",
-                priority="medium",
-            ))
-
-        # Limit to max tasks
-        tasks = tasks[:6]
-
-        # Compute total
-        total_minutes = sum(t.estimated_minutes for t in tasks)
-
-        # Determine next action (first high-priority task, or first task)
+        # Use canonical next_action directly — do not pick a second next action
         next_action = None
-        for t in tasks:
-            if t.priority == "high":
-                next_action = t
-                break
-        if not next_action and tasks:
-            next_action = tasks[0]
-
-        # Determine student stage
-        all_skill_probs = [s["mastery_probability"] for s in lang_skills]
-        avg = sum(all_skill_probs) / len(all_skill_probs) if all_skill_probs else 0
-        assessed = sum(1 for s in lang_skills if s["status"] != "insufficient_evidence")
-        if assessed == 0:
-            stage = "absolute_beginner"
-        elif avg < 0.30:
-            stage = "absolute_beginner"
-        elif avg < 0.55:
-            stage = "beginner_plus"
-        elif avg < 0.75:
-            stage = "intermediate"
-        else:
-            stage = "placement_focused"
+        if canonical_plan.next_action:
+            ct = canonical_plan.next_action
+            task_language = self._infer_task_language(ct, language, lang_skills, [])
+            next_action = LanguageDailyTask(
+                id=ct.id,
+                type=ct.type,
+                title=ct.title,
+                description=ct.description,
+                reason=ct.reason,
+                estimated_minutes=ct.estimated_minutes,
+                language=task_language,
+                skill_id=ct.skill_id,
+                question_id=ct.question_id,
+                to=ct.to,
+                priority=ct.priority,
+            )
 
         return LanguageDailyPlan(
             user_id=user_id,

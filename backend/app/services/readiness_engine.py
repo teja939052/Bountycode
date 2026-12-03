@@ -334,3 +334,47 @@ def build_target_profile(user_id: str, skills: Optional[List[str]] = None) -> di
         "target_readiness": 0,
         "ready": False,
     }
+
+
+# ── Package readiness integration ──
+# Wires placement_evidence.readiness into the existing readiness engine.
+# Uses verified company blueprints + BKT evidence for company-specific readiness.
+
+async def calculate_target_readiness_for_company(
+    user_id: str,
+    company: str,
+    role: str = "sde",
+) -> dict:
+    """Calculate company-specific readiness using placement evidence."""
+    from app.services.placement_evidence import readiness as package_readiness
+    from app.data.company_blueprints import get_blueprint
+    from app.services.skill_assessment import get_user_skills
+
+    skills = await get_user_skills(user_id)
+    skill_map = {s["skill_id"]: s for s in skills}
+
+    blueprint = get_blueprint(company)
+    blueprint_weights = {}
+    if blueprint:
+        for comp in blueprint.get("competencies", []):
+            domain = comp.lower().replace(" ", "_").replace("-", "_")
+            weight = blueprint.get("readiness_weights", {}).get(domain, 0.5)
+            blueprint_weights[domain] = weight
+
+    # Build evidence dict from BKT skills
+    evidence = {}
+    for sid, sinfo in skill_map.items():
+        domain = sinfo.get("domain", "")
+        mp = sinfo.get("mastery_probability")
+        if sinfo.get("status") == "insufficient_evidence":
+            mp = None
+        evidence[sid] = {
+            "mastery": mp if mp is not None else 0.0,
+            "assessment": mp if mp is not None else 0.0,
+            "transfer": mp if mp is not None else 0.0,
+            "retention": mp if mp is not None else 0.0,
+            "consistency": mp if mp is not None else 0.0,
+            "eligible_events": int(sinfo.get("distinct_questions", 0)),
+        }
+
+    return package_readiness(user_id=user_id, company=company, role=role, evidence=evidence, blueprint_weights=blueprint_weights)

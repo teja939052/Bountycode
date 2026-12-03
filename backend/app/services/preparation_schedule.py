@@ -1,0 +1,307 @@
+"""Pure scheduling kernel for the existing DailyPlanner, not a second service.
+
+No DB writes, grading, AI calls, or content generation. All input must come
+from authenticated server repositories. Uses the existing score_action policy
+via dependency injection. Policy values are uncalibrated heuristics.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import date
+from math import isfinite
+from typing import Callable, Mapping, Any, Iterable
+
+POLICY_VERSION = "daily-schedule-v1-reference"
+KINDS = frozenset({"diagnostic", "lesson", "practice", "review", "repair", "retest", "assessment", "mock_oa", "interview", "transfer"})
+LANGUAGES = frozenset({"c", "cpp", "python", "java"})
+
+
+def unit(value: float, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or not 0 <= value <= 1:
+        raise ValueError(f"invalid {name}: expected finite number in [0,1]")
+    return float(value)
+
+
+def minutes(value: int, name: str, *, allow_zero: bool = False) -> int:
+    if type(value) is not int or value < (0 if allow_zero else 1):
+        raise ValueError(f"invalid {name}: expected integer minutes")
+    return value
+
+
+@dataclass(frozen=True)
+class SkillEvidence:
+    mastery_probability: float | None  # None means unknown, not zero.
+    independent_observations: int
+
+    def __post_init__(self):
+        if self.mastery_probability is not None:
+            unit(self.mastery_probability, "mastery_probability")
+        minutes(self.independent_observations, "independent_observations", allow_zero=True)
+        if self.mastery_probability is not None and self.independent_observations == 0:
+            raise ValueError("mastery requires independent evidence; use None for unknown")
+
+
+@dataclass(frozen=True)
+class Target:
+    company_id: str
+    role_id: str
+    deadline: date | None
+    skill_weights: Mapping[str, float]  # from a verified company/role blueprint
+    priority: float = 1.0
+
+    def __post_init__(self):
+        if not self.company_id or not self.role_id or not self.skill_weights:
+            raise ValueError("target requires a company, role and nonempty blueprint")
+        unit(self.priority, "target priority")
+        for value in self.skill_weights.values():
+            unit(value, "blueprint weight")
+        if not any(self.skill_weights.values()):
+            raise ValueError("blueprint must have positive weight")
+
+
+@dataclass(frozen=True)
+class Candidate:
+    action_id: str
+    skill_id: str
+    domain: str
+    kind: str
+    content_id: str
+    content_version: str
+    estimated_minutes: int
+    trust_status: str
+    serving_status: str
+    prerequisites_met: bool
+    available: bool
+    quality: float
+    difficulty_fit: float
+    novelty: float = 1.0
+    dependency_importance: float = 0.5
+    retention_urgency: float = 0.0
+    repair_urgency: float = 0.0
+    language: str | None = None
+    # Actual server-owned due review / repair / retest identity, not a label.
+    obligation_id: str | None = None
+
+    def __post_init__(self):
+        if not all((self.action_id, self.skill_id, self.domain, self.content_id, self.content_version)) or self.kind not in KINDS:
+            raise ValueError("candidate requires a concrete versioned activity and valid kind")
+        minutes(self.estimated_minutes, "estimated_minutes")
+        for key in ("quality", "difficulty_fit", "novelty", "dependency_importance", "retention_urgency", "repair_urgency"):
+            unit(getattr(self, key), key)
+        if type(self.prerequisites_met) is not bool or type(self.available) is not bool:
+            raise ValueError("eligibility flags must be bool")
+        if self.language is not None and self.language not in LANGUAGES:
+            raise ValueError("unsupported language")
+        if self.kind in {"review", "repair", "retest"} and not self.obligation_id:
+            raise ValueError("review/repair/retest requires server obligation identity")
+
+    @property
+    def content_key(self) -> str:
+        # Globally namespaced canonical content identity, independent of activity kind.
+        return self.content_id
+
+
+@dataclass(frozen=True)
+class ExistingMission:
+    action_id: str
+    kind: str
+    content_id: str
+    domain: str
+    skill_id: str
+    status: str  # completed | in_progress
+    accounted_minutes: int  # completed: actual; in_progress: elapsed + reserved remainder
+    obligation_id: str | None = None
+
+    def __post_init__(self):
+        if self.status not in {"completed", "in_progress"} or self.kind not in KINDS or not all((self.action_id, self.content_id, self.domain, self.skill_id)):
+            raise ValueError("invalid existing mission")
+        minutes(self.accounted_minutes, "accounted_minutes", allow_zero=True)
+
+
+@dataclass(frozen=True)
+class PlanningContext:
+    day: date
+    budget_minutes: int
+    language: str | None
+    evidence: Mapping[str, SkillEvidence]
+    targets: tuple[Target, ...] = ()
+    existing: tuple[ExistingMission, ...] = ()
+
+    def __post_init__(self):
+        minutes(self.budget_minutes, "budget_minutes", allow_zero=True)
+        if self.budget_minutes > 720:
+            raise ValueError("budget exceeds reference policy maximum (720 study minutes)")
+        if self.language is not None and self.language not in LANGUAGES:
+            raise ValueError("unsupported language")
+        ids = [m.action_id for m in self.existing]
+        if len(ids) != len(set(ids)):
+            raise ValueError("duplicate existing mission identity")
+        if sum(m.status == "in_progress" for m in self.existing) > 1:
+            raise ValueError("multiple active missions require reconciliation")
+
+
+@dataclass(frozen=True)
+class Mission:
+    action_id: str
+    skill_id: str
+    domain: str
+    kind: str
+    content_id: str
+    content_version: str
+    estimated_minutes: int
+    obligation_id: str | None
+    reason: tuple[str, ...]
+    priority_score: float
+
+
+@dataclass(frozen=True)
+class Schedule:
+    budget_minutes: int
+    accounted_minutes: int
+    scheduled_minutes: int
+    unallocated_minutes: int
+    over_budget_minutes: int
+    existing: tuple[ExistingMission, ...]
+    missions: tuple[Mission, ...]
+    next_action_id: str | None
+    excluded: Mapping[str, str] = field(default_factory=dict)
+    policy_version: str = POLICY_VERSION
+
+
+def _target_fit(skill: str, context: PlanningContext) -> tuple[float, float, str | None]:
+    """Best applicable target, urgency rises toward deadline; no fake deadline."""
+    if not context.targets:
+        return 0.5, 0.0, None
+    best = (0.0, 0.0, None)
+    for target in sorted(context.targets, key=lambda t: (t.company_id, t.role_id)):
+        weight = target.skill_weights.get(skill, 0.0) * target.priority
+        # Passed deadlines are not treated as upcoming events.
+        days = (target.deadline - context.day).days if target.deadline else None
+        urgency = 1 / (1 + days / 14) if days is not None and days >= 0 else 0.0
+        if weight > 0 and weight * (1 + urgency) > best[0] * (1 + best[1]):
+            best = (weight, urgency, f"{target.company_id}/{target.role_id}")
+    return best
+
+
+def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], tuple[str, ...], float]:
+    ev = ctx.evidence.get(c.skill_id)
+    known = ev is not None and ev.mastery_probability is not None
+    mastery = ev.mastery_probability if known else None
+    relevance, urgency, target = _target_fit(c.skill_id, ctx)
+    uncertainty = 1 / (1 + ev.independent_observations / 4) if known else 1.0
+    gap = 1 - mastery if known else 0.5  # prior for ranking only, never displayed as mastery
+    factors = {"diagnostic": 0.05, "lesson": 0.85, "practice": 0.7, "review": 0.35,
+               "repair": 0.9, "retest": 0.2, "assessment": 0.15, "mock_oa": 0.2,
+               "interview": 0.3, "transfer": 0.45}
+    gain = gap * factors[c.kind]
+    if c.kind in {"assessment", "mock_oa", "interview", "transfer"} and known:
+        gain = max(gain, 0.15 * mastery)  # value of demonstrating application, not a calibrated gain
+    diagnostic_value = uncertainty if c.kind == "diagnostic" else uncertainty * 0.15
+    reasons = []
+    if not known:
+        reasons.append("Independent evidence is insufficient; establish understanding.")
+    else:
+        reasons.append(f"Current mastery estimate: {mastery:.0%} (not placement readiness).")
+    if target:
+        reasons.append(f"Relevant to {target}; deadline urgency {urgency:.2f}.")
+    if c.kind in {"repair", "retest"}:
+        reasons.append("Open remediation obligation.")
+    if c.kind == "review":
+        reasons.append("Scheduled retention review.")
+    return ({"action_id": c.action_id, "skill_id": c.skill_id, "kind": c.kind,
+             "available": True, "estimated_minutes": c.estimated_minutes,
+             "prerequisites_met": c.prerequisites_met, "expected_mastery_gain": gain,
+             "goal_relevance": relevance, "dependency_importance": c.dependency_importance,
+             "retention_urgency": c.retention_urgency, "uncertainty_reduction": diagnostic_value,
+             "content_quality": c.quality, "difficulty_fit": c.difficulty_fit,
+             "novelty": c.novelty, "fatigue_penalty": 0.0}, tuple(reasons), urgency)
+
+
+def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
+                 score_action: Callable[..., Mapping[str, Any]]) -> Schedule:
+    """Select concrete missions within remaining budget, reusing canonical scorer.
+
+    Replan only unstarted missions. No optimistic mastery/prerequisite updates.
+    Greedy marginal utility with diversity penalties; not globally optimal.
+    No fabricated filler if eligible content runs out. No arbitrary task cap.
+    """
+    items = list(candidates)
+    if len({c.action_id for c in items}) != len(items):
+        raise ValueError("duplicate candidate action_id")
+    used_ids = {m.action_id for m in context.existing}
+    used_content = {m.content_id for m in context.existing}
+    used_obligations = {m.obligation_id for m in context.existing if m.obligation_id}
+    domain_counts = Counter(m.domain for m in context.existing)
+    skill_counts = Counter(m.skill_id for m in context.existing)
+    accounted = sum(m.accounted_minutes for m in context.existing)
+    remaining = max(0, context.budget_minutes - accounted)
+    excluded: dict[str, str] = {}
+    pool = []
+    for c in items:
+        ev = context.evidence.get(c.skill_id)
+        known = ev is not None and ev.mastery_probability is not None
+        reason = None
+        if c.action_id in used_ids or c.content_key in used_content or (c.obligation_id and c.obligation_id in used_obligations):
+            reason = "already_accounted"
+        elif c.trust_status.upper() != "TRUSTED" or c.serving_status.upper() != "PUBLISHED":
+            reason = "not_trusted_and_published"
+        elif not c.available:
+            reason = "unavailable"
+        elif not c.prerequisites_met and c.kind != "diagnostic":
+            reason = "prerequisites_not_met"
+        elif c.language is not None and c.language != context.language:
+            reason = "language_mismatch"
+        elif not known and c.kind not in {"diagnostic", "lesson", "review", "repair", "retest"}:
+            reason = "independent_evidence_missing"
+        elif c.estimated_minutes > remaining:
+            reason = "exceeds_remaining_budget"
+        if reason:
+            excluded[c.action_id] = reason
+            continue
+        inputs, reasons, urgency = _policy_input(c, context)
+        try:
+            result = score_action(inputs, time_budget_minutes=remaining)
+        except ValueError as exc:
+            excluded[c.action_id] = f"scorer_rejected:{exc}"
+            continue
+        base = result["score"]
+        if isinstance(base, bool) or not isinstance(base, (int, float)) or not isfinite(base) or base < 0:
+            raise ValueError("canonical scorer returned invalid score")
+        # Deadline/obligation urgency is explicit policy, not an AI prediction.
+        obligation = c.repair_urgency if c.kind in {"repair", "retest"} else c.retention_urgency if c.kind == "review" else 0.0
+        utility = base * (1 + urgency) + 0.10 * obligation / c.estimated_minutes
+        if utility <= 0:
+            excluded[c.action_id] = "no_positive_utility"
+            continue
+        pool.append((c, utility, reasons, obligation))
+
+    missions: list[Mission] = []
+    while pool and remaining > 0:
+        eligible = []
+        for c, utility, reasons, obligation in pool:
+            if c.content_key in used_content or (c.obligation_id and c.obligation_id in used_obligations):
+                excluded[c.action_id] = "duplicate_activity_or_obligation"
+            elif c.estimated_minutes > remaining:
+                excluded[c.action_id] = "exceeds_remaining_budget"
+            else:
+                # Diminishing returns for repeatedly targeting the same domain/skill.
+                marginal = utility / (1 + 0.18 * domain_counts[c.domain] + 0.55 * skill_counts[c.skill_id])
+                eligible.append((c, utility, reasons, obligation, marginal))
+        if not eligible:
+            break
+        eligible.sort(key=lambda x: (-int(x[3] >= 0.8), -x[4], x[0].estimated_minutes, x[0].action_id))
+        c, utility, reasons, obligation, marginal = eligible[0]
+        missions.append(Mission(c.action_id, c.skill_id, c.domain, c.kind, c.content_id,
+                                c.content_version, c.estimated_minutes, c.obligation_id, reasons, round(marginal, 10)))
+        remaining -= c.estimated_minutes
+        domain_counts[c.domain] += 1
+        skill_counts[c.skill_id] += 1
+        used_content.add(c.content_key)
+        if c.obligation_id:
+            used_obligations.add(c.obligation_id)
+        pool = [x[:4] for x in eligible[1:]]
+    active = next((m.action_id for m in context.existing if m.status == "in_progress"), None)
+    return Schedule(context.budget_minutes, accounted, sum(m.estimated_minutes for m in missions),
+                    remaining, max(0, accounted - context.budget_minutes), context.existing,
+                    tuple(missions), active or (missions[0].action_id if missions else None), excluded)

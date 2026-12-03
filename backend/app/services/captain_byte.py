@@ -3119,3 +3119,60 @@ async def get_captain_byte_response(
         "context_refs": response.context_refs,
         "parameter_version": response.parameter_version,
     }
+
+
+# ── Package contextual coaching adapter ──
+# Wires contextual_coaching.coach to the existing AI gateway (ai_complete).
+# No direct provider calls; all context assembled by the authenticated server.
+async def captain_byte_contextual(
+    skill: str,
+    objective: str,
+    public_task: str,
+    mode: str,
+    student_message: str,
+    facts: list[dict],
+    tools: list[dict],
+    hint_level: int = 0,
+    authored_fallback: str | None = None,
+    user_id: str | None = None,
+) -> dict:
+    """Captain Byte contextual guidance via the AI gateway.
+
+    Adapter between app.services.contextual_coaching.coach and
+    app.services.ai_gateway.ai_complete. Returns the coach result dict.
+    """
+    from app.services.contextual_coaching import (
+        CoachingContext, Fact, TeachingTool, coach as package_coach,
+    )
+    from app.services.ai_gateway import ai_complete
+
+    ctx = CoachingContext(
+        skill=skill,
+        objective=objective,
+        public_task=public_task,
+        mode=mode,
+        facts=tuple(Fact(id=f["id"], text=f["text"]) for f in facts),
+        tools=tuple(
+            TeachingTool(id=t["id"], label=t["label"], activity_id=t.get("activity_id", ""), version=t.get("version", "v1"))
+            for t in tools
+        ),
+        hint_level=hint_level,
+        authored_fallback=authored_fallback,
+    )
+
+    async def _ai_complete(**kwargs):
+        return await ai_complete(
+            task="captain_byte_contextual_v1",
+            messages=kwargs["messages"],
+            temperature=kwargs.get("temperature", 0.2),
+            max_tokens=kwargs.get("max_tokens", 550),
+            user_id=user_id,
+            response_schema=kwargs.get("response_schema"),
+        )
+
+    return await package_coach(
+        ctx,
+        student_message,
+        ai_complete=_ai_complete,
+        user_id=user_id,
+    )

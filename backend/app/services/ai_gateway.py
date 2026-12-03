@@ -50,6 +50,7 @@ PROMPT_TEMPLATE_VERSIONS: Dict[str, str] = {
     "aptitude_explain": "v1.0",
     "coding_review": "v1.0",
     "project_generate": "v1.0",
+    "captain_byte_contextual_v1": "v1.0",
 }
 
 # ─── PII patterns — removed before sending to AI ───────────────────────────

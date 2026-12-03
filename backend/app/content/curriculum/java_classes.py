@@ -100,7 +100,7 @@ def _lesson(
 # ═════════════════════════════════════════════════════════════════════════════
 
 java_classes_objects_02 = _lesson(
-    lesson_id="java.classes.objects.02",
+    lesson_id="java.classes.objects.01",
     title="Java Classes & Objects — Classes, Objects, Constructors",
     description="Learn to define classes, create objects with constructors, and use instance variables and methods.",
     difficulty="beginner",
