@@ -52,8 +52,7 @@ class RepairRequest(BaseModel):
 
 class VerifyResolutionRequest(BaseModel):
     misconception_code: str = Field(..., description="Misconception ID")
-    retest_passed: bool = Field(..., description="Whether the retest passed")
-    retest_unassisted: bool = Field(True, description="Whether the retest was unassisted")
+    retest_attempt_id: str = Field(..., description="Server-issued retest attempt ID")
 
 
 @router.post("/sessions")
@@ -202,8 +201,7 @@ async def verify_resolution(
             session_id=session_id,
             user_id=str(uid),
             misconception_code=request.misconception_code,
-            retest_passed=request.retest_passed,
-            retest_unassisted=request.retest_unassisted,
+            retest_attempt_id=request.retest_attempt_id,
         )
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc))

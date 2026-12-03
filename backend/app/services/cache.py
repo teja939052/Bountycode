@@ -347,6 +347,6 @@ async def init_cache(redis_url: str = None):
     return cache
 
 
-async def cache(user_id: str) -> dict:
-    """Stub for cache."""
+async def cache_service(user_id: str) -> dict:
+    """Stub for cache service."""
     return {"user_id": user_id}

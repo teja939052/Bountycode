@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import secrets
 import logging
 import asyncio
+import re
 import httpx
 from app.services.email import send_email, welcome_email, password_reset_email
 from app.models.user import UserCreate, UserLogin, UpdateProfileRequest, ChangePasswordRequest

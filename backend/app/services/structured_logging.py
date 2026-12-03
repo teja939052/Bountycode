@@ -27,14 +27,16 @@ async def get_request_id_async(user_id: str) -> dict:
     return {"user_id": user_id, "request_id": _request_id_var.get()}
 
 
-@contextmanager
-def log_context(request_id: str):
-    """Context manager for request ID - sets and clears request ID."""
-    token = _request_id_var.set(request_id)
-    try:
-        yield
-    finally:
-        _request_id_var.reset(token)
+def log_context(**kwargs) -> dict:
+    """Build a structured logging context dict.
+
+    Accepts arbitrary keyword arguments (request_id, status_code, path,
+    method, errors, etc.) and returns them as a dict suitable for the
+    `extra=` parameter of logging calls.
+    """
+    if "request_id" in kwargs:
+        _request_id_var.set(kwargs["request_id"])
+    return dict(kwargs)
 
 
 def get_logger(name: str) -> logging.Logger:

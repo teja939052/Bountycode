@@ -370,6 +370,128 @@ class BKTObservation(Base):
     user: Mapped["User"] = relationship()
 
 
+class DiagnosticSession(Base):
+    """Durable diagnostic session — PostgreSQL-backed, replaces in-memory dict.
+
+    One row per active diagnostic session. Tracks assigned questions,
+    submitted answers, misconceptions detected, completion state, and
+    links to QuestionEncounter / LearningAttempt records via
+    assessment_session_id. Survives backend restarts and works across
+    multiple workers.
+    """
+
+    __tablename__ = "diagnostic_sessions"
+
+    id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        primary_key=True,
+        server_default=text("gen_random_uuid()"),
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    skill_id: Mapped[UUID] = mapped_column(
+        ForeignKey("skills.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    objective_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, index=True)
+    assessment_session_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), nullable=False, index=True, unique=True
+    )
+    status: Mapped[str] = mapped_column(
+        String(50), default="in_progress", nullable=False
+    )  # in_progress | completed | abandoned
+    questions: Mapped[list[str]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb"), nullable=False
+    )
+    answers: Mapped[dict] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False
+    )
+    misconceptions: Mapped[list[dict]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb"), nullable=False
+    )
+    mastery_estimate: Mapped[Optional[dict]] = mapped_column(
+        JSONB, nullable=True
+    )
+    next_action: Mapped[Optional[dict]] = mapped_column(
+        JSONB, nullable=True
+    )
+    current_question_index: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    completed_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "skill_id",
+            "assessment_session_id",
+            name="uq_diagnostic_session_user_skill_assessment",
+        ),
+    )
+
+    user: Mapped["User"] = relationship()
+    skill: Mapped["Skill"] = relationship()
+
+
+class RetestAttempt(Base):
+    """Server-authoritative retest attempt for misconception resolution.
+
+    One row per retest. Created by the server when a repair plan is issued.
+    The client never supplies retest_passed or retest_unassisted — those are
+    derived from server-graded attempt records.
+    """
+
+    __tablename__ = "retest_attempts"
+
+    id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        primary_key=True,
+        server_default=text("gen_random_uuid()"),
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    diagnostic_session_id: Mapped[UUID] = mapped_column(
+        ForeignKey("diagnostic_sessions.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    misconception_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    question_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    assessment_session_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), nullable=False, index=True
+    )
+    encounter_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True), nullable=False, index=True
+    )
+    skill_id: Mapped[UUID] = mapped_column(
+        ForeignKey("skills.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    status: Mapped[str] = mapped_column(
+        String(50), default="pending", nullable=False
+    )  # pending | passed | failed
+    correct: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    hints_used: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    independence_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    resolved: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    completed_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    user: Mapped["User"] = relationship()
+    skill: Mapped["Skill"] = relationship()
+
+
 class LearningSession(Base):
     """Durable lesson session — PostgreSQL-backed, replaces in-memory dict.
 

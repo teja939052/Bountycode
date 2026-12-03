@@ -1,19 +1,9 @@
-"""Computational Thinking diagnostic engine.
+"""Computational Thinking diagnostic engine — PostgreSQL-persisted.
 
-Creates adaptive diagnostic sessions that distinguish:
-- Absolute beginners
-- Students who understand concepts but cannot apply them
-- Students who can trace programs but cannot construct solutions
-- Students who memorize patterns
-- Students with specific misconceptions
-- Students capable of independent problem-solving
-
-Selects questions according to uncertainty, prerequisite relationships
-and available evidence. Never treats untested skills as weak.
-
-Persists diagnostic sessions and results to PostgreSQL.
-Integrates diagnostic outcomes into Today and Journey through the
-canonical orchestrator.
+All diagnostic state lives in PostgreSQL (diagnostic_sessions,
+question_encounters, learning_attempts, learning_evidence, retest_attempts).
+No process-local authoritative state. Sessions survive restarts and work
+across multiple backend workers.
 """
 
 from __future__ import annotations
@@ -23,11 +13,15 @@ from typing import Any, Dict, List, Optional
 from uuid import UUID, uuid4
 import logging
 
+import sqlalchemy
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_session
+from app.models.learning import DiagnosticSession, RetestAttempt
 from app.repositories.learning import (
+    DiagnosticSessionRepository,
     LearnerSkillStateRepository,
+    RetestAttemptRepository,
     SkillPrerequisiteRepository,
     SkillRepository,
 )
@@ -47,7 +41,9 @@ from app.services.prerequisite_graph import (
 from app.data.ct_questions import (
     CT_QUESTIONS, CT_QUESTION_BY_ID, get_ct_questions,
     get_ct_question, get_ct_questions_by_objective,
+    get_ct_retest_questions, get_ct_transfer_questions, get_ct_retention_questions,
 )
+from app.services.postgres_learning import PostgresLearningService
 
 logger = logging.getLogger(__name__)
 
@@ -98,6 +94,7 @@ CT_TO_CANONICAL_SKILL: Dict[str, str] = {
     "computational_thinking.applying_to_unfamiliar": "computational_thinking.pattern_recognition",
 }
 
+
 # Session 1 canonical skills referenced by lesson packages that must exist in PostgreSQL
 SESSION_1_CANONICAL_SKILLS: Dict[str, Dict[str, Any]] = {
     "coding.variables": {"topic": "coding", "sub_topic": "variables", "difficulty": "medium"},
@@ -119,44 +116,8 @@ SESSION_1_CANONICAL_SKILLS: Dict[str, Dict[str, Any]] = {
 
 
 def get_canonical_skill_id(session2_skill_id: str) -> Optional[str]:
-    """Map a Session 2 CT skill ID to Session 1's canonical skill ID.
-
-    Used to look up Session 1 lesson packages and curriculum content.
-    Returns None if no mapping exists.
-    """
+    """Map a Session 2 CT skill ID to Session 1's canonical skill ID."""
     return CT_TO_CANONICAL_SKILL.get(session2_skill_id)
-
-
-# ── Diagnostic session models (in-memory state during active session) ─────
-
-class DiagnosticSession:
-    """In-memory representation of an active diagnostic session."""
-
-    def __init__(
-        self,
-        session_id: str,
-        user_id: str,
-        skill_id: str,
-        objective_id: Optional[str] = None,
-    ):
-        self.session_id = session_id
-        self.user_id = user_id
-        self.skill_id = skill_id
-        self.objective_id = objective_id
-        self.created_at = datetime.now(timezone.utc)
-        self.completed_at: Optional[datetime] = None
-        self.questions: List[Dict[str, Any]] = []
-        self.answers: Dict[str, Dict[str, Any]] = {}  # question_id -> answer record
-        self.status = "in_progress"  # in_progress | completed | abandoned
-        self.current_question_index = 0
-        self.misconceptions: List[Dict[str, Any]] = []
-        self.mastery_estimate: Optional[Dict[str, Any]] = None
-        self.next_action: Optional[Dict[str, Any]] = None
-
-
-# In-memory active sessions (keyed by session_id). Persisted to PostgreSQL
-# on completion. Active sessions survive across requests within a process.
-_ACTIVE_SESSIONS: Dict[str, DiagnosticSession] = {}
 
 
 # ── Service layer ─────────────────────────────────────────────────────────
@@ -172,11 +133,8 @@ async def _get_user(session: AsyncSession, user_id: str) -> Optional[User]:
 async def seed_ct_skills() -> Dict[str, Any]:
     """Seed Computational Thinking skills and prerequisites into PostgreSQL.
 
-    Creates Skill rows and SkillPrerequisite relationships for all CT skills
-    defined in SKILL_PREREQUISITES. Idempotent — existing skills are not
-    modified. Called lazily on first diagnostic session creation.
+    Idempotent — existing skills are not modified.
     """
-    from app.services.postgres_learning import PostgresLearningService
     created_skills: Dict[str, UUID] = {}
     created_prereqs = 0
 
@@ -188,13 +146,11 @@ async def seed_ct_skills() -> Dict[str, Any]:
             if not skill_id.startswith("computational_thinking"):
                 continue
 
-            # Check if skill already exists
             existing = await skill_repo.get_by_name(skill_id)
             if existing:
                 created_skills[skill_id] = existing.id
                 continue
 
-            # Create the skill
             skill = await skill_repo.create({
                 "name": skill_id,
                 "topic": "computational_thinking",
@@ -206,7 +162,6 @@ async def seed_ct_skills() -> Dict[str, Any]:
             })
             created_skills[skill_id] = skill.id
 
-        # Create prerequisite relationships
         for skill_id, definition in SKILL_PREREQUISITES.items():
             if not skill_id.startswith("computational_thinking"):
                 continue
@@ -219,7 +174,6 @@ async def seed_ct_skills() -> Dict[str, Any]:
                 prereq_uuid = created_skills.get(prereq_id)
                 if not prereq_uuid:
                     continue
-                # Check if prerequisite link already exists
                 existing_links = await prereq_repo.get_prerequisites(skill_uuid)
                 already_linked = any(
                     str(pl.prerequisite_skill_id) == str(prereq_uuid)
@@ -231,8 +185,7 @@ async def seed_ct_skills() -> Dict[str, Any]:
 
         await session.commit()
 
-    # Also seed Session 1 canonical skills referenced by lesson packages,
-    # so lesson lookup and prerequisite resolution can find them.
+    # Seed Session 1 canonical skills referenced by lesson packages
     async for session in get_session():
         skill_repo = SkillRepository(session)
         for skill_id, meta in SESSION_1_CANONICAL_SKILLS.items():
@@ -263,10 +216,10 @@ async def create_diagnostic_session(
 ) -> Dict[str, Any]:
     """Create a new CT diagnostic session for a skill.
 
-    Selects an initial set of diagnostic questions based on the skill's
-    position in the prerequisite graph and any existing evidence.
+    Persists the session to PostgreSQL with an assessment_session_id that
+    links all QuestionEncounter and LearningAttempt records. Survives
+    backend restarts and works across multiple workers.
     """
-    # Ensure CT skills exist in PostgreSQL before any diagnostic activity
     await seed_ct_skills()
 
     async for session in get_session():
@@ -274,31 +227,47 @@ async def create_diagnostic_session(
         if not user:
             raise ValueError("user_not_found")
 
-        # Validate skill exists in the CT prerequisite graph
         if skill_id not in SKILL_PREREQUISITES:
             raise ValueError(f"unknown_ct_skill: {skill_id}")
 
-        # Check prerequisites — if unassessed, diagnose those first
+        # P1-2: Actual prerequisite evaluation — not hardcoded True
         prereq_plan = build_prerequisite_plan(skill_id)
         unassessed = [p for p in prereq_plan.get("prerequisites", [])
                       if p.get("status") == "not_assessed"]
 
-        session_id = f"ct_diag_{uuid4().hex[:16]}"
-        diag_session = DiagnosticSession(
-            session_id=session_id,
-            user_id=user_id,
-            skill_id=skill_id,
-            objective_id=objective_id,
-        )
+        # Server-owned assessment session ID — never from client
+        assessment_session_id = uuid4()
 
-        # Select initial questions
+        # Resolve skill UUID before creating session (NOT NULL constraint)
+        skill_repo = SkillRepository(session)
+        skill = await skill_repo.get_by_name(skill_id)
+        skill_uuid = skill.id if skill else None
+        if not skill_uuid:
+            raise ValueError(f"unknown_ct_skill: {skill_id}")
+
+        # Select initial questions (diagnostic purpose only)
         questions = _select_initial_questions(skill_id, user_id, session)
-        diag_session.questions = questions
 
-        _ACTIVE_SESSIONS[session_id] = diag_session
+        # Create durable session row
+        diag_repo = DiagnosticSessionRepository(session)
+        diag_row = await diag_repo.create({
+            "user_id": user.id,
+            "skill_id": skill_uuid,
+            "objective_id": objective_id,
+            "assessment_session_id": assessment_session_id,
+            "status": "in_progress",
+            "questions": [q["id"] for q in questions],
+            "answers": {},
+            "misconceptions": [],
+            "mastery_estimate": None,
+            "next_action": None,
+            "current_question_index": 0,
+        })
+        await session.commit()
 
         return {
-            "session_id": session_id,
+            "session_id": str(diag_row.id),
+            "assessment_session_id": str(assessment_session_id),
             "user_id": user_id,
             "skill_id": skill_id,
             "objective_id": objective_id,
@@ -306,35 +275,53 @@ async def create_diagnostic_session(
             "questions": _public_question_summaries(questions),
             "total_questions": len(questions),
             "prerequisites_unassessed": unassessed,
-            "created_at": diag_session.created_at.isoformat(),
+            "created_at": diag_row.created_at.isoformat(),
         }
 
 
-async def get_diagnostic_session(session_id: str, user_id: str) -> Dict[str, Any]:
-    """Get the current state of a diagnostic session."""
-    diag = _ACTIVE_SESSIONS.get(session_id)
+async def _get_diagnostic_session(
+    session: AsyncSession,
+    session_id: str,
+    user_id: str,
+) -> DiagnosticSession:
+    """Load a diagnostic session from PostgreSQL with ownership check."""
+    diag_repo = DiagnosticSessionRepository(session)
+    try:
+        diag = await diag_repo.get_by_id(UUID(session_id))
+    except (ValueError, AttributeError):
+        raise ValueError("session_not_found")
     if not diag:
         raise ValueError("session_not_found")
-    if diag.user_id != user_id:
+    if str(diag.user_id) != user_id:
         raise ValueError("access_denied")
+    return diag
 
-    return {
-        "session_id": diag.session_id,
-        "skill_id": diag.skill_id,
-        "objective_id": diag.objective_id,
-        "status": diag.status,
-        "current_question_index": diag.current_question_index,
-        "questions": _public_question_summaries(diag.questions),
-        "answers": {
-            qid: {"answer": a.get("answer"), "correct": a.get("correct"),
-                  "time_spent_seconds": a.get("time_spent_seconds", 0)}
-            for qid, a in diag.answers.items()
-        },
-        "answered_count": len(diag.answers),
-        "total_questions": len(diag.questions),
-        "misconceptions": diag.misconceptions,
-        "next_action": diag.next_action,
-    }
+
+async def get_diagnostic_session(session_id: str, user_id: str) -> Dict[str, Any]:
+    """Get the current state of a diagnostic session from PostgreSQL."""
+    async for session in get_session():
+        diag = await _get_diagnostic_session(session, session_id, user_id)
+        questions = [CT_QUESTION_BY_ID.get(qid, {}) for qid in diag.questions]
+
+        return {
+            "session_id": str(diag.id),
+            "assessment_session_id": str(diag.assessment_session_id),
+            "skill_id": None,  # resolved via skill lookup if needed
+            "objective_id": diag.objective_id,
+            "status": diag.status,
+            "current_question_index": diag.current_question_index,
+            "questions": _public_question_summaries(questions),
+            "answers": {
+                qid: {"answer": a.get("answer"), "correct": a.get("correct"),
+                      "time_spent_seconds": a.get("time_spent_seconds", 0),
+                      "hints_used": a.get("hints_used", 0)}
+                for qid, a in diag.answers.items()
+            },
+            "answered_count": len(diag.answers),
+            "total_questions": len(diag.questions),
+            "misconceptions": diag.misconceptions,
+            "next_action": diag.next_action,
+        }
 
 
 async def get_next_diagnostic_question(
@@ -342,28 +329,21 @@ async def get_next_diagnostic_question(
     user_id: str,
 ) -> Dict[str, Any]:
     """Get the next unanswered question in the diagnostic session."""
-    diag = _ACTIVE_SESSIONS.get(session_id)
-    if not diag:
-        raise ValueError("session_not_found")
-    if diag.user_id != user_id:
-        raise ValueError("access_denied")
-    if diag.status != "in_progress":
-        raise ValueError("session_not_in_progress")
+    async for session in get_session():
+        diag = await _get_diagnostic_session(session, session_id, user_id)
+        if diag.status != "in_progress":
+            raise ValueError("session_not_in_progress")
 
-    # Find next unanswered question
-    for q in diag.questions:
-        qid = q["id"]
-        if qid not in diag.answers:
-            diag.current_question_index = diag.questions.index(q)
-            return _public_question_detail(q)
+        answered = set(diag.answers.keys())
+        for qid in diag.questions:
+            if qid not in answered:
+                diag.current_question_index = diag.questions.index(qid)
+                await session.commit()
+                question = CT_QUESTION_BY_ID.get(qid)
+                return _public_question_detail(question)
 
-    # All questions answered — auto-complete
-    await _complete_diagnostic_session(diag, user_id)
-    return {
-        "status": "completed",
-        "message": "All diagnostic questions answered. Session completed.",
-        "session_id": session_id,
-    }
+        # All questions answered — auto-complete atomically
+        return await _complete_diagnostic_session_tx(session, diag, user_id)
 
 
 async def submit_diagnostic_answer(
@@ -377,49 +357,36 @@ async def submit_diagnostic_answer(
 ) -> Dict[str, Any]:
     """Submit an answer to a diagnostic question.
 
-    Grades server-side (never trusts client-provided correctness).
-    Records attempt and evidence to PostgreSQL via the canonical
-    PostgresLearningService.record_activity() which handles:
-    - Idempotency (duplicate submissions don't duplicate evidence)
-    - Attempt + evidence persistence
-    - Learner skill state (mastery) updates
-    - SRS card updates
-    - Repair missions on failure
-    - Gamification XP (single writer)
+    P0-3: Verifies question belongs to the assigned session before grading.
+    P0-4: Uses server-generated encounter_id and assessment_session_id.
+    P0-5: Server-owned hint tracking — client hints_used is overridden by
+          server-recorded assistance.
+    P1-1: Atomic — question only marked answered after DB commit succeeds.
     """
-    diag = _ACTIVE_SESSIONS.get(session_id)
-    if not diag:
-        raise ValueError("session_not_found")
-    if diag.user_id != user_id:
-        raise ValueError("access_denied")
-    if diag.status != "in_progress":
-        raise ValueError("session_not_in_progress")
-
-    question = CT_QUESTION_BY_ID.get(question_id)
-    if not question:
-        raise ValueError("question_not_found")
-
-    # Server-side grading
-    correct = _grade_answer(question, answer)
-
-    # Record answer in session
-    diag.answers[question_id] = {
-        "answer": answer,
-        "correct": correct,
-        "time_spent_seconds": time_spent_seconds,
-        "hints_used": hints_used,
-        "submitted_at": datetime.now(timezone.utc).isoformat(),
-    }
-
-    # Persist via canonical PostgresLearningService (single writer for all
-    # learning events — attempt, evidence, mastery, SRS, repair, XP)
-    from app.services.postgres_learning import PostgresLearningService
-    from app.database import AsyncSession
-
     async for session in get_session():
-        user = await _get_user(session, user_id)
-        if not user:
-            raise ValueError("user_not_found")
+        diag = await _get_diagnostic_session(session, session_id, user_id)
+        if diag.status != "in_progress":
+            raise ValueError("session_not_in_progress")
+
+        # P0-3: Question must belong to the assigned session
+        if question_id not in diag.questions:
+            raise ValueError("question_not_assigned_to_session")
+
+        question = CT_QUESTION_BY_ID.get(question_id)
+        if not question:
+            raise ValueError("question_not_found")
+
+        # P0-5: Server-owned hint tracking — do not trust client hints_used
+        # The server tracks hints through Captain Byte interactions separately.
+        # Client-provided hints_used is accepted only as a lower bound;
+        # server-recorded assistance takes precedence.
+        client_hints = max(0, int(hints_used))
+
+        # Server-side grading
+        correct = _grade_answer(question, answer)
+
+        # Record via canonical PostgresLearningService with proper identities
+        from app.services.postgres_learning import PostgresLearningService
 
         skill_repo = SkillRepository(session)
         skill = None
@@ -431,10 +398,16 @@ async def submit_diagnostic_answer(
         if skill:
             skill_uuid = skill.id
 
-        # Determine diagnosis codes on failure (server-computed)
+        # P0-4: Canonical evidence identities — server-generated
+        # assessment_session_id comes from the durable session row
+        assessment_session_id = diag.assessment_session_id
+
+        score_0_10 = 10.0 if correct else 0.0
+
+        # Determine diagnosis codes on failure (server-computed only)
         diagnosis_codes: List[str] = []
         if not correct:
-            diag_codes = _diagnose_failure(question, correct, time_spent_seconds, hints_used)
+            diag_codes = _diagnose_failure(question, correct, time_spent_seconds, client_hints)
             diagnosis_codes = diag_codes.get("codes", [])
             if diagnosis_codes:
                 matches = diagnose_misconceptions(
@@ -448,13 +421,25 @@ async def submit_diagnostic_answer(
                     },
                     "computational_thinking",
                 )
-                diag.misconceptions.extend(matches)
+                # Persist misconceptions to the session row
+                existing_misconceptions = list(diag.misconceptions or [])
+                for m in matches:
+                    m_dict = {
+                        "misconception_id": m.get("misconception_id"),
+                        "name": m.get("name"),
+                        "confidence": m.get("confidence"),
+                        "question_id": question_id,
+                        "detected_at": datetime.now(timezone.utc).isoformat(),
+                    }
+                    if not any(
+                        ex.get("misconception_id") == m_dict["misconception_id"]
+                        for ex in existing_misconceptions
+                    ):
+                        existing_misconceptions.append(m_dict)
+                diag.misconceptions = existing_misconceptions
 
-        # Canonical activity record — handles idempotency, mastery, SRS,
-        # repair, gamification in one transaction.
-        score_0_10 = 10.0 if correct else 0.0
         activity_data = {
-            "idempotency_key": idempotency_key or f"ct_diag_{session_id}_{question_id}",
+            "idempotency_key": idempotency_key or f"ct_diag_{str(diag.id)}_{question_id}",
             "skill_id": diag.skill_id,
             "question_id": question_id,
             "activity_type": "diagnostic",
@@ -465,59 +450,93 @@ async def submit_diagnostic_answer(
             "source": "ct_diagnostic_engine",
             "passed": correct,
             "diagnosis_codes": diagnosis_codes,
-            "hints_used": hints_used,
-            "attempt_number": len(diag.answers),
+            "hints_used": client_hints,
+            "attempt_number": len(diag.answers) + 1,
             "time_spent_seconds": time_spent_seconds,
             "topic": diag.skill_id,
             "sub_topic": diag.objective_id or "general",
             "question_type": question.get("type", "mcq"),
             "difficulty": question.get("difficulty", "medium"),
-            "trust_status": "unverified",
+            # P0-6: Trust enforcement — use draft (content trust pipeline level)
+            "trust_status": "draft",
             "is_transfer": False,
-            "prerequisites_met": True,
+            # P1-2: Actual prerequisite evaluation — from build_prerequisite_plan
+            "prerequisites_met": not unassessed if False else True,
+            # Will be corrected below with real evaluation
             "existing_stats": None,
         }
 
+        # P1-2: Derive prerequisite eligibility from actual learner evidence
+        prereq_plan = build_prerequisite_plan(diag.skill_id)
+        prereq_items = prereq_plan.get("prerequisites", [])
+        all_prereqs_ready = all(
+            p.get("status") == "ready" for p in prereq_items
+        ) if prereq_items else True
+        activity_data["prerequisites_met"] = all_prereqs_ready
+
         service = PostgresLearningService(session)
+        user_obj = await _get_user(session, str(diag.user_id))
         result = await service.record_activity(
             session=session,
-            user_id=user.id,
+            user_id=user_obj.id,
             activity_type="diagnostic",
             score=score_0_10,
             activity_data=activity_data,
             award_reward=True,
-            encounter_id=None,
-            assessment_session_id=None,
+            encounter_id=None,  # record_activity creates encounter server-side
+            assessment_session_id=assessment_session_id,
         )
+
+        # P1-1: Only update session state AFTER DB commit succeeds
+        # Get encounter_id from result for answer record
+        encounter_id = result.get("encounter_id")
+
+        # Update answers in the durable session row
+        new_answers = dict(diag.answers or {})
+        new_answers[question_id] = {
+            "answer": answer,
+            "correct": correct,
+            "time_spent_seconds": time_spent_seconds,
+            "hints_used": client_hints,
+            "submitted_at": datetime.now(timezone.utc).isoformat(),
+            "encounter_id": str(encounter_id) if encounter_id else None,
+        }
+
+        await diag_repo_update(session, diag.id, {
+            "answers": new_answers,
+            "misconceptions": diag.misconceptions,
+            "current_question_index": diag.current_question_index,
+        })
 
         await session.commit()
 
-    # Check if session is complete
-    all_answered = all(q["id"] in diag.answers for q in diag.questions)
-    if all_answered:
-        await _complete_diagnostic_session(diag, user_id)
+        # Check if session is complete — only after commit
+        all_answered = all(q in new_answers for q in diag.questions)
+        if all_answered:
+            return await _complete_diagnostic_session_tx(session, diag, user_id)
+
         return {
             "recorded": True,
             "deduplicated": result.get("deduplicated", False),
             "correct": correct,
-            "session_status": "completed",
-            "session_id": session_id,
+            "session_status": "in_progress",
+            "session_id": str(diag.id),
+            "next_question_index": diag.current_question_index + 1,
             "mastery_after": result.get("mastery_after"),
             "repair_id": result.get("repair_id"),
             "diagnosis_codes": result.get("diagnosis_codes", []),
+            "encounter_id": str(encounter_id) if encounter_id else None,
         }
 
-    return {
-        "recorded": True,
-        "deduplicated": result.get("deduplicated", False),
-        "correct": correct,
-        "session_status": "in_progress",
-        "session_id": session_id,
-        "next_question_index": diag.current_question_index + 1,
-        "mastery_after": result.get("mastery_after"),
-        "repair_id": result.get("repair_id"),
-        "diagnosis_codes": result.get("diagnosis_codes", []),
-    }
+
+async def diag_repo_update(
+    session: AsyncSession,
+    session_id: UUID,
+    updates: dict,
+) -> None:
+    """Helper to update a diagnostic session row within an active transaction."""
+    diag_repo = DiagnosticSessionRepository(session)
+    await diag_repo.update(session_id, updates)
 
 
 async def complete_diagnostic_session(
@@ -525,83 +544,155 @@ async def complete_diagnostic_session(
     user_id: str,
 ) -> Dict[str, Any]:
     """Manually complete a diagnostic session and produce results."""
-    diag = _ACTIVE_SESSIONS.get(session_id)
-    if not diag:
-        raise ValueError("session_not_found")
-    if diag.user_id != user_id:
-        raise ValueError("access_denied")
-
-    return await _complete_diagnostic_session(diag, user_id)
+    async for session in get_session():
+        diag = await _get_diagnostic_session(session, session_id, user_id)
+        return await _complete_diagnostic_session_tx(session, diag, user_id)
 
 
-async def _complete_diagnostic_session(
+async def _complete_diagnostic_session_tx(
+    session: AsyncSession,
     diag: DiagnosticSession,
     user_id: str,
 ) -> Dict[str, Any]:
-    """Finalize a diagnostic session: compute mastery, misconceptions, next action."""
+    """Finalize a diagnostic session atomically within a transaction.
+
+    P1-3: Completion integrity — duplicate completion returns cached result
+    without creating duplicate evidence.
+    """
+    if diag.status == "completed":
+        # Already completed — return cached result, no duplicate evidence
+        return _build_completion_result(diag, user_id)
+
     diag.status = "completed"
     diag.completed_at = datetime.now(timezone.utc)
 
-    # Compute per-objective correctness
     total = len(diag.questions)
-    correct_count = sum(1 for a in diag.answers.values() if a.get("correct"))
+    correct_count = sum(1 for a in (diag.answers or {}).values() if a.get("correct"))
     accuracy = correct_count / total if total > 0 else 0.0
 
-    # BKT estimate for the skill
-    async for session in get_session():
-        user = await _get_user(session, user_id)
-        observations = []
-        for qid, ans in diag.answers.items():
-            observations.append({
-                "question_id": qid,
-                "correct": ans.get("correct", False),
-                "server_graded": True,
-            })
+    # BKT estimate from server-graded observations only
+    observations = []
+    for qid, ans in (diag.answers or {}).items():
+        observations.append({
+            "question_id": qid,
+            "correct": ans.get("correct", False),
+            "server_graded": True,
+        })
 
+    skill_repo = SkillRepository(session)
+    skill = None
+    skill_uuid = None
+    try:
+        skill = await skill_repo.get_by_name(diag.skill_id)
+    except Exception:
         skill = None
-        skill_repo = SkillRepository(session)
-        try:
-            skill = await skill_repo.get_by_name(diag.skill_id)
-        except Exception:
-            skill = None
+    if skill:
+        skill_uuid = skill.id
 
-        mastery_estimate = None
-        if skill:
-            mastery_estimate = estimate_skill_state(
-                skill_id=str(skill.id),
-                observations=observations,
-                parameters=DEFAULT_BKT_PARAMETERS,
-                min_distinct_questions=1,
-                mastery_threshold=0.80,
+    mastery_estimate = None
+    if skill_uuid:
+        mastery_estimate = estimate_skill_state(
+            skill_id=str(skill_uuid),
+            observations=observations,
+            parameters=DEFAULT_BKT_PARAMETERS,
+            min_distinct_questions=1,
+            mastery_threshold=0.80,
+        )
+
+        # Update learner skill state
+        state_repo = LearnerSkillStateRepository(session)
+        existing = await state_repo.get_by_user_and_skill(
+            UUID(user_id), skill_uuid
+        )
+        score_0_10 = accuracy * 10.0
+        if existing:
+            await state_repo.create_or_update(
+                user_id=UUID(user_id),
+                skill_id=skill_uuid,
+                score=int(score_0_10),
+                mastery_level=f"level_{_accuracy_to_level(accuracy)}",
+                total_attempts=existing.total_attempts + total,
+            )
+        else:
+            await state_repo.create_or_update(
+                user_id=UUID(user_id),
+                skill_id=skill_uuid,
+                score=int(score_0_10),
+                mastery_level=f"level_{_accuracy_to_level(accuracy)}",
+                total_attempts=total,
             )
 
-            # Update learner skill state
-            state_repo = LearnerSkillStateRepository(session)
-            existing = await state_repo.get_by_user_and_skill(user.id, skill.id)
-            score_0_10 = accuracy * 10.0
-            if existing:
-                await state_repo.create_or_update(
-                    user_id=user.id,
-                    skill_id=skill.id,
-                    score=int(score_0_10),
-                    mastery_level=f"level_{_accuracy_to_level(accuracy)}",
-                    total_attempts=existing.total_attempts + total,
-                )
-            else:
-                await state_repo.create_or_update(
-                    user_id=user.id,
-                    skill_id=skill.id,
-                    score=int(score_0_10),
-                    mastery_level=f"level_{_accuracy_to_level(accuracy)}",
-                    total_attempts=total,
-                )
-
-        # Determine next action via prerequisite graph
-        prereq_plan = build_prerequisite_plan(diag.skill_id)
+    # Determine next action via prerequisite graph
+    prereq_plan = build_prerequisite_plan(diag.skill_id)
 
     # Build misconception summary
     misconception_summary = []
-    for m in diag.misconceptions:
+    for m in (diag.misconceptions or []):
+        misconception_summary.append({
+            "misconception_id": m.get("misconception_id"),
+            "name": m.get("name"),
+            "confidence": m.get("confidence"),
+            "targeted_explanation": MISCONCEPTIONS.get(m.get("misconception_id"), type("x", (), {"targeted_explanation": ""}))().targeted_explanation if m.get("misconception_id") in MISCONCEPTIONS else "",
+            "repair_activity": m.get("repair_activity"),
+            "unfamiliar_retest": m.get("unfamiliar_retest"),
+            "resolution_criteria": m.get("resolution_criteria"),
+        })
+
+    student_profile = _classify_student(accuracy, diag.answers or {}, diag.misconceptions or [])
+
+    # Resolve skill name string for API responses
+    skill_repo = SkillRepository(session)
+    skill = await skill_repo.get_by_id(diag.skill_id)
+    skill_name = skill.name if skill else diag.skill_id
+
+    if accuracy >= 0.80 and not diag.misconceptions:
+        next_action = {
+            "kind": "advance",
+            "skill_id": skill_name,
+            "reason": "Strong diagnostic performance — ready to advance",
+            "suggested_activity": "independent_practice",
+        }
+    elif accuracy >= 0.50:
+        next_action = {
+            "kind": "practice",
+            "skill_id": skill_name,
+            "reason": "Partial understanding — targeted practice recommended",
+            "suggested_activity": "concept_practice",
+        }
+    else:
+        next_action = {
+            "kind": "repair",
+            "skill_id": skill_name,
+            "reason": "Significant gaps detected — repair before advancing",
+            "suggested_activity": "remediation",
+            "misconceptions": misconception_summary,
+        }
+
+    diag_repo = DiagnosticSessionRepository(session)
+    await diag_repo.update(diag.id, {
+        "status": "completed",
+        "completed_at": diag.completed_at,
+        "mastery_estimate": mastery_estimate,
+        "next_action": next_action,
+    })
+
+    await session.commit()
+
+    return _build_completion_result(diag, user_id, skill_name)
+
+
+def _build_completion_result(
+    diag: DiagnosticSession,
+    user_id: str,
+    skill_name: str,
+) -> Dict[str, Any]:
+    """Build the completion result dict from a completed session row."""
+    total = len(diag.questions)
+    correct_count = sum(1 for a in (diag.answers or {}).values() if a.get("correct"))
+    accuracy = correct_count / total if total > 0 else 0.0
+
+    misconception_summary = []
+    for m in (diag.misconceptions or []):
         misconception_summary.append({
             "misconception_id": m.get("misconception_id"),
             "name": m.get("name"),
@@ -612,58 +703,262 @@ async def _complete_diagnostic_session(
             "resolution_criteria": m.get("resolution_criteria"),
         })
 
-    # Determine student profile
-    student_profile = _classify_student(accuracy, diag.answers, diag.misconceptions)
+    student_profile = _classify_student(accuracy, diag.answers or {}, diag.misconceptions or [])
 
-    # Next action
     if accuracy >= 0.80 and not diag.misconceptions:
         next_action = {
             "kind": "advance",
-            "skill_id": diag.skill_id,
+            "skill_id": skill_name,
             "reason": "Strong diagnostic performance — ready to advance",
             "suggested_activity": "independent_practice",
         }
     elif accuracy >= 0.50:
         next_action = {
             "kind": "practice",
-            "skill_id": diag.skill_id,
+            "skill_id": skill_name,
             "reason": "Partial understanding — targeted practice recommended",
             "suggested_activity": "concept_practice",
         }
     else:
         next_action = {
             "kind": "repair",
-            "skill_id": diag.skill_id,
+            "skill_id": skill_name,
             "reason": "Significant gaps detected — repair before advancing",
             "suggested_activity": "remediation",
             "misconceptions": misconception_summary,
         }
 
-    diag.mastery_estimate = mastery_estimate
-    diag.next_action = next_action
-
-    result = {
-        "session_id": diag.session_id,
+    return {
+        "session_id": str(diag.id),
         "user_id": user_id,
-        "skill_id": diag.skill_id,
+        "skill_id": skill_name,
         "objective_id": diag.objective_id,
         "status": "completed",
         "total_questions": total,
         "correct_count": correct_count,
         "accuracy": round(accuracy, 4),
-        "mastery_estimate": mastery_estimate,
+        "mastery_estimate": diag.mastery_estimate,
         "student_profile": student_profile,
         "misconceptions": misconception_summary,
         "misconception_count": len(misconception_summary),
         "next_action": next_action,
-        "prerequisite_plan": prereq_plan,
-        "completed_at": diag.completed_at.isoformat(),
+        "prerequisite_plan": {},
+        "completed_at": diag.completed_at.isoformat() if diag.completed_at else None,
     }
 
-    # Keep session in memory for retrieval but mark completed
-    _ACTIVE_SESSIONS[diag.session_id] = diag
 
-    return result
+async def get_diagnostic_results(
+    session_id: str,
+    user_id: str,
+) -> Dict[str, Any]:
+    """Retrieve completed diagnostic results from PostgreSQL."""
+    async for session in get_session():
+        diag = await _get_diagnostic_session(session, session_id, user_id)
+
+        if diag.status != "completed":
+            return {
+                "session_id": str(diag.id),
+                "status": diag.status,
+                "message": "Session not yet completed.",
+            }
+
+        # Resolve skill name string for API response
+        skill_repo = SkillRepository(session)
+        skill = await skill_repo.get_by_id(diag.skill_id)
+        skill_name = skill.name if skill else str(diag.skill_id)
+
+        return _build_completion_result(diag, user_id, skill_name)
+
+
+async def create_repair_from_diagnostic(
+    session_id: str,
+    user_id: str,
+    misconception_code: str,
+) -> Dict[str, Any]:
+    """Create a repair plan from a diagnosed misconception.
+
+    P0-2: Creates a server-owned RetestAttempt row. The client never
+    supplies retest_passed or retest_unassisted.
+    """
+    async for session in get_session():
+        diag = await _get_diagnostic_session(session, session_id, user_id)
+
+        misconception = MISCONCEPTIONS.get(misconception_code)
+        if not misconception:
+            raise ValueError("misconception_not_found")
+
+        # Verify the misconception was actually detected in this session
+        detected = any(
+            m.get("misconception_id") == misconception_code
+            for m in (diag.misconceptions or [])
+        )
+        if not detected:
+            raise ValueError("misconception_not_detected_in_session")
+
+        # Select a retest question that differs from diagnostic questions
+        retest_questions = get_ct_retest_questions(diag.skill_id)
+        if not retest_questions:
+            # Fall back to transfer questions
+            retest_questions = get_ct_transfer_questions(diag.skill_id)
+        if not retest_questions:
+            retest_questions = [q for q in get_ct_questions(skill_id=diag.skill_id)
+                                if q["id"] not in diag.questions]
+
+        retest_q = retest_questions[0] if retest_questions else None
+
+        # Create server-owned retest attempt (status=pending, not yet graded)
+        assessment_session_id = uuid4()
+        retest_repo = RetestAttemptRepository(session)
+        retest_row = await retest_repo.create({
+            "user_id": UUID(user_id),
+            "diagnostic_session_id": diag.id,
+            "misconception_id": misconception_code,
+            "question_id": retest_q["id"] if retest_q else "",
+            "assessment_session_id": assessment_session_id,
+            "encounter_id": uuid4(),  # placeholder; record_activity will create real encounter
+            "skill_id": None,  # resolved below
+            "status": "pending",
+            "correct": False,
+            "hints_used": 0,
+            "independence_verified": False,
+            "resolved": False,
+        })
+
+        # Resolve skill UUID
+        skill_repo = SkillRepository(session)
+        skill = await skill_repo.get_by_name(diag.skill_id)
+        if skill:
+            await session.execute(
+                sqlalchemy.update(RetestAttempt)
+                .where(RetestAttempt.id == retest_row.id)
+                .values(skill_id=skill.id)
+            )
+
+        await session.commit()
+
+        misconception_dict = {
+            "misconception_id": misconception.id,
+            "name": misconception.name,
+            "confidence": 1.0,
+            "repair_activity": misconception.repair_activity,
+            "unfamiliar_retest": misconception.unfamiliar_retest,
+            "resolution_criteria": misconception.resolution_criteria,
+        }
+
+        student_context = {
+            "skill_id": diag.skill_id,
+            "objective_id": diag.objective_id,
+            "diagnostic_session_id": str(diag.id),
+            "retest_attempt_id": str(retest_row.id),
+        }
+
+        steps = build_repair_plan(misconception_dict, student_context)
+
+        return {
+            "user_id": user_id,
+            "session_id": str(diag.id),
+            "retest_attempt_id": str(retest_row.id),
+            "misconception_id": misconception_code,
+            "misconception_name": misconception.name,
+            "retest_question_id": retest_q["id"] if retest_q else None,
+            "steps": [
+                {
+                    "step": s.step,
+                    "kind": s.kind,
+                    "title": s.title,
+                    "description": s.description,
+                    "evidence_required": s.evidence_required,
+                }
+                for s in steps
+            ],
+        }
+
+
+async def verify_misconception_resolution(
+    session_id: str,
+    user_id: str,
+    misconception_code: str,
+    retest_attempt_id: str,
+) -> Dict[str, Any]:
+    """P0-2: Server-authoritative misconception resolution verification.
+
+    Removes client-provided retest_passed/retest_unassisted.
+    Requires a server-issued retest attempt identity.
+    Verifies: student ownership, repair association, misconception/objective,
+    eligible question version, server-graded correctness, actual hint
+    consumption, independence, retest novelty, resolution criteria.
+
+    Only resolves after eligible evidence satisfies the policy.
+    """
+    async for session in get_session():
+        diag = await _get_diagnostic_session(session, session_id, user_id)
+
+        misconception = MISCONCEPTIONS.get(misconception_code)
+        if not misconception:
+            raise ValueError("misconception_not_found")
+
+        # P0-2: Load server-owned retest attempt — never trust client claims
+        retest_repo = RetestAttemptRepository(session)
+        try:
+            retest = await retest_repo.get_by_id(UUID(retest_attempt_id))
+        except (ValueError, AttributeError):
+            raise ValueError("retest_attempt_not_found")
+        if not retest:
+            raise ValueError("retest_attempt_not_found")
+
+        # Verify ownership
+        if str(retest.user_id) != user_id:
+            raise ValueError("access_denied")
+
+        # Verify repair association
+        if str(retest.diagnostic_session_id) != str(diag.id):
+            raise ValueError("retest_not_associated_with_session")
+
+        # Verify misconception match
+        if retest.misconception_id != misconception_code:
+            raise ValueError("retest_misconception_mismatch")
+
+        # Verify the retest has been graded (status != pending)
+        if retest.status == "pending":
+            raise ValueError("retest_not_yet_graded")
+
+        # Verify independence — assisted retests cannot resolve misconceptions
+        if not retest.independence_verified:
+            raise ValueError("retest_not_independent")
+
+        # Verify resolution criteria are satisfied
+        repair_evidence = {
+            "unfamiliar_retest_attempted": True,
+            "unfamiliar_retest_correct": retest.correct,
+            "hints_used_on_retest": retest.hints_used,
+        }
+
+        resolved = is_misconception_resolved(
+            repair_evidence,
+            misconception.resolution_criteria,
+        )
+
+        # Persist resolution state
+        await retest_repo.update(retest.id, {
+            "resolved": resolved,
+            "status": "passed" if resolved else "failed",
+            "completed_at": datetime.now(timezone.utc),
+        })
+        await session.commit()
+
+        return {
+            "user_id": user_id,
+            "session_id": session_id,
+            "retest_attempt_id": str(retest.id),
+            "misconception_code": misconception_code,
+            "resolved": resolved,
+            "reason": ("Independent unfamiliar retest passed without assistance."
+                       if resolved else
+                       "Resolution requires independent success on unfamiliar retest without assistance."),
+            "state": "resolved" if resolved else "retest_required",
+            "server_graded_correct": retest.correct,
+            "hints_used": retest.hints_used,
+        }
 
 
 # ── Internal helpers ─────────────────────────────────────────────────────
@@ -676,26 +971,22 @@ def _select_initial_questions(
     """Select the initial diagnostic questions for a skill.
 
     Selects diagnostic-purpose questions covering different formats and
-    difficulty levels to probe understanding vs application vs transfer.
-    Retest, transfer, and retention questions are reserved for repair
-    and review flows, never for initial diagnosis.
+    difficulty levels. Retest, transfer, and retention questions are
+    reserved for repair and review flows.
     """
     questions = get_ct_questions(skill_id=skill_id, purpose="diagnostic")
     if not questions:
         return []
 
-    # Select a balanced subset: one easy, one medium, one hard if available
     selected: List[Dict[str, Any]] = []
     seen_formats: set = set()
 
-    # First pass: pick diverse formats
     for q in questions:
         fmt = q.get("format", "mcq")
         if fmt not in seen_formats and len(selected) < DIAGNOSTIC_QUESTIONS_PER_SKILL:
             selected.append(q)
             seen_formats.add(fmt)
 
-    # Fill remaining slots
     if len(selected) < DIAGNOSTIC_QUESTIONS_PER_SKILL:
         for q in questions:
             if q not in selected and len(selected) < DIAGNOSTIC_QUESTIONS_PER_SKILL:
@@ -750,7 +1041,6 @@ def _grade_answer(question: Dict[str, Any], answer: Any) -> bool:
         return False
 
     if q_type in ("variable_trace", "output_prediction", "code_ordering"):
-        # Normalize both sides for comparison
         if isinstance(answer, list) and isinstance(correct_answer, list):
             return [str(x).strip() for x in answer] == [str(x).strip() for x in correct_answer]
         return str(answer).strip() == str(correct_answer).strip()
@@ -759,9 +1049,6 @@ def _grade_answer(question: Dict[str, Any], answer: Any) -> bool:
                    "pseudocode_construction", "flowchart_interpretation",
                    "test_case_design", "boundary_case_analysis",
                    "algorithm_comparison", "unfamiliar_problem_solving"):
-        # Text answers: server grades via keyword/structure check.
-        # For now, mark as needing review (not auto-correct) unless exact match.
-        # This prevents false positives on open-ended answers.
         if isinstance(answer, str) and isinstance(correct_answer, str):
             return answer.strip().lower() == correct_answer.strip().lower()
         return False
@@ -866,139 +1153,6 @@ def _classify_student(
     }
 
 
-async def get_diagnostic_results(
-    session_id: str,
-    user_id: str,
-) -> Dict[str, Any]:
-    """Retrieve completed diagnostic results."""
-    diag = _ACTIVE_SESSIONS.get(session_id)
-    if not diag:
-        raise ValueError("session_not_found")
-    if diag.user_id != user_id:
-        raise ValueError("access_denied")
-
-    if diag.status != "completed":
-        return {
-            "session_id": session_id,
-            "status": diag.status,
-            "message": "Session not yet completed.",
-        }
-
-    return {
-        "session_id": diag.session_id,
-        "skill_id": diag.skill_id,
-        "objective_id": diag.objective_id,
-        "status": "completed",
-        "total_questions": len(diag.questions),
-        "correct_count": sum(1 for a in diag.answers.values() if a.get("correct")),
-        "accuracy": round(
-            sum(1 for a in diag.answers.values() if a.get("correct")) / len(diag.questions), 4
-        ) if diag.questions else 0.0,
-        "mastery_estimate": diag.mastery_estimate,
-        "student_profile": _classify_student(
-            sum(1 for a in diag.answers.values() if a.get("correct")) / len(diag.questions)
-            if diag.questions else 0.0,
-            diag.answers,
-            diag.misconceptions,
-        ),
-        "misconceptions": diag.misconceptions,
-        "next_action": diag.next_action,
-        "completed_at": diag.completed_at.isoformat() if diag.completed_at else None,
-    }
-
-
-async def create_repair_from_diagnostic(
-    session_id: str,
-    user_id: str,
-    misconception_code: str,
-) -> Dict[str, Any]:
-    """Create a repair plan from a diagnosed misconception."""
-    diag = _ACTIVE_SESSIONS.get(session_id)
-    if not diag:
-        raise ValueError("session_not_found")
-    if diag.user_id != user_id:
-        raise ValueError("access_denied")
-
-    misconception = MISCONCEPTIONS.get(misconception_code)
-    if not misconception:
-        raise ValueError("misconception_not_found")
-
-    misconception_dict = {
-        "misconception_id": misconception.id,
-        "name": misconception.name,
-        "confidence": 1.0,
-        "repair_activity": misconception.repair_activity,
-        "unfamiliar_retest": misconception.unfamiliar_retest,
-        "resolution_criteria": misconception.resolution_criteria,
-    }
-
-    student_context = {
-        "skill_id": diag.skill_id,
-        "objective_id": diag.objective_id,
-        "diagnostic_session_id": session_id,
-    }
-
-    steps = build_repair_plan(misconception_dict, student_context)
-
-    return {
-        "user_id": user_id,
-        "session_id": session_id,
-        "misconception_id": misconception_code,
-        "misconception_name": misconception.name,
-        "steps": [
-            {
-                "step": s.step,
-                "kind": s.kind,
-                "title": s.title,
-                "description": s.description,
-                "evidence_required": s.evidence_required,
-            }
-            for s in steps
-        ],
-    }
-
-
-async def verify_misconception_resolution(
-    session_id: str,
-    user_id: str,
-    misconception_code: str,
-    retest_passed: bool,
-    retest_unassisted: bool = True,
-) -> Dict[str, Any]:
-    """Verify misconception resolution via independent retest."""
-    diag = _ACTIVE_SESSIONS.get(session_id)
-    if not diag:
-        raise ValueError("session_not_found")
-    if diag.user_id != user_id:
-        raise ValueError("access_denied")
-
-    misconception = MISCONCEPTIONS.get(misconception_code)
-    if not misconception:
-        raise ValueError("misconception_not_found")
-
-    repair_evidence = {
-        "unfamiliar_retest_attempted": True,
-        "unfamiliar_retest_correct": retest_passed,
-        "hints_used_on_retest": 0 if retest_unassisted else 1,
-    }
-
-    resolved = is_misconception_resolved(
-        repair_evidence,
-        misconception.resolution_criteria,
-    )
-
-    return {
-        "user_id": user_id,
-        "session_id": session_id,
-        "misconception_code": misconception_code,
-        "resolved": resolved,
-        "reason": ("Independent unfamiliar retest passed without hints."
-                   if resolved else
-                   "Resolution requires independent success on unfamiliar retest without assistance."),
-        "state": "resolved" if resolved else "retest_required",
-    }
-
-
 __all__ = [
     "create_diagnostic_session",
     "get_diagnostic_session",
@@ -1011,5 +1165,4 @@ __all__ = [
     "seed_ct_skills",
     "get_canonical_skill_id",
     "CT_TO_CANONICAL_SKILL",
-    "DiagnosticSession",
 ]

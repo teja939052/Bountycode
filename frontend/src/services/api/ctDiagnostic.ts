@@ -18,6 +18,7 @@ export interface CTDiagnosticAnswer {
 
 export interface CTDiagnosticSession {
   session_id: string;
+  assessment_session_id: string;
   user_id: string;
   skill_id: string;
   objective_id?: string;
@@ -112,11 +113,11 @@ export const ctDiagnosticApi = {
     );
   },
 
-  /** Verify misconception resolution via independent retest. */
+  /** Verify misconception resolution via independent retest.
+   * Requires server-issued retest_attempt_id (not client claims). */
   verifyResolution(sessionId: string, payload: {
     misconception_code: string;
-    retest_passed: boolean;
-    retest_unassisted?: boolean;
+    retest_attempt_id: string;
   }) {
     return request(
       `/api/v1/ct-diagnostic/sessions/${encodeURIComponent(sessionId)}/verify-resolution`,

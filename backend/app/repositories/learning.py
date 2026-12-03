@@ -20,7 +20,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import RepositoryBase
 from app.models.learning import (
     DailyChallengeUser,
+    DiagnosticSession,
     LearningModule,
+    RetestAttempt,
     UserLearningProgress,
     Skill,
     SkillPrerequisite,
@@ -983,3 +985,114 @@ class LearningSessionRepository(RepositoryBase):
                 "completed_at": datetime.now(timezone.utc),
             },
         )
+
+
+# ═════════════════════════════════════════════════════════════════════════════════
+# DIAGNOSTIC SESSION REPOSITORY
+# ═════════════════════════════════════════════════════════════════════════════════
+
+class DiagnosticSessionRepository(RepositoryBase):
+    """Repository for durable diagnostic sessions — replaces in-memory dict."""
+
+    async def create(self, session_data: dict) -> DiagnosticSession:
+        session = DiagnosticSession(**session_data)
+        self.session.add(session)
+        await self.flush()
+        return session
+
+    async def get_by_id(self, session_id: UUID) -> Optional[DiagnosticSession]:
+        result = await self.session.execute(
+            select(DiagnosticSession).where(DiagnosticSession.id == session_id)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_by_assessment_session(
+        self, assessment_session_id: UUID
+    ) -> Optional[DiagnosticSession]:
+        result = await self.session.execute(
+            select(DiagnosticSession).where(
+                DiagnosticSession.assessment_session_id == assessment_session_id
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def get_active_by_user_and_skill(
+        self, user_id: UUID, skill_id: UUID
+    ) -> Optional[DiagnosticSession]:
+        result = await self.session.execute(
+            select(DiagnosticSession).where(
+                DiagnosticSession.user_id == user_id,
+                DiagnosticSession.skill_id == skill_id,
+                DiagnosticSession.status == "in_progress",
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def update(
+        self,
+        session_id: UUID,
+        updates: dict,
+    ) -> Optional[DiagnosticSession]:
+        result = await self.session.execute(
+            update(DiagnosticSession)
+            .where(DiagnosticSession.id == session_id)
+            .values(**updates)
+            .returning(DiagnosticSession)
+        )
+        return result.scalar_one_or_none()
+
+    async def complete(self, session_id: UUID) -> Optional[DiagnosticSession]:
+        return await self.update(
+            session_id,
+            {
+                "status": "completed",
+                "completed_at": datetime.now(timezone.utc),
+            },
+        )
+
+
+# ═════════════════════════════════════════════════════════════════════════════════
+# RETEST ATTEMPT REPOSITORY
+# ═════════════════════════════════════════════════════════════════════════════════
+
+class RetestAttemptRepository(RepositoryBase):
+    """Repository for server-authoritative retest attempts."""
+
+    async def create(self, attempt_data: dict) -> RetestAttempt:
+        attempt = RetestAttempt(**attempt_data)
+        self.session.add(attempt)
+        await self.flush()
+        return attempt
+
+    async def get_by_id(self, attempt_id: UUID) -> Optional[RetestAttempt]:
+        result = await self.session.execute(
+            select(RetestAttempt).where(RetestAttempt.id == attempt_id)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_by_diagnostic_and_misconception(
+        self,
+        diagnostic_session_id: UUID,
+        misconception_id: str,
+    ) -> Optional[RetestAttempt]:
+        result = await self.session.execute(
+            select(RetestAttempt).where(
+                RetestAttempt.diagnostic_session_id == diagnostic_session_id,
+                RetestAttempt.misconception_id == misconception_id,
+                RetestAttempt.status == "pending",
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def update(
+        self,
+        attempt_id: UUID,
+        updates: dict,
+    ) -> Optional[RetestAttempt]:
+        result = await self.session.execute(
+            update(RetestAttempt)
+            .where(RetestAttempt.id == attempt_id)
+            .values(**updates)
+            .returning(RetestAttempt)
+        )
+        return result.scalar_one_or_none()

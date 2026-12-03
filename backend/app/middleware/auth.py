@@ -8,6 +8,8 @@ Legacy MongoDB ObjectId → PostgreSQL UUID mapping is supported via
 UserIdentityMap for backward-compatible auth resolution during transition.
 """
 import logging
+import re
+import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any
 from uuid import UUID
