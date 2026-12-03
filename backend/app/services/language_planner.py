@@ -253,7 +253,7 @@ class LanguageDailyPlanner:
             date=target_date.isoformat(),
             total_estimated_minutes=total_minutes,
             tasks=tasks,
-            study_budget_minutes=study_budget,
+            study_budget_minutes=canonical_plan.study_budget_minutes,
             balance_applied=canonical_plan.balance_applied,
             next_action=next_action,
             missed_days=canonical_plan.missed_days,
