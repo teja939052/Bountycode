@@ -134,4 +134,5 @@ const VariableBox = forwardRef<HTMLDivElement, VariableBoxProps>(
 );
 
 VariableBox.displayName = "VariableBox";
+export { VariableBox };
 export default VariableBox;

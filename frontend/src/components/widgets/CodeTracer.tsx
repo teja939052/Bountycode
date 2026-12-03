@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { Play, Stop, FastForward, SkipForward, Code2, Bug, RefreshCw } from "lucide-react";
+import { Play, Square, FastForward, SkipForward, Code2, Bug, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 
@@ -80,7 +80,7 @@ export default function CodeTracer({
             <SkipForward size={14} direction="left" /> Prev
           </Button>
           <Button variant={playing ? "secondary" : "primary"} size="sm" onClick={() => setPlaying(!playing)}>
-            {playing ? <Stop size={14} /> : <Play size={14} />}
+            {playing ? <Square size={14} /> : <Play size={14} />}
           </Button>
           <Button variant="primary" size="sm" onClick={handleNext} disabled={completed}>
             Next <SkipForward size={14} />
