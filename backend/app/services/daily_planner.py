@@ -33,7 +33,7 @@ from app.services.adaptive_action_planner import score_action
 from app.data.company_blueprints import get_blueprint
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content.curriculum_quarantine import is_servable
-from app.services.skill_taxonomy import is_canonical
+from app.services.skill_taxonomy import is_canonical, all_canonical_ids
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
 
 logger = logging.getLogger(__name__)
@@ -174,6 +174,7 @@ class DailyPlanner:
             if not user:
                 raise ValueError(f"user_not_found: {user_id}")
             profile = await profile_repo.get_by_user_id(user.id)
+            preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
 
         # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
         skills = await get_user_skills(user_id)
@@ -191,34 +192,42 @@ class DailyPlanner:
                 independent_count=int(s.get("distinct_questions", 0)),
             ))
 
-        # ── Targets: company/role → verified blueprint skill weights ───
+        # Target options come from the stored profile, not from the browser.
+        selected = preferences.get("targets")
+        if selected is None:
+            selected = ([{"company_id": profile.target_company, "role_id": profile.target_role or "general", "deadline": None}]
+                        if profile and profile.target_company else [])
         targets: List[Target] = []
-        if profile and profile.target_company:
-            blueprint = get_blueprint(profile.target_company)
-            if blueprint:
-                skill_weights = self._blueprint_skill_weights(blueprint, skills)
-                deadline = None  # no deadline field in current profile model
-                if skill_weights and any(skill_weights.values()):
-                    targets.append(Target(
-                        company_id=profile.target_company,
-                        role_id=profile.target_role or "general",
-                        deadline=deadline,
-                        skill_weights=skill_weights,
-                    ))
+        display_targets = []
+        for item in selected:
+            company = item["company_id"]
+            role = item["role_id"]
+            blueprint = get_blueprint(company)
+            if not blueprint:
+                continue
+            deadline = date.fromisoformat(item["deadline"]) if item.get("deadline") else None
+            display_targets.append({"company": blueprint.get("name", company), "role": role,
+                                    "deadline": deadline.isoformat() if deadline else None})
+            # Pattern-based relevance is a scheduling heuristic, not verified readiness.
+            skill_weights = self._blueprint_skill_weights(blueprint, skills)
+            if skill_weights and any(skill_weights.values()):
+                targets.append(Target(company, role, deadline, skill_weights))
 
         # Skill mastery is not evidence that a particular mission was started or completed.
         # Until the durable daily mission store is connected, do not invent mission history.
         existing: List[ExistingMission] = []
 
         # ── Budget ─────────────────────────────────────────────────────
-        budget = self._default_budget_from_skills(skills) if study_budget_minutes is None else study_budget_minutes
+        weekly = preferences.get("weekday_minutes")
+        default_budget = weekly[target_date.weekday()] if isinstance(weekly, list) and len(weekly) == 7 else self._default_budget_from_skills(skills)
+        budget = default_budget if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
         due_reviews = await get_due_reviews(user_id, limit=10)
         open_repairs = await get_open_repairs(user_id)
 
         # ── Language ───────────────────────────────────────────────────
-        language = getattr(profile, "language", None) if profile else None
+        language = preferences.get("language")
 
         # ── Catalog records: real versioned content ────────────────────
         records = self._build_catalog_records(skills, due_reviews, open_repairs)
@@ -275,7 +284,7 @@ class DailyPlanner:
             missed_days=0,
             catch_up_note=None,
             accounted_minutes=schedule.accounted_minutes,
-            targets=[{"company": profile.target_company, "role": profile.target_role or "general", "deadline": None}] if profile and profile.target_company else [],
+            targets=display_targets,
             excluded=dict(schedule.excluded),
         )
 
@@ -303,30 +312,20 @@ class DailyPlanner:
         skills: List[dict],
     ) -> Dict[str, float]:
         """Distribute company readiness weight across matching skill domains."""
-        readiness = blueprint.get("readiness_weights", {})
-        competencies = blueprint.get("competencies", [])
-
-        domain_weights: Dict[str, float] = {}
-        for comp in competencies:
-            domain = _COMPETENCY_DOMAINS.get(comp)
-            if not domain:
-                continue
-            weight = readiness.get(domain, readiness.get(comp, 0.5))
-            domain_weights[domain] = weight
-
-        if not domain_weights:
-            return {}
-
-        skill_weights: Dict[str, float] = {}
-        for s in skills:
-            domain = s.get("domain", "")
-            if domain in domain_weights:
-                domain_count = sum(
-                    1 for sk in skills if sk.get("domain") == domain
-                )
-                skill_weights[s["skill_id"]] = domain_weights[domain] / max(domain_count, 1)
-
-        return skill_weights
+        # Competency labels are broad pattern relevance, not calibrated role weights.
+        groups = {
+            "quantitative_aptitude": {"aptitude"},
+            "verbal_ability": {"verbal", "communication"},
+            "reasoning_ability": {"reasoning", "pseudocode"},
+            "analytical_reasoning": {"reasoning", "computational_thinking"},
+            "problem_solving": {"dsa", "computational_thinking", "pseudocode"},
+            "coding": {"coding", "dsa", "c", "cpp", "python", "java"},
+            "technical_fundamentals": {"sql", "cs_fundamentals", "os", "networking", "software_engineering"},
+        }
+        domains = set()
+        for comp in blueprint.get("competencies", []):
+            domains.update(groups.get(comp, set()))
+        return {sid: 1.0 for sid in all_canonical_ids() if sid.split(".", 1)[0] in domains}
 
     def _build_catalog_records(
         self,
