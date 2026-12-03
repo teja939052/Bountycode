@@ -6,7 +6,7 @@ import {
   GraduationCap, RefreshCw, Play, CheckCircle2,
   Rocket, Brain, ShieldCheck, Target, Calendar, BookOpen,
   TrendingUp, Activity, Shield, Clock as ClockIcon,
-  Target as TargetIcon
+  Target as TargetIcon, Globe, Code2, AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card, SectionHeader } from "@/design-system/Card";
@@ -17,7 +17,7 @@ type PlanTask = {
   type?: string; kind?: string; title?: string; description?: string;
   reason?: string; estimated_minutes?: number; question_id?: string;
   to?: string; label?: string; minutes?: number;
-  mission_id?: string;
+  mission_id?: string; language?: string; priority?: string;
 };
 
 function taskLabel(t: PlanTask): string {
@@ -36,6 +36,20 @@ function taskMinutes(t: PlanTask): number {
   return Number(t.estimated_minutes ?? t.minutes ?? 12) || 12;
 }
 
+const LANGUAGE_LABELS: Record<string, string> = {
+  c: "C",
+  cpp: "C++",
+  python: "Python",
+  java: "Java",
+};
+
+const LANGUAGE_ICONS: Record<string, any> = {
+  c: Code2,
+  cpp: Code2,
+  python: Code2,
+  java: Code2,
+};
+
 export default function Today() {
   const navigate = useNavigate();
   const [readiness, setReadiness] = useState(0);
@@ -45,25 +59,32 @@ export default function Today() {
   const [skills, setSkills] = useState<Record<string, { score: number; mastery_label?: string }>>({});
   const [loading, setLoading] = useState(true);
   const [targetCompany, setTargetCompany] = useState("TCS");
+  const [selectedLanguage, setSelectedLanguage] = useState("python");
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([
-      api.journey.getToday().catch(() => null),
-      api.adaptive.getSkillAssessment().catch(() => null),
-      api.adaptive.getReadinessScore(targetCompany).catch(() => null),
-    ])
-      .then(([todayRaw, skillsRaw, readinessRaw]: [any, any, any]) => {
+    const loadToday = async () => {
+      try {
+        const [todayRaw, skillsRaw, readinessRaw] = await Promise.all([
+          api.languagePlanner.getDailyPlan({
+            user_id: "current", // Will be replaced with actual user ID from auth
+            language: selectedLanguage,
+            study_budget_minutes: dailyGoal,
+          }).catch(() => null),
+          api.adaptive.getSkillAssessment().catch(() => null),
+          api.adaptive.getReadinessScore(targetCompany).catch(() => null),
+        ]);
+
         if (cancelled) return;
 
-        // Parse today's plan
+        // Parse today's plan from language planner
         const p = (todayRaw as any)?.data ?? todayRaw ?? {};
         const tasks: PlanTask[] = [];
         const cm = p.company_mission || p.company_focus;
         if (cm) tasks.push({ ...cm, type: cm.type || "company_mission", title: cm.title || cm.label || "Company preparation" });
-        const next = p.next || p.next_mission;
+        const next = p.next || p.next_action;
         if (next) tasks.push({ ...next, type: next.type || "lesson", title: next.title || next.label || "Next lesson" });
-        (p.tasks || p.missions || []).forEach((t: any) => tasks.push(t));
+        (p.tasks || []).forEach((t: any) => tasks.push(t));
         setPlan(tasks);
 
         // Parse skills
@@ -83,13 +104,18 @@ export default function Today() {
         }
 
         setLoading(false);
-      })
-      .catch(() => setLoading(false));
+      } catch (err) {
+        setLoading(false);
+      }
+    };
+
+    loadToday();
 
     return () => { cancelled = true; };
-  }, [targetCompany]);
+  }, [targetCompany, selectedLanguage, dailyGoal]);
 
   const nextTask = plan[0];
+  const languageIcon = LANGUAGE_ICONS[selectedLanguage] || Code2;
 
   return (
     <div className="min-h-screen bg-canvas">
@@ -122,6 +148,18 @@ export default function Today() {
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    <languageIcon className="w-5 h-5 text-primary" />
+                    <select
+                      value={selectedLanguage}
+                      onChange={(e) => setSelectedLanguage(e.target.value as "c" | "cpp" | "python" | "java")}
+                      className="text-xs bg-surface border border-border rounded px-2 py-1 focus:outline-none"
+                    >
+                      {Object.entries(LANGUAGE_LABELS).map(([key, label]) => (
+                        <option key={key} value={key}>{label}</option>
+                      ))}
+                    </select>
+                  </div>
                   <Button variant="ghost" size="sm" onClick={() => navigate("/profile")}>
                     <Shield size={16} className="mr-2" /> Profile
                   </Button>
@@ -135,8 +173,8 @@ export default function Today() {
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-6">
                     <div>
-                      <h2 className="font-bold text-text-primary text-lg">Ready for today's adventure?</h2>
-                      <p className="text-xs text-text-muted">Target: {targetCompany} · Python track</p>
+                      <h2 className="font-bold text-text-primary text-lg">Ready for today's {LANGUAGE_LABELS[selectedLanguage]} adventure?</h2>
+                      <p className="text-xs text-text-muted">Target: {targetCompany} · {LANGUAGE_LABELS[selectedLanguage]} track</p>
                     </div>
                     <div className="text-right">
                       <div className="text-2xl font-bold text-text-primary">{daysLeft}</div>
@@ -214,6 +252,11 @@ export default function Today() {
                           {task.type?.replace(/_/g, " ").toUpperCase() || "LESSON"}
                         </span>
                         <span className="text-xs text-text-muted">{taskMinutes(task)} min</span>
+                        {task.language && task.language !== "shared" && (
+                          <span className="text-[10px] font-bold tracking-wider uppercase bg-primary/10 text-primary rounded px-2 py-0.5">
+                            {task.language.toUpperCase()}
+                          </span>
+                        )}
                       </div>
                       <h4 className="font-bold text-text-primary text-sm mb-1">{taskLabel(task)}</h4>
                       <p className="text-xs text-text-muted mb-3">{taskReason(task)}</p>

@@ -501,6 +501,15 @@ ACTIVITY_COUNTER_FIELD = {
     "company_track": "total_company_tracks",
     "assignment": "total_assignments",
     "language": "total_language",
+    "c": "total_c",
+    "cpp": "total_cpp",
+    "python": "total_python",
+    "java": "total_java",
+    "language_c_mastered": "total_c_mastered",
+    "language_cpp_mastered": "total_cpp_mastered",
+    "language_python_mastered": "total_python_mastered",
+    "language_java_mastered": "total_java_mastered",
+    "language_mastered": "total_languages_mastered",
 }
 
 # ─── Declarative badge conditions ───
@@ -581,15 +590,18 @@ BADGE_CONDITIONS = {
     "system_design_master": ("score", "system_design", 9),
 
     # ── Language-specific badge conditions ──
-    "language_c_first": ("counter", "total_language", 1),
-    "language_c_master": ("counter", "total_language", 10),
-    "language_cpp_first": ("counter", "total_language", 1),
-    "language_cpp_master": ("counter", "total_language", 10),
-    "language_python_first": ("counter", "total_language", 1),
-    "language_python_master": ("counter", "total_language", 10),
-    "language_java_first": ("counter", "total_language", 1),
-    "language_java_master": ("counter", "total_language", 10),
-    "language_polyglot": ("counter", "total_language", 4),
+    # Starter: first eligible completed lesson in that language (language-specific counter)
+    "language_c_first": ("counter", "total_c", 1),
+    "language_cpp_first": ("counter", "total_cpp", 1),
+    "language_python_first": ("counter", "total_python", 1),
+    "language_java_first": ("counter", "total_java", 1),
+    # Master: language-specific mastery achieved (not just activity count)
+    "language_c_master": ("counter", "total_c_mastered", 1),
+    "language_cpp_master": ("counter", "total_cpp_mastered", 1),
+    "language_python_master": ("counter", "total_python_mastered", 1),
+    "language_java_master": ("counter", "total_java_mastered", 1),
+    # Polyglot: mastery of 4 distinct languages (not just 4 activities)
+    "language_polyglot": ("counter", "total_languages_mastered", 4),
 }
 
 

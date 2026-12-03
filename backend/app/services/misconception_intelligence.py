@@ -1827,6 +1827,10 @@ LANGUAGE_MISCONCEPTIONS["java.exception_handling"] = Misconception(
     ],
 )
 
+# Merge language misconceptions into MISCONCEPTIONS so diagnose_misconceptions
+# can find them by code.
+MISCONCEPTIONS.update(LANGUAGE_MISCONCEPTIONS)
+
 __all__ = [
     "Misconception",
     "MISCONCEPTIONS",

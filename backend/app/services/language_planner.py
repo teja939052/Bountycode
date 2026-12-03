@@ -1,10 +1,13 @@
 """Language-specific daily mission and roadmap planning.
 
 Extends the canonical DailyPlanner with programming-language-specific
-daily missions and personalized roadmaps for C, C++, Python, Java.
+daily missions and personalized roadmaps. All planning flows through
+the canonical DailyPlanner as the single recommendation authority;
+this layer adds language context, domain filters, and language-specific
+task selection.
 
-All planning is deterministic — driven by BKT mastery, prerequisite
-graph, misconception repair needs, and student goals. No LLM involved
+Deterministic — driven by BKT mastery, prerequisite graph,
+misconception repair needs, and student goals. No LLM involved
 in plan generation.
 """
 
@@ -20,11 +23,15 @@ from app.database import get_session, AsyncSession
 from app.repositories.identity import UserRepository
 from app.services.skill_assessment import get_user_skills
 from app.services.adaptive_learning import get_due_reviews, get_open_repairs
-from app.services.daily_planner import DailyPlanner as CanonicalDailyPlanner, DailyTask, DailyPlan
-from app.services.prerequisite_graph import (
-    SKILL_PREREQUISITES, build_prerequisite_plan, validate_prerequisite_graph,
+from app.services.daily_planner import (
+    DailyPlanner as CanonicalDailyPlanner,
+    DailyTask as CanonicalDailyTask,
+    DailyPlan as CanonicalDailyPlan,
 )
-from app.services.misconception_intelligence import LANGUAGE_MISCONCEPTIONS, diagnose_misconceptions
+from app.services.prerequisite_graph import (
+    SKILL_PREREQUISITES, build_prerequisite_plan,
+)
+from app.services.misconception_intelligence import LANGUAGE_MISCONCEPTIONS
 
 logger = logging.getLogger(__name__)
 
@@ -153,7 +160,12 @@ class LanguageRoadmap:
 
 
 class LanguageDailyPlanner:
-    """Generates language-specific daily study plans."""
+    """Generates language-specific daily study plans.
+
+    Delegates to the canonical DailyPlanner as the single recommendation
+    authority, then adds language context, domain filters, and
+    language-specific task selection.
+    """
 
     def __init__(self):
         self._version = "language-daily-planner-v1"
@@ -167,6 +179,9 @@ class LanguageDailyPlanner:
         target_date: Optional[date] = None,
     ) -> LanguageDailyPlan:
         """Generate a personalized daily plan for a specific programming language.
+
+        Uses the canonical DailyPlanner for task selection and prioritization,
+        then adds language-specific context and filters.
 
         Args:
             user_id: The student's user ID.
@@ -182,152 +197,79 @@ class LanguageDailyPlanner:
 
         target_date = target_date or date.today()
 
-        # Get user's skill levels
-        skills = await get_user_skills(user_id)
+        # Delegate to canonical DailyPlanner — single recommendation authority
+        canonical_plan = await self._canonical.generate_daily_plan(
+            user_id, study_budget_minutes, target_date
+        )
 
-        # Filter skills to this language
+        # Get user's skill levels for language context
+        skills = await get_user_skills(user_id)
         lang_skills = [s for s in skills if s["skill_id"] in LANGUAGE_SKILL_GROUPS.get(language, [])]
         shared_skills = [s for s in skills if s["skill_id"] in SHARED_CODING_SKILLS]
 
-        # Determine study budget
-        if study_budget_minutes is None:
-            study_budget_minutes = self._default_budget(lang_skills, shared_skills)
+        # Determine study budget from canonical plan
+        study_budget = canonical_plan.study_budget_minutes
 
-        # Get due reviews and open repairs for this language
-        due_reviews = await get_due_reviews(user_id, limit=5)
-        open_repairs = await get_open_repairs(user_id)
-
-        # Filter repairs to this language
-        lang_repairs = [
-            r for r in open_repairs
-            if r.get("skill_id") in LANGUAGE_SKILL_GROUPS.get(language, [])
-        ]
-        shared_repairs = [
-            r for r in open_repairs
-            if r.get("skill_id") in SHARED_CODING_SKILLS
-        ]
-
-        # Build tasks
+        # Build language-specific tasks from canonical plan tasks
         tasks: List[LanguageDailyTask] = []
-        remaining_minutes = study_budget_minutes
+        for ct in canonical_plan.tasks:
+            # Determine language context for this task
+            task_language = self._infer_task_language(ct, language, lang_skills, shared_skills)
 
-        # 1. Open repairs first (highest priority - unblock learning)
-        all_repairs = lang_repairs + shared_repairs
-        for repair in all_repairs[:2]:
-            if remaining_minutes >= 10:
-                minutes = min(repair.get("estimated_minutes", 15), remaining_minutes)
-                repair_lang = language if repair.get("skill_id") in LANGUAGE_SKILL_GROUPS.get(language, []) else "shared"
-                tasks.append(LanguageDailyTask(
-                    id=f"repair_{repair['id']}",
-                    type="repair",
-                    title=repair.get("title", "Repair mission"),
-                    description=repair.get("description", "Fix the gap before retesting."),
-                    reason="Repair mission — fix the gap before retesting.",
-                    estimated_minutes=minutes,
-                    language=repair_lang,
-                    skill_id=repair.get("skill_id"),
-                    to="/practice",
-                    priority="high",
-                ))
-                remaining_minutes -= minutes
+            tasks.append(LanguageDailyTask(
+                id=ct.id,
+                type=ct.type,
+                title=ct.title,
+                description=ct.description,
+                reason=ct.reason,
+                estimated_minutes=ct.estimated_minutes,
+                language=task_language,
+                skill_id=ct.skill_id,
+                question_id=ct.question_id,
+                to=ct.to,
+                priority=ct.priority,
+            ))
 
-        # 2. Due SRS reviews (retention)
-        lang_reviews = [r for r in due_reviews if r.get("skill_id") in LANGUAGE_SKILL_GROUPS.get(language, [])]
-        shared_reviews = [r for r in due_reviews if r.get("skill_id") in SHARED_CODING_SKILLS]
-        all_reviews = lang_reviews + shared_reviews
-        for review in all_reviews[:2]:
-            if remaining_minutes >= 10:
-                minutes = min(10, remaining_minutes)
-                review_lang = language if review.get("skill_id") in LANGUAGE_SKILL_GROUPS.get(language, []) else "shared"
-                tasks.append(LanguageDailyTask(
-                    id=f"review_{review['id']}",
-                    type="review",
-                    title=f"Review: {review.get('problem_id', 'concept')}",
-                    description="Due for spaced repetition — keep it fresh.",
-                    reason="Due for spaced repetition.",
-                    estimated_minutes=minutes,
-                    language=review_lang,
-                    to="/practice",
-                    priority="medium",
-                ))
-                remaining_minutes -= minutes
+        # Add language-specific learning task if no language lesson exists
+        lang_learning_exists = any(
+            t.type == "lesson" and t.language == language for t in tasks
+        )
+        remaining_minutes = study_budget - sum(t.estimated_minutes for t in tasks)
 
-        # 3. New learning (weakest language skills first)
         weak_lang_skills = [s for s in lang_skills if s["mastery_probability"] < 0.60]
         weak_lang_skills.sort(key=lambda s: s["mastery_probability"])
 
-        learning_minutes = int(study_budget_minutes * 0.40)
-        if learning_minutes > 0 and weak_lang_skills and remaining_minutes > 0:
+        if not lang_learning_exists and weak_lang_skills and remaining_minutes >= 10:
             skill = weak_lang_skills[0]
-            minutes = min(learning_minutes, remaining_minutes, 25)
-            if minutes >= 10:
-                tasks.append(LanguageDailyTask(
-                    id=f"learn_{skill['skill_id']}",
-                    type="lesson",
-                    title=f"Learn: {skill['name']}",
-                    description=f"Build your understanding of {skill['topic']} in {language}.",
-                    reason=f"Mastery at {round(skill['mastery_probability'] * 100)}% — needs reinforcement.",
-                    estimated_minutes=minutes,
-                    language=language,
-                    skill_id=skill["skill_id"],
-                    to=f"/lesson/{skill['skill_id']}",
-                    priority="high",
-                ))
-                remaining_minutes -= minutes
+            minutes = min(25, remaining_minutes)
+            tasks.append(LanguageDailyTask(
+                id=f"lang_learn_{skill['skill_id']}",
+                type="lesson",
+                title=f"Learn: {skill['name']}",
+                description=f"Build your understanding of {skill['topic']} in {language}.",
+                reason=f"Mastery at {round(skill['mastery_probability'] * 100)}% — needs reinforcement.",
+                estimated_minutes=minutes,
+                language=language,
+                skill_id=skill["skill_id"],
+                to=f"/lesson/{skill['skill_id']}",
+                priority="high",
+            ))
+            remaining_minutes -= minutes
 
-        # 4. Practical application (language-specific coding)
-        practical_minutes = int(study_budget_minutes * 0.30)
-        if practical_minutes > 0 and remaining_minutes > 0:
-            minutes = min(practical_minutes, remaining_minutes, 20)
-            if minutes >= 10:
-                tasks.append(LanguageDailyTask(
-                    id="practice_code",
-                    type="practice",
-                    title=f"Guided {language} coding practice",
-                    description=f"Apply what you learned with hands-on {language} coding.",
-                    reason="Practical application builds independence.",
-                    estimated_minutes=minutes,
-                    language=language,
-                    to="/practice",
-                    priority="medium",
-                ))
-                remaining_minutes -= minutes
-
-        # 5. Debugging challenge
-        debug_minutes = int(study_budget_minutes * 0.15)
-        if debug_minutes > 0 and remaining_minutes > 0:
-            minutes = min(debug_minutes, remaining_minutes, 15)
-            if minutes >= 10:
-                tasks.append(LanguageDailyTask(
-                    id="debug_challenge",
-                    type="practice",
-                    title=f"{language} debugging challenge",
-                    description="Find and fix bugs in code snippets.",
-                    reason="Debugging builds deep understanding.",
-                    estimated_minutes=minutes,
-                    language=language,
-                    to="/practice",
-                    priority="medium",
-                ))
-                remaining_minutes -= minutes
-
-        # 6. Revision
-        revision_minutes = int(study_budget_minutes * 0.10)
-        if revision_minutes > 0 and remaining_minutes > 0:
-            minutes = min(revision_minutes, remaining_minutes, 10)
-            if minutes >= 10:
-                tasks.append(LanguageDailyTask(
-                    id="revision",
-                    type="review",
-                    title="Revision",
-                    description="Review recently learned concepts.",
-                    reason="Spaced repetition keeps knowledge durable.",
-                    estimated_minutes=minutes,
-                    language=language,
-                    to="/progress",
-                    priority="low",
-                ))
-                remaining_minutes -= minutes
+        # Add language-specific debugging practice
+        debug_minutes = min(15, remaining_minutes)
+        if debug_minutes >= 10:
+            tasks.append(LanguageDailyTask(
+                id="lang_debug_challenge",
+                type="practice",
+                title=f"{language} debugging challenge",
+                description="Find and fix bugs in code snippets.",
+                reason="Debugging builds deep understanding.",
+                estimated_minutes=debug_minutes,
+                language=language,
+                to="/practice",
+                priority="medium",
+            ))
 
         # Limit to max tasks
         tasks = tasks[:6]
@@ -335,7 +277,7 @@ class LanguageDailyPlanner:
         # Compute total
         total_minutes = sum(t.estimated_minutes for t in tasks)
 
-        # Determine next action
+        # Determine next action (first high-priority task, or first task)
         next_action = None
         for t in tasks:
             if t.priority == "high":
@@ -359,28 +301,41 @@ class LanguageDailyPlanner:
         else:
             stage = "placement_focused"
 
-        # Catch-up note
-        catch_up_note = None
-
         return LanguageDailyPlan(
             user_id=user_id,
             language=language,
             date=target_date.isoformat(),
             total_estimated_minutes=total_minutes,
             tasks=tasks,
-            study_budget_minutes=study_budget_minutes,
-            balance_applied={
-                "repair": 0.25,
-                "review": 0.10,
-                "new_learning": 0.40,
-                "practical_application": 0.30,
-                "debugging": 0.15,
-                "revision": 0.10,
-            },
+            study_budget_minutes=study_budget,
+            balance_applied=canonical_plan.balance_applied,
             next_action=next_action,
-            missed_days=0,
-            catch_up_note=catch_up_note,
+            missed_days=canonical_plan.missed_days,
+            catch_up_note=canonical_plan.catch_up_note,
         )
+
+    def _infer_task_language(
+        self,
+        ct: CanonicalDailyTask,
+        selected_language: str,
+        lang_skills: List[dict],
+        shared_skills: List[dict],
+    ) -> str:
+        """Infer the language context for a canonical plan task."""
+        if ct.skill_id:
+            skill_id = ct.skill_id
+            if skill_id in LANGUAGE_SKILL_GROUPS.get(selected_language, []):
+                return selected_language
+            if skill_id in SHARED_CODING_SKILLS:
+                return "shared"
+            # Check if it belongs to another language
+            for lang, skills in LANGUAGE_SKILL_GROUPS.items():
+                if skill_id in skills:
+                    return lang
+        # Default to selected language for general tasks
+        if ct.type in ("lesson", "practice", "repair"):
+            return selected_language
+        return "shared"
 
     def _default_budget(
         self,
@@ -445,22 +400,29 @@ def generate_language_roadmap(
 ) -> LanguageRoadmap:
     """Generate a personalized language learning roadmap.
 
-    Deterministic — driven by skill gaps and language curriculum order.
-    No AI involved.
+    Uses server-owned skill graphs and learner evidence rather than
+    trusting client-provided readiness information.
+
+    Args:
+        language: Programming language (c, cpp, python, java).
+        skill_graph: Server-owned skill graph with categories and scores.
+        timeline_days: Roadmap timeline in days.
+        daily_minutes: Daily study minutes.
+
+    Returns:
+        LanguageRoadmap with missions and milestones.
     """
     if language not in LANGUAGE_DOMAINS:
         raise ValueError(f"unknown_language: {language}")
 
     lang_skills = LANGUAGE_SKILL_GROUPS.get(language, [])
 
-    # Compute readiness per topic area
+    # Compute readiness per topic area from server-owned skill graph
     domain_scores: Dict[str, float] = {}
     categories = skill_graph.get("categories", {})
 
-    # Map language skills to topic areas
     topic_scores: Dict[str, float] = {}
     for skill_id in lang_skills:
-        # Extract topic from skill_id (e.g., c.pointers -> pointers)
         parts = skill_id.split(".")
         if len(parts) >= 2:
             topic = parts[1]
@@ -477,7 +439,7 @@ def generate_language_roadmap(
     assessed_scores = [s for s in topic_scores.values() if s > 0]
     overall = sum(assessed_scores) / len(assessed_scores) if assessed_scores else 0.0
 
-    # Find weakest topics
+    # Find weakest topics (server-determined, not client-provided)
     weak_topics = sorted(topic_scores.items(), key=lambda x: x[1])[:5]
     weak_topic_names = [t for t, _ in weak_topics if t < 70.0]
 

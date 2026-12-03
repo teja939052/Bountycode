@@ -1,7 +1,7 @@
 import SectionPage from "../components/SectionPage";
 import {
   Code2, Database, Calculator, Brain, BookOpen, Server,
-  Mic, Network, Bug,
+  Mic, Network, Bug, Globe, Activity, Flame,
 } from "lucide-react";
 
 // V3 §6 — Practice is unordered & always accessible. Same patterns the
@@ -21,6 +21,16 @@ export default function Practice() {
             { to: "/problems?topic=hashing", label: "Hash Lookup", desc: "O(1) membership & frequency", icon: Code2 },
             { to: "/problems?topic=binary-search", label: "Binary Search", desc: "Sorted-array divide & conquer", icon: Code2 },
             { to: "/question-bank", label: "All coding problems", desc: "100+ curated, TRUSTED only", icon: Code2 },
+          ],
+        },
+        {
+          label: "🐍 Programming Languages",
+          items: [
+            { to: "/ct-diagnostic?skill=computational_thinking.understanding_problems", label: "CT Diagnostic", desc: "Assess computational thinking foundations", icon: Activity },
+            { to: "/practice?lang=c", label: "C Practice", desc: "Pointers, memory, arrays, strings", icon: Code2 },
+            { to: "/practice?lang=cpp", label: "C++ Practice", desc: "Classes, templates, STL, smart pointers", icon: Code2 },
+            { to: "/practice?lang=python", label: "Python Practice", desc: "Mutability, decorators, generators", icon: Code2 },
+            { to: "/practice?lang=java", label: "Java Practice", desc: "OOP, collections, exceptions, generics", icon: Code2 },
           ],
         },
         {
@@ -67,6 +77,7 @@ export default function Practice() {
           label: "🐞 Debugging",
           items: [
             { to: "/compiler", label: "Compiler / Playground", desc: "Run & break code freely", icon: Bug },
+            { to: "/compiler?mode=debug", label: "Debugging exercises", desc: "Find and fix bugs in code snippets", icon: Bug },
           ],
         },
       ]}

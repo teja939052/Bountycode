@@ -2,15 +2,31 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import api from "../services/api";
-import { BarChart3, TrendingUp, Target, AlertCircle, CheckCircle, XCircle, ArrowRight } from "lucide-react";
+import { BarChart3, TrendingUp, Target, AlertCircle, CheckCircle, XCircle, ArrowRight, Flame, Trophy, Globe, Code2 } from "lucide-react";
 import AnimatedCard from "../components/motion/AnimatedCard";
 import AnimatedNumber from "../components/motion/AnimatedNumber";
 import StaggerContainer, { StaggerItem } from "../components/motion/StaggerContainer";
 import useReducedMotion from "../hooks/useReducedMotion";
 
+const LANGUAGE_LABELS: Record<string, string> = {
+  c: "C",
+  cpp: "C++",
+  python: "Python",
+  java: "Java",
+};
+
+const LANGUAGE_COLORS: Record<string, string> = {
+  c: "text-blue-600",
+  cpp: "text-purple-600",
+  python: "text-yellow-600",
+  java: "text-orange-600",
+};
+
 export default function MyProgress() {
   const [stats, setStats] = useState(null);
   const [recent, setRecent] = useState([]);
+  const [langProgress, setLangProgress] = useState<Record<string, { score: number; mastery_level: string; skills_count: number }>>({});
+  const [misconceptions, setMisconceptions] = useState<Record<string, any[]>>({});
   const [loading, setLoading] = useState(true);
   const reduced = useReducedMotion();
 
@@ -27,6 +43,32 @@ export default function MyProgress() {
       ]);
       setStats(statsData);
       setRecent(recentData.answers || []);
+
+      // Load language-specific progress
+      for (const lang of ["c", "cpp", "python", "java"]) {
+        try {
+          const skills = await api.adaptive.getSkillAssessment().catch(() => null);
+          const langSkills = skills?.skills?.filter((s: any) => s.skill_id?.startsWith(lang)) || [];
+          const avgScore = langSkills.length > 0
+            ? langSkills.reduce((sum: number, s: any) => sum + (s.score || 0), 0) / langSkills.length
+            : 0;
+          setLangProgress((prev) => ({ ...prev, [lang]: {
+            score: Math.round(avgScore),
+            mastery_level: langSkills.length > 0 ? `level_${Math.floor(avgScore / 20)}` : "level_0",
+            skills_count: langSkills.length,
+          } }));
+        } catch {}
+      }
+
+      // Load misconceptions
+      try {
+        const misc = await api.misconception.getMisconceptions().catch(() => null);
+        const misconceptionMap: Record<string, any[]> = {};
+        for (const lang of ["c", "cpp", "python", "java"]) {
+          misconceptionMap[lang] = (misc?.misconceptions || []).filter((m: any) => m.subject === lang);
+        }
+        setMisconceptions(misconceptionMap);
+      } catch {}
     } catch {} finally {
       setLoading(false);
     }
@@ -60,7 +102,7 @@ export default function MyProgress() {
             </div>
             <div>
               <h1 className="text-3xl font-bold">My Progress</h1>
-              <p className="text-brand-secondary">Track your question bank performance</p>
+              <p className="text-brand-secondary">Track your programming language mastery and learning journey</p>
             </div>
           </div>
         </motion.div>
@@ -68,20 +110,87 @@ export default function MyProgress() {
         {/* Overview Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           {[
-            { value: totalAttempted, label: "Questions Done", color: "text-primary-600" },
-            { value: strongAreas.length, label: "Strong Topics", color: "text-green-600" },
-            { value: weakAreas.length, label: "Weak Topics", color: "text-orange-600" },
-            { value: companyStats.length, label: "Companies", color: "text-blue-600" },
+            { value: totalAttempted, label: "Questions Done", color: "text-primary-600", icon: TrendingUp },
+            { value: strongAreas.length, label: "Strong Topics", color: "text-green-600", icon: CheckCircle },
+            { value: weakAreas.length, label: "Weak Topics", color: "text-orange-600", icon: AlertCircle },
+            { value: Object.keys(langProgress).length, label: "Languages", color: "text-blue-600", icon: Globe },
           ].map((s, i) => (
             <AnimatedCard key={s.label} delay={i * 0.05} className="card text-center">
-              <p className={`text-3xl font-bold ${s.color}`}>
-                <AnimatedNumber value={s.value} />
-              </p>
-              <p className="text-sm text-gray-500 mt-1">{s.label}</p>
+              <div className="flex items-center justify-center gap-2 mb-1">
+                <s.icon size={20} className={s.color} />
+                <AnimatedNumber value={s.value} className="text-2xl font-bold" />
+              </div>
+              <p className="text-sm text-gray-500">{s.label}</p>
             </AnimatedCard>
           ))}
         </div>
 
+        {/* Language Mastery */}
+        <AnimatedCard className="card mb-8">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-bold">Language Mastery</h3>
+            <Link to="/journey" className="text-sm text-primary-600 hover:text-primary-700 flex items-center gap-1">
+              View all tracks <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {["c", "cpp", "python", "java"].map((lang) => {
+              const prog = langProgress[lang] || { score: 0, mastery_level: "level_0", skills_count: 0 };
+              const color = LANGUAGE_COLORS[lang] || "text-gray-600";
+              return (
+                <AnimatedCard key={lang} className="p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className={`w-8 h-8 rounded-full bg-${color}/20 flex items-center justify-center`}>
+                        <Code2 size={16} className={color} />
+                      </div>
+                      <span className="font-semibold text-text-primary">{LANGUAGE_LABELS[lang]}</span>
+                    </div>
+                    <span className="text-xs font-mono {color}">{prog.mastery_level}</span>
+                  </div>
+                  <div className="h-2 bg-surface-card/50 rounded-full overflow-hidden mb-2">
+                    <div className={`h-full bg-gradient-to-r from-${color.split('-')[0]}-500 to-${color.split('-')[0]}-600 h-2 rounded-full`} style={{ width: `${Math.min(prog.score, 100)}%` }} />
+                  </div>
+                  <div className="flex justify-between text-[10px] text-text-muted">
+                    <span>{prog.score}% mastery</span>
+                    <span>{prog.skills_count} skills</span>
+                  </div>
+                </AnimatedCard>
+              );
+            })}
+          </div>
+        </AnimatedCard>
+
+        {/* Unresolved Misconceptions */}
+        <AnimatedCard className="card mb-8">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-bold flex items-center gap-2">
+              <AlertCircle size={20} className="text-orange-500" />
+              Unresolved Misconceptions
+            </h3>
+            <Link to="/mistake-notebook" className="text-sm text-primary-600 hover:text-primary-700 flex items-center gap-1">
+              View all <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="space-y-3">
+            {["c", "cpp", "python", "java"].flatMap((lang) => {
+              const langMisc = misconceptions[lang] || [];
+              return langMisc.slice(0, 2).map((m) => (
+                <div key={`${lang}-${m.misconception_id || m.name}`} className="flex items-center justify-between py-2 border-b border-surface-card/50 last:border-0">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-text-primary truncate">{m.name}</p>
+                    <p className="text-[10px] text-text-muted truncate">{m.description || "Review this concept to unlock repair activities"}</p>
+                  </div>
+                  <span className="text-[10px] font-mono {LANGUAGE_COLORS[lang]} uppercase">{lang.toUpperCase()}</span>
+                </div>
+              ));
+            }).length === 0 ? (
+              <p className="text-gray-500 text-sm text-center py-4">No unresolved misconceptions — great work!</p>
+            ) : null}
+          </div>
+        </AnimatedCard>
+
+        {/* Overview Stats (Strong/Weak Areas) */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Strong Areas */}
           <AnimatedCard className="card">
@@ -100,10 +209,7 @@ export default function MyProgress() {
                       <span className="font-medium text-green-600">{area.avg_score}/10</span>
                     </div>
                     <div className="w-full bg-surface-card/50 rounded-full h-2">
-                      <div
-                        className="bg-green-500 h-2 rounded-full"
-                        style={{ width: `${area.avg_score * 10}%` }}
-                      />
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: `${area.avg_score * 10}%` }} />
                     </div>
                     <p className="text-xs text-gray-500 mt-0.5">{area.count} questions · {area.accuracy}% accuracy</p>
                   </div>
@@ -129,10 +235,7 @@ export default function MyProgress() {
                       <span className="font-medium text-orange-600">{area.avg_score}/10</span>
                     </div>
                     <div className="w-full bg-surface-card/50 rounded-full h-2">
-                      <div
-                        className="bg-orange-500 h-2 rounded-full"
-                        style={{ width: `${area.avg_score * 10}%` }}
-                      />
+                      <div className="bg-orange-500 h-2 rounded-full" style={{ width: `${area.avg_score * 10}%` }} />
                     </div>
                     <p className="text-xs text-gray-500 mt-0.5">{area.count} questions · {area.accuracy}% accuracy</p>
                   </div>
