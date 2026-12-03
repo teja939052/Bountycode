@@ -131,3 +131,41 @@ export function contextualHint(lab,cursor,attempt,level=1) {
   if(level===1)return "Inspect line "+(frame.next+1)+": "+next+". Which existing values determine what happens next?";
   return "Current state: "+Object.entries(frame.vars).filter(([,v])=>!Array.isArray(v)).map(([k,v])=>k+"="+v).join(", ")+". Apply only the next instruction, then check your prediction.";
 }
+
+// Within-session formative evidence only: one unassisted first prediction per distinct input.
+export function modelFromObservations(kind,observations) {
+  const reference=buildLab(kind);
+  const models=[{id:"reference",label:"reference execution"},...reference.mutations];
+  const firstByInput=new Map();
+  for(const observation of observations){
+    if(observation.kind!==kind||observation.assisted||!Number.isSafeInteger(observation.answer))continue;
+    const p=inputs(kind,observation.params),key=JSON.stringify(p);
+    if(!firstByInput.has(key))firstByInput.set(key,{...observation,params:p});
+  }
+  const usable=[...firstByInput.values()];
+  const fits=models.map(m=>({...m,matches:usable.filter(o=>buildLab(kind,o.params,m.id).result===o.answer).length}));
+  // Keep multiple candidates, including the reference. No Bayesian mastery claims.
+  // A mismatch can also be a slip, so show support counts rather than asserting diagnosis.
+  const best=Math.max(...fits.map(m=>m.matches));
+  return {observations:usable.length,models:fits,leading:usable.length?fits.filter(m=>m.matches===best&&best>0):[],unexplained:usable.filter(o=>!models.some(m=>buildLab(kind,o.params,m.id).result===o.answer)).length};
+}
+
+export function selectContrast(lab,observations) {
+  const state=modelFromObservations(lab.kind,observations);
+  const seen=new Set(observations.filter(o=>o.kind===lab.kind).map(o=>JSON.stringify(inputs(lab.kind,o.params))));
+  seen.add(JSON.stringify(lab.params));
+  const cs=controls(lab.kind),candidateParams=[];
+  const expand=(i,p)=>{if(i===cs.length){if(!seen.has(JSON.stringify(p)))candidateParams.push(p);return}const c=cs[i];for(let n=c.min;n<=c.max;n++)expand(i+1,{...p,[c.key]:n})};
+  expand(0,{});
+  const candidates=state.leading.length?state.leading.map(m=>m.id):["reference",...lab.mutations.map(m=>m.id)];
+  const compare=[...new Set(["reference",...candidates])];
+  let best=null,score=-Infinity;
+  for(const p of candidateParams){
+    const outcomes=compare.map(id=>buildLab(lab.kind,p,id).result);
+    let pairwise=0;for(let i=0;i<outcomes.length;i++)for(let j=i+1;j<outcomes.length;j++)if(outcomes[i]!==outcomes[j])pairwise++;
+    const changed=cs.filter(c=>p[c.key]!==lab.params[c.key]).length;
+    const s=pairwise*100+(outcomes[0]!==lab.result?10:0)-changed;
+    if(s>score){score=s;best={params:p,distinguishes:pairwise>0}}
+  }
+  return best;
+}
