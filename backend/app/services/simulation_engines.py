@@ -63,18 +63,107 @@ class ProgrammingStateEngine(SimulationEngine):
             return ["reset"]
         return ["step_forward", "step_backward", "predict_variable", "reset"]
 
+    def _eval_expression(self, expr: Dict[str, Any], variables: Dict[str, Any]) -> Any:
+        """Evaluate an expression against current variable state."""
+        kind = expr.get("kind")
+        if kind == "literal":
+            return expr.get("value")
+        if kind == "variable":
+            return variables.get(expr.get("name"))
+        if kind == "binary":
+            left = self._eval_expression(expr.get("left", {}), variables)
+            right = self._eval_expression(expr.get("right", {}), variables)
+            op = expr.get("operator")
+            if op == "+":
+                return left + right
+            if op == "-":
+                return left - right
+            if op == "*":
+                return left * right
+            if op == "/":
+                return left / right if right != 0 else None
+            if op == "%":
+                return left % right if right != 0 else None
+            if op == "==":
+                return left == right
+            if op == "!=":
+                return left != right
+            if op == "<":
+                return left < right
+            if op == ">":
+                return left > right
+            if op == "<=":
+                return left <= right
+            if op == ">=":
+                return left >= right
+        if kind == "array_access":
+            arr = variables.get(expr.get("array"), [])
+            idx = self._eval_expression(expr.get("index", {}), variables)
+            if isinstance(idx, int) and 0 <= idx < len(arr):
+                return arr[idx]
+            return None
+        return None
+
+    def _execute_instruction(self, state: Dict[str, Any], instruction: Dict[str, Any]) -> Dict[str, Any]:
+        """Execute a single instruction and return the new state."""
+        new_state = dict(state)
+        new_state["variables"] = dict(state.get("variables", {}))
+        new_state["output"] = list(state.get("output", []))
+
+        op = instruction.get("op")
+
+        if op == "assign":
+            var_name = instruction.get("variable")
+            value = self._eval_expression(instruction.get("expression", {}), new_state["variables"])
+            new_state["variables"][var_name] = value
+
+        elif op == "print":
+            var_name = instruction.get("variable")
+            if var_name:
+                new_state["output"].append(str(new_state["variables"].get(var_name)))
+            else:
+                expr = instruction.get("expression", {})
+                value = self._eval_expression(expr, new_state["variables"])
+                new_state["output"].append(str(value))
+
+        elif op == "array_assign":
+            arr_name = instruction.get("array")
+            idx_expr = instruction.get("index", {})
+            val_expr = instruction.get("value", {})
+            arr = new_state["variables"].get(arr_name, [])
+            idx = self._eval_expression(idx_expr, new_state["variables"])
+            value = self._eval_expression(val_expr, new_state["variables"])
+            if isinstance(idx, int) and 0 <= idx < len(arr):
+                arr[idx] = value
+            new_state["variables"][arr_name] = arr
+
+        elif op == "error":
+            new_state["error"] = instruction.get("message", "Runtime error")
+
+        return new_state
+
     def transition(self, state: Dict[str, Any], action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         new_state = dict(state)
         new_state["variables"] = dict(state.get("variables", {}))
         new_state["output"] = list(state.get("output", []))
 
         if action == "step_forward":
-            new_state["current_line"] = state.get("current_line", 0) + 1
+            current_line = state.get("current_line", 0)
             program = state.get("program", [])
-            if new_state["current_line"] >= len(program):
+            if current_line < len(program):
+                instruction = program[current_line]
+                new_state = self._execute_instruction(new_state, instruction)
+                new_state["current_line"] = current_line + 1
+            if new_state.get("current_line", 0) >= len(program):
                 new_state["completed"] = True
         elif action == "step_backward":
             new_state["current_line"] = max(0, state.get("current_line", 0) - 1)
+            # Rewind: re-execute from start up to current_line - 1
+            new_state["variables"] = {}
+            new_state["output"] = []
+            program = state.get("program", [])
+            for i in range(new_state["current_line"]):
+                new_state = self._execute_instruction(new_state, program[i])
         elif action == "reset":
             new_state["current_line"] = 0
             new_state["variables"] = {}

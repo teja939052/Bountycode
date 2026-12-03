@@ -46,6 +46,12 @@ export function InteractiveLaboratoryPage({
     // Start a lesson runtime session for this interactive step
     api.lessonRuntime.startSession(lessonId).then((res) => {
       setSessionId(res.session_id);
+      // Load the simulation public view for step 0
+      const stepId = `${lessonId}_step_0`;
+      api.lessonRuntime
+        .getSimulationView(res.session_id, res.student_id, stepId)
+        .then((view) => setPublicView(view.view))
+        .catch(() => {});
     });
   }, [lessonId]);
 

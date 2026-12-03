@@ -48,11 +48,12 @@ export function CodingWorkshopPage({
       const result = await api.compiler.executeCode({
         language,
         code,
+        stdin: "",
       });
       const data: any = result;
       setOutput(data.output || "");
       setErrors(data.error ? [data.error] : []);
-      setTestResults([]);
+      // Run does not clear or set test results — those come from Submit
     } catch (err: any) {
       setErrors([err?.detail || "Execution failed"]);
     } finally {
@@ -62,9 +63,49 @@ export function CodingWorkshopPage({
 
   const handleSubmit = async () => {
     setAttempts((a) => a + 1);
-    const allPassed = testResults.length > 0 && testResults.every((t) => t.passed);
-    if (allPassed || attempts >= exerciseData.maxAttempts) {
-      onComplete(allPassed);
+    setSubmitting(true);
+    try {
+      // Run each test case through the compiler and compare output to expected
+      const newResults: Array<{ input: unknown[]; expected: unknown; actual: unknown; passed: boolean }> = [];
+      for (const tc of exerciseData.testCases) {
+        const stdinInput = Array.isArray(tc.input) ? tc.input.join("\n") : String(tc.input ?? "");
+        const runResult = await api.compiler.executeCode({
+          language,
+          code,
+          stdin: stdinInput,
+        });
+        const runData: any = runResult;
+        const actual = (runData.output || "").trim();
+        const expected = String(tc.expected ?? "").trim();
+        newResults.push({
+          input: tc.input,
+          expected: tc.expected,
+          actual,
+          passed: actual === expected,
+        });
+      }
+      setTestResults(newResults);
+
+      // Server-authoritative submission via lesson runtime
+      const allPassed = newResults.every((t) => t.passed);
+      try {
+        await api.lessonRuntime.submitInteraction(
+          "workshop-submit",
+          "", // student_id from auth
+          "submit_code",
+          { code, testResults: newResults, language, lessonId },
+        );
+      } catch {
+        // Lesson runtime submission is informational; compiler results are authoritative
+      }
+
+      if (allPassed || attempts >= exerciseData.maxAttempts) {
+        onComplete(allPassed);
+      }
+    } catch (err: any) {
+      setErrors([err?.detail || "Submission failed"]);
+    } finally {
+      setSubmitting(false);
     }
   };
 
