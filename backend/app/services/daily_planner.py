@@ -22,6 +22,7 @@ import logging
 
 from app.database import get_session, AsyncSession
 from app.repositories.identity import UserRepository, UserProfileRepository
+from app.repositories.learning import AcademyLearnerProfileRepository
 from app.services.skill_assessment import get_user_skills
 from app.services.adaptive_learning import get_due_reviews, get_open_repairs
 from app.services.candidate_catalog import (
@@ -175,6 +176,7 @@ class DailyPlanner:
             if not user:
                 raise ValueError(f"user_not_found: {user_id}")
             profile = await profile_repo.get_by_user_id(user.id)
+            academy = await AcademyLearnerProfileRepository(session).get_by_user(user.id)
 
         # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
         skills = await get_user_skills(user_id)
@@ -189,32 +191,34 @@ class DailyPlanner:
                 independent_count=int(s.get("distinct_questions", 0)),
             ))
 
-        # ── Targets: company/role → verified blueprint skill weights ───
+        # Academy preferences are the learner-owned planning configuration.
+        companies = list(academy.target_companies or []) if academy else (
+            [profile.target_company] if profile and profile.target_company else [])
+        role = academy.target_role if academy else (profile.target_role if profile else None)
+        deadline = (academy.assessment_date or academy.placement_date) if academy else None
+        selected_targets = [{"company": c, "role": role or "general",
+                             "deadline": deadline.isoformat() if deadline else None} for c in companies]
         targets: List[Target] = []
-        if profile and profile.target_company:
-            blueprint = get_blueprint(profile.target_company)
-            if blueprint:
-                skill_weights = self._blueprint_skill_weights(blueprint, skills)
-                deadline = None  # no deadline field in current profile model
-                if skill_weights and any(skill_weights.values()):
-                    targets.append(Target(
-                        company_id=profile.target_company,
-                        role_id=profile.target_role or "general",
-                        deadline=deadline,
-                        skill_weights=skill_weights,
-                    ))
+        for company in companies:
+            blueprint = get_blueprint(company)
+            if not blueprint:
+                continue
+            skill_weights = self._blueprint_skill_weights(blueprint, skills)
+            if skill_weights and any(skill_weights.values()):
+                targets.append(Target(company_id=company, role_id=role or "general",
+                                      deadline=deadline, skill_weights=skill_weights))
 
         # Skill mastery is not evidence of a completed or active mission.
         # Until durable daily mission rows are connected, return a proposal only.
         existing: List[ExistingMission] = []
-        budget = self._default_budget_from_skills(skills) if study_budget_minutes is None else study_budget_minutes
+        budget = (academy.daily_minutes if academy else self._default_budget_from_skills(skills)) if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
         due_reviews = await get_due_reviews(user_id, limit=10)
         open_repairs = await get_open_repairs(user_id)
 
         # ── Language ───────────────────────────────────────────────────
-        language = getattr(profile, "language", None) if profile else None
+        language = academy.preferred_language if academy else None
         if language not in {None, 'c', 'cpp', 'python', 'java'}:
             language = None
 
@@ -275,7 +279,7 @@ class DailyPlanner:
             accounted_minutes=schedule.accounted_minutes,
             unallocated_minutes=schedule.unallocated_minutes,
             over_budget_minutes=schedule.over_budget_minutes,
-            targets=[{"company": profile.target_company, "role": profile.target_role or "general", "deadline": None}] if profile and profile.target_company else [],
+            targets=selected_targets,
         )
 
     # ── Helpers ────────────────────────────────────────────────────────
