@@ -3,10 +3,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Bot, Braces, CheckCircle2, CircleHelp, FastForward, Lightbulb, Pause, Play, RotateCcw, ScanLine } from "lucide-react";
 import { Link } from "react-router-dom";
 import { captainByteApi } from "@/services/api/captainByte";
-import { buildLab, controls, contextualHint, diagnose, nextChallenge } from "./engine.js";
+import { buildLab, controls, contextualHint, diagnose, modelFromObservations, selectContrast } from "./engine.js";
 
 type Kind = "sum" | "count" | "search";
 type Params = Record<string, number>;
+type Observation = { kind: Kind; params: Params; answer: number; assisted: boolean };
 type ChatMessage = { role: "student" | "tutor"; text: string };
 const TOPICS: { id: Kind; label: string; description: string }[] = [
   { id: "sum", label: "Loops", description: "Boundaries & accumulators" },
@@ -32,6 +33,8 @@ export default function AdaptiveLearningLab() {
   const [attempt, setAttempt] = useState<ReturnType<typeof diagnose> | null>(null);
   const [hints, setHints] = useState<string[]>([]);
   const [attemptCount, setAttemptCount] = useState(0);
+  const [observations, setObservations] = useState<Observation[]>([]);
+  const [tutorSeen, setTutorSeen] = useState(false);
   const [caseCount, setCaseCount] = useState(1);
   const [compare, setCompare] = useState<string | null>(null);
   const [chat, setChat] = useState<ChatMessage[]>([]);
@@ -41,6 +44,7 @@ export default function AdaptiveLearningLab() {
   const [revealed, setRevealed] = useState(false);
   const reduced = useReducedMotion();
   const lab = useMemo(() => buildLab(kind, params), [kind, params]);
+  const learnerModel = useMemo(() => modelFromObservations(kind, observations), [kind, observations]);
   const frame = lab.frames[cursor] ?? lab.frames[0];
   const last = lab.frames.length - 1;
   const alternative = useMemo(() => compare ? buildLab(kind, params, compare) : null, [kind, params, compare]);
@@ -61,7 +65,7 @@ export default function AdaptiveLearningLab() {
   function resetCase(next: Params) {
     setParams(next); setCursor(0); setPlaying(false); setPrediction("");
     setAttempt(null); setHints([]); setCompare(null); setRevealed(false);
-    setAttemptCount(0); setChatError("");
+    setAttemptCount(0); setTutorSeen(false); setChatError("");
   }
   function changeTopic(next: Kind) {
     setKind(next); resetCase(initialParams(next)); setCaseCount(1); setChat([]);
@@ -69,10 +73,11 @@ export default function AdaptiveLearningLab() {
   function submitPrediction() {
     if (!numericPrediction) return;
     setAttempt(diagnose(lab, Number(prediction)));
+    setObservations(previous => [...previous, {kind, params: {...params}, answer: Number(prediction), assisted: revealed || hints.length > 0 || tutorSeen || attemptCount > 0}].slice(-120));
     setAttemptCount(n => n + 1);
   }
   function contrast() {
-    const next = attempt?.discriminator ?? nextChallenge(lab);
+    const next = selectContrast(lab, observations);
     if (next) { resetCase(next.params); setCaseCount(n => n + 1); }
   }
   function revealTrace() { setRevealed(true); setCursor(0); setPlaying(true); }
@@ -85,7 +90,7 @@ export default function AdaptiveLearningLab() {
     if (!message || asking) return;
     const history = chat.slice(-6);
     setChat(c => [...c, { role: "student", text: message }]);
-    setQuestion(""); setAsking(true); setChatError("");
+    setQuestion(""); setAsking(true); setTutorSeen(true); setChatError("");
     try {
       // The tutor sees only this formative exercise and visible runtime state.
       // Do not pass private assessment data or use this API as a grading service.
@@ -93,6 +98,7 @@ export default function AdaptiveLearningLab() {
         topic: lab.title, parameters: params, displayedLine: frame.line + 1,
         visibleState: frame.vars, visibleEvent: frame.detail,
         studentPrediction: attempt ? Number(prediction) : null,
+        reasoningEvidence: learnerModel,
         hypothesis: attempt?.message ?? null, hintsShown: hints,
         previousTurns: history,
       }).slice(0, 5500);
@@ -208,7 +214,7 @@ export default function AdaptiveLearningLab() {
             </div>}
             <div className="flex flex-wrap gap-2">
               <button className={btn} onClick={revealTrace}><Play size={15}/> Inspect reference</button>
-              <button className={primary} onClick={contrast} disabled={asking}>{attempt.discriminator?.distinguishes ? "Try a discriminating case" : "Try a new case"} <ArrowRight size={15}/></button>
+              <button className={primary} onClick={contrast} disabled={asking}>{"Test reasoning on an unseen case"} <ArrowRight size={15}/></button>
             </div>
           </div>}
         </section>
@@ -224,6 +230,13 @@ export default function AdaptiveLearningLab() {
         <button className={btn + " w-full"} disabled={hints.length>=3}
           onClick={() => setHints(h => [...h, contextualHint(lab,cursor,attempt,h.length+1)])}><Lightbulb size={16}/> {hints.length>=3?"Try the trace or ask a doubt":"Give a contextual hint"}</button>
         {hints.map((h,i) => <p className="rounded-lg border-l-2 border-sky-500 bg-sky-500/5 p-3 text-sm" key={i}>{h}</p>)}
+        <div className="space-y-2 rounded-xl border border-slate-400/25 p-3">
+          <h3 className="text-sm font-semibold">Reasoning evidence</h3>
+          <p className="text-xs opacity-65">{learnerModel.observations} distinct first predictions before assistance. Formative session only.</p>
+          {learnerModel.observations > 0 && learnerModel.models.map(m => <div key={m.id} className="flex items-center justify-between gap-2 text-xs"><span>{m.label}</span><span className="shrink-0 tabular-nums">{m.matches}/{learnerModel.observations}</span></div>)}
+          {learnerModel.unexplained > 0 && <p className="text-xs text-amber-600">{learnerModel.unexplained} predictions not explained by these models.</p>}
+          <p className="text-xs opacity-60">These are competing explanations, not diagnoses or mastery scores.</p>
+        </div>
         <div className="border-t border-slate-400/25 pt-3">
           <h3 className="flex items-center gap-2 text-sm font-semibold"><CircleHelp size={16}/> Ask a doubt</h3>
           <p className="mt-1 text-xs opacity-60">Uses the existing AI tutor service. Hints above are computed locally from the trace.</p>
