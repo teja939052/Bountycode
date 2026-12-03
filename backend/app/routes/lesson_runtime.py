@@ -17,6 +17,8 @@ from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
 from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
+from app.services.lesson_service import sanitize_lesson
+from app.content.curriculum.registry import get_lesson_dict
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -116,6 +118,9 @@ async def start_session(
 ):
     """Start a durable lesson session for the authenticated student."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
+    lesson = get_lesson_dict(req.lesson_id) or LESSON_CONTENT_CACHE.get(req.lesson_id)
+    if not _released(req.lesson_id, lesson):
+        raise HTTPException(status_code=404, detail="Released lesson not found")
     session = await LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
     return StartSessionResponse(
         session_id=session["session_id"],
@@ -187,6 +192,8 @@ async def interact(
     )
 
     if error:
+        if error == "submission_id_conflict":
+            raise HTTPException(status_code=409, detail="Submission identity reused with different payload")
         if error == "session_ownership_mismatch":
             raise HTTPException(status_code=403, detail="Session ownership mismatch")
         if error == "lesson_quarantined":
@@ -211,7 +218,7 @@ async def interact(
         next_state=result.next_state.value,
         misconception_id=result.misconception_id,
         hint=result.hint,
-        private_data=result.private_data,
+        private_data={},
     )
 
 
@@ -252,17 +259,23 @@ async def get_simulation_view(
     return ViewResponse(view=view)
 
 
+def _released(slug, lesson):
+    return bool(isinstance(lesson, dict) and is_servable(slug)
+                and str(lesson.get("trust_status", "")).upper() == "TRUSTED"
+                and str(lesson.get("serving_status", lesson.get("publication_status", ""))).upper() == "PUBLISHED"
+                and (lesson.get("content_version") or lesson.get("version")))
+
 @router.get("/content/{slug}")
-async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1)):
+async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1), user=Depends(get_current_user)):
     """Get lesson content by slug for frontend rendering."""
-    lesson = LESSON_CONTENT_CACHE.get(slug)
-    if lesson is None:
-        raise HTTPException(status_code=404, detail=f"Lesson not found: {slug}")
-    return lesson
+    lesson = LESSON_CONTENT_CACHE.get(slug) or get_lesson_dict(slug)
+    if not _released(slug, lesson):
+        raise HTTPException(status_code=404, detail="Released lesson not found")
+    return await sanitize_lesson(lesson)
 
 
 @router.get("/content")
-async def list_lesson_content():
+async def list_lesson_content(user=Depends(get_current_user)):
     """List all available lesson content slugs."""
     return {
         "lessons": [
@@ -273,6 +286,6 @@ async def list_lesson_content():
                 "canonical_skill": ldict.get("canonical_skill", ""),
                 "estimated_minutes": ldict.get("estimated_minutes", 15),
             }
-            for lid, ldict in LESSON_CONTENT_CACHE.items()
+            for lid, ldict in LESSON_CONTENT_CACHE.items() if _released(lid, ldict)
         ]
     }
