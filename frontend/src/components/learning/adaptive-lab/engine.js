@@ -138,11 +138,11 @@ export function modelFromObservations(kind,observations) {
   const models=[{id:"reference",label:"reference execution"},...reference.mutations];
   const firstByInput=new Map();
   for(const observation of observations){
-    if(observation.kind!==kind||observation.assisted||!Number.isSafeInteger(observation.answer))continue;
+    if(observation.kind!==kind||!Number.isSafeInteger(observation.answer))continue;
     const p=inputs(kind,observation.params),key=JSON.stringify(p);
     if(!firstByInput.has(key))firstByInput.set(key,{...observation,params:p});
   }
-  const usable=[...firstByInput.values()];
+  const usable=[...firstByInput.values()].filter(o=>!o.assisted);
   const fits=models.map(m=>({...m,matches:usable.filter(o=>buildLab(kind,o.params,m.id).result===o.answer).length}));
   // Keep multiple candidates, including the reference. No Bayesian mastery claims.
   // A mismatch can also be a slip, so show support counts rather than asserting diagnosis.
