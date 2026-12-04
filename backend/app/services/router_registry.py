@@ -60,7 +60,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
 
     # Analytics
     RouteEntry("app.routes.analytics", "router", "/api/v1/analytics", ["analytics"], True),
-    RouteEntry("app.routes.analytics_admin", "router", "/api/v1/analytics", ["analytics"], True),
+    RouteEntry("app.routes.analytics_admin", "router", "/api/v1/analytics/admin", ["analytics-admin"], True),
 
     # Aptitude
     RouteEntry("app.routes.aptitude", "router", "/api/v1/aptitude", ["aptitude"], True),
@@ -187,10 +187,10 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     # Lesson
     RouteEntry("app.routes.lesson", "router", "/api/v1/lesson", ["lesson"], True),
     RouteEntry("app.routes.lessons", "router", "/api/v1/lessons", ["lessons"], True),
-    RouteEntry("app.routes.learning_studio", "router", "/api/learning-studio", ["learning-studio"], True),
-    RouteEntry("app.routes.scenario_routes", "router", "/api/learning-studio/scenario", ["studio-scenario"], True),
-    RouteEntry("app.routes.studio_workshop", "router", "/api/learning-studio/workshop", ["studio-workshop"], True),
-    RouteEntry("app.routes.curriculum_routes", "router", "/api/learning-studio/curriculum", ["studio-curriculum"], True),
+    RouteEntry("app.routes.learning_studio", "router", "/api/v1/learning-studio", ["learning-studio"], True),
+    RouteEntry("app.routes.scenario_routes", "router", "/api/v1/learning-studio/scenario", ["studio-scenario"], True),
+    RouteEntry("app.routes.studio_workshop", "router", "/api/v1/learning-studio/workshop", ["studio-workshop"], True),
+    RouteEntry("app.routes.curriculum_routes", "router", "/api/v1/learning-studio/curriculum", ["studio-curriculum"], True),
 
     # Map
     RouteEntry("app.routes.map", "router", "/api/v1/map", ["map", "adventure"], True),
@@ -204,7 +204,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     RouteEntry("app.routes.language_planner", "router", "/api/v1/language-planner", ["language-planner"], True),
 
     # Mock interview
-    RouteEntry("app.routes.mock_interview", "router", "/api/v1/interview", ["mock-interview"], True),
+    RouteEntry("app.routes.mock_interview", "router", "/api/v1/mock-interview", ["mock-interview"], True),
 
     # OA
     RouteEntry("app.routes.oa", "router", "/api/v1/oa", ["oa"], True),
@@ -286,7 +286,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
 
     # Study
     RouteEntry("app.routes.study", "router", "/api/v1/study", ["study-engine"], True),
-    RouteEntry("app.routes.study_library", "router", "/api/v1/study", ["study"], True),
+    RouteEntry("app.routes.study_library", "router", "/api/v1/study-library", ["study-library"], True),
 
     # Study extended
     RouteEntry("app.routes.study_extended", "router", "/api/v1/study-extended", ["study-extended"], True),

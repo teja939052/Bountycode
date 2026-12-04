@@ -32,7 +32,7 @@ export type StudioFamily = {
 export const learningStudioApi = {
   /** Start a new Learning Studio session for the authenticated user. */
   start: (body: { family: string }) =>
-    request<StudioStartResponse>("/api/learning-studio/start", {
+    request<StudioStartResponse>("/api/v1/learning-studio/start", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -45,7 +45,7 @@ export const learningStudioApi = {
     value?: unknown;
     idempotency_key?: string;
   }) =>
-    request<StudioActionResponse>("/api/learning-studio/action", {
+    request<StudioActionResponse>("/api/v1/learning-studio/action", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -53,7 +53,7 @@ export const learningStudioApi = {
 
   /** List available studio families (public metadata only). */
   families: () =>
-    request<{ families: StudioFamily[] }>("/api/learning-studio/families", {
+    request<{ families: StudioFamily[] }>("/api/v1/learning-studio/families", {
       method: "GET",
     }),
 };

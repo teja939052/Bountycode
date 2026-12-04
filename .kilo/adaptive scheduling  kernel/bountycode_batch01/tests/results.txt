@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: bubble []
+ok 1 - bubble []
+  ---
+  duration_ms: 1.849293
+  type: 'test'
+  ...
+# Subtest: bubble [1]
+ok 2 - bubble [1]
+  ---
+  duration_ms: 0.243914
+  type: 'test'
+  ...
+# Subtest: bubble [5,3,8,1,4]
+ok 3 - bubble [5,3,8,1,4]
+  ---
+  duration_ms: 0.351766
+  type: 'test'
+  ...
+# Subtest: bubble [-2,0,-9]
+ok 4 - bubble [-2,0,-9]
+  ---
+  duration_ms: 0.108883
+  type: 'test'
+  ...
+# Subtest: bubble [2,2,1]
+ok 5 - bubble [2,2,1]
+  ---
+  duration_ms: 0.08028
+  type: 'test'
+  ...
+# Subtest: bubble [1,2,3]
+ok 6 - bubble [1,2,3]
+  ---
+  duration_ms: 0.116634
+  type: 'test'
+  ...
+# Subtest: bubble [3,2,1]
+ok 7 - bubble [3,2,1]
+  ---
+  duration_ms: 0.072198
+  type: 'test'
+  ...
+# Subtest: early exit
+ok 8 - early exit
+  ---
+  duration_ms: 0.091437
+  type: 'test'
+  ...
+# Subtest: wrong prediction does not advance
+ok 9 - wrong prediction does not advance
+  ---
+  duration_ms: 0.299858
+  type: 'test'
+  ...
+# Subtest: negative windows
+ok 10 - negative windows
+  ---
+  duration_ms: 0.37477
+  type: 'test'
+  ...
+# Subtest: invalid window
+ok 11 - invalid window
+  ---
+  duration_ms: 0.245347
+  type: 'test'
+  ...
+# Subtest: binary search
+ok 12 - binary search
+  ---
+  duration_ms: 0.201911
+  type: 'test'
+  ...
+# Subtest: binary missing
+ok 13 - binary missing
+  ---
+  duration_ms: 0.08702
+  type: 'test'
+  ...
+# Subtest: unsorted binary rejected
+ok 14 - unsorted binary rejected
+  ---
+  duration_ms: 0.080991
+  type: 'test'
+  ...
+# Subtest: percentage
+ok 15 - percentage
+  ---
+  duration_ms: 0.130165
+  type: 'test'
+  ...
+# Subtest: join multiplicity and null
+ok 16 - join multiplicity and null
+  ---
+  duration_ms: 0.16741
+  type: 'test'
+  ...
+# Subtest: round robin
+ok 17 - round robin
+  ---
+  duration_ms: 0.311355
+  type: 'test'
+  ...
+# Subtest: round robin idle
+ok 18 - round robin idle
+  ---
+  duration_ms: 0.103214
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.390876

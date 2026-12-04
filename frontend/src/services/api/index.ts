@@ -33,6 +33,9 @@ import {
 } from "./misc.ts";
 import { learningModulesApi } from "./learningModules.ts";
 import { learningStudioApi } from "./learningStudio.ts";
+import { studioWorkshopApi } from "./studioWorkshop.ts";
+import { scenarioApi } from "./scenario.ts";
+import { curriculumApi } from "./curriculum.ts";
 import { misconceptionApi } from "./misconception.ts";
 import { ctDiagnosticApi } from "./ctDiagnostic.ts";
 import { languagePlannerApi } from "./languagePlanner.ts";
@@ -91,6 +94,9 @@ const api = {
   concepts: conceptsApi,
   learningModules: learningModulesApi,
   learningStudio: learningStudioApi,
+  studioWorkshop: studioWorkshopApi,
+  scenario: scenarioApi,
+  curriculum: curriculumApi,
   misconception: misconceptionApi,
   ctDiagnostic: ctDiagnosticApi,
   languagePlanner: languagePlannerApi,
@@ -171,6 +177,9 @@ export {
   conceptsApi,
   learningModulesApi,
   learningStudioApi,
+  studioWorkshopApi,
+  scenarioApi,
+  curriculumApi,
   misconceptionApi,
   ctDiagnosticApi,
   studyApi,

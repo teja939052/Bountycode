@@ -16,7 +16,7 @@ from app.services.analytics_service import (
     get_user_stats_summary,
 )
 
-router = APIRouter(prefix="/api/v1/analytics", tags=["analytics"])
+router = APIRouter(prefix="/api/v1/analytics/admin", tags=["analytics-admin"])
 
 
 @router.post("/track")

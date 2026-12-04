@@ -12,7 +12,7 @@ from app.data.study_materials import (
     get_company_learning_path,
 )
 
-router = APIRouter(prefix="/api/v1/study", tags=["study"])
+router = APIRouter(prefix="/api/v1/study-library", tags=["study-library"])
 
 
 @router.get("/categories")

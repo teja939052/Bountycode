@@ -1,0 +1,19 @@
+// Pure teaching simulations. Never use browser state as assessment evidence.
+const integer = (v,min,max) => {if(!Number.isSafeInteger(v)||v<min||v>max) throw Error('Invalid integer');return v};
+export function arrayInput(a){if(!Array.isArray(a)||a.length>64)throw Error('Expected at most 64 integers');return a.map(v=>integer(v,-1000000,1000000))}
+export function bubble(values,early=false){const a=arrayInput(values);return {a,early:early===true,i:0,j:0,swaps:0,comparisons:0,passSwaps:0,done:a.length<2}}
+export function bubbleStep(s,action='execute'){
+ if(s.done)return s;const a=[...s.a], swap=a[s.j]>a[s.j+1];
+ if(!['execute','swap','keep'].includes(action))throw Error('Unknown action');
+ if(action!=='execute'&&(action==='swap')!==swap)return {...s,feedback:'Compare the neighboring values again.'};
+ if(swap)[a[s.j],a[s.j+1]]=[a[s.j+1],a[s.j]];
+ const p=s.passSwaps+Number(swap),end=s.j===a.length-s.i-2,i=s.i+Number(end);
+ return {...s,a,i,j:end?0:s.j+1,swaps:s.swaps+Number(swap),comparisons:s.comparisons+1,passSwaps:end?0:p,done:i>=a.length-1||(end&&s.early&&p===0),feedback:swap?'Adjacent inversion removed.':'Neighbors already ordered.'};
+}
+export function windowStart(values,k){const a=arrayInput(values);integer(k,1,a.length);const sum=a.slice(0,k).reduce((x,y)=>x+y,0);return {a,k,start:0,sum,best:sum}}
+export function windowStep(s){if(s.start+s.k>=s.a.length)return s;const outgoing=s.a[s.start],incoming=s.a[s.start+s.k],sum=s.sum-outgoing+incoming;return {...s,start:s.start+1,sum,best:Math.max(s.best,sum),outgoing,incoming}}
+export function binaryStart(values,target){const a=arrayInput(values);integer(target,-1000000,1000000);if(a.some((v,i)=>i&&v<a[i-1]))throw Error('Sorted input required');return {a,target,lo:0,hi:a.length-1,found:null,done:!a.length}}
+export function binaryStep(s){if(s.done)return s;const mid=s.lo+Math.floor((s.hi-s.lo)/2),v=s.a[mid];if(v===s.target)return {...s,mid,found:mid,done:true};const lo=v<s.target?mid+1:s.lo,hi=v>s.target?mid-1:s.hi;return {...s,mid,lo,hi,done:lo>hi}}
+export function percentage(base,changes){integer(base,0,1000000);if(!Array.isArray(changes)||changes.length>10)throw Error('Too many changes');let numerator=BigInt(base),denominator=1n;return changes.map(c=>{integer(c,-100,1000);numerator*=BigInt(100+c);denominator*=100n;return {numerator:String(numerator),denominator:String(denominator),approx:Number(numerator)/Number(denominator)}})}
+export function leftJoin(customers,orders){if(!Array.isArray(customers)||!Array.isArray(orders)||customers.length>100||orders.length>100)throw Error('Dataset too large');return customers.flatMap(c=>{const matches=orders.filter(o=>c.id!=null&&o.customerId!=null&&o.customerId===c.id);return matches.length?matches.map(o=>({customer:c.name,order:o.id})): [{customer:c.name,order:null}]})}
+export function roundRobin(processes,quantum){integer(quantum,1,1000);if(!Array.isArray(processes)||processes.length>32)throw Error('Invalid processes');const ids=new Set();const p=processes.map((v,i)=>{if(typeof v.id!=='string'||ids.has(v.id))throw Error('Unique process ID required');ids.add(v.id);return {...v,arrival:integer(v.arrival,0,10000),burst:integer(v.burst,1,1000),remaining:v.burst,index:i}}).sort((a,b)=>a.arrival-b.arrival||a.index-b.index);let t=0,i=0;const q=[],timeline=[],results=[];while(i<p.length||q.length){if(!q.length&&i<p.length&&p[i].arrival>t){timeline.push({id:null,start:t,end:p[i].arrival});t=p[i].arrival}while(i<p.length&&p[i].arrival<=t)q.push(p[i++]);const v=q.shift();const run=Math.min(quantum,v.remaining);timeline.push({id:v.id,start:t,end:t+run});t+=run;v.remaining-=run;while(i<p.length&&p[i].arrival<=t)q.push(p[i++]);if(v.remaining)q.push(v);else results.push({id:v.id,completion:t,turnaround:t-v.arrival,waiting:t-v.arrival-v.burst})}return {timeline,results}}

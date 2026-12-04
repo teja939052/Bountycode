@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 from app.middleware.auth import get_current_user
 
-router = APIRouter(prefix="/api/v1/interview", tags=["mock-interview"])
+router = APIRouter(prefix="/api/v1/mock-interview", tags=["mock-interview"])
 
 
 # Request/Response models

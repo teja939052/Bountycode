@@ -1,9 +1,0 @@
-"""Company research inventory. Only two source-backed records; never label generated questions as company questions."""
-CHECKED='2026-12-04'
-EMPLOYERS=['TCS','Accenture','Infosys','Wipro','Cognizant','Capgemini','HCLTech','Tech Mahindra','LTIMindtree / LTM (verify current name)','Mphasis','Coforge','Persistent Systems','Hexaware','Birlasoft','Zensar','Sonata Software','Virtusa','NTT DATA','CGI','Deloitte']
-VERIFIED={
- 'TCS':dict(status='official_cohort_notice',source='https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring',checked_on=CHECKED,scope='Notice for batches 2024, 2025 and 2026; not a universal future hiring pattern.',sections=[dict(title='Foundation',minutes=75,topics=['Quantitative aptitude','Verbal','Logical reasoning']),dict(title='Advanced',minutes=115,topics=['Quantitative aptitude','Logical reasoning','DSA'])],note='The official notice describes advanced coding as well as quantitative and reasoning abilities. The short BountyCode practice is original and not a reproduction of this exam.'),
- 'Accenture':dict(status='official_general_process',source='https://www.accenture.com/in-en/careers/explore-careers/area-of-interest/journey-to-accenture',checked_on=CHECKED,scope='General hiring process guidance, not a role-specific Indian campus test blueprint.',sections=[],note='Technical assessments may include practical coding tasks; assessments are one part of the hiring process. Confirm your own invitation for timing and allowed tools.')}
-
-def catalog():
-    return [dict(name=name,**(VERIFIED[name] if name in VERIFIED else dict(status='research_required',source=None,checked_on=None,scope='Research target only. Verify current employer name, role, eligibility, format and timing from an official notice.',sections=[],note='No exam format or question provenance has been established for this record.'))) for name in EMPLOYERS]

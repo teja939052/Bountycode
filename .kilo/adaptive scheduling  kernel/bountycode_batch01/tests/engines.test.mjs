@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as e from '../runtime/engines.mjs';
+for(const a of [[],[1],[5,3,8,1,4],[-2,0,-9],[2,2,1],[1,2,3],[3,2,1]])test('bubble '+JSON.stringify(a),()=>{let s=e.bubble(a);while(!s.done)s=e.bubbleStep(s);assert.deepEqual(s.a,[...a].sort((a,b)=>a-b));assert.equal(s.comparisons,Math.max(0,a.length*(a.length-1)/2))});
+test('early exit',()=>{let s=e.bubble([1,2,3],true);while(!s.done)s=e.bubbleStep(s);assert.equal(s.comparisons,2)});
+test('wrong prediction does not advance',()=>{let s=e.bubble([2,1]);assert.equal(e.bubbleStep(s,'keep').comparisons,0)});
+test('negative windows',()=>{let s=e.windowStart([-5,-2,-3],2);s=e.windowStep(s);assert.equal(s.best,-5)});
+test('invalid window',()=>assert.throws(()=>e.windowStart([1],0)));
+test('binary search',()=>{let s=e.binaryStart([1,3,5,8],8);while(!s.done)s=e.binaryStep(s);assert.equal(s.found,3)});
+test('binary missing',()=>{let s=e.binaryStart([1,3,5],2);while(!s.done)s=e.binaryStep(s);assert.equal(s.found,null)});
+test('unsorted binary rejected',()=>assert.throws(()=>e.binaryStart([2,1],1)));
+test('percentage',()=>assert.equal(e.percentage(100,[20,-20])[1].approx,96));
+test('join multiplicity and null',()=>assert.deepEqual(e.leftJoin([{id:1,name:'A'},{id:2,name:'B'}],[{id:10,customerId:1},{id:11,customerId:1}]),[{customer:'A',order:10},{customer:'A',order:11},{customer:'B',order:null}]));
+test('round robin',()=>{const r=e.roundRobin([{id:'P1',arrival:0,burst:5},{id:'P2',arrival:0,burst:3}],2);assert.deepEqual(r.results.map(x=>[x.id,x.completion,x.waiting]),[['P2',7,4],['P1',8,3]])});
+test('round robin idle',()=>assert.deepEqual(e.roundRobin([{id:'P',arrival:3,burst:1}],2).timeline[0],{id:null,start:0,end:3}));
