@@ -17,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
         else:self.reply(404,{'error':'Not found'})
     def do_POST(self):
         try:
-            if self.headers.get('Origin') not in (None,'http://127.0.0.1:8768'):return self.reply(403,{'error':'Origin rejected'})
+            if self.headers.get('Origin') not in (None,'http://127.0.0.1:8769'):return self.reply(403,{'error':'Origin rejected'})
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=8192:return self.reply(400,{'error':'Invalid request size'})
             b=json.loads(self.rfile.read(n));
@@ -31,4 +31,4 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200,result)
         except (ValueError,KeyError,TypeError) as e:self.reply(400,{'error':str(e)})
 if __name__=='__main__':
-    print('BountyCode Studio preview: http://127.0.0.1:8768',flush=True);ThreadingHTTPServer(('127.0.0.1',8768),Handler).serve_forever()
+    print('BountyCode Studio preview: http://127.0.0.1:8769',flush=True);ThreadingHTTPServer(('127.0.0.1',8769),Handler).serve_forever()

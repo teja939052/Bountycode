@@ -14,9 +14,10 @@ FAMILIES = {
  'percentage': ('Successive percentages', 'The base changes after each operation', 'aptitude.percentage'),
 }
 
-from . import advanced
+from . import advanced, domains
 FAMILIES.update(patterns.PATTERNS)
 FAMILIES.update(advanced.META)
+FAMILIES.update(domains.META)
 
 def require(condition, message):
     if not condition: raise ValueError(message)
@@ -27,6 +28,7 @@ def integer(x, lo, hi):
 
 def initial(family, seed=0):
     require(family in FAMILIES, 'Unknown family')
+    if family in domains.META: return domains.initial(family,seed)
     if family in advanced.META: return advanced.initial(family,seed)
     if family in patterns.PATTERNS: return patterns.initial(family,seed)
     r=random.Random(seed)
@@ -48,6 +50,7 @@ def amounts(s):
     return [base,after,final]
 
 def transition(state, action, value=None):
+    if state['family'] in domains.META: return domains.transition(state,action,value)
     if state['family'] in advanced.META: return advanced.transition(state,action,value)
     if state['family'] in patterns.PATTERNS: return patterns.transition(state,action,value)
     s=deepcopy(state); f=s['family']; s['tick']+=1
@@ -98,6 +101,7 @@ def transition(state, action, value=None):
     return s
 
 def public(state):
+    if state['family'] in domains.META: return domains.public(state)
     if state['family'] in advanced.META: return advanced.public(state)
     if state['family'] in patterns.PATTERNS: return patterns.public(state)
     s=deepcopy(state);s.pop('seed',None)
@@ -106,6 +110,7 @@ def public(state):
 
 def task(family, seed, level=0):
     """A separate unseen activity; never derive assessment from a revealed scene."""
+    if family in domains.META: return domains.task(family,seed,integer(level,0,2))
     if family in advanced.META: return advanced.task(family,seed,integer(level,0,2))
     if family in patterns.PATTERNS: return patterns.task(family,seed,integer(level,0,2))
     r=random.Random(seed); level=integer(level,0,2); a=r.sample(range(1,90),3+level); hypotheses={}; unit='integer'
@@ -134,10 +139,14 @@ def task(family, seed, level=0):
     else:raise ValueError('Unknown family')
     return {'id':f'{family}-{seed}-{level}','family':family,'level':level,'prompt':prompt,'answer':answer,'hint':hint,'explanation':explanation,'hypotheses':{k:v for k,v in hypotheses.items() if v!=answer},'unit':unit}
 
-def public_task(t):return {k:t[k] for k in ('family','level','prompt','unit')}
+def public_task(t):
+    out={k:t[k] for k in ('family','level','prompt','unit')}
+    if t['family'] in ('syllogism','db_keys','testing_boundary','git_ancestry'):out['choices']=[{'label':'No','value':0},{'label':'Yes','value':1}]
+    if t['family']=='verbal_agreement':out['choices']=[{'label':'is','value':0},{'label':'are','value':1}]
+    return out
 
 def feedback(t, response):
-    integer(response,-100000,100000);correct=response==t['answer'];matches=[k for k,v in t['hypotheses'].items() if v==response]
+    integer(response,-10000000,10000000);correct=response==t['answer'];matches=[k for k,v in t['hypotheses'].items() if v==response]
     return {'correct':correct,'hypotheses':matches,'message':t['explanation'] if correct else ('This answer is consistent with '+', '.join(x.replace('_',' ') for x in matches)+'. That is a hypothesis, not a diagnosis.' if matches else 'This response does not match the modeled errors. Try a simpler example.'),'next':'transfer' if correct else 'probe'}
 
 def probe(t, seed, candidates):

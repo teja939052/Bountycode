@@ -1,5 +1,6 @@
 """Reference teaching policy. Store this state inside existing durable lesson sessions in production."""
 from copy import deepcopy
+from . import domains
 from .guidance import decision,public_decision
 from .engine import initial,transition,public,task,public_task,feedback,probe,require
 
@@ -7,10 +8,31 @@ def start(family,seed):
     return {'scene':initial(family,seed),'history':[],'task':None,'seed':seed,'serial':0,'level':0,'phase':'explore','hint_count':0,'attempts':0,'candidates':[],'evidence':[],'message':'Manipulate the model. Then test your understanding.'}
 
 def new_task(s,level=None):
-    s['serial']+=1;s['task']=task(s['scene']['family'],s['seed']+s['serial']*137, s['level'] if level is None else level);s['hint_count']=0;s['attempts']=0
+    previous=s['task']['prompt'] if s['task'] else None
+    for _ in range(128):
+        s['serial']+=1;q=task(s['scene']['family'],s['seed']+s['serial']*137,s['level'] if level is None else level)
+        if q['family'] not in domains.META or q['prompt']!=previous:break
+    else:raise ValueError('No distinct variant available')
+    s['task']=q;s['hint_count']=0;s['attempts']=0
 
 def act(state,action,value=None):
     s=deepcopy(state)
+    if s['phase']=='repair_lab':
+        if action=='retest':
+            require(s['scene']['done'],'Review all corrective steps first')
+            s['scene']=s.pop('original_scene');new_task(s);s.update(phase='challenge',message='Now solve a fresh variant independently.');return s
+        require(action in ('step','reset'),'Finish the corrective experiment or request a fresh retest')
+        s['scene']=domains.transition(s['scene'],action);s['message']=s['scene']['message'];return s
+    if action=='mock_start':
+        require(s['phase'] in ('explore','review','mock_review'),'Finish the current activity first')
+        from .mock import create
+        s['serial']+=1;s['mock']=create(s['seed']+s['serial']*137);s.update(phase='mock',message='Mixed placement-style practice. Feedback is withheld until completion.');return s
+    if s['phase']=='mock':
+        from .mock import answer
+        require(action=='mock_answer','Submit the current mock question first')
+        s['mock']=answer(s['mock'],value)
+        if s['mock']['done']:s.update(phase='mock_review',message='Mock complete. Review your answers and revisit weak topics.')
+        return s
     if action=='explore':s.update(phase='explore',task=None,message='Experiment with the model.');return s
     if action=='challenge':
         require(s['phase'] in ('explore','review'),'Finish the current activity first');new_task(s);s.update(phase='challenge',message='Solve without using the visual model.');return s
@@ -33,7 +55,10 @@ def act(state,action,value=None):
             else:
                 s['level']=min(2,s['level']+1);s['phase']='review';s['message']=r['message']+' Independent success recorded in this preview; try a harder variant.';s['candidates']=[]
         elif s['phase']=='probe':
-            overlap=sorted(set(s['candidates']) & set(r['hypotheses']));s['candidates']=overlap;s['message']=('Repeated evidence supports '+', '.join(x.replace('_',' ') for x in overlap)+'. ' if overlap else 'The cause is still uncertain. ')+t['explanation']+' Try a simpler fresh example.';new_task(s,0);s['phase']='repair'
+            overlap=sorted(set(s['candidates']) & set(r['hypotheses']));s['candidates']=overlap;s['message']=('Repeated evidence supports '+', '.join(x.replace('_',' ') for x in overlap)+'. ' if overlap else 'The cause is still uncertain. ')+t['explanation']+' Try a simpler fresh example.'
+            if t['family'] in domains.META:
+                s['original_scene']=s['scene'];s['scene']=domains.build(t['family'],t['inputs'],s['seed']);s['phase']='repair_lab';s['message']+=' Review the worked model step by step.'
+            else:new_task(s,0);s['phase']='repair'
         elif s['phase']=='repair':
             s['message']=t['explanation']+' Try another example.';new_task(s,0)
         else:
@@ -42,4 +67,5 @@ def act(state,action,value=None):
     raise ValueError('Unsupported action for current phase')
 
 def view(s):
-    return {'decision':public_decision(s['scene']) if s['phase']=='explore' else None,'phase':s['phase'],'scene':public(s['scene']) if s['phase']=='explore' else None,'can_back':bool(s['history']),'task':public_task(s['task']) if s['task'] and s['phase']!='review' else None,'message':s['message'],'level':s['level'],'hints':s['hint_count'],'evidence_count':len(s['evidence']),'independent_successes':sum(e['correct'] and not e['assisted'] and e['phase']=='challenge' for e in s['evidence'])}
+    from .mock import public as mock_public
+    return {'mock':mock_public(s['mock']) if s['phase'] in ('mock','mock_review') else None,'decision':public_decision(s['scene']) if s['phase']=='explore' else None,'phase':s['phase'],'scene':public(s['scene']) if s['phase'] in ('explore','repair_lab') else None,'can_back':bool(s['history']),'task':public_task(s['task']) if s['task'] and s['phase'] not in ('review','repair_lab','mock','mock_review') else None,'message':s['message'],'level':s['level'],'hints':s['hint_count'],'evidence_count':len(s['evidence']),'independent_successes':sum(e['correct'] and not e['assisted'] and e['phase']=='challenge' for e in s['evidence'])}
