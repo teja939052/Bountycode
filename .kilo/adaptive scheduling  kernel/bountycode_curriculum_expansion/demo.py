@@ -11,7 +11,7 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(data,bytes):data=json.dumps(data).encode()
         self.send_response(code);self.send_header('Content-Type',kind);self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.end_headers();self.wfile.write(data)
     def do_GET(self):
-        files={'/':('index.html','text/html'),'/studio.js':('studio.js','text/javascript'),'/studio.css':('studio.css','text/css')}
+        files={'/':('index.html','text/html'),'/studio.js':('studio.js','text/javascript'),'/spatial.js':('spatial.js','text/javascript'),'/studio.css':('studio.css','text/css')}
         if self.path in files:
             p,t=files[self.path];self.reply(200,(ROOT/p).read_bytes(),t)
         else:self.reply(404,{'error':'Not found'})

@@ -46,6 +46,8 @@ SPECS={
  'git_ancestry':('Git ancestry','Distinguish fast-forward from divergent histories','git.branches',[('Shared commits',1,5),('Main-only commits',0,5),('Feature-only commits',1,5)]),
  'testing_boundary':('Boundary testing','Find an off-by-one range defect','se.testing',[('Minimum',0,10),('Range width',1,10),('Input offset',-1,11)]),
 }
+from . import expansion
+SPECS.update(expansion.SPECS)
 META={k:v[:3] for k,v in SPECS.items()}
 
 def validate(f,p):
@@ -55,7 +57,9 @@ def validate(f,p):
     return p[:]
 
 def model(f,p):
-    p=validate(f,p); frames=[]; h={}; unit='integer'
+    p=validate(f,p)
+    if f in expansion.SPECS:return expansion.model(f,p)
+    frames=[]; h={}; unit='integer'
     def emit(message,headers,rows):
         frames.append({'message':message,'headers':headers,'rows':deepcopy(rows)})
     def calc(message,rows):emit(message,['Quantity','Value'],rows)

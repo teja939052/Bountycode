@@ -7,6 +7,7 @@ from random import Random
 from math import comb, gcd
 import sqlite3
 from contextlib import closing
+from . import expansion
 
 # title, learning objective, domain, named input fields (label, min, max)
 SPECS={
@@ -44,8 +45,9 @@ SPECS={
  'java_dispatch':('Java virtual dispatch','Choose overridden instance method by runtime type','java.oop',[('Object: 0 Base, 1 Child',0,1),('Base return',1,20),('Child return',21,40)]),
  'verbal_agreement':('Subject–verb agreement','Find the subject head despite an intervening phrase','verbal.grammar',[('Subject number: 0 singular, 1 plural',0,1),('Nearby noun number: 0 singular, 1 plural',0,1),('Sentence context',0,3)]),
  'git_ancestry':('Git ancestry','Distinguish fast-forward from divergent histories','git.branches',[('Shared commits',1,5),('Main-only commits',0,5),('Feature-only commits',1,5)]),
- 'testing_boundary':('Boundary testing','Find an off-by-one range defect','se.testing',[('Minimum',0,10),('Range width',1,10),('Input offset',-1,11)]),
+  'testing_boundary':('Boundary testing','Find an off-by-one range defect','se.testing',[('Minimum',0,10),('Range width',1,10),('Input offset',-1,11)]),
 }
+SPECS.update(expansion.SPECS)
 META={k:v[:3] for k,v in SPECS.items()}
 
 def validate(f,p):
@@ -55,7 +57,9 @@ def validate(f,p):
     return p[:]
 
 def model(f,p):
-    p=validate(f,p); frames=[]; h={}; unit='integer'
+    p=validate(f,p)
+    if f in expansion.SPECS:return expansion.model(f,p)
+    frames=[]; h={}; unit='integer'
     def emit(message,headers,rows):
         frames.append({'message':message,'headers':headers,'rows':deepcopy(rows)})
     def calc(message,rows):emit(message,['Quantity','Value'],rows)
