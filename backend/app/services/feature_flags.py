@@ -99,6 +99,9 @@ FEATURE_FLAGS: dict[str, dict] = {
     "readiness_report_beta": {"enabled": True, "status": "beta", "description": "Enhanced readiness report with blockers and next actions", "rollout_percentage": 100},
     "closed_beta_lessons": {"enabled": True, "status": "beta", "description": "Closed beta access to promoted service-company lessons", "rollout_percentage": 100},
     "beta_access": {"enabled": True, "status": "beta", "description": "Closed beta user access", "rollout_percentage": 0},
+
+    # Learning Studio preview (closed beta)
+    "learning_studio": {"enabled": True, "status": "beta", "description": "Interactive DSA and aptitude laboratories", "rollout_percentage": 0},
 }
 
 
