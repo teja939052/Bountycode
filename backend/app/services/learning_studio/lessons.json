@@ -1,0 +1,1118 @@
+[
+  {
+    "id": "career.ct.spec.v1",
+    "domain": "ct",
+    "title": "Read the specification",
+    "principle": "Identify inputs, outputs and constraints before choosing an algorithm.",
+    "example": "A report needs the largest value, not its index.",
+    "repair": "An index identifies a position; a value is the stored data.",
+    "questions": [
+      {
+        "prompt": "For [3,8,2], what output satisfies the request?",
+        "choices": [
+          "8",
+          "1",
+          "3"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For [-9,-2,-5], return the largest value.",
+        "choices": [
+          "-2",
+          "0",
+          "1"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.ct.counterexample.v1",
+    "domain": "ct",
+    "title": "Disprove a rule",
+    "principle": "One valid counterexample disproves a universal claim.",
+    "example": "A proposed rule says every even integer is positive.",
+    "repair": "A counterexample must satisfy the premise and violate the conclusion.",
+    "questions": [
+      {
+        "prompt": "Which value disproves it?",
+        "choices": [
+          "-4",
+          "4",
+          "3"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Every prime is odd. Which counterexample works?",
+        "choices": [
+          "2",
+          "9",
+          "1"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.c.strings.v1",
+    "domain": "c",
+    "title": "String termination",
+    "principle": "C strings end at the first null character.",
+    "example": "char s[4]={'a','b',0,'c'};",
+    "repair": "strlen counts bytes before the first zero byte, not capacity.",
+    "questions": [
+      {
+        "prompt": "What is strlen(s)?",
+        "choices": [
+          "2",
+          "4",
+          "3"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "char t[5]={'x',0,'y','z',0}; strlen(t)?",
+        "choices": [
+          "1",
+          "4",
+          "5"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.c.unsigned.v1",
+    "domain": "c",
+    "title": "Unsigned arithmetic",
+    "principle": "Unsigned arithmetic wraps modulo one more than the maximum representable value.",
+    "example": "Assume unsigned int is 32 bits.",
+    "repair": "Unsigned wraparound is defined; signed overflow is different.",
+    "questions": [
+      {
+        "prompt": "What is UINT_MAX + 1u?",
+        "choices": [
+          "0",
+          "Undefined behavior",
+          "4294967296"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For 32-bit unsigned int, 0u - 1u equals?",
+        "choices": [
+          "4294967295",
+          "-1",
+          "0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.c.functions.v1",
+    "domain": "c",
+    "title": "Pass by value",
+    "principle": "C passes argument values; modifying a scalar parameter does not modify its caller.",
+    "example": "void f(int x){x=9;} int a=2; f(a);",
+    "repair": "The parameter is a separate object initialized with a copy.",
+    "questions": [
+      {
+        "prompt": "What is a afterward?",
+        "choices": [
+          "2",
+          "9",
+          "Undefined"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "void g(int *p){*p=9;} g(&a); what is a?",
+        "choices": [
+          "9",
+          "2",
+          "Address of a"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.cpp.iterators.v1",
+    "domain": "cpp",
+    "title": "Vector iterator invalidation",
+    "principle": "Vector reallocation invalidates iterators, pointers and references to elements.",
+    "example": "A vector is full and push_back triggers reallocation.",
+    "repair": "The elements may move to new storage.",
+    "questions": [
+      {
+        "prompt": "Can an old iterator safely be dereferenced?",
+        "choices": [
+          "No",
+          "Yes, always",
+          "Only if it points to index zero"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "After reallocation, how should you obtain a valid iterator?",
+        "choices": [
+          "Call begin again",
+          "Reuse the old iterator",
+          "Increment the old iterator"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.cpp.map.v1",
+    "domain": "cpp",
+    "title": "Map insertion",
+    "principle": "operator[] on std::map inserts a missing key with a value-initialized mapped value.",
+    "example": "std::map<int,int> m; int x=m[7];",
+    "repair": "Reading through operator[] can modify the container.",
+    "questions": [
+      {
+        "prompt": "What is m.size()?",
+        "choices": [
+          "1",
+          "0",
+          "7"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which lookup checks existence without insertion?",
+        "choices": [
+          "m.find(8)",
+          "m[8]",
+          "++m[8]"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.cpp.move.v1",
+    "domain": "cpp",
+    "title": "Moved-from objects",
+    "principle": "A moved-from standard string remains valid but its value is generally unspecified.",
+    "example": "std::string b=std::move(a);",
+    "repair": "Valid does not mean its previous content is preserved.",
+    "questions": [
+      {
+        "prompt": "Which is guaranteed for a?",
+        "choices": [
+          "It can be assigned a new value",
+          "It is empty",
+          "It equals b"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which operation is safe without assuming a's old contents?",
+        "choices": [
+          "a.clear()",
+          "a[0] unconditionally",
+          "Assume a.size()==0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.python.scope.v1",
+    "domain": "python",
+    "title": "Local bindings",
+    "principle": "Assignment inside a function normally creates a local binding unless declared global or nonlocal.",
+    "example": "x=3; def f(): x=7",
+    "repair": "Local assignment does not rebind the module variable.",
+    "questions": [
+      {
+        "prompt": "After calling f, what is global x?",
+        "choices": [
+          "3",
+          "7",
+          "None"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A function declares global x then assigns x=9. Global x?",
+        "choices": [
+          "9",
+          "3",
+          "None"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.python.comprehension.v1",
+    "domain": "python",
+    "title": "Filtering and mapping",
+    "principle": "A comprehension filters inputs before evaluating the result expression for accepted items.",
+    "example": "[x*x for x in range(5) if x%2==0]",
+    "repair": "The condition selects even x, then x*x transforms them.",
+    "questions": [
+      {
+        "prompt": "What is the result?",
+        "choices": [
+          "[0,4,16]",
+          "[0,1,4,9,16]",
+          "[0,2,4]"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "[x+1 for x in [1,2,3] if x>1] equals?",
+        "choices": [
+          "[3,4]",
+          "[2,3,4]",
+          "[2,3]"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.python.sets.v1",
+    "domain": "python",
+    "title": "Set membership",
+    "principle": "A set stores distinct hashable elements.",
+    "example": "s=set([2,2,5])",
+    "repair": "Repeated equal elements collapse into one member.",
+    "questions": [
+      {
+        "prompt": "What is len(s)?",
+        "choices": [
+          "2",
+          "3",
+          "5"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "len({1,2} & {2,3}) equals?",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.java.static.v1",
+    "domain": "java",
+    "title": "Class and instance state",
+    "principle": "A static field belongs to the class rather than each object.",
+    "example": "class C { static int n=0; C(){n++;} }",
+    "repair": "Both constructors update the same class field.",
+    "questions": [
+      {
+        "prompt": "After new C() twice, C.n?",
+        "choices": [
+          "2",
+          "1",
+          "0"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If n is instead an instance field initialized to zero, each object's n?",
+        "choices": [
+          "1",
+          "2",
+          "0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.java.generics.v1",
+    "domain": "java",
+    "title": "Generic type safety",
+    "principle": "List<Integer> does not accept arbitrary String elements.",
+    "example": "List<Integer> xs=new ArrayList<>();",
+    "repair": "Generic type checking prevents incompatible element types.",
+    "questions": [
+      {
+        "prompt": "Which call compiles?",
+        "choices": [
+          "xs.add(3)",
+          "xs.add(\"3\")",
+          "xs.add(3.5)"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which type permits both Integer and Double values?",
+        "choices": [
+          "List<Number>",
+          "List<Integer>",
+          "List<String>"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.java.finally.v1",
+    "domain": "java",
+    "title": "Finally execution",
+    "principle": "A finally block normally executes when control leaves try, including return.",
+    "example": "try { return 1; } finally { log(); }",
+    "repair": "Cleanup occurs even on normal return; abrupt VM termination is an exception.",
+    "questions": [
+      {
+        "prompt": "Does log normally run?",
+        "choices": [
+          "Yes",
+          "No",
+          "Only on exception"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which construct closes AutoCloseable resources automatically?",
+        "choices": [
+          "try-with-resources",
+          "switch",
+          "instanceof"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.dsa.complexity.v1",
+    "domain": "dsa",
+    "title": "Growth rates",
+    "principle": "Count operations as input size grows, not the numeric magnitude of values.",
+    "example": "Two independent loops each run n times.",
+    "repair": "Sequential costs add, nested independent costs multiply.",
+    "questions": [
+      {
+        "prompt": "What is the total asymptotic time?",
+        "choices": [
+          "O(n)",
+          "O(n²)",
+          "O(log n)"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A loop halves n each iteration. Time?",
+        "choices": [
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.dsa.greedyproof.v1",
+    "domain": "dsa",
+    "title": "Greedy counterexamples",
+    "principle": "A locally best choice needs a correctness argument.",
+    "example": "Coins 1,3,4; amount 6.",
+    "repair": "Greedy takes 4+1+1; 3+3 is better.",
+    "questions": [
+      {
+        "prompt": "Minimum number of coins?",
+        "choices": [
+          "2",
+          "3",
+          "6"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Coins 1,5,10; amount 12. Minimum count?",
+        "choices": [
+          "3",
+          "2",
+          "12"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.dsa.graphweights.v1",
+    "domain": "dsa",
+    "title": "Choose shortest path algorithm",
+    "principle": "BFS minimizes edge count in unweighted graphs, not arbitrary weighted distance.",
+    "example": "A-B cost 9; A-C cost 1; C-B cost 1.",
+    "repair": "Two edges may cost less than one expensive edge.",
+    "questions": [
+      {
+        "prompt": "Shortest weighted distance A to B?",
+        "choices": [
+          "2",
+          "9",
+          "1"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For nonnegative weighted edges, which algorithm is appropriate?",
+        "choices": [
+          "Dijkstra",
+          "Plain BFS ignoring weights",
+          "Binary search"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.dsa.dpstate.v1",
+    "domain": "dsa",
+    "title": "State sufficiency",
+    "principle": "A DP state must contain information needed for future decisions.",
+    "example": "0/1 knapsack decisions depend on remaining capacity and item index.",
+    "repair": "The same item index with different capacity can have different optima.",
+    "questions": [
+      {
+        "prompt": "Which state is sufficient?",
+        "choices": [
+          "Item index and remaining capacity",
+          "Only item index",
+          "Only last item's value"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For grid paths with only right/down moves, sufficient state?",
+        "choices": [
+          "Row and column",
+          "Only row",
+          "Only total cells"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.sql.count.v1",
+    "domain": "sql",
+    "title": "Counting NULLs",
+    "principle": "COUNT(column) ignores NULL; COUNT(*) counts rows.",
+    "example": "Rows x: 4, NULL, 4.",
+    "repair": "COUNT(x) counts non-null occurrences, not distinct values.",
+    "questions": [
+      {
+        "prompt": "COUNT(x)?",
+        "choices": [
+          "2",
+          "3",
+          "1"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "COUNT(DISTINCT x) for these rows?",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.sql.exists.v1",
+    "domain": "sql",
+    "title": "Existence queries",
+    "principle": "EXISTS tests whether a subquery returns at least one row.",
+    "example": "A customer has three matching orders.",
+    "repair": "EXISTS is a boolean filter, not a join that multiplies rows.",
+    "questions": [
+      {
+        "prompt": "How many times does a single customer row pass WHERE EXISTS?",
+        "choices": [
+          "1",
+          "3",
+          "0"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A customer has no matching orders. NOT EXISTS returns?",
+        "choices": [
+          "True",
+          "False",
+          "NULL"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.sql.window.v1",
+    "domain": "sql",
+    "title": "Window aggregation",
+    "principle": "Window functions retain rows while computing across a partition.",
+    "example": "Three sales rows in one department.",
+    "repair": "Unlike GROUP BY, window aggregation does not collapse rows.",
+    "questions": [
+      {
+        "prompt": "SUM(amount) OVER(PARTITION BY dept) returns how many rows?",
+        "choices": [
+          "3",
+          "1",
+          "0"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "GROUP BY dept with SUM for one department returns how many rows?",
+        "choices": [
+          "1",
+          "3",
+          "0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.dbms.normalization.v1",
+    "domain": "dbms",
+    "title": "Update anomalies",
+    "principle": "Storing one fact in multiple rows risks inconsistent updates.",
+    "example": "Employee rows repeat the department phone number.",
+    "repair": "Separate facts by their determining key.",
+    "questions": [
+      {
+        "prompt": "What change reduces this redundancy?",
+        "choices": [
+          "Store phone in Department keyed by dept ID",
+          "Copy phone into more columns",
+          "Remove all keys"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which dependency motivates separating dept phone?",
+        "choices": [
+          "dept_id determines phone",
+          "phone determines every employee ID",
+          "employee name determines every phone"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.os.deadlock.v1",
+    "domain": "os",
+    "title": "Deadlock reasoning",
+    "principle": "Circular wait can prevent progress when threads hold resources and wait for each other.",
+    "example": "T1 holds A waits B; T2 holds B waits A.",
+    "repair": "Neither thread can acquire the resource held by the other.",
+    "questions": [
+      {
+        "prompt": "What can happen?",
+        "choices": [
+          "Deadlock",
+          "Guaranteed progress",
+          "Automatic memory paging"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A common prevention strategy?",
+        "choices": [
+          "Acquire locks in consistent global order",
+          "Acquire locks randomly",
+          "Never release locks"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.os.paging.v1",
+    "domain": "os",
+    "title": "Address translation",
+    "principle": "A virtual address consists of page number and offset for fixed-size pages.",
+    "example": "Page size 1024 bytes; address 2050.",
+    "repair": "Offset is address modulo page size.",
+    "questions": [
+      {
+        "prompt": "What is the offset?",
+        "choices": [
+          "2",
+          "2,050",
+          "1,024"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "With same page size, address 3075 has page number?",
+        "choices": [
+          "3",
+          "2",
+          "75"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.cn.dns.v1",
+    "domain": "cn",
+    "title": "Name resolution",
+    "principle": "DNS maps names to records, including IP addresses; it does not transport the web response.",
+    "example": "A browser needs an uncached hostname address.",
+    "repair": "DNS resolution precedes connection establishment when no cached address exists.",
+    "questions": [
+      {
+        "prompt": "Which service resolves it?",
+        "choices": [
+          "DNS",
+          "HTML",
+          "SQL"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which protocol carries an ordinary web request after connection setup?",
+        "choices": [
+          "HTTP",
+          "DNS",
+          "ARP only"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.cn.tcp.v1",
+    "domain": "cn",
+    "title": "Reliable transport",
+    "principle": "TCP provides an ordered byte stream, not application message boundaries.",
+    "example": "Two writes may be read together by a receiver.",
+    "repair": "Applications need framing, such as a length prefix.",
+    "questions": [
+      {
+        "prompt": "Must one read match one write?",
+        "choices": [
+          "No",
+          "Yes",
+          "Only for strings"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which transport provides datagrams without TCP-style reliability?",
+        "choices": [
+          "UDP",
+          "TCP",
+          "TLS"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.aptitude.discount.v1",
+    "domain": "aptitude",
+    "title": "Reverse percentages",
+    "principle": "Recover the original base by dividing by the remaining fraction.",
+    "example": "A 20% discount leaves price 800.",
+    "repair": "800 represents 80% of the original.",
+    "questions": [
+      {
+        "prompt": "Original price?",
+        "choices": [
+          "1000",
+          "960",
+          "640"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "After a 25% reduction, price is 600. Original?",
+        "choices": [
+          "800",
+          "750",
+          "450"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.aptitude.trains.v1",
+    "domain": "aptitude",
+    "title": "Relative speed",
+    "principle": "Crossing a stationary pole covers train length; crossing a platform covers both lengths.",
+    "example": "Train 120 m at 10 m/s.",
+    "repair": "Time equals distance divided by speed.",
+    "questions": [
+      {
+        "prompt": "Time to cross a pole in seconds?",
+        "choices": [
+          "12",
+          "120",
+          "10"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Same train crosses 80 m platform. Seconds?",
+        "choices": [
+          "20",
+          "8",
+          "12"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.reasoning.constraints.v1",
+    "domain": "reasoning",
+    "title": "Constraint elimination",
+    "principle": "A valid arrangement must satisfy every constraint.",
+    "example": "A before B; C after B.",
+    "repair": "Both precedence constraints must hold simultaneously.",
+    "questions": [
+      {
+        "prompt": "Which order is valid?",
+        "choices": [
+          "A B C",
+          "B A C",
+          "A C B"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "D before E; F before D. Valid order?",
+        "choices": [
+          "F D E",
+          "D F E",
+          "E D F"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.verbal.inference.v1",
+    "domain": "verbal",
+    "title": "Evidence-based reading",
+    "principle": "An inference must be supported by the passage, not outside assumptions.",
+    "example": "All applicants submitted a form. Some applicants were interviewed.",
+    "repair": "Separate stated facts from unsupported outcomes.",
+    "questions": [
+      {
+        "prompt": "Which statement follows?",
+        "choices": [
+          "Every interviewed applicant submitted a form",
+          "All applicants were hired",
+          "No applicants were rejected"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "All shortlisted applicants took a test. Which follows?",
+        "choices": [
+          "Anyone who was shortlisted took a test",
+          "Everyone who took a test was shortlisted",
+          "All test takers were hired"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.se.api.v1",
+    "domain": "se",
+    "title": "HTTP status semantics",
+    "principle": "A successful creation commonly returns 201; invalid input is a client error.",
+    "example": "POST /tasks creates a task.",
+    "repair": "Status codes communicate outcome, not just response content.",
+    "questions": [
+      {
+        "prompt": "Which status specifically indicates creation?",
+        "choices": [
+          "201",
+          "404",
+          "500"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A request references a nonexistent task. Appropriate status?",
+        "choices": [
+          "404",
+          "201",
+          "200 always"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.se.security.v1",
+    "domain": "se",
+    "title": "Authorization checks",
+    "principle": "Authentication identifies a user; authorization determines permitted actions.",
+    "example": "User A requests user B's private record.",
+    "repair": "Identity alone does not grant access to another user's data.",
+    "questions": [
+      {
+        "prompt": "What must the server check?",
+        "choices": [
+          "Whether A is allowed to access B's record",
+          "Only whether A is logged in",
+          "Only whether record exists"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Where must the decisive access check occur?",
+        "choices": [
+          "Server",
+          "CSS",
+          "Client button visibility"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.se.testing.v1",
+    "domain": "se",
+    "title": "Regression tests",
+    "principle": "A regression test reproduces a bug and verifies it stays fixed.",
+    "example": "An empty list caused division by zero.",
+    "repair": "Test the precise failure and expected behavior.",
+    "questions": [
+      {
+        "prompt": "Which test directly protects the fix?",
+        "choices": [
+          "Empty list returns defined error or result",
+          "Only a list of 100 values",
+          "Only a UI screenshot"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A duplicate payment retry charged twice. Key regression?",
+        "choices": [
+          "Same idempotency key causes one charge",
+          "Two unrelated payments both work",
+          "Payment page has a logo"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.git.review.v1",
+    "domain": "git",
+    "title": "Review before commit",
+    "principle": "Inspect staged changes to avoid committing unintended files.",
+    "example": "A config file may contain secrets.",
+    "repair": "Review the actual staged content, not just filenames.",
+    "questions": [
+      {
+        "prompt": "Which command shows staged diff?",
+        "choices": [
+          "git diff --cached",
+          "git status --short alone",
+          "git push"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A secret was committed and pushed. First security action?",
+        "choices": [
+          "Revoke or rotate the secret",
+          "Only delete the local file",
+          "Rename the branch"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.career.resume.v1",
+    "domain": "career",
+    "title": "Evidence-based resume",
+    "principle": "A strong claim describes an action, artifact and measurable result when available.",
+    "example": "You built a tested inventory API.",
+    "repair": "Specific evidence supports discussion and avoids exaggeration.",
+    "questions": [
+      {
+        "prompt": "Which bullet is most specific?",
+        "choices": [
+          "Built inventory REST API with 12 automated tests",
+          "Expert in everything",
+          "Worked on technology"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If no measured performance gain exists, what should you do?",
+        "choices": [
+          "Describe verified functionality without inventing metrics",
+          "Claim 90% faster",
+          "Copy a friend's result"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "career.career.interview.v1",
+    "domain": "career",
+    "title": "Clarify before solving",
+    "principle": "Clarify assumptions and edge cases before implementation.",
+    "example": "Interviewer asks for a duplicate detector.",
+    "repair": "Constraints determine feasible algorithms and boundary behavior.",
+    "questions": [
+      {
+        "prompt": "Which question is useful first?",
+        "choices": [
+          "What input size and value constraints apply?",
+          "Can I ignore empty input?",
+          "Can I assume every element is unique?"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "After explaining an algorithm, what strengthens the answer?",
+        "choices": [
+          "Walk through a counterexample or boundary test",
+          "Repeat the title",
+          "Claim it always works without reasoning"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  }
+]
