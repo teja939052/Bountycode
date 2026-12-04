@@ -1,4 +1,0 @@
-const fs=require('fs'),path=require('path'),ts=require('typescript');
-const dir=path.join(__dirname,'../frontend/src/components/learning/experience');let errors=0,count=0;
-for(const f of fs.readdirSync(dir).filter(f=>/\.tsx?$/.test(f))){const result=ts.transpileModule(fs.readFileSync(path.join(dir,f),'utf8'),{fileName:f,reportDiagnostics:true,compilerOptions:{jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,strict:true}});const ds=(result.diagnostics||[]).filter(d=>d.category===ts.DiagnosticCategory.Error);errors+=ds.length;count++;console.log(`${f}: ${ds.length} syntax/transpile errors`);for(const d of ds)console.log(ts.flattenDiagnosticMessageText(d.messageText,'\n'));}
-console.log(`${count} TSX files checked; ${errors} errors. NOT full typechecking or browser testing.`);process.exitCode=errors?1:0;

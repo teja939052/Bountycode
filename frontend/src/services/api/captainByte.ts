@@ -22,6 +22,7 @@ export const captainByteApi = {
     lesson_id?: string;
     question_id?: string;
     metadata?: Record<string, unknown>;
+    simulation_state?: Record<string, unknown>;
     student_message?: string;
   }) {
     return request("/api/v1/captain-byte/respond", {

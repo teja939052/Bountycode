@@ -154,6 +154,10 @@ class CaptainByte:
         if is_lang and student_message:
             return await self._lang_contextual_explanation(context, student_message, restricted)
 
+        # ── Percentage / simulation context ──────────────────────────────
+        if context.simulation_state and student_message:
+            return await self._percentage_contextual_explanation(context, student_message, restricted)
+
         # Build deterministic response based on context signals
         if context.error_message and context.activity_type in ("practice", "learn", "repair"):
             return await self._debugging_guidance(context, restricted)
@@ -365,6 +369,155 @@ class CaptainByte:
         return response
 
     # ── Check-in ────────────────────────────────────────────────────────
+
+    async def _percentage_contextual_explanation(
+        self,
+        context: ActivityContext,
+        student_message: str,
+        restricted: bool,
+    ) -> CaptainByteResponse:
+        """Contextual explanation for percentage transformation activities.
+
+        Uses deterministic bounded tutoring for known question patterns
+        (why, base, formula, hint, stuck) and falls back to the AI provider
+        for genuinely open-ended questions. Never exposes private answer keys
+        or performs model-generated grading.
+        """
+        from app.services.percentage_engine import scenario, trace, diagnose, hint, predictions
+        from app.services.ai_core import chat_completion, parse_json
+
+        sim = context.simulation_state or {}
+        scenario_data = sim.get("scenario") or {"base": "1000", "rates": ["20", "-20"]}
+        try:
+            s = scenario(scenario_data.get("base", 1000), scenario_data.get("rates", ["20", "-20"])[0], scenario_data.get("rates", ["20", "-20"])[1])
+        except Exception:
+            s = scenario(1000, 20, 20)
+
+        q = student_message.lower().strip()
+        t = trace(s)
+
+        # ── Deterministic bounded tutoring for known patterns ──
+        if any(w in q for w in ("why", "base")):
+            if restricted:
+                message = "The first operation changes the original amount into a new amount. The second operation uses that new amount as its base."
+            else:
+                message = f"The first operation changes ₹{t[0]} into ₹{t[1]}. The second operation uses ₹{t[1]} — not ₹{t[0]} — as its base."
+            return CaptainByteResponse(
+                message=message,
+                mood="encouraging",
+                hint_level=1,
+                assistance_restricted=restricted,
+                diagnosis_codes=[],
+                suggested_next_step="Trace the amount after each operation.",
+                context_refs=[f"amount-{i}" for i in range(len(t))],
+                parameter_version=self._version,
+            )
+        if any(w in q for w in ("formula", "shortcut", "multiplier")):
+            message = "Multiply the current amount by (1 + signed rate / 100) for each change. Negative rates represent decreases."
+            return CaptainByteResponse(
+                message=message,
+                mood="encouraging",
+                hint_level=2,
+                assistance_restricted=restricted,
+                diagnosis_codes=[],
+                suggested_next_step="Apply the multiplier to the current amount.",
+                context_refs=["multiplier"],
+                parameter_version=self._version,
+            )
+        if any(w in q for w in ("hint", "stuck", "help")):
+            level = min(3, (context.hints_used or 0) + 1)
+            message = hint(s, level, context.simulation_state.get("answer") if context.simulation_state else None)
+            return CaptainByteResponse(
+                message=message,
+                mood="encouraging",
+                hint_level=level,
+                assistance_restricted=restricted,
+                diagnosis_codes=[],
+                suggested_next_step="Apply the hint and recompute.",
+                context_refs=[f"amount-{i}" for i in range(len(t))],
+                parameter_version=self._version,
+            )
+
+        # ── Open-ended question → AI provider with structured response ──
+        if restricted:
+            message = ("Captain Byte: I can see you're working on a percentage problem. "
+                       "Because this is an independent assessment, I can't give you the answer. "
+                       "Try tracing each operation step by step.")
+            return CaptainByteResponse(
+                message=message,
+                mood="encouraging",
+                assistance_restricted=restricted,
+                suggested_next_step="Work through each change one at a time.",
+                context_refs=[],
+                parameter_version=self._version,
+            )
+
+        # Build a safe, public-only prompt for the AI provider
+        public_trace = {
+            "amounts": [str(v) for v in t],
+            "rates": scenario_data.get("rates", []),
+            "step": sim.get("step", 0),
+        }
+        system_prompt = (
+            "You are Captain Byte, a contextual teaching assistant for a percentage "
+            "transformation learning activity. You receive ONLY public trace data "
+            "(amounts after each operation, rates, current step). You do NOT have "
+            "access to private answer keys, hidden test cases, or the student's "
+            "submitted answer unless explicitly provided. Respond with a JSON object "
+            "with keys: explanation (string), referenced_node_ids (array of strings "
+            "like 'amount-0'), visual_focus (optional string). Keep explanations "
+            "concise and educational. Never reveal the correct answer unless the "
+            "student has already submitted it and been told it is correct."
+        )
+        user_prompt = (
+            f"Student asks: {student_message}\n"
+            f"Public trace: {json.dumps(public_trace)}\n"
+            f"Answer submitted: {sim.get('answer', 'none yet')}"
+        )
+
+        try:
+            raw = await chat_completion(
+                task="captain_byte_percentage",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                temperature=0.3,
+                max_tokens=300,
+                user_id=context.skill_id or "anonymous",
+            )
+            data = parse_json(raw) or {}
+            explanation = data.get("explanation", "I'm not sure how to help with that yet.")
+            node_ids = data.get("referenced_node_ids", [])
+            visual_focus = data.get("visual_focus")
+            # Validate node IDs against known nodes
+            known_nodes = {n["id"] for n in sim.get("scene", {}).get("nodes", [])}
+            safe_node_ids = [nid for nid in node_ids if nid in known_nodes]
+            return CaptainByteResponse(
+                message=explanation,
+                mood="encouraging",
+                hint_level=min(3, (context.hints_used or 0) + 1),
+                assistance_restricted=restricted,
+                diagnosis_codes=[],
+                suggested_next_step="Apply the explanation and retry.",
+                context_refs=safe_node_ids,
+                parameter_version=self._version,
+            )
+        except Exception:
+            # Transparent fallback when provider fails
+            message = ("Captain Byte: I'm having trouble reaching my reasoning "
+                       "backend right now. Try tracing each operation: "
+                       f"₹{t[0]} → after first change → ₹{t[1]} → after second change → final.")
+            return CaptainByteResponse(
+                message=message,
+                mood="encouraging",
+                hint_level=1,
+                assistance_restricted=restricted,
+                diagnosis_codes=[],
+                suggested_next_step="Trace each operation step by step.",
+                context_refs=[f"amount-{i}" for i in range(len(t))],
+                parameter_version=self._version,
+            )
 
     async def _check_in(
         self,

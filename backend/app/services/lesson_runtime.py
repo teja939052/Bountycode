@@ -1356,40 +1356,155 @@ class JoinLaboratoryEngine(SimulationEngine):
 
 class PercentageLaboratoryEngine(SimulationEngine):
     engine_id = "percentage_v1"
-    label = "Percentage Change"
+    label = "Percentage Change Discovery"
     subject = "aptitude"
 
     def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
-        from app.services.domain_laboratories import laboratory_view as lab_view
-        return lab_view(kind="percentage", parameters=parameters or {}, cursor=None)
+        from app.services.percentage_engine import scenario, variant, trace, scene
+        params = parameters or {}
+        seed_val = seed if seed else 42
+        if params.get("base") is not None and params.get("up") is not None and params.get("down") is not None:
+            s = scenario(params["base"], params["up"], params["down"])
+        else:
+            s = variant(seed_val)
+        state = trace(s)
+        return {
+            "scenario": s,
+            "trace": [str(v) for v in state],
+            "step": 0,
+            "answer": None,
+            "diagnosis": None,
+            "hint_level": 0,
+            "variant_seed": seed_val,
+            "scene": scene(s, 0),
+        }
 
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
-        return ["submit_answer", "adjust_slider"]
+        step = int(state.get("step", 0))
+        diagnosis = state.get("diagnosis")
+        actions = ["submit_answer", "predict", "next_step", "back_step", "reset", "hint", "variant"]
+        if step >= 2:
+            actions.append("probe")
+        if diagnosis:
+            actions.append("retest")
+        return actions
 
     def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
-        from app.services.domain_laboratories import laboratory_action as lab_action
-        return lab_action(kind="percentage", parameters={}, cursor=state, action=action)
+        from app.services.percentage_engine import scenario, trace as pe_trace, scene, diagnose, probe, evaluate_probe, hint, variant
+        import copy
+        new_state = copy.deepcopy(state)
+        step = int(new_state.get("step", 0))
+        s = new_state.get("scenario") or scenario(1000, 20, 20)
+
+        if action == "next_step":
+            new_state["step"] = min(2, step + 1)
+            new_state["scene"] = scene(s, new_state["step"])
+        elif action == "back_step":
+            new_state["step"] = max(0, step - 1)
+            new_state["scene"] = scene(s, new_state["step"])
+        elif action == "reset":
+            new_state["step"] = 0
+            new_state["answer"] = None
+            new_state["diagnosis"] = None
+            new_state["hint_level"] = 0
+            new_state["scene"] = scene(s, 0)
+        elif action == "variant":
+            seed_val = int(new_state.get("variant_seed", 42)) + 1
+            vs = variant(seed_val)
+            new_state["scenario"] = vs
+            new_state["trace"] = [str(v) for v in pe_trace(vs)]
+            new_state["step"] = 0
+            new_state["answer"] = None
+            new_state["diagnosis"] = None
+            new_state["hint_level"] = 0
+            new_state["variant_seed"] = seed_val
+            new_state["scene"] = scene(vs, 0)
+        elif action == "hint":
+            level = int(new_state.get("hint_level", 0)) + 1
+            new_state["hint_level"] = min(3, level)
+            new_state["hint_message"] = hint(s, new_state["hint_level"], new_state.get("answer"))
+        elif action == "submit_answer":
+            answer = action_payload.get("answer")
+            if answer is not None:
+                new_state["answer"] = str(answer)
+                new_state["diagnosis"] = diagnose(s, str(answer))
+                new_state["hint_level"] = 0
+        elif action == "predict":
+            answer = action_payload.get("answer")
+            if answer is not None:
+                new_state["answer"] = str(answer)
+                new_state["diagnosis"] = diagnose(s, str(answer))
+                new_state["hint_level"] = 0
+        elif action == "probe":
+            probe_answer = action_payload.get("probe_answer")
+            if probe_answer is not None:
+                d = diagnose(s, str(new_state.get("answer", "")))
+                new_state["probe_finding"] = evaluate_probe(s, str(probe_answer), d.get("candidates", []))
+        elif action == "retest":
+            answer = action_payload.get("answer")
+            if answer is not None:
+                d = diagnose(s, str(answer))
+                if d.get("correct"):
+                    new_state["diagnosis"] = d
+                    new_state["retest_passed"] = True
+        return new_state
 
     def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        scene_data = state.get("scene") or {"nodes": [], "edges": []}
+        trace_vals = state.get("trace") or []
+        step = int(state.get("step", 0))
         return {
-            "base_value": state.get("base_value", 0),
-            "percentage": state.get("percentage", 0),
-            "result": state.get("result", 0),
+            "nodes": scene_data.get("nodes", []),
+            "edges": scene_data.get("edges", []),
+            "step": step,
+            "max_step": 2,
+            "amounts": trace_vals[: step + 1] if trace_vals else [],
+            "answer": state.get("answer"),
+            "diagnosis": state.get("diagnosis"),
+            "hint_level": state.get("hint_level", 0),
+            "hint_message": state.get("hint_message"),
+            "probe_finding": state.get("probe_finding"),
+            "retest_passed": state.get("retest_passed", False),
         }
 
     def completion_condition(self, state: Dict[str, Any]) -> bool:
-        return bool(state.get("answered", False))
+        diagnosis = state.get("diagnosis")
+        return bool(diagnosis and diagnosis.get("correct"))
 
     def evaluate_submission(self, submission: Dict[str, Any], private_context: Dict[str, Any]) -> InteractionResult:
-        expected = private_context.get("expected_result", 0)
-        actual = submission.get("answer", 0)
-        correct = abs(actual - expected) < 0.01
+        from app.services.percentage_engine import scenario, diagnose, predictions
+        answer = submission.get("answer")
+        s = private_context.get("scenario") or scenario(1000, 20, 20)
+        if answer is None:
+            return InteractionResult(
+                correct=None, score=0.0, max_score=1.0,
+                feedback="Enter a prediction first.",
+                next_state=LessonState.FEEDBACK,
+            )
+        d = diagnose(s, str(answer))
+        if d.get("correct"):
+            return InteractionResult(
+                correct=True, score=1.0, max_score=1.0,
+                feedback="Correct prediction.",
+                next_state=LessonState.TRANSITIONING,
+                misconception_id=None,
+            )
+        candidates = d.get("candidates", [])
+        preds = predictions(s)
+        # Build targeted feedback from candidate misconceptions
+        if "original_base" in candidates:
+            feedback = f"You may be using the original ₹{preds['original_base']} twice. Which amount exists immediately before the second change?"
+        elif "ignore_second" in candidates:
+            feedback = "Your result matches the first change. What operation remains?"
+        elif "reverse_sign" in candidates:
+            feedback = "Check whether the second change increases or decreases the current amount."
+        else:
+            feedback = f"Not quite. The correct result is ₹{preds['correct']}. Track the amount after each operation."
         return InteractionResult(
-            correct=correct,
-            score=1.0 if correct else 0.0,
-            max_score=1.0,
-            feedback="Correct." if correct else f"Expected {expected}, got {actual}.",
-            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+            correct=False, score=0.0, max_score=1.0,
+            feedback=feedback,
+            next_state=LessonState.FEEDBACK,
+            misconception_id=",".join(candidates) if candidates else "unclassified",
         )
 
 
