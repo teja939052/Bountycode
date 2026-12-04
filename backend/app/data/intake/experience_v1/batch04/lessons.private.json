@@ -1,0 +1,922 @@
+[
+  {
+    "id": "bc04.python.aliasing",
+    "domain": "python",
+    "objective": "Assignment binds another name to the same list; copying creates a distinct outer list.",
+    "worked_example": "a=[1]; b=a; b.append(2)",
+    "quiz": {
+      "prompt": "What is a after these statements?",
+      "answer": "[1, 2]",
+      "hints": [
+        "A name is not a container.",
+        "Compare assignment with a.copy()."
+      ],
+      "explanation": "Assignment binds another name to the same list; copying creates a distinct outer list."
+    },
+    "atlas": {
+      "nodes": [
+        "object identity",
+        "aliasing",
+        "mutation"
+      ],
+      "edges": [
+        {
+          "source": "object identity",
+          "target": "aliasing",
+          "relation": "foundation"
+        },
+        {
+          "source": "aliasing",
+          "target": "mutation",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how object identity supports aliasing and how it relates to mutation."
+    },
+    "byte": {
+      "narration": [
+        "Assignment binds another name to the same list; copying creates a distinct outer list.",
+        "A name is not a container.",
+        "Compare assignment with a.copy()."
+      ]
+    },
+    "lab": "alias",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.python.mutable-default",
+    "domain": "python",
+    "objective": "A default argument is evaluated when the function is defined, not on each call.",
+    "worked_example": "def f(a=[]):\n a.append(1); return len(a)\nf(); print(f())",
+    "quiz": {
+      "prompt": "What does print output?",
+      "answer": "2",
+      "hints": [
+        "Track the same default list across calls.",
+        "Use None and allocate inside the function."
+      ],
+      "explanation": "A default argument is evaluated when the function is defined, not on each call."
+    },
+    "atlas": {
+      "nodes": [
+        "function definition",
+        "mutable-default",
+        "object lifetime"
+      ],
+      "edges": [
+        {
+          "source": "function definition",
+          "target": "mutable-default",
+          "relation": "foundation"
+        },
+        {
+          "source": "mutable-default",
+          "target": "object lifetime",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how function definition supports mutable-default and how it relates to object lifetime."
+    },
+    "byte": {
+      "narration": [
+        "A default argument is evaluated when the function is defined, not on each call.",
+        "Track the same default list across calls.",
+        "Use None and allocate inside the function."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.java.reference-equality",
+    "domain": "java",
+    "objective": "Reference equality tests identity; String.equals compares character content.",
+    "worked_example": "String a=new String(\"hi\"), b=new String(\"hi\");",
+    "quiz": {
+      "prompt": "What is a == b?",
+      "answer": "false",
+      "hints": [
+        "Two new expressions create distinct objects.",
+        "Compare a.equals(b)."
+      ],
+      "explanation": "Reference equality tests identity; String.equals compares character content."
+    },
+    "atlas": {
+      "nodes": [
+        "objects",
+        "reference-equality",
+        "equality"
+      ],
+      "edges": [
+        {
+          "source": "objects",
+          "target": "reference-equality",
+          "relation": "foundation"
+        },
+        {
+          "source": "reference-equality",
+          "target": "equality",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how objects supports reference-equality and how it relates to equality."
+    },
+    "byte": {
+      "narration": [
+        "Reference equality tests identity; String.equals compares character content.",
+        "Two new expressions create distinct objects.",
+        "Compare a.equals(b)."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.java.integer-division",
+    "domain": "java",
+    "objective": "Integer division truncates toward zero before assignment to double.",
+    "worked_example": "double x = 5 / 2;",
+    "quiz": {
+      "prompt": "What is x?",
+      "answer": "2.0",
+      "hints": [
+        "Inspect operand types before the assignment.",
+        "Change one operand to 5.0."
+      ],
+      "explanation": "Integer division truncates toward zero before assignment to double."
+    },
+    "atlas": {
+      "nodes": [
+        "numeric types",
+        "integer-division",
+        "conversion"
+      ],
+      "edges": [
+        {
+          "source": "numeric types",
+          "target": "integer-division",
+          "relation": "foundation"
+        },
+        {
+          "source": "integer-division",
+          "target": "conversion",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how numeric types supports integer-division and how it relates to conversion."
+    },
+    "byte": {
+      "narration": [
+        "Integer division truncates toward zero before assignment to double.",
+        "Inspect operand types before the assignment.",
+        "Change one operand to 5.0."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.dsa.prefix-sum",
+    "domain": "dsa",
+    "objective": "A prefix array stores sums before each index; subtract two prefixes to obtain a range sum.",
+    "worked_example": "a=[2,4,-1,3]; P=[0,2,6,5,8]",
+    "quiz": {
+      "prompt": "What is the sum of indices 1 through 2 inclusive?",
+      "answer": "3",
+      "hints": [
+        "Use P[r+1]-P[l].",
+        "Explain why the earlier elements cancel."
+      ],
+      "explanation": "A prefix array stores sums before each index; subtract two prefixes to obtain a range sum."
+    },
+    "atlas": {
+      "nodes": [
+        "arrays",
+        "prefix-sum",
+        "range queries"
+      ],
+      "edges": [
+        {
+          "source": "arrays",
+          "target": "prefix-sum",
+          "relation": "foundation"
+        },
+        {
+          "source": "prefix-sum",
+          "target": "range queries",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how arrays supports prefix-sum and how it relates to range queries."
+    },
+    "byte": {
+      "narration": [
+        "A prefix array stores sums before each index; subtract two prefixes to obtain a range sum.",
+        "Use P[r+1]-P[l].",
+        "Explain why the earlier elements cancel."
+      ]
+    },
+    "lab": "prefix",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.dsa.fixed-window",
+    "domain": "dsa",
+    "objective": "A fixed-size window can update its sum by removing the outgoing element and adding the incoming element.",
+    "worked_example": "a=[-5,-2,-4], k=2",
+    "quiz": {
+      "prompt": "What is the maximum window sum?",
+      "answer": "-6",
+      "hints": [
+        "Do not initialize the maximum to zero.",
+        "Compare both contiguous windows."
+      ],
+      "explanation": "A fixed-size window can update its sum by removing the outgoing element and adding the incoming element."
+    },
+    "atlas": {
+      "nodes": [
+        "prefix sums",
+        "fixed-window",
+        "optimization"
+      ],
+      "edges": [
+        {
+          "source": "prefix sums",
+          "target": "fixed-window",
+          "relation": "foundation"
+        },
+        {
+          "source": "fixed-window",
+          "target": "optimization",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how prefix sums supports fixed-window and how it relates to optimization."
+    },
+    "byte": {
+      "narration": [
+        "A fixed-size window can update its sum by removing the outgoing element and adding the incoming element.",
+        "Do not initialize the maximum to zero.",
+        "Compare both contiguous windows."
+      ]
+    },
+    "lab": "window",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.dsa.bfs",
+    "domain": "dsa",
+    "objective": "Breadth-first search explores vertices in distance layers in an unweighted graph.",
+    "worked_example": "Directed edges: 0→1, 0→2, 1→3, 2→3",
+    "quiz": {
+      "prompt": "What is the shortest edge distance from 0 to 3?",
+      "answer": "2",
+      "hints": [
+        "Mark vertices when enqueued.",
+        "Trace the queue layer by layer."
+      ],
+      "explanation": "Breadth-first search explores vertices in distance layers in an unweighted graph."
+    },
+    "atlas": {
+      "nodes": [
+        "queues",
+        "bfs",
+        "shortest paths"
+      ],
+      "edges": [
+        {
+          "source": "queues",
+          "target": "bfs",
+          "relation": "foundation"
+        },
+        {
+          "source": "bfs",
+          "target": "shortest paths",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how queues supports bfs and how it relates to shortest paths."
+    },
+    "byte": {
+      "narration": [
+        "Breadth-first search explores vertices in distance layers in an unweighted graph.",
+        "Mark vertices when enqueued.",
+        "Trace the queue layer by layer."
+      ]
+    },
+    "lab": "bfs",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.dsa.stack",
+    "domain": "dsa",
+    "objective": "A stack removes the most recently inserted item first.",
+    "worked_example": "push 4; push 9; pop",
+    "quiz": {
+      "prompt": "Which value is removed?",
+      "answer": "9",
+      "hints": [
+        "Look at the top, not the bottom.",
+        "Compare with a FIFO queue."
+      ],
+      "explanation": "A stack removes the most recently inserted item first."
+    },
+    "atlas": {
+      "nodes": [
+        "collections",
+        "stack",
+        "LIFO"
+      ],
+      "edges": [
+        {
+          "source": "collections",
+          "target": "stack",
+          "relation": "foundation"
+        },
+        {
+          "source": "stack",
+          "target": "LIFO",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how collections supports stack and how it relates to LIFO."
+    },
+    "byte": {
+      "narration": [
+        "A stack removes the most recently inserted item first.",
+        "Look at the top, not the bottom.",
+        "Compare with a FIFO queue."
+      ]
+    },
+    "lab": "stack",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.ct.invariant",
+    "domain": "ct",
+    "objective": "An invariant is a property preserved by each relevant iteration.",
+    "worked_example": "sum=0; for each x: sum=sum+x",
+    "quiz": {
+      "prompt": "What does sum represent after each iteration?",
+      "answer": "sum of processed elements",
+      "hints": [
+        "Focus on processed elements only.",
+        "Check initialization and one update."
+      ],
+      "explanation": "An invariant is a property preserved by each relevant iteration."
+    },
+    "atlas": {
+      "nodes": [
+        "state",
+        "invariant",
+        "correctness"
+      ],
+      "edges": [
+        {
+          "source": "state",
+          "target": "invariant",
+          "relation": "foundation"
+        },
+        {
+          "source": "invariant",
+          "target": "correctness",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how state supports invariant and how it relates to correctness."
+    },
+    "byte": {
+      "narration": [
+        "An invariant is a property preserved by each relevant iteration.",
+        "Focus on processed elements only.",
+        "Check initialization and one update."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.quant.successive-percent",
+    "domain": "quant",
+    "objective": "Percentage changes multiply the current quantity, not the original quantity.",
+    "worked_example": "100 increased 20%, then decreased 20%",
+    "quiz": {
+      "prompt": "What is the final quantity?",
+      "answer": "96",
+      "hints": [
+        "The second base is 120.",
+        "Multiply by 1.2 and 0.8."
+      ],
+      "explanation": "Percentage changes multiply the current quantity, not the original quantity."
+    },
+    "atlas": {
+      "nodes": [
+        "ratios",
+        "successive-percent",
+        "compound change"
+      ],
+      "edges": [
+        {
+          "source": "ratios",
+          "target": "successive-percent",
+          "relation": "foundation"
+        },
+        {
+          "source": "successive-percent",
+          "target": "compound change",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how ratios supports successive-percent and how it relates to compound change."
+    },
+    "byte": {
+      "narration": [
+        "Percentage changes multiply the current quantity, not the original quantity.",
+        "The second base is 120.",
+        "Multiply by 1.2 and 0.8."
+      ]
+    },
+    "lab": "percent",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.quant.work-rate",
+    "domain": "quant",
+    "objective": "For constant independent work rates, rates add rather than completion times.",
+    "worked_example": "A takes 6 days, B takes 3 days",
+    "quiz": {
+      "prompt": "How many days together?",
+      "answer": "2",
+      "hints": [
+        "Convert days to jobs per day.",
+        "Add 1/6 and 1/3, then invert."
+      ],
+      "explanation": "For constant independent work rates, rates add rather than completion times."
+    },
+    "atlas": {
+      "nodes": [
+        "fractions",
+        "work-rate",
+        "rates"
+      ],
+      "edges": [
+        {
+          "source": "fractions",
+          "target": "work-rate",
+          "relation": "foundation"
+        },
+        {
+          "source": "work-rate",
+          "target": "rates",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how fractions supports work-rate and how it relates to rates."
+    },
+    "byte": {
+      "narration": [
+        "For constant independent work rates, rates add rather than completion times.",
+        "Convert days to jobs per day.",
+        "Add 1/6 and 1/3, then invert."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.reasoning.deduction",
+    "domain": "reasoning",
+    "objective": "A universal implication does not establish its converse.",
+    "worked_example": "All A are B; x is B",
+    "quiz": {
+      "prompt": "Must x be A?",
+      "answer": "no",
+      "hints": [
+        "B may contain objects outside A.",
+        "Draw nested sets and a counterexample."
+      ],
+      "explanation": "A universal implication does not establish its converse."
+    },
+    "atlas": {
+      "nodes": [
+        "sets",
+        "deduction",
+        "implication"
+      ],
+      "edges": [
+        {
+          "source": "sets",
+          "target": "deduction",
+          "relation": "foundation"
+        },
+        {
+          "source": "deduction",
+          "target": "implication",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how sets supports deduction and how it relates to implication."
+    },
+    "byte": {
+      "narration": [
+        "A universal implication does not establish its converse.",
+        "B may contain objects outside A.",
+        "Draw nested sets and a counterexample."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.pseudocode.loop-bound",
+    "domain": "pseudocode",
+    "objective": "A half-open interval includes its start but excludes its end.",
+    "worked_example": "FOR i FROM 0 WHILE i < 5: PRINT i",
+    "quiz": {
+      "prompt": "How many prints occur?",
+      "answer": "5",
+      "hints": [
+        "List the allowed values of i.",
+        "The last printed index is 4."
+      ],
+      "explanation": "A half-open interval includes its start but excludes its end."
+    },
+    "atlas": {
+      "nodes": [
+        "comparison",
+        "loop-bound",
+        "iteration"
+      ],
+      "edges": [
+        {
+          "source": "comparison",
+          "target": "loop-bound",
+          "relation": "foundation"
+        },
+        {
+          "source": "loop-bound",
+          "target": "iteration",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how comparison supports loop-bound and how it relates to iteration."
+    },
+    "byte": {
+      "narration": [
+        "A half-open interval includes its start but excludes its end.",
+        "List the allowed values of i.",
+        "The last printed index is 4."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.sql.null-count",
+    "domain": "sql",
+    "objective": "COUNT(column) counts non-NULL values; COUNT(*) counts rows.",
+    "worked_example": "Rows of x: 2, NULL, 2",
+    "quiz": {
+      "prompt": "What is COUNT(x)?",
+      "answer": "2",
+      "hints": [
+        "NULL is not a value counted by COUNT(x).",
+        "Duplicates still count."
+      ],
+      "explanation": "COUNT(column) counts non-NULL values; COUNT(*) counts rows."
+    },
+    "atlas": {
+      "nodes": [
+        "NULL",
+        "null-count",
+        "aggregation"
+      ],
+      "edges": [
+        {
+          "source": "NULL",
+          "target": "null-count",
+          "relation": "foundation"
+        },
+        {
+          "source": "null-count",
+          "target": "aggregation",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how NULL supports null-count and how it relates to aggregation."
+    },
+    "byte": {
+      "narration": [
+        "COUNT(column) counts non-NULL values; COUNT(*) counts rows.",
+        "NULL is not a value counted by COUNT(x).",
+        "Duplicates still count."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.dbms.atomicity",
+    "domain": "dbms",
+    "objective": "Atomicity means a transaction commits all its changes or none.",
+    "worked_example": "Debit succeeds; credit fails before commit",
+    "quiz": {
+      "prompt": "What should happen to the transaction?",
+      "answer": "rollback",
+      "hints": [
+        "Treat both updates as one unit.",
+        "Contrast with durability after commit."
+      ],
+      "explanation": "Atomicity means a transaction commits all its changes or none."
+    },
+    "atlas": {
+      "nodes": [
+        "transactions",
+        "atomicity",
+        "ACID"
+      ],
+      "edges": [
+        {
+          "source": "transactions",
+          "target": "atomicity",
+          "relation": "foundation"
+        },
+        {
+          "source": "atomicity",
+          "target": "ACID",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how transactions supports atomicity and how it relates to ACID."
+    },
+    "byte": {
+      "narration": [
+        "Atomicity means a transaction commits all its changes or none.",
+        "Treat both updates as one unit.",
+        "Contrast with durability after commit."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.os.round-robin",
+    "domain": "os",
+    "objective": "Round robin gives ready processes bounded CPU time slices.",
+    "worked_example": "P1 burst 5, P2 burst 3, both arrive 0, quantum 2, P1 first",
+    "quiz": {
+      "prompt": "When does P2 finish, ignoring overhead?",
+      "answer": "7",
+      "hints": [
+        "Trace P1 0–2 and P2 2–4.",
+        "P1 runs 4–6; P2 needs one more unit."
+      ],
+      "explanation": "Round robin gives ready processes bounded CPU time slices."
+    },
+    "atlas": {
+      "nodes": [
+        "ready queue",
+        "round-robin",
+        "scheduling"
+      ],
+      "edges": [
+        {
+          "source": "ready queue",
+          "target": "round-robin",
+          "relation": "foundation"
+        },
+        {
+          "source": "round-robin",
+          "target": "scheduling",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how ready queue supports round-robin and how it relates to scheduling."
+    },
+    "byte": {
+      "narration": [
+        "Round robin gives ready processes bounded CPU time slices.",
+        "Trace P1 0–2 and P2 2–4.",
+        "P1 runs 4–6; P2 needs one more unit."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.network.tcp-stream",
+    "domain": "network",
+    "objective": "TCP provides an ordered byte stream, not application message boundaries.",
+    "worked_example": "Sender writes two chunks of 10 bytes",
+    "quiz": {
+      "prompt": "Must receiver read exactly two 10-byte chunks?",
+      "answer": "no",
+      "hints": [
+        "Writes and reads need not correspond.",
+        "Use application framing."
+      ],
+      "explanation": "TCP provides an ordered byte stream, not application message boundaries."
+    },
+    "atlas": {
+      "nodes": [
+        "transport",
+        "tcp-stream",
+        "protocol design"
+      ],
+      "edges": [
+        {
+          "source": "transport",
+          "target": "tcp-stream",
+          "relation": "foundation"
+        },
+        {
+          "source": "tcp-stream",
+          "target": "protocol design",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how transport supports tcp-stream and how it relates to protocol design."
+    },
+    "byte": {
+      "narration": [
+        "TCP provides an ordered byte stream, not application message boundaries.",
+        "Writes and reads need not correspond.",
+        "Use application framing."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.verbal.agreement",
+    "domain": "verbal",
+    "objective": "The verb agrees with the grammatical subject, not an intervening noun.",
+    "worked_example": "The list of items ___ ready.",
+    "quiz": {
+      "prompt": "Choose is or are.",
+      "answer": "is",
+      "hints": [
+        "The subject is list.",
+        "Remove the prepositional phrase."
+      ],
+      "explanation": "The verb agrees with the grammatical subject, not an intervening noun."
+    },
+    "atlas": {
+      "nodes": [
+        "subject",
+        "agreement",
+        "agreement"
+      ],
+      "edges": [
+        {
+          "source": "subject",
+          "target": "agreement",
+          "relation": "foundation"
+        },
+        {
+          "source": "agreement",
+          "target": "agreement",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how subject supports agreement and how it relates to agreement."
+    },
+    "byte": {
+      "narration": [
+        "The verb agrees with the grammatical subject, not an intervening noun.",
+        "The subject is list.",
+        "Remove the prepositional phrase."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.git.staging",
+    "domain": "git",
+    "objective": "The index records the snapshot prepared for the next commit.",
+    "worked_example": "Edit a file; git add file; edit it again",
+    "quiz": {
+      "prompt": "Does the second edit automatically enter the index?",
+      "answer": "no",
+      "hints": [
+        "Working tree and index are separate.",
+        "Run git diff and git diff --cached."
+      ],
+      "explanation": "The index records the snapshot prepared for the next commit."
+    },
+    "atlas": {
+      "nodes": [
+        "snapshots",
+        "staging",
+        "version control"
+      ],
+      "edges": [
+        {
+          "source": "snapshots",
+          "target": "staging",
+          "relation": "foundation"
+        },
+        {
+          "source": "staging",
+          "target": "version control",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how snapshots supports staging and how it relates to version control."
+    },
+    "byte": {
+      "narration": [
+        "The index records the snapshot prepared for the next commit.",
+        "Working tree and index are separate.",
+        "Run git diff and git diff --cached."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  },
+  {
+    "id": "bc04.se.boundary-testing",
+    "domain": "se",
+    "objective": "Boundary tests target transitions between valid and invalid input.",
+    "worked_example": "Allowed integer age 18 through 60 inclusive",
+    "quiz": {
+      "prompt": "Give the four adjacent boundary values in ascending order, comma separated.",
+      "answer": "17,18,60,61",
+      "hints": [
+        "Test both sides of each limit.",
+        "Include the endpoints themselves."
+      ],
+      "explanation": "Boundary tests target transitions between valid and invalid input."
+    },
+    "atlas": {
+      "nodes": [
+        "requirements",
+        "boundary-testing",
+        "validation"
+      ],
+      "edges": [
+        {
+          "source": "requirements",
+          "target": "boundary-testing",
+          "relation": "foundation"
+        },
+        {
+          "source": "boundary-testing",
+          "target": "validation",
+          "relation": "application"
+        }
+      ],
+      "recall": "Explain how requirements supports boundary-testing and how it relates to validation."
+    },
+    "byte": {
+      "narration": [
+        "Boundary tests target transitions between valid and invalid input.",
+        "Test both sides of each limit.",
+        "Include the endpoints themselves."
+      ]
+    },
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "provenance": "original teaching draft; no company attribution"
+  }
+]
