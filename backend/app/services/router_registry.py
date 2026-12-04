@@ -188,6 +188,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     RouteEntry("app.routes.lesson", "router", "/api/v1/lesson", ["lesson"], True),
     RouteEntry("app.routes.lessons", "router", "/api/v1/lessons", ["lessons"], True),
     RouteEntry("app.routes.learning_studio", "router", "/api/learning-studio", ["learning-studio"], True),
+    RouteEntry("app.routes.studio_workshop", "router", "/api/learning-studio/workshop", ["studio-workshop"], True),
 
     # Map
     RouteEntry("app.routes.map", "router", "/api/v1/map", ["map", "adventure"], True),
