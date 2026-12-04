@@ -3,6 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 from collections import deque
 import random
+from . import patterns
 
 FAMILIES = {
  'stack': ('Stack', 'Last in, first out', 'dsa.stack'),
@@ -13,6 +14,8 @@ FAMILIES = {
  'percentage': ('Successive percentages', 'The base changes after each operation', 'aptitude.percentage'),
 }
 
+FAMILIES.update(patterns.PATTERNS)
+
 def require(condition, message):
     if not condition: raise ValueError(message)
 
@@ -22,6 +25,7 @@ def integer(x, lo, hi):
 
 def initial(family, seed=0):
     require(family in FAMILIES, 'Unknown family')
+    if family in patterns.PATTERNS: return patterns.initial(family,seed)
     r=random.Random(seed)
     s={'family':family,'seed':seed,'message':'Explore the model, then predict an outcome.','done':False,'tick':0}
     if family in ('stack','queue'): s.update(items=[{'id':i,'value':v} for i,v in enumerate(r.sample(range(1,40),3))],next_id=3,last=None)
@@ -41,6 +45,7 @@ def amounts(s):
     return [base,after,final]
 
 def transition(state, action, value=None):
+    if state['family'] in patterns.PATTERNS: return patterns.transition(state,action,value)
     s=deepcopy(state); f=s['family']; s['tick']+=1
     if action=='reset': return initial(f,s['seed'])
     if f in ('stack','queue'):
@@ -89,12 +94,14 @@ def transition(state, action, value=None):
     return s
 
 def public(state):
-    s=deepcopy(state)
+    if state['family'] in patterns.PATTERNS: return patterns.public(state)
+    s=deepcopy(state);s.pop('seed',None)
     if s['family']=='percentage':s['amounts']=amounts(s)[:s['stage']+1]
     return s
 
 def task(family, seed, level=0):
     """A separate unseen activity; never derive assessment from a revealed scene."""
+    if family in patterns.PATTERNS: return patterns.task(family,seed,integer(level,0,2))
     r=random.Random(seed); level=integer(level,0,2); a=r.sample(range(1,90),3+level); hypotheses={}; unit='integer'
     if family in ('stack','queue'):
         add=r.randint(91,99); ops=['add '+str(add),'remove']+(['remove'] if level else [])+(['add 100','remove'] if level==2 else [])
@@ -121,7 +128,7 @@ def task(family, seed, level=0):
     else:raise ValueError('Unknown family')
     return {'id':f'{family}-{seed}-{level}','family':family,'level':level,'prompt':prompt,'answer':answer,'hint':hint,'explanation':explanation,'hypotheses':{k:v for k,v in hypotheses.items() if v!=answer},'unit':unit}
 
-def public_task(t):return {k:t[k] for k in ('id','family','level','prompt','unit')}
+def public_task(t):return {k:t[k] for k in ('family','level','prompt','unit')}
 
 def feedback(t, response):
     integer(response,-100000,100000);correct=response==t['answer'];matches=[k for k,v in t['hypotheses'].items() if v==response]

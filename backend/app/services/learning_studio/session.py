@@ -20,7 +20,7 @@ def act(state,action,value=None):
             prev=s['scene'];s['scene']=transition(prev,action,value);s['history']=(s['history']+[prev])[-100:]
         s['message']=s['scene']['message'];return s
     if action=='hint':
-        require(s['phase'] in ('challenge','probe','repair'),'No active activity');s['hint_count']+=1;s['message']=s['task']['hint'] if s['hint_count']==1 else s['task']['explanation'];return s
+        require(s['phase'] in ('challenge','probe','repair'),'No active activity');require(s['hint_count']<2,'No further hints available');s['hint_count']+=1;s['message']=s['task']['hint'] if s['hint_count']==1 else s['task']['explanation'];return s
     if action=='answer':
         require(s['phase'] in ('challenge','probe','repair'),'No active activity');t=s['task'];r=feedback(t,value);s['attempts']+=1
         s['evidence'].append({'task_id':t['id'],'correct':r['correct'],'assisted':s['hint_count']>0,'phase':s['phase'],'response':value,'hypotheses':r['hypotheses']});s['evidence']=s['evidence'][-100:]
