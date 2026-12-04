@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial,transition,ownership,ownStep} from '../runtime/memory.mjs';
+test('input validation',()=>{for(const a of [[],[NaN],[1.5],Array(17).fill(1)])assert.throws(()=>initial(a))});
+test('write immutable',()=>{const s=initial();const n=transition(s,{type:'write',value:7});assert.equal(n.cells[0],7);assert.equal(s.cells[0],10)});
+test('one past',()=>{const s=transition(initial(),{type:'move',offset:3});assert.equal(s.pointer,3);assert.match(transition(s,{type:'read'}).error,/One-past/)});
+test('out of range',()=>assert.equal(transition(initial(),{type:'move',offset:-1}).pointer,0));
+test('free and double free',()=>{const s=transition(initial(),{type:'free'});assert.match(transition(s,{type:'read'}).error,/Use after/);assert.match(transition(s,{type:'free'}).error,/Double free/)});
+test('invalid write',()=>assert.ok(transition(initial(),{type:'write',value:NaN}).error));
+test('move ownership',()=>{const s=ownStep(ownership(),{type:'move',name:'a'});assert.equal(s.owner,'b');assert.ok(ownStep(s,{type:'read',name:'a'}).error);assert.equal(ownStep(s,{type:'read',name:'b'}).log.at(-1),'Read 42')});
+test('empty reset does not destroy',()=>assert.equal(ownStep(ownership(),{type:'reset',name:'b'}).alive,true));
+test('owner reset destroys',()=>{const s=ownStep(ownership(),{type:'reset',name:'a'});assert.equal(s.alive,false);assert.equal(s.owner,null)});
