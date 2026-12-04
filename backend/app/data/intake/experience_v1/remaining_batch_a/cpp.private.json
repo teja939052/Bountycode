@@ -1,0 +1,2522 @@
+[
+  {
+    "lesson_id": "draft.batchA.plan.cpp.001",
+    "planning_id": "plan.cpp.001",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "References",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply References",
+    "explanation": "A C++ reference binds to an object and can provide an alias; an ordinary lvalue reference cannot be reseated.",
+    "worked_example": "int x=2; int& r=x; r=8 changes x.",
+    "quiz": {
+      "prompt": "What is x?",
+      "answer": "8",
+      "hints": [
+        "r refers to x."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "References",
+      "target": "Const correctness",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain References and how it relates to Const correctness.",
+    "independent_task": {
+      "prompt": "Compare value and reference parameters.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A C++ reference binds to an object and can provide an alias; an ordinary lvalue reference cannot be reseated.",
+        "int x=2; int& r=x; r=8 changes x."
+      ],
+      "checkpoint": "What is x?",
+      "reveal": "8",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.002",
+    "planning_id": "plan.cpp.002",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Const correctness",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Const correctness",
+    "explanation": "Const qualifications restrict modification through an interface; const member functions cannot modify ordinary nonmutable members.",
+    "worked_example": "void show(const std::string& s) reads s without copying.",
+    "quiz": {
+      "prompt": "Can show append to s through that reference?",
+      "answer": "No",
+      "hints": [
+        "The referred type is const."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Const correctness",
+      "target": "References",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Const correctness and how it relates to References.",
+    "independent_task": {
+      "prompt": "Declare a read-only accessor for a class.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Const qualifications restrict modification through an interface; const member functions cannot modify ordinary nonmutable members.",
+        "void show(const std::string& s) reads s without copying."
+      ],
+      "checkpoint": "Can show append to s through that reference?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.003",
+    "planning_id": "plan.cpp.003",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Overloads",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Overloads",
+    "explanation": "Overloaded functions share a name but differ in parameter signatures; overload resolution chooses an applicable best match.",
+    "worked_example": "f(int) and f(double); f(2) selects int.",
+    "quiz": {
+      "prompt": "Can return type alone distinguish ordinary overloads?",
+      "answer": "No",
+      "hints": [
+        "Calls select by arguments and other resolution rules."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Overloads",
+      "target": "Template deduction",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Overloads and how it relates to Template deduction.",
+    "independent_task": {
+      "prompt": "Predict the overload for f(2.5).",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Overloaded functions share a name but differ in parameter signatures; overload resolution chooses an applicable best match.",
+        "f(int) and f(double); f(2) selects int."
+      ],
+      "checkpoint": "Can return type alone distinguish ordinary overloads?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.004",
+    "planning_id": "plan.cpp.004",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Default arguments",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Default arguments",
+    "explanation": "Defaults supply omitted trailing arguments at a call; they are associated with declarations.",
+    "worked_example": "void f(int x,int y=3); f(2) supplies y=3.",
+    "quiz": {
+      "prompt": "What is y in f(2,8)?",
+      "answer": "8",
+      "hints": [
+        "Explicit arguments override defaults."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Default arguments",
+      "target": "Overloads",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Default arguments and how it relates to Overloads.",
+    "independent_task": {
+      "prompt": "Design a function with two optional trailing parameters.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Defaults supply omitted trailing arguments at a call; they are associated with declarations.",
+        "void f(int x,int y=3); f(2) supplies y=3."
+      ],
+      "checkpoint": "What is y in f(2,8)?",
+      "reveal": "8",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.005",
+    "planning_id": "plan.cpp.005",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Namespaces",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Namespaces",
+    "explanation": "Namespaces group names and avoid collisions; qualification identifies the intended declaration.",
+    "worked_example": "math::sum and stats::sum can coexist.",
+    "quiz": {
+      "prompt": "What operator qualifies a namespace name?",
+      "answer": "::",
+      "hints": [
+        "Use scope resolution."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Namespaces",
+      "target": "Classes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Namespaces and how it relates to Classes.",
+    "independent_task": {
+      "prompt": "Organize two same-named utilities in separate namespaces.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Namespaces group names and avoid collisions; qualification identifies the intended declaration.",
+        "math::sum and stats::sum can coexist."
+      ],
+      "checkpoint": "What operator qualifies a namespace name?",
+      "reveal": "::",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.006",
+    "planning_id": "plan.cpp.006",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Classes",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Classes",
+    "explanation": "Classes define object state and operations; invariants should be maintained by their public interface.",
+    "worked_example": "A Counter class stores count and exposes increment.",
+    "quiz": {
+      "prompt": "Is each ordinary data member shared across every instance?",
+      "answer": "No",
+      "hints": [
+        "Ordinary members belong to individual objects."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Classes",
+      "target": "Access control",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Classes and how it relates to Access control.",
+    "independent_task": {
+      "prompt": "Design a bounded counter class.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Classes define object state and operations; invariants should be maintained by their public interface.",
+        "A Counter class stores count and exposes increment."
+      ],
+      "checkpoint": "Is each ordinary data member shared across every instance?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.007",
+    "planning_id": "plan.cpp.007",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Access control",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Access control",
+    "explanation": "private, protected and public regulate access to class members.",
+    "worked_example": "A private balance can be changed through a validated public deposit method.",
+    "quiz": {
+      "prompt": "Can unrelated ordinary client code directly assign private balance?",
+      "answer": "No",
+      "hints": [
+        "Use the public interface."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Access control",
+      "target": "Classes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Access control and how it relates to Classes.",
+    "independent_task": {
+      "prompt": "Design accessors preserving a nonnegative balance.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "private, protected and public regulate access to class members.",
+        "A private balance can be changed through a validated public deposit method."
+      ],
+      "checkpoint": "Can unrelated ordinary client code directly assign private balance?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.008",
+    "planning_id": "plan.cpp.008",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Constructors",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Constructors",
+    "explanation": "Constructors initialize objects; member initializer lists construct members directly.",
+    "worked_example": "Point(int x): x(x) {} initializes member x.",
+    "quiz": {
+      "prompt": "Does a constructor declare a return type?",
+      "answer": "No",
+      "hints": [
+        "It initializes the object."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Constructors",
+      "target": "Initialization order",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Constructors and how it relates to Initialization order.",
+    "independent_task": {
+      "prompt": "Write a constructor validating a positive size.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Constructors initialize objects; member initializer lists construct members directly.",
+        "Point(int x): x(x) {} initializes member x."
+      ],
+      "checkpoint": "Does a constructor declare a return type?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.009",
+    "planning_id": "plan.cpp.009",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Destructors",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Destructors",
+    "explanation": "Destructors run at object lifetime end and release owned resources through appropriate cleanup.",
+    "worked_example": "A local RAII file object closes its file on scope exit.",
+    "quiz": {
+      "prompt": "Can a destructor be overloaded by different parameter lists?",
+      "answer": "No",
+      "hints": [
+        "A destructor has no parameters."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Destructors",
+      "target": "RAII",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Destructors and how it relates to RAII.",
+    "independent_task": {
+      "prompt": "Describe destruction order for two local objects.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Destructors run at object lifetime end and release owned resources through appropriate cleanup.",
+        "A local RAII file object closes its file on scope exit."
+      ],
+      "checkpoint": "Can a destructor be overloaded by different parameter lists?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.010",
+    "planning_id": "plan.cpp.010",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Initialization order",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Initialization order",
+    "explanation": "Bases and nonstatic data members initialize in declaration order, not initializer-list order.",
+    "worked_example": "Members declared a then b initialize a first even if list says b then a.",
+    "quiz": {
+      "prompt": "Which initializes first?",
+      "answer": "a",
+      "hints": [
+        "Inspect declaration order."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Initialization order",
+      "target": "Constructors",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Initialization order and how it relates to Constructors.",
+    "independent_task": {
+      "prompt": "Repair a member dependency initialized in the wrong order.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Bases and nonstatic data members initialize in declaration order, not initializer-list order.",
+        "Members declared a then b initialize a first even if list says b then a."
+      ],
+      "checkpoint": "Which initializes first?",
+      "reveal": "a",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.011",
+    "planning_id": "plan.cpp.011",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Copy constructor",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Copy constructor",
+    "explanation": "A copy constructor creates a new object from another object; copying an owning raw pointer can create unwanted shared ownership.",
+    "worked_example": "T b=a constructs b from a.",
+    "quiz": {
+      "prompt": "Does this assign to an already constructed b?",
+      "answer": "No",
+      "hints": [
+        "b is being initialized."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Copy constructor",
+      "target": "Copy assignment",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Copy constructor and how it relates to Copy assignment.",
+    "independent_task": {
+      "prompt": "Design a value-copying resource wrapper.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A copy constructor creates a new object from another object; copying an owning raw pointer can create unwanted shared ownership.",
+        "T b=a constructs b from a."
+      ],
+      "checkpoint": "Does this assign to an already constructed b?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.012",
+    "planning_id": "plan.cpp.012",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Copy assignment",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Copy assignment",
+    "explanation": "Copy assignment replaces the state of an existing object; resource owners must handle previous resources and self-assignment.",
+    "worked_example": "T a,b; b=a uses assignment.",
+    "quiz": {
+      "prompt": "Does b=a begin b's lifetime?",
+      "answer": "No",
+      "hints": [
+        "b already exists."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Copy assignment",
+      "target": "Copy constructor",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Copy assignment and how it relates to Copy constructor.",
+    "independent_task": {
+      "prompt": "Explain how a vector member simplifies copy assignment.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Copy assignment replaces the state of an existing object; resource owners must handle previous resources and self-assignment.",
+        "T a,b; b=a uses assignment."
+      ],
+      "checkpoint": "Does b=a begin b's lifetime?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.013",
+    "planning_id": "plan.cpp.013",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Move constructor",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Move constructor",
+    "explanation": "A move constructor initializes from an expiring object and may transfer resources; moved-from objects must obey their documented guarantees.",
+    "worked_example": "std::vector<int> b(std::move(a)); b receives a's prior elements.",
+    "quiz": {
+      "prompt": "Is a necessarily empty afterward by general moved-from rules?",
+      "answer": "No",
+      "hints": [
+        "Do not assume unspecified state."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Move constructor",
+      "target": "Move semantics",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Move constructor and how it relates to Move semantics.",
+    "independent_task": {
+      "prompt": "Describe a resource transfer without double deletion.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A move constructor initializes from an expiring object and may transfer resources; moved-from objects must obey their documented guarantees.",
+        "std::vector<int> b(std::move(a)); b receives a's prior elements."
+      ],
+      "checkpoint": "Is a necessarily empty afterward by general moved-from rules?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.014",
+    "planning_id": "plan.cpp.014",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Move assignment",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Move assignment",
+    "explanation": "Move assignment replaces an existing object's state using an expiring source; old resources need cleanup.",
+    "worked_example": "b=std::move(a) may transfer a's resources.",
+    "quiz": {
+      "prompt": "Does std::move itself perform the transfer?",
+      "answer": "No",
+      "hints": [
+        "It is a cast enabling move overloads."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Move assignment",
+      "target": "Move constructor",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Move assignment and how it relates to Move constructor.",
+    "independent_task": {
+      "prompt": "Trace ownership before and after move assignment.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Move assignment replaces an existing object's state using an expiring source; old resources need cleanup.",
+        "b=std::move(a) may transfer a's resources."
+      ],
+      "checkpoint": "Does std::move itself perform the transfer?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.016",
+    "planning_id": "plan.cpp.016",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Rule of five",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Rule of five",
+    "explanation": "A class manually managing resources may need consistent destructor, copy/move constructors and copy/move assignments; prefer rule of zero.",
+    "worked_example": "A vector member handles its own lifetime and copying.",
+    "quiz": {
+      "prompt": "Should every class manually implement five special members?",
+      "answer": "No",
+      "hints": [
+        "Use resource-managing members when possible."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Rule of five",
+      "target": "RAII",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Rule of five and how it relates to RAII.",
+    "independent_task": {
+      "prompt": "Refactor a raw owning array into std::vector.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A class manually managing resources may need consistent destructor, copy/move constructors and copy/move assignments; prefer rule of zero.",
+        "A vector member handles its own lifetime and copying."
+      ],
+      "checkpoint": "Should every class manually implement five special members?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.017",
+    "planning_id": "plan.cpp.017",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "RAII",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply RAII",
+    "explanation": "Tie resource ownership to object lifetime so destruction performs cleanup even during exception unwinding.",
+    "worked_example": "std::lock_guard releases a mutex on scope exit.",
+    "quiz": {
+      "prompt": "Does cleanup require every normal return to explicitly unlock?",
+      "answer": "No",
+      "hints": [
+        "The guard destructor handles it."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "RAII",
+      "target": "Destructors",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain RAII and how it relates to Destructors.",
+    "independent_task": {
+      "prompt": "Design a scoped file wrapper.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Tie resource ownership to object lifetime so destruction performs cleanup even during exception unwinding.",
+        "std::lock_guard releases a mutex on scope exit."
+      ],
+      "checkpoint": "Does cleanup require every normal return to explicitly unlock?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.018",
+    "planning_id": "plan.cpp.018",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Unique ownership",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Unique ownership",
+    "explanation": "unique_ptr owns a resource exclusively, cannot be copied and can transfer ownership by move.",
+    "worked_example": "auto q=std::move(p); q owns the resource.",
+    "quiz": {
+      "prompt": "Is p an owner after moving to q?",
+      "answer": "No",
+      "hints": [
+        "unique_ptr move leaves source null."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Unique ownership",
+      "target": "Move semantics",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Unique ownership and how it relates to Move semantics.",
+    "independent_task": {
+      "prompt": "Draw an ownership transfer and reset.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "unique_ptr owns a resource exclusively, cannot be copied and can transfer ownership by move.",
+        "auto q=std::move(p); q owns the resource."
+      ],
+      "checkpoint": "Is p an owner after moving to q?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.019",
+    "planning_id": "plan.cpp.019",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Shared ownership",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Shared ownership",
+    "explanation": "shared_ptr shares ownership through a control block; the resource is destroyed when the final strong owner releases it.",
+    "worked_example": "auto q=p creates a second strong owner.",
+    "quiz": {
+      "prompt": "Can two strong owners form a cycle that prevents cleanup?",
+      "answer": "Yes",
+      "hints": [
+        "Reference counts do not detect cycles."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Shared ownership",
+      "target": "Lifetime",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Shared ownership and how it relates to Lifetime.",
+    "independent_task": {
+      "prompt": "Describe how weak_ptr breaks an ownership cycle.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "shared_ptr shares ownership through a control block; the resource is destroyed when the final strong owner releases it.",
+        "auto q=p creates a second strong owner."
+      ],
+      "checkpoint": "Can two strong owners form a cycle that prevents cleanup?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.021",
+    "planning_id": "plan.cpp.021",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Inheritance",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Inheritance",
+    "explanation": "Public inheritance models a subtype relationship when substitutability holds; base subobjects form part of derived objects.",
+    "worked_example": "class Dog:public Animal {}.",
+    "quiz": {
+      "prompt": "Can a Dog be used through an Animal reference?",
+      "answer": "Yes",
+      "hints": [
+        "Public unambiguous base conversion permits it."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Inheritance",
+      "target": "Virtual functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Inheritance and how it relates to Virtual functions.",
+    "independent_task": {
+      "prompt": "Design a hierarchy with a meaningful common interface.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Public inheritance models a subtype relationship when substitutability holds; base subobjects form part of derived objects.",
+        "class Dog:public Animal {}."
+      ],
+      "checkpoint": "Can a Dog be used through an Animal reference?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.022",
+    "planning_id": "plan.cpp.022",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Virtual functions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Virtual functions",
+    "explanation": "Virtual calls through a suitable base reference or pointer dispatch to the final overrider of the dynamic object.",
+    "worked_example": "Base& r=derived; r.draw() invokes the derived override.",
+    "quiz": {
+      "prompt": "Is every member function virtual by default?",
+      "answer": "No",
+      "hints": [
+        "Declare virtual in the base or override an inherited virtual."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Virtual functions",
+      "target": "Inheritance",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Virtual functions and how it relates to Inheritance.",
+    "independent_task": {
+      "prompt": "Compare virtual and nonvirtual calls.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Virtual calls through a suitable base reference or pointer dispatch to the final overrider of the dynamic object.",
+        "Base& r=derived; r.draw() invokes the derived override."
+      ],
+      "checkpoint": "Is every member function virtual by default?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.023",
+    "planning_id": "plan.cpp.023",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Virtual destructors",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Virtual destructors",
+    "explanation": "A polymorphic base intended for deletion through base pointers needs a suitable virtual destructor in ordinary designs.",
+    "worked_example": "delete basePtr where dynamic object is Derived invokes both destructors with a virtual base destructor.",
+    "quiz": {
+      "prompt": "Why is a nonvirtual base destructor dangerous here?",
+      "answer": "Deletion through the base can have undefined behavior.",
+      "hints": [
+        "Static pointer type differs from dynamic object type."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Virtual destructors",
+      "target": "Destructors",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Virtual destructors and how it relates to Destructors.",
+    "independent_task": {
+      "prompt": "Design a safe polymorphic interface destructor.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A polymorphic base intended for deletion through base pointers needs a suitable virtual destructor in ordinary designs.",
+        "delete basePtr where dynamic object is Derived invokes both destructors with a virtual base destructor."
+      ],
+      "checkpoint": "Why is a nonvirtual base destructor dangerous here?",
+      "reveal": "Deletion through the base can have undefined behavior.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.024",
+    "planning_id": "plan.cpp.024",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Object slicing",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Object slicing",
+    "explanation": "Copying a derived object into a base object by value discards the derived portion.",
+    "worked_example": "Base b=derived; b is a Base object.",
+    "quiz": {
+      "prompt": "Does b retain the derived data members?",
+      "answer": "No",
+      "hints": [
+        "Only the base subobject is copied."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Object slicing",
+      "target": "References",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Object slicing and how it relates to References.",
+    "independent_task": {
+      "prompt": "Refactor a value-taking polymorphic function to use a reference.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Copying a derived object into a base object by value discards the derived portion.",
+        "Base b=derived; b is a Base object."
+      ],
+      "checkpoint": "Does b retain the derived data members?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.025",
+    "planning_id": "plan.cpp.025",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Abstract classes",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Abstract classes",
+    "explanation": "A class with a pure virtual final overrider is abstract and cannot be instantiated directly.",
+    "worked_example": "struct Shape{virtual double area() const=0;};",
+    "quiz": {
+      "prompt": "Can Shape s; construct an object?",
+      "answer": "No",
+      "hints": [
+        "The class has an unimplemented pure virtual interface."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Abstract classes",
+      "target": "Virtual functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Abstract classes and how it relates to Virtual functions.",
+    "independent_task": {
+      "prompt": "Implement a concrete rectangle subtype.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A class with a pure virtual final overrider is abstract and cannot be instantiated directly.",
+        "struct Shape{virtual double area() const=0;};"
+      ],
+      "checkpoint": "Can Shape s; construct an object?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.026",
+    "planning_id": "plan.cpp.026",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Multiple inheritance",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Multiple inheritance",
+    "explanation": "A derived class may have multiple direct bases; ambiguous members and duplicate base subobjects require care.",
+    "worked_example": "struct D:A,B {}; both A and B define f.",
+    "quiz": {
+      "prompt": "Is d.f() necessarily unambiguous?",
+      "answer": "No",
+      "hints": [
+        "Two inherited candidates may conflict."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Multiple inheritance",
+      "target": "Inheritance",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Multiple inheritance and how it relates to Inheritance.",
+    "independent_task": {
+      "prompt": "Explain qualified access and virtual inheritance in a diamond.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A derived class may have multiple direct bases; ambiguous members and duplicate base subobjects require care.",
+        "struct D:A,B {}; both A and B define f."
+      ],
+      "checkpoint": "Is d.f() necessarily unambiguous?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.027",
+    "planning_id": "plan.cpp.027",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Templates",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Templates",
+    "explanation": "Templates define families of declarations parameterized by types or values.",
+    "worked_example": "template<class T> T twice(T x){return x+x;}",
+    "quiz": {
+      "prompt": "What is twice(3)?",
+      "answer": "6",
+      "hints": [
+        "Instantiate with int."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Templates",
+      "target": "Template deduction",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Templates and how it relates to Template deduction.",
+    "independent_task": {
+      "prompt": "Write a generic max function and state comparison requirements.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Templates define families of declarations parameterized by types or values.",
+        "template<class T> T twice(T x){return x+x;}"
+      ],
+      "checkpoint": "What is twice(3)?",
+      "reveal": "6",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.028",
+    "planning_id": "plan.cpp.028",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Template deduction",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Template deduction",
+    "explanation": "Function template arguments can often be inferred from call arguments according to deduction rules.",
+    "worked_example": "template<class T> void f(T); f(2) deduces int.",
+    "quiz": {
+      "prompt": "Will f(T,T) necessarily deduce one T from int and double arguments?",
+      "answer": "No",
+      "hints": [
+        "Deductions can conflict."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Template deduction",
+      "target": "Overloads",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Template deduction and how it relates to Overloads.",
+    "independent_task": {
+      "prompt": "Compare explicit template arguments with deduction.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Function template arguments can often be inferred from call arguments according to deduction rules.",
+        "template<class T> void f(T); f(2) deduces int."
+      ],
+      "checkpoint": "Will f(T,T) necessarily deduce one T from int and double arguments?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.029",
+    "planning_id": "plan.cpp.029",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Concepts",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Concepts",
+    "explanation": "C++20 concepts express constraints on template arguments and participate in overload selection.",
+    "worked_example": "template<std::integral T> T twice(T x);",
+    "quiz": {
+      "prompt": "Does double satisfy std::integral?",
+      "answer": "No",
+      "hints": [
+        "It is a floating-point type."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Concepts",
+      "target": "Templates",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Concepts and how it relates to Templates.",
+    "independent_task": {
+      "prompt": "Constrain a function to integral arguments.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "C++20 concepts express constraints on template arguments and participate in overload selection.",
+        "template<std::integral T> T twice(T x);"
+      ],
+      "checkpoint": "Does double satisfy std::integral?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.030",
+    "planning_id": "plan.cpp.030",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Exceptions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Exceptions",
+    "explanation": "throw transfers control to a matching handler; stack unwinding destroys applicable automatic objects.",
+    "worked_example": "try{throw std::runtime_error(\"bad\");}catch(const std::exception& e){}",
+    "quiz": {
+      "prompt": "Does execution resume immediately after the throw in the try block?",
+      "answer": "No",
+      "hints": [
+        "Control transfers to a handler."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Exceptions",
+      "target": "RAII",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Exceptions and how it relates to RAII.",
+    "independent_task": {
+      "prompt": "Design exception handling around a failed file operation.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "throw transfers control to a matching handler; stack unwinding destroys applicable automatic objects.",
+        "try{throw std::runtime_error(\"bad\");}catch(const std::exception& e){}"
+      ],
+      "checkpoint": "Does execution resume immediately after the throw in the try block?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.031",
+    "planning_id": "plan.cpp.031",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Exception safety",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Exception safety",
+    "explanation": "Exception guarantees describe post-failure state: basic preserves invariants, strong leaves state unchanged, no-throw prevents propagation.",
+    "worked_example": "Build replacement data before committing a swap to support a strong guarantee.",
+    "quiz": {
+      "prompt": "Does the basic guarantee require unchanged values?",
+      "answer": "No",
+      "hints": [
+        "It requires valid state and no resource leaks."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Exception safety",
+      "target": "Exceptions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Exception safety and how it relates to Exceptions.",
+    "independent_task": {
+      "prompt": "Design an update that commits only after allocation succeeds.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Exception guarantees describe post-failure state: basic preserves invariants, strong leaves state unchanged, no-throw prevents propagation.",
+        "Build replacement data before committing a swap to support a strong guarantee."
+      ],
+      "checkpoint": "Does the basic guarantee require unchanged values?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.032",
+    "planning_id": "plan.cpp.032",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Lambdas",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Lambdas",
+    "explanation": "A lambda creates a callable closure with parameters, body and optional captures.",
+    "worked_example": "auto f=[](int x){return x*2;}; f(3)=6.",
+    "quiz": {
+      "prompt": "What is f(5)?",
+      "answer": "10",
+      "hints": [
+        "Evaluate the body."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Lambdas",
+      "target": "Captures",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Lambdas and how it relates to Captures.",
+    "independent_task": {
+      "prompt": "Write a predicate testing an integer threshold.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A lambda creates a callable closure with parameters, body and optional captures.",
+        "auto f=[](int x){return x*2;}; f(3)=6."
+      ],
+      "checkpoint": "What is f(5)?",
+      "reveal": "10",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.033",
+    "planning_id": "plan.cpp.033",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Captures",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Captures",
+    "explanation": "Value capture stores a copy at closure creation; reference capture refers to an existing object whose lifetime matters.",
+    "worked_example": "int x=1; auto f=[x]{return x;}; x=2; f()=1.",
+    "quiz": {
+      "prompt": "What would [&x] return while x is alive?",
+      "answer": "2",
+      "hints": [
+        "Reference capture observes current x."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Captures",
+      "target": "Lambdas",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Captures and how it relates to Lambdas.",
+    "independent_task": {
+      "prompt": "Explain why returning a closure capturing a local by reference is dangerous.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Value capture stores a copy at closure creation; reference capture refers to an existing object whose lifetime matters.",
+        "int x=1; auto f=[x]{return x;}; x=2; f()=1."
+      ],
+      "checkpoint": "What would [&x] return while x is alive?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.034",
+    "planning_id": "plan.cpp.034",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Vector",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Vector",
+    "explanation": "std::vector stores elements contiguously and can grow; reallocation invalidates references and iterators to elements.",
+    "worked_example": "v={1,2}; v.push_back(3) makes size 3.",
+    "quiz": {
+      "prompt": "Is capacity necessarily equal to size?",
+      "answer": "No",
+      "hints": [
+        "Capacity describes reserved element storage."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Vector",
+      "target": "Iterators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Vector and how it relates to Iterators.",
+    "independent_task": {
+      "prompt": "Trace size and capacity changes without assuming a growth factor.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::vector stores elements contiguously and can grow; reallocation invalidates references and iterators to elements.",
+        "v={1,2}; v.push_back(3) makes size 3."
+      ],
+      "checkpoint": "Is capacity necessarily equal to size?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.035",
+    "planning_id": "plan.cpp.035",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Deque",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Deque",
+    "explanation": "std::deque supports efficient insertion/removal at both ends and indexed access; storage need not be contiguous.",
+    "worked_example": "push_front(2),push_back(5) gives [2,5].",
+    "quiz": {
+      "prompt": "What does front return?",
+      "answer": "2",
+      "hints": [
+        "Read the first element."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Deque",
+      "target": "Queue",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Deque and how it relates to Queue.",
+    "independent_task": {
+      "prompt": "Implement a bounded double-ended task queue.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::deque supports efficient insertion/removal at both ends and indexed access; storage need not be contiguous.",
+        "push_front(2),push_back(5) gives [2,5]."
+      ],
+      "checkpoint": "What does front return?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.036",
+    "planning_id": "plan.cpp.036",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "List",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply List",
+    "explanation": "std::list is a doubly linked sequence with bidirectional iterators; known-position insertion need not shift other elements.",
+    "worked_example": "Insert 3 before iterator to 5 in [2,5].",
+    "quiz": {
+      "prompt": "Does list provide constant-time operator[] indexing?",
+      "answer": "No",
+      "hints": [
+        "It lacks random-access indexing."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "List",
+      "target": "Iterators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain List and how it relates to Iterators.",
+    "independent_task": {
+      "prompt": "Compare traversal costs of list and vector.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::list is a doubly linked sequence with bidirectional iterators; known-position insertion need not shift other elements.",
+        "Insert 3 before iterator to 5 in [2,5]."
+      ],
+      "checkpoint": "Does list provide constant-time operator[] indexing?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.037",
+    "planning_id": "plan.cpp.037",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Array",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Array",
+    "explanation": "std::array<T,N> stores N elements with fixed size and value semantics.",
+    "worked_example": "std::array<int,3> a{1,2,3}; a.size()=3.",
+    "quiz": {
+      "prompt": "Can push_back increase its size?",
+      "answer": "No",
+      "hints": [
+        "N is part of its type."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Array",
+      "target": "Vector",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Array and how it relates to Vector.",
+    "independent_task": {
+      "prompt": "Choose std::array or vector for a fixed weekly schedule.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::array<T,N> stores N elements with fixed size and value semantics.",
+        "std::array<int,3> a{1,2,3}; a.size()=3."
+      ],
+      "checkpoint": "Can push_back increase its size?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.038",
+    "planning_id": "plan.cpp.038",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "String",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply String",
+    "explanation": "std::string owns a sequence of char elements and manages its storage; size counts char elements, not Unicode graphemes.",
+    "worked_example": "std::string s=\"cat\"; s.size()=3.",
+    "quiz": {
+      "prompt": "What is s.substr(1,2)?",
+      "answer": "at",
+      "hints": [
+        "Start at index 1, take two."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "String",
+      "target": "Vector",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain String and how it relates to Vector.",
+    "independent_task": {
+      "prompt": "Write a function counting occurrences of a character.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::string owns a sequence of char elements and manages its storage; size counts char elements, not Unicode graphemes.",
+        "std::string s=\"cat\"; s.size()=3."
+      ],
+      "checkpoint": "What is s.substr(1,2)?",
+      "reveal": "at",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.039",
+    "planning_id": "plan.cpp.039",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Map",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Map",
+    "explanation": "std::map stores unique ordered keys with associated values and logarithmic lookup/insertion complexity.",
+    "worked_example": "m[\"a\"]=2; m[\"a\"]=3 replaces its mapped value.",
+    "quiz": {
+      "prompt": "How many keys are present?",
+      "answer": "1",
+      "hints": [
+        "Keys are unique."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Map",
+      "target": "Unordered map",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Map and how it relates to Unordered map.",
+    "independent_task": {
+      "prompt": "Implement an ordered frequency report.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::map stores unique ordered keys with associated values and logarithmic lookup/insertion complexity.",
+        "m[\"a\"]=2; m[\"a\"]=3 replaces its mapped value."
+      ],
+      "checkpoint": "How many keys are present?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.040",
+    "planning_id": "plan.cpp.040",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Unordered map",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Unordered map",
+    "explanation": "std::unordered_map uses hashing and equality; average lookup is constant time, worst-case linear.",
+    "worked_example": "Count [2,2,5] using ++m[x].",
+    "quiz": {
+      "prompt": "What count is stored for 2?",
+      "answer": "2",
+      "hints": [
+        "Increment once per occurrence."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Unordered map",
+      "target": "Map",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Unordered map and how it relates to Map.",
+    "independent_task": {
+      "prompt": "Compare ordered output and average lookup costs.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::unordered_map uses hashing and equality; average lookup is constant time, worst-case linear.",
+        "Count [2,2,5] using ++m[x]."
+      ],
+      "checkpoint": "What count is stored for 2?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.041",
+    "planning_id": "plan.cpp.041",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Set",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Set",
+    "explanation": "std::set stores unique keys in comparator order.",
+    "worked_example": "Insert 4,2,4 gives {2,4}.",
+    "quiz": {
+      "prompt": "What is size?",
+      "answer": "2",
+      "hints": [
+        "Duplicate keys are not inserted again."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Set",
+      "target": "Map",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Set and how it relates to Map.",
+    "independent_task": {
+      "prompt": "Use a set to produce sorted distinct values.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::set stores unique keys in comparator order.",
+        "Insert 4,2,4 gives {2,4}."
+      ],
+      "checkpoint": "What is size?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.042",
+    "planning_id": "plan.cpp.042",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Unordered set",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Unordered set",
+    "explanation": "std::unordered_set stores unique hashed keys without sorted iteration guarantees.",
+    "worked_example": "Insert 5 twice; size remains 1.",
+    "quiz": {
+      "prompt": "Is iteration guaranteed ascending?",
+      "answer": "No",
+      "hints": [
+        "Buckets determine traversal, not numeric order."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Unordered set",
+      "target": "Set",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Unordered set and how it relates to Set.",
+    "independent_task": {
+      "prompt": "Use membership checks to detect a duplicate.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::unordered_set stores unique hashed keys without sorted iteration guarantees.",
+        "Insert 5 twice; size remains 1."
+      ],
+      "checkpoint": "Is iteration guaranteed ascending?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.043",
+    "planning_id": "plan.cpp.043",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Stack",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Stack",
+    "explanation": "std::stack is a container adapter exposing LIFO operations; pop removes without returning the element.",
+    "worked_example": "push(3),push(8),top() gives 8.",
+    "quiz": {
+      "prompt": "What is top after pop?",
+      "answer": "3",
+      "hints": [
+        "Remove the last pushed value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Stack",
+      "target": "Deque",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Stack and how it relates to Deque.",
+    "independent_task": {
+      "prompt": "Implement balanced-parentheses checking with a stack.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::stack is a container adapter exposing LIFO operations; pop removes without returning the element.",
+        "push(3),push(8),top() gives 8."
+      ],
+      "checkpoint": "What is top after pop?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.044",
+    "planning_id": "plan.cpp.044",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Queue",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Queue",
+    "explanation": "std::queue is a FIFO adapter exposing front, back, push and pop.",
+    "worked_example": "push(3),push(8),front() gives 3.",
+    "quiz": {
+      "prompt": "What is front after pop?",
+      "answer": "8",
+      "hints": [
+        "Remove the earliest value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Queue",
+      "target": "Deque",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Queue and how it relates to Deque.",
+    "independent_task": {
+      "prompt": "Model a print-job queue.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::queue is a FIFO adapter exposing front, back, push and pop.",
+        "push(3),push(8),front() gives 3."
+      ],
+      "checkpoint": "What is front after pop?",
+      "reveal": "8",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.045",
+    "planning_id": "plan.cpp.045",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Priority queue",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Priority queue",
+    "explanation": "std::priority_queue exposes the highest-priority element; the default comparator places the largest value at top.",
+    "worked_example": "Push 2,9,4; top=9.",
+    "quiz": {
+      "prompt": "What is top after pop?",
+      "answer": "4",
+      "hints": [
+        "The next largest remains."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Priority queue",
+      "target": "Heap",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Priority queue and how it relates to Heap.",
+    "independent_task": {
+      "prompt": "Construct a min-priority queue using std::greater.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::priority_queue exposes the highest-priority element; the default comparator places the largest value at top.",
+        "Push 2,9,4; top=9."
+      ],
+      "checkpoint": "What is top after pop?",
+      "reveal": "4",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.046",
+    "planning_id": "plan.cpp.046",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Iterators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Iterators",
+    "explanation": "Iterators represent positions in ranges; valid operations depend on iterator category and invalidation rules.",
+    "worked_example": "for(auto it=v.begin();it!=v.end();++it) visits elements.",
+    "quiz": {
+      "prompt": "Can end() be dereferenced?",
+      "answer": "No",
+      "hints": [
+        "It denotes the past-the-end position."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Iterators",
+      "target": "Algorithms",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Iterators and how it relates to Algorithms.",
+    "independent_task": {
+      "prompt": "Trace traversal of an empty range.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Iterators represent positions in ranges; valid operations depend on iterator category and invalidation rules.",
+        "for(auto it=v.begin();it!=v.end();++it) visits elements."
+      ],
+      "checkpoint": "Can end() be dereferenced?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.048",
+    "planning_id": "plan.cpp.048",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Algorithms",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Algorithms",
+    "explanation": "Standard algorithms operate on iterator ranges with specified requirements.",
+    "worked_example": "std::find(v.begin(),v.end(),7) searches a range.",
+    "quiz": {
+      "prompt": "What does find return when absent?",
+      "answer": "v.end()",
+      "hints": [
+        "The end iterator is the sentinel result."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Algorithms",
+      "target": "Iterators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Algorithms and how it relates to Iterators.",
+    "independent_task": {
+      "prompt": "Use find and count on a vector.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Standard algorithms operate on iterator ranges with specified requirements.",
+        "std::find(v.begin(),v.end(),7) searches a range."
+      ],
+      "checkpoint": "What does find return when absent?",
+      "reveal": "v.end()",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.049",
+    "planning_id": "plan.cpp.049",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Sort comparator",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Sort comparator",
+    "explanation": "A sort comparator must implement strict weak ordering; it returns true when the first argument precedes the second.",
+    "worked_example": "[](int a,int b){return a>b;} sorts descending.",
+    "quiz": {
+      "prompt": "Is a<=b a valid general sort comparator?",
+      "answer": "No",
+      "hints": [
+        "A strict ordering cannot return true for equal operands."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Sort comparator",
+      "target": "Algorithms",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Sort comparator and how it relates to Algorithms.",
+    "independent_task": {
+      "prompt": "Sort records by score then name with a valid comparator.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A sort comparator must implement strict weak ordering; it returns true when the first argument precedes the second.",
+        "[](int a,int b){return a>b;} sorts descending."
+      ],
+      "checkpoint": "Is a<=b a valid general sort comparator?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.050",
+    "planning_id": "plan.cpp.050",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Lower bound",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Lower bound",
+    "explanation": "lower_bound finds the first element not less than a target in a suitably partitioned range.",
+    "worked_example": "[1,3,3,5], target 3 returns index 1.",
+    "quiz": {
+      "prompt": "Where is lower_bound for 4?",
+      "answer": "3",
+      "hints": [
+        "Find first value >=4."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Lower bound",
+      "target": "Binary search",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Lower bound and how it relates to Binary search.",
+    "independent_task": {
+      "prompt": "Use lower_bound to identify an insertion position.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "lower_bound finds the first element not less than a target in a suitably partitioned range.",
+        "[1,3,3,5], target 3 returns index 1."
+      ],
+      "checkpoint": "Where is lower_bound for 4?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.051",
+    "planning_id": "plan.cpp.051",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Upper bound",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Upper bound",
+    "explanation": "upper_bound finds the first element greater than a target in a suitably partitioned range.",
+    "worked_example": "[1,3,3,5], target 3 returns index 3.",
+    "quiz": {
+      "prompt": "How many 3s using upper minus lower bound?",
+      "answer": "2",
+      "hints": [
+        "Subtract the first matching index from the first greater index."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Upper bound",
+      "target": "Lower bound",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Upper bound and how it relates to Lower bound.",
+    "independent_task": {
+      "prompt": "Find the count of a value in a sorted vector.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "upper_bound finds the first element greater than a target in a suitably partitioned range.",
+        "[1,3,3,5], target 3 returns index 3."
+      ],
+      "checkpoint": "How many 3s using upper minus lower bound?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.052",
+    "planning_id": "plan.cpp.052",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Erase remove",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Erase remove",
+    "explanation": "remove compacts retained elements and returns a new logical end; vector erase then removes the tail.",
+    "worked_example": "v.erase(std::remove(v.begin(),v.end(),2),v.end());",
+    "quiz": {
+      "prompt": "Does remove alone shrink vector size?",
+      "answer": "No",
+      "hints": [
+        "It rearranges elements within the range."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Erase remove",
+      "target": "Vector",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Erase remove and how it relates to Vector.",
+    "independent_task": {
+      "prompt": "Remove every negative value from a vector.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "remove compacts retained elements and returns a new logical end; vector erase then removes the tail.",
+        "v.erase(std::remove(v.begin(),v.end(),2),v.end());"
+      ],
+      "checkpoint": "Does remove alone shrink vector size?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.053",
+    "planning_id": "plan.cpp.053",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Optional",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Optional",
+    "explanation": "std::optional represents either an engaged value or no value; check engagement before unchecked dereference.",
+    "worked_example": "optional<int> x=0; x.has_value() is true.",
+    "quiz": {
+      "prompt": "Is a stored zero equivalent to disengagement?",
+      "answer": "No",
+      "hints": [
+        "Presence and numeric value differ."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Optional",
+      "target": "Error handling",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Optional and how it relates to Error handling.",
+    "independent_task": {
+      "prompt": "Return optional index from a search.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::optional represents either an engaged value or no value; check engagement before unchecked dereference.",
+        "optional<int> x=0; x.has_value() is true."
+      ],
+      "checkpoint": "Is a stored zero equivalent to disengagement?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.054",
+    "planning_id": "plan.cpp.054",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Variant",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Variant",
+    "explanation": "std::variant stores one active alternative from a declared set of types.",
+    "worked_example": "variant<int,string> v=3; holds_alternative<int>(v) is true.",
+    "quiz": {
+      "prompt": "Can get<string>(v) succeed while int is active?",
+      "answer": "No",
+      "hints": [
+        "Wrong alternative access throws bad_variant_access."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Variant",
+      "target": "Unions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Variant and how it relates to Unions.",
+    "independent_task": {
+      "prompt": "Model a result containing either a number or a message.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "std::variant stores one active alternative from a declared set of types.",
+        "variant<int,string> v=3; holds_alternative<int>(v) is true."
+      ],
+      "checkpoint": "Can get<string>(v) succeed while int is active?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.055",
+    "planning_id": "plan.cpp.055",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Streams",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Streams",
+    "explanation": "C++ stream operators support formatted IO; stream state must be checked after extraction.",
+    "worked_example": "int x; if(cin>>x) uses a successful extraction.",
+    "quiz": {
+      "prompt": "Should x be used without checking extraction success?",
+      "answer": "No",
+      "hints": [
+        "Input may fail."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Streams",
+      "target": "Exceptions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Streams and how it relates to Exceptions.",
+    "independent_task": {
+      "prompt": "Read a sequence of ints until input failure.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "C++ stream operators support formatted IO; stream state must be checked after extraction.",
+        "int x; if(cin>>x) uses a successful extraction."
+      ],
+      "checkpoint": "Should x be used without checking extraction success?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.056",
+    "planning_id": "plan.cpp.056",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Move semantics",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Move semantics",
+    "explanation": "Moving allows resource transfer through rvalue overloads; std::move alone only converts value category.",
+    "worked_example": "std::move(x) passed to a const-reference function need not change x.",
+    "quiz": {
+      "prompt": "Does evaluating std::move(x) alone clear x?",
+      "answer": "No",
+      "hints": [
+        "No move operation is invoked by the cast itself."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Move semantics",
+      "target": "Value categories",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Move semantics and how it relates to Value categories.",
+    "independent_task": {
+      "prompt": "Compare copying and moving a vector.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Moving allows resource transfer through rvalue overloads; std::move alone only converts value category.",
+        "std::move(x) passed to a const-reference function need not change x."
+      ],
+      "checkpoint": "Does evaluating std::move(x) alone clear x?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.057",
+    "planning_id": "plan.cpp.057",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Value categories",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Value categories",
+    "explanation": "C++ expression categories distinguish identity and value behavior, influencing reference binding and overloads.",
+    "worked_example": "Named int x is an lvalue expression; literal 3 is a prvalue.",
+    "quiz": {
+      "prompt": "Is a named variable declared int&& an lvalue expression when named?",
+      "answer": "Yes",
+      "hints": [
+        "A named variable expression has identity."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Value categories",
+      "target": "Move semantics",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Value categories and how it relates to Move semantics.",
+    "independent_task": {
+      "prompt": "Classify x, 3 and std::move(x).",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "C++ expression categories distinguish identity and value behavior, influencing reference binding and overloads.",
+        "Named int x is an lvalue expression; literal 3 is a prvalue."
+      ],
+      "checkpoint": "Is a named variable declared int&& an lvalue expression when named?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.058",
+    "planning_id": "plan.cpp.058",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Complexity",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Complexity",
+    "explanation": "Container and algorithm choices have documented time bounds; amortized bounds differ from per-operation worst-case.",
+    "worked_example": "vector push_back is amortized constant time but may reallocate.",
+    "quiz": {
+      "prompt": "Can a single push_back take linear time?",
+      "answer": "Yes",
+      "hints": [
+        "Reallocation can move existing elements."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Complexity",
+      "target": "Vector",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Complexity and how it relates to Vector.",
+    "independent_task": {
+      "prompt": "Compare frequent middle insertions in vector and list.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Container and algorithm choices have documented time bounds; amortized bounds differ from per-operation worst-case.",
+        "vector push_back is amortized constant time but may reallocate."
+      ],
+      "checkpoint": "Can a single push_back take linear time?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.cpp.059",
+    "planning_id": "plan.cpp.059",
+    "canonical_skill_id": null,
+    "domain": "cpp",
+    "topic": "Testing",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Testing",
+    "explanation": "Use assertions or a test framework to check class invariants, outputs and exception behavior.",
+    "worked_example": "A counter rejecting negative increments should retain valid state.",
+    "quiz": {
+      "prompt": "Should invalid input behavior be tested?",
+      "answer": "Yes",
+      "hints": [
+        "It is part of the contract."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Testing",
+      "target": "Exception safety",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Testing and how it relates to Exception safety.",
+    "independent_task": {
+      "prompt": "Write tests for empty and singleton vector search.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Use assertions or a test framework to check class invariants, outputs and exception behavior.",
+        "A counter rejecting negative increments should retain valid state."
+      ],
+      "checkpoint": "Should invalid input behavior be tested?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  }
+]

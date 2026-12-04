@@ -1,0 +1,2117 @@
+[
+  {
+    "lesson_id": "draft.batchA.plan.python.001",
+    "planning_id": "plan.python.001",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Names and objects",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Names and objects",
+    "explanation": "Python names bind to objects; assignment changes a binding rather than copying the object.",
+    "worked_example": "a=[1]; b=a binds both names to one list.",
+    "quiz": {
+      "prompt": "Does b=a create another list?",
+      "answer": "No",
+      "hints": [
+        "Track object identity rather than names."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Names and objects",
+      "target": "Aliasing",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Names and objects and how it relates to Aliasing.",
+    "independent_task": {
+      "prompt": "Draw the object graph after rebinding b to a new list.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Python names bind to objects; assignment changes a binding rather than copying the object.",
+        "a=[1]; b=a binds both names to one list."
+      ],
+      "checkpoint": "Does b=a create another list?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.002",
+    "planning_id": "plan.python.002",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Numbers",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Numbers",
+    "explanation": "Python int has arbitrary precision subject to resources; float uses finite precision, usually binary64.",
+    "worked_example": "10**30 is an exact integer; 0.1+0.2 may not equal 0.3.",
+    "quiz": {
+      "prompt": "What is 7//3?",
+      "answer": "2",
+      "hints": [
+        "Floor division rounds toward negative infinity."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Numbers",
+      "target": "Operators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Numbers and how it relates to Operators.",
+    "independent_task": {
+      "prompt": "Compare -7//3 with truncating division.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Python int has arbitrary precision subject to resources; float uses finite precision, usually binary64.",
+        "10**30 is an exact integer; 0.1+0.2 may not equal 0.3."
+      ],
+      "checkpoint": "What is 7//3?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.003",
+    "planning_id": "plan.python.003",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Strings",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Strings",
+    "explanation": "Python str is an immutable Unicode sequence; operations construct new strings.",
+    "worked_example": "s='cat'; s.upper() returns 'CAT' without changing s.",
+    "quiz": {
+      "prompt": "What is s afterward?",
+      "answer": "cat",
+      "hints": [
+        "Strings cannot be modified in place."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Strings",
+      "target": "Slicing",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Strings and how it relates to Slicing.",
+    "independent_task": {
+      "prompt": "Construct a new string with its first character replaced.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Python str is an immutable Unicode sequence; operations construct new strings.",
+        "s='cat'; s.upper() returns 'CAT' without changing s."
+      ],
+      "checkpoint": "What is s afterward?",
+      "reveal": "cat",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.004",
+    "planning_id": "plan.python.004",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Slicing",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Slicing",
+    "explanation": "A slice selects positions using start, exclusive stop and optional step.",
+    "worked_example": "'abcdef'[1:5:2] gives 'bd'.",
+    "quiz": {
+      "prompt": "What is 'abc'[::-1]?",
+      "answer": "cba",
+      "hints": [
+        "A negative step traverses backward."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Slicing",
+      "target": "Strings",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Slicing and how it relates to Strings.",
+    "independent_task": {
+      "prompt": "Trace a slice with negative bounds.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A slice selects positions using start, exclusive stop and optional step.",
+        "'abcdef'[1:5:2] gives 'bd'."
+      ],
+      "checkpoint": "What is 'abc'[::-1]?",
+      "reveal": "cba",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.005",
+    "planning_id": "plan.python.005",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Lists",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Lists",
+    "explanation": "Lists are mutable ordered sequences supporting indexed access and append.",
+    "worked_example": "a=[1,2]; a.append(3) gives [1,2,3].",
+    "quiz": {
+      "prompt": "What does a.pop() return?",
+      "answer": "3",
+      "hints": [
+        "Default pop removes the last element."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Lists",
+      "target": "Mutability",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Lists and how it relates to Mutability.",
+    "independent_task": {
+      "prompt": "Implement removal of the first matching item with absence handling.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Lists are mutable ordered sequences supporting indexed access and append.",
+        "a=[1,2]; a.append(3) gives [1,2,3]."
+      ],
+      "checkpoint": "What does a.pop() return?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.006",
+    "planning_id": "plan.python.006",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Tuples",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Tuples",
+    "explanation": "Tuples are immutable sequences; contained mutable objects may still change.",
+    "worked_example": "t=([1],2); t[0].append(3) changes the contained list.",
+    "quiz": {
+      "prompt": "Can t[1]=4 succeed?",
+      "answer": "No",
+      "hints": [
+        "Tuple slots cannot be reassigned."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Tuples",
+      "target": "Mutability",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Tuples and how it relates to Mutability.",
+    "independent_task": {
+      "prompt": "Explain why a tuple containing a list is not hashable.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Tuples are immutable sequences; contained mutable objects may still change.",
+        "t=([1],2); t[0].append(3) changes the contained list."
+      ],
+      "checkpoint": "Can t[1]=4 succeed?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.007",
+    "planning_id": "plan.python.007",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Sets",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Sets",
+    "explanation": "Sets store unique hashable elements with no guaranteed iteration order.",
+    "worked_example": "set([2,2,5]) contains two elements.",
+    "quiz": {
+      "prompt": "What is len({1,1,2})?",
+      "answer": "2",
+      "hints": [
+        "Duplicates collapse."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Sets",
+      "target": "Dictionaries",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Sets and how it relates to Dictionaries.",
+    "independent_task": {
+      "prompt": "Find common values in two sets.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Sets store unique hashable elements with no guaranteed iteration order.",
+        "set([2,2,5]) contains two elements."
+      ],
+      "checkpoint": "What is len({1,1,2})?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.008",
+    "planning_id": "plan.python.008",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Dictionaries",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Dictionaries",
+    "explanation": "Dictionaries map unique hashable keys to values and preserve insertion order in modern Python.",
+    "worked_example": "d={'a':1}; d['a']=2 replaces its value.",
+    "quiz": {
+      "prompt": "What is len(d)?",
+      "answer": "1",
+      "hints": [
+        "Updating an existing key does not add another."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Dictionaries",
+      "target": "Hashing",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Dictionaries and how it relates to Hashing.",
+    "independent_task": {
+      "prompt": "Count character frequencies with get.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Dictionaries map unique hashable keys to values and preserve insertion order in modern Python.",
+        "d={'a':1}; d['a']=2 replaces its value."
+      ],
+      "checkpoint": "What is len(d)?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.009",
+    "planning_id": "plan.python.009",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Mutability",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Mutability",
+    "explanation": "Mutable objects can change state without changing identity; immutable objects cannot.",
+    "worked_example": "a=[1]; a.append(2) mutates a.",
+    "quiz": {
+      "prompt": "Is an int mutable?",
+      "answer": "No",
+      "hints": [
+        "Arithmetic produces a value rather than mutating an int."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Mutability",
+      "target": "Names and objects",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Mutability and how it relates to Names and objects.",
+    "independent_task": {
+      "prompt": "Compare list append and integer addition under aliases.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Mutable objects can change state without changing identity; immutable objects cannot.",
+        "a=[1]; a.append(2) mutates a."
+      ],
+      "checkpoint": "Is an int mutable?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.010",
+    "planning_id": "plan.python.010",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Aliasing",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Aliasing",
+    "explanation": "Multiple references can refer to the same mutable object, so changes are visible through aliases.",
+    "worked_example": "a=[1]; b=a; b.append(2) makes a=[1,2].",
+    "quiz": {
+      "prompt": "What is len(a)?",
+      "answer": "2",
+      "hints": [
+        "Both names refer to one list."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Aliasing",
+      "target": "Shallow copy",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Aliasing and how it relates to Shallow copy.",
+    "independent_task": {
+      "prompt": "Draw a diagram after b is rebound to [].",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Multiple references can refer to the same mutable object, so changes are visible through aliases.",
+        "a=[1]; b=a; b.append(2) makes a=[1,2]."
+      ],
+      "checkpoint": "What is len(a)?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.011",
+    "planning_id": "plan.python.011",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Shallow copy",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Shallow copy",
+    "explanation": "A shallow copy creates a new outer container while reusing references to its members.",
+    "worked_example": "a=[[1]]; b=a.copy(); b[0].append(2) changes a[0].",
+    "quiz": {
+      "prompt": "Are a and b the same outer list?",
+      "answer": "No",
+      "hints": [
+        "Only nested references are shared."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Shallow copy",
+      "target": "Deep copy",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Shallow copy and how it relates to Deep copy.",
+    "independent_task": {
+      "prompt": "Compare appending to b with appending to b[0].",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A shallow copy creates a new outer container while reusing references to its members.",
+        "a=[[1]]; b=a.copy(); b[0].append(2) changes a[0]."
+      ],
+      "checkpoint": "Are a and b the same outer list?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.012",
+    "planning_id": "plan.python.012",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Deep copy",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Deep copy",
+    "explanation": "copy.deepcopy recursively copies object graphs according to copy rules and memoization.",
+    "worked_example": "a=[[1]]; b=deepcopy(a); b[0].append(2) leaves a unchanged.",
+    "quiz": {
+      "prompt": "What is a[0] afterward?",
+      "answer": "[1]",
+      "hints": [
+        "The nested list is copied too."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Deep copy",
+      "target": "Shallow copy",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Deep copy and how it relates to Shallow copy.",
+    "independent_task": {
+      "prompt": "Test a nested dictionary copy.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "copy.deepcopy recursively copies object graphs according to copy rules and memoization.",
+        "a=[[1]]; b=deepcopy(a); b[0].append(2) leaves a unchanged."
+      ],
+      "checkpoint": "What is a[0] afterward?",
+      "reveal": "[1]",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.013",
+    "planning_id": "plan.python.013",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Truthiness",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Truthiness",
+    "explanation": "Conditions use truth testing; empty containers and numeric zero are false, while nonempty strings are true.",
+    "worked_example": "bool('0') is True.",
+    "quiz": {
+      "prompt": "What is bool([])?",
+      "answer": "False",
+      "hints": [
+        "The list is empty."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Truthiness",
+      "target": "Branching",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Truthiness and how it relates to Branching.",
+    "independent_task": {
+      "prompt": "Distinguish None from an empty list when validating input.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Conditions use truth testing; empty containers and numeric zero are false, while nonempty strings are true.",
+        "bool('0') is True."
+      ],
+      "checkpoint": "What is bool([])?",
+      "reveal": "False",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.014",
+    "planning_id": "plan.python.014",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Operators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Operators",
+    "explanation": "Python / returns true division, // floor division, and % obeys the division remainder identity.",
+    "worked_example": "-7//3=-3 and -7%3=2.",
+    "quiz": {
+      "prompt": "What is 7%3?",
+      "answer": "1",
+      "hints": [
+        "Compute remainder from quotient."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Operators",
+      "target": "Numbers",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Operators and how it relates to Numbers.",
+    "independent_task": {
+      "prompt": "Explain the identity a=b*(a//b)+a%b.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Python / returns true division, // floor division, and % obeys the division remainder identity.",
+        "-7//3=-3 and -7%3=2."
+      ],
+      "checkpoint": "What is 7%3?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.015",
+    "planning_id": "plan.python.015",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Branching",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Branching",
+    "explanation": "if/elif/else selects the first true branch or the fallback.",
+    "worked_example": "x=5; if x>0 followed by elif x>3 selects first branch.",
+    "quiz": {
+      "prompt": "Can both bodies execute in this chain?",
+      "answer": "No",
+      "hints": [
+        "elif is considered only when earlier conditions fail."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Branching",
+      "target": "Truthiness",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Branching and how it relates to Truthiness.",
+    "independent_task": {
+      "prompt": "Implement three mutually exclusive grade bands.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "if/elif/else selects the first true branch or the fallback.",
+        "x=5; if x>0 followed by elif x>3 selects first branch."
+      ],
+      "checkpoint": "Can both bodies execute in this chain?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.016",
+    "planning_id": "plan.python.016",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Loops",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Loops",
+    "explanation": "for iterates over an iterable; while repeats while its condition is true.",
+    "worked_example": "for x in [2,4]: prints 2 then 4.",
+    "quiz": {
+      "prompt": "How many iterations for an empty list?",
+      "answer": "0",
+      "hints": [
+        "There are no yielded values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Loops",
+      "target": "Iterators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Loops and how it relates to Iterators.",
+    "independent_task": {
+      "prompt": "Write a loop counting values greater than a threshold.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "for iterates over an iterable; while repeats while its condition is true.",
+        "for x in [2,4]: prints 2 then 4."
+      ],
+      "checkpoint": "How many iterations for an empty list?",
+      "reveal": "0",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.017",
+    "planning_id": "plan.python.017",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Range",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Range",
+    "explanation": "range represents an arithmetic progression with exclusive stop and nonzero step.",
+    "worked_example": "list(range(2,8,2)) gives [2,4,6].",
+    "quiz": {
+      "prompt": "What is len(range(5))?",
+      "answer": "5",
+      "hints": [
+        "Values are 0 through 4."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Range",
+      "target": "Loops",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Range and how it relates to Loops.",
+    "independent_task": {
+      "prompt": "Construct a descending range from 5 to 1 inclusive.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "range represents an arithmetic progression with exclusive stop and nonzero step.",
+        "list(range(2,8,2)) gives [2,4,6]."
+      ],
+      "checkpoint": "What is len(range(5))?",
+      "reveal": "5",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.018",
+    "planning_id": "plan.python.018",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Comprehensions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Comprehensions",
+    "explanation": "Comprehensions build containers from iteration with optional filters.",
+    "worked_example": "[x*x for x in range(4) if x%2==0] yields [0,4].",
+    "quiz": {
+      "prompt": "Which input values survive?",
+      "answer": "0 and 2",
+      "hints": [
+        "Filter before computing the expression."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Comprehensions",
+      "target": "Loops",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Comprehensions and how it relates to Loops.",
+    "independent_task": {
+      "prompt": "Rewrite the comprehension as an explicit loop.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Comprehensions build containers from iteration with optional filters.",
+        "[x*x for x in range(4) if x%2==0] yields [0,4]."
+      ],
+      "checkpoint": "Which input values survive?",
+      "reveal": "0 and 2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.019",
+    "planning_id": "plan.python.019",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Functions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Functions",
+    "explanation": "def creates a function object; return supplies its result, defaulting to None if execution falls through.",
+    "worked_example": "def add(a,b): return a+b.",
+    "quiz": {
+      "prompt": "What is add(2,4)?",
+      "answer": "6",
+      "hints": [
+        "Evaluate the return expression."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Functions",
+      "target": "Arguments",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Functions and how it relates to Arguments.",
+    "independent_task": {
+      "prompt": "Write a function returning a pair of min and max.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "def creates a function object; return supplies its result, defaulting to None if execution falls through.",
+        "def add(a,b): return a+b."
+      ],
+      "checkpoint": "What is add(2,4)?",
+      "reveal": "6",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.020",
+    "planning_id": "plan.python.020",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Arguments",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Arguments",
+    "explanation": "Python arguments bind objects to parameters; defaults are evaluated when the function is defined.",
+    "worked_example": "def f(x=3): return x; f() returns 3.",
+    "quiz": {
+      "prompt": "Why avoid a mutable list default for per-call storage?",
+      "answer": "It is reused across calls.",
+      "hints": [
+        "Default objects are created at definition time."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Arguments",
+      "target": "Mutability",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Arguments and how it relates to Mutability.",
+    "independent_task": {
+      "prompt": "Repair a mutable default using None.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Python arguments bind objects to parameters; defaults are evaluated when the function is defined.",
+        "def f(x=3): return x; f() returns 3."
+      ],
+      "checkpoint": "Why avoid a mutable list default for per-call storage?",
+      "reveal": "It is reused across calls.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.022",
+    "planning_id": "plan.python.022",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Scope",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Scope",
+    "explanation": "Name lookup commonly follows local, enclosing, global and built-in scopes; assignment normally makes a name local.",
+    "worked_example": "A function assigning x=2 has a local x unless declared otherwise.",
+    "quiz": {
+      "prompt": "Does that change global x automatically?",
+      "answer": "No",
+      "hints": [
+        "Local binding shadows the global."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Scope",
+      "target": "Closures",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Scope and how it relates to Closures.",
+    "independent_task": {
+      "prompt": "Trace a local and global variable with the same name.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Name lookup commonly follows local, enclosing, global and built-in scopes; assignment normally makes a name local.",
+        "A function assigning x=2 has a local x unless declared otherwise."
+      ],
+      "checkpoint": "Does that change global x automatically?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.023",
+    "planning_id": "plan.python.023",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Closures",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Closures",
+    "explanation": "A nested function can retain access to free variables from its enclosing function.",
+    "worked_example": "make_adder(3) returns lambda x:x+3.",
+    "quiz": {
+      "prompt": "What does the returned function produce for 4?",
+      "answer": "7",
+      "hints": [
+        "Retained n is 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Closures",
+      "target": "Scope",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Closures and how it relates to Scope.",
+    "independent_task": {
+      "prompt": "Build a closure retaining a threshold.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A nested function can retain access to free variables from its enclosing function.",
+        "make_adder(3) returns lambda x:x+3."
+      ],
+      "checkpoint": "What does the returned function produce for 4?",
+      "reveal": "7",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.024",
+    "planning_id": "plan.python.024",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Lambda",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Lambda",
+    "explanation": "lambda creates an anonymous function consisting of a single expression.",
+    "worked_example": "f=lambda x:x+1; f(2)=3.",
+    "quiz": {
+      "prompt": "Can a lambda body contain a statement suite?",
+      "answer": "No",
+      "hints": [
+        "It is an expression, not def syntax."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Lambda",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Lambda and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Use a lambda as a sorting key.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "lambda creates an anonymous function consisting of a single expression.",
+        "f=lambda x:x+1; f(2)=3."
+      ],
+      "checkpoint": "Can a lambda body contain a statement suite?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.025",
+    "planning_id": "plan.python.025",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Decorators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Decorators",
+    "explanation": "A decorator transforms or replaces a function or class at definition time.",
+    "worked_example": "@deco above def f means f=deco(f).",
+    "quiz": {
+      "prompt": "When is deco applied?",
+      "answer": "At definition time",
+      "hints": [
+        "It wraps the newly defined function."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Decorators",
+      "target": "Closures",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Decorators and how it relates to Closures.",
+    "independent_task": {
+      "prompt": "Write a decorator logging calls while preserving return values.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A decorator transforms or replaces a function or class at definition time.",
+        "@deco above def f means f=deco(f)."
+      ],
+      "checkpoint": "When is deco applied?",
+      "reveal": "At definition time",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.026",
+    "planning_id": "plan.python.026",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Iterators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Iterators",
+    "explanation": "An iterator yields successive items through next and signals exhaustion with StopIteration.",
+    "worked_example": "it=iter([2,3]); next(it) yields 2 then 3.",
+    "quiz": {
+      "prompt": "What happens on a third next(it)?",
+      "answer": "StopIteration",
+      "hints": [
+        "The iterator is exhausted."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Iterators",
+      "target": "Loops",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Iterators and how it relates to Loops.",
+    "independent_task": {
+      "prompt": "Trace two independent iterators over one list.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An iterator yields successive items through next and signals exhaustion with StopIteration.",
+        "it=iter([2,3]); next(it) yields 2 then 3."
+      ],
+      "checkpoint": "What happens on a third next(it)?",
+      "reveal": "StopIteration",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.028",
+    "planning_id": "plan.python.028",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Exceptions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Exceptions",
+    "explanation": "Exceptions transfer control to a matching handler; finally executes on ordinary exits including exception propagation.",
+    "worked_example": "try: int('x') raises ValueError caught by except ValueError.",
+    "quiz": {
+      "prompt": "Which exception does int('x') raise?",
+      "answer": "ValueError",
+      "hints": [
+        "The text is not a valid integer."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Exceptions",
+      "target": "Context managers",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Exceptions and how it relates to Context managers.",
+    "independent_task": {
+      "prompt": "Handle invalid numeric input without swallowing unrelated exceptions.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Exceptions transfer control to a matching handler; finally executes on ordinary exits including exception propagation.",
+        "try: int('x') raises ValueError caught by except ValueError."
+      ],
+      "checkpoint": "Which exception does int('x') raise?",
+      "reveal": "ValueError",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.029",
+    "planning_id": "plan.python.029",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Context managers",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Context managers",
+    "explanation": "with calls context management methods to establish and release a context.",
+    "worked_example": "with open('a.txt') as f: f.read() closes f on exit.",
+    "quiz": {
+      "prompt": "Does file cleanup need a normal return only?",
+      "answer": "No",
+      "hints": [
+        "The context manager handles exception exits too."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Context managers",
+      "target": "Files",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Context managers and how it relates to Files.",
+    "independent_task": {
+      "prompt": "Design a context manager usage for writing output.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "with calls context management methods to establish and release a context.",
+        "with open('a.txt') as f: f.read() closes f on exit."
+      ],
+      "checkpoint": "Does file cleanup need a normal return only?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.030",
+    "planning_id": "plan.python.030",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Files",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Files",
+    "explanation": "Files can be opened in text or binary mode; encoding matters for text.",
+    "worked_example": "open('a.txt','w',encoding='utf-8') truncates existing content on successful open.",
+    "quiz": {
+      "prompt": "Which mode appends text?",
+      "answer": "a",
+      "hints": [
+        "Append mode writes at the end."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Files",
+      "target": "Context managers",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Files and how it relates to Context managers.",
+    "independent_task": {
+      "prompt": "Read a file line by line with explicit encoding.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Files can be opened in text or binary mode; encoding matters for text.",
+        "open('a.txt','w',encoding='utf-8') truncates existing content on successful open."
+      ],
+      "checkpoint": "Which mode appends text?",
+      "reveal": "a",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.031",
+    "planning_id": "plan.python.031",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Modules",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Modules",
+    "explanation": "A module groups definitions in a namespace; import executes module-level code on initial normal import.",
+    "worked_example": "import math; math.sqrt(9)=3.0.",
+    "quiz": {
+      "prompt": "What namespace provides sqrt here?",
+      "answer": "math",
+      "hints": [
+        "Access the qualified attribute."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Modules",
+      "target": "Packages",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Modules and how it relates to Packages.",
+    "independent_task": {
+      "prompt": "Separate a calculation into a reusable module and entry script.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A module groups definitions in a namespace; import executes module-level code on initial normal import.",
+        "import math; math.sqrt(9)=3.0."
+      ],
+      "checkpoint": "What namespace provides sqrt here?",
+      "reveal": "math",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.032",
+    "planning_id": "plan.python.032",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Packages",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Packages",
+    "explanation": "Packages organize modules under dotted names; regular packages commonly use __init__.py and namespace packages can omit it.",
+    "worked_example": "import pkg.tools loads tools in pkg.",
+    "quiz": {
+      "prompt": "Must every Python package have __init__.py?",
+      "answer": "No",
+      "hints": [
+        "Namespace packages are an exception."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Packages",
+      "target": "Modules",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Packages and how it relates to Modules.",
+    "independent_task": {
+      "prompt": "Sketch a package layout with tests.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Packages organize modules under dotted names; regular packages commonly use __init__.py and namespace packages can omit it.",
+        "import pkg.tools loads tools in pkg."
+      ],
+      "checkpoint": "Must every Python package have __init__.py?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.033",
+    "planning_id": "plan.python.033",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Classes",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Classes",
+    "explanation": "A class defines attributes and methods; instances carry their own state and resolve attributes through their class.",
+    "worked_example": "class Counter with __init__ assigning self.n=0.",
+    "quiz": {
+      "prompt": "What is self in an instance method?",
+      "answer": "The instance argument",
+      "hints": [
+        "Bound methods supply the instance."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Classes",
+      "target": "Instance attributes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Classes and how it relates to Instance attributes.",
+    "independent_task": {
+      "prompt": "Implement a Counter with increment.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A class defines attributes and methods; instances carry their own state and resolve attributes through their class.",
+        "class Counter with __init__ assigning self.n=0."
+      ],
+      "checkpoint": "What is self in an instance method?",
+      "reveal": "The instance argument",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.034",
+    "planning_id": "plan.python.034",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Instance attributes",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Instance attributes",
+    "explanation": "Instance attributes belong to a particular object; assignment to self.name typically sets that instance's attribute.",
+    "worked_example": "a.n=2; b.n=5 for separate Counter objects.",
+    "quiz": {
+      "prompt": "Does updating a.n automatically update b.n?",
+      "answer": "No",
+      "hints": [
+        "They are different instances."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Instance attributes",
+      "target": "Class attributes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Instance attributes and how it relates to Class attributes.",
+    "independent_task": {
+      "prompt": "Create two independent accounts and test their balances.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Instance attributes belong to a particular object; assignment to self.name typically sets that instance's attribute.",
+        "a.n=2; b.n=5 for separate Counter objects."
+      ],
+      "checkpoint": "Does updating a.n automatically update b.n?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.035",
+    "planning_id": "plan.python.035",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Class attributes",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Class attributes",
+    "explanation": "Class attributes are shared through class lookup until shadowed; mutable class attributes can unintentionally share state.",
+    "worked_example": "class C: items=[]; C().items.append(1) changes the shared list.",
+    "quiz": {
+      "prompt": "Why use self.items=[] in __init__?",
+      "answer": "To give each instance its own list.",
+      "hints": [
+        "Avoid sharing mutable state accidentally."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Class attributes",
+      "target": "Instance attributes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Class attributes and how it relates to Instance attributes.",
+    "independent_task": {
+      "prompt": "Repair a shared-list bug.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Class attributes are shared through class lookup until shadowed; mutable class attributes can unintentionally share state.",
+        "class C: items=[]; C().items.append(1) changes the shared list."
+      ],
+      "checkpoint": "Why use self.items=[] in __init__?",
+      "reveal": "To give each instance its own list.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.036",
+    "planning_id": "plan.python.036",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Inheritance",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Inheritance",
+    "explanation": "A subclass can extend or override base behavior; super follows the method resolution order.",
+    "worked_example": "class Dog(Animal) overrides speak.",
+    "quiz": {
+      "prompt": "Which speak is called on a Dog instance?",
+      "answer": "Dog.speak",
+      "hints": [
+        "Lookup finds the subclass implementation first."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Inheritance",
+      "target": "MRO",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Inheritance and how it relates to MRO.",
+    "independent_task": {
+      "prompt": "Write a subclass extending a base initializer.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A subclass can extend or override base behavior; super follows the method resolution order.",
+        "class Dog(Animal) overrides speak."
+      ],
+      "checkpoint": "Which speak is called on a Dog instance?",
+      "reveal": "Dog.speak",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.037",
+    "planning_id": "plan.python.037",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "MRO",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply MRO",
+    "explanation": "Python uses C3 linearization to determine class lookup order in multiple inheritance.",
+    "worked_example": "class D(B,C) with both B,C deriving A typically has D,B,C,A,object order if consistent.",
+    "quiz": {
+      "prompt": "Does super always mean the first syntactic parent?",
+      "answer": "No",
+      "hints": [
+        "It follows MRO from the current class."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "MRO",
+      "target": "Inheritance",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain MRO and how it relates to Inheritance.",
+    "independent_task": {
+      "prompt": "Inspect __mro__ for a diamond hierarchy.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Python uses C3 linearization to determine class lookup order in multiple inheritance.",
+        "class D(B,C) with both B,C deriving A typically has D,B,C,A,object order if consistent."
+      ],
+      "checkpoint": "Does super always mean the first syntactic parent?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.038",
+    "planning_id": "plan.python.038",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Properties",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Properties",
+    "explanation": "property exposes method-backed attribute access; setters can enforce invariants.",
+    "worked_example": "@property def balance(self): return self._balance.",
+    "quiz": {
+      "prompt": "Can a property have no setter?",
+      "answer": "Yes",
+      "hints": [
+        "A getter-only property is read-only through that interface."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Properties",
+      "target": "Classes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Properties and how it relates to Classes.",
+    "independent_task": {
+      "prompt": "Design a validated temperature property.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "property exposes method-backed attribute access; setters can enforce invariants.",
+        "@property def balance(self): return self._balance."
+      ],
+      "checkpoint": "Can a property have no setter?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.039",
+    "planning_id": "plan.python.039",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Dataclasses",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Dataclasses",
+    "explanation": "dataclass generates methods from declared fields; default_factory creates per-instance mutable defaults.",
+    "worked_example": "@dataclass class Point: x:int; y:int.",
+    "quiz": {
+      "prompt": "What decorator generates an initializer by default?",
+      "answer": "dataclass",
+      "hints": [
+        "Field annotations describe constructor parameters."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Dataclasses",
+      "target": "Class attributes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Dataclasses and how it relates to Class attributes.",
+    "independent_task": {
+      "prompt": "Create a record with a list field using default_factory.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "dataclass generates methods from declared fields; default_factory creates per-instance mutable defaults.",
+        "@dataclass class Point: x:int; y:int."
+      ],
+      "checkpoint": "What decorator generates an initializer by default?",
+      "reveal": "dataclass",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.040",
+    "planning_id": "plan.python.040",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Type hints",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Type hints",
+    "explanation": "Annotations communicate expected types to tools; Python generally does not enforce them at runtime automatically.",
+    "worked_example": "def f(x:int)->int: return x+1.",
+    "quiz": {
+      "prompt": "Does an annotation by itself reject a string before function execution?",
+      "answer": "No",
+      "hints": [
+        "Runtime validation is separate."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Type hints",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Type hints and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Annotate a dictionary frequency function.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Annotations communicate expected types to tools; Python generally does not enforce them at runtime automatically.",
+        "def f(x:int)->int: return x+1."
+      ],
+      "checkpoint": "Does an annotation by itself reject a string before function execution?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.041",
+    "planning_id": "plan.python.041",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Equality and identity",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Equality and identity",
+    "explanation": "== compares values using equality behavior; is compares object identity.",
+    "worked_example": "a=[1]; b=[1]; a==b True, a is b False.",
+    "quiz": {
+      "prompt": "Which operator checks identity?",
+      "answer": "is",
+      "hints": [
+        "Two equal lists can be distinct objects."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Equality and identity",
+      "target": "Names and objects",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Equality and identity and how it relates to Names and objects.",
+    "independent_task": {
+      "prompt": "Explain why None checks conventionally use is.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "== compares values using equality behavior; is compares object identity.",
+        "a=[1]; b=[1]; a==b True, a is b False."
+      ],
+      "checkpoint": "Which operator checks identity?",
+      "reveal": "is",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.043",
+    "planning_id": "plan.python.043",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Sorting",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Sorting",
+    "explanation": "sorted creates a new list; list.sort mutates in place and returns None; both are stable.",
+    "worked_example": "sorted([3,1,2]) yields [1,2,3].",
+    "quiz": {
+      "prompt": "What does list.sort return?",
+      "answer": "None",
+      "hints": [
+        "It mutates rather than returning the list."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Sorting",
+      "target": "Lambdas",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Sorting and how it relates to Lambdas.",
+    "independent_task": {
+      "prompt": "Sort tuples by their second element.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "sorted creates a new list; list.sort mutates in place and returns None; both are stable.",
+        "sorted([3,1,2]) yields [1,2,3]."
+      ],
+      "checkpoint": "What does list.sort return?",
+      "reveal": "None",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.044",
+    "planning_id": "plan.python.044",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Collections",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Collections",
+    "explanation": "collections offers specialized containers such as Counter and deque.",
+    "worked_example": "Counter('aba')['a'] is 2.",
+    "quiz": {
+      "prompt": "What is Counter('aba')['b']?",
+      "answer": "1",
+      "hints": [
+        "Count occurrences."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Collections",
+      "target": "Dictionaries",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Collections and how it relates to Dictionaries.",
+    "independent_task": {
+      "prompt": "Use deque for FIFO processing.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "collections offers specialized containers such as Counter and deque.",
+        "Counter('aba')['a'] is 2."
+      ],
+      "checkpoint": "What is Counter('aba')['b']?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.045",
+    "planning_id": "plan.python.045",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Heapq",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Heapq",
+    "explanation": "heapq maintains a min-heap in a list with the smallest item at index zero.",
+    "worked_example": "heapify([5,1,3]); heappop returns 1.",
+    "quiz": {
+      "prompt": "What is the next minimum?",
+      "answer": "3",
+      "hints": [
+        "The smallest remaining item becomes root."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Heapq",
+      "target": "Priority queue",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Heapq and how it relates to Priority queue.",
+    "independent_task": {
+      "prompt": "Find the three smallest values using a heap.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "heapq maintains a min-heap in a list with the smallest item at index zero.",
+        "heapify([5,1,3]); heappop returns 1."
+      ],
+      "checkpoint": "What is the next minimum?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.046",
+    "planning_id": "plan.python.046",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Bisect",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Bisect",
+    "explanation": "bisect_left finds the insertion position before equal elements in a sorted sequence; inserting into a list remains linear.",
+    "worked_example": "bisect_left([1,3,3,5],3)=1.",
+    "quiz": {
+      "prompt": "What is bisect_right for 3?",
+      "answer": "3",
+      "hints": [
+        "It inserts after existing equal values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Bisect",
+      "target": "Binary search",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Bisect and how it relates to Binary search.",
+    "independent_task": {
+      "prompt": "Find an equal-value range with two bisect calls.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "bisect_left finds the insertion position before equal elements in a sorted sequence; inserting into a list remains linear.",
+        "bisect_left([1,3,3,5],3)=1."
+      ],
+      "checkpoint": "What is bisect_right for 3?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.047",
+    "planning_id": "plan.python.047",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Recursion",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Recursion",
+    "explanation": "Recursive Python functions need base cases and may reach the interpreter recursion limit.",
+    "worked_example": "fact(0)=1; fact(3)=6.",
+    "quiz": {
+      "prompt": "Is Python guaranteed to optimize tail recursion?",
+      "answer": "No",
+      "hints": [
+        "Do not assume constant stack usage."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Recursion",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Recursion and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Convert recursive factorial to iteration.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Recursive Python functions need base cases and may reach the interpreter recursion limit.",
+        "fact(0)=1; fact(3)=6."
+      ],
+      "checkpoint": "Is Python guaranteed to optimize tail recursion?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.048",
+    "planning_id": "plan.python.048",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Testing",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Testing",
+    "explanation": "Tests compare actual behavior with expected results and may assert expected exceptions.",
+    "worked_example": "assert add(2,3)==5.",
+    "quiz": {
+      "prompt": "What should be tested besides ordinary input?",
+      "answer": "Boundaries and documented errors",
+      "hints": [
+        "Include valid and invalid cases."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Testing",
+      "target": "Exceptions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Testing and how it relates to Exceptions.",
+    "independent_task": {
+      "prompt": "Write tests for empty input to a maximum function.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Tests compare actual behavior with expected results and may assert expected exceptions.",
+        "assert add(2,3)==5."
+      ],
+      "checkpoint": "What should be tested besides ordinary input?",
+      "reveal": "Boundaries and documented errors",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.049",
+    "planning_id": "plan.python.049",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Virtual environments",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Virtual environments",
+    "explanation": "A virtual environment isolates Python package installations for a project.",
+    "worked_example": "python -m venv .venv creates an environment.",
+    "quiz": {
+      "prompt": "Does venv itself pin dependency versions?",
+      "answer": "No",
+      "hints": [
+        "Dependency specifications are separate."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Virtual environments",
+      "target": "Packages",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Virtual environments and how it relates to Packages.",
+    "independent_task": {
+      "prompt": "Explain how to reproduce dependencies for a teammate.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A virtual environment isolates Python package installations for a project.",
+        "python -m venv .venv creates an environment."
+      ],
+      "checkpoint": "Does venv itself pin dependency versions?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.python.050",
+    "planning_id": "plan.python.050",
+    "canonical_skill_id": null,
+    "domain": "python",
+    "topic": "Async basics",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Async basics",
+    "explanation": "async def defines a coroutine function; awaiting cooperative operations permits other tasks to progress on an event loop.",
+    "worked_example": "await asyncio.sleep(1) suspends the current task.",
+    "quiz": {
+      "prompt": "Does async automatically parallelize CPU-heavy Python code?",
+      "answer": "No",
+      "hints": [
+        "Cooperative scheduling is not CPU parallelism."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Async basics",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Async basics and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Compare blocking sleep with awaited sleep.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "async def defines a coroutine function; awaiting cooperative operations permits other tasks to progress on an event loop.",
+        "await asyncio.sleep(1) suspends the current task."
+      ],
+      "checkpoint": "Does async automatically parallelize CPU-heavy Python code?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  }
+]

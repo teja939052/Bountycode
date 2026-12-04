@@ -1,0 +1,2207 @@
+[
+  {
+    "lesson_id": "draft.batchA.plan.dsa.001",
+    "planning_id": "plan.dsa.001",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Arrays",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Arrays",
+    "explanation": "Use contiguous indexed sequences to represent ordered data; scanning is linear and random indexed access is constant time in the usual array model.",
+    "worked_example": "[4,9,2] has maximum 9 at index 1.",
+    "quiz": {
+      "prompt": "How many comparisons to find maximum of three elements?",
+      "answer": "2",
+      "hints": [
+        "Start from the first element and compare the rest."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Arrays",
+      "target": "Time complexity",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Arrays and how it relates to Time complexity.",
+    "independent_task": {
+      "prompt": "Implement maximum-index search handling ties and empty input explicitly.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Use contiguous indexed sequences to represent ordered data; scanning is linear and random indexed access is constant time in the usual array model.",
+        "[4,9,2] has maximum 9 at index 1."
+      ],
+      "checkpoint": "How many comparisons to find maximum of three elements?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.002",
+    "planning_id": "plan.dsa.002",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Matrices",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Matrices",
+    "explanation": "Represent rows and columns using two indices; rectangular dimensions determine valid bounds.",
+    "worked_example": "[[1,2,3],[4,5,6]] has two rows and three columns; transpose is [[1,4],[2,5],[3,6]].",
+    "quiz": {
+      "prompt": "What are transpose dimensions?",
+      "answer": "3 by 2",
+      "hints": [
+        "Swap row and column indices."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Matrices",
+      "target": "Arrays",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Matrices and how it relates to Arrays.",
+    "independent_task": {
+      "prompt": "Implement rectangular transpose with dimension validation.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Represent rows and columns using two indices; rectangular dimensions determine valid bounds.",
+        "[[1,2,3],[4,5,6]] has two rows and three columns; transpose is [[1,4],[2,5],[3,6]]."
+      ],
+      "checkpoint": "What are transpose dimensions?",
+      "reveal": "3 by 2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.003",
+    "planning_id": "plan.dsa.003",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Strings",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Strings",
+    "explanation": "String algorithms operate on a chosen unit such as bytes, code points or characters; specify the unit and comparison semantics.",
+    "worked_example": "For ASCII 'level', symmetric indices match, so it is a palindrome.",
+    "quiz": {
+      "prompt": "How many symmetric comparisons are needed for five characters?",
+      "answer": "2",
+      "hints": [
+        "The middle character need not be compared."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Strings",
+      "target": "Two pointers",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Strings and how it relates to Two pointers.",
+    "independent_task": {
+      "prompt": "Implement an ASCII palindrome check with explicit case policy.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "String algorithms operate on a chosen unit such as bytes, code points or characters; specify the unit and comparison semantics.",
+        "For ASCII 'level', symmetric indices match, so it is a palindrome."
+      ],
+      "checkpoint": "How many symmetric comparisons are needed for five characters?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.004",
+    "planning_id": "plan.dsa.004",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Hashing",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Hashing",
+    "explanation": "A hash table maps keys to buckets and resolves collisions; equality checks remain essential.",
+    "worked_example": "Two distinct keys may produce the same hash but occupy distinct entries.",
+    "quiz": {
+      "prompt": "Does equal hash imply equal keys?",
+      "answer": "No",
+      "hints": [
+        "Collisions are possible."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Hashing",
+      "target": "Frequency maps",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Hashing and how it relates to Frequency maps.",
+    "independent_task": {
+      "prompt": "Design a collision example and explain lookup behavior.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A hash table maps keys to buckets and resolves collisions; equality checks remain essential.",
+        "Two distinct keys may produce the same hash but occupy distinct entries."
+      ],
+      "checkpoint": "Does equal hash imply equal keys?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.005",
+    "planning_id": "plan.dsa.005",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Frequency maps",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Frequency maps",
+    "explanation": "A frequency map stores occurrence counts, often supporting linear expected-time counting.",
+    "worked_example": "[2,3,2,4] produces counts 2:2,3:1,4:1.",
+    "quiz": {
+      "prompt": "How many distinct keys?",
+      "answer": "3",
+      "hints": [
+        "Count keys rather than occurrences."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Frequency maps",
+      "target": "Hashing",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Frequency maps and how it relates to Hashing.",
+    "independent_task": {
+      "prompt": "Find the first value occurring exactly once.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A frequency map stores occurrence counts, often supporting linear expected-time counting.",
+        "[2,3,2,4] produces counts 2:2,3:1,4:1."
+      ],
+      "checkpoint": "How many distinct keys?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.006",
+    "planning_id": "plan.dsa.006",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Prefix sums",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Prefix sums",
+    "explanation": "P[0]=0 and P[i+1]=P[i]+a[i]; half-open sum [l,r) equals P[r]-P[l].",
+    "worked_example": "[3,-1,4] produces [0,3,2,6]; [1,3) sum=3.",
+    "quiz": {
+      "prompt": "What is sum [0,2)?",
+      "answer": "2",
+      "hints": [
+        "Subtract prefix at start from prefix at end."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Prefix sums",
+      "target": "Fixed sliding window",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Prefix sums and how it relates to Fixed sliding window.",
+    "independent_task": {
+      "prompt": "Answer several range sums after one preprocessing pass.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "P[0]=0 and P[i+1]=P[i]+a[i]; half-open sum [l,r) equals P[r]-P[l].",
+        "[3,-1,4] produces [0,3,2,6]; [1,3) sum=3."
+      ],
+      "checkpoint": "What is sum [0,2)?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.008",
+    "planning_id": "plan.dsa.008",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Two pointers",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Two pointers",
+    "explanation": "Coordinate two positions using an invariant, often exploiting sorted order or monotone constraints.",
+    "worked_example": "Sorted [1,3,5,8], target 8: 1+8 too high, move right; 1+5 too low, move left; 3+5 matches.",
+    "quiz": {
+      "prompt": "Why move the right pointer when sum is too large?",
+      "answer": "A smaller right value is needed.",
+      "hints": [
+        "Sorted order rules out the current right with any remaining larger left."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Two pointers",
+      "target": "Binary search",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Two pointers and how it relates to Binary search.",
+    "independent_task": {
+      "prompt": "Find distinct pair indices for a target in a sorted array.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Coordinate two positions using an invariant, often exploiting sorted order or monotone constraints.",
+        "Sorted [1,3,5,8], target 8: 1+8 too high, move right; 1+5 too low, move left; 3+5 matches."
+      ],
+      "checkpoint": "Why move the right pointer when sum is too large?",
+      "reveal": "A smaller right value is needed.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.009",
+    "planning_id": "plan.dsa.009",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Fixed sliding window",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Fixed sliding window",
+    "explanation": "Maintain an aggregate for k consecutive elements by removing the outgoing value and adding the incoming value.",
+    "worked_example": "[2,1,5,1], k=2 gives sums 3,6,6.",
+    "quiz": {
+      "prompt": "What is maximum window sum?",
+      "answer": "6",
+      "hints": [
+        "Update one outgoing and incoming element."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Fixed sliding window",
+      "target": "Prefix sums",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Fixed sliding window and how it relates to Prefix sums.",
+    "independent_task": {
+      "prompt": "Find maximum sum of three elements in an all-negative array.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Maintain an aggregate for k consecutive elements by removing the outgoing value and adding the incoming value.",
+        "[2,1,5,1], k=2 gives sums 3,6,6."
+      ],
+      "checkpoint": "What is maximum window sum?",
+      "reveal": "6",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.010",
+    "planning_id": "plan.dsa.010",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Variable sliding window",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Variable sliding window",
+    "explanation": "For nonnegative inputs, some length or sum constraints are monotone, allowing boundaries to move only forward.",
+    "worked_example": "[2,1,3], sum<=3: longest valid window [2,1] length 2.",
+    "quiz": {
+      "prompt": "Can the same sum-shrink rule blindly handle negative values?",
+      "answer": "No",
+      "hints": [
+        "Negative values can make an extended window smaller."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Variable sliding window",
+      "target": "Two pointers",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Variable sliding window and how it relates to Two pointers.",
+    "independent_task": {
+      "prompt": "Find longest nonnegative window with sum at most 5.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "For nonnegative inputs, some length or sum constraints are monotone, allowing boundaries to move only forward.",
+        "[2,1,3], sum<=3: longest valid window [2,1] length 2."
+      ],
+      "checkpoint": "Can the same sum-shrink rule blindly handle negative values?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.012",
+    "planning_id": "plan.dsa.012",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Binary search",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Binary search",
+    "explanation": "Maintain a search interval containing any possible match; sorted data permits discarding half based on comparison.",
+    "worked_example": "[1,4,7,9,12], target 9: midpoint 7, search right, find 9.",
+    "quiz": {
+      "prompt": "What is worst-case asymptotic comparison count?",
+      "answer": "O(log n)",
+      "hints": [
+        "The interval shrinks geometrically."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Binary search",
+      "target": "Lower bound",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Binary search and how it relates to Lower bound.",
+    "independent_task": {
+      "prompt": "Implement first occurrence search including absent targets.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Maintain a search interval containing any possible match; sorted data permits discarding half based on comparison.",
+        "[1,4,7,9,12], target 9: midpoint 7, search right, find 9."
+      ],
+      "checkpoint": "What is worst-case asymptotic comparison count?",
+      "reveal": "O(log n)",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.013",
+    "planning_id": "plan.dsa.013",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Binary search on answer",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Binary search on answer",
+    "explanation": "Find a boundary in a monotone feasibility predicate rather than directly searching stored values.",
+    "worked_example": "Minimum capacity allowing total loads within a fixed number of days; greater capacity cannot reduce feasibility.",
+    "quiz": {
+      "prompt": "What property is essential?",
+      "answer": "Monotone feasibility",
+      "hints": [
+        "Once feasible, larger capacities remain feasible here."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Binary search on answer",
+      "target": "Binary search",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Binary search on answer and how it relates to Binary search.",
+    "independent_task": {
+      "prompt": "Define bounds and feasibility for minimum maximum partition sum of nonnegative values.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Find a boundary in a monotone feasibility predicate rather than directly searching stored values.",
+        "Minimum capacity allowing total loads within a fixed number of days; greater capacity cannot reduce feasibility."
+      ],
+      "checkpoint": "What property is essential?",
+      "reveal": "Monotone feasibility",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.014",
+    "planning_id": "plan.dsa.014",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Merge sort",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Merge sort",
+    "explanation": "Recursively sort halves then merge them in order; standard array merge sort uses linear auxiliary storage and O(n log n) time.",
+    "worked_example": "Merge [1,4] and [2,3] into [1,2,3,4].",
+    "quiz": {
+      "prompt": "Which value is emitted first?",
+      "answer": "1",
+      "hints": [
+        "Compare the two front values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Merge sort",
+      "target": "Merge lists",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Merge sort and how it relates to Merge lists.",
+    "independent_task": {
+      "prompt": "Implement stable merge with equal keys preserving left-first order.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Recursively sort halves then merge them in order; standard array merge sort uses linear auxiliary storage and O(n log n) time.",
+        "Merge [1,4] and [2,3] into [1,2,3,4]."
+      ],
+      "checkpoint": "Which value is emitted first?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.015",
+    "planning_id": "plan.dsa.015",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Quick sort",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Quick sort",
+    "explanation": "Partition around a pivot then recursively sort partitions; randomized or balanced pivots help expected performance but worst-case quadratic remains.",
+    "worked_example": "Pivot 3 partitions [4,1,3,2] into lower [1,2], pivot 3, higher [4] in a conceptual partition.",
+    "quiz": {
+      "prompt": "What causes worst-case quadratic behavior?",
+      "answer": "Repeated highly unbalanced partitions",
+      "hints": [
+        "One side shrinks by only a small amount each time."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Quick sort",
+      "target": "Recursion",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Quick sort and how it relates to Recursion.",
+    "independent_task": {
+      "prompt": "Trace three-way partition with duplicate pivot values.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Partition around a pivot then recursively sort partitions; randomized or balanced pivots help expected performance but worst-case quadratic remains.",
+        "Pivot 3 partitions [4,1,3,2] into lower [1,2], pivot 3, higher [4] in a conceptual partition."
+      ],
+      "checkpoint": "What causes worst-case quadratic behavior?",
+      "reveal": "Repeated highly unbalanced partitions",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.016",
+    "planning_id": "plan.dsa.016",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Heap sort",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Heap sort",
+    "explanation": "Build a max heap then repeatedly move the root to the end and restore the heap on the unsorted prefix.",
+    "worked_example": "Max heap [9,4,6]; move 9 to final position then restore heap of remaining two.",
+    "quiz": {
+      "prompt": "What is asymptotic sorting time?",
+      "answer": "O(n log n)",
+      "hints": [
+        "There are n removals costing logarithmic time each."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Heap sort",
+      "target": "Heap",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Heap sort and how it relates to Heap.",
+    "independent_task": {
+      "prompt": "Trace extraction on five distinct keys.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Build a max heap then repeatedly move the root to the end and restore the heap on the unsorted prefix.",
+        "Max heap [9,4,6]; move 9 to final position then restore heap of remaining two."
+      ],
+      "checkpoint": "What is asymptotic sorting time?",
+      "reveal": "O(n log n)",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.017",
+    "planning_id": "plan.dsa.017",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Counting sort",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Counting sort",
+    "explanation": "Count integer keys in a bounded range and reconstruct or use cumulative positions; complexity O(n+k) for range size k.",
+    "worked_example": "[3,1,3,2] counts 1:1,2:1,3:2 then outputs [1,2,3,3].",
+    "quiz": {
+      "prompt": "Is it suitable for a tiny list with enormous sparse key range by default?",
+      "answer": "No",
+      "hints": [
+        "Memory depends on the key range."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Counting sort",
+      "target": "Stable sorting",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Counting sort and how it relates to Stable sorting.",
+    "independent_task": {
+      "prompt": "Design a stable counting sort for records with scores 0 through 10.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Count integer keys in a bounded range and reconstruct or use cumulative positions; complexity O(n+k) for range size k.",
+        "[3,1,3,2] counts 1:1,2:1,3:2 then outputs [1,2,3,3]."
+      ],
+      "checkpoint": "Is it suitable for a tiny list with enormous sparse key range by default?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.018",
+    "planning_id": "plan.dsa.018",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Stable sorting",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Stable sorting",
+    "explanation": "A stable sort preserves relative order of elements with equal sort keys.",
+    "worked_example": "[(2,A),(1,B),(2,C)] sorted by number becomes [(1,B),(2,A),(2,C)].",
+    "quiz": {
+      "prompt": "Which equal-key record must come first?",
+      "answer": "A",
+      "hints": [
+        "A preceded C in the input."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Stable sorting",
+      "target": "Merge sort",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Stable sorting and how it relates to Merge sort.",
+    "independent_task": {
+      "prompt": "Explain how to sort by secondary key then primary key using stable sorts.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A stable sort preserves relative order of elements with equal sort keys.",
+        "[(2,A),(1,B),(2,C)] sorted by number becomes [(1,B),(2,A),(2,C)]."
+      ],
+      "checkpoint": "Which equal-key record must come first?",
+      "reveal": "A",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.019",
+    "planning_id": "plan.dsa.019",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Linked list reversal",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Linked list reversal",
+    "explanation": "Reverse links one at a time while saving the unprocessed successor; maintain reversed prefix and remaining suffix.",
+    "worked_example": "A->B->C becomes C->B->A.",
+    "quiz": {
+      "prompt": "Which link must be saved before changing current.next?",
+      "answer": "The original next link",
+      "hints": [
+        "Otherwise the remaining suffix may be lost."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Linked list reversal",
+      "target": "Linked lists",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Linked list reversal and how it relates to Linked lists.",
+    "independent_task": {
+      "prompt": "Trace prev,current,next for a three-node list.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Reverse links one at a time while saving the unprocessed successor; maintain reversed prefix and remaining suffix.",
+        "A->B->C becomes C->B->A."
+      ],
+      "checkpoint": "Which link must be saved before changing current.next?",
+      "reveal": "The original next link",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.020",
+    "planning_id": "plan.dsa.020",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Fast slow pointers",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Fast slow pointers",
+    "explanation": "Move pointers at different speeds to reason about relative positions in linked structures.",
+    "worked_example": "Slow advances one node, fast two; in an acyclic five-node list slow reaches the middle when fast reaches the last node.",
+    "quiz": {
+      "prompt": "What is middle index for five nodes?",
+      "answer": "2",
+      "hints": [
+        "Count from zero."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Fast slow pointers",
+      "target": "Cycle detection",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Fast slow pointers and how it relates to Cycle detection.",
+    "independent_task": {
+      "prompt": "Define a policy for which middle to return for even length.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Move pointers at different speeds to reason about relative positions in linked structures.",
+        "Slow advances one node, fast two; in an acyclic five-node list slow reaches the middle when fast reaches the last node."
+      ],
+      "checkpoint": "What is middle index for five nodes?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.021",
+    "planning_id": "plan.dsa.021",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Cycle detection",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Cycle detection",
+    "explanation": "Floyd's algorithm advances slow by one and fast by two; inside a cycle their relative distance eventually becomes zero.",
+    "worked_example": "A->B->C->B forms a cycle; pointers eventually meet.",
+    "quiz": {
+      "prompt": "What indicates no cycle in a singly linked list?",
+      "answer": "Fast reaches null or has null next",
+      "hints": [
+        "The traversal terminates rather than repeating."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Cycle detection",
+      "target": "Fast slow pointers",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Cycle detection and how it relates to Fast slow pointers.",
+    "independent_task": {
+      "prompt": "Find the cycle entry after a meeting using the standard reset method.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Floyd's algorithm advances slow by one and fast by two; inside a cycle their relative distance eventually becomes zero.",
+        "A->B->C->B forms a cycle; pointers eventually meet."
+      ],
+      "checkpoint": "What indicates no cycle in a singly linked list?",
+      "reveal": "Fast reaches null or has null next",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.022",
+    "planning_id": "plan.dsa.022",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Merge lists",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Merge lists",
+    "explanation": "Merge sorted linked lists by choosing the smaller head and advancing that list, attaching the remaining suffix afterward.",
+    "worked_example": "[1,4] and [2,3] merge to [1,2,3,4].",
+    "quiz": {
+      "prompt": "How much time for lengths m,n?",
+      "answer": "O(m+n)",
+      "hints": [
+        "Each node is processed at most once."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Merge lists",
+      "target": "Merge sort",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Merge lists and how it relates to Merge sort.",
+    "independent_task": {
+      "prompt": "Implement stable merge without allocating new data nodes.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Merge sorted linked lists by choosing the smaller head and advancing that list, attaching the remaining suffix afterward.",
+        "[1,4] and [2,3] merge to [1,2,3,4]."
+      ],
+      "checkpoint": "How much time for lengths m,n?",
+      "reveal": "O(m+n)",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.023",
+    "planning_id": "plan.dsa.023",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Stack",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Stack",
+    "explanation": "LIFO structure supports nested matching and reversal; top is the most recently pushed surviving element.",
+    "worked_example": "Push '(' then '['; closing ']' matches '[' first.",
+    "quiz": {
+      "prompt": "Is '([)]' balanced?",
+      "answer": "No",
+      "hints": [
+        "The first closing parenthesis mismatches the top bracket."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Stack",
+      "target": "Recursion",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Stack and how it relates to Recursion.",
+    "independent_task": {
+      "prompt": "Implement multi-bracket matching with invalid-character policy.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "LIFO structure supports nested matching and reversal; top is the most recently pushed surviving element.",
+        "Push '(' then '['; closing ']' matches '[' first."
+      ],
+      "checkpoint": "Is '([)]' balanced?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.024",
+    "planning_id": "plan.dsa.024",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Monotonic stack",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Monotonic stack",
+    "explanation": "Maintain candidate indices in monotone value order, removing candidates that cannot answer future queries.",
+    "worked_example": "For next strictly greater in [2,1,3], arriving 3 resolves indices 1 and 0.",
+    "quiz": {
+      "prompt": "What is next greater of 1?",
+      "answer": "3",
+      "hints": [
+        "Pop smaller unresolved candidates when 3 arrives."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Monotonic stack",
+      "target": "Stack",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Monotonic stack and how it relates to Stack.",
+    "independent_task": {
+      "prompt": "Find next greater indices for [3,1,2,2,4].",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Maintain candidate indices in monotone value order, removing candidates that cannot answer future queries.",
+        "For next strictly greater in [2,1,3], arriving 3 resolves indices 1 and 0."
+      ],
+      "checkpoint": "What is next greater of 1?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.025",
+    "planning_id": "plan.dsa.025",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Queue",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Queue",
+    "explanation": "FIFO structure processes items in arrival order, useful for breadth-first traversal.",
+    "worked_example": "Enqueue A,B,C then dequeue gives A.",
+    "quiz": {
+      "prompt": "What is next front?",
+      "answer": "B",
+      "hints": [
+        "Remove only the earliest item."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Queue",
+      "target": "BFS",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Queue and how it relates to BFS.",
+    "independent_task": {
+      "prompt": "Implement bounded circular queue and test wraparound.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "FIFO structure processes items in arrival order, useful for breadth-first traversal.",
+        "Enqueue A,B,C then dequeue gives A."
+      ],
+      "checkpoint": "What is next front?",
+      "reveal": "B",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.026",
+    "planning_id": "plan.dsa.026",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Monotonic deque",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Monotonic deque",
+    "explanation": "For sliding maximum, store candidate indices with decreasing values and remove expired indices from the front.",
+    "worked_example": "[2,5,1], k=2 gives maxima 5,5.",
+    "quiz": {
+      "prompt": "When an index exits the window, where can it be removed if still present?",
+      "answer": "Front",
+      "hints": [
+        "Candidates are also ordered by arrival index."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Monotonic deque",
+      "target": "Fixed sliding window",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Monotonic deque and how it relates to Fixed sliding window.",
+    "independent_task": {
+      "prompt": "Trace sliding maxima for [4,2,3,1,5] with k=3.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "For sliding maximum, store candidate indices with decreasing values and remove expired indices from the front.",
+        "[2,5,1], k=2 gives maxima 5,5."
+      ],
+      "checkpoint": "When an index exits the window, where can it be removed if still present?",
+      "reveal": "Front",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.027",
+    "planning_id": "plan.dsa.027",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Heap",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Heap",
+    "explanation": "A binary heap is a complete binary tree with parent-child ordering; it need not be globally sorted.",
+    "worked_example": "Min-heap root of [1,4,3] is 1.",
+    "quiz": {
+      "prompt": "Must siblings be sorted relative to each other?",
+      "answer": "No",
+      "hints": [
+        "Only parent-child heap property is required."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Heap",
+      "target": "Priority queue",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Heap and how it relates to Priority queue.",
+    "independent_task": {
+      "prompt": "Trace insertion and sift-up of a new minimum.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A binary heap is a complete binary tree with parent-child ordering; it need not be globally sorted.",
+        "Min-heap root of [1,4,3] is 1."
+      ],
+      "checkpoint": "Must siblings be sorted relative to each other?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.028",
+    "planning_id": "plan.dsa.028",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Top K",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Top K",
+    "explanation": "Maintain a size-k min-heap to retain the largest k values; replace its minimum when a larger candidate arrives.",
+    "worked_example": "For [3,1,7,5], k=2 retains {5,7}.",
+    "quiz": {
+      "prompt": "What is the final heap minimum?",
+      "answer": "5",
+      "hints": [
+        "It is the smallest of the retained largest values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Top K",
+      "target": "Heap",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Top K and how it relates to Heap.",
+    "independent_task": {
+      "prompt": "Find the kth largest occurrence with duplicate values included.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Maintain a size-k min-heap to retain the largest k values; replace its minimum when a larger candidate arrives.",
+        "For [3,1,7,5], k=2 retains {5,7}."
+      ],
+      "checkpoint": "What is the final heap minimum?",
+      "reveal": "5",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.029",
+    "planning_id": "plan.dsa.029",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Intervals",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Intervals",
+    "explanation": "Specify endpoint semantics, sort intervals by start and merge overlapping ranges according to that convention.",
+    "worked_example": "Half-open [1,4) and [3,6) merge to [1,6).",
+    "quiz": {
+      "prompt": "Do [1,3) and [3,5) overlap?",
+      "answer": "No",
+      "hints": [
+        "The first excludes endpoint 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Intervals",
+      "target": "Sweep line",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Intervals and how it relates to Sweep line.",
+    "independent_task": {
+      "prompt": "Merge intervals while explicitly deciding whether touching ranges coalesce.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Specify endpoint semantics, sort intervals by start and merge overlapping ranges according to that convention.",
+        "Half-open [1,4) and [3,6) merge to [1,6)."
+      ],
+      "checkpoint": "Do [1,3) and [3,5) overlap?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.030",
+    "planning_id": "plan.dsa.030",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Sweep line",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Sweep line",
+    "explanation": "Process ordered events and maintain an active aggregate; tie ordering depends on endpoint semantics.",
+    "worked_example": "For half-open [1,3),[2,4), maximum overlap is 2.",
+    "quiz": {
+      "prompt": "At coordinate 3, how many are active?",
+      "answer": "1",
+      "hints": [
+        "End events at 3 remove the first interval."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Sweep line",
+      "target": "Intervals",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Sweep line and how it relates to Intervals.",
+    "independent_task": {
+      "prompt": "Compute maximum simultaneous meetings using start/end events.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Process ordered events and maintain an active aggregate; tie ordering depends on endpoint semantics.",
+        "For half-open [1,3),[2,4), maximum overlap is 2."
+      ],
+      "checkpoint": "At coordinate 3, how many are active?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.031",
+    "planning_id": "plan.dsa.031",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Recursion",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Recursion",
+    "explanation": "Reduce a problem to smaller instances with base cases; call frames retain local state.",
+    "worked_example": "sum(3)=3+sum(2), sum(0)=0, result 6.",
+    "quiz": {
+      "prompt": "What happens without a reachable base case?",
+      "answer": "Recursion may fail to terminate or exhaust stack.",
+      "hints": [
+        "Check progress toward base."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Recursion",
+      "target": "Backtracking",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Recursion and how it relates to Backtracking.",
+    "independent_task": {
+      "prompt": "Trace call and return values for recursive binary search.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Reduce a problem to smaller instances with base cases; call frames retain local state.",
+        "sum(3)=3+sum(2), sum(0)=0, result 6."
+      ],
+      "checkpoint": "What happens without a reachable base case?",
+      "reveal": "Recursion may fail to terminate or exhaust stack.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.032",
+    "planning_id": "plan.dsa.032",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Backtracking",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Backtracking",
+    "explanation": "Explore choices recursively and undo temporary state before exploring siblings; prune only when safe.",
+    "worked_example": "For two binary choices, explore 00,01,10,11.",
+    "quiz": {
+      "prompt": "How many leaves?",
+      "answer": "4",
+      "hints": [
+        "Each of two levels has two choices."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Backtracking",
+      "target": "Subsets",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Backtracking and how it relates to Subsets.",
+    "independent_task": {
+      "prompt": "Generate valid bracket strings using prefix validity pruning.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Explore choices recursively and undo temporary state before exploring siblings; prune only when safe.",
+        "For two binary choices, explore 00,01,10,11."
+      ],
+      "checkpoint": "How many leaves?",
+      "reveal": "4",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.033",
+    "planning_id": "plan.dsa.033",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Subsets",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Subsets",
+    "explanation": "Each distinct item has include/exclude choice; n distinct items have 2^n subsets.",
+    "worked_example": "{a,b} yields {},{a},{b},{a,b}.",
+    "quiz": {
+      "prompt": "How many subsets of three distinct items?",
+      "answer": "8",
+      "hints": [
+        "Each item doubles the count."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Subsets",
+      "target": "Backtracking",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Subsets and how it relates to Backtracking.",
+    "independent_task": {
+      "prompt": "Generate subsets by recursion and bit masks.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Each distinct item has include/exclude choice; n distinct items have 2^n subsets.",
+        "{a,b} yields {},{a},{b},{a,b}."
+      ],
+      "checkpoint": "How many subsets of three distinct items?",
+      "reveal": "8",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.034",
+    "planning_id": "plan.dsa.034",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Permutations",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Permutations",
+    "explanation": "Permutations arrange elements in order; n distinct items have n! arrangements.",
+    "worked_example": "ABC has six arrangements.",
+    "quiz": {
+      "prompt": "How many arrangements of four distinct items?",
+      "answer": "24",
+      "hints": [
+        "Multiply 4*3*2*1."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Permutations",
+      "target": "Backtracking",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Permutations and how it relates to Backtracking.",
+    "independent_task": {
+      "prompt": "Generate unique permutations for [1,1,2].",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Permutations arrange elements in order; n distinct items have n! arrangements.",
+        "ABC has six arrangements."
+      ],
+      "checkpoint": "How many arrangements of four distinct items?",
+      "reveal": "24",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.035",
+    "planning_id": "plan.dsa.035",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Combination sum",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Combination sum",
+    "explanation": "For positive candidates and a nonnegative target, explore ordered choices and remaining target; reuse policy must be explicit.",
+    "worked_example": "Candidates 2,3 with reuse, target 7 has combination [2,2,3].",
+    "quiz": {
+      "prompt": "Why enforce nondecreasing candidate index?",
+      "answer": "Avoid duplicate orderings of the same combination.",
+      "hints": [
+        "Combinations ignore order."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Combination sum",
+      "target": "Backtracking",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Combination sum and how it relates to Backtracking.",
+    "independent_task": {
+      "prompt": "Generate combinations for target 8 with candidates 2,3,5.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "For positive candidates and a nonnegative target, explore ordered choices and remaining target; reuse policy must be explicit.",
+        "Candidates 2,3 with reuse, target 7 has combination [2,2,3]."
+      ],
+      "checkpoint": "Why enforce nondecreasing candidate index?",
+      "reveal": "Avoid duplicate orderings of the same combination.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.036",
+    "planning_id": "plan.dsa.036",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Binary trees",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Binary trees",
+    "explanation": "Each node has at most two children; distinguish general binary tree structure from BST ordering.",
+    "worked_example": "Root A with children B,C is a binary tree.",
+    "quiz": {
+      "prompt": "Must B be smaller than A?",
+      "answer": "No",
+      "hints": [
+        "Only BST imposes key ordering."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Binary trees",
+      "target": "Tree traversals",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Binary trees and how it relates to Tree traversals.",
+    "independent_task": {
+      "prompt": "Construct a tree and compute height in edges.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Each node has at most two children; distinguish general binary tree structure from BST ordering.",
+        "Root A with children B,C is a binary tree."
+      ],
+      "checkpoint": "Must B be smaller than A?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.037",
+    "planning_id": "plan.dsa.037",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Tree traversals",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Tree traversals",
+    "explanation": "Preorder visits root-left-right, inorder left-root-right, postorder left-right-root.",
+    "worked_example": "Root A with left B and right C: inorder B,A,C.",
+    "quiz": {
+      "prompt": "What is postorder?",
+      "answer": "B,C,A",
+      "hints": [
+        "Visit children before root."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Tree traversals",
+      "target": "Binary trees",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Tree traversals and how it relates to Binary trees.",
+    "independent_task": {
+      "prompt": "Trace all three orders for an asymmetric tree.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Preorder visits root-left-right, inorder left-root-right, postorder left-right-root.",
+        "Root A with left B and right C: inorder B,A,C."
+      ],
+      "checkpoint": "What is postorder?",
+      "reveal": "B,C,A",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.038",
+    "planning_id": "plan.dsa.038",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "BST",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply BST",
+    "explanation": "A binary search tree maintains an ordering invariant; define duplicate policy; unbalanced height can be linear.",
+    "worked_example": "Insert 5,2,8: search for 8 goes right from 5.",
+    "quiz": {
+      "prompt": "Is every BST balanced?",
+      "answer": "No",
+      "hints": [
+        "Sorted insertion can create a chain."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "BST",
+      "target": "Binary search",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain BST and how it relates to Binary search.",
+    "independent_task": {
+      "prompt": "Implement search and insertion with duplicate rejection.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A binary search tree maintains an ordering invariant; define duplicate policy; unbalanced height can be linear.",
+        "Insert 5,2,8: search for 8 goes right from 5."
+      ],
+      "checkpoint": "Is every BST balanced?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.039",
+    "planning_id": "plan.dsa.039",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Lowest common ancestor",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Lowest common ancestor",
+    "explanation": "LCA is the deepest node that is ancestor of both target nodes, allowing a node to be its own ancestor.",
+    "worked_example": "Root A has children B,C; B has D. LCA(D,C)=A.",
+    "quiz": {
+      "prompt": "What is LCA(B,D)?",
+      "answer": "B",
+      "hints": [
+        "B is an ancestor of D and itself."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Lowest common ancestor",
+      "target": "Binary trees",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Lowest common ancestor and how it relates to Binary trees.",
+    "independent_task": {
+      "prompt": "Find LCA for two existing nodes in a general tree.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "LCA is the deepest node that is ancestor of both target nodes, allowing a node to be its own ancestor.",
+        "Root A has children B,C; B has D. LCA(D,C)=A."
+      ],
+      "checkpoint": "What is LCA(B,D)?",
+      "reveal": "B",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.040",
+    "planning_id": "plan.dsa.040",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Tree diameter",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Tree diameter",
+    "explanation": "Diameter is the maximum distance between two nodes; a postorder traversal can combine longest downward paths at each node.",
+    "worked_example": "A chain of three nodes has diameter 2 edges.",
+    "quiz": {
+      "prompt": "Does the diameter always pass through root?",
+      "answer": "No",
+      "hints": [
+        "It may lie entirely in a subtree."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Tree diameter",
+      "target": "Tree traversals",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Tree diameter and how it relates to Tree traversals.",
+    "independent_task": {
+      "prompt": "Compute height and diameter together for an asymmetric tree.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Diameter is the maximum distance between two nodes; a postorder traversal can combine longest downward paths at each node.",
+        "A chain of three nodes has diameter 2 edges."
+      ],
+      "checkpoint": "Does the diameter always pass through root?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.041",
+    "planning_id": "plan.dsa.041",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Trie",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Trie",
+    "explanation": "A trie stores keys through shared prefix paths with terminal markers distinguishing complete words.",
+    "worked_example": "Insert 'cat' and 'car'; paths share 'ca'.",
+    "quiz": {
+      "prompt": "Is 'ca' necessarily a stored complete word?",
+      "answer": "No",
+      "hints": [
+        "A prefix path needs a terminal marker to represent a word."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Trie",
+      "target": "Strings",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Trie and how it relates to Strings.",
+    "independent_task": {
+      "prompt": "Implement prefix existence and exact word search separately.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A trie stores keys through shared prefix paths with terminal markers distinguishing complete words.",
+        "Insert 'cat' and 'car'; paths share 'ca'."
+      ],
+      "checkpoint": "Is 'ca' necessarily a stored complete word?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.042",
+    "planning_id": "plan.dsa.042",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Graph representation",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Graph representation",
+    "explanation": "Adjacency lists store outgoing neighbors in O(V+E) space for directed graphs; matrices use O(V^2).",
+    "worked_example": "Edges A->B,A->C give A's list [B,C].",
+    "quiz": {
+      "prompt": "Does B necessarily list A in a directed graph?",
+      "answer": "No",
+      "hints": [
+        "Reverse edges are not implicit."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Graph representation",
+      "target": "BFS",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Graph representation and how it relates to BFS.",
+    "independent_task": {
+      "prompt": "Represent the same undirected graph as lists and a matrix.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Adjacency lists store outgoing neighbors in O(V+E) space for directed graphs; matrices use O(V^2).",
+        "Edges A->B,A->C give A's list [B,C]."
+      ],
+      "checkpoint": "Does B necessarily list A in a directed graph?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.043",
+    "planning_id": "plan.dsa.043",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "BFS",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply BFS",
+    "explanation": "Breadth-first search visits nodes in layers using a queue; mark discovered nodes when enqueued; shortest unweighted paths follow layers.",
+    "worked_example": "A connects B,C; B connects D. Distance A to D is 2 edges.",
+    "quiz": {
+      "prompt": "What is distance of A to itself?",
+      "answer": "0",
+      "hints": [
+        "The start is layer zero."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "BFS",
+      "target": "Queue",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain BFS and how it relates to Queue.",
+    "independent_task": {
+      "prompt": "Compute distances in a graph with an unreachable vertex.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Breadth-first search visits nodes in layers using a queue; mark discovered nodes when enqueued; shortest unweighted paths follow layers.",
+        "A connects B,C; B connects D. Distance A to D is 2 edges."
+      ],
+      "checkpoint": "What is distance of A to itself?",
+      "reveal": "0",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.044",
+    "planning_id": "plan.dsa.044",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "DFS",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply DFS",
+    "explanation": "Depth-first search explores along a path before returning to alternatives; track visited nodes in general graphs.",
+    "worked_example": "A->B->C and A->D; with B first, visit A,B,C,D.",
+    "quiz": {
+      "prompt": "Is DFS guaranteed to find shortest unweighted paths?",
+      "answer": "No",
+      "hints": [
+        "It may follow a longer branch first."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "DFS",
+      "target": "Recursion",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain DFS and how it relates to Recursion.",
+    "independent_task": {
+      "prompt": "Implement iterative DFS using a stack and visited set.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Depth-first search explores along a path before returning to alternatives; track visited nodes in general graphs.",
+        "A->B->C and A->D; with B first, visit A,B,C,D."
+      ],
+      "checkpoint": "Is DFS guaranteed to find shortest unweighted paths?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.045",
+    "planning_id": "plan.dsa.045",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Connected components",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Connected components",
+    "explanation": "In an undirected graph, connected components partition vertices by reachability; start traversal from each unvisited vertex.",
+    "worked_example": "Edges A-B and C-D with isolated E give three components.",
+    "quiz": {
+      "prompt": "How many components?",
+      "answer": "3",
+      "hints": [
+        "Count isolated vertices too."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Connected components",
+      "target": "DFS",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Connected components and how it relates to DFS.",
+    "independent_task": {
+      "prompt": "Compute component sizes using repeated BFS.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "In an undirected graph, connected components partition vertices by reachability; start traversal from each unvisited vertex.",
+        "Edges A-B and C-D with isolated E give three components."
+      ],
+      "checkpoint": "How many components?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.046",
+    "planning_id": "plan.dsa.046",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Cycle detection directed",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Cycle detection directed",
+    "explanation": "During DFS, a directed edge to an active recursion-stack vertex establishes a cycle; edges to finished vertices alone do not.",
+    "worked_example": "A->B->C->A is a directed cycle.",
+    "quiz": {
+      "prompt": "Does any edge to a visited vertex imply a directed cycle?",
+      "answer": "No",
+      "hints": [
+        "The target must be active for this DFS criterion."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Cycle detection directed",
+      "target": "DFS",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Cycle detection directed and how it relates to DFS.",
+    "independent_task": {
+      "prompt": "Use three-color DFS to detect a directed cycle.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "During DFS, a directed edge to an active recursion-stack vertex establishes a cycle; edges to finished vertices alone do not.",
+        "A->B->C->A is a directed cycle."
+      ],
+      "checkpoint": "Does any edge to a visited vertex imply a directed cycle?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.048",
+    "planning_id": "plan.dsa.048",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Dijkstra",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Dijkstra",
+    "explanation": "With nonnegative edge weights, repeatedly settle the smallest tentative distance and relax outgoing edges.",
+    "worked_example": "A->B weight 4, A->C 1, C->B 2; shortest A to B is 3.",
+    "quiz": {
+      "prompt": "Why is a negative edge incompatible with the standard greedy proof?",
+      "answer": "It may improve an already settled distance.",
+      "hints": [
+        "Nonnegative weights ensure extensions cannot reduce path cost."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Dijkstra",
+      "target": "Heap",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Dijkstra and how it relates to Heap.",
+    "independent_task": {
+      "prompt": "Trace priority queue and distance updates on a weighted graph.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "With nonnegative edge weights, repeatedly settle the smallest tentative distance and relax outgoing edges.",
+        "A->B weight 4, A->C 1, C->B 2; shortest A to B is 3."
+      ],
+      "checkpoint": "Why is a negative edge incompatible with the standard greedy proof?",
+      "reveal": "It may improve an already settled distance.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.049",
+    "planning_id": "plan.dsa.049",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Bellman Ford",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Bellman Ford",
+    "explanation": "Relax all edges up to V-1 rounds; a further reachable improvement indicates a reachable negative cycle.",
+    "worked_example": "A->B 4, B->C -2, A->C 5 gives shortest A to C 2.",
+    "quiz": {
+      "prompt": "Can it handle negative edges without reachable negative cycles?",
+      "answer": "Yes",
+      "hints": [
+        "It does not rely on Dijkstra's settling rule."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Bellman Ford",
+      "target": "Dijkstra",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Bellman Ford and how it relates to Dijkstra.",
+    "independent_task": {
+      "prompt": "Trace edge relaxations and distinguish unreachable negative cycles.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Relax all edges up to V-1 rounds; a further reachable improvement indicates a reachable negative cycle.",
+        "A->B 4, B->C -2, A->C 5 gives shortest A to C 2."
+      ],
+      "checkpoint": "Can it handle negative edges without reachable negative cycles?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.050",
+    "planning_id": "plan.dsa.050",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Floyd Warshall",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Floyd Warshall",
+    "explanation": "All-pairs shortest paths use D[i][j]=min(D[i][j],D[i][k]+D[k][j]) for successive allowed intermediate vertices.",
+    "worked_example": "A->B 2,B->C 3,A->C 9 improves A->C to 5 when B is allowed.",
+    "quiz": {
+      "prompt": "What is time complexity for V vertices?",
+      "answer": "O(V^3)",
+      "hints": [
+        "Three nested vertex loops."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Floyd Warshall",
+      "target": "Dynamic programming",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Floyd Warshall and how it relates to Dynamic programming.",
+    "independent_task": {
+      "prompt": "Fill a three-vertex distance matrix including unreachable entries.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "All-pairs shortest paths use D[i][j]=min(D[i][j],D[i][k]+D[k][j]) for successive allowed intermediate vertices.",
+        "A->B 2,B->C 3,A->C 9 improves A->C to 5 when B is allowed."
+      ],
+      "checkpoint": "What is time complexity for V vertices?",
+      "reveal": "O(V^3)",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.052",
+    "planning_id": "plan.dsa.052",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Kruskal",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Kruskal",
+    "explanation": "For undirected weighted graphs, process edges in nondecreasing weight and add those connecting different components; DSU detects cycles.",
+    "worked_example": "Triangle weights AB=1,BC=2,AC=4 selects AB and BC, total 3.",
+    "quiz": {
+      "prompt": "How many edges in a spanning tree of V connected vertices?",
+      "answer": "V-1",
+      "hints": [
+        "Each selected edge joins two components."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Kruskal",
+      "target": "Prim",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Kruskal and how it relates to Prim.",
+    "independent_task": {
+      "prompt": "Trace chosen and rejected edges for a four-vertex graph.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "For undirected weighted graphs, process edges in nondecreasing weight and add those connecting different components; DSU detects cycles.",
+        "Triangle weights AB=1,BC=2,AC=4 selects AB and BC, total 3."
+      ],
+      "checkpoint": "How many edges in a spanning tree of V connected vertices?",
+      "reveal": "V-1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.dsa.053",
+    "planning_id": "plan.dsa.053",
+    "canonical_skill_id": null,
+    "domain": "dsa",
+    "topic": "Prim",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Prim",
+    "explanation": "Grow a minimum spanning tree in a connected undirected weighted graph by choosing a minimum-weight edge crossing the current tree cut.",
+    "worked_example": "Start A; AB=1,AC=4,BC=2: select AB then BC, total 3.",
+    "quiz": {
+      "prompt": "Can Prim use negative edge weights in an MST problem?",
+      "answer": "Yes",
+      "hints": [
+        "The cut property does not require nonnegative weights."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Prim",
+      "target": "Kruskal",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Prim and how it relates to Kruskal.",
+    "independent_task": {
+      "prompt": "Compare the selected edges of Prim and Kruskal under tied weights.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Grow a minimum spanning tree in a connected undirected weighted graph by choosing a minimum-weight edge crossing the current tree cut.",
+        "Start A; AB=1,AC=4,BC=2: select AB then BC, total 3."
+      ],
+      "checkpoint": "Can Prim use negative edge weights in an MST problem?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  }
+]

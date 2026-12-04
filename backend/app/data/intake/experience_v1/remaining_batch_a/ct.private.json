@@ -1,0 +1,1397 @@
+[
+  {
+    "lesson_id": "draft.batchA.plan.ct.001",
+    "planning_id": "plan.ct.001",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Problem definition",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Problem definition",
+    "explanation": "Specify desired behavior before choosing an algorithm; distinguish requirements from implementation.",
+    "worked_example": "Find the maximum of a nonempty list, not necessarily sort it.",
+    "quiz": {
+      "prompt": "Is sorting required to find a maximum?",
+      "answer": "No",
+      "hints": [
+        "Consider keeping only the largest value seen."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Problem definition",
+      "target": "Algorithm design",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Problem definition and how it relates to Algorithm design.",
+    "independent_task": {
+      "prompt": "Write a specification for finding the first repeated value.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Specify desired behavior before choosing an algorithm; distinguish requirements from implementation.",
+        "Find the maximum of a nonempty list, not necessarily sort it."
+      ],
+      "checkpoint": "Is sorting required to find a maximum?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.002",
+    "planning_id": "plan.ct.002",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Inputs and outputs",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Inputs and outputs",
+    "explanation": "An input contract defines accepted values; an output contract specifies the result and error behavior.",
+    "worked_example": "For two integers a,b return their sum; reject nonintegers.",
+    "quiz": {
+      "prompt": "What output should sum(3,-5) produce?",
+      "answer": "-2",
+      "hints": [
+        "Addition includes negative operands."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Inputs and outputs",
+      "target": "Test design",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Inputs and outputs and how it relates to Test design.",
+    "independent_task": {
+      "prompt": "Specify inputs, outputs and invalid cases for a temperature converter.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An input contract defines accepted values; an output contract specifies the result and error behavior.",
+        "For two integers a,b return their sum; reject nonintegers."
+      ],
+      "checkpoint": "What output should sum(3,-5) produce?",
+      "reveal": "-2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.004",
+    "planning_id": "plan.ct.004",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Decomposition",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Decomposition",
+    "explanation": "Split a problem into smaller tasks with clear interfaces and combine their results.",
+    "worked_example": "A shopping bill separates subtotal, discount and tax calculations.",
+    "quiz": {
+      "prompt": "Which task should produce the amount before tax?",
+      "answer": "Subtotal and discount calculation",
+      "hints": [
+        "Identify what tax depends on."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Decomposition",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Decomposition and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Decompose a student grade report into three functions.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Split a problem into smaller tasks with clear interfaces and combine their results.",
+        "A shopping bill separates subtotal, discount and tax calculations."
+      ],
+      "checkpoint": "Which task should produce the amount before tax?",
+      "reveal": "Subtotal and discount calculation",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.005",
+    "planning_id": "plan.ct.005",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Abstraction",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Abstraction",
+    "explanation": "Retain relevant properties while hiding unnecessary implementation details.",
+    "worked_example": "A queue interface exposes enqueue and dequeue regardless of storage.",
+    "quiz": {
+      "prompt": "Must a caller know whether a queue uses an array?",
+      "answer": "No",
+      "hints": [
+        "Distinguish behavior from storage."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Abstraction",
+      "target": "Queue",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Abstraction and how it relates to Queue.",
+    "independent_task": {
+      "prompt": "Design an abstract interface for a parking lot counter.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Retain relevant properties while hiding unnecessary implementation details.",
+        "A queue interface exposes enqueue and dequeue regardless of storage."
+      ],
+      "checkpoint": "Must a caller know whether a queue uses an array?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.006",
+    "planning_id": "plan.ct.006",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Pattern recognition",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Pattern recognition",
+    "explanation": "Identify repeated structural relationships rather than merely matching surface words.",
+    "worked_example": "Fixed-length consecutive sums suggest a sliding window.",
+    "quiz": {
+      "prompt": "Does a fixed-length window require recomputing each entire sum?",
+      "answer": "No",
+      "hints": [
+        "Adjacent windows share elements."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Pattern recognition",
+      "target": "Fixed sliding window",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Pattern recognition and how it relates to Fixed sliding window.",
+    "independent_task": {
+      "prompt": "Recognize the shared structure in three consecutive-day sales problems.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Identify repeated structural relationships rather than merely matching surface words.",
+        "Fixed-length consecutive sums suggest a sliding window."
+      ],
+      "checkpoint": "Does a fixed-length window require recomputing each entire sum?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.007",
+    "planning_id": "plan.ct.007",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Algorithm design",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Algorithm design",
+    "explanation": "Define finite unambiguous steps with specified inputs and outputs.",
+    "worked_example": "To find minimum initialize from first element then scan remaining values.",
+    "quiz": {
+      "prompt": "Why not initialize minimum to zero for positive inputs?",
+      "answer": "Zero may not be an input and is smaller than all values.",
+      "hints": [
+        "Use an actual candidate."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Algorithm design",
+      "target": "Correctness",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Algorithm design and how it relates to Correctness.",
+    "independent_task": {
+      "prompt": "Design a minimum-finding algorithm for negative and positive integers.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Define finite unambiguous steps with specified inputs and outputs.",
+        "To find minimum initialize from first element then scan remaining values."
+      ],
+      "checkpoint": "Why not initialize minimum to zero for positive inputs?",
+      "reveal": "Zero may not be an input and is smaller than all values.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.008",
+    "planning_id": "plan.ct.008",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Sequence",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Sequence",
+    "explanation": "Instructions execute in specified order unless control flow changes it.",
+    "worked_example": "Set x=2; double x; add 1 gives 5.",
+    "quiz": {
+      "prompt": "What if addition happens before doubling?",
+      "answer": "6",
+      "hints": [
+        "Trace the two operations in order."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Sequence",
+      "target": "State",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Sequence and how it relates to State.",
+    "independent_task": {
+      "prompt": "Construct a sequence producing 13 from 3 using doubling and addition.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Instructions execute in specified order unless control flow changes it.",
+        "Set x=2; double x; add 1 gives 5."
+      ],
+      "checkpoint": "What if addition happens before doubling?",
+      "reveal": "6",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.009",
+    "planning_id": "plan.ct.009",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "State",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply State",
+    "explanation": "State is the information needed to describe current execution.",
+    "worked_example": "A counter starts at 0 and becomes 1 after increment.",
+    "quiz": {
+      "prompt": "What is the counter after three increments?",
+      "answer": "3",
+      "hints": [
+        "Track each update."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "State",
+      "target": "Assignment",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain State and how it relates to Assignment.",
+    "independent_task": {
+      "prompt": "Draw a state table for a balance receiving deposits and withdrawals.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "State is the information needed to describe current execution.",
+        "A counter starts at 0 and becomes 1 after increment."
+      ],
+      "checkpoint": "What is the counter after three increments?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.010",
+    "planning_id": "plan.ct.010",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Assignment",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Assignment",
+    "explanation": "Assignment evaluates a right-hand expression then stores the result in the target.",
+    "worked_example": "x=4; x=x+2 makes x=6.",
+    "quiz": {
+      "prompt": "Does x=x+2 assert mathematical equality?",
+      "answer": "No",
+      "hints": [
+        "It updates storage using the old value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Assignment",
+      "target": "State",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Assignment and how it relates to State.",
+    "independent_task": {
+      "prompt": "Trace x=5; y=x; x=x+1 and explain y for integer values.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Assignment evaluates a right-hand expression then stores the result in the target.",
+        "x=4; x=x+2 makes x=6."
+      ],
+      "checkpoint": "Does x=x+2 assert mathematical equality?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.011",
+    "planning_id": "plan.ct.011",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Arithmetic",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Arithmetic",
+    "explanation": "Arithmetic combines values according to operators and precedence; numeric types affect results.",
+    "worked_example": "2+3*4=14.",
+    "quiz": {
+      "prompt": "What is (2+3)*4?",
+      "answer": "20",
+      "hints": [
+        "Parentheses change evaluation grouping."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Arithmetic",
+      "target": "Operators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Arithmetic and how it relates to Operators.",
+    "independent_task": {
+      "prompt": "Compare two expressions for computing a bill.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Arithmetic combines values according to operators and precedence; numeric types affect results.",
+        "2+3*4=14."
+      ],
+      "checkpoint": "What is (2+3)*4?",
+      "reveal": "20",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.012",
+    "planning_id": "plan.ct.012",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Boolean logic",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Boolean logic",
+    "explanation": "AND requires both operands true, OR at least one, NOT reverses truth.",
+    "worked_example": "eligible = age>=18 AND has_id.",
+    "quiz": {
+      "prompt": "Can age 20 with no ID satisfy eligible?",
+      "answer": "No",
+      "hints": [
+        "Both conditions must hold."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Boolean logic",
+      "target": "Truth tables",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Boolean logic and how it relates to Truth tables.",
+    "independent_task": {
+      "prompt": "Write a Boolean condition for free entry for children or seniors.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "AND requires both operands true, OR at least one, NOT reverses truth.",
+        "eligible = age>=18 AND has_id."
+      ],
+      "checkpoint": "Can age 20 with no ID satisfy eligible?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.013",
+    "planning_id": "plan.ct.013",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Truth tables",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Truth tables",
+    "explanation": "List every combination of Boolean inputs and its output to verify a logical expression.",
+    "worked_example": "For A AND B only TT gives true.",
+    "quiz": {
+      "prompt": "How many rows for three Boolean variables?",
+      "answer": "8",
+      "hints": [
+        "Each variable has two possibilities."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Truth tables",
+      "target": "Boolean logic",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Truth tables and how it relates to Boolean logic.",
+    "independent_task": {
+      "prompt": "Construct a truth table for NOT(A OR B).",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "List every combination of Boolean inputs and its output to verify a logical expression.",
+        "For A AND B only TT gives true."
+      ],
+      "checkpoint": "How many rows for three Boolean variables?",
+      "reveal": "8",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.014",
+    "planning_id": "plan.ct.014",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Short circuit",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Short circuit",
+    "explanation": "In languages with short-circuit logical operators the second operand is skipped when the first determines the result.",
+    "worked_example": "x!=0 && 10/x>1 in C avoids division when x=0.",
+    "quiz": {
+      "prompt": "Is division evaluated when x=0?",
+      "answer": "No",
+      "hints": [
+        "The left condition is false."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Short circuit",
+      "target": "Branching",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Short circuit and how it relates to Branching.",
+    "independent_task": {
+      "prompt": "Design a safe check for a nonempty collection before reading its first element.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "In languages with short-circuit logical operators the second operand is skipped when the first determines the result.",
+        "x!=0 && 10/x>1 in C avoids division when x=0."
+      ],
+      "checkpoint": "Is division evaluated when x=0?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.015",
+    "planning_id": "plan.ct.015",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Branching",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Branching",
+    "explanation": "Choose a path according to a condition; mutually exclusive alternatives can use if/else.",
+    "worked_example": "If score>=40 pass else fail.",
+    "quiz": {
+      "prompt": "What happens at score=40?",
+      "answer": "Pass",
+      "hints": [
+        "Check the inclusive boundary."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Branching",
+      "target": "Boundary cases",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Branching and how it relates to Boundary cases.",
+    "independent_task": {
+      "prompt": "Design branches for three temperature bands with no gaps.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Choose a path according to a condition; mutually exclusive alternatives can use if/else.",
+        "If score>=40 pass else fail."
+      ],
+      "checkpoint": "What happens at score=40?",
+      "reveal": "Pass",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.016",
+    "planning_id": "plan.ct.016",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Iteration",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Iteration",
+    "explanation": "Repeat a block while a condition holds or over a collection.",
+    "worked_example": "For i=0 through i<3 visit 0,1,2.",
+    "quiz": {
+      "prompt": "How many visits?",
+      "answer": "3",
+      "hints": [
+        "The upper bound is exclusive."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Iteration",
+      "target": "Counters",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Iteration and how it relates to Counters.",
+    "independent_task": {
+      "prompt": "Write a loop visiting even numbers from 2 to 10.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Repeat a block while a condition holds or over a collection.",
+        "For i=0 through i<3 visit 0,1,2."
+      ],
+      "checkpoint": "How many visits?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.017",
+    "planning_id": "plan.ct.017",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Counters",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Counters",
+    "explanation": "A counter tracks how many events satisfy a condition.",
+    "worked_example": "Count even numbers in [2,3,6] gives 2.",
+    "quiz": {
+      "prompt": "Does an odd value increment this counter?",
+      "answer": "No",
+      "hints": [
+        "Only qualifying events count."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Counters",
+      "target": "Accumulators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Counters and how it relates to Accumulators.",
+    "independent_task": {
+      "prompt": "Count negative entries in a sample array.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A counter tracks how many events satisfy a condition.",
+        "Count even numbers in [2,3,6] gives 2."
+      ],
+      "checkpoint": "Does an odd value increment this counter?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.018",
+    "planning_id": "plan.ct.018",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Accumulators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Accumulators",
+    "explanation": "An accumulator combines successive contributions using an operation and initial identity.",
+    "worked_example": "sum=0; add 4,-2,3 gives 5.",
+    "quiz": {
+      "prompt": "What initial value works for a product?",
+      "answer": "1",
+      "hints": [
+        "Use the multiplicative identity."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Accumulators",
+      "target": "Iteration",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Accumulators and how it relates to Iteration.",
+    "independent_task": {
+      "prompt": "Trace a running product of 2,3,4.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An accumulator combines successive contributions using an operation and initial identity.",
+        "sum=0; add 4,-2,3 gives 5."
+      ],
+      "checkpoint": "What initial value works for a product?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.019",
+    "planning_id": "plan.ct.019",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Nested loops",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Nested loops",
+    "explanation": "An inner loop runs during each applicable outer iteration; counts depend on bounds.",
+    "worked_example": "Three outer iterations each with two inner visits gives six.",
+    "quiz": {
+      "prompt": "How many visits with inner counts 1,2,3?",
+      "answer": "6",
+      "hints": [
+        "Add actual inner counts."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Nested loops",
+      "target": "Time complexity",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Nested loops and how it relates to Time complexity.",
+    "independent_task": {
+      "prompt": "Trace a triangular loop with four outer iterations.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An inner loop runs during each applicable outer iteration; counts depend on bounds.",
+        "Three outer iterations each with two inner visits gives six."
+      ],
+      "checkpoint": "How many visits with inner counts 1,2,3?",
+      "reveal": "6",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.020",
+    "planning_id": "plan.ct.020",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Functions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Functions",
+    "explanation": "A function encapsulates a reusable operation with defined inputs and results or effects.",
+    "worked_example": "square(5) returns 25.",
+    "quiz": {
+      "prompt": "What is square(-3)?",
+      "answer": "9",
+      "hints": [
+        "Multiply the argument by itself."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Functions",
+      "target": "Parameters",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Functions and how it relates to Parameters.",
+    "independent_task": {
+      "prompt": "Specify a function that tests whether an integer is even.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A function encapsulates a reusable operation with defined inputs and results or effects.",
+        "square(5) returns 25."
+      ],
+      "checkpoint": "What is square(-3)?",
+      "reveal": "9",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.021",
+    "planning_id": "plan.ct.021",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Parameters",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Parameters",
+    "explanation": "Parameters name inputs in a function definition; arguments supply values at a call.",
+    "worked_example": "area(w,h) called with 3,5 receives w=3,h=5.",
+    "quiz": {
+      "prompt": "What is h in area(7,2)?",
+      "answer": "2",
+      "hints": [
+        "Match argument position."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Parameters",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Parameters and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Design parameters for a shipping-cost calculation.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Parameters name inputs in a function definition; arguments supply values at a call.",
+        "area(w,h) called with 3,5 receives w=3,h=5."
+      ],
+      "checkpoint": "What is h in area(7,2)?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.022",
+    "planning_id": "plan.ct.022",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Return values",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Return values",
+    "explanation": "A returned result goes to the caller; displaying a value is a separate effect.",
+    "worked_example": "double(4) returns 8; caller stores it in y.",
+    "quiz": {
+      "prompt": "Does printing 8 necessarily return 8?",
+      "answer": "No",
+      "hints": [
+        "Separate output display from function result."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Return values",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Return values and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Write pseudocode returning a Boolean rather than printing it.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A returned result goes to the caller; displaying a value is a separate effect.",
+        "double(4) returns 8; caller stores it in y."
+      ],
+      "checkpoint": "Does printing 8 necessarily return 8?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.023",
+    "planning_id": "plan.ct.023",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Scope",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Scope",
+    "explanation": "Scope determines where a name can be referenced; lifetime is a separate property.",
+    "worked_example": "A local variable declared inside a function is not directly named outside it.",
+    "quiz": {
+      "prompt": "Can another function directly reference that local name?",
+      "answer": "No",
+      "hints": [
+        "Consider the declaration region."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Scope",
+      "target": "Storage duration",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Scope and how it relates to Storage duration.",
+    "independent_task": {
+      "prompt": "Explain why two functions can use the same local variable name.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Scope determines where a name can be referenced; lifetime is a separate property.",
+        "A local variable declared inside a function is not directly named outside it."
+      ],
+      "checkpoint": "Can another function directly reference that local name?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.024",
+    "planning_id": "plan.ct.024",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Flowcharts",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Flowcharts",
+    "explanation": "Represent control flow with nodes for actions and decisions and directed edges.",
+    "worked_example": "A decision score>=40 leads to pass or fail.",
+    "quiz": {
+      "prompt": "How many outgoing edges for a binary decision?",
+      "answer": "2",
+      "hints": [
+        "There are two possible truth values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Flowcharts",
+      "target": "Branching",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Flowcharts and how it relates to Branching.",
+    "independent_task": {
+      "prompt": "Draw a flowchart for finding the larger of two integers.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Represent control flow with nodes for actions and decisions and directed edges.",
+        "A decision score>=40 leads to pass or fail."
+      ],
+      "checkpoint": "How many outgoing edges for a binary decision?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.025",
+    "planning_id": "plan.ct.025",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Dry runs",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Dry runs",
+    "explanation": "Manually trace variables and decisions to predict execution.",
+    "worked_example": "sum=0; add 2 then 5: states 0,2,7.",
+    "quiz": {
+      "prompt": "What is sum after the first addition?",
+      "answer": "2",
+      "hints": [
+        "Stop at the requested step."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Dry runs",
+      "target": "State",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Dry runs and how it relates to State.",
+    "independent_task": {
+      "prompt": "Create a trace table for a loop summing 1 through 4.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Manually trace variables and decisions to predict execution.",
+        "sum=0; add 2 then 5: states 0,2,7."
+      ],
+      "checkpoint": "What is sum after the first addition?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.026",
+    "planning_id": "plan.ct.026",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Debugging",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Debugging",
+    "explanation": "Reproduce a failure, isolate its cause, repair it and verify with regression cases.",
+    "worked_example": "A loop i<=n accesses index n in an n-element array.",
+    "quiz": {
+      "prompt": "Which bound avoids this access?",
+      "answer": "i<n",
+      "hints": [
+        "The last valid index is n-1."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Debugging",
+      "target": "Boundary cases",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Debugging and how it relates to Boundary cases.",
+    "independent_task": {
+      "prompt": "Find and repair a counter initialized to 1 instead of 0.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Reproduce a failure, isolate its cause, repair it and verify with regression cases.",
+        "A loop i<=n accesses index n in an n-element array."
+      ],
+      "checkpoint": "Which bound avoids this access?",
+      "reveal": "i<n",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.027",
+    "planning_id": "plan.ct.027",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Test design",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Test design",
+    "explanation": "Choose tests based on requirements, equivalence classes and boundaries; compare actual to expected results.",
+    "worked_example": "For adult age>=18 test 17,18,19.",
+    "quiz": {
+      "prompt": "Which test hits the exact transition?",
+      "answer": "18",
+      "hints": [
+        "Check the threshold."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Test design",
+      "target": "Correctness",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Test design and how it relates to Correctness.",
+    "independent_task": {
+      "prompt": "Design tests for a function rejecting negative withdrawals.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Choose tests based on requirements, equivalence classes and boundaries; compare actual to expected results.",
+        "For adult age>=18 test 17,18,19."
+      ],
+      "checkpoint": "Which test hits the exact transition?",
+      "reveal": "18",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.028",
+    "planning_id": "plan.ct.028",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Boundary cases",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Boundary cases",
+    "explanation": "Extremes and transitions often reveal errors hidden by typical inputs.",
+    "worked_example": "Binary search must handle an empty array and single element.",
+    "quiz": {
+      "prompt": "What is the length of an empty array?",
+      "answer": "0",
+      "hints": [
+        "Do not assume an element exists."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Boundary cases",
+      "target": "Test design",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Boundary cases and how it relates to Test design.",
+    "independent_task": {
+      "prompt": "List boundary tests for a function finding the maximum of a nonempty list.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Extremes and transitions often reveal errors hidden by typical inputs.",
+        "Binary search must handle an empty array and single element."
+      ],
+      "checkpoint": "What is the length of an empty array?",
+      "reveal": "0",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.031",
+    "planning_id": "plan.ct.031",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Correctness",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Correctness",
+    "explanation": "An algorithm is correct when it meets its specification for every valid input; examples alone cannot prove it.",
+    "worked_example": "A running maximum invariant states that it equals the largest processed value.",
+    "quiz": {
+      "prompt": "Does one successful test establish correctness?",
+      "answer": "No",
+      "hints": [
+        "Consider untested inputs."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Correctness",
+      "target": "Complexity proofs",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Correctness and how it relates to Complexity proofs.",
+    "independent_task": {
+      "prompt": "Explain the invariant for a running sum.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An algorithm is correct when it meets its specification for every valid input; examples alone cannot prove it.",
+        "A running maximum invariant states that it equals the largest processed value."
+      ],
+      "checkpoint": "Does one successful test establish correctness?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.032",
+    "planning_id": "plan.ct.032",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Time complexity",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Time complexity",
+    "explanation": "Describe growth in operation count as input size increases, under a stated model.",
+    "worked_example": "Scanning n elements once takes O(n) time.",
+    "quiz": {
+      "prompt": "What is the growth of two sequential scans?",
+      "answer": "O(n)",
+      "hints": [
+        "Add counts, then ignore constant factors."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Time complexity",
+      "target": "Nested loops",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Time complexity and how it relates to Nested loops.",
+    "independent_task": {
+      "prompt": "Compare an all-pairs search with a single scan.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Describe growth in operation count as input size increases, under a stated model.",
+        "Scanning n elements once takes O(n) time."
+      ],
+      "checkpoint": "What is the growth of two sequential scans?",
+      "reveal": "O(n)",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.033",
+    "planning_id": "plan.ct.033",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Space complexity",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Space complexity",
+    "explanation": "Measure memory growth; distinguish auxiliary storage from input/output storage.",
+    "worked_example": "Scanning with one counter uses O(1) auxiliary space.",
+    "quiz": {
+      "prompt": "What auxiliary space is used by copying n elements?",
+      "answer": "O(n)",
+      "hints": [
+        "Count stored copies."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Space complexity",
+      "target": "Tradeoffs",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Space complexity and how it relates to Tradeoffs.",
+    "independent_task": {
+      "prompt": "Compare iterative and recursive factorial stack usage.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Measure memory growth; distinguish auxiliary storage from input/output storage.",
+        "Scanning with one counter uses O(1) auxiliary space."
+      ],
+      "checkpoint": "What auxiliary space is used by copying n elements?",
+      "reveal": "O(n)",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.ct.034",
+    "planning_id": "plan.ct.034",
+    "canonical_skill_id": null,
+    "domain": "ct",
+    "topic": "Tradeoffs",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Tradeoffs",
+    "explanation": "Evaluate competing objectives such as time, space, precision and maintainability.",
+    "worked_example": "A hash set can accelerate membership checks while consuming extra memory.",
+    "quiz": {
+      "prompt": "Is the fastest approach necessarily lowest-memory?",
+      "answer": "No",
+      "hints": [
+        "Objectives can conflict."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Tradeoffs",
+      "target": "Space complexity",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Tradeoffs and how it relates to Space complexity.",
+    "independent_task": {
+      "prompt": "Compare sorting and hashing for duplicate detection.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Evaluate competing objectives such as time, space, precision and maintainability.",
+        "A hash set can accelerate membership checks while consuming extra memory."
+      ],
+      "checkpoint": "Is the fastest approach necessarily lowest-memory?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  }
+]

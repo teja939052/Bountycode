@@ -1,0 +1,2072 @@
+[
+  {
+    "lesson_id": "draft.batchA.plan.java.001",
+    "planning_id": "plan.java.001",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "JVM JDK JRE",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply JVM JDK JRE",
+    "explanation": "The JVM executes bytecode; the JDK supplies development tools and runtime components; JRE denotes the runtime environment concept.",
+    "worked_example": "javac Main.java generates class bytecode; java Main launches it.",
+    "quiz": {
+      "prompt": "Which tool compiles Java source?",
+      "answer": "javac",
+      "hints": [
+        "Separate compilation from execution."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "JVM JDK JRE",
+      "target": "Classes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain JVM JDK JRE and how it relates to Classes.",
+    "independent_task": {
+      "prompt": "Explain portability and runtime version compatibility.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "The JVM executes bytecode; the JDK supplies development tools and runtime components; JRE denotes the runtime environment concept.",
+        "javac Main.java generates class bytecode; java Main launches it."
+      ],
+      "checkpoint": "Which tool compiles Java source?",
+      "reveal": "javac",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.002",
+    "planning_id": "plan.java.002",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Primitive types",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Primitive types",
+    "explanation": "Java has eight primitive types with specified value models; int is signed 32-bit.",
+    "worked_example": "int x=2147483647; x+1 wraps to -2147483648.",
+    "quiz": {
+      "prompt": "What is the width of long?",
+      "answer": "64 bits",
+      "hints": [
+        "Java defines fixed integer widths."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Primitive types",
+      "target": "Conversions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Primitive types and how it relates to Conversions.",
+    "independent_task": {
+      "prompt": "Compare int and long for large counts.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java has eight primitive types with specified value models; int is signed 32-bit.",
+        "int x=2147483647; x+1 wraps to -2147483648."
+      ],
+      "checkpoint": "What is the width of long?",
+      "reveal": "64 bits",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.003",
+    "planning_id": "plan.java.003",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Conversions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Conversions",
+    "explanation": "Widening conversions are often implicit; narrowing generally needs casts and can lose information.",
+    "worked_example": "(int)3.9 yields 3.",
+    "quiz": {
+      "prompt": "What is (byte)130?",
+      "answer": "-126",
+      "hints": [
+        "Keep low eight bits and interpret as signed."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Conversions",
+      "target": "Primitive types",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Conversions and how it relates to Primitive types.",
+    "independent_task": {
+      "prompt": "Compare int arithmetic with narrowing to byte.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Widening conversions are often implicit; narrowing generally needs casts and can lose information.",
+        "(int)3.9 yields 3."
+      ],
+      "checkpoint": "What is (byte)130?",
+      "reveal": "-126",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.004",
+    "planning_id": "plan.java.004",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Operators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Operators",
+    "explanation": "Java integer division truncates toward zero; short-circuit operators differ from bitwise operators.",
+    "worked_example": "-7/3 evaluates to -2.",
+    "quiz": {
+      "prompt": "What is 7%3?",
+      "answer": "1",
+      "hints": [
+        "Use quotient and remainder."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Operators",
+      "target": "Control flow",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Operators and how it relates to Control flow.",
+    "independent_task": {
+      "prompt": "Explain why 5/2 differs from 5/2.0.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java integer division truncates toward zero; short-circuit operators differ from bitwise operators.",
+        "-7/3 evaluates to -2."
+      ],
+      "checkpoint": "What is 7%3?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.005",
+    "planning_id": "plan.java.005",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Strings",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Strings",
+    "explanation": "Java String is immutable; equals compares content, while reference == compares identity.",
+    "worked_example": "new String(\"a\").equals(\"a\") is true.",
+    "quiz": {
+      "prompt": "Does concat mutate the original String?",
+      "answer": "No",
+      "hints": [
+        "It returns a string result."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Strings",
+      "target": "Object equality",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Strings and how it relates to Object equality.",
+    "independent_task": {
+      "prompt": "Compare two separately created equal strings.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java String is immutable; equals compares content, while reference == compares identity.",
+        "new String(\"a\").equals(\"a\") is true."
+      ],
+      "checkpoint": "Does concat mutate the original String?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.006",
+    "planning_id": "plan.java.006",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "StringBuilder",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply StringBuilder",
+    "explanation": "StringBuilder supports mutable character-sequence construction and avoids repeated immutable concatenation in many loops.",
+    "worked_example": "new StringBuilder(\"a\").append(\"b\").toString() gives \"ab\".",
+    "quiz": {
+      "prompt": "Does append modify the builder?",
+      "answer": "Yes",
+      "hints": [
+        "It is mutable."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "StringBuilder",
+      "target": "Strings",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain StringBuilder and how it relates to Strings.",
+    "independent_task": {
+      "prompt": "Build comma-separated values without a trailing comma.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "StringBuilder supports mutable character-sequence construction and avoids repeated immutable concatenation in many loops.",
+        "new StringBuilder(\"a\").append(\"b\").toString() gives \"ab\"."
+      ],
+      "checkpoint": "Does append modify the builder?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.007",
+    "planning_id": "plan.java.007",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Arrays",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Arrays",
+    "explanation": "Java arrays are fixed-length objects with zero-based indexing and runtime bounds checks.",
+    "worked_example": "int[] a={2,4,6}; a.length=3.",
+    "quiz": {
+      "prompt": "What is a[2]?",
+      "answer": "6",
+      "hints": [
+        "Index starts at zero."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Arrays",
+      "target": "References",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Arrays and how it relates to References.",
+    "independent_task": {
+      "prompt": "Explain what assigning another reference to a does.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java arrays are fixed-length objects with zero-based indexing and runtime bounds checks.",
+        "int[] a={2,4,6}; a.length=3."
+      ],
+      "checkpoint": "What is a[2]?",
+      "reveal": "6",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.008",
+    "planning_id": "plan.java.008",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Control flow",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Control flow",
+    "explanation": "if, switch and loops select or repeat statements according to Java syntax and condition rules.",
+    "worked_example": "for(int i=0;i<3;i++) visits 0,1,2.",
+    "quiz": {
+      "prompt": "How many visits?",
+      "answer": "3",
+      "hints": [
+        "The condition excludes 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Control flow",
+      "target": "Operators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Control flow and how it relates to Operators.",
+    "independent_task": {
+      "prompt": "Write a loop skipping negative values.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "if, switch and loops select or repeat statements according to Java syntax and condition rules.",
+        "for(int i=0;i<3;i++) visits 0,1,2."
+      ],
+      "checkpoint": "How many visits?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.009",
+    "planning_id": "plan.java.009",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Methods",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Methods",
+    "explanation": "Methods define behavior with parameters and return types; Java passes arguments by value, including reference values.",
+    "worked_example": "void set(int x){x=5;} does not change caller's int variable.",
+    "quiz": {
+      "prompt": "Does Java pass object variables by reference?",
+      "answer": "No",
+      "hints": [
+        "It copies the reference value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Methods",
+      "target": "References",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Methods and how it relates to References.",
+    "independent_task": {
+      "prompt": "Contrast object mutation with parameter reassignment.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Methods define behavior with parameters and return types; Java passes arguments by value, including reference values.",
+        "void set(int x){x=5;} does not change caller's int variable."
+      ],
+      "checkpoint": "Does Java pass object variables by reference?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.010",
+    "planning_id": "plan.java.010",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Overloading",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Overloading",
+    "explanation": "Overloads share a method name but have distinct parameter signatures; resolution is performed at compile time.",
+    "worked_example": "f(int) and f(double); f(1) selects int.",
+    "quiz": {
+      "prompt": "Can return type alone overload a method?",
+      "answer": "No",
+      "hints": [
+        "Parameter signatures must distinguish them."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Overloading",
+      "target": "Methods",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Overloading and how it relates to Methods.",
+    "independent_task": {
+      "prompt": "Predict overload selection for int and double literals.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Overloads share a method name but have distinct parameter signatures; resolution is performed at compile time.",
+        "f(int) and f(double); f(1) selects int."
+      ],
+      "checkpoint": "Can return type alone overload a method?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.012",
+    "planning_id": "plan.java.012",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "References",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply References",
+    "explanation": "Reference variables hold references to objects or null; assignment copies the reference value.",
+    "worked_example": "int[] a={1}; int[] b=a; b[0]=3 changes a[0].",
+    "quiz": {
+      "prompt": "What is a[0]?",
+      "answer": "3",
+      "hints": [
+        "Both references point to one array."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "References",
+      "target": "Arrays",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain References and how it relates to Arrays.",
+    "independent_task": {
+      "prompt": "Draw an object graph after reassigning b.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Reference variables hold references to objects or null; assignment copies the reference value.",
+        "int[] a={1}; int[] b=a; b[0]=3 changes a[0]."
+      ],
+      "checkpoint": "What is a[0]?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.013",
+    "planning_id": "plan.java.013",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Classes",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Classes",
+    "explanation": "Classes define fields, constructors and methods; object instances have their own instance fields.",
+    "worked_example": "class Counter {int n; void inc(){n++;}}.",
+    "quiz": {
+      "prompt": "What is default value of instance int n?",
+      "answer": "0",
+      "hints": [
+        "Instance fields receive default initialization."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Classes",
+      "target": "Constructors",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Classes and how it relates to Constructors.",
+    "independent_task": {
+      "prompt": "Create two counters and verify independent state.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Classes define fields, constructors and methods; object instances have their own instance fields.",
+        "class Counter {int n; void inc(){n++;}}."
+      ],
+      "checkpoint": "What is default value of instance int n?",
+      "reveal": "0",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.014",
+    "planning_id": "plan.java.014",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Constructors",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Constructors",
+    "explanation": "Constructors initialize new instances and can delegate with this or super under language rules.",
+    "worked_example": "Counter(int n){this.n=n;} initializes field n.",
+    "quiz": {
+      "prompt": "Does a constructor have a return type?",
+      "answer": "No",
+      "hints": [
+        "Its name matches the class."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Constructors",
+      "target": "Classes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Constructors and how it relates to Classes.",
+    "independent_task": {
+      "prompt": "Write constructors for default and specified initial values.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Constructors initialize new instances and can delegate with this or super under language rules.",
+        "Counter(int n){this.n=n;} initializes field n."
+      ],
+      "checkpoint": "Does a constructor have a return type?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.015",
+    "planning_id": "plan.java.015",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Static members",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Static members",
+    "explanation": "Static members belong to a class rather than an individual instance; static methods have no implicit this.",
+    "worked_example": "static int count tracks instances when incremented in constructors.",
+    "quiz": {
+      "prompt": "Can a static method directly use this?",
+      "answer": "No",
+      "hints": [
+        "There is no implicit receiver."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Static members",
+      "target": "Classes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Static members and how it relates to Classes.",
+    "independent_task": {
+      "prompt": "Design a class-level creation counter.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Static members belong to a class rather than an individual instance; static methods have no implicit this.",
+        "static int count tracks instances when incremented in constructors."
+      ],
+      "checkpoint": "Can a static method directly use this?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.016",
+    "planning_id": "plan.java.016",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Access modifiers",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Access modifiers",
+    "explanation": "Java access levels control visibility: public, protected, package-private and private, with specific cross-package rules.",
+    "worked_example": "private int balance hides direct access from unrelated clients.",
+    "quiz": {
+      "prompt": "What access is used when no modifier is present?",
+      "answer": "Package-private",
+      "hints": [
+        "No explicit keyword is required."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Access modifiers",
+      "target": "Classes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Access modifiers and how it relates to Classes.",
+    "independent_task": {
+      "prompt": "Design a public interface with private fields.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java access levels control visibility: public, protected, package-private and private, with specific cross-package rules.",
+        "private int balance hides direct access from unrelated clients."
+      ],
+      "checkpoint": "What access is used when no modifier is present?",
+      "reveal": "Package-private",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.017",
+    "planning_id": "plan.java.017",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Inheritance",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Inheritance",
+    "explanation": "A class extends one direct superclass and can implement multiple interfaces.",
+    "worked_example": "class Dog extends Animal inherits accessible behavior.",
+    "quiz": {
+      "prompt": "Can a class extend two direct classes?",
+      "answer": "No",
+      "hints": [
+        "Java class inheritance is single."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Inheritance",
+      "target": "Interfaces",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Inheritance and how it relates to Interfaces.",
+    "independent_task": {
+      "prompt": "Design a subtype with an inherited and overridden method.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A class extends one direct superclass and can implement multiple interfaces.",
+        "class Dog extends Animal inherits accessible behavior."
+      ],
+      "checkpoint": "Can a class extend two direct classes?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.018",
+    "planning_id": "plan.java.018",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Overriding",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Overriding",
+    "explanation": "An instance method can override an inherited compatible method; dynamic dispatch selects the implementation by runtime object.",
+    "worked_example": "Animal a=new Dog(); a.speak() invokes Dog override.",
+    "quiz": {
+      "prompt": "Are static methods overridden by dynamic dispatch?",
+      "answer": "No",
+      "hints": [
+        "Static methods are hidden, not overridden."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Overriding",
+      "target": "Inheritance",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Overriding and how it relates to Inheritance.",
+    "independent_task": {
+      "prompt": "Contrast overload resolution with overriding.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An instance method can override an inherited compatible method; dynamic dispatch selects the implementation by runtime object.",
+        "Animal a=new Dog(); a.speak() invokes Dog override."
+      ],
+      "checkpoint": "Are static methods overridden by dynamic dispatch?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.020",
+    "planning_id": "plan.java.020",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Abstract classes",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Abstract classes",
+    "explanation": "Abstract classes cannot be directly instantiated and may include abstract and concrete methods.",
+    "worked_example": "abstract class Shape {abstract double area();}",
+    "quiz": {
+      "prompt": "Can an abstract class have constructors?",
+      "answer": "Yes",
+      "hints": [
+        "Subclass construction initializes its base state."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Abstract classes",
+      "target": "Inheritance",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Abstract classes and how it relates to Inheritance.",
+    "independent_task": {
+      "prompt": "Implement Rectangle extending Shape.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Abstract classes cannot be directly instantiated and may include abstract and concrete methods.",
+        "abstract class Shape {abstract double area();}"
+      ],
+      "checkpoint": "Can an abstract class have constructors?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.021",
+    "planning_id": "plan.java.021",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Interfaces",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Interfaces",
+    "explanation": "Interfaces define contracts and can include default and static methods; classes may implement multiple interfaces.",
+    "worked_example": "class Task implements Runnable defines run().",
+    "quiz": {
+      "prompt": "Can a class implement two interfaces?",
+      "answer": "Yes",
+      "hints": [
+        "Multiple interface implementation is supported."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Interfaces",
+      "target": "Abstract classes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Interfaces and how it relates to Abstract classes.",
+    "independent_task": {
+      "prompt": "Compare an interface contract with an abstract base class.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Interfaces define contracts and can include default and static methods; classes may implement multiple interfaces.",
+        "class Task implements Runnable defines run()."
+      ],
+      "checkpoint": "Can a class implement two interfaces?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.022",
+    "planning_id": "plan.java.022",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Object equality",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Object equality",
+    "explanation": "equals defines logical equality when overridden; equal objects must have equal hashCode values.",
+    "worked_example": "Two value objects with equal fields may compare equal by a suitable override.",
+    "quiz": {
+      "prompt": "Must equal objects have equal hash codes?",
+      "answer": "Yes",
+      "hints": [
+        "This is part of the hashCode contract."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Object equality",
+      "target": "HashMap",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Object equality and how it relates to HashMap.",
+    "independent_task": {
+      "prompt": "Design equals and hashCode for an immutable key.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "equals defines logical equality when overridden; equal objects must have equal hashCode values.",
+        "Two value objects with equal fields may compare equal by a suitable override."
+      ],
+      "checkpoint": "Must equal objects have equal hash codes?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.024",
+    "planning_id": "plan.java.024",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Exceptions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Exceptions",
+    "explanation": "Exceptions propagate until caught; finally normally executes during exit, including exceptions.",
+    "worked_example": "Integer.parseInt(\"x\") throws NumberFormatException.",
+    "quiz": {
+      "prompt": "Which block handles a matching exception?",
+      "answer": "catch",
+      "hints": [
+        "The handler type must match."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Exceptions",
+      "target": "Checked exceptions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Exceptions and how it relates to Checked exceptions.",
+    "independent_task": {
+      "prompt": "Handle invalid numeric input explicitly.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Exceptions propagate until caught; finally normally executes during exit, including exceptions.",
+        "Integer.parseInt(\"x\") throws NumberFormatException."
+      ],
+      "checkpoint": "Which block handles a matching exception?",
+      "reveal": "catch",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.025",
+    "planning_id": "plan.java.025",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Checked exceptions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Checked exceptions",
+    "explanation": "Checked exceptions generally must be caught or declared; RuntimeException and Error subclasses are unchecked.",
+    "worked_example": "IOException is checked.",
+    "quiz": {
+      "prompt": "Is NullPointerException checked?",
+      "answer": "No",
+      "hints": [
+        "It extends RuntimeException."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Checked exceptions",
+      "target": "Exceptions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Checked exceptions and how it relates to Exceptions.",
+    "independent_task": {
+      "prompt": "Write a method declaring IOException and a caller handling it.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Checked exceptions generally must be caught or declared; RuntimeException and Error subclasses are unchecked.",
+        "IOException is checked."
+      ],
+      "checkpoint": "Is NullPointerException checked?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.026",
+    "planning_id": "plan.java.026",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Generics",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Generics",
+    "explanation": "Generics parameterize types and provide compile-time type checking; Java generics use erasure.",
+    "worked_example": "List<String> accepts strings, not integers.",
+    "quiz": {
+      "prompt": "Can List<int> be declared?",
+      "answer": "No",
+      "hints": [
+        "Type arguments must be reference types."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Generics",
+      "target": "Wildcards",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Generics and how it relates to Wildcards.",
+    "independent_task": {
+      "prompt": "Write a generic method returning the first list element.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Generics parameterize types and provide compile-time type checking; Java generics use erasure.",
+        "List<String> accepts strings, not integers."
+      ],
+      "checkpoint": "Can List<int> be declared?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.027",
+    "planning_id": "plan.java.027",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Wildcards",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Wildcards",
+    "explanation": "Wildcard bounds describe unknown type arguments; extends supports safe reads as the bound, super supports inserting the bound type.",
+    "worked_example": "List<? extends Number> permits reading a Number.",
+    "quiz": {
+      "prompt": "Can arbitrary Integer values be added to it safely?",
+      "answer": "No",
+      "hints": [
+        "The actual element type may be another Number subtype."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Wildcards",
+      "target": "Generics",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Wildcards and how it relates to Generics.",
+    "independent_task": {
+      "prompt": "Design producer and consumer list methods.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Wildcard bounds describe unknown type arguments; extends supports safe reads as the bound, super supports inserting the bound type.",
+        "List<? extends Number> permits reading a Number."
+      ],
+      "checkpoint": "Can arbitrary Integer values be added to it safely?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.028",
+    "planning_id": "plan.java.028",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "ArrayList",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply ArrayList",
+    "explanation": "ArrayList is a resizable array-backed list with indexed access and amortized constant-time append.",
+    "worked_example": "add(2),add(5),get(0) returns 2.",
+    "quiz": {
+      "prompt": "Does removing index 0 generally shift later elements?",
+      "answer": "Yes",
+      "hints": [
+        "The contiguous logical order must be maintained."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "ArrayList",
+      "target": "LinkedList",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain ArrayList and how it relates to LinkedList.",
+    "independent_task": {
+      "prompt": "Compare repeated front removal with deque usage.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "ArrayList is a resizable array-backed list with indexed access and amortized constant-time append.",
+        "add(2),add(5),get(0) returns 2."
+      ],
+      "checkpoint": "Does removing index 0 generally shift later elements?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.029",
+    "planning_id": "plan.java.029",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "LinkedList",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply LinkedList",
+    "explanation": "Java LinkedList is a doubly linked List and Deque; indexed access requires traversal.",
+    "worked_example": "addFirst(2); addLast(5) creates [2,5].",
+    "quiz": {
+      "prompt": "Is arbitrary get(i) generally constant time?",
+      "answer": "No",
+      "hints": [
+        "It traverses nodes."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "LinkedList",
+      "target": "Deque",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain LinkedList and how it relates to Deque.",
+    "independent_task": {
+      "prompt": "Choose a data structure for repeated endpoint operations.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java LinkedList is a doubly linked List and Deque; indexed access requires traversal.",
+        "addFirst(2); addLast(5) creates [2,5]."
+      ],
+      "checkpoint": "Is arbitrary get(i) generally constant time?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.030",
+    "planning_id": "plan.java.030",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "HashMap",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply HashMap",
+    "explanation": "HashMap maps keys to values using hash/equality contracts; ordering is not guaranteed.",
+    "worked_example": "put(\"a\",1); put(\"a\",2) leaves one mapping.",
+    "quiz": {
+      "prompt": "What is get(\"a\")?",
+      "answer": "2",
+      "hints": [
+        "The second put replaces the mapped value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "HashMap",
+      "target": "Object equality",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain HashMap and how it relates to Object equality.",
+    "independent_task": {
+      "prompt": "Count word frequencies with merge.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "HashMap maps keys to values using hash/equality contracts; ordering is not guaranteed.",
+        "put(\"a\",1); put(\"a\",2) leaves one mapping."
+      ],
+      "checkpoint": "What is get(\"a\")?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.031",
+    "planning_id": "plan.java.031",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "TreeMap",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply TreeMap",
+    "explanation": "TreeMap maintains keys in sorted order using natural ordering or a comparator.",
+    "worked_example": "put(3,\"c\"),put(1,\"a\"); firstKey()=1.",
+    "quiz": {
+      "prompt": "What order are keys iterated in?",
+      "answer": "Sorted key order",
+      "hints": [
+        "Ordering comes from its comparison rule."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "TreeMap",
+      "target": "HashMap",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain TreeMap and how it relates to HashMap.",
+    "independent_task": {
+      "prompt": "Choose TreeMap for ordered range queries.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "TreeMap maintains keys in sorted order using natural ordering or a comparator.",
+        "put(3,\"c\"),put(1,\"a\"); firstKey()=1."
+      ],
+      "checkpoint": "What order are keys iterated in?",
+      "reveal": "Sorted key order",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.032",
+    "planning_id": "plan.java.032",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "HashSet",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply HashSet",
+    "explanation": "HashSet stores unique elements using hash and equality behavior without iteration-order guarantees.",
+    "worked_example": "add(2),add(2),add(5) gives size 2.",
+    "quiz": {
+      "prompt": "What is contains(3)?",
+      "answer": "false",
+      "hints": [
+        "No matching element was inserted."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "HashSet",
+      "target": "HashMap",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain HashSet and how it relates to HashMap.",
+    "independent_task": {
+      "prompt": "Detect repeated IDs in a list.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "HashSet stores unique elements using hash and equality behavior without iteration-order guarantees.",
+        "add(2),add(2),add(5) gives size 2."
+      ],
+      "checkpoint": "What is contains(3)?",
+      "reveal": "false",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.033",
+    "planning_id": "plan.java.033",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "TreeSet",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply TreeSet",
+    "explanation": "TreeSet stores unique elements in comparison order; comparison equality determines duplicate handling.",
+    "worked_example": "add(4),add(2); first()=2.",
+    "quiz": {
+      "prompt": "What is last()?",
+      "answer": "4",
+      "hints": [
+        "Find the greatest element in order."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "TreeSet",
+      "target": "TreeMap",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain TreeSet and how it relates to TreeMap.",
+    "independent_task": {
+      "prompt": "Use ceiling to find the first value at least a target.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "TreeSet stores unique elements in comparison order; comparison equality determines duplicate handling.",
+        "add(4),add(2); first()=2."
+      ],
+      "checkpoint": "What is last()?",
+      "reveal": "4",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.034",
+    "planning_id": "plan.java.034",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Deque",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Deque",
+    "explanation": "Deque supports insertion and removal at both ends; ArrayDeque is a common implementation that disallows null.",
+    "worked_example": "addLast(1),addFirst(2); removeFirst() gives 2.",
+    "quiz": {
+      "prompt": "What remains?",
+      "answer": "1",
+      "hints": [
+        "Remove the first item only."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Deque",
+      "target": "Queue",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Deque and how it relates to Queue.",
+    "independent_task": {
+      "prompt": "Implement a FIFO queue with ArrayDeque.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Deque supports insertion and removal at both ends; ArrayDeque is a common implementation that disallows null.",
+        "addLast(1),addFirst(2); removeFirst() gives 2."
+      ],
+      "checkpoint": "What remains?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.035",
+    "planning_id": "plan.java.035",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "PriorityQueue",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply PriorityQueue",
+    "explanation": "Java PriorityQueue exposes the least element under its ordering by default; iteration is not sorted.",
+    "worked_example": "offer(5),offer(2),offer(3); poll()=2.",
+    "quiz": {
+      "prompt": "What is the next poll?",
+      "answer": "3",
+      "hints": [
+        "The minimum remaining item is removed."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "PriorityQueue",
+      "target": "Comparator",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain PriorityQueue and how it relates to Comparator.",
+    "independent_task": {
+      "prompt": "Create a priority queue ordered by descending score.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java PriorityQueue exposes the least element under its ordering by default; iteration is not sorted.",
+        "offer(5),offer(2),offer(3); poll()=2."
+      ],
+      "checkpoint": "What is the next poll?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.036",
+    "planning_id": "plan.java.036",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Comparable",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Comparable",
+    "explanation": "Comparable defines a type's natural ordering through compareTo.",
+    "worked_example": "Integer.valueOf(2).compareTo(5) is negative.",
+    "quiz": {
+      "prompt": "What sign means the receiver follows the argument?",
+      "answer": "Positive",
+      "hints": [
+        "Only the sign matters, not magnitude."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Comparable",
+      "target": "Comparator",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Comparable and how it relates to Comparator.",
+    "independent_task": {
+      "prompt": "Implement natural ordering for an immutable record.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Comparable defines a type's natural ordering through compareTo.",
+        "Integer.valueOf(2).compareTo(5) is negative."
+      ],
+      "checkpoint": "What sign means the receiver follows the argument?",
+      "reveal": "Positive",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.037",
+    "planning_id": "plan.java.037",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Comparator",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Comparator",
+    "explanation": "Comparator supplies an external ordering; comparisons must obey ordering contracts.",
+    "worked_example": "Comparator.comparingInt(Task::priority) sorts by priority.",
+    "quiz": {
+      "prompt": "Why avoid a-b for comparing arbitrary ints?",
+      "answer": "Subtraction can overflow.",
+      "hints": [
+        "Use Integer.compare instead."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Comparator",
+      "target": "Comparable",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Comparator and how it relates to Comparable.",
+    "independent_task": {
+      "prompt": "Sort by priority then name.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Comparator supplies an external ordering; comparisons must obey ordering contracts.",
+        "Comparator.comparingInt(Task::priority) sorts by priority."
+      ],
+      "checkpoint": "Why avoid a-b for comparing arbitrary ints?",
+      "reveal": "Subtraction can overflow.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.038",
+    "planning_id": "plan.java.038",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Iterators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Iterators",
+    "explanation": "Iterator traverses elements using hasNext and next; supported remove operations have state rules.",
+    "worked_example": "Iterator over [2,3] returns 2 then 3.",
+    "quiz": {
+      "prompt": "What does next throw when exhausted?",
+      "answer": "NoSuchElementException",
+      "hints": [
+        "Check hasNext first."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Iterators",
+      "target": "ArrayList",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Iterators and how it relates to ArrayList.",
+    "independent_task": {
+      "prompt": "Remove matching items using a supported iterator operation.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Iterator traverses elements using hasNext and next; supported remove operations have state rules.",
+        "Iterator over [2,3] returns 2 then 3."
+      ],
+      "checkpoint": "What does next throw when exhausted?",
+      "reveal": "NoSuchElementException",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.039",
+    "planning_id": "plan.java.039",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Streams",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Streams",
+    "explanation": "Java streams process data through lazy intermediate operations and terminal operations; a stream is not reusable after consumption.",
+    "worked_example": "Stream.of(1,2,3).filter(x->x>1).count()=2.",
+    "quiz": {
+      "prompt": "Which operation is terminal here?",
+      "answer": "count",
+      "hints": [
+        "It triggers processing and returns a result."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Streams",
+      "target": "Lambda",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Streams and how it relates to Lambda.",
+    "independent_task": {
+      "prompt": "Build a pipeline mapping and filtering records.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java streams process data through lazy intermediate operations and terminal operations; a stream is not reusable after consumption.",
+        "Stream.of(1,2,3).filter(x->x>1).count()=2."
+      ],
+      "checkpoint": "Which operation is terminal here?",
+      "reveal": "count",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.040",
+    "planning_id": "plan.java.040",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Lambda",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Lambda",
+    "explanation": "Java lambda expressions implement a target functional interface and can capture final or effectively final locals.",
+    "worked_example": "IntUnaryOperator f=x->x*2; f.applyAsInt(3)=6.",
+    "quiz": {
+      "prompt": "Can a captured ordinary local be reassigned afterward?",
+      "answer": "No",
+      "hints": [
+        "It must be effectively final or final."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Lambda",
+      "target": "Interfaces",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Lambda and how it relates to Interfaces.",
+    "independent_task": {
+      "prompt": "Create a predicate filtering positive values.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java lambda expressions implement a target functional interface and can capture final or effectively final locals.",
+        "IntUnaryOperator f=x->x*2; f.applyAsInt(3)=6."
+      ],
+      "checkpoint": "Can a captured ordinary local be reassigned afterward?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.041",
+    "planning_id": "plan.java.041",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Optional",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Optional",
+    "explanation": "Optional represents presence or absence of a nonnull value; avoid unchecked get on empty.",
+    "worked_example": "Optional.ofNullable(null).orElse(5) returns 5.",
+    "quiz": {
+      "prompt": "Is Optional.empty().isPresent() true?",
+      "answer": "false",
+      "hints": [
+        "It has no value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Optional",
+      "target": "Exceptions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Optional and how it relates to Exceptions.",
+    "independent_task": {
+      "prompt": "Return an Optional from a search method.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Optional represents presence or absence of a nonnull value; avoid unchecked get on empty.",
+        "Optional.ofNullable(null).orElse(5) returns 5."
+      ],
+      "checkpoint": "Is Optional.empty().isPresent() true?",
+      "reveal": "false",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.042",
+    "planning_id": "plan.java.042",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "File IO",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply File IO",
+    "explanation": "Java file APIs support byte and character IO; close resources and choose encoding explicitly.",
+    "worked_example": "Files.readString(path,UTF_8) reads text on supported JDKs.",
+    "quiz": {
+      "prompt": "Which exception category commonly covers IO failure?",
+      "answer": "IOException",
+      "hints": [
+        "File operations may fail."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "File IO",
+      "target": "Try with resources",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain File IO and how it relates to Try with resources.",
+    "independent_task": {
+      "prompt": "Read lines without loading a large entire file into memory.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Java file APIs support byte and character IO; close resources and choose encoding explicitly.",
+        "Files.readString(path,UTF_8) reads text on supported JDKs."
+      ],
+      "checkpoint": "Which exception category commonly covers IO failure?",
+      "reveal": "IOException",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.043",
+    "planning_id": "plan.java.043",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Try with resources",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Try with resources",
+    "explanation": "Resources implementing AutoCloseable declared in try-with-resources are closed on exit in reverse declaration order.",
+    "worked_example": "try(BufferedReader r=...) {r.readLine();}",
+    "quiz": {
+      "prompt": "Does the resource close if the body throws?",
+      "answer": "Yes",
+      "hints": [
+        "Automatic cleanup applies on exception exits."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Try with resources",
+      "target": "Exceptions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Try with resources and how it relates to Exceptions.",
+    "independent_task": {
+      "prompt": "Design cleanup for two opened resources.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Resources implementing AutoCloseable declared in try-with-resources are closed on exit in reverse declaration order.",
+        "try(BufferedReader r=...) {r.readLine();}"
+      ],
+      "checkpoint": "Does the resource close if the body throws?",
+      "reveal": "Yes",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.044",
+    "planning_id": "plan.java.044",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Packages",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Packages",
+    "explanation": "Packages organize names and support package access; imports permit shorter references without moving classes.",
+    "worked_example": "package app.model; import java.util.List;",
+    "quiz": {
+      "prompt": "Does import copy the class into your package?",
+      "answer": "No",
+      "hints": [
+        "It permits name resolution."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Packages",
+      "target": "Access modifiers",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Packages and how it relates to Access modifiers.",
+    "independent_task": {
+      "prompt": "Organize model and service packages.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Packages organize names and support package access; imports permit shorter references without moving classes.",
+        "package app.model; import java.util.List;"
+      ],
+      "checkpoint": "Does import copy the class into your package?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.045",
+    "planning_id": "plan.java.045",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Threads",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Threads",
+    "explanation": "Threads allow concurrent execution; calling start schedules a new thread while calling run directly is ordinary invocation.",
+    "worked_example": "new Thread(task).start() starts execution.",
+    "quiz": {
+      "prompt": "Does calling run directly create a new thread?",
+      "answer": "No",
+      "hints": [
+        "It runs on the current thread."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Threads",
+      "target": "Synchronization",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Threads and how it relates to Synchronization.",
+    "independent_task": {
+      "prompt": "Compare sequential calls with starting two independent tasks.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Threads allow concurrent execution; calling start schedules a new thread while calling run directly is ordinary invocation.",
+        "new Thread(task).start() starts execution."
+      ],
+      "checkpoint": "Does calling run directly create a new thread?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.046",
+    "planning_id": "plan.java.046",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Synchronization",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Synchronization",
+    "explanation": "synchronized provides mutual exclusion and memory visibility for monitor operations on the same object.",
+    "worked_example": "synchronized(lock){count++;} protects count if all accesses follow the protocol.",
+    "quiz": {
+      "prompt": "Does synchronizing on different locks protect the same critical section?",
+      "answer": "No",
+      "hints": [
+        "Mutual exclusion requires the same monitor."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Synchronization",
+      "target": "Memory model basics",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Synchronization and how it relates to Memory model basics.",
+    "independent_task": {
+      "prompt": "Design a thread-safe counter.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "synchronized provides mutual exclusion and memory visibility for monitor operations on the same object.",
+        "synchronized(lock){count++;} protects count if all accesses follow the protocol."
+      ],
+      "checkpoint": "Does synchronizing on different locks protect the same critical section?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.047",
+    "planning_id": "plan.java.047",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Memory model basics",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Memory model basics",
+    "explanation": "Happens-before relationships constrain visibility and ordering; volatile reads/writes provide visibility but compound operations may not be atomic.",
+    "worked_example": "volatile int count; count++ is read-modify-write.",
+    "quiz": {
+      "prompt": "Is count++ atomic merely because count is volatile?",
+      "answer": "No",
+      "hints": [
+        "It comprises multiple actions."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Memory model basics",
+      "target": "Synchronization",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Memory model basics and how it relates to Synchronization.",
+    "independent_task": {
+      "prompt": "Compare volatile flag and AtomicInteger counter.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Happens-before relationships constrain visibility and ordering; volatile reads/writes provide visibility but compound operations may not be atomic.",
+        "volatile int count; count++ is read-modify-write."
+      ],
+      "checkpoint": "Is count++ atomic merely because count is volatile?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.048",
+    "planning_id": "plan.java.048",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Garbage collection",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Garbage collection",
+    "explanation": "GC reclaims objects no longer reachable according to runtime reachability rules; timing is not guaranteed.",
+    "worked_example": "Dropping the last reachable reference makes an object potentially collectible.",
+    "quiz": {
+      "prompt": "Does System.gc guarantee immediate reclamation?",
+      "answer": "No",
+      "hints": [
+        "It is not a guarantee of timing."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Garbage collection",
+      "target": "References",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Garbage collection and how it relates to References.",
+    "independent_task": {
+      "prompt": "Explain why a retained static list can cause memory growth.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "GC reclaims objects no longer reachable according to runtime reachability rules; timing is not guaranteed.",
+        "Dropping the last reachable reference makes an object potentially collectible."
+      ],
+      "checkpoint": "Does System.gc guarantee immediate reclamation?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.java.049",
+    "planning_id": "plan.java.049",
+    "canonical_skill_id": null,
+    "domain": "java",
+    "topic": "Testing",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Testing",
+    "explanation": "Unit tests assert behavior and expected exceptions; concurrency tests need carefully controlled conditions.",
+    "worked_example": "assertEquals(5,add(2,3)) in JUnit.",
+    "quiz": {
+      "prompt": "Should tests depend on unspecified hash iteration order?",
+      "answer": "No",
+      "hints": [
+        "Test the documented contract."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Testing",
+      "target": "Methods",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Testing and how it relates to Methods.",
+    "independent_task": {
+      "prompt": "Write tests for a method returning an empty Optional.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Unit tests assert behavior and expected exceptions; concurrency tests need carefully controlled conditions.",
+        "assertEquals(5,add(2,3)) in JUnit."
+      ],
+      "checkpoint": "Should tests depend on unspecified hash iteration order?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  }
+]

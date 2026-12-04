@@ -1,0 +1,2387 @@
+[
+  {
+    "lesson_id": "draft.batchA.plan.c.001",
+    "planning_id": "plan.c.001",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Translation units",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Translation units",
+    "explanation": "After preprocessing, a C source file with included material forms a translation unit compiled independently.",
+    "worked_example": "a.c includes a.h; b.c also includes a.h; they form separate units.",
+    "quiz": {
+      "prompt": "Does including a header merge a.c and b.c into one unit?",
+      "answer": "No",
+      "hints": [
+        "Each source file is compiled independently."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Translation units",
+      "target": "Compilation and linking",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Translation units and how it relates to Compilation and linking.",
+    "independent_task": {
+      "prompt": "Sketch two translation units sharing a declaration.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "After preprocessing, a C source file with included material forms a translation unit compiled independently.",
+        "a.c includes a.h; b.c also includes a.h; they form separate units."
+      ],
+      "checkpoint": "Does including a header merge a.c and b.c into one unit?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.002",
+    "planning_id": "plan.c.002",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Compilation and linking",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Compilation and linking",
+    "explanation": "Compilation translates source into object code; linking resolves external references and combines objects.",
+    "worked_example": "main.o calls add defined in add.o; the linker resolves add.",
+    "quiz": {
+      "prompt": "What stage typically reports an unresolved external add?",
+      "answer": "Linking",
+      "hints": [
+        "The declaration can compile without the definition."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Compilation and linking",
+      "target": "Translation units",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Compilation and linking and how it relates to Translation units.",
+    "independent_task": {
+      "prompt": "Describe the build steps for a two-file C application.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Compilation translates source into object code; linking resolves external references and combines objects.",
+        "main.o calls add defined in add.o; the linker resolves add."
+      ],
+      "checkpoint": "What stage typically reports an unresolved external add?",
+      "reveal": "Linking",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.003",
+    "planning_id": "plan.c.003",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "main",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply main",
+    "explanation": "In hosted C, main is the designated program entry point, typically int main(void) or int main(int argc,char **argv).",
+    "worked_example": "int main(void){return 0;} reports successful termination.",
+    "quiz": {
+      "prompt": "What does return 0 from main indicate?",
+      "answer": "Successful termination",
+      "hints": [
+        "It is the conventional success status."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "main",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain main and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Write a minimal hosted C program returning success.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "In hosted C, main is the designated program entry point, typically int main(void) or int main(int argc,char **argv).",
+        "int main(void){return 0;} reports successful termination."
+      ],
+      "checkpoint": "What does return 0 from main indicate?",
+      "reveal": "Successful termination",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.004",
+    "planning_id": "plan.c.004",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Types and ranges",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Types and ranges",
+    "explanation": "C integer types have implementation-dependent widths within standard minimum requirements; use limits.h to inspect bounds.",
+    "worked_example": "INT_MAX gives the largest int on the implementation.",
+    "quiz": {
+      "prompt": "Is int guaranteed to be 32 bits?",
+      "answer": "No",
+      "hints": [
+        "The standard sets minimum ranges, not a fixed width."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Types and ranges",
+      "target": "Conversions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Types and ranges and how it relates to Conversions.",
+    "independent_task": {
+      "prompt": "Write a program displaying INT_MIN and INT_MAX.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "C integer types have implementation-dependent widths within standard minimum requirements; use limits.h to inspect bounds.",
+        "INT_MAX gives the largest int on the implementation."
+      ],
+      "checkpoint": "Is int guaranteed to be 32 bits?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.006",
+    "planning_id": "plan.c.006",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Conversions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Conversions",
+    "explanation": "Converting values can change representation; floating-to-integer conversion truncates toward zero when representable.",
+    "worked_example": "(int)3.9 is 3.",
+    "quiz": {
+      "prompt": "What is (int)-3.9?",
+      "answer": "-3",
+      "hints": [
+        "Truncate toward zero, not toward negative infinity."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Conversions",
+      "target": "Types and ranges",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Conversions and how it relates to Types and ranges.",
+    "independent_task": {
+      "prompt": "Compare explicit conversion with integer division in an average.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Converting values can change representation; floating-to-integer conversion truncates toward zero when representable.",
+        "(int)3.9 is 3."
+      ],
+      "checkpoint": "What is (int)-3.9?",
+      "reveal": "-3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.007",
+    "planning_id": "plan.c.007",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Operators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Operators",
+    "explanation": "Operators have operand requirements and semantics; remainder with integer operands differs from division.",
+    "worked_example": "7/3=2 and 7%3=1 for int operands.",
+    "quiz": {
+      "prompt": "What is 11%4?",
+      "answer": "3",
+      "hints": [
+        "Find the remainder after integer division."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Operators",
+      "target": "Precedence",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Operators and how it relates to Precedence.",
+    "independent_task": {
+      "prompt": "Compute quotient and remainder for 23 divided by 5.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Operators have operand requirements and semantics; remainder with integer operands differs from division.",
+        "7/3=2 and 7%3=1 for int operands."
+      ],
+      "checkpoint": "What is 11%4?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.008",
+    "planning_id": "plan.c.008",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Precedence",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Precedence",
+    "explanation": "Precedence and associativity determine grouping, not necessarily evaluation order.",
+    "worked_example": "2+3*4 groups as 2+(3*4).",
+    "quiz": {
+      "prompt": "Does precedence specify the order of all operand side effects?",
+      "answer": "No",
+      "hints": [
+        "Grouping and sequencing differ."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Precedence",
+      "target": "Undefined behavior",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Precedence and how it relates to Undefined behavior.",
+    "independent_task": {
+      "prompt": "Parenthesize a mixed arithmetic expression without changing meaning.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Precedence and associativity determine grouping, not necessarily evaluation order.",
+        "2+3*4 groups as 2+(3*4)."
+      ],
+      "checkpoint": "Does precedence specify the order of all operand side effects?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.009",
+    "planning_id": "plan.c.009",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Formatted input",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Formatted input",
+    "explanation": "scanf conversions require matching pointer types and return the number of successful assignments; bound string reads.",
+    "worked_example": "int n; if(scanf(\"%d\",&n)==1) uses validated input.",
+    "quiz": {
+      "prompt": "What does scanf return after one successful integer assignment?",
+      "answer": "1",
+      "hints": [
+        "Check assignments, not characters."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Formatted input",
+      "target": "Error handling",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Formatted input and how it relates to Error handling.",
+    "independent_task": {
+      "prompt": "Write a checked input routine for two integers.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "scanf conversions require matching pointer types and return the number of successful assignments; bound string reads.",
+        "int n; if(scanf(\"%d\",&n)==1) uses validated input."
+      ],
+      "checkpoint": "What does scanf return after one successful integer assignment?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.010",
+    "planning_id": "plan.c.010",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Formatted output",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Formatted output",
+    "explanation": "printf format specifiers must match promoted argument types.",
+    "worked_example": "printf(\"%d\",7) prints 7; printf(\"%.2f\",2.5) prints 2.50.",
+    "quiz": {
+      "prompt": "Which conversion prints an int in decimal?",
+      "answer": "%d",
+      "hints": [
+        "Match the argument type."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Formatted output",
+      "target": "Types and ranges",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Formatted output and how it relates to Types and ranges.",
+    "independent_task": {
+      "prompt": "Print a double with three digits after the decimal point.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "printf format specifiers must match promoted argument types.",
+        "printf(\"%d\",7) prints 7; printf(\"%.2f\",2.5) prints 2.50."
+      ],
+      "checkpoint": "Which conversion prints an int in decimal?",
+      "reveal": "%d",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.011",
+    "planning_id": "plan.c.011",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Conditionals",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Conditionals",
+    "explanation": "C treats zero scalar values as false and nonzero scalar values as true in conditions.",
+    "worked_example": "if(-2) enters its body.",
+    "quiz": {
+      "prompt": "Is if(0) executed?",
+      "answer": "No",
+      "hints": [
+        "Zero is false."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Conditionals",
+      "target": "Operators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Conditionals and how it relates to Operators.",
+    "independent_task": {
+      "prompt": "Write a branch checking if an integer lies in [1,10].",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "C treats zero scalar values as false and nonzero scalar values as true in conditions.",
+        "if(-2) enters its body."
+      ],
+      "checkpoint": "Is if(0) executed?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.012",
+    "planning_id": "plan.c.012",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Switch",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Switch",
+    "explanation": "switch compares an integer controlling expression with constant case values; break prevents fall-through.",
+    "worked_example": "case 1: puts(\"one\"); break;",
+    "quiz": {
+      "prompt": "What happens without break before another case?",
+      "answer": "Execution can fall through.",
+      "hints": [
+        "Labels do not terminate execution."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Switch",
+      "target": "Break and continue",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Switch and how it relates to Break and continue.",
+    "independent_task": {
+      "prompt": "Implement a menu with default handling.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "switch compares an integer controlling expression with constant case values; break prevents fall-through.",
+        "case 1: puts(\"one\"); break;"
+      ],
+      "checkpoint": "What happens without break before another case?",
+      "reveal": "Execution can fall through.",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.013",
+    "planning_id": "plan.c.013",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "For loops",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply For loops",
+    "explanation": "A for loop initializes once, checks its condition before each body and performs its iteration expression after each ordinary body execution.",
+    "worked_example": "for(int i=0;i<3;i++) prints 0,1,2.",
+    "quiz": {
+      "prompt": "What is the final printed index?",
+      "answer": "2",
+      "hints": [
+        "The condition excludes 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "For loops",
+      "target": "While loops",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain For loops and how it relates to While loops.",
+    "independent_task": {
+      "prompt": "Write a loop traversing an array backward without unsigned underflow.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A for loop initializes once, checks its condition before each body and performs its iteration expression after each ordinary body execution.",
+        "for(int i=0;i<3;i++) prints 0,1,2."
+      ],
+      "checkpoint": "What is the final printed index?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.014",
+    "planning_id": "plan.c.014",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "While loops",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply While loops",
+    "explanation": "while checks its condition before executing the body and may execute zero times.",
+    "worked_example": "int i=3; while(i<3) i++; leaves i=3.",
+    "quiz": {
+      "prompt": "How many iterations?",
+      "answer": "0",
+      "hints": [
+        "The first condition fails."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "While loops",
+      "target": "Do while",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain While loops and how it relates to Do while.",
+    "independent_task": {
+      "prompt": "Implement a loop consuming input until a sentinel.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "while checks its condition before executing the body and may execute zero times.",
+        "int i=3; while(i<3) i++; leaves i=3."
+      ],
+      "checkpoint": "How many iterations?",
+      "reveal": "0",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.015",
+    "planning_id": "plan.c.015",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Do while",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Do while",
+    "explanation": "do while executes its body before checking its condition.",
+    "worked_example": "int i=3; do {i++;} while(i<3); leaves i=4.",
+    "quiz": {
+      "prompt": "Minimum body executions?",
+      "answer": "1",
+      "hints": [
+        "The condition comes after the body."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Do while",
+      "target": "While loops",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Do while and how it relates to While loops.",
+    "independent_task": {
+      "prompt": "Write a menu loop that displays at least once.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "do while executes its body before checking its condition.",
+        "int i=3; do {i++;} while(i<3); leaves i=4."
+      ],
+      "checkpoint": "Minimum body executions?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.016",
+    "planning_id": "plan.c.016",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Break and continue",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Break and continue",
+    "explanation": "break exits the innermost loop or switch; continue skips to the next loop iteration control step.",
+    "worked_example": "for i=0..4 with continue at 2 prints 0,1,3,4.",
+    "quiz": {
+      "prompt": "Does continue end the entire loop?",
+      "answer": "No",
+      "hints": [
+        "It skips the remaining current body."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Break and continue",
+      "target": "For loops",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Break and continue and how it relates to For loops.",
+    "independent_task": {
+      "prompt": "Write a search that stops at the first match.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "break exits the innermost loop or switch; continue skips to the next loop iteration control step.",
+        "for i=0..4 with continue at 2 prints 0,1,3,4."
+      ],
+      "checkpoint": "Does continue end the entire loop?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.017",
+    "planning_id": "plan.c.017",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Functions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Functions",
+    "explanation": "C functions have declared parameter and return types; arguments are passed by value.",
+    "worked_example": "int add(int a,int b){return a+b;}",
+    "quiz": {
+      "prompt": "What does add(2,5) return?",
+      "answer": "7",
+      "hints": [
+        "Evaluate its return expression."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Functions",
+      "target": "Prototypes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Functions and how it relates to Prototypes.",
+    "independent_task": {
+      "prompt": "Write a function computing the larger of two ints.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "C functions have declared parameter and return types; arguments are passed by value.",
+        "int add(int a,int b){return a+b;}"
+      ],
+      "checkpoint": "What does add(2,5) return?",
+      "reveal": "7",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.018",
+    "planning_id": "plan.c.018",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Prototypes",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Prototypes",
+    "explanation": "A function prototype declares parameter types, enabling call checking before a definition.",
+    "worked_example": "int add(int,int); precedes a call.",
+    "quiz": {
+      "prompt": "Does a prototype itself define the function body?",
+      "answer": "No",
+      "hints": [
+        "It is a declaration."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Prototypes",
+      "target": "Compilation and linking",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Prototypes and how it relates to Compilation and linking.",
+    "independent_task": {
+      "prompt": "Place a prototype in a header and a definition in a source file.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A function prototype declares parameter types, enabling call checking before a definition.",
+        "int add(int,int); precedes a call."
+      ],
+      "checkpoint": "Does a prototype itself define the function body?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.019",
+    "planning_id": "plan.c.019",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Recursion",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Recursion",
+    "explanation": "A recursive function calls itself with progress toward a base case; stack depth matters.",
+    "worked_example": "fact(3)=3*fact(2), fact(0)=1 yields 6.",
+    "quiz": {
+      "prompt": "What base result for factorial at zero?",
+      "answer": "1",
+      "hints": [
+        "Empty product identity."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Recursion",
+      "target": "Functions",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Recursion and how it relates to Functions.",
+    "independent_task": {
+      "prompt": "Trace recursive sum from 3 to 0.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A recursive function calls itself with progress toward a base case; stack depth matters.",
+        "fact(3)=3*fact(2), fact(0)=1 yields 6."
+      ],
+      "checkpoint": "What base result for factorial at zero?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.020",
+    "planning_id": "plan.c.020",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Scope",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Scope",
+    "explanation": "Block-scope names are visible from their declaration within the block, subject to shadowing.",
+    "worked_example": "int x=1; {int x=2;} outer x remains 1.",
+    "quiz": {
+      "prompt": "What is x after the inner block?",
+      "answer": "1",
+      "hints": [
+        "The inner declaration names another object."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Scope",
+      "target": "Storage duration",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Scope and how it relates to Storage duration.",
+    "independent_task": {
+      "prompt": "Trace two nested blocks with shadowed names.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Block-scope names are visible from their declaration within the block, subject to shadowing.",
+        "int x=1; {int x=2;} outer x remains 1."
+      ],
+      "checkpoint": "What is x after the inner block?",
+      "reveal": "1",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.021",
+    "planning_id": "plan.c.021",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Storage duration",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Storage duration",
+    "explanation": "Objects can have automatic, static, thread or allocated storage duration; scope does not determine all lifetimes.",
+    "worked_example": "A static local counter retains its value between calls.",
+    "quiz": {
+      "prompt": "Does a static local counter reset each call?",
+      "answer": "No",
+      "hints": [
+        "Its storage lasts for program execution."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Storage duration",
+      "target": "Lifetime",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Storage duration and how it relates to Lifetime.",
+    "independent_task": {
+      "prompt": "Compare a local automatic counter with a static one.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Objects can have automatic, static, thread or allocated storage duration; scope does not determine all lifetimes.",
+        "A static local counter retains its value between calls."
+      ],
+      "checkpoint": "Does a static local counter reset each call?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.022",
+    "planning_id": "plan.c.022",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Arrays",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Arrays",
+    "explanation": "An array stores a fixed number of contiguous elements of one type; indexing starts at zero.",
+    "worked_example": "int a[3]={4,7,9}; a[1] is 7.",
+    "quiz": {
+      "prompt": "What is the last valid index?",
+      "answer": "2",
+      "hints": [
+        "Subtract one from length."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Arrays",
+      "target": "Pointer arithmetic",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Arrays and how it relates to Pointer arithmetic.",
+    "independent_task": {
+      "prompt": "Write a checked function summing n elements.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An array stores a fixed number of contiguous elements of one type; indexing starts at zero.",
+        "int a[3]={4,7,9}; a[1] is 7."
+      ],
+      "checkpoint": "What is the last valid index?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.023",
+    "planning_id": "plan.c.023",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Multidimensional arrays",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Multidimensional arrays",
+    "explanation": "C multidimensional arrays are arrays of arrays; rows are contiguous in row-major layout.",
+    "worked_example": "int a[2][3]={{1,2,3},{4,5,6}}; a[1][0]=4.",
+    "quiz": {
+      "prompt": "What is a[0][2]?",
+      "answer": "3",
+      "hints": [
+        "Select row then column."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Multidimensional arrays",
+      "target": "Arrays",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Multidimensional arrays and how it relates to Arrays.",
+    "independent_task": {
+      "prompt": "Trace nested loops printing a 2x3 matrix.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "C multidimensional arrays are arrays of arrays; rows are contiguous in row-major layout.",
+        "int a[2][3]={{1,2,3},{4,5,6}}; a[1][0]=4."
+      ],
+      "checkpoint": "What is a[0][2]?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.024",
+    "planning_id": "plan.c.024",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Strings",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Strings",
+    "explanation": "A C string is a null-terminated sequence of characters; capacity and length differ.",
+    "worked_example": "char s[6]=\"cat\"; strlen(s)=3.",
+    "quiz": {
+      "prompt": "What is sizeof s?",
+      "answer": "6",
+      "hints": [
+        "Capacity is the declared array size."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Strings",
+      "target": "Null terminators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Strings and how it relates to Null terminators.",
+    "independent_task": {
+      "prompt": "Compare lengths and capacities of two character buffers.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A C string is a null-terminated sequence of characters; capacity and length differ.",
+        "char s[6]=\"cat\"; strlen(s)=3."
+      ],
+      "checkpoint": "What is sizeof s?",
+      "reveal": "6",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.025",
+    "planning_id": "plan.c.025",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Null terminators",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Null terminators",
+    "explanation": "The zero byte terminates a C string and is not counted by strlen.",
+    "worked_example": "char s[]={'a','b','\\0'} has length 2.",
+    "quiz": {
+      "prompt": "How many bytes store the array?",
+      "answer": "3",
+      "hints": [
+        "Include the terminator."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Null terminators",
+      "target": "Buffer bounds",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Null terminators and how it relates to Buffer bounds.",
+    "independent_task": {
+      "prompt": "Construct a valid buffer for a four-letter word.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "The zero byte terminates a C string and is not counted by strlen.",
+        "char s[]={'a','b','\\0'} has length 2."
+      ],
+      "checkpoint": "How many bytes store the array?",
+      "reveal": "3",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.026",
+    "planning_id": "plan.c.026",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Pointer types",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Pointer types",
+    "explanation": "A pointer type describes the kind of object or function it can reference; pointer conversions have rules.",
+    "worked_example": "int *p=&x for int x=7.",
+    "quiz": {
+      "prompt": "What type is *p here?",
+      "answer": "int",
+      "hints": [
+        "Dereference yields the pointed-to type."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Pointer types",
+      "target": "Address and dereference",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Pointer types and how it relates to Address and dereference.",
+    "independent_task": {
+      "prompt": "Declare a pointer to a double and access its value.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A pointer type describes the kind of object or function it can reference; pointer conversions have rules.",
+        "int *p=&x for int x=7."
+      ],
+      "checkpoint": "What type is *p here?",
+      "reveal": "int",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.027",
+    "planning_id": "plan.c.027",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Address and dereference",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Address and dereference",
+    "explanation": "& obtains an address of an addressable object; * accesses a valid pointed-to object.",
+    "worked_example": "int x=5; int *p=&x; *p=8 changes x.",
+    "quiz": {
+      "prompt": "What is x afterward?",
+      "answer": "8",
+      "hints": [
+        "The pointer aliases x."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Address and dereference",
+      "target": "Pointer parameters",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Address and dereference and how it relates to Pointer parameters.",
+    "independent_task": {
+      "prompt": "Draw a memory diagram showing two pointers to one int.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "& obtains an address of an addressable object; * accesses a valid pointed-to object.",
+        "int x=5; int *p=&x; *p=8 changes x."
+      ],
+      "checkpoint": "What is x afterward?",
+      "reveal": "8",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.028",
+    "planning_id": "plan.c.028",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Pointer arithmetic",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Pointer arithmetic",
+    "explanation": "Pointer addition is measured in elements and valid only within an array or one past it; one-past cannot be dereferenced.",
+    "worked_example": "int a[3]; a+2 points to the third element.",
+    "quiz": {
+      "prompt": "Can *(a+3) be read?",
+      "answer": "No",
+      "hints": [
+        "One-past is a boundary marker."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Pointer arithmetic",
+      "target": "Arrays",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Pointer arithmetic and how it relates to Arrays.",
+    "independent_task": {
+      "prompt": "Explain valid pointer positions in a four-element array.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Pointer addition is measured in elements and valid only within an array or one past it; one-past cannot be dereferenced.",
+        "int a[3]; a+2 points to the third element."
+      ],
+      "checkpoint": "Can *(a+3) be read?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.029",
+    "planning_id": "plan.c.029",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Array decay",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Array decay",
+    "explanation": "Most array expressions convert to pointers to their first element; sizeof on an actual array is an exception.",
+    "worked_example": "int a[4]; sizeof a is four times sizeof(int).",
+    "quiz": {
+      "prompt": "Does a function parameter int a[] retain array length?",
+      "answer": "No",
+      "hints": [
+        "It is adjusted to a pointer parameter."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Array decay",
+      "target": "Pointer parameters",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Array decay and how it relates to Pointer parameters.",
+    "independent_task": {
+      "prompt": "Pass an array with an explicit length to a function.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Most array expressions convert to pointers to their first element; sizeof on an actual array is an exception.",
+        "int a[4]; sizeof a is four times sizeof(int)."
+      ],
+      "checkpoint": "Does a function parameter int a[] retain array length?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.030",
+    "planning_id": "plan.c.030",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Pointer parameters",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Pointer parameters",
+    "explanation": "Passing a pointer copies the pointer value but permits access to its valid target.",
+    "worked_example": "void set(int *p){*p=9;} called with &x updates x.",
+    "quiz": {
+      "prompt": "Does assigning p=NULL inside set change the caller's pointer variable?",
+      "answer": "No",
+      "hints": [
+        "The parameter is a local copy."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Pointer parameters",
+      "target": "Double pointers",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Pointer parameters and how it relates to Double pointers.",
+    "independent_task": {
+      "prompt": "Implement swapping two ints through pointers.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Passing a pointer copies the pointer value but permits access to its valid target.",
+        "void set(int *p){*p=9;} called with &x updates x."
+      ],
+      "checkpoint": "Does assigning p=NULL inside set change the caller's pointer variable?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.031",
+    "planning_id": "plan.c.031",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Double pointers",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Double pointers",
+    "explanation": "A pointer to a pointer can access a pointer object and change its stored address.",
+    "worked_example": "void clear(int **p){*p=NULL;} called with &q clears q.",
+    "quiz": {
+      "prompt": "What is the type of *p?",
+      "answer": "int *",
+      "hints": [
+        "Remove one level of indirection."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Double pointers",
+      "target": "Pointer parameters",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Double pointers and how it relates to Pointer parameters.",
+    "independent_task": {
+      "prompt": "Design a function replacing a caller's pointer with another valid address.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A pointer to a pointer can access a pointer object and change its stored address.",
+        "void clear(int **p){*p=NULL;} called with &q clears q."
+      ],
+      "checkpoint": "What is the type of *p?",
+      "reveal": "int *",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.032",
+    "planning_id": "plan.c.032",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Const pointers",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Const pointers",
+    "explanation": "const int * prevents writes through that pointer; int *const prevents reassignment of the pointer itself.",
+    "worked_example": "const int *p=&x; p=&y is allowed when types match.",
+    "quiz": {
+      "prompt": "Can *p=3 be used through const int *p?",
+      "answer": "No",
+      "hints": [
+        "The pointed-to type is const-qualified."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Const pointers",
+      "target": "Pointer types",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Const pointers and how it relates to Pointer types.",
+    "independent_task": {
+      "prompt": "Compare int *const and const int * in two declarations.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "const int * prevents writes through that pointer; int *const prevents reassignment of the pointer itself.",
+        "const int *p=&x; p=&y is allowed when types match."
+      ],
+      "checkpoint": "Can *p=3 be used through const int *p?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.033",
+    "planning_id": "plan.c.033",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Function pointers",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Function pointers",
+    "explanation": "Function pointers hold callable addresses of compatible function types.",
+    "worked_example": "int (*f)(int)=square; f(3) calls square.",
+    "quiz": {
+      "prompt": "What does f(3) return if square multiplies its input by itself?",
+      "answer": "9",
+      "hints": [
+        "Follow the referenced function."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Function pointers",
+      "target": "Prototypes",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Function pointers and how it relates to Prototypes.",
+    "independent_task": {
+      "prompt": "Design a callback for applying an integer operation.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Function pointers hold callable addresses of compatible function types.",
+        "int (*f)(int)=square; f(3) calls square."
+      ],
+      "checkpoint": "What does f(3) return if square multiplies its input by itself?",
+      "reveal": "9",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.034",
+    "planning_id": "plan.c.034",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Structs",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Structs",
+    "explanation": "A struct groups named members that can have different types; assignments copy member values.",
+    "worked_example": "struct Point{int x,y;}; p.x=3.",
+    "quiz": {
+      "prompt": "Which operator accesses a member through a struct pointer?",
+      "answer": "->",
+      "hints": [
+        "The pointer must reference a valid struct."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Structs",
+      "target": "Padding",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Structs and how it relates to Padding.",
+    "independent_task": {
+      "prompt": "Define a record for a product with price and quantity.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A struct groups named members that can have different types; assignments copy member values.",
+        "struct Point{int x,y;}; p.x=3."
+      ],
+      "checkpoint": "Which operator accesses a member through a struct pointer?",
+      "reveal": "->",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.035",
+    "planning_id": "plan.c.035",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Unions",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Unions",
+    "explanation": "Union members share storage; writing one member changes the stored representation used by others.",
+    "worked_example": "union U{int i;float f;}; sizeof U accommodates its largest member and alignment.",
+    "quiz": {
+      "prompt": "Do members occupy independent storage?",
+      "answer": "No",
+      "hints": [
+        "They overlap."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Unions",
+      "target": "Structs",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Unions and how it relates to Structs.",
+    "independent_task": {
+      "prompt": "Design a tagged union with a discriminator for two alternatives.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Union members share storage; writing one member changes the stored representation used by others.",
+        "union U{int i;float f;}; sizeof U accommodates its largest member and alignment."
+      ],
+      "checkpoint": "Do members occupy independent storage?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.036",
+    "planning_id": "plan.c.036",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Enums",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Enums",
+    "explanation": "An enumeration defines named integer constants in C; explicit values can alter following implicit values.",
+    "worked_example": "enum Mode{OFF,ON=5,AUTO}; AUTO is 6.",
+    "quiz": {
+      "prompt": "What is OFF?",
+      "answer": "0",
+      "hints": [
+        "The first implicit enumerator starts at zero."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Enums",
+      "target": "Switch",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Enums and how it relates to Switch.",
+    "independent_task": {
+      "prompt": "Define enumerators for three menu choices.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An enumeration defines named integer constants in C; explicit values can alter following implicit values.",
+        "enum Mode{OFF,ON=5,AUTO}; AUTO is 6."
+      ],
+      "checkpoint": "What is OFF?",
+      "reveal": "0",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.037",
+    "planning_id": "plan.c.037",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Typedef",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Typedef",
+    "explanation": "typedef introduces an alias for an existing type, not a new distinct type.",
+    "worked_example": "typedef unsigned long Count; Count n=0;",
+    "quiz": {
+      "prompt": "Is Count a distinct incompatible type from unsigned long?",
+      "answer": "No",
+      "hints": [
+        "It is an alias."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Typedef",
+      "target": "Types and ranges",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Typedef and how it relates to Types and ranges.",
+    "independent_task": {
+      "prompt": "Create a typedef for a struct record.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "typedef introduces an alias for an existing type, not a new distinct type.",
+        "typedef unsigned long Count; Count n=0;"
+      ],
+      "checkpoint": "Is Count a distinct incompatible type from unsigned long?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.038",
+    "planning_id": "plan.c.038",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Padding",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Padding",
+    "explanation": "Implementations may insert padding to satisfy alignment; sizeof struct may exceed member-size sum.",
+    "worked_example": "A char followed by int may include padding before int.",
+    "quiz": {
+      "prompt": "Is sizeof(struct) always the sum of member sizes?",
+      "answer": "No",
+      "hints": [
+        "Alignment can add bytes."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Padding",
+      "target": "Structs",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Padding and how it relates to Structs.",
+    "independent_task": {
+      "prompt": "Inspect sizeof and offsetof for two member orders.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Implementations may insert padding to satisfy alignment; sizeof struct may exceed member-size sum.",
+        "A char followed by int may include padding before int."
+      ],
+      "checkpoint": "Is sizeof(struct) always the sum of member sizes?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.039",
+    "planning_id": "plan.c.039",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Malloc",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Malloc",
+    "explanation": "malloc requests uninitialized allocated storage and returns NULL on failure; check size overflow and result.",
+    "worked_example": "int *p=malloc(3*sizeof *p); check p before use.",
+    "quiz": {
+      "prompt": "Are allocated int values automatically initialized?",
+      "answer": "No",
+      "hints": [
+        "Allocation alone does not initialize values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Malloc",
+      "target": "Free",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Malloc and how it relates to Free.",
+    "independent_task": {
+      "prompt": "Write a checked allocation for a bounded number of ints.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "malloc requests uninitialized allocated storage and returns NULL on failure; check size overflow and result.",
+        "int *p=malloc(3*sizeof *p); check p before use."
+      ],
+      "checkpoint": "Are allocated int values automatically initialized?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.040",
+    "planning_id": "plan.c.040",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Calloc",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Calloc",
+    "explanation": "calloc allocates an array of objects and initializes all bits to zero; this is not a universal guarantee of null pointer representation.",
+    "worked_example": "int *p=calloc(3,sizeof *p); valid int elements initially zero.",
+    "quiz": {
+      "prompt": "What should be checked before dereferencing p?",
+      "answer": "Whether p is NULL",
+      "hints": [
+        "Allocation can fail."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Calloc",
+      "target": "Malloc",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Calloc and how it relates to Malloc.",
+    "independent_task": {
+      "prompt": "Compare malloc and calloc for integer counters.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "calloc allocates an array of objects and initializes all bits to zero; this is not a universal guarantee of null pointer representation.",
+        "int *p=calloc(3,sizeof *p); valid int elements initially zero."
+      ],
+      "checkpoint": "What should be checked before dereferencing p?",
+      "reveal": "Whether p is NULL",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.042",
+    "planning_id": "plan.c.042",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Free",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Free",
+    "explanation": "free releases allocated storage obtained through a compatible allocation function; free(NULL) is permitted.",
+    "worked_example": "free(p); p=NULL; prevents accidental reuse through p.",
+    "quiz": {
+      "prompt": "Is freeing the same allocation twice valid?",
+      "answer": "No",
+      "hints": [
+        "The allocation lifetime has ended."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Free",
+      "target": "Lifetime",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Free and how it relates to Lifetime.",
+    "independent_task": {
+      "prompt": "Explain why another alias may still be dangling after p=NULL.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "free releases allocated storage obtained through a compatible allocation function; free(NULL) is permitted.",
+        "free(p); p=NULL; prevents accidental reuse through p."
+      ],
+      "checkpoint": "Is freeing the same allocation twice valid?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.043",
+    "planning_id": "plan.c.043",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Lifetime",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Lifetime",
+    "explanation": "An object's lifetime is the period during which it exists and can be accessed according to C rules.",
+    "worked_example": "Returning a pointer to a local automatic int leaves no live target after return.",
+    "quiz": {
+      "prompt": "Can the caller safely dereference that pointer?",
+      "answer": "No",
+      "hints": [
+        "The local lifetime ended."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Lifetime",
+      "target": "Storage duration",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Lifetime and how it relates to Storage duration.",
+    "independent_task": {
+      "prompt": "Repair a function that returns the address of its automatic local.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "An object's lifetime is the period during which it exists and can be accessed according to C rules.",
+        "Returning a pointer to a local automatic int leaves no live target after return."
+      ],
+      "checkpoint": "Can the caller safely dereference that pointer?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.044",
+    "planning_id": "plan.c.044",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Undefined behavior",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Undefined behavior",
+    "explanation": "Undefined behavior imposes no requirements on program behavior; do not rely on observed output.",
+    "worked_example": "Signed integer overflow is undefined in ordinary C signed arithmetic.",
+    "quiz": {
+      "prompt": "Can one observed wrapped result prove portable behavior?",
+      "answer": "No",
+      "hints": [
+        "Undefined behavior is not a specified wrap rule."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Undefined behavior",
+      "target": "Types and ranges",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Undefined behavior and how it relates to Types and ranges.",
+    "independent_task": {
+      "prompt": "Identify the invalid operation in an out-of-bounds array read.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Undefined behavior imposes no requirements on program behavior; do not rely on observed output.",
+        "Signed integer overflow is undefined in ordinary C signed arithmetic."
+      ],
+      "checkpoint": "Can one observed wrapped result prove portable behavior?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.045",
+    "planning_id": "plan.c.045",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Buffer bounds",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Buffer bounds",
+    "explanation": "Access must remain within allocated object bounds; string writes also need terminator space.",
+    "worked_example": "char s[4] can store \"cat\" including zero.",
+    "quiz": {
+      "prompt": "Can it store \"cats\" as a valid C string?",
+      "answer": "No",
+      "hints": [
+        "Four letters require five bytes."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Buffer bounds",
+      "target": "Strings",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Buffer bounds and how it relates to Strings.",
+    "independent_task": {
+      "prompt": "Calculate capacities needed for bounded string concatenation.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Access must remain within allocated object bounds; string writes also need terminator space.",
+        "char s[4] can store \"cat\" including zero."
+      ],
+      "checkpoint": "Can it store \"cats\" as a valid C string?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.046",
+    "planning_id": "plan.c.046",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Preprocessor",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Preprocessor",
+    "explanation": "Preprocessing handles directives and macro expansion before translation of C tokens.",
+    "worked_example": "#include <stdio.h> makes declarations available through header inclusion.",
+    "quiz": {
+      "prompt": "Does preprocessing resolve external function addresses?",
+      "answer": "No",
+      "hints": [
+        "That is a linking responsibility."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Preprocessor",
+      "target": "Compilation and linking",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Preprocessor and how it relates to Compilation and linking.",
+    "independent_task": {
+      "prompt": "Explain the stages of a file containing an include and macro.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Preprocessing handles directives and macro expansion before translation of C tokens.",
+        "#include <stdio.h> makes declarations available through header inclusion."
+      ],
+      "checkpoint": "Does preprocessing resolve external function addresses?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.047",
+    "planning_id": "plan.c.047",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Macros",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Macros",
+    "explanation": "Object-like and function-like macros perform token substitution; parentheses help grouping but not repeated side effects.",
+    "worked_example": "#define SQR(x) ((x)*(x)) expands SQR(3+1) to 16.",
+    "quiz": {
+      "prompt": "Is SQR(i++) safe?",
+      "answer": "No",
+      "hints": [
+        "The argument appears twice without safe sequencing."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Macros",
+      "target": "Precedence",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Macros and how it relates to Precedence.",
+    "independent_task": {
+      "prompt": "Replace a side-effect-prone macro with a typed function.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Object-like and function-like macros perform token substitution; parentheses help grouping but not repeated side effects.",
+        "#define SQR(x) ((x)*(x)) expands SQR(3+1) to 16."
+      ],
+      "checkpoint": "Is SQR(i++) safe?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.049",
+    "planning_id": "plan.c.049",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "File IO",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply File IO",
+    "explanation": "C streams support opening, reading, writing and closing; check operation return values.",
+    "worked_example": "FILE *f=fopen(\"a.txt\",\"r\"); check f before reading.",
+    "quiz": {
+      "prompt": "What does fopen return on failure?",
+      "answer": "NULL",
+      "hints": [
+        "No valid stream is created."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "File IO",
+      "target": "Error handling",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain File IO and how it relates to Error handling.",
+    "independent_task": {
+      "prompt": "Write pseudocode to open, read lines and close a text file safely.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "C streams support opening, reading, writing and closing; check operation return values.",
+        "FILE *f=fopen(\"a.txt\",\"r\"); check f before reading."
+      ],
+      "checkpoint": "What does fopen return on failure?",
+      "reveal": "NULL",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.050",
+    "planning_id": "plan.c.050",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Error handling",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Error handling",
+    "explanation": "Use documented return values and error indicators; errno is meaningful only when the API indicates applicable failure.",
+    "worked_example": "Check malloc result before accessing allocated memory.",
+    "quiz": {
+      "prompt": "Does a nonzero errno alone prove the last call failed?",
+      "answer": "No",
+      "hints": [
+        "It may retain an earlier value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Error handling",
+      "target": "File IO",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Error handling and how it relates to File IO.",
+    "independent_task": {
+      "prompt": "Design cleanup for a routine that opens two files and fails on the second.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Use documented return values and error indicators; errno is meaningful only when the API indicates applicable failure.",
+        "Check malloc result before accessing allocated memory."
+      ],
+      "checkpoint": "Does a nonzero errno alone prove the last call failed?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.051",
+    "planning_id": "plan.c.051",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Bit operations",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Bit operations",
+    "explanation": "Unsigned integer bitwise operators manipulate individual bits; shifts require valid counts.",
+    "worked_example": "5u & 3u equals 1u.",
+    "quiz": {
+      "prompt": "What is the bitwise OR of 5u and 2u?",
+      "answer": "7",
+      "hints": [
+        "Combine bits set in either operand."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Bit operations",
+      "target": "Operators",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Bit operations and how it relates to Operators.",
+    "independent_task": {
+      "prompt": "Use masks to set and clear bit 2 in an unsigned value.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Unsigned integer bitwise operators manipulate individual bits; shifts require valid counts.",
+        "5u & 3u equals 1u."
+      ],
+      "checkpoint": "What is the bitwise OR of 5u and 2u?",
+      "reveal": "7",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.052",
+    "planning_id": "plan.c.052",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Linked lists",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Linked lists",
+    "explanation": "Each node stores data and a link; insertion can be constant time when the insertion position is already known.",
+    "worked_example": "A->B->NULL becomes A->C->B after inserting C after A.",
+    "quiz": {
+      "prompt": "Must all later nodes move in memory?",
+      "answer": "No",
+      "hints": [
+        "Change links rather than shifting elements."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Linked lists",
+      "target": "Pointer types",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Linked lists and how it relates to Pointer types.",
+    "independent_task": {
+      "prompt": "Draw insertion and deletion operations with ownership cleanup.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Each node stores data and a link; insertion can be constant time when the insertion position is already known.",
+        "A->B->NULL becomes A->C->B after inserting C after A."
+      ],
+      "checkpoint": "Must all later nodes move in memory?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.053",
+    "planning_id": "plan.c.053",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Stacks",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Stacks",
+    "explanation": "A stack exposes last-in-first-out access; an array implementation needs a bounded top index.",
+    "worked_example": "Push 2 then 5; pop returns 5.",
+    "quiz": {
+      "prompt": "What is the next pop?",
+      "answer": "2",
+      "hints": [
+        "The most recent remaining item leaves first."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Stacks",
+      "target": "Arrays",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Stacks and how it relates to Arrays.",
+    "independent_task": {
+      "prompt": "Implement bounded push and pop with error reporting.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A stack exposes last-in-first-out access; an array implementation needs a bounded top index.",
+        "Push 2 then 5; pop returns 5."
+      ],
+      "checkpoint": "What is the next pop?",
+      "reveal": "2",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.054",
+    "planning_id": "plan.c.054",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Queues",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Queues",
+    "explanation": "A queue exposes first-in-first-out access; a circular buffer can reuse freed slots.",
+    "worked_example": "Enqueue 2 then 5; dequeue returns 2.",
+    "quiz": {
+      "prompt": "What remains at the front?",
+      "answer": "5",
+      "hints": [
+        "Insertion order determines removal."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Queues",
+      "target": "Arrays",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Queues and how it relates to Arrays.",
+    "independent_task": {
+      "prompt": "Design a circular queue with a count field.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "A queue exposes first-in-first-out access; a circular buffer can reuse freed slots.",
+        "Enqueue 2 then 5; dequeue returns 2."
+      ],
+      "checkpoint": "What remains at the front?",
+      "reveal": "5",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.055",
+    "planning_id": "plan.c.055",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Debugging",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Debugging",
+    "explanation": "Use compiler warnings, reproducible inputs and runtime diagnostics to locate C failures.",
+    "worked_example": "An index of n is invalid for an n-element array.",
+    "quiz": {
+      "prompt": "What compiler-assisted tool can detect many invalid memory accesses?",
+      "answer": "AddressSanitizer",
+      "hints": [
+        "Use instrumentation to detect memory faults."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Debugging",
+      "target": "Undefined behavior",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Debugging and how it relates to Undefined behavior.",
+    "independent_task": {
+      "prompt": "Investigate a faulty loop using a minimal test.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Use compiler warnings, reproducible inputs and runtime diagnostics to locate C failures.",
+        "An index of n is invalid for an n-element array."
+      ],
+      "checkpoint": "What compiler-assisted tool can detect many invalid memory accesses?",
+      "reveal": "AddressSanitizer",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  },
+  {
+    "lesson_id": "draft.batchA.plan.c.056",
+    "planning_id": "plan.c.056",
+    "canonical_skill_id": null,
+    "domain": "c",
+    "topic": "Unit testing",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Explain and apply Unit testing",
+    "explanation": "Test a small function against its contract with known results and boundary cases.",
+    "worked_example": "assert(add(2,3)==5) checks one input.",
+    "quiz": {
+      "prompt": "Does this establish correctness for all ints?",
+      "answer": "No",
+      "hints": [
+        "Other inputs and overflow conditions matter."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "source": "Unit testing",
+      "target": "Error handling",
+      "relationship_review_required": true,
+      "relationship_type": "RELATED_CONCEPT_CANDIDATE"
+    },
+    "active_recall": "Without looking at the worked example, explain Unit testing and how it relates to Error handling.",
+    "independent_task": {
+      "prompt": "Design tests for a bounded array search.",
+      "grading": "human_review_required",
+      "reference_solution_status": "AUTHORING_REQUIRED"
+    },
+    "captain_byte": {
+      "narration": [
+        "Test a small function against its contract with known results and boundary cases.",
+        "assert(add(2,3)==5) checks one input."
+      ],
+      "checkpoint": "Does this establish correctness for all ints?",
+      "reveal": "No",
+      "scene_choreography_status": "AUTHORING_REQUIRED"
+    },
+    "interactive_lab_status": "AUTHORING_REQUIRED",
+    "misconception_repair_status": "AUTHORING_REQUIRED",
+    "content_depth": "CONCISE_CONCEPT_DRAFT",
+    "assessment_status": "HUMAN_REVIEW_REQUIRED"
+  }
+]
