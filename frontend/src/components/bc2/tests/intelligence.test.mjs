@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as a from '../runtime/algorithms.mjs';
+test('insertion duplicates and negatives',()=>assert.deepEqual(a.insertion([3,-2,3,0]).result,[-2,0,3,3]));
+test('two sum distinct positions',()=>assert.deepEqual(a.twoSum([4,4],8).result,[0,1]));
+test('two sum missing',()=>assert.equal(a.twoSum([4],8).result,null));
+test('kadane negatives',()=>assert.equal(a.maximumSubarray([-8,-2,-3]).result,-2));
+test('kadane mixed',()=>assert.equal(a.maximumSubarray([-2,3,-1,4]).result,6));
+test('strict next greater',()=>assert.deepEqual(a.monotonicNext([2,2,3,1]).result,[2,2,null,null]));
+test('activity selection',()=>assert.deepEqual(a.activitySelection([[0,5],[0,2],[2,3],[3,4]]).result,[1,2,3]));
+test('coin change',()=>assert.equal(a.coinChange([1,3,4],6).result,2));
+test('unreachable',()=>assert.equal(a.coinChange([2],3).result,null));
+test('merge touching closed intervals',()=>assert.deepEqual(a.mergeIntervals([[2,4],[1,2],[8,9]]).result,[[1,4],[8,9]]));
+test('reject invalid',()=>assert.throws(()=>a.coinChange([0],4)));
