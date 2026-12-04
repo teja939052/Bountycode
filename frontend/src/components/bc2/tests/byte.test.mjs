@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateScene,advance} from '../runtime/byte.mjs';
+const s={id:'x',revision:'1',code:'x=1',frames:[{kind:'predict',lines:[1],narration:'Trace',prompt:'Value?'},{kind:'reveal',lines:[1],narration:'One',output:'1'}]};
+test('valid scene',()=>assert.equal(validateScene(s),s));test('bad line',()=>assert.throws(()=>validateScene({...s,frames:[{...s.frames[0],lines:[2]}]})));test('prediction gate',()=>assert.equal(advance(s,0,' '),0));test('advance and clamp',()=>{assert.equal(advance(s,0,'one'),1);assert.equal(advance(s,1),1)});test('invalid index',()=>assert.throws(()=>advance(s,-1)));
