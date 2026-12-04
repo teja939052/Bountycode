@@ -129,12 +129,12 @@ class PostgresLearningService:
 
     async def record_activity(
         self,
-        session: AsyncSession,
         user_id: UUID,
         activity_type: str,
         score: float,
         activity_data: Dict[str, Any],
         award_reward: bool = True,
+        session: Optional[AsyncSession] = None,
         encounter_id: Optional[UUID] = None,
         assessment_session_id: Optional[UUID] = None,
     ) -> Dict[str, Any]:
@@ -146,7 +146,6 @@ class PostgresLearningService:
         this session and never commits independently.
 
         Args:
-            session: AsyncSession with NO active transaction at entry.
             user_id: PostgreSQL UUID of the user.
             activity_type: learn | review | practice | challenge | repair | retest | ...
             score: 0-10 pedagogical score (server-validated).
@@ -154,6 +153,7 @@ class PostgresLearningService:
                 idempotency_key, submitted_answer, content_version,
                 grading_version, language, etc.).
             award_reward: Whether to award XP/diamonds via gamification.
+            session: Optional AsyncSession (defaults to self.session).
             encounter_id: Server-generated encounter ID for BKT tracking.
 
         Returns:
@@ -165,6 +165,8 @@ class PostgresLearningService:
             HTTPException(409): If session already has an active transaction,
                 or same idempotency_key with different fingerprint.
         """
+        if session is None:
+            session = self.session
         # Transaction ownership is managed by the get_session() dependency
         # (commit/rollback on exit). No pre-check here.
 
