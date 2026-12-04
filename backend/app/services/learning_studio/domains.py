@@ -48,6 +48,8 @@ SPECS={
   'testing_boundary':('Boundary testing','Find an off-by-one range defect','se.testing',[('Minimum',0,10),('Range width',1,10),('Input offset',-1,11)]),
 }
 SPECS.update(expansion.SPECS)
+from . import deep_experiments
+SPECS.update(deep_experiments.SPECS)
 META={k:v[:3] for k,v in SPECS.items()}
 
 def validate(f,p):
@@ -59,6 +61,7 @@ def validate(f,p):
 def model(f,p):
     p=validate(f,p)
     if f in expansion.SPECS:return expansion.model(f,p)
+    if f in deep_experiments.SPECS:return deep_experiments.model(f,p)
     frames=[]; h={}; unit='integer'
     def emit(message,headers,rows):
         frames.append({'message':message,'headers':headers,'rows':deepcopy(rows)})

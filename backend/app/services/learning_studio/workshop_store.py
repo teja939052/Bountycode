@@ -35,3 +35,8 @@ class WorkshopStore:
             if len(keys)>=500:raise ValueError('Preview action limit reached; start a new session')
             state=self.act_fn(entry['state'],action,value);result={'session':sid,**self.view_fn(state)}
             entry['state']=state;keys[key]=(fingerprint,deepcopy(result));return result
+    def read(self,owner,sid):
+        with self.lock:
+            entry=self.sessions.get(sid)
+            if not entry or entry['owner']!=owner or entry['expires']<=monotonic():raise KeyError('Session not found')
+            return {'session':sid,**self.view_fn(entry['state'])}

@@ -1,0 +1,170 @@
+# Domain names and topic bindings. Each binding is partial coverage, never certification.
+[Computational thinking]
+input/output contracts|s:career.ct.spec.v1
+decomposition|w:ct.decompose.workshop.v1
+Boolean expressions|m:boolean_logic,m:ct_demorgan,m:ct_short_circuit
+conditionals|m:pseudo_branch
+loops|m:loop_state
+invariants|w:dsa.invariant.workshop.v1
+counterexamples|s:career.ct.counterexample.v1
+test design|m:testing_boundary,w:se.test.workshop.v1
+complexity|s:career.dsa.complexity.v1
+[C]
+types|m:c_unsigned,s:career.c.unsigned.v1
+operators|m:c_integer,m:c_modulo
+formatted I/O|w:c.input.workshop.v1
+functions|s:career.c.functions.v1
+arrays|w:c.bounds.workshop.v1
+strings|m:c_string_size,s:career.c.strings.v1
+pointers|w:c.pointer.workshop.v1
+pointer arithmetic|m:c_pointer_offset
+malloc/free|w:c.allocation.workshop.v1
+[C++]
+references|m:cpp_reference
+const|w:cpp.constref.workshop.v1
+RAII|w:cpp.raii.workshop.v1
+copy/move|m:cpp_pass_value,s:career.cpp.move.v1
+virtual dispatch|m:cpp_virtual,w:cpp.virtual.workshop.v1
+vectors|m:cpp_vector_size,w:cpp.vector.workshop.v1
+iterators|s:career.cpp.iterators.v1
+maps|s:career.cpp.map.v1
+[Python]
+arithmetic|m:python_floor
+loops|m:python_range
+scope|s:career.python.scope.v1
+lists|m:python_alias,m:python_negative_index
+slicing|m:python_slice
+dictionaries|m:python_dict,w:python.dict.workshop.v1
+sets|s:career.python.sets.v1
+comprehensions|s:career.python.comprehension.v1
+generators|w:python.generator.workshop.v1
+exceptions|w:python.exceptions.workshop.v1
+[Java]
+references|m:java_alias
+operators|m:java_division,m:java_remainder
+arrays|m:java_array_length
+strings|w:java.equals.workshop.v1
+static|m:java_static,s:career.java.static.v1
+interfaces|w:java.interface.workshop.v1
+polymorphism|m:java_dispatch
+exceptions|w:java.exceptions.workshop.v1,s:career.java.finally.v1
+generics|s:career.java.generics.v1
+collections|w:java.collections.workshop.v1
+[DSA]
+complexity|s:career.dsa.complexity.v1
+hashing|m:hash_pair,m:dsa_distinct,m:dsa_frequency,m:dsa_hash_bucket
+prefix sums|m:prefix_sum
+difference arrays|m:difference
+two pointers|m:two_sum_sorted
+fixed window|m:fixed_window
+variable window|m:variable_window
+binary search|m:binary,m:lower_bound,w:dsa.binary_boundary.workshop.v1,m:dsa_binary_steps
+sorting|m:insertion,m:bubble,m:selection,m:merge_sort,m:quick_sort,m:dsa_inversions
+intervals|m:intervals
+linked lists|m:linked_reverse
+stacks|m:stack
+queues|m:queue
+monotonic stack|m:next_greater
+heaps|m:heap,m:dsa_heap_parent
+trees|m:dsa_tree_nodes,m:dsa_tree_edges
+BST|m:bst
+recursion|m:recursion
+backtracking|m:subsets
+subsets|m:subsets
+BFS|m:bfs,w:dsa.bfs_visited.workshop.v1
+DFS|m:dfs
+topological sort|m:topological
+shortest paths|m:dijkstra,s:career.dsa.graphweights.v1
+DSU|m:dsu
+greedy|m:intervals,s:career.dsa.greedyproof.v1
+1D DP|m:coin_change,m:dsa_fibonacci,m:dsa_stairs,m:kadane,w:dsa.dp_base.workshop.v1,s:career.dsa.dpstate.v1
+2D DP|m:dsa_grid_paths
+knapsack|m:dsa_knapsack
+LIS|m:lis
+bitmask|m:dsa_bitmask
+bit manipulation|m:bits,m:dsa_xor
+GCD|m:gcd
+[Quantitative aptitude]
+number systems|m:apt_remainder
+divisibility|m:apt_divisibility
+HCF/LCM|m:apt_hcf,m:apt_lcm
+fractions|m:apt_fraction
+percentages|m:percentage,m:apt_reverse_percent
+profit/loss|m:profit
+discounts|m:apt_discount,s:career.aptitude.discount.v1
+ratios|m:ratio,m:apt_partnership
+averages|m:average
+mixtures|m:mixture
+simple interest|m:interest
+compound interest|m:compound
+time/work|m:work_rate,w:aptitude.work.workshop.v1
+pipes|m:apt_pipes
+speed/distance|m:speed
+trains|m:apt_train,s:career.aptitude.trains.v1
+boats|m:apt_boat
+ages|m:apt_age
+algebra|m:apt_linear,m:apt_ap_sum
+geometry|m:apt_rectangle,m:apt_triangle
+mensuration|m:apt_cuboid,m:apt_surface
+permutations|m:apt_permutation
+combinations|m:combinations
+probability|m:probability,m:apt_dice
+data interpretation|m:data_interpretation
+[Logical reasoning]
+series|m:number_series,m:reason_geometric
+coding-decoding|m:reason_code_shift
+directions|m:directions,m:reason_manhattan
+ranking|m:ranking
+linear seating|m:reason_seating
+syllogisms|m:syllogism,w:reasoning.deduction.workshop.v1
+clocks|m:reason_clock
+calendars|m:reason_calendar
+puzzles|s:career.reasoning.constraints.v1
+[Verbal]
+subject agreement|m:verbal_agreement,w:verbal.agreement.workshop.v1
+articles|m:verbal_article
+inference|s:career.verbal.inference.v1
+[Pseudocode]
+branches|m:pseudo_branch
+loops|m:pseudo_bounds,m:pseudo_break,m:pseudo_continue
+nested loops|m:pseudo_nested
+functions|m:pseudo_return
+output tracing|w:pseudocode.trace.workshop.v1
+[SQL and DBMS]
+relational model|m:db_cartesian
+keys|m:db_keys
+SELECT|m:sql_distinct
+WHERE|m:sql_filter
+NULL|m:sql_null,s:career.sql.count.v1
+aggregation|m:sql_group
+GROUP BY|m:sql_group
+HAVING|w:sql.where_having.workshop.v1
+joins|m:sql_join,m:sql_cross,w:sql.left_join.workshop.v1
+EXISTS|s:career.sql.exists.v1
+set operations|m:sql_union_all
+window functions|s:career.sql.window.v1
+normalization|s:career.dbms.normalization.v1
+transactions|w:dbms.transaction.workshop.v1
+[OS]
+scheduling|m:os_fcfs,m:os_rr,m:os_turnaround
+synchronization|w:os.lock.workshop.v1
+semaphores|m:os_semaphore
+deadlocks|s:career.os.deadlock.v1
+paging|m:os_page_number,m:os_page_offset,s:career.os.paging.v1
+page replacement|m:os_fifo
+[Networks]
+subnetting|m:cn_subnet
+DNS|s:career.cn.dns.v1
+TCP|s:career.cn.tcp.v1
+HTTP|w:cn.http.workshop.v1
+latency|m:cn_latency
+throughput|m:cn_bandwidth,m:cn_stop_wait,m:cn_packet_count
+[Software engineering]
+testing|m:testing_boundary,m:se_equivalence,w:se.test.workshop.v1,s:career.se.testing.v1
+Git branches|m:git_ancestry,m:git_commit_count,w:git.branch.workshop.v1
+code review|s:career.git.review.v1
+APIs|s:career.se.api.v1
+authorization|s:career.se.security.v1
+[Placement]
+resume evidence|s:career.career.resume.v1
+technical interview|s:career.career.interview.v1

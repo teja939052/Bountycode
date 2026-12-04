@@ -1114,5 +1114,5368 @@
     "trust_status": "UNVERIFIED",
     "publication_status": "UNPUBLISHED",
     "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.abstraction.v1",
+    "domain": "Computational thinking",
+    "title": "Abstraction",
+    "principle": "Keep details relevant to the current problem; hide details that do not affect its solution.",
+    "example": "A route planner can represent each junction as a node and each road as an edge.",
+    "repair": "Keep details relevant to the current problem; hide details that do not affect its solution.",
+    "questions": [
+      {
+        "prompt": "Which detail is necessary to compute shortest road distance?",
+        "choices": [
+          "Road lengths",
+          "Car paint colors",
+          "Driver names"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For a room occupancy counter, what state is necessary?",
+        "choices": [
+          "Number of people currently inside",
+          "Their favorite foods",
+          "Wallpaper design"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.patterns.v1",
+    "domain": "Computational thinking",
+    "title": "Patterns",
+    "principle": "Recognize a reusable relationship and check its conditions before applying it.",
+    "example": "Successive differences of 4, 7, 10, 13 are all 3.",
+    "repair": "Recognize a reusable relationship and check its conditions before applying it.",
+    "questions": [
+      {
+        "prompt": "If the constant difference continues, what follows?",
+        "choices": [
+          "16",
+          "26",
+          "14"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A series doubles each term: 3, 6, 12. Next?",
+        "choices": [
+          "24",
+          "18",
+          "15"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.state.v1",
+    "domain": "Computational thinking",
+    "title": "State",
+    "principle": "State contains information that can affect future behavior.",
+    "example": "A parking counter starts at 5; two arrivals and one departure occur.",
+    "repair": "State contains information that can affect future behavior.",
+    "questions": [
+      {
+        "prompt": "What is the resulting count?",
+        "choices": [
+          "6",
+          "8",
+          "4"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What state must a running maximum retain?",
+        "choices": [
+          "Largest value observed so far",
+          "Only the last value",
+          "Sum of all values"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.assignment.v1",
+    "domain": "Computational thinking",
+    "title": "Assignment",
+    "principle": "Assignment evaluates the right-hand expression before storing its result.",
+    "example": "x=4; x=x+3 updates x to 7.",
+    "repair": "Assignment evaluates the right-hand expression before storing its result.",
+    "questions": [
+      {
+        "prompt": "After x=2; y=x; x=9, what is y for scalar copies?",
+        "choices": [
+          "2",
+          "9",
+          "11"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "After n=5; n=n-2, what is n?",
+        "choices": [
+          "3",
+          "5",
+          "7"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.arithmetic.v1",
+    "domain": "Computational thinking",
+    "title": "Arithmetic",
+    "principle": "Integer expressions follow explicit precedence and grouping.",
+    "example": "2+3*4 is 14, while (2+3)*4 is 20.",
+    "repair": "Integer expressions follow explicit precedence and grouping.",
+    "questions": [
+      {
+        "prompt": "Evaluate 8-2*3.",
+        "choices": [
+          "2",
+          "18",
+          "6"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Evaluate (8-2)*3.",
+        "choices": [
+          "18",
+          "2",
+          "24"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.termination.v1",
+    "domain": "Computational thinking",
+    "title": "Termination",
+    "principle": "A loop must make progress toward a stopping condition for the inputs it promises to handle.",
+    "example": "While n>0, subtracting 1 from positive integer n eventually reaches zero.",
+    "repair": "A loop must make progress toward a stopping condition for the inputs it promises to handle.",
+    "questions": [
+      {
+        "prompt": "Which change breaks that guarantee?",
+        "choices": [
+          "Adding 1 instead",
+          "Subtracting 1",
+          "Checking n>0"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For n=7 and repeated integer halving while n>0, when does it stop?",
+        "choices": [
+          "When n reaches zero",
+          "When n reaches seven",
+          "Never"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.functions.v1",
+    "domain": "Computational thinking",
+    "title": "Functions",
+    "principle": "A function separates a reusable input-output contract from the caller.",
+    "example": "square(x) returns x*x; its caller can use the returned value.",
+    "repair": "A function separates a reusable input-output contract from the caller.",
+    "questions": [
+      {
+        "prompt": "What is square(3)+1?",
+        "choices": [
+          "10",
+          "9",
+          "7"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A function returns x+2; what does f(f(1)) return?",
+        "choices": [
+          "5",
+          "3",
+          "4"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.scope.v1",
+    "domain": "Computational thinking",
+    "title": "Scope",
+    "principle": "A local binding belongs to its defined region and may hide an outer binding.",
+    "example": "A local variable named total can differ from the global total.",
+    "repair": "A local binding belongs to its defined region and may hide an outer binding.",
+    "questions": [
+      {
+        "prompt": "In a language with lexical local scope, changing a shadowing local scalar changes what?",
+        "choices": [
+          "The local binding",
+          "Every same-named variable",
+          "All callers' variables"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should a function return to communicate a computed local result?",
+        "choices": [
+          "The result value",
+          "The local variable's spelling only",
+          "Nothing necessarily"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.tracing.v1",
+    "domain": "Computational thinking",
+    "title": "Tracing",
+    "principle": "Track executed statements and current values, rather than all statements on the page.",
+    "example": "x=1; x=x+2; if x>2 then x=x*2.",
+    "repair": "Track executed statements and current values, rather than all statements on the page.",
+    "questions": [
+      {
+        "prompt": "Final x?",
+        "choices": [
+          "6",
+          "3",
+          "2"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "y=4; if y<3 then y=0 else y=y-1. Final y?",
+        "choices": [
+          "3",
+          "0",
+          "4"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.computational-thinking.debugging.v1",
+    "domain": "Computational thinking",
+    "title": "Debugging",
+    "principle": "Reproduce the failure, isolate the first incorrect state, and test a minimal fix.",
+    "example": "A sum loop omits the final element because its bound is n-1 with i< bound.",
+    "repair": "Reproduce the failure, isolate the first incorrect state, and test a minimal fix.",
+    "questions": [
+      {
+        "prompt": "Which input exposes the problem clearly?",
+        "choices": [
+          "A one-element array containing 7",
+          "An empty array only",
+          "A long string"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "After fixing the bound, which test should remain?",
+        "choices": [
+          "The smallest failing case",
+          "Only a random successful case",
+          "No tests"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.compilation-and-linking.v1",
+    "domain": "C",
+    "title": "Compilation and linking",
+    "principle": "Compilation translates a translation unit; linking resolves external definitions across object files.",
+    "example": "main.c calls add; add.c contains its definition.",
+    "repair": "Compilation translates a translation unit; linking resolves external definitions across object files.",
+    "questions": [
+      {
+        "prompt": "If main.c compiles but add.o is omitted, what is likely?",
+        "choices": [
+          "Unresolved external symbol at link time",
+          "A successful linked program guaranteed",
+          "A preprocessing syntax error necessarily"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does a declaration in a header normally provide?",
+        "choices": [
+          "Interface information to compile callers",
+          "The linked definition in every case",
+          "A running process"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.conversions.v1",
+    "domain": "C",
+    "title": "Conversions",
+    "principle": "Conversions can change a value or discard information; check range and target type.",
+    "example": "Converting representable 3.9 to int truncates toward zero.",
+    "repair": "Conversions can change a value or discard information; check range and target type.",
+    "questions": [
+      {
+        "prompt": "What is (int)-3.9?",
+        "choices": [
+          "-3",
+          "-4",
+          "3"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why check a range before narrowing an integer?",
+        "choices": [
+          "The target may not represent the original value",
+          "Narrowing always increases precision",
+          "All integer types have the same range"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.branches.v1",
+    "domain": "C",
+    "title": "Branches",
+    "principle": "An if/else chain selects its first satisfied branch.",
+    "example": "int x=7; if(x>5) puts(\"A\"); else puts(\"B\");",
+    "repair": "An if/else chain selects its first satisfied branch.",
+    "questions": [
+      {
+        "prompt": "What is printed?",
+        "choices": [
+          "A",
+          "B",
+          "Both"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For x=5 with the same code?",
+        "choices": [
+          "B",
+          "A",
+          "Neither"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.loops.v1",
+    "domain": "C",
+    "title": "Loops",
+    "principle": "A for loop executes initialization once, then condition, body and update repeatedly.",
+    "example": "for(int i=0;i<3;i++) visits 0,1,2.",
+    "repair": "A for loop executes initialization once, then condition, body and update repeatedly.",
+    "questions": [
+      {
+        "prompt": "How many body executions?",
+        "choices": [
+          "3",
+          "4",
+          "2"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For i=2; i<8; i+=2, how many?",
+        "choices": [
+          "3",
+          "4",
+          "6"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.structs.v1",
+    "domain": "C",
+    "title": "Structs",
+    "principle": "A struct groups named fields in one object; padding may affect size.",
+    "example": "struct Point { int x; int y; }; struct Point p={2,5};",
+    "repair": "A struct groups named fields in one object; padding may affect size.",
+    "questions": [
+      {
+        "prompt": "Which expression accesses the second field?",
+        "choices": [
+          "p.y",
+          "p[1]",
+          "p->y when p is not a pointer"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If struct Point *q=&p, which accesses x?",
+        "choices": [
+          "q->x",
+          "q.x",
+          "q[1].x"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.unions.v1",
+    "domain": "C",
+    "title": "Unions",
+    "principle": "Union members overlap storage; size must accommodate its members and alignment.",
+    "example": "union U { int i; double d; };",
+    "repair": "Union members overlap storage; size must accommodate its members and alignment.",
+    "questions": [
+      {
+        "prompt": "Is its size necessarily the sum of member sizes?",
+        "choices": [
+          "No",
+          "Yes",
+          "Always one byte"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why should code track which member it last stored?",
+        "choices": [
+          "To interpret the overlapping storage correctly",
+          "To allocate a separate object for every member",
+          "To guarantee no padding"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.enums.v1",
+    "domain": "C",
+    "title": "Enums",
+    "principle": "An enumeration declares named integer constants, with optional explicit values.",
+    "example": "enum Status { READY=1, RUNNING, DONE=7 };",
+    "repair": "An enumeration declares named integer constants, with optional explicit values.",
+    "questions": [
+      {
+        "prompt": "What is RUNNING in this C enumeration?",
+        "choices": [
+          "2",
+          "1",
+          "7"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If enum Level { LOW, MID, HIGH }; what is HIGH?",
+        "choices": [
+          "2",
+          "3",
+          "0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.storage-duration.v1",
+    "domain": "C",
+    "title": "Storage duration",
+    "principle": "Automatic local objects normally live until block exit; static-duration objects live throughout execution.",
+    "example": "void f(void){static int n=0; printf(\"%d\",++n);}",
+    "repair": "Automatic local objects normally live until block exit; static-duration objects live throughout execution.",
+    "questions": [
+      {
+        "prompt": "What do two calls print in succession?",
+        "choices": [
+          "12",
+          "11",
+          "22"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which local variable retains its value across calls?",
+        "choices": [
+          "static int n",
+          "An ordinary initialized automatic int",
+          "A parameter by default"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.files.v1",
+    "domain": "C",
+    "title": "Files",
+    "principle": "File operations can fail and resources must be closed.",
+    "example": "FILE *f=fopen(\"data.txt\",\"r\");",
+    "repair": "File operations can fail and resources must be closed.",
+    "questions": [
+      {
+        "prompt": "What must be checked before reading?",
+        "choices": [
+          "f is not NULL",
+          "f is always nonzero",
+          "The path length is exactly 8"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which function releases the stream after use?",
+        "choices": [
+          "fclose",
+          "free on the FILE pointer",
+          "puts"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.preprocessor.v1",
+    "domain": "C",
+    "title": "Preprocessor",
+    "principle": "Macro substitution happens before ordinary expression evaluation; parentheses prevent grouping surprises.",
+    "example": "#define DOUBLE(x) ((x)+(x))",
+    "repair": "Macro substitution happens before ordinary expression evaluation; parentheses prevent grouping surprises.",
+    "questions": [
+      {
+        "prompt": "What does DOUBLE(1+2) evaluate to?",
+        "choices": [
+          "6",
+          "4",
+          "5"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why is DOUBLE(i++) unsafe?",
+        "choices": [
+          "It modifies i twice without sequencing",
+          "It calls a normal function once",
+          "It guarantees a single evaluation"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.undefined-behavior.v1",
+    "domain": "C",
+    "title": "Undefined behavior",
+    "principle": "Undefined behavior has no required language-defined outcome.",
+    "example": "Reading a local uninitialized int can have undefined behavior.",
+    "repair": "Undefined behavior has no required language-defined outcome.",
+    "questions": [
+      {
+        "prompt": "Which claim is safe?",
+        "choices": [
+          "Do not depend on its value",
+          "It is always zero",
+          "It always prints a diagnostic"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For int a[3], which access is outside bounds?",
+        "choices": [
+          "a[3]",
+          "a[0]",
+          "a[2]"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.bit-operations.v1",
+    "domain": "C",
+    "title": "Bit operations",
+    "principle": "Bitwise AND selects shared set bits; OR combines set bits.",
+    "example": "6 is 110 binary and 3 is 011 binary.",
+    "repair": "Bitwise AND selects shared set bits; OR combines set bits.",
+    "questions": [
+      {
+        "prompt": "What is 6 & 3?",
+        "choices": [
+          "2",
+          "7",
+          "5"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is 6 OR 3?",
+        "choices": [
+          "7",
+          "2",
+          "5"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.c.linked-structures.v1",
+    "domain": "C",
+    "title": "Linked structures",
+    "principle": "Nodes connect through pointers; preserve links before overwriting them.",
+    "example": "Given head->A->B, to remove A, update head to A's next before freeing A.",
+    "repair": "Nodes connect through pointers; preserve links before overwriting them.",
+    "questions": [
+      {
+        "prompt": "What would reading A->next after free risk?",
+        "choices": [
+          "Use-after-free",
+          "Guaranteed correct traversal",
+          "Automatic restoration of A"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What marks an empty singly linked list?",
+        "choices": [
+          "A null head pointer",
+          "A head with arbitrary address",
+          "A required sentinel value in every implementation"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.classes.v1",
+    "domain": "C++",
+    "title": "Classes",
+    "principle": "A class combines state and operations with access control.",
+    "example": "A Counter class can keep count private and offer increment().",
+    "repair": "A class combines state and operations with access control.",
+    "questions": [
+      {
+        "prompt": "How should outside callers update private count?",
+        "choices": [
+          "Through a public operation",
+          "Directly assign private count",
+          "Use an unrelated global"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why keep invariants inside the class?",
+        "choices": [
+          "All supported updates can enforce them",
+          "It makes all objects immutable",
+          "It removes constructors"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.constructors.v1",
+    "domain": "C++",
+    "title": "Constructors",
+    "principle": "Constructors initialize objects; member initialization precedes the constructor body.",
+    "example": "struct P { int x; P(int n):x(n){} };",
+    "repair": "Constructors initialize objects; member initialization precedes the constructor body.",
+    "questions": [
+      {
+        "prompt": "What is P(7).x?",
+        "choices": [
+          "7",
+          "0",
+          "Undefined solely because it is a constructor"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which syntax initializes a const int member?",
+        "choices": [
+          "A member initializer list",
+          "Assignment in the body",
+          "Leaving it uninitialized"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.destructors.v1",
+    "domain": "C++",
+    "title": "Destructors",
+    "principle": "A destructor runs when an object's lifetime ends under ordinary destruction.",
+    "example": "A scoped object owns a file handle and closes it in its destructor.",
+    "repair": "A destructor runs when an object's lifetime ends under ordinary destruction.",
+    "questions": [
+      {
+        "prompt": "When does a block-local object's destructor run on normal exit?",
+        "choices": [
+          "At block exit",
+          "At first method call",
+          "Only on process shutdown"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why is a virtual destructor important for a polymorphic base used with delete?",
+        "choices": [
+          "It enables correct derived destruction",
+          "It makes every field public",
+          "It prevents all exceptions"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.inheritance.v1",
+    "domain": "C++",
+    "title": "Inheritance",
+    "principle": "Public inheritance models substitutability, not merely code reuse.",
+    "example": "Circle can implement a Shape interface.",
+    "repair": "Public inheritance models substitutability, not merely code reuse.",
+    "questions": [
+      {
+        "prompt": "Which is a reasonable subtype relationship?",
+        "choices": [
+          "Circle is a Shape",
+          "Shape is a database connection",
+          "A vector is an integer"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should an overriding operation preserve?",
+        "choices": [
+          "The base contract",
+          "Only the spelling of the class",
+          "An unrelated result"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.templates.v1",
+    "domain": "C++",
+    "title": "Templates",
+    "principle": "Templates parameterize declarations over types or values and instantiate for suitable arguments.",
+    "example": "template<class T> T twice(T x){return x+x;}",
+    "repair": "Templates parameterize declarations over types or values and instantiate for suitable arguments.",
+    "questions": [
+      {
+        "prompt": "What is twice(3)?",
+        "choices": [
+          "6",
+          "33 as a string",
+          "A runtime type error necessarily"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What requirement does twice impose on T?",
+        "choices": [
+          "x+x must be valid and convertible to T",
+          "T must be int only",
+          "T must inherit every class"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.exceptions.v1",
+    "domain": "C++",
+    "title": "Exceptions",
+    "principle": "Exceptions propagate until a matching handler; automatic objects unwind through destruction.",
+    "example": "try { throw 4; } catch(int x) { ... }",
+    "repair": "Exceptions propagate until a matching handler; automatic objects unwind through destruction.",
+    "questions": [
+      {
+        "prompt": "Which handler matches this thrown value?",
+        "choices": [
+          "catch(int)",
+          "catch(const std::string&)",
+          "No handler can match"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What happens to a constructed local RAII object as its scope unwinds?",
+        "choices": [
+          "Its destructor normally runs",
+          "It must always leak",
+          "It becomes static"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.strings.v1",
+    "domain": "C++",
+    "title": "Strings",
+    "principle": "std::string stores a sequence of characters with length tracking.",
+    "example": "std::string s=\"cat\"; s+= \"s\";",
+    "repair": "std::string stores a sequence of characters with length tracking.",
+    "questions": [
+      {
+        "prompt": "What is s.size()?",
+        "choices": [
+          "4",
+          "3",
+          "5"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does s.substr(1,2) yield for s=\"cats\"?",
+        "choices": [
+          "at",
+          "ca",
+          "ts"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.sets.v1",
+    "domain": "C++",
+    "title": "Sets",
+    "principle": "std::set stores unique keys in sorted order by its comparator.",
+    "example": "Insert 3,1,3 into std::set<int>.",
+    "repair": "std::set stores unique keys in sorted order by its comparator.",
+    "questions": [
+      {
+        "prompt": "What is size()?",
+        "choices": [
+          "2",
+          "3",
+          "1"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What value is at begin() with default ordering?",
+        "choices": [
+          "1",
+          "3",
+          "0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.unordered-containers.v1",
+    "domain": "C++",
+    "title": "Unordered containers",
+    "principle": "Hash containers use equality and hashing; average lookup is constant under reasonable assumptions, worst case can be linear.",
+    "example": "unordered_map maps an ID to a record.",
+    "repair": "Hash containers use equality and hashing; average lookup is constant under reasonable assumptions, worst case can be linear.",
+    "questions": [
+      {
+        "prompt": "Which claim is valid?",
+        "choices": [
+          "Iteration order is not sorted by default",
+          "Iteration is always ascending",
+          "Every lookup is worst-case O(1)"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What can rehashing invalidate?",
+        "choices": [
+          "Iterators",
+          "All integer key values",
+          "The language's equality operator"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.queues.v1",
+    "domain": "C++",
+    "title": "Queues",
+    "principle": "std::queue exposes FIFO behavior using push, front and pop.",
+    "example": "Push 4 then 9; pop once.",
+    "repair": "std::queue exposes FIFO behavior using push, front and pop.",
+    "questions": [
+      {
+        "prompt": "What is front()?",
+        "choices": [
+          "9",
+          "4",
+          "13"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does pop return in std::queue?",
+        "choices": [
+          "void",
+          "The removed element",
+          "An iterator"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.heaps.v1",
+    "domain": "C++",
+    "title": "Heaps",
+    "principle": "std::priority_queue is a max-priority queue by default with the standard comparator.",
+    "example": "Push 2,9,5 into priority_queue<int>.",
+    "repair": "std::priority_queue is a max-priority queue by default with the standard comparator.",
+    "questions": [
+      {
+        "prompt": "What is top()?",
+        "choices": [
+          "9",
+          "2",
+          "5"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which comparator gives min-priority behavior for int?",
+        "choices": [
+          "std::greater<int>",
+          "std::less<int>",
+          "No comparator can do so"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.algorithms.v1",
+    "domain": "C++",
+    "title": "Algorithms",
+    "principle": "Standard algorithms operate on iterator ranges; many ranges are half-open.",
+    "example": "std::sort(v.begin(),v.end()) sorts all vector elements.",
+    "repair": "Standard algorithms operate on iterator ranges; many ranges are half-open.",
+    "questions": [
+      {
+        "prompt": "What does end() designate?",
+        "choices": [
+          "One past the last element",
+          "The last element itself",
+          "The first element"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What prerequisite does std::lower_bound need for ordinary sorted-search use?",
+        "choices": [
+          "Range sorted according to the same ordering",
+          "All values distinct",
+          "A linked list specifically"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.lambdas.v1",
+    "domain": "C++",
+    "title": "Lambdas",
+    "principle": "Capture controls access to enclosing variables.",
+    "example": "int x=3; auto f=[x]{return x;}; x=7;",
+    "repair": "Capture controls access to enclosing variables.",
+    "questions": [
+      {
+        "prompt": "What does f() return?",
+        "choices": [
+          "3",
+          "7",
+          "10"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "With capture [&x] and x still alive after x=7, what returns?",
+        "choices": [
+          "7",
+          "3",
+          "0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.smart-pointers.v1",
+    "domain": "C++",
+    "title": "Smart pointers",
+    "principle": "unique_ptr represents exclusive ownership; shared_ptr shares ownership via a control block.",
+    "example": "Moving a unique_ptr transfers ownership.",
+    "repair": "unique_ptr represents exclusive ownership; shared_ptr shares ownership via a control block.",
+    "questions": [
+      {
+        "prompt": "Can a unique_ptr be copied normally?",
+        "choices": [
+          "No",
+          "Yes, ownership duplicates",
+          "Only by copying its raw pointer into another owner"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which type observes shared ownership without extending lifetime?",
+        "choices": [
+          "weak_ptr",
+          "unique_ptr",
+          "A second independent shared_ptr constructed from the raw pointer"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.cpp.complexity.v1",
+    "domain": "C++",
+    "title": "Complexity",
+    "principle": "Container choice affects operation costs; compare the operations used most.",
+    "example": "vector supports constant-time random access but middle insertion moves elements.",
+    "repair": "Container choice affects operation costs; compare the operations used most.",
+    "questions": [
+      {
+        "prompt": "What is typical worst-case middle insertion cost for n elements?",
+        "choices": [
+          "O(n)",
+          "O(1)",
+          "O(log n)"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is std::map lookup cost?",
+        "choices": [
+          "O(log n)",
+          "O(n squared) necessarily",
+          "O(1) guaranteed"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.types.v1",
+    "domain": "Python",
+    "title": "Types",
+    "principle": "Python variables bind objects; operations depend on object types.",
+    "example": "3+4 is numeric addition; '3'+'4' is concatenation.",
+    "repair": "Python variables bind objects; operations depend on object types.",
+    "questions": [
+      {
+        "prompt": "What does '3'+'4' return?",
+        "choices": [
+          "34 as a string",
+          "7 as an integer",
+          "A list"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does int('12') produce?",
+        "choices": [
+          "12 as an integer",
+          "The unchanged string",
+          "A tuple"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.strings.v1",
+    "domain": "Python",
+    "title": "Strings",
+    "principle": "Strings are immutable sequences of Unicode code points.",
+    "example": "s='cat'; t=s.upper() creates a new string.",
+    "repair": "Strings are immutable sequences of Unicode code points.",
+    "questions": [
+      {
+        "prompt": "What is s after this operation?",
+        "choices": [
+          "cat",
+          "CAT",
+          "None"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does 'abc'[1] return?",
+        "choices": [
+          "b",
+          "a",
+          "c"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.functions.v1",
+    "domain": "Python",
+    "title": "Functions",
+    "principle": "Parameters bind arguments; return communicates a result.",
+    "example": "def f(x): return x*2",
+    "repair": "Parameters bind arguments; return communicates a result.",
+    "questions": [
+      {
+        "prompt": "What is f(4)+1?",
+        "choices": [
+          "9",
+          "8",
+          "5"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is the result of a function that reaches its end without return?",
+        "choices": [
+          "None",
+          "0 always",
+          "An empty list"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.tuples.v1",
+    "domain": "Python",
+    "title": "Tuples",
+    "principle": "Tuples are immutable sequences; contained mutable objects can still change.",
+    "example": "t=([1],2); t[0].append(3)",
+    "repair": "Tuples are immutable sequences; contained mutable objects can still change.",
+    "questions": [
+      {
+        "prompt": "What is t[0]?",
+        "choices": [
+          "[1,3]",
+          "[1]",
+          "The append necessarily raises TypeError"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Can t[1]=4 work normally?",
+        "choices": [
+          "No",
+          "Yes",
+          "Only if 4 is positive"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.iterators.v1",
+    "domain": "Python",
+    "title": "Iterators",
+    "principle": "An iterator produces successive values; exhaustion raises StopIteration.",
+    "example": "it=iter([2,5]); next(it) returns 2.",
+    "repair": "An iterator produces successive values; exhaustion raises StopIteration.",
+    "questions": [
+      {
+        "prompt": "What does the next next(it) return?",
+        "choices": [
+          "5",
+          "2",
+          "7"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "After consuming both values, what does next(it) raise?",
+        "choices": [
+          "StopIteration",
+          "KeyError",
+          "IndexError"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.modules.v1",
+    "domain": "Python",
+    "title": "Modules",
+    "principle": "Import binds module contents; top-level code executes when a module is first loaded normally.",
+    "example": "import math makes math.sqrt accessible.",
+    "repair": "Import binds module contents; top-level code executes when a module is first loaded normally.",
+    "questions": [
+      {
+        "prompt": "Which expression computes the square root of 9?",
+        "choices": [
+          "math.sqrt(9)",
+          "math(9)",
+          "sqrt(9) without any binding"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why guard a script entry point with if __name__ == '__main__'?",
+        "choices": [
+          "Avoid running entry-point code on ordinary import",
+          "Disable all functions",
+          "Force duplicate imports"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.classes.v1",
+    "domain": "Python",
+    "title": "Classes",
+    "principle": "Instance state belongs to instances unless deliberately shared through class attributes.",
+    "example": "A class assigns self.count=0 in __init__.",
+    "repair": "Instance state belongs to instances unless deliberately shared through class attributes.",
+    "questions": [
+      {
+        "prompt": "If two instances each initialize count, changing one count changes what?",
+        "choices": [
+          "Only that instance's attribute",
+          "Every instance automatically",
+          "The class definition necessarily"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does self usually refer to in an instance method?",
+        "choices": [
+          "The receiver instance",
+          "A required global singleton",
+          "The return value"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.inheritance.v1",
+    "domain": "Python",
+    "title": "Inheritance",
+    "principle": "Method lookup follows a class's method resolution order; overrides can specialize behavior.",
+    "example": "class Dog(Animal): def speak(self): return 'woof'",
+    "repair": "Method lookup follows a class's method resolution order; overrides can specialize behavior.",
+    "questions": [
+      {
+        "prompt": "What does Dog().speak() return if no later overrides?",
+        "choices": [
+          "woof",
+          "The base result always",
+          "The class object"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is super() commonly used for?",
+        "choices": [
+          "Delegate to the next implementation in the MRO",
+          "Create a separate unrelated object",
+          "Delete inherited methods"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.decorators.v1",
+    "domain": "Python",
+    "title": "Decorators",
+    "principle": "A decorator receives an object such as a function and returns the replacement binding.",
+    "example": "@log above def f is equivalent to f=log(f) after defining f.",
+    "repair": "A decorator receives an object such as a function and returns the replacement binding.",
+    "questions": [
+      {
+        "prompt": "When is log(f) normally applied?",
+        "choices": [
+          "At function definition execution",
+          "Only after every call finishes",
+          "Never until import math"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What must a wrapper do to preserve an ordinary call result?",
+        "choices": [
+          "Return the wrapped function's result",
+          "Always return None",
+          "Discard its arguments"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.context-managers.v1",
+    "domain": "Python",
+    "title": "Context managers",
+    "principle": "A with statement invokes entry and exit protocols to manage a resource.",
+    "example": "with open('x.txt') as f: data=f.read()",
+    "repair": "A with statement invokes entry and exit protocols to manage a resource.",
+    "questions": [
+      {
+        "prompt": "What ordinarily happens on leaving the block?",
+        "choices": [
+          "The file is closed",
+          "The file remains open forever",
+          "The filename is deleted"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which protocol method handles exit?",
+        "choices": [
+          "__exit__",
+          "__next__",
+          "__getitem__"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.files.v1",
+    "domain": "Python",
+    "title": "Files",
+    "principle": "Use explicit encodings and context managers for text files.",
+    "example": "with open('a.txt',encoding='utf-8') as f: ...",
+    "repair": "Use explicit encodings and context managers for text files.",
+    "questions": [
+      {
+        "prompt": "Which mode opens for reading by default?",
+        "choices": [
+          "r",
+          "w",
+          "a"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What can opening an existing file in w mode do?",
+        "choices": [
+          "Truncate it",
+          "Guarantee append-only behavior",
+          "Make it read-only"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.testing.v1",
+    "domain": "Python",
+    "title": "Testing",
+    "principle": "Tests assert behavior under normal, boundary and invalid cases.",
+    "example": "A function returns max of a nonempty integer list.",
+    "repair": "Tests assert behavior under normal, boundary and invalid cases.",
+    "questions": [
+      {
+        "prompt": "Which is useful to expose initialization to zero?",
+        "choices": [
+          "[-4,-2]",
+          "[1,2]",
+          "[0,5]"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "After a bug fix what should be added?",
+        "choices": [
+          "A regression test reproducing the bug",
+          "A test that ignores output",
+          "A random comment"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.python.typing.v1",
+    "domain": "Python",
+    "title": "Typing",
+    "principle": "Type hints support static analysis; Python does not enforce them automatically at runtime.",
+    "example": "def f(x: int)->int: return x",
+    "repair": "Type hints support static analysis; Python does not enforce them automatically at runtime.",
+    "questions": [
+      {
+        "prompt": "Does annotation alone reject f('a') at runtime?",
+        "choices": [
+          "No",
+          "Yes, always",
+          "Only if string length is one"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What tool can check many annotated mismatches before execution?",
+        "choices": [
+          "A static type checker",
+          "Only a network proxy",
+          "A database index"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.primitives.v1",
+    "domain": "Java",
+    "title": "Primitives",
+    "principle": "Primitive variables store primitive values; assignment copies the value.",
+    "example": "int a=3; int b=a; a=9;",
+    "repair": "Primitive variables store primitive values; assignment copies the value.",
+    "questions": [
+      {
+        "prompt": "What is b?",
+        "choices": [
+          "3",
+          "9",
+          "12"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which type represents true or false?",
+        "choices": [
+          "boolean",
+          "int in all Java conditions",
+          "String"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.control-flow.v1",
+    "domain": "Java",
+    "title": "Control flow",
+    "principle": "Conditions must be boolean; loops use explicit conditions and updates.",
+    "example": "for(int i=0;i<4;i++) visits i=0,1,2,3.",
+    "repair": "Conditions must be boolean; loops use explicit conditions and updates.",
+    "questions": [
+      {
+        "prompt": "How many iterations?",
+        "choices": [
+          "4",
+          "5",
+          "3"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which expression can directly control an if statement?",
+        "choices": [
+          "x>0",
+          "x as an int alone",
+          "A random object reference"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.methods.v1",
+    "domain": "Java",
+    "title": "Methods",
+    "principle": "A Java method has a parameter list and a return type; overloads differ by parameter types or arity.",
+    "example": "static int add(int a,int b){return a+b;}",
+    "repair": "A Java method has a parameter list and a return type; overloads differ by parameter types or arity.",
+    "questions": [
+      {
+        "prompt": "What is add(2,5)?",
+        "choices": [
+          "7",
+          "25",
+          "An object reference"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Can two methods overload solely by return type?",
+        "choices": [
+          "No",
+          "Yes",
+          "Only when static"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.classes.v1",
+    "domain": "Java",
+    "title": "Classes",
+    "principle": "Classes define members and behavior; new creates a new instance.",
+    "example": "Two Counter objects each have a nonstatic field n.",
+    "repair": "Classes define members and behavior; new creates a new instance.",
+    "questions": [
+      {
+        "prompt": "Changing the first n changes which field?",
+        "choices": [
+          "The first object's field",
+          "Both automatically",
+          "Only a global variable"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which keyword usually constructs an instance?",
+        "choices": [
+          "new",
+          "import",
+          "package"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.constructors.v1",
+    "domain": "Java",
+    "title": "Constructors",
+    "principle": "Constructors initialize new objects and have no return type.",
+    "example": "class Box { int n; Box(int x){n=x;} }",
+    "repair": "Constructors initialize new objects and have no return type.",
+    "questions": [
+      {
+        "prompt": "What is new Box(4).n?",
+        "choices": [
+          "4",
+          "0",
+          "Null"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What distinguishes a constructor declaration?",
+        "choices": [
+          "Class name and no return type",
+          "A void return type",
+          "A required static modifier"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.encapsulation.v1",
+    "domain": "Java",
+    "title": "Encapsulation",
+    "principle": "Encapsulation protects internal representation by exposing controlled operations.",
+    "example": "A BankAccount keeps balance private and validates withdrawals.",
+    "repair": "Encapsulation protects internal representation by exposing controlled operations.",
+    "questions": [
+      {
+        "prompt": "Which is a sensible API?",
+        "choices": [
+          "withdraw(amount) checks limits",
+          "Expose public balance for all mutations",
+          "Disable validation"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why can representation change without breaking callers?",
+        "choices": [
+          "Callers depend on the public contract",
+          "Fields are always global",
+          "All types are strings"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.inheritance.v1",
+    "domain": "Java",
+    "title": "Inheritance",
+    "principle": "A subclass extends one class and can implement multiple interfaces.",
+    "example": "class Dog extends Animal { ... }",
+    "repair": "A subclass extends one class and can implement multiple interfaces.",
+    "questions": [
+      {
+        "prompt": "What relation is declared?",
+        "choices": [
+          "Dog is an Animal subtype",
+          "Animal is a Dog subtype",
+          "Dog is a primitive"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Can a Java class directly extend two concrete classes?",
+        "choices": [
+          "No",
+          "Yes",
+          "Only if both are public"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.streams.v1",
+    "domain": "Java",
+    "title": "Streams",
+    "principle": "Streams express processing pipelines; many intermediate operations are lazy.",
+    "example": "List.of(1,2,3).stream().filter(x->x>1).count()",
+    "repair": "Streams express processing pipelines; many intermediate operations are lazy.",
+    "questions": [
+      {
+        "prompt": "What is returned?",
+        "choices": [
+          "2",
+          "3",
+          "1"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which is a terminal operation?",
+        "choices": [
+          "count()",
+          "filter()",
+          "map()"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.equality-hashcode.v1",
+    "domain": "Java",
+    "title": "Equality/hashCode",
+    "principle": "Equal objects according to equals must have equal hash codes.",
+    "example": "Two value objects representing the same ID compare equal.",
+    "repair": "Equal objects according to equals must have equal hash codes.",
+    "questions": [
+      {
+        "prompt": "What must their hashCode values satisfy?",
+        "choices": [
+          "They must match",
+          "They must differ",
+          "They must equal their memory addresses"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why avoid changing a hash key's equality fields while stored?",
+        "choices": [
+          "Lookup can fail because its hash or equality changed",
+          "It guarantees faster lookup",
+          "The key is always immutable by language rule"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.jvm.v1",
+    "domain": "Java",
+    "title": "JVM",
+    "principle": "Java bytecode runs on a JVM; implementation may interpret or JIT compile.",
+    "example": "javac produces class files.",
+    "repair": "Java bytecode runs on a JVM; implementation may interpret or JIT compile.",
+    "questions": [
+      {
+        "prompt": "What generally executes the bytecode?",
+        "choices": [
+          "JVM",
+          "SQL server",
+          "The text editor"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does garbage collection primarily reclaim?",
+        "choices": [
+          "Unreachable managed objects",
+          "Every open external resource deterministically",
+          "All live objects"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.concurrency.v1",
+    "domain": "Java",
+    "title": "Concurrency",
+    "principle": "Shared mutable state requires an appropriate synchronization strategy.",
+    "example": "Two threads independently read 0 and write 1 during counter increments.",
+    "repair": "Shared mutable state requires an appropriate synchronization strategy.",
+    "questions": [
+      {
+        "prompt": "Which failure is possible?",
+        "choices": [
+          "Lost update",
+          "Guaranteed final 2",
+          "Compile-time syntax error"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which can make a counter increment atomic?",
+        "choices": [
+          "AtomicInteger.incrementAndGet()",
+          "A plain int++ always",
+          "Renaming the variable"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.files.v1",
+    "domain": "Java",
+    "title": "Files",
+    "principle": "Use try-with-resources for AutoCloseable file handles and handle I/O failures.",
+    "example": "try (var r=Files.newBufferedReader(path)) { ... }",
+    "repair": "Use try-with-resources for AutoCloseable file handles and handle I/O failures.",
+    "questions": [
+      {
+        "prompt": "What happens when the block exits normally?",
+        "choices": [
+          "Reader is closed",
+          "The file is deleted",
+          "Reader is guaranteed to remain open"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should a caller handle when opening an unreadable file?",
+        "choices": [
+          "IOException or an appropriate error",
+          "Ignore all failures",
+          "Assume an empty successful file"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.java.testing.v1",
+    "domain": "Java",
+    "title": "Testing",
+    "principle": "A deterministic unit test checks an observable contract with isolated inputs.",
+    "example": "A parser must reject nonnumeric input.",
+    "repair": "A deterministic unit test checks an observable contract with isolated inputs.",
+    "questions": [
+      {
+        "prompt": "Which test checks the invalid case?",
+        "choices": [
+          "Assert an exception for 'abc'",
+          "Only parse '123'",
+          "Print input without assertion"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why keep test cases independent?",
+        "choices": [
+          "Avoid hidden ordering dependencies",
+          "Make every test use one shared mutable fixture",
+          "Eliminate expected results"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.arrays.v1",
+    "domain": "DSA",
+    "title": "Arrays",
+    "principle": "Arrays support indexed access; distinguish length from the final valid index.",
+    "example": "For a=[4,8,2], valid indices are 0,1,2.",
+    "repair": "Arrays support indexed access; distinguish length from the final valid index.",
+    "questions": [
+      {
+        "prompt": "What is a[1]?",
+        "choices": [
+          "8",
+          "4",
+          "2"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is the last valid index for length 6?",
+        "choices": [
+          "5",
+          "6",
+          "1"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.strings.v1",
+    "domain": "DSA",
+    "title": "Strings",
+    "principle": "String problems frequently use indexing, counting or matching with explicit character semantics.",
+    "example": "For ASCII s='abca', count occurrences of 'a'.",
+    "repair": "String problems frequently use indexing, counting or matching with explicit character semantics.",
+    "questions": [
+      {
+        "prompt": "How many?",
+        "choices": [
+          "2",
+          "1",
+          "4"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which structure quickly counts distinct ASCII characters in a scan?",
+        "choices": [
+          "A frequency array or map",
+          "A single last character",
+          "A sorted list required for every character"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.binary-search-on-answer.v1",
+    "domain": "DSA",
+    "title": "Binary search on answer",
+    "principle": "Binary search can find a threshold when a feasibility predicate is monotone.",
+    "example": "A machine capacity c is feasible exactly when c>=7.",
+    "repair": "Binary search can find a threshold when a feasibility predicate is monotone.",
+    "questions": [
+      {
+        "prompt": "Find the smallest feasible capacity in 1..10.",
+        "choices": [
+          "7",
+          "10",
+          "6"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What makes threshold search invalid?",
+        "choices": [
+          "Feasible and infeasible values alternate arbitrarily",
+          "The predicate is false then true",
+          "The search bounds are finite"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.monotonic-deque.v1",
+    "domain": "DSA",
+    "title": "Monotonic deque",
+    "principle": "A decreasing deque maintains candidate indices for sliding maximum and removes expired ones.",
+    "example": "Array [3,1,4], window size 2; maxima 3 then 4.",
+    "repair": "A decreasing deque maintains candidate indices for sliding maximum and removes expired ones.",
+    "questions": [
+      {
+        "prompt": "When 4 enters, why can earlier 1 be removed?",
+        "choices": [
+          "4 dominates it and expires later",
+          "1 is negative",
+          "All indices must remain"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If the oldest maximum leaves, what should be removed?",
+        "choices": [
+          "Its expired index",
+          "The newest index",
+          "All equal values regardless of index"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.trie.v1",
+    "domain": "DSA",
+    "title": "Trie",
+    "principle": "A trie stores characters along edges and marks complete words at nodes.",
+    "example": "Insert cat and car; both share ca.",
+    "repair": "A trie stores characters along edges and marks complete words at nodes.",
+    "questions": [
+      {
+        "prompt": "Does ca necessarily represent a stored word?",
+        "choices": [
+          "No, unless its node is marked terminal",
+          "Yes, every prefix is a word",
+          "Only if both words have length two"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which search follows at most one edge per character for a fixed alphabet?",
+        "choices": [
+          "Prefix search",
+          "Sorting the entire dictionary",
+          "Pairwise comparison of all stored words"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.permutations.v1",
+    "domain": "DSA",
+    "title": "Permutations",
+    "principle": "Backtracking permutations choose an unused element per position and undo the choice.",
+    "example": "For distinct [1,2,3], first position has 3 choices, then 2 then 1.",
+    "repair": "Backtracking permutations choose an unused element per position and undo the choice.",
+    "questions": [
+      {
+        "prompt": "How many permutations?",
+        "choices": [
+          "6",
+          "3",
+          "9"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "How many for four distinct elements?",
+        "choices": [
+          "24",
+          "16",
+          "4"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.mst.v1",
+    "domain": "DSA",
+    "title": "MST",
+    "principle": "A minimum spanning tree connects all vertices of a connected undirected weighted graph with minimum total edge weight.",
+    "example": "Triangle weights AB=1, BC=2, AC=5.",
+    "repair": "A minimum spanning tree connects all vertices of a connected undirected weighted graph with minimum total edge weight.",
+    "questions": [
+      {
+        "prompt": "What is minimum tree weight?",
+        "choices": [
+          "3",
+          "6",
+          "8"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What must Kruskal skip?",
+        "choices": [
+          "Edges whose endpoints already belong to the same component",
+          "Every smallest edge",
+          "Every edge incident to an existing vertex"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.lcs.v1",
+    "domain": "DSA",
+    "title": "LCS",
+    "principle": "Longest common subsequence preserves order without requiring contiguous positions.",
+    "example": "For ABC and AC, AC appears as a subsequence in both.",
+    "repair": "Longest common subsequence preserves order without requiring contiguous positions.",
+    "questions": [
+      {
+        "prompt": "LCS length?",
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For ABC and BAC, one longest common subsequence length?",
+        "choices": [
+          "2",
+          "3",
+          "0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.edit-distance.v1",
+    "domain": "DSA",
+    "title": "Edit distance",
+    "principle": "Unit-cost edit distance minimizes insertions, deletions and substitutions.",
+    "example": "cat -> cut changes one character.",
+    "repair": "Unit-cost edit distance minimizes insertions, deletions and substitutions.",
+    "questions": [
+      {
+        "prompt": "Minimum cost?",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For 'ab' -> 'abc', minimum cost?",
+        "choices": [
+          "1",
+          "2",
+          "0"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.modular-arithmetic.v1",
+    "domain": "DSA",
+    "title": "Modular arithmetic",
+    "principle": "Congruences preserve addition and multiplication modulo a positive integer.",
+    "example": "17 mod 5 = 2.",
+    "repair": "Congruences preserve addition and multiplication modulo a positive integer.",
+    "questions": [
+      {
+        "prompt": "What is (17+9) mod 5?",
+        "choices": [
+          "1",
+          "4",
+          "6"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is (8*7) mod 5?",
+        "choices": [
+          "1",
+          "3",
+          "6"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.dsa.range-queries.v1",
+    "domain": "DSA",
+    "title": "Range queries",
+    "principle": "Choose a structure based on update/query frequency and operation properties.",
+    "example": "A static array can answer range sums using prefix differences.",
+    "repair": "Choose a structure based on update/query frequency and operation properties.",
+    "questions": [
+      {
+        "prompt": "What helps for point updates and prefix sums in logarithmic time?",
+        "choices": [
+          "Fenwick tree",
+          "Rebuild every prefix on every query",
+          "A single scalar sum only"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What structure supports generic associative range aggregation and updates?",
+        "choices": [
+          "Segment tree",
+          "A FIFO queue alone",
+          "A stack alone"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.quantitative-aptitude.decimals.v1",
+    "domain": "Quantitative aptitude",
+    "title": "Decimals",
+    "principle": "Place value determines fractional digits; align decimal points in addition.",
+    "example": "0.4 + 0.35 = 0.75.",
+    "repair": "Place value determines fractional digits; align decimal points in addition.",
+    "questions": [
+      {
+        "prompt": "What is 1.2 + 0.08?",
+        "choices": [
+          "1.28",
+          "1.10",
+          "1.92"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is 0.6 * 0.2?",
+        "choices": [
+          "0.12",
+          "1.2",
+          "0.8"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.quantitative-aptitude.simplification.v1",
+    "domain": "Quantitative aptitude",
+    "title": "Simplification",
+    "principle": "Apply grouping then multiplication/division before addition/subtraction at standard precedence.",
+    "example": "18 / 3 + 2*4 = 14.",
+    "repair": "Apply grouping then multiplication/division before addition/subtraction at standard precedence.",
+    "questions": [
+      {
+        "prompt": "Evaluate 20-6/2.",
+        "choices": [
+          "17",
+          "7",
+          "10"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Evaluate (20-6)/2.",
+        "choices": [
+          "7",
+          "17",
+          "14"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.quantitative-aptitude.proportions.v1",
+    "domain": "Quantitative aptitude",
+    "title": "Proportions",
+    "principle": "A direct proportion keeps the ratio constant; inverse proportion keeps the product constant.",
+    "example": "3 identical books cost 90 rupees.",
+    "repair": "A direct proportion keeps the ratio constant; inverse proportion keeps the product constant.",
+    "questions": [
+      {
+        "prompt": "What do 5 cost at the same unit price?",
+        "choices": [
+          "150",
+          "54",
+          "120"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "4 workers finish in 6 days at equal constant rates; 8 workers take?",
+        "choices": [
+          "3 days",
+          "12 days",
+          "6 days"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.quantitative-aptitude.statistics.v1",
+    "domain": "Quantitative aptitude",
+    "title": "Statistics",
+    "principle": "Median is the middle ordered value or mean of two middle values; mean uses all values.",
+    "example": "Data 1,2,100 has mean 103/3 and median 2.",
+    "repair": "Median is the middle ordered value or mean of two middle values; mean uses all values.",
+    "questions": [
+      {
+        "prompt": "Which statistic is less affected by the outlier here?",
+        "choices": [
+          "Median",
+          "Mean",
+          "Sum"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Median of 2,4,8,10?",
+        "choices": [
+          "6",
+          "4",
+          "8"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.analogies.v1",
+    "domain": "Logical reasoning",
+    "title": "Analogies",
+    "principle": "Identify the relation between the first pair, then preserve its direction.",
+    "example": "Bird : nest expresses animal to typical dwelling.",
+    "repair": "Identify the relation between the first pair, then preserve its direction.",
+    "questions": [
+      {
+        "prompt": "Bee : ?",
+        "choices": [
+          "Hive",
+          "Honey",
+          "Wing"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Pen : write :: scissors : ?",
+        "choices": [
+          "Cut",
+          "Paper",
+          "Metal"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.classification.v1",
+    "domain": "Logical reasoning",
+    "title": "Classification",
+    "principle": "Choose the item that fails the same explicit property shared by the others.",
+    "example": "2,3,5,9: first three are prime.",
+    "repair": "Choose the item that fails the same explicit property shared by the others.",
+    "questions": [
+      {
+        "prompt": "Which is the odd one out by primality?",
+        "choices": [
+          "9",
+          "5",
+          "3"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which is not a perfect square among 4,9,16,18?",
+        "choices": [
+          "18",
+          "9",
+          "16"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.blood-relations.v1",
+    "domain": "Logical reasoning",
+    "title": "Blood relations",
+    "principle": "Build a family tree using only stated relationships; do not infer unstated gender.",
+    "example": "A is B's mother; B is C's father.",
+    "repair": "Build a family tree using only stated relationships; do not infer unstated gender.",
+    "questions": [
+      {
+        "prompt": "How is A related to C?",
+        "choices": [
+          "Paternal grandmother",
+          "Sister",
+          "Maternal aunt"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "P is Q's brother; Q is R's mother. P is R's?",
+        "choices": [
+          "Maternal uncle",
+          "Father",
+          "Paternal grandfather"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.circular-seating.v1",
+    "domain": "Logical reasoning",
+    "title": "Circular seating",
+    "principle": "Fix one seat to eliminate rotational duplicates, then reason around the circle.",
+    "example": "Four distinct people sit around a circular table; rotations count as the same, reflections differ.",
+    "repair": "Fix one seat to eliminate rotational duplicates, then reason around the circle.",
+    "questions": [
+      {
+        "prompt": "How many distinct arrangements?",
+        "choices": [
+          "6",
+          "24",
+          "4"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For five distinct people under the same convention?",
+        "choices": [
+          "24",
+          "120",
+          "5"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.statements-conclusions.v1",
+    "domain": "Logical reasoning",
+    "title": "Statements/conclusions",
+    "principle": "A valid conclusion must follow from the statements in every allowed model.",
+    "example": "All roses are plants. Some plants are red.",
+    "repair": "A valid conclusion must follow from the statements in every allowed model.",
+    "questions": [
+      {
+        "prompt": "Does some rose is red necessarily follow?",
+        "choices": [
+          "No",
+          "Yes",
+          "All roses must be red"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "All A are B; all B are C. What follows?",
+        "choices": [
+          "All A are C",
+          "All C are A",
+          "No A is C"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.assumptions.v1",
+    "domain": "Logical reasoning",
+    "title": "Assumptions",
+    "principle": "An assumption is an unstated condition necessary for the argument, not merely a possible fact.",
+    "example": "Plan: open the library at 7 so students can enter earlier than 8.",
+    "repair": "An assumption is an unstated condition necessary for the argument, not merely a possible fact.",
+    "questions": [
+      {
+        "prompt": "What assumption is required for this goal?",
+        "choices": [
+          "Students can access the building at 7",
+          "All students study mathematics",
+          "The library has blue walls"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Claim: email notices reach every registered student. Necessary assumption?",
+        "choices": [
+          "Every registered student has a reachable email address",
+          "All students own laptops",
+          "All notices are long"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.data-sufficiency.v1",
+    "domain": "Logical reasoning",
+    "title": "Data sufficiency",
+    "principle": "Decide whether statements determine a unique answer, not whether you can guess it.",
+    "example": "Question: find x. I: x+y=9. II: y=4.",
+    "repair": "Decide whether statements determine a unique answer, not whether you can guess it.",
+    "questions": [
+      {
+        "prompt": "Which is sufficient?",
+        "choices": [
+          "Both together",
+          "I alone",
+          "II alone"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Question: find x. I: x=3. II: x is positive. Which is sufficient?",
+        "choices": [
+          "I alone",
+          "II alone",
+          "Neither even together"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.input-output.v1",
+    "domain": "Logical reasoning",
+    "title": "Input/output",
+    "principle": "Infer a consistent transformation from worked input-output pairs; test it on a new case.",
+    "example": "Machine maps 2->5, 4->9, 6->13 using 2n+1.",
+    "repair": "Infer a consistent transformation from worked input-output pairs; test it on a new case.",
+    "questions": [
+      {
+        "prompt": "What is output for 8?",
+        "choices": [
+          "17",
+          "16",
+          "15"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If a machine maps n to n squared minus 1, what is output for 5?",
+        "choices": [
+          "24",
+          "26",
+          "10"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.visual-patterns.v1",
+    "domain": "Logical reasoning",
+    "title": "Visual patterns",
+    "principle": "Track changes in shape attributes separately, such as count, direction or fill.",
+    "example": "Arrow sequence up, right, down, left rotates 90 degrees clockwise.",
+    "repair": "Track changes in shape attributes separately, such as count, direction or fill.",
+    "questions": [
+      {
+        "prompt": "Next arrow?",
+        "choices": [
+          "Up",
+          "Down",
+          "Right"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A filled circle alternates with an outline circle; filled, outline, filled, next?",
+        "choices": [
+          "Outline",
+          "Filled",
+          "Triangle"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.logical-reasoning.decision-making.v1",
+    "domain": "Logical reasoning",
+    "title": "Decision making",
+    "principle": "Apply stated hard constraints before preferences.",
+    "example": "Choose a candidate with score >=70 and attendance >=80%; A=85,75%, B=74,90%.",
+    "repair": "Apply stated hard constraints before preferences.",
+    "questions": [
+      {
+        "prompt": "Who qualifies?",
+        "choices": [
+          "B only",
+          "A only",
+          "Both"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If C=70,80%, does C meet both inclusive thresholds?",
+        "choices": [
+          "Yes",
+          "No, score must exceed 70",
+          "No, attendance must exceed 80"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.tenses.v1",
+    "domain": "Verbal",
+    "title": "Tenses",
+    "principle": "Verb tense locates an event relative to time and context.",
+    "example": "Yesterday she completed the report.",
+    "repair": "Verb tense locates an event relative to time and context.",
+    "questions": [
+      {
+        "prompt": "Choose the best completion: Last night, he ___ the email.",
+        "choices": [
+          "sent",
+          "sends",
+          "will send"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Choose: By tomorrow, I ___ the task, assuming it will be finished by then.",
+        "choices": [
+          "will have completed",
+          "completed yesterday",
+          "complete yesterday"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.prepositions.v1",
+    "domain": "Verbal",
+    "title": "Prepositions",
+    "principle": "Choose the preposition matching the relationship and idiomatic usage.",
+    "example": "Interested in mathematics; responsible for a task.",
+    "repair": "Choose the preposition matching the relationship and idiomatic usage.",
+    "questions": [
+      {
+        "prompt": "She is responsible ___ scheduling.",
+        "choices": [
+          "for",
+          "in",
+          "at"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "He is interested ___ databases.",
+        "choices": [
+          "in",
+          "for",
+          "on"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.pronouns.v1",
+    "domain": "Verbal",
+    "title": "Pronouns",
+    "principle": "A pronoun should have a clear antecedent and appropriate case.",
+    "example": "Riya told Meera that Riya would lead avoids ambiguous she.",
+    "repair": "A pronoun should have a clear antecedent and appropriate case.",
+    "questions": [
+      {
+        "prompt": "Which revision removes ambiguity?",
+        "choices": [
+          "Riya said, “I will lead.”",
+          "She told her she would lead.",
+          "They told them."
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Choose the object pronoun: The manager thanked Ravi and ___.",
+        "choices": [
+          "me",
+          "I",
+          "my"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.modifiers.v1",
+    "domain": "Verbal",
+    "title": "Modifiers",
+    "principle": "Place a modifier close to what it describes; introductory phrases need a logical subject.",
+    "example": "Walking to class, Maya saw the bus.",
+    "repair": "Place a modifier close to what it describes; introductory phrases need a logical subject.",
+    "questions": [
+      {
+        "prompt": "Which sentence has a dangling modifier?",
+        "choices": [
+          "Walking to class, the bus arrived.",
+          "Walking to class, Maya saw a bus.",
+          "Maya walked to class."
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which fixes 'After reading the file, the errors were clear'?",
+        "choices": [
+          "After reading the file, I understood the errors.",
+          "After reading the file, the errors read themselves.",
+          "The file after errors was clear."
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.parallelism.v1",
+    "domain": "Verbal",
+    "title": "Parallelism",
+    "principle": "Use matching grammatical forms for coordinated items.",
+    "example": "She enjoys reading, writing and coding.",
+    "repair": "Use matching grammatical forms for coordinated items.",
+    "questions": [
+      {
+        "prompt": "Choose a parallel list.",
+        "choices": [
+          "Designing, testing and deploying",
+          "Designing, to test and deployment",
+          "Design, testing and to deploy"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Choose: He wants to learn, to practice and ___.",
+        "choices": [
+          "to improve",
+          "improving",
+          "improvement"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.sentence-correction.v1",
+    "domain": "Verbal",
+    "title": "Sentence correction",
+    "principle": "Check agreement, tense, modifiers and meaning without needless rewrites.",
+    "example": "Each of the students has a notebook.",
+    "repair": "Check agreement, tense, modifiers and meaning without needless rewrites.",
+    "questions": [
+      {
+        "prompt": "Which sentence is standard?",
+        "choices": [
+          "Each of the teams has a leader.",
+          "Each of the teams have a leader.",
+          "Each of the teams having a leader."
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Choose the correct sentence.",
+        "choices": [
+          "The results are consistent.",
+          "The results is consistent.",
+          "The results being consistent."
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.vocabulary-in-context.v1",
+    "domain": "Verbal",
+    "title": "Vocabulary in context",
+    "principle": "Infer meaning from surrounding clues rather than an isolated word.",
+    "example": "The fix was temporary; a permanent solution would follow.",
+    "repair": "Infer meaning from surrounding clues rather than an isolated word.",
+    "questions": [
+      {
+        "prompt": "Temporary most nearly means?",
+        "choices": [
+          "Short-lived",
+          "Permanent",
+          "Invisible"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "The concise report used only essential words. Concise means?",
+        "choices": [
+          "Brief and clear",
+          "Very expensive",
+          "Unrelated"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.synonyms.v1",
+    "domain": "Verbal",
+    "title": "Synonyms",
+    "principle": "Synonyms share a relevant meaning, but context matters.",
+    "example": "Rapid describes something happening quickly.",
+    "repair": "Synonyms share a relevant meaning, but context matters.",
+    "questions": [
+      {
+        "prompt": "Closest synonym for rapid in 'rapid growth'?",
+        "choices": [
+          "Fast",
+          "Slow",
+          "Rare"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Closest synonym for accurate in 'accurate result'?",
+        "choices": [
+          "Correct",
+          "Incorrect",
+          "Delayed"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.antonyms.v1",
+    "domain": "Verbal",
+    "title": "Antonyms",
+    "principle": "Antonyms contrast the relevant sense of a word.",
+    "example": "Scarce means in short supply.",
+    "repair": "Antonyms contrast the relevant sense of a word.",
+    "questions": [
+      {
+        "prompt": "Opposite of scarce?",
+        "choices": [
+          "Abundant",
+          "Rare",
+          "Limited"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Opposite of expand?",
+        "choices": [
+          "Contract",
+          "Increase",
+          "Extend"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.cloze.v1",
+    "domain": "Verbal",
+    "title": "Cloze",
+    "principle": "Fill a gap using both grammar and sentence meaning.",
+    "example": "Although it rained, the team continued playing.",
+    "repair": "Fill a gap using both grammar and sentence meaning.",
+    "questions": [
+      {
+        "prompt": "Choose: The test failed; ___, we investigated the logs.",
+        "choices": [
+          "therefore",
+          "although",
+          "unless"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Choose: ___ she was tired, she finished the report.",
+        "choices": [
+          "Although",
+          "Therefore",
+          "Because of"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.paragraph-ordering.v1",
+    "domain": "Verbal",
+    "title": "Paragraph ordering",
+    "principle": "Order sentences by antecedents, chronology and logical development.",
+    "example": "A introduces a bug; B explains investigation; C reports the fix.",
+    "repair": "Order sentences by antecedents, chronology and logical development.",
+    "questions": [
+      {
+        "prompt": "Best order?",
+        "choices": [
+          "A,B,C",
+          "C,A,B",
+          "B,C,A"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which usually comes first: a pronoun referring to a new topic or the introduction of that topic?",
+        "choices": [
+          "Introduction",
+          "Pronoun without context",
+          "Conclusion necessarily"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.reading-comprehension.v1",
+    "domain": "Verbal",
+    "title": "Reading comprehension",
+    "principle": "Base answers on the passage, separating stated facts from assumptions.",
+    "example": "Passage: The library opens at 8 on weekdays and 10 on Sundays.",
+    "repair": "Base answers on the passage, separating stated facts from assumptions.",
+    "questions": [
+      {
+        "prompt": "When does it open on Sunday?",
+        "choices": [
+          "10",
+          "8",
+          "9"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Does the passage establish Saturday hours?",
+        "choices": [
+          "No",
+          "Yes, 8",
+          "Yes, 10"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.business-email.v1",
+    "domain": "Verbal",
+    "title": "Business email",
+    "principle": "State purpose, relevant context and requested action concisely with professional tone.",
+    "example": "A candidate needs to reschedule an interview.",
+    "repair": "State purpose, relevant context and requested action concisely with professional tone.",
+    "questions": [
+      {
+        "prompt": "Best opening?",
+        "choices": [
+          "Could we reschedule my interview due to a timetable conflict?",
+          "Hey change it now.",
+          "Why are you bothering me?"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should a rescheduling request include?",
+        "choices": [
+          "Alternative availability",
+          "Unrelated personal information",
+          "No proposed action"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.verbal.spoken-explanation.v1",
+    "domain": "Verbal",
+    "title": "Spoken explanation",
+    "principle": "Explain a solution in a sequence: goal, approach, reason, limitations.",
+    "example": "An interviewer asks why a hash map helps pair-sum lookup.",
+    "repair": "Explain a solution in a sequence: goal, approach, reason, limitations.",
+    "questions": [
+      {
+        "prompt": "Which answer explains the reason?",
+        "choices": [
+          "It stores complements so each lookup can avoid rescanning all prior items.",
+          "Because hashing is good.",
+          "I memorized it."
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What belongs after describing an algorithm?",
+        "choices": [
+          "Its correctness idea and complexity",
+          "An unrelated story",
+          "Only the programming language name"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.expressions.v1",
+    "domain": "Pseudocode",
+    "title": "Expressions",
+    "principle": "Evaluate operands and operators according to defined semantics.",
+    "example": "a=4; b=3; c=a*b+a.",
+    "repair": "Evaluate operands and operators according to defined semantics.",
+    "questions": [
+      {
+        "prompt": "What is c?",
+        "choices": [
+          "16",
+          "28",
+          "7"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If c=a*(b+a), what is c?",
+        "choices": [
+          "28",
+          "16",
+          "12"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.precedence.v1",
+    "domain": "Pseudocode",
+    "title": "Precedence",
+    "principle": "Use parentheses to disambiguate expression evaluation.",
+    "example": "2+5*3 is 17 under normal arithmetic precedence.",
+    "repair": "Use parentheses to disambiguate expression evaluation.",
+    "questions": [
+      {
+        "prompt": "What is (2+5)*3?",
+        "choices": [
+          "21",
+          "17",
+          "13"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is 2+5*3?",
+        "choices": [
+          "17",
+          "21",
+          "13"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.arrays.v1",
+    "domain": "Pseudocode",
+    "title": "Arrays",
+    "principle": "Assume zero-based indexing when explicitly stated; length is not a valid index.",
+    "example": "A=[7,2,9]; A[0]=5.",
+    "repair": "Assume zero-based indexing when explicitly stated; length is not a valid index.",
+    "questions": [
+      {
+        "prompt": "What is A afterward?",
+        "choices": [
+          "[5,2,9]",
+          "[7,5,9]",
+          "[5,7,2,9]"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is A[2]?",
+        "choices": [
+          "9",
+          "2",
+          "5"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.strings.v1",
+    "domain": "Pseudocode",
+    "title": "Strings",
+    "principle": "Trace character positions and concatenation with explicit bounds.",
+    "example": "s='abcd'; take indices 1 through 2 inclusive.",
+    "repair": "Trace character positions and concatenation with explicit bounds.",
+    "questions": [
+      {
+        "prompt": "What is returned?",
+        "choices": [
+          "bc",
+          "ab",
+          "bcd"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Concatenate 'ab' and 'cd'.",
+        "choices": [
+          "abcd",
+          "ab cd necessarily",
+          "dcba"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.recursion.v1",
+    "domain": "Pseudocode",
+    "title": "Recursion",
+    "principle": "Every recursive call should approach a base case for the valid domain.",
+    "example": "F(0)=0; F(n)=n+F(n-1) for positive n.",
+    "repair": "Every recursive call should approach a base case for the valid domain.",
+    "questions": [
+      {
+        "prompt": "What is F(3)?",
+        "choices": [
+          "6",
+          "3",
+          "9"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which base case terminates F for nonnegative n?",
+        "choices": [
+          "n=0",
+          "n< -100 only",
+          "No base case"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.bitwise.v1",
+    "domain": "Pseudocode",
+    "title": "Bitwise",
+    "principle": "Bitwise operators act on individual bits rather than truth values.",
+    "example": "5=101, 3=011 in binary.",
+    "repair": "Bitwise operators act on individual bits rather than truth values.",
+    "questions": [
+      {
+        "prompt": "5 XOR 3?",
+        "choices": [
+          "6",
+          "7",
+          "1"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "5 AND 3?",
+        "choices": [
+          "1",
+          "6",
+          "7"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.bug-finding.v1",
+    "domain": "Pseudocode",
+    "title": "Bug finding",
+    "principle": "Find the first mismatch between the intended invariant and actual trace.",
+    "example": "sum=0; for each x, sum=x; intended total of values.",
+    "repair": "Find the first mismatch between the intended invariant and actual trace.",
+    "questions": [
+      {
+        "prompt": "Why does [2,5] return 5?",
+        "choices": [
+          "Assignment overwrites instead of accumulating",
+          "Loop skips all elements",
+          "Addition overflows necessarily"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What replacement fixes ordinary summation?",
+        "choices": [
+          "sum=sum+x",
+          "sum=x-x",
+          "sum=0 each iteration"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.algorithm-selection.v1",
+    "domain": "Pseudocode",
+    "title": "Algorithm selection",
+    "principle": "Choose an algorithm whose assumptions match the input and required result.",
+    "example": "Searching a sorted random-access array many times.",
+    "repair": "Choose an algorithm whose assumptions match the input and required result.",
+    "questions": [
+      {
+        "prompt": "Which algorithm fits single key lookup efficiently?",
+        "choices": [
+          "Binary search",
+          "Bubble sort per lookup",
+          "Full recursion over every permutation"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For an unweighted graph's shortest number of edges from one source?",
+        "choices": [
+          "BFS",
+          "DFS first found path always",
+          "Insertion sort"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.pseudocode.complexity.v1",
+    "domain": "Pseudocode",
+    "title": "Complexity",
+    "principle": "Count growth in basic operations as input size changes.",
+    "example": "For each of n items, scan all n items.",
+    "repair": "Count growth in basic operations as input size changes.",
+    "questions": [
+      {
+        "prompt": "Time complexity?",
+        "choices": [
+          "O(n²)",
+          "O(n)",
+          "O(log n)"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Two separate loops each scan n items. Combined complexity?",
+        "choices": [
+          "O(n)",
+          "O(n²)",
+          "O(1)"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.constraints.v1",
+    "domain": "SQL and DBMS",
+    "title": "Constraints",
+    "principle": "Constraints enforce integrity at the database boundary.",
+    "example": "An email column has UNIQUE and NOT NULL constraints.",
+    "repair": "Constraints enforce integrity at the database boundary.",
+    "questions": [
+      {
+        "prompt": "What should happen on inserting a duplicate nonnull email?",
+        "choices": [
+          "Reject the row",
+          "Silently allow every duplicate",
+          "Delete the original row necessarily"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does a foreign key enforce for a nonnull referencing value?",
+        "choices": [
+          "A matching referenced key",
+          "Automatic index ordering",
+          "A text format"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.order-by.v1",
+    "domain": "SQL and DBMS",
+    "title": "ORDER BY",
+    "principle": "SQL result order is not guaranteed without ORDER BY.",
+    "example": "SELECT name FROM staff ORDER BY salary DESC, name ASC.",
+    "repair": "SQL result order is not guaranteed without ORDER BY.",
+    "questions": [
+      {
+        "prompt": "What comes first?",
+        "choices": [
+          "Highest salary, ties by ascending name",
+          "Lowest salary",
+          "Insertion order"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What ensures deterministic ordering of equal scores when IDs are unique?",
+        "choices": [
+          "ORDER BY score DESC, id ASC",
+          "ORDER BY score alone",
+          "No ordering"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.subqueries.v1",
+    "domain": "SQL and DBMS",
+    "title": "Subqueries",
+    "principle": "A subquery can provide a scalar, a set or a correlated result depending on its context.",
+    "example": "WHERE salary > (SELECT AVG(salary) FROM staff).",
+    "repair": "A subquery can provide a scalar, a set or a correlated result depending on its context.",
+    "questions": [
+      {
+        "prompt": "What rows are selected?",
+        "choices": [
+          "Staff above the overall average",
+          "All staff",
+          "Only the row with lowest salary"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does IN (SELECT id FROM active) test for a nonnull id?",
+        "choices": [
+          "Membership in the returned set",
+          "Lexical sort order",
+          "Whether the subquery is textual"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.ctes.v1",
+    "domain": "SQL and DBMS",
+    "title": "CTEs",
+    "principle": "A common table expression names a query result within a statement.",
+    "example": "WITH totals AS (SELECT dept,COUNT(*) n FROM staff GROUP BY dept) SELECT * FROM totals.",
+    "repair": "A common table expression names a query result within a statement.",
+    "questions": [
+      {
+        "prompt": "What is totals here?",
+        "choices": [
+          "A named query expression",
+          "A guaranteed permanent physical table",
+          "An index"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is a recursive CTE commonly used for?",
+        "choices": [
+          "Traversing hierarchical data with a terminating condition",
+          "Replacing every constraint",
+          "Changing a column type automatically"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.ddl.v1",
+    "domain": "SQL and DBMS",
+    "title": "DDL",
+    "principle": "Data definition language changes schema objects.",
+    "example": "CREATE TABLE creates a relation definition.",
+    "repair": "Data definition language changes schema objects.",
+    "questions": [
+      {
+        "prompt": "Which is a schema operation?",
+        "choices": [
+          "ALTER TABLE",
+          "SELECT",
+          "UPDATE existing values"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which statement removes a table definition?",
+        "choices": [
+          "DROP TABLE",
+          "DELETE FROM only",
+          "SELECT DISTINCT"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.dml.v1",
+    "domain": "SQL and DBMS",
+    "title": "DML",
+    "principle": "Data manipulation statements change rows; transactions control commit and rollback.",
+    "example": "UPDATE accounts SET active=false WHERE id=7.",
+    "repair": "Data manipulation statements change rows; transactions control commit and rollback.",
+    "questions": [
+      {
+        "prompt": "Which rows should this change?",
+        "choices": [
+          "Rows whose id is 7",
+          "All rows necessarily",
+          "Only schema metadata"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is dangerous about DELETE without a WHERE clause?",
+        "choices": [
+          "It can remove all rows",
+          "It always removes just one",
+          "It creates a new table"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.isolation.v1",
+    "domain": "SQL and DBMS",
+    "title": "Isolation",
+    "principle": "Isolation controls interactions between concurrent transactions; guarantees vary by level and DBMS.",
+    "example": "A dirty read sees another transaction's uncommitted changes.",
+    "repair": "Isolation controls interactions between concurrent transactions; guarantees vary by level and DBMS.",
+    "questions": [
+      {
+        "prompt": "Which level is intended to prevent dirty reads in standard SQL?",
+        "choices": [
+          "READ COMMITTED or stronger",
+          "READ UNCOMMITTED only",
+          "No isolation can prevent them"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which anomaly involves a repeated row read yielding changed committed data?",
+        "choices": [
+          "Nonrepeatable read",
+          "A syntax error",
+          "A foreign-key definition"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.indexes.v1",
+    "domain": "SQL and DBMS",
+    "title": "Indexes",
+    "principle": "Indexes can speed selective lookup but add storage and write maintenance.",
+    "example": "A B-tree index on customer_id can help an equality filter.",
+    "repair": "Indexes can speed selective lookup but add storage and write maintenance.",
+    "questions": [
+      {
+        "prompt": "What is a cost of adding it?",
+        "choices": [
+          "More index maintenance on writes",
+          "Every write becomes free",
+          "It guarantees no locking"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which query can commonly benefit from an index on created_at?",
+        "choices": [
+          "A selective date range",
+          "An arbitrary unrelated expression always",
+          "All queries regardless of planner"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.query-plans.v1",
+    "domain": "SQL and DBMS",
+    "title": "Query plans",
+    "principle": "A query plan describes selected access paths, joins and estimated costs.",
+    "example": "EXPLAIN shows an index scan or sequential scan.",
+    "repair": "A query plan describes selected access paths, joins and estimated costs.",
+    "questions": [
+      {
+        "prompt": "Why might a sequential scan be chosen?",
+        "choices": [
+          "A large fraction of rows is needed",
+          "Indexes cannot exist",
+          "SQL always scans only one row"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which operation supplies actual run statistics in PostgreSQL and executes the query?",
+        "choices": [
+          "EXPLAIN ANALYZE",
+          "EXPLAIN alone always executes it",
+          "CREATE INDEX alone"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.concurrency.v1",
+    "domain": "SQL and DBMS",
+    "title": "Concurrency",
+    "principle": "Concurrent writes need constraints, transactions and appropriate locking or atomic operations.",
+    "example": "Two transactions read quantity 1 and each try to decrement it.",
+    "repair": "Concurrent writes need constraints, transactions and appropriate locking or atomic operations.",
+    "questions": [
+      {
+        "prompt": "What reduces overselling?",
+        "choices": [
+          "An atomic conditional update with quantity>0 and checked affected rows",
+          "Read then write without synchronization",
+          "Hide the quantity in the UI"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What must an application handle after a serialization failure?",
+        "choices": [
+          "Retry the whole transaction safely",
+          "Pretend it committed",
+          "Remove all constraints"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.sql-and-dbms.backups.v1",
+    "domain": "SQL and DBMS",
+    "title": "Backups",
+    "principle": "A backup is useful only if recovery is tested and recovery objectives are defined.",
+    "example": "Nightly backups can lose changes since the last backup without log recovery.",
+    "repair": "A backup is useful only if recovery is tested and recovery objectives are defined.",
+    "questions": [
+      {
+        "prompt": "Which exercise validates the backup?",
+        "choices": [
+          "Restore to an isolated environment and verify data",
+          "Check the filename only",
+          "Delete the live database"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does RPO describe?",
+        "choices": [
+          "Acceptable data loss measured in time",
+          "Maximum query result size",
+          "CPU temperature"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.os.processes.v1",
+    "domain": "OS",
+    "title": "Processes",
+    "principle": "A process is an executing program with resources and an address space.",
+    "example": "Two instances of an executable ordinarily have distinct process identities.",
+    "repair": "A process is an executing program with resources and an address space.",
+    "questions": [
+      {
+        "prompt": "What is a PID?",
+        "choices": [
+          "Process identifier",
+          "Program instruction delay",
+          "Permanent disk address"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What normally separates process memory?",
+        "choices": [
+          "Virtual address-space isolation",
+          "One shared global variable automatically",
+          "The file extension"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.os.threads.v1",
+    "domain": "OS",
+    "title": "Threads",
+    "principle": "Threads in a process share many resources but have separate execution contexts.",
+    "example": "Threads can share heap objects while each has its own stack.",
+    "repair": "Threads in a process share many resources but have separate execution contexts.",
+    "questions": [
+      {
+        "prompt": "What can cause a race?",
+        "choices": [
+          "Unsynchronized concurrent access to shared mutable data",
+          "Reading an immutable constant",
+          "Different process IDs alone"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What generally belongs to each thread?",
+        "choices": [
+          "Its own stack and register context",
+          "A separate copy of every heap object necessarily",
+          "A separate executable file"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.os.context-switching.v1",
+    "domain": "OS",
+    "title": "Context switching",
+    "principle": "The OS saves one execution context and restores another to switch execution.",
+    "example": "A timer interrupt may trigger scheduler selection.",
+    "repair": "The OS saves one execution context and restores another to switch execution.",
+    "questions": [
+      {
+        "prompt": "What must be preserved for a runnable task?",
+        "choices": [
+          "Registers and program counter as appropriate",
+          "Only its source filename",
+          "Only screen pixels"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why is switching not free?",
+        "choices": [
+          "Saving/restoring state and cache effects cost time",
+          "It deletes all processes",
+          "It requires full source recompilation"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.os.memory.v1",
+    "domain": "OS",
+    "title": "Memory",
+    "principle": "Memory allocation reserves addressable storage; valid lifetime and ownership matter.",
+    "example": "An allocated block is freed then accidentally accessed.",
+    "repair": "Memory allocation reserves addressable storage; valid lifetime and ownership matter.",
+    "questions": [
+      {
+        "prompt": "What is this error?",
+        "choices": [
+          "Use-after-free",
+          "Correct reuse guaranteed",
+          "Deadlock necessarily"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What prevents using stale storage?",
+        "choices": [
+          "Track lifetime and release ownership correctly",
+          "Keep every dangling pointer",
+          "Ignore allocation failure"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.os.virtual-memory.v1",
+    "domain": "OS",
+    "title": "Virtual memory",
+    "principle": "Virtual addresses map through translation structures to physical frames, with protection checks.",
+    "example": "A page fault can occur when a referenced virtual page is not resident.",
+    "repair": "Virtual addresses map through translation structures to physical frames, with protection checks.",
+    "questions": [
+      {
+        "prompt": "Does every page fault mean a program crash?",
+        "choices": [
+          "No, some faults are serviced normally",
+          "Yes",
+          "Only if RAM is large"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What limits a process accessing another's private pages?",
+        "choices": [
+          "Page mappings and permissions",
+          "File names",
+          "CPU clock speed alone"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.os.files.v1",
+    "domain": "OS",
+    "title": "Files",
+    "principle": "A file descriptor represents an open resource in many OS APIs.",
+    "example": "A process opens a file and receives a descriptor.",
+    "repair": "A file descriptor represents an open resource in many OS APIs.",
+    "questions": [
+      {
+        "prompt": "What should it do when finished?",
+        "choices": [
+          "Close the descriptor",
+          "Keep all descriptors forever",
+          "Delete the OS kernel"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What tracks the position for ordinary sequential file I/O?",
+        "choices": [
+          "An open file description's offset",
+          "The filename length",
+          "The network port"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.os.i-o.v1",
+    "domain": "OS",
+    "title": "I/O",
+    "principle": "I/O devices may be much slower than CPU operations; blocking waits and asynchronous completion differ.",
+    "example": "A blocking read waits when data is unavailable under normal blocking semantics.",
+    "repair": "I/O devices may be much slower than CPU operations; blocking waits and asynchronous completion differ.",
+    "questions": [
+      {
+        "prompt": "What can the scheduler do while the thread waits?",
+        "choices": [
+          "Run another runnable thread",
+          "Stop all CPUs necessarily",
+          "Delete the file"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is an advantage of buffered I/O?",
+        "choices": [
+          "Amortize costly transfers",
+          "Guarantee no failures",
+          "Make every byte immediately durable"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.os.protection.v1",
+    "domain": "OS",
+    "title": "Protection",
+    "principle": "Privilege and access controls restrict operations to authorized subjects.",
+    "example": "A normal user process cannot directly access arbitrary kernel memory.",
+    "repair": "Privilege and access controls restrict operations to authorized subjects.",
+    "questions": [
+      {
+        "prompt": "What enforces separation?",
+        "choices": [
+          "Hardware and OS privilege mechanisms",
+          "A UI color scheme",
+          "Variable naming"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why validate permissions on a system call?",
+        "choices": [
+          "The caller may not be authorized",
+          "All callers are kernel code",
+          "It changes CPU architecture"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.layers.v1",
+    "domain": "Networks",
+    "title": "Layers",
+    "principle": "Layers provide interfaces between application, transport, network and link responsibilities.",
+    "example": "HTTP uses a transport such as TCP in common versions.",
+    "repair": "Layers provide interfaces between application, transport, network and link responsibilities.",
+    "questions": [
+      {
+        "prompt": "Which layer handles IP routing?",
+        "choices": [
+          "Network layer",
+          "Application layer",
+          "Presentation of HTML"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which layer provides Ethernet frame delivery on a local link?",
+        "choices": [
+          "Link layer",
+          "Application layer",
+          "Transport layer alone"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.ethernet.v1",
+    "domain": "Networks",
+    "title": "Ethernet",
+    "principle": "Ethernet frames carry local-link addresses; switches learn source MAC addresses.",
+    "example": "A switch sees a frame from MAC A arriving on port 1.",
+    "repair": "Ethernet frames carry local-link addresses; switches learn source MAC addresses.",
+    "questions": [
+      {
+        "prompt": "What can it learn?",
+        "choices": [
+          "A is reachable via port 1",
+          "A's DNS password",
+          "A's remote public IP necessarily"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which address is central to ordinary Ethernet frame forwarding?",
+        "choices": [
+          "Destination MAC",
+          "HTTP URL",
+          "SQL primary key"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.ip.v1",
+    "domain": "Networks",
+    "title": "IP",
+    "principle": "IP addresses identify network interfaces for packet delivery; subnet prefixes define network membership.",
+    "example": "192.0.2.10/24 and 192.0.2.20/24 share their prefix.",
+    "repair": "IP addresses identify network interfaces for packet delivery; subnet prefixes define network membership.",
+    "questions": [
+      {
+        "prompt": "Are they in the same IPv4 /24 network?",
+        "choices": [
+          "Yes",
+          "No",
+          "Only if DNS names match"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does a router use to forward ordinary IP packets?",
+        "choices": [
+          "Destination IP and routing table",
+          "Email subject",
+          "HTML title"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.routing.v1",
+    "domain": "Networks",
+    "title": "Routing",
+    "principle": "Routers select routes by matching destination prefixes, commonly longest-prefix match.",
+    "example": "Routes 10.0.0.0/8 and 10.1.0.0/16 match 10.1.2.3.",
+    "repair": "Routers select routes by matching destination prefixes, commonly longest-prefix match.",
+    "questions": [
+      {
+        "prompt": "Which is more specific?",
+        "choices": [
+          "/16",
+          "/8",
+          "Both equally specific"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does a default route match when no more specific route applies?",
+        "choices": [
+          "Otherwise unmatched destinations",
+          "Only localhost",
+          "Only broadcast MAC"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.arp.v1",
+    "domain": "Networks",
+    "title": "ARP",
+    "principle": "ARP resolves an IPv4 address to a link-layer address on a local network.",
+    "example": "A host needs to send IPv4 traffic to a local next hop.",
+    "repair": "ARP resolves an IPv4 address to a link-layer address on a local network.",
+    "questions": [
+      {
+        "prompt": "What does ARP request?",
+        "choices": [
+          "MAC address associated with the next-hop IPv4 address",
+          "The website's TLS certificate",
+          "The application's source code"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "For a remote network, whose MAC is ordinarily needed on the local link?",
+        "choices": [
+          "The local gateway's MAC",
+          "The remote server's MAC directly",
+          "Every Internet router's MAC"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.udp.v1",
+    "domain": "Networks",
+    "title": "UDP",
+    "principle": "UDP offers datagrams without TCP's built-in reliable ordered byte stream.",
+    "example": "A real-time app chooses UDP and handles missing messages itself.",
+    "repair": "UDP offers datagrams without TCP's built-in reliable ordered byte stream.",
+    "questions": [
+      {
+        "prompt": "What is not guaranteed by UDP?",
+        "choices": [
+          "Delivery and ordering",
+          "Datagram boundaries at socket receive semantics",
+          "A destination port field"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which protocol offers built-in reliable ordered stream delivery?",
+        "choices": [
+          "TCP",
+          "UDP alone",
+          "ARP"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.tls.v1",
+    "domain": "Networks",
+    "title": "TLS",
+    "principle": "TLS protects transport confidentiality and integrity and supports peer authentication when configured properly.",
+    "example": "HTTPS validates a server certificate for the requested hostname.",
+    "repair": "TLS protects transport confidentiality and integrity and supports peer authentication when configured properly.",
+    "questions": [
+      {
+        "prompt": "What should a client do with an unexpected invalid certificate?",
+        "choices": [
+          "Fail verification rather than silently trust it",
+          "Disable validation permanently",
+          "Send secrets first"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Does TLS alone authorize an authenticated user to read every application record?",
+        "choices": [
+          "No",
+          "Yes",
+          "Only with a long key"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.sockets.v1",
+    "domain": "Networks",
+    "title": "Sockets",
+    "principle": "A socket is an endpoint for communication with protocol and address information.",
+    "example": "A TCP server binds and listens on a local port, then accepts connections.",
+    "repair": "A socket is an endpoint for communication with protocol and address information.",
+    "questions": [
+      {
+        "prompt": "Which operation yields an accepted connected socket?",
+        "choices": [
+          "accept",
+          "sort",
+          "free"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What does connect initiate for an ordinary TCP client?",
+        "choices": [
+          "Connection establishment",
+          "File deletion",
+          "DNS server installation"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.networks.network-troubleshooting.v1",
+    "domain": "Networks",
+    "title": "Network troubleshooting",
+    "principle": "Separate name resolution, routing, transport, TLS and application failures.",
+    "example": "DNS resolves a hostname but the TCP connection times out.",
+    "repair": "Separate name resolution, routing, transport, TLS and application failures.",
+    "questions": [
+      {
+        "prompt": "What should be investigated next?",
+        "choices": [
+          "Connectivity, routing, firewall or listening port",
+          "Only HTML styling",
+          "Only spelling of DNS records"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If TCP and TLS succeed but server returns 403, which layer likely needs attention?",
+        "choices": [
+          "Application authorization",
+          "Ethernet cable exclusively",
+          "CPU scheduling exclusively"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.requirements.v1",
+    "domain": "Software engineering",
+    "title": "Requirements",
+    "principle": "Write observable acceptance criteria before implementation.",
+    "example": "Requirement: only the owner may edit their task.",
+    "repair": "Write observable acceptance criteria before implementation.",
+    "questions": [
+      {
+        "prompt": "Which is a testable criterion?",
+        "choices": [
+          "A nonowner edit is rejected and data unchanged",
+          "The app feels perfect",
+          "Use a trendy framework"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should happen when a requirement is ambiguous?",
+        "choices": [
+          "Clarify the expected behavior and edge cases",
+          "Guess silently",
+          "Delete all tests"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.design.v1",
+    "domain": "Software engineering",
+    "title": "Design",
+    "principle": "Separate responsibilities with explicit contracts and dependencies.",
+    "example": "A payment handler calls a service that verifies and records an event.",
+    "repair": "Separate responsibilities with explicit contracts and dependencies.",
+    "questions": [
+      {
+        "prompt": "Which separation helps?",
+        "choices": [
+          "Keep UI, domain logic and persistence distinct",
+          "Put all logic in button labels",
+          "Duplicate every rule in every page"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why document an interface?",
+        "choices": [
+          "Callers and implementations can agree on behavior",
+          "It guarantees no defects",
+          "It removes runtime validation"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.oop.v1",
+    "domain": "Software engineering",
+    "title": "OOP",
+    "principle": "Objects combine state with behavior; composition can model collaboration without inheritance.",
+    "example": "An Order uses a PaymentProcessor dependency.",
+    "repair": "Objects combine state with behavior; composition can model collaboration without inheritance.",
+    "questions": [
+      {
+        "prompt": "Which relationship fits?",
+        "choices": [
+          "Composition or dependency",
+          "Order must extend PaymentProcessor",
+          "PaymentProcessor must be a primitive"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why encapsulate order state transitions?",
+        "choices": [
+          "Prevent invalid transitions through public operations",
+          "Allow arbitrary mutations",
+          "Remove all interfaces"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.solid.v1",
+    "domain": "Software engineering",
+    "title": "SOLID",
+    "principle": "Design for cohesive responsibilities and substitutable contracts rather than rigid patterns.",
+    "example": "A report generator delegates formatting to a formatter interface.",
+    "repair": "Design for cohesive responsibilities and substitutable contracts rather than rigid patterns.",
+    "questions": [
+      {
+        "prompt": "Which change is easier?",
+        "choices": [
+          "Add a new formatter without modifying report logic",
+          "Require a rewrite of all callers",
+          "Remove every abstraction"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What violates substitutability?",
+        "choices": [
+          "A subtype rejects inputs allowed by its base contract without justification",
+          "A subtype preserves the base contract",
+          "An implementation uses different internal storage"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.debugging.v1",
+    "domain": "Software engineering",
+    "title": "Debugging",
+    "principle": "Collect evidence before changing code; isolate a reproducible failure.",
+    "example": "A request fails only for missing optional fields.",
+    "repair": "Collect evidence before changing code; isolate a reproducible failure.",
+    "questions": [
+      {
+        "prompt": "What is the best first step?",
+        "choices": [
+          "Reproduce with a minimal request and inspect the error",
+          "Rewrite the whole backend",
+          "Ignore the failure"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "After a fix, what verifies it?",
+        "choices": [
+          "The failing case passes and relevant regression tests pass",
+          "The commit message says fixed",
+          "A screenshot of an unrelated page"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.version-control.v1",
+    "domain": "Software engineering",
+    "title": "Version control",
+    "principle": "Version control records snapshots and their history.",
+    "example": "A change introduces a bug after a known good commit.",
+    "repair": "Version control records snapshots and their history.",
+    "questions": [
+      {
+        "prompt": "Which tool capability helps locate the first bad commit?",
+        "choices": [
+          "git bisect with a reliable test",
+          "Delete history",
+          "Rename the repository"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Why commit cohesive changes?",
+        "choices": [
+          "Review and reversal are easier",
+          "Commits guarantee correctness",
+          "Every commit must contain all project files"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.merges.v1",
+    "domain": "Software engineering",
+    "title": "Merges",
+    "principle": "A merge combines histories and may require conflict resolution.",
+    "example": "Two branches edit the same line differently.",
+    "repair": "A merge combines histories and may require conflict resolution.",
+    "questions": [
+      {
+        "prompt": "What should a developer do?",
+        "choices": [
+          "Resolve based on intended behavior and test the result",
+          "Always choose one side without inspection",
+          "Ignore conflict markers"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What is a fast-forward merge?",
+        "choices": [
+          "Moving a branch pointer to a descendant",
+          "Deleting both histories",
+          "Creating a conflict necessarily"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.ci.v1",
+    "domain": "Software engineering",
+    "title": "CI",
+    "principle": "Continuous integration runs repeatable checks on proposed changes.",
+    "example": "A PR triggers unit tests, build and lint.",
+    "repair": "Continuous integration runs repeatable checks on proposed changes.",
+    "questions": [
+      {
+        "prompt": "Should a failing required check be ignored for release?",
+        "choices": [
+          "No; resolve or explicitly assess a documented exception",
+          "Yes always",
+          "Only if the screenshot looks good"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What helps reproduce CI locally?",
+        "choices": [
+          "Pinned dependencies and documented commands",
+          "Random versions each run",
+          "Secret credentials in source"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.authentication.v1",
+    "domain": "Software engineering",
+    "title": "Authentication",
+    "principle": "Authentication establishes who a caller is; authorization establishes what they may do.",
+    "example": "A signed session identifies an authenticated user.",
+    "repair": "Authentication establishes who a caller is; authorization establishes what they may do.",
+    "questions": [
+      {
+        "prompt": "Does login grant every administrative permission?",
+        "choices": [
+          "No",
+          "Yes",
+          "Only if username is short"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Where must identity be validated for protected API calls?",
+        "choices": [
+          "Server-side trusted session or token validation",
+          "Only a browser label",
+          "A client-submitted user ID alone"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.logging.v1",
+    "domain": "Software engineering",
+    "title": "Logging",
+    "principle": "Structured logs record useful operational events without leaking sensitive data.",
+    "example": "A payment event fails verification.",
+    "repair": "Structured logs record useful operational events without leaking sensitive data.",
+    "questions": [
+      {
+        "prompt": "What is reasonable to log?",
+        "choices": [
+          "Request ID and failure category",
+          "Full secret signing key",
+          "All card details"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What helps correlate requests across services?",
+        "choices": [
+          "A correlation or trace identifier",
+          "A user's password",
+          "Random colors"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.observability.v1",
+    "domain": "Software engineering",
+    "title": "Observability",
+    "principle": "Metrics, logs and traces help investigate system behavior.",
+    "example": "Latency rises while request count stays stable.",
+    "repair": "Metrics, logs and traces help investigate system behavior.",
+    "questions": [
+      {
+        "prompt": "Which metric helps assess tail latency?",
+        "choices": [
+          "p95 or p99 latency",
+          "Source line count",
+          "Number of fonts"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should an alert have?",
+        "choices": [
+          "Actionable threshold and response context",
+          "Only a decorative notification",
+          "A guarantee it never fires"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.deployment.v1",
+    "domain": "Software engineering",
+    "title": "Deployment",
+    "principle": "A release should be reproducible, configurable, monitored and reversible.",
+    "example": "A new version migrates a schema used by old workers.",
+    "repair": "A release should be reproducible, configurable, monitored and reversible.",
+    "questions": [
+      {
+        "prompt": "What reduces rollout risk?",
+        "choices": [
+          "Backward-compatible migration and staged release",
+          "Drop old columns first without testing",
+          "Deploy secrets in public JavaScript"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What confirms recovery after rollout trouble?",
+        "choices": [
+          "Health checks and relevant end-to-end behavior",
+          "Only a new version number",
+          "Deleting logs"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.accessibility.v1",
+    "domain": "Software engineering",
+    "title": "Accessibility",
+    "principle": "Usable interfaces support keyboard interaction, semantics and readable presentation.",
+    "example": "A custom icon button has no accessible name.",
+    "repair": "Usable interfaces support keyboard interaction, semantics and readable presentation.",
+    "questions": [
+      {
+        "prompt": "What should be added?",
+        "choices": [
+          "A descriptive accessible label",
+          "Only a hover color",
+          "A larger image without semantics"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What helps users sensitive to motion?",
+        "choices": [
+          "Respect reduced-motion preferences",
+          "Force animation always",
+          "Disable keyboard controls"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.secure-coding.v1",
+    "domain": "Software engineering",
+    "title": "Secure coding",
+    "principle": "Validate untrusted input, enforce authorization and use parameterized data access.",
+    "example": "A search API receives user text for a SQL query.",
+    "repair": "Validate untrusted input, enforce authorization and use parameterized data access.",
+    "questions": [
+      {
+        "prompt": "What mitigates SQL injection?",
+        "choices": [
+          "Parameterized queries",
+          "String concatenation with raw input",
+          "Trust the browser"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What protects secret API keys?",
+        "choices": [
+          "Keep them server-side with limited permissions",
+          "Embed them in public frontend bundles",
+          "Print them in logs"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.software-engineering.privacy.v1",
+    "domain": "Software engineering",
+    "title": "Privacy",
+    "principle": "Collect only needed data, limit retention and restrict access.",
+    "example": "A placement site asks for a study language and goals.",
+    "repair": "Collect only needed data, limit retention and restrict access.",
+    "questions": [
+      {
+        "prompt": "Which is a good default?",
+        "choices": [
+          "Do not request unrelated sensitive identifiers",
+          "Collect every available identifier",
+          "Make private study history public"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What helps users understand data handling?",
+        "choices": [
+          "Clear purpose, retention and access explanation",
+          "Hidden policies",
+          "Indefinite collection by default"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.practical-projects.cli-expense-tracker.v1",
+    "domain": "Practical projects",
+    "title": "CLI expense tracker",
+    "principle": "Build an input parser, persistent transaction model, category totals and tests for invalid amounts.",
+    "example": "Acceptance example: add food 100 and travel 50, list total 150. Store money in integer minor units.",
+    "repair": "Build an input parser, persistent transaction model, category totals and tests for invalid amounts.",
+    "questions": [
+      {
+        "prompt": "Which design avoids floating-point money rounding?",
+        "choices": [
+          "Integer paise or exact decimals",
+          "Binary float for all amounts without care",
+          "Store rounded display text only"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which end-to-end case validates persistence?",
+        "choices": [
+          "Add a record, restart, then list it",
+          "Only print a welcome message",
+          "Test only an empty screen"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.practical-projects.tested-data-processor.v1",
+    "domain": "Practical projects",
+    "title": "Tested data processor",
+    "principle": "Define input schema, parse valid rows, reject malformed rows, and produce a repeatable report.",
+    "example": "Input rows: item,quantity,price; output totals and rejected line numbers.",
+    "repair": "Define input schema, parse valid rows, reject malformed rows, and produce a repeatable report.",
+    "questions": [
+      {
+        "prompt": "What should malformed input do?",
+        "choices": [
+          "Produce an explicit validation result",
+          "Silently invent a quantity",
+          "Always crash without context"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What test distinguishes missing quantity from zero?",
+        "choices": [
+          "Two separate fixtures and expected behavior",
+          "One arbitrary happy-path row",
+          "No assertions"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.practical-projects.sql-reporting-system.v1",
+    "domain": "Practical projects",
+    "title": "SQL reporting system",
+    "principle": "Design a schema with constraints and a query suite that checks join multiplicity and aggregation.",
+    "example": "Build customers/orders and report total spend, including customers with no orders.",
+    "repair": "Design a schema with constraints and a query suite that checks join multiplicity and aggregation.",
+    "questions": [
+      {
+        "prompt": "Which join helps preserve all customers?",
+        "choices": [
+          "LEFT JOIN from customers",
+          "INNER JOIN only",
+          "CROSS JOIN without predicate"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "How do you test accidental double counting?",
+        "choices": [
+          "Use a fixture with multiple related rows and known expected totals",
+          "Only test one customer with one order",
+          "Ignore row counts"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.practical-projects.rest-task-api.v1",
+    "domain": "Practical projects",
+    "title": "REST task API",
+    "principle": "Define validated requests, authorization, status codes, persistence and tests.",
+    "example": "Build create/list/update task endpoints with owner-scoped records.",
+    "repair": "Define validated requests, authorization, status codes, persistence and tests.",
+    "questions": [
+      {
+        "prompt": "What should a nonowner update do?",
+        "choices": [
+          "Reject without modifying the task",
+          "Update the task",
+          "Create a duplicate silently"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What test proves restart persistence?",
+        "choices": [
+          "Create, restart service, then retrieve",
+          "Check a mock list without persistence",
+          "Only inspect a route name"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.practical-projects.authenticated-crud-application.v1",
+    "domain": "Practical projects",
+    "title": "Authenticated CRUD application",
+    "principle": "Build UI, API and database together, then verify owner-scoped behavior and error states.",
+    "example": "Two accounts each create a note; each may only edit its own notes.",
+    "repair": "Build UI, API and database together, then verify owner-scoped behavior and error states.",
+    "questions": [
+      {
+        "prompt": "Where must access control be enforced?",
+        "choices": [
+          "Backend and database policy as applicable",
+          "Only hide edit buttons",
+          "Only add a tooltip"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which acceptance test is essential?",
+        "choices": [
+          "Account B cannot edit account A's note by direct request",
+          "Both accounts see the welcome page",
+          "The CSS compiles alone"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.practical-projects.deployment-and-incident-repair.v1",
+    "domain": "Practical projects",
+    "title": "Deployment and incident repair",
+    "principle": "Deploy a tested service with health checks, monitor behavior and practice a rollback in a nonproduction environment.",
+    "example": "A staging release raises HTTP 500 rate after a config change.",
+    "repair": "Deploy a tested service with health checks, monitor behavior and practice a rollback in a nonproduction environment.",
+    "questions": [
+      {
+        "prompt": "What should be checked first?",
+        "choices": [
+          "Logs and metrics correlated with the release, then mitigation",
+          "Change unrelated CSS",
+          "Delete the database immediately"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What validates rollback?",
+        "choices": [
+          "Health and core user flows recover",
+          "Only the version label changes",
+          "The build directory disappears"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.practical-projects.portfolio-capstone.v1",
+    "domain": "Practical projects",
+    "title": "Portfolio capstone",
+    "principle": "Build a complete project solving a real problem; demonstrate architecture, tests, deployment and tradeoffs.",
+    "example": "Select a task manager, expense report or small learning tool with measurable acceptance criteria.",
+    "repair": "Build a complete project solving a real problem; demonstrate architecture, tests, deployment and tradeoffs.",
+    "questions": [
+      {
+        "prompt": "What makes the portfolio stronger?",
+        "choices": [
+          "Working demo, reproducible setup and concrete test evidence",
+          "A list of technologies without a working feature",
+          "Copied screenshots only"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should the project README explain?",
+        "choices": [
+          "Problem, setup, architecture, tests and limitations",
+          "Only a logo",
+          "Secret credentials"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.company-eligibility.v1",
+    "domain": "Placement",
+    "title": "Company eligibility",
+    "principle": "Check the current official hiring notice; requirements vary by role, campus and batch.",
+    "example": "A posting requires degree completion in a stated year and a minimum aggregate.",
+    "repair": "Check the current official hiring notice; requirements vary by role, campus and batch.",
+    "questions": [
+      {
+        "prompt": "What should you compare?",
+        "choices": [
+          "Your documented qualifications with that posting",
+          "A friend's old cutoff only",
+          "A company's unrelated job listing"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What if a criterion is unclear?",
+        "choices": [
+          "Ask the official recruiter or placement cell",
+          "Invent an eligibility rule",
+          "Assume every role uses one pattern"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.assessment-blueprint.v1",
+    "domain": "Placement",
+    "title": "Assessment blueprint",
+    "principle": "Use verified role-specific instructions to plan sections, timing and scoring.",
+    "example": "A practice blueprint contains numeric, reasoning and coding sections.",
+    "repair": "Use verified role-specific instructions to plan sections, timing and scoring.",
+    "questions": [
+      {
+        "prompt": "How should you treat an unverified third-party timing claim?",
+        "choices": [
+          "Label it unverified and check the official notice",
+          "Claim it is guaranteed",
+          "Apply it to every employer"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should a mock reproduce when verified?",
+        "choices": [
+          "Section mix, time constraints and scoring rules",
+          "Only company logo",
+          "A random collection of questions"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.timed-numerical.v1",
+    "domain": "Placement",
+    "title": "Timed numerical",
+    "principle": "Choose an efficient valid method under time pressure and track units.",
+    "example": "A 240 rupee item receives a 25% discount.",
+    "repair": "Choose an efficient valid method under time pressure and track units.",
+    "questions": [
+      {
+        "prompt": "Final price?",
+        "choices": [
+          "180",
+          "60",
+          "215"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "A 20% increase on 150 yields?",
+        "choices": [
+          "180",
+          "170",
+          "120"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.timed-reasoning.v1",
+    "domain": "Placement",
+    "title": "Timed reasoning",
+    "principle": "Read constraints exactly and eliminate impossible options before guessing.",
+    "example": "A is taller than B; B is taller than C.",
+    "repair": "Read constraints exactly and eliminate impossible options before guessing.",
+    "questions": [
+      {
+        "prompt": "Who is shortest among the three?",
+        "choices": [
+          "C",
+          "B",
+          "A"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If X precedes Y and Y precedes Z, what follows?",
+        "choices": [
+          "X precedes Z",
+          "Z precedes X",
+          "X equals Y"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.timed-verbal.v1",
+    "domain": "Placement",
+    "title": "Timed verbal",
+    "principle": "Read the question goal before selecting a grammatically and semantically correct response.",
+    "example": "Choose the standard sentence quickly.",
+    "repair": "Read the question goal before selecting a grammatically and semantically correct response.",
+    "questions": [
+      {
+        "prompt": "Which sentence has correct subject–verb agreement?",
+        "choices": [
+          "The list of items is ready.",
+          "The list of items are ready.",
+          "The list of items be ready."
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which sentence uses the correct present perfect form?",
+        "choices": [
+          "She has completed the test.",
+          "She have completed the test.",
+          "She has complete the test."
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.timed-coding.v1",
+    "domain": "Placement",
+    "title": "Timed coding",
+    "principle": "Read constraints, derive an algorithm, test boundaries and budget implementation time.",
+    "example": "Find if any two distinct positions sum to a target in an unsorted array.",
+    "repair": "Read constraints, derive an algorithm, test boundaries and budget implementation time.",
+    "questions": [
+      {
+        "prompt": "Which approach gives expected linear time with a suitable hash table?",
+        "choices": [
+          "Scan while storing seen values",
+          "Enumerate every permutation",
+          "Sort on every element"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "Which test catches reuse of the same index?",
+        "choices": [
+          "One-element [5], target 10 must be false",
+          "[1,9], target 10 must be true",
+          "Only a random array"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.debugging-interview.v1",
+    "domain": "Placement",
+    "title": "Debugging interview",
+    "principle": "Explain evidence, hypotheses, minimal experiments and regression tests aloud.",
+    "example": "A search function fails only when the target is at the last index.",
+    "repair": "Explain evidence, hypotheses, minimal experiments and regression tests aloud.",
+    "questions": [
+      {
+        "prompt": "What should you inspect first?",
+        "choices": [
+          "Loop bounds and final comparison",
+          "The application logo",
+          "An unrelated SQL table"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "How should you conclude after a fix?",
+        "choices": [
+          "Show the original failing and boundary tests now pass",
+          "Claim every future bug is impossible",
+          "Avoid mentioning the test"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.project-explanation.v1",
+    "domain": "Placement",
+    "title": "Project explanation",
+    "principle": "Describe the problem, your contribution, architecture decisions, results and limitations honestly.",
+    "example": "An interviewer asks how you prevented duplicate payments.",
+    "repair": "Describe the problem, your contribution, architecture decisions, results and limitations honestly.",
+    "questions": [
+      {
+        "prompt": "Which answer shows technical ownership?",
+        "choices": [
+          "Explain verified webhook handling, idempotency and tested replay behavior if implemented",
+          "Say payments are magically reliable",
+          "Claim another person's work"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "If a feature was not tested, what should you say?",
+        "choices": [
+          "State that limitation and planned verification",
+          "Invent passing tests",
+          "Hide the issue"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.behavioral-star.v1",
+    "domain": "Placement",
+    "title": "Behavioral STAR",
+    "principle": "Use Situation, Task, Action and Result to describe a concrete experience.",
+    "example": "A team missed a deadline and you reorganized work.",
+    "repair": "Use Situation, Task, Action and Result to describe a concrete experience.",
+    "questions": [
+      {
+        "prompt": "Which answer best shows STAR?",
+        "choices": [
+          "Context, responsibility, specific actions and measurable outcome",
+          "A list of adjectives",
+          "Blame everyone without an example"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should the Action part emphasize?",
+        "choices": [
+          "Your actual contribution",
+          "Only what the company does",
+          "An invented achievement"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.communication.v1",
+    "domain": "Placement",
+    "title": "Communication",
+    "principle": "Give concise explanations, ask clarifying questions and acknowledge uncertainty.",
+    "example": "An interviewer asks to optimize a solution with unclear memory limits.",
+    "repair": "Give concise explanations, ask clarifying questions and acknowledge uncertainty.",
+    "questions": [
+      {
+        "prompt": "What is a useful response?",
+        "choices": [
+          "Ask about constraints and explain relevant tradeoffs",
+          "Guess silently and promise O(1) everything",
+          "Change the subject"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "When unsure of a fact, what is best?",
+        "choices": [
+          "Say what you know and how you would verify it",
+          "Invent certainty",
+          "Refuse all further discussion"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
+  },
+  {
+    "id": "final.placement.application-tracking.v1",
+    "domain": "Placement",
+    "title": "Application tracking",
+    "principle": "Track role, source, deadline, status and follow-up while protecting personal data.",
+    "example": "A candidate applies to multiple employers.",
+    "repair": "Track role, source, deadline, status and follow-up while protecting personal data.",
+    "questions": [
+      {
+        "prompt": "Which fields help avoid missed deadlines?",
+        "choices": [
+          "Role, deadline, status and next action",
+          "Only company logo",
+          "An unrelated password"
+        ],
+        "correct": 0
+      },
+      {
+        "prompt": "What should you do before sharing your tracker?",
+        "choices": [
+          "Remove unnecessary personal identifiers",
+          "Include login secrets",
+          "Publish every private note"
+        ],
+        "correct": 0
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "canonical_skill_id": null
   }
 ]
