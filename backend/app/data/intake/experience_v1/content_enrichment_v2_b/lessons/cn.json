@@ -1,0 +1,1269 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.001",
+    "topic": "OSI model",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "OSI model: Trace communication between systems and explain network behavior.",
+    "concept": "OSI describes seven conceptual networking layers from physical transmission to application; protocols may not map perfectly.",
+    "trace": [
+      "application data",
+      "transport segments",
+      "network packets",
+      "data-link frames",
+      "physical signals"
+    ],
+    "captain_byte": {
+      "concept_narration": "OSI describes seven conceptual networking layers from physical transmission to application; protocols may not map perfectly.",
+      "trace_narration": [
+        "application data",
+        "transport segments",
+        "network packets",
+        "data-link frames",
+        "physical signals"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.001",
+      "prompt": "Which OSI layer handles logical routing between networks?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.002",
+    "topic": "TCP IP model",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "TCP IP model: Trace communication between systems and explain network behavior.",
+    "concept": "TCP/IP commonly groups functions into application, transport, internet and link layers.",
+    "trace": [
+      "HTTP",
+      "TCP",
+      "IP",
+      "Ethernet",
+      "transmission"
+    ],
+    "captain_byte": {
+      "concept_narration": "TCP/IP commonly groups functions into application, transport, internet and link layers.",
+      "trace_narration": [
+        "HTTP",
+        "TCP",
+        "IP",
+        "Ethernet",
+        "transmission"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.002",
+      "prompt": "Which layer contains TCP?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.003",
+    "topic": "Ethernet",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Ethernet: Trace communication between systems and explain network behavior.",
+    "concept": "Ethernet defines link-layer frames and physical/link conventions for local networks; switches forward frames using MAC information.",
+    "trace": [
+      "host A sends frame to B MAC",
+      "switch learns A port",
+      "forwards toward B"
+    ],
+    "captain_byte": {
+      "concept_narration": "Ethernet defines link-layer frames and physical/link conventions for local networks; switches forward frames using MAC information.",
+      "trace_narration": [
+        "host A sends frame to B MAC",
+        "switch learns A port",
+        "forwards toward B"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.003",
+      "prompt": "What destination identifier is used within ordinary Ethernet frame forwarding?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.004",
+    "topic": "MAC addresses",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "MAC addresses: Trace communication between systems and explain network behavior.",
+    "concept": "MAC addresses identify link-layer interfaces within relevant network scope; typical Ethernet addresses are 48 bits.",
+    "trace": [
+      "frame source A MAC,destination B MAC",
+      "switch checks table",
+      "output port"
+    ],
+    "captain_byte": {
+      "concept_narration": "MAC addresses identify link-layer interfaces within relevant network scope; typical Ethernet addresses are 48 bits.",
+      "trace_narration": [
+        "frame source A MAC,destination B MAC",
+        "switch checks table",
+        "output port"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.004",
+      "prompt": "How many bits in a standard Ethernet MAC address?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.005",
+    "topic": "ARP",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "ARP: Trace communication between systems and explain network behavior.",
+    "concept": "ARP resolves an IPv4 address to a link-layer address on local network; for remote destinations resolve next-hop router.",
+    "trace": [
+      "host wants local IP B",
+      "broadcast ARP request",
+      "B replies MAC",
+      "cache mapping"
+    ],
+    "captain_byte": {
+      "concept_narration": "ARP resolves an IPv4 address to a link-layer address on local network; for remote destinations resolve next-hop router.",
+      "trace_narration": [
+        "host wants local IP B",
+        "broadcast ARP request",
+        "B replies MAC",
+        "cache mapping"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.005",
+      "prompt": "For remote IPv4 destination, whose MAC is usually resolved?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.006",
+    "topic": "IPv4",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "IPv4: Trace communication between systems and explain network behavior.",
+    "concept": "IPv4 uses 32-bit addresses and routing prefixes; subnet membership uses prefix mask.",
+    "trace": [
+      "192.0.2.7",
+      "four 8-bit octets",
+      "network determined by prefix"
+    ],
+    "captain_byte": {
+      "concept_narration": "IPv4 uses 32-bit addresses and routing prefixes; subnet membership uses prefix mask.",
+      "trace_narration": [
+        "192.0.2.7",
+        "four 8-bit octets",
+        "network determined by prefix"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.006",
+      "prompt": "How many bits in IPv4 address?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "subnet",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.007",
+    "topic": "Subnetting",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Subnetting: Trace communication between systems and explain network behavior.",
+    "concept": "An IPv4 prefix /p leaves 32−p host bits; ordinary subnets reserve network and broadcast addresses, with special cases.",
+    "trace": [
+      "/26",
+      "6 host bits",
+      "64 addresses",
+      "ordinary 62 usable hosts"
+    ],
+    "captain_byte": {
+      "concept_narration": "An IPv4 prefix /p leaves 32−p host bits; ordinary subnets reserve network and broadcast addresses, with special cases.",
+      "trace_narration": [
+        "/26",
+        "6 host bits",
+        "64 addresses",
+        "ordinary 62 usable hosts"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.007",
+      "prompt": "How many total addresses in /28?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "subnet",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.008",
+    "topic": "CIDR",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "CIDR: Trace communication between systems and explain network behavior.",
+    "concept": "CIDR represents variable-length network prefixes and supports route aggregation; longest matching prefix wins in routing.",
+    "trace": [
+      "192.0.2.0/24 and 192.0.2.64/26",
+      "destination .70 matches both",
+      "/26 chosen"
+    ],
+    "captain_byte": {
+      "concept_narration": "CIDR represents variable-length network prefixes and supports route aggregation; longest matching prefix wins in routing.",
+      "trace_narration": [
+        "192.0.2.0/24 and 192.0.2.64/26",
+        "destination .70 matches both",
+        "/26 chosen"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.008",
+      "prompt": "Which route is more specific, /16 or /24?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "subnet",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.009",
+    "topic": "IPv6",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "IPv6: Trace communication between systems and explain network behavior.",
+    "concept": "IPv6 uses 128-bit addresses with hexadecimal groups and compression rules; it has no IPv4-style broadcast.",
+    "trace": [
+      "2001:db8:0:0:0:0:0:1",
+      "2001:db8::1"
+    ],
+    "captain_byte": {
+      "concept_narration": "IPv6 uses 128-bit addresses with hexadecimal groups and compression rules; it has no IPv4-style broadcast.",
+      "trace_narration": [
+        "2001:db8:0:0:0:0:0:1",
+        "2001:db8::1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.009",
+      "prompt": "How many bits in IPv6 address?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.010",
+    "topic": "Routing",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Routing: Trace communication between systems and explain network behavior.",
+    "concept": "Routers forward IP packets using destination and routing table, typically longest-prefix match; hop limits prevent indefinite loops.",
+    "trace": [
+      "packet destination 10.1.2.3",
+      "table 10/8 and 10.1/16",
+      "choose /16 next hop"
+    ],
+    "captain_byte": {
+      "concept_narration": "Routers forward IP packets using destination and routing table, typically longest-prefix match; hop limits prevent indefinite loops.",
+      "trace_narration": [
+        "packet destination 10.1.2.3",
+        "table 10/8 and 10.1/16",
+        "choose /16 next hop"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.010",
+      "prompt": "Which route is selected if /24 also matches destination?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.011",
+    "topic": "Switching",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Switching: Trace communication between systems and explain network behavior.",
+    "concept": "A layer-2 switch learns source MAC-to-port mappings and forwards known unicast frames to matching port.",
+    "trace": [
+      "A sends from port1",
+      "learn A:1",
+      "later frame to A",
+      "forward port1"
+    ],
+    "captain_byte": {
+      "concept_narration": "A layer-2 switch learns source MAC-to-port mappings and forwards known unicast frames to matching port.",
+      "trace_narration": [
+        "A sends from port1",
+        "learn A:1",
+        "later frame to A",
+        "forward port1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.011",
+      "prompt": "What does a switch generally learn from arriving frame?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.012",
+    "topic": "DNS",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "DNS: Trace communication between systems and explain network behavior.",
+    "concept": "DNS resolves names into records such as A, AAAA and CNAME; caching uses TTL and hierarchical resolution.",
+    "trace": [
+      "browser name",
+      "resolver",
+      "cached answer or authoritative lookup",
+      "IP address"
+    ],
+    "captain_byte": {
+      "concept_narration": "DNS resolves names into records such as A, AAAA and CNAME; caching uses TTL and hierarchical resolution.",
+      "trace_narration": [
+        "browser name",
+        "resolver",
+        "cached answer or authoritative lookup",
+        "IP address"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.012",
+      "prompt": "Which record type maps name to IPv4 address?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.013",
+    "topic": "DHCP",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "DHCP: Trace communication between systems and explain network behavior.",
+    "concept": "DHCP assigns network configuration leases; typical IPv4 exchange is Discover, Offer, Request, Acknowledge.",
+    "trace": [
+      "client broadcasts discover",
+      "server offer",
+      "client request",
+      "server ACK"
+    ],
+    "captain_byte": {
+      "concept_narration": "DHCP assigns network configuration leases; typical IPv4 exchange is Discover, Offer, Request, Acknowledge.",
+      "trace_narration": [
+        "client broadcasts discover",
+        "server offer",
+        "client request",
+        "server ACK"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.013",
+      "prompt": "Which message usually confirms lease assignment?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.014",
+    "topic": "NAT",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "NAT: Trace communication between systems and explain network behavior.",
+    "concept": "NAT translates addresses, often with ports, allowing private-address hosts to share public IPv4 address; it is not encryption.",
+    "trace": [
+      "10.0.0.5:5000",
+      "NAT public:40001",
+      "response maps back to private endpoint"
+    ],
+    "captain_byte": {
+      "concept_narration": "NAT translates addresses, often with ports, allowing private-address hosts to share public IPv4 address; it is not encryption.",
+      "trace_narration": [
+        "10.0.0.5:5000",
+        "NAT public:40001",
+        "response maps back to private endpoint"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.014",
+      "prompt": "Does NAT by itself encrypt packet contents?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.015",
+    "topic": "TCP handshake",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "TCP handshake: Trace communication between systems and explain network behavior.",
+    "concept": "TCP connection establishment typically exchanges SYN, SYN-ACK and ACK to synchronize sequence numbers.",
+    "trace": [
+      "client SYN",
+      "server SYN-ACK",
+      "client ACK",
+      "established"
+    ],
+    "captain_byte": {
+      "concept_narration": "TCP connection establishment typically exchanges SYN, SYN-ACK and ACK to synchronize sequence numbers.",
+      "trace_narration": [
+        "client SYN",
+        "server SYN-ACK",
+        "client ACK",
+        "established"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.015",
+      "prompt": "Which message is sent by server in second step?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.016",
+    "topic": "TCP reliability",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "TCP reliability: Trace communication between systems and explain network behavior.",
+    "concept": "TCP provides ordered reliable byte stream via sequence numbers, acknowledgements, retransmission and checks; delivery can fail if connection fails.",
+    "trace": [
+      "send bytes seq100..109",
+      "lost",
+      "retransmit",
+      "receiver acknowledges next expected110"
+    ],
+    "captain_byte": {
+      "concept_narration": "TCP provides ordered reliable byte stream via sequence numbers, acknowledgements, retransmission and checks; delivery can fail if connection fails.",
+      "trace_narration": [
+        "send bytes seq100..109",
+        "lost",
+        "retransmit",
+        "receiver acknowledges next expected110"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.016",
+      "prompt": "What helps receiver put bytes in correct order?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.017",
+    "topic": "Flow control",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Flow control: Trace communication between systems and explain network behavior.",
+    "concept": "TCP flow control prevents overwhelming receiver by using advertised receive window; distinct from network congestion control.",
+    "trace": [
+      "receiver buffer fills",
+      "advertises small window",
+      "sender limits in-flight bytes"
+    ],
+    "captain_byte": {
+      "concept_narration": "TCP flow control prevents overwhelming receiver by using advertised receive window; distinct from network congestion control.",
+      "trace_narration": [
+        "receiver buffer fills",
+        "advertises small window",
+        "sender limits in-flight bytes"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.017",
+      "prompt": "What does advertised receive window primarily represent?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.018",
+    "topic": "Congestion control",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Congestion control: Trace communication between systems and explain network behavior.",
+    "concept": "TCP congestion control adapts sending to network congestion signals such as loss or ECN, using congestion window.",
+    "trace": [
+      "network loss observed",
+      "sender reduces congestion window",
+      "fewer bytes in flight"
+    ],
+    "captain_byte": {
+      "concept_narration": "TCP congestion control adapts sending to network congestion signals such as loss or ECN, using congestion window.",
+      "trace_narration": [
+        "network loss observed",
+        "sender reduces congestion window",
+        "fewer bytes in flight"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.018",
+      "prompt": "Which condition is congestion control designed to address?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.019",
+    "topic": "UDP",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "UDP: Trace communication between systems and explain network behavior.",
+    "concept": "UDP provides connectionless datagrams with no built-in reliable ordered delivery; applications may add guarantees.",
+    "trace": [
+      "send datagrams A,B",
+      "network may deliver B first or lose A"
+    ],
+    "captain_byte": {
+      "concept_narration": "UDP provides connectionless datagrams with no built-in reliable ordered delivery; applications may add guarantees.",
+      "trace_narration": [
+        "send datagrams A,B",
+        "network may deliver B first or lose A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.019",
+      "prompt": "Does UDP itself guarantee ordered delivery?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.020",
+    "topic": "HTTP",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "HTTP: Trace communication between systems and explain network behavior.",
+    "concept": "HTTP defines request-response semantics, methods, status codes and headers; HTTP versions use different transports.",
+    "trace": [
+      "GET /items",
+      "server responds 200 with representation",
+      "client reads body"
+    ],
+    "captain_byte": {
+      "concept_narration": "HTTP defines request-response semantics, methods, status codes and headers; HTTP versions use different transports.",
+      "trace_narration": [
+        "GET /items",
+        "server responds 200 with representation",
+        "client reads body"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.020",
+      "prompt": "What status commonly indicates resource not found?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.021",
+    "topic": "HTTPS",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "HTTPS: Trace communication between systems and explain network behavior.",
+    "concept": "HTTPS is HTTP protected by TLS, providing encryption, integrity and authenticated server identity when validation succeeds.",
+    "trace": [
+      "client validates certificate",
+      "establish encrypted channel",
+      "HTTP request sent inside"
+    ],
+    "captain_byte": {
+      "concept_narration": "HTTPS is HTTP protected by TLS, providing encryption, integrity and authenticated server identity when validation succeeds.",
+      "trace_narration": [
+        "client validates certificate",
+        "establish encrypted channel",
+        "HTTP request sent inside"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.021",
+      "prompt": "Does HTTPS alone prove the site's business claims are truthful?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.022",
+    "topic": "TLS",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "TLS: Trace communication between systems and explain network behavior.",
+    "concept": "TLS negotiates cryptographic parameters, authenticates peers as configured and protects application data; certificates must be validated.",
+    "trace": [
+      "client hello",
+      "server certificate and key agreement",
+      "derive session keys",
+      "encrypted records"
+    ],
+    "captain_byte": {
+      "concept_narration": "TLS negotiates cryptographic parameters, authenticates peers as configured and protects application data; certificates must be validated.",
+      "trace_narration": [
+        "client hello",
+        "server certificate and key agreement",
+        "derive session keys",
+        "encrypted records"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.022",
+      "prompt": "What protects against undetected modification of TLS records?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.023",
+    "topic": "Sockets",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Sockets: Trace communication between systems and explain network behavior.",
+    "concept": "A socket represents a communication endpoint; applications use bind, connect, listen, accept or send depending on type.",
+    "trace": [
+      "server binds port8080",
+      "listens",
+      "accepts connection",
+      "reads bytes"
+    ],
+    "captain_byte": {
+      "concept_narration": "A socket represents a communication endpoint; applications use bind, connect, listen, accept or send depending on type.",
+      "trace_narration": [
+        "server binds port8080",
+        "listens",
+        "accepts connection",
+        "reads bytes"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.023",
+      "prompt": "Which operation on a TCP listening socket obtains a connected socket?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.024",
+    "topic": "Ports",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Ports: Trace communication between systems and explain network behavior.",
+    "concept": "Transport ports distinguish application endpoints on a host; TCP and UDP port spaces are separate.",
+    "trace": [
+      "server IP with TCP port443 and TCP port22",
+      "OS demultiplexes by connection fields"
+    ],
+    "captain_byte": {
+      "concept_narration": "Transport ports distinguish application endpoints on a host; TCP and UDP port spaces are separate.",
+      "trace_narration": [
+        "server IP with TCP port443 and TCP port22",
+        "OS demultiplexes by connection fields"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.024",
+      "prompt": "What standard TCP port is commonly associated with HTTPS?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.025",
+    "topic": "Latency",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Latency: Trace communication between systems and explain network behavior.",
+    "concept": "Latency measures delay, such as one-way time or RTT; propagation, transmission, processing and queuing contribute.",
+    "trace": [
+      "request travels 20ms each way with no other delay",
+      "RTT40ms"
+    ],
+    "captain_byte": {
+      "concept_narration": "Latency measures delay, such as one-way time or RTT; propagation, transmission, processing and queuing contribute.",
+      "trace_narration": [
+        "request travels 20ms each way with no other delay",
+        "RTT40ms"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.025",
+      "prompt": "What RTT if each direction takes 35ms?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.026",
+    "topic": "Bandwidth",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bandwidth: Trace communication between systems and explain network behavior.",
+    "concept": "Bandwidth is available data transfer rate; throughput is actual achieved rate and can be lower.",
+    "trace": [
+      "link 10 Mbps",
+      "ideal transfer 20 megabits in 2s"
+    ],
+    "captain_byte": {
+      "concept_narration": "Bandwidth is available data transfer rate; throughput is actual achieved rate and can be lower.",
+      "trace_narration": [
+        "link 10 Mbps",
+        "ideal transfer 20 megabits in 2s"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.026",
+      "prompt": "Ideal time to transfer 40 megabits at 10 Mbps?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.027",
+    "topic": "Packet loss",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Packet loss: Trace communication between systems and explain network behavior.",
+    "concept": "Packet loss means packets do not reach destination; causes include congestion and errors; reliable transports may retransmit.",
+    "trace": [
+      "send 100 packets",
+      "receive98 distinct packets",
+      "lost2",
+      "loss rate2%"
+    ],
+    "captain_byte": {
+      "concept_narration": "Packet loss means packets do not reach destination; causes include congestion and errors; reliable transports may retransmit.",
+      "trace_narration": [
+        "send 100 packets",
+        "receive98 distinct packets",
+        "lost2",
+        "loss rate2%"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.027",
+      "prompt": "What loss rate for 5 lost of 200 sent?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.cn.028",
+    "topic": "Load balancing",
+    "domain": "cn",
+    "domain_label": "Computer networks",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Load balancing: Trace communication between systems and explain network behavior.",
+    "concept": "Load balancers distribute requests across healthy backends according to policy; health checks and session design matter.",
+    "trace": [
+      "requests1,2,3",
+      "round-robin A,B,A",
+      "B unhealthy",
+      "future requests A only"
+    ],
+    "captain_byte": {
+      "concept_narration": "Load balancers distribute requests across healthy backends according to policy; health checks and session design matter.",
+      "trace_narration": [
+        "requests1,2,3",
+        "round-robin A,B,A",
+        "B unhealthy",
+        "future requests A only"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.cn.028",
+      "prompt": "Why use health checks?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.cn.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

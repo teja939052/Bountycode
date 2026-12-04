@@ -1,0 +1,1226 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.001",
+    "topic": "Git working tree",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Git working tree: Build reliable development and maintenance habits.",
+    "concept": "The working tree contains checked-out files; the index stages a candidate snapshot; HEAD identifies current commit.",
+    "trace": [
+      "edit a.txt",
+      "working tree differs",
+      "git diff shows unstaged change"
+    ],
+    "captain_byte": {
+      "concept_narration": "The working tree contains checked-out files; the index stages a candidate snapshot; HEAD identifies current commit.",
+      "trace_narration": [
+        "edit a.txt",
+        "working tree differs",
+        "git diff shows unstaged change"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.001",
+      "prompt": "Which command shows unstaged changes relative to index?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.002",
+    "topic": "Staging",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Staging: Build reliable development and maintenance habits.",
+    "concept": "git add updates the index with selected file content; later edits remain unstaged until added again.",
+    "trace": [
+      "edit A and B",
+      "git add A",
+      "index includes A only",
+      "commit records A change"
+    ],
+    "captain_byte": {
+      "concept_narration": "git add updates the index with selected file content; later edits remain unstaged until added again.",
+      "trace_narration": [
+        "edit A and B",
+        "git add A",
+        "index includes A only",
+        "commit records A change"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.002",
+      "prompt": "If B remains unstaged, is its edit included in ordinary git commit?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.003",
+    "topic": "Commits",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Commits: Build reliable development and maintenance habits.",
+    "concept": "A commit records a snapshot, parent linkage and metadata; commits form history graph.",
+    "trace": [
+      "stage A",
+      "commit C1",
+      "change A again",
+      "stage and commit C2 parent C1"
+    ],
+    "captain_byte": {
+      "concept_narration": "A commit records a snapshot, parent linkage and metadata; commits form history graph.",
+      "trace_narration": [
+        "stage A",
+        "commit C1",
+        "change A again",
+        "stage and commit C2 parent C1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.003",
+      "prompt": "Does editing working tree automatically create a new commit?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.004",
+    "topic": "Branches",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Branches: Build reliable development and maintenance habits.",
+    "concept": "A branch is a movable reference to a commit; switching branches updates checked-out state subject to safety checks.",
+    "trace": [
+      "main points C1",
+      "create feature",
+      "commit C2 on feature",
+      "main stays C1"
+    ],
+    "captain_byte": {
+      "concept_narration": "A branch is a movable reference to a commit; switching branches updates checked-out state subject to safety checks.",
+      "trace_narration": [
+        "main points C1",
+        "create feature",
+        "commit C2 on feature",
+        "main stays C1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.004",
+      "prompt": "Which branch advances when committing on feature?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.005",
+    "topic": "Merge",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Merge: Build reliable development and maintenance habits.",
+    "concept": "Merge combines histories; fast-forward moves branch ref when possible, otherwise may create merge commit with multiple parents.",
+    "trace": [
+      "main and feature diverge",
+      "merge feature into main",
+      "reconcile trees",
+      "merge commit"
+    ],
+    "captain_byte": {
+      "concept_narration": "Merge combines histories; fast-forward moves branch ref when possible, otherwise may create merge commit with multiple parents.",
+      "trace_narration": [
+        "main and feature diverge",
+        "merge feature into main",
+        "reconcile trees",
+        "merge commit"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.005",
+      "prompt": "What can happen if both branches change same lines incompatibly?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.006",
+    "topic": "Rebase",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Rebase: Build reliable development and maintenance habits.",
+    "concept": "Rebase replays commits onto new base, producing new commit identities for replayed commits; avoid rewriting shared history without coordination.",
+    "trace": [
+      "feature commits F1,F2 based on old main",
+      "rebase onto M2",
+      "F1',F2'"
+    ],
+    "captain_byte": {
+      "concept_narration": "Rebase replays commits onto new base, producing new commit identities for replayed commits; avoid rewriting shared history without coordination.",
+      "trace_narration": [
+        "feature commits F1,F2 based on old main",
+        "rebase onto M2",
+        "F1',F2'"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.006",
+      "prompt": "Do replayed commits generally retain original SHA?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.007",
+    "topic": "Conflicts",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Conflicts: Build reliable development and maintenance habits.",
+    "concept": "A conflict requires resolving incompatible changes, staging resolved files and completing merge/rebase according to operation.",
+    "trace": [
+      "conflict markers show ours/theirs",
+      "choose or combine",
+      "remove markers",
+      "git add",
+      "continue"
+    ],
+    "captain_byte": {
+      "concept_narration": "A conflict requires resolving incompatible changes, staging resolved files and completing merge/rebase according to operation.",
+      "trace_narration": [
+        "conflict markers show ours/theirs",
+        "choose or combine",
+        "remove markers",
+        "git add",
+        "continue"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.007",
+      "prompt": "What should be done before staging resolved file?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.008",
+    "topic": "Remote tracking",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Remote tracking: Build reliable development and maintenance habits.",
+    "concept": "Remote-tracking refs represent last fetched knowledge of remote branches; fetch updates them without merging into working branch.",
+    "trace": [
+      "origin/main old",
+      "git fetch origin",
+      "origin/main updated",
+      "local main unchanged"
+    ],
+    "captain_byte": {
+      "concept_narration": "Remote-tracking refs represent last fetched knowledge of remote branches; fetch updates them without merging into working branch.",
+      "trace_narration": [
+        "origin/main old",
+        "git fetch origin",
+        "origin/main updated",
+        "local main unchanged"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.008",
+      "prompt": "Does git fetch alone merge origin/main into local main?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.009",
+    "topic": "Pull requests",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pull requests: Build reliable development and maintenance habits.",
+    "concept": "A pull request proposes merging changes from a source branch into a target, enabling review and automated checks.",
+    "trace": [
+      "push feature",
+      "open PR to main",
+      "review and CI",
+      "merge if approved"
+    ],
+    "captain_byte": {
+      "concept_narration": "A pull request proposes merging changes from a source branch into a target, enabling review and automated checks.",
+      "trace_narration": [
+        "push feature",
+        "open PR to main",
+        "review and CI",
+        "merge if approved"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.009",
+      "prompt": "Does opening a PR automatically merge code?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.010",
+    "topic": "Revert",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Revert: Build reliable development and maintenance habits.",
+    "concept": "git revert creates a new commit that reverses selected commit changes, preserving history; conflicts may require resolution.",
+    "trace": [
+      "C1 adds bug",
+      "C2 later changes",
+      "revert C1 creates C3 undoing selected patch"
+    ],
+    "captain_byte": {
+      "concept_narration": "git revert creates a new commit that reverses selected commit changes, preserving history; conflicts may require resolution.",
+      "trace_narration": [
+        "C1 adds bug",
+        "C2 later changes",
+        "revert C1 creates C3 undoing selected patch"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.010",
+      "prompt": "Does revert normally delete C1 from history?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.011",
+    "topic": "Reset",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Reset: Build reliable development and maintenance habits.",
+    "concept": "git reset moves HEAD/current branch as applicable and may update index or working tree depending on mode; hard can discard uncommitted changes.",
+    "trace": [
+      "soft reset HEAD~1",
+      "branch moves back",
+      "index retains previous content"
+    ],
+    "captain_byte": {
+      "concept_narration": "git reset moves HEAD/current branch as applicable and may update index or working tree depending on mode; hard can discard uncommitted changes.",
+      "trace_narration": [
+        "soft reset HEAD~1",
+        "branch moves back",
+        "index retains previous content"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.011",
+      "prompt": "Which reset mode leaves index and working tree unchanged?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.012",
+    "topic": "Gitignore",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Gitignore: Build reliable development and maintenance habits.",
+    "concept": "Ignore rules suppress untracked matching files from ordinary status/add discovery; tracked files remain tracked.",
+    "trace": [
+      "add .env to .gitignore before tracking",
+      "untracked .env ignored"
+    ],
+    "captain_byte": {
+      "concept_narration": "Ignore rules suppress untracked matching files from ordinary status/add discovery; tracked files remain tracked.",
+      "trace_narration": [
+        "add .env to .gitignore before tracking",
+        "untracked .env ignored"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.012",
+      "prompt": "Does .gitignore automatically untrack an already tracked .env?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.013",
+    "topic": "Testing",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Testing: Build reliable development and maintenance habits.",
+    "concept": "Testing evaluates behavior against explicit requirements and detects regressions; it cannot prove absence of all bugs.",
+    "trace": [
+      "checkout requirement total correct",
+      "test typical cart, empty cart, invalid discount",
+      "compare outcomes"
+    ],
+    "captain_byte": {
+      "concept_narration": "Testing evaluates behavior against explicit requirements and detects regressions; it cannot prove absence of all bugs.",
+      "trace_narration": [
+        "checkout requirement total correct",
+        "test typical cart, empty cart, invalid discount",
+        "compare outcomes"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.013",
+      "prompt": "Does passing a few examples prove all possible inputs correct?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.014",
+    "topic": "Unit tests",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Unit tests: Build reliable development and maintenance habits.",
+    "concept": "Unit tests target a small behavior contract with controlled dependencies and repeatable assertions.",
+    "trace": [
+      "tax(100,0.1) expected10",
+      "assert result",
+      "isolate tax function"
+    ],
+    "captain_byte": {
+      "concept_narration": "Unit tests target a small behavior contract with controlled dependencies and repeatable assertions.",
+      "trace_narration": [
+        "tax(100,0.1) expected10",
+        "assert result",
+        "isolate tax function"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.014",
+      "prompt": "Which is closer to unit test: pure tax function or full browser checkout?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.015",
+    "topic": "Integration tests",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Integration tests: Build reliable development and maintenance habits.",
+    "concept": "Integration tests verify collaborating components and real boundaries such as API-to-database persistence.",
+    "trace": [
+      "POST order",
+      "service validates",
+      "DB inserts",
+      "GET order confirms stored fields"
+    ],
+    "captain_byte": {
+      "concept_narration": "Integration tests verify collaborating components and real boundaries such as API-to-database persistence.",
+      "trace_narration": [
+        "POST order",
+        "service validates",
+        "DB inserts",
+        "GET order confirms stored fields"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.015",
+      "prompt": "What does mocking every database call fail to verify?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.016",
+    "topic": "Regression tests",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Regression tests: Build reliable development and maintenance habits.",
+    "concept": "Regression tests preserve fixes by reproducing previous failure and asserting corrected behavior.",
+    "trace": [
+      "bug duplicate payment",
+      "test same event twice",
+      "expected one record",
+      "fix and rerun"
+    ],
+    "captain_byte": {
+      "concept_narration": "Regression tests preserve fixes by reproducing previous failure and asserting corrected behavior.",
+      "trace_narration": [
+        "bug duplicate payment",
+        "test same event twice",
+        "expected one record",
+        "fix and rerun"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.016",
+      "prompt": "When should a regression test fail on old code?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.017",
+    "topic": "Requirements",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Requirements: Build reliable development and maintenance habits.",
+    "concept": "Requirements state desired capabilities and constraints with measurable acceptance criteria.",
+    "trace": [
+      "Vague requirement: make the page fast.",
+      "Refine it to a specified p95 response-time threshold under a defined workload."
+    ],
+    "captain_byte": {
+      "concept_narration": "Requirements state desired capabilities and constraints with measurable acceptance criteria.",
+      "trace_narration": [
+        "Vague requirement: make the page fast.",
+        "Refine it to a specified p95 response-time threshold under a defined workload."
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.017",
+      "prompt": "What makes requirement testable?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.018",
+    "topic": "Agile",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Agile: Build reliable development and maintenance habits.",
+    "concept": "Agile development favors short feedback cycles, working increments and adaptation rather than rigid one-time plans.",
+    "trace": [
+      "prioritize backlog",
+      "deliver small increment",
+      "review feedback",
+      "adjust next work"
+    ],
+    "captain_byte": {
+      "concept_narration": "Agile development favors short feedback cycles, working increments and adaptation rather than rigid one-time plans.",
+      "trace_narration": [
+        "prioritize backlog",
+        "deliver small increment",
+        "review feedback",
+        "adjust next work"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.018",
+      "prompt": "Is changing priorities after evidence incompatible with agile?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.019",
+    "topic": "SDLC",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "SDLC: Build reliable development and maintenance habits.",
+    "concept": "Software development lifecycle spans discovery, design, implementation, testing, deployment and maintenance, often iteratively.",
+    "trace": [
+      "requirements",
+      "design",
+      "code",
+      "test",
+      "deploy",
+      "monitor",
+      "feedback"
+    ],
+    "captain_byte": {
+      "concept_narration": "Software development lifecycle spans discovery, design, implementation, testing, deployment and maintenance, often iteratively.",
+      "trace_narration": [
+        "requirements",
+        "design",
+        "code",
+        "test",
+        "deploy",
+        "monitor",
+        "feedback"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.019",
+      "prompt": "Which phase handles production defects and improvements?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.020",
+    "topic": "Design principles",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Design principles: Build reliable development and maintenance habits.",
+    "concept": "Separation of concerns, clear interfaces and cohesion reduce change propagation; avoid abstractions without demonstrated need.",
+    "trace": [
+      "payment adapter isolated",
+      "change provider behind interface",
+      "checkout logic unaffected"
+    ],
+    "captain_byte": {
+      "concept_narration": "Separation of concerns, clear interfaces and cohesion reduce change propagation; avoid abstractions without demonstrated need.",
+      "trace_narration": [
+        "payment adapter isolated",
+        "change provider behind interface",
+        "checkout logic unaffected"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.020",
+      "prompt": "What benefit comes from separating UI and business rules?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.021",
+    "topic": "SOLID",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "SOLID: Build reliable development and maintenance habits.",
+    "concept": "SOLID collects five OO design principles; apply pragmatically to reduce coupling and improve substitution and extension.",
+    "trace": [
+      "checkout depends on PaymentGateway interface",
+      "concrete provider injected",
+      "change provider without rewriting checkout"
+    ],
+    "captain_byte": {
+      "concept_narration": "SOLID collects five OO design principles; apply pragmatically to reduce coupling and improve substitution and extension.",
+      "trace_narration": [
+        "checkout depends on PaymentGateway interface",
+        "concrete provider injected",
+        "change provider without rewriting checkout"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.021",
+      "prompt": "Which principle emphasizes depending on abstractions rather than concrete details?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.022",
+    "topic": "Code review",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Code review: Build reliable development and maintenance habits.",
+    "concept": "Review examines correctness, maintainability, security, tests and compatibility; focus on evidence and actionable feedback.",
+    "trace": [
+      "PR changes auth check",
+      "reviewer traces ownership",
+      "requests cross-user test",
+      "verifies fix"
+    ],
+    "captain_byte": {
+      "concept_narration": "Review examines correctness, maintainability, security, tests and compatibility; focus on evidence and actionable feedback.",
+      "trace_narration": [
+        "PR changes auth check",
+        "reviewer traces ownership",
+        "requests cross-user test",
+        "verifies fix"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.022",
+      "prompt": "What is higher priority: authorization bypass or minor formatting preference?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.023",
+    "topic": "CI CD",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "CI CD: Build reliable development and maintenance habits.",
+    "concept": "CI automates integration checks; continuous delivery keeps software deployable; continuous deployment automatically releases passing changes under policy.",
+    "trace": [
+      "push",
+      "lint/test/build",
+      "artifact",
+      "staging smoke test",
+      "approved production deploy"
+    ],
+    "captain_byte": {
+      "concept_narration": "CI automates integration checks; continuous delivery keeps software deployable; continuous deployment automatically releases passing changes under policy.",
+      "trace_narration": [
+        "push",
+        "lint/test/build",
+        "artifact",
+        "staging smoke test",
+        "approved production deploy"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.023",
+      "prompt": "What should happen if required tests fail?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.024",
+    "topic": "Logging",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Logging: Build reliable development and maintenance habits.",
+    "concept": "Logs record structured events with context for debugging and auditing; avoid secrets and unnecessary personal data.",
+    "trace": [
+      "request fails",
+      "log request_id,error_code,duration",
+      "correlate across services"
+    ],
+    "captain_byte": {
+      "concept_narration": "Logs record structured events with context for debugging and auditing; avoid secrets and unnecessary personal data.",
+      "trace_narration": [
+        "request fails",
+        "log request_id,error_code,duration",
+        "correlate across services"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.024",
+      "prompt": "Should logs contain raw passwords or API secrets?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.025",
+    "topic": "Monitoring",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Monitoring: Build reliable development and maintenance habits.",
+    "concept": "Monitoring observes metrics, logs and traces; alert on actionable deviations tied to user experience or service objectives.",
+    "trace": [
+      "error rate rises",
+      "alert",
+      "inspect latency and traces",
+      "isolate failing dependency"
+    ],
+    "captain_byte": {
+      "concept_narration": "Monitoring observes metrics, logs and traces; alert on actionable deviations tied to user experience or service objectives.",
+      "trace_narration": [
+        "error rate rises",
+        "alert",
+        "inspect latency and traces",
+        "isolate failing dependency"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.025",
+      "prompt": "What metric shows proportion of failed requests?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.026",
+    "topic": "Security basics",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Security basics: Build reliable development and maintenance habits.",
+    "concept": "Protect authentication, authorization, input handling and secrets; enforce access on server and use least privilege.",
+    "trace": [
+      "user requests order id",
+      "authenticate",
+      "verify ownership",
+      "return only authorized order"
+    ],
+    "captain_byte": {
+      "concept_narration": "Protect authentication, authorization, input handling and secrets; enforce access on server and use least privilege.",
+      "trace_narration": [
+        "user requests order id",
+        "authenticate",
+        "verify ownership",
+        "return only authorized order"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.026",
+      "prompt": "Is hiding an admin button sufficient authorization?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.git_se.027",
+    "topic": "API contracts",
+    "domain": "git_se",
+    "domain_label": "Git & software engineering",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "API contracts: Build reliable development and maintenance habits.",
+    "concept": "API contracts define methods, paths, schemas, statuses and error semantics; compatibility and versioning protect consumers.",
+    "trace": [
+      "POST /orders accepts validated schema",
+      "201 on creation",
+      "400 for malformed request"
+    ],
+    "captain_byte": {
+      "concept_narration": "API contracts define methods, paths, schemas, statuses and error semantics; compatibility and versioning protect consumers.",
+      "trace_narration": [
+        "POST /orders accepts validated schema",
+        "201 on creation",
+        "400 for malformed request"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.git_se.027",
+      "prompt": "Why document error response schema?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.git_se.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

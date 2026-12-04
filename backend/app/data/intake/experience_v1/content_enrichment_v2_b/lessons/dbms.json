@@ -1,0 +1,1228 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.001",
+    "topic": "Relational model",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Relational model: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "A relation represents tuples over named attributes and domains; keys and constraints express integrity independent of physical storage.",
+    "trace": [
+      "Student(id,name) rows (1,A),(2,B)",
+      "select id2",
+      "tuple (2,B)"
+    ],
+    "captain_byte": {
+      "concept_narration": "A relation represents tuples over named attributes and domains; keys and constraints express integrity independent of physical storage.",
+      "trace_narration": [
+        "Student(id,name) rows (1,A),(2,B)",
+        "select id2",
+        "tuple (2,B)"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.001",
+      "prompt": "Is physical row order a defining relational property?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.002",
+    "topic": "Keys",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Keys: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Candidate keys are minimal unique identifiers; one may be selected as primary key; superkeys can include extra attributes.",
+    "trace": [
+      "Student(id,email,name), id and email each unique",
+      "both candidate keys",
+      "choose id primary"
+    ],
+    "captain_byte": {
+      "concept_narration": "Candidate keys are minimal unique identifiers; one may be selected as primary key; superkeys can include extra attributes.",
+      "trace_narration": [
+        "Student(id,email,name), id and email each unique",
+        "both candidate keys",
+        "choose id primary"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.002",
+      "prompt": "Is {id,name} a candidate key if id alone uniquely identifies rows?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.003",
+    "topic": "Foreign keys",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Foreign keys: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "A foreign key constrains referenced values to match a referenced unique key, subject to NULL and referential actions.",
+    "trace": [
+      "Order.customer_id=7",
+      "Customer id7 exists",
+      "allowed; id9 absent",
+      "rejected"
+    ],
+    "captain_byte": {
+      "concept_narration": "A foreign key constrains referenced values to match a referenced unique key, subject to NULL and referential actions.",
+      "trace_narration": [
+        "Order.customer_id=7",
+        "Customer id7 exists",
+        "allowed; id9 absent",
+        "rejected"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.003",
+      "prompt": "Can a nonnull foreign key normally reference missing customer id?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.004",
+    "topic": "Functional dependencies",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Functional dependencies: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "X→Y means rows agreeing on X must agree on Y in every legal relation state; examples alone cannot establish a business rule.",
+    "trace": [
+      "employee_id→dept_id",
+      "same employee id cannot have two different departments under rule"
+    ],
+    "captain_byte": {
+      "concept_narration": "X→Y means rows agreeing on X must agree on Y in every legal relation state; examples alone cannot establish a business rule.",
+      "trace_narration": [
+        "employee_id→dept_id",
+        "same employee id cannot have two different departments under rule"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.004",
+      "prompt": "If A→B and B→C, what follows?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.005",
+    "topic": "Normalization 1NF",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Normalization 1NF: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "First normal form requires attribute values from domains treated atomically for the model; avoid repeating groups.",
+    "trace": [
+      "Student id1 phones '111,222' as repeating group",
+      "StudentPhone rows (1,111),(1,222)"
+    ],
+    "captain_byte": {
+      "concept_narration": "First normal form requires attribute values from domains treated atomically for the model; avoid repeating groups.",
+      "trace_narration": [
+        "Student id1 phones '111,222' as repeating group",
+        "StudentPhone rows (1,111),(1,222)"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.005",
+      "prompt": "Why separate phone rows?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.006",
+    "topic": "Normalization 2NF",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Normalization 2NF: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "2NF requires 1NF and no nonprime attribute partially dependent on a proper subset of any candidate key.",
+    "trace": [
+      "Enrollment key(student,course), student→student_name",
+      "move name to Student"
+    ],
+    "captain_byte": {
+      "concept_narration": "2NF requires 1NF and no nonprime attribute partially dependent on a proper subset of any candidate key.",
+      "trace_narration": [
+        "Enrollment key(student,course), student→student_name",
+        "move name to Student"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.006",
+      "prompt": "Which attribute causes partial dependency here?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.007",
+    "topic": "Normalization 3NF",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Normalization 3NF: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "For each nontrivial FD X→A, 3NF requires X a superkey or A prime; common transitive dependency on nonkey violates it.",
+    "trace": [
+      "emp_id→dept_id→dept_name",
+      "separate Department(dept_id,dept_name)"
+    ],
+    "captain_byte": {
+      "concept_narration": "For each nontrivial FD X→A, 3NF requires X a superkey or A prime; common transitive dependency on nonkey violates it.",
+      "trace_narration": [
+        "emp_id→dept_id→dept_name",
+        "separate Department(dept_id,dept_name)"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.007",
+      "prompt": "Why move dept_name out of Employee?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.008",
+    "topic": "BCNF",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "BCNF: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "BCNF requires every determinant of a nontrivial functional dependency to be a superkey; it is stronger than 3NF.",
+    "trace": [
+      "R(A,B,C), FDs AB→C,C→B",
+      "candidate keys AB,AC",
+      "C→B violates BCNF"
+    ],
+    "captain_byte": {
+      "concept_narration": "BCNF requires every determinant of a nontrivial functional dependency to be a superkey; it is stronger than 3NF.",
+      "trace_narration": [
+        "R(A,B,C), FDs AB→C,C→B",
+        "candidate keys AB,AC",
+        "C→B violates BCNF"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.008",
+      "prompt": "Is C a superkey in this example?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.009",
+    "topic": "Lossless decomposition",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Lossless decomposition: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "A decomposition is lossless if joining projections reconstructs exactly original relation under constraints; binary criterion uses common attributes determining one side.",
+    "trace": [
+      "R(A,B,C), A→B",
+      "decompose AB and AC",
+      "common A determines AB",
+      "lossless"
+    ],
+    "captain_byte": {
+      "concept_narration": "A decomposition is lossless if joining projections reconstructs exactly original relation under constraints; binary criterion uses common attributes determining one side.",
+      "trace_narration": [
+        "R(A,B,C), A→B",
+        "decompose AB and AC",
+        "common A determines AB",
+        "lossless"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.009",
+      "prompt": "Why is join lossless here?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.010",
+    "topic": "Dependency preservation",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dependency preservation: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "A decomposition preserves dependencies if original FDs can be enforced from dependencies on individual components without joining them.",
+    "trace": [
+      "A→B,B→C decomposed AB,BC",
+      "each FD local",
+      "preserved"
+    ],
+    "captain_byte": {
+      "concept_narration": "A decomposition preserves dependencies if original FDs can be enforced from dependencies on individual components without joining them.",
+      "trace_narration": [
+        "A→B,B→C decomposed AB,BC",
+        "each FD local",
+        "preserved"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.010",
+      "prompt": "Can A→C be inferred from those local FDs?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.011",
+    "topic": "ER modeling",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "ER modeling: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "ER diagrams model entities, attributes, relationships and cardinalities; associative entities represent many-to-many relationships.",
+    "trace": [
+      "Student many-to-many Course",
+      "Enrollment links Student and Course with two FKs"
+    ],
+    "captain_byte": {
+      "concept_narration": "ER diagrams model entities, attributes, relationships and cardinalities; associative entities represent many-to-many relationships.",
+      "trace_narration": [
+        "Student many-to-many Course",
+        "Enrollment links Student and Course with two FKs"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.011",
+      "prompt": "Which table stores relationship-specific grade?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.012",
+    "topic": "ACID",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "ACID: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Atomicity groups changes; consistency preserves defined invariants; isolation governs concurrency; durability preserves committed changes under guarantees.",
+    "trace": [
+      "transfer debit and credit",
+      "failure before commit",
+      "both rolled back"
+    ],
+    "captain_byte": {
+      "concept_narration": "Atomicity groups changes; consistency preserves defined invariants; isolation governs concurrency; durability preserves committed changes under guarantees.",
+      "trace_narration": [
+        "transfer debit and credit",
+        "failure before commit",
+        "both rolled back"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.012",
+      "prompt": "Which ACID property prevents only half of transfer committing?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.013",
+    "topic": "Isolation levels",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Isolation levels: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Isolation levels constrain concurrency anomalies; exact database behavior varies; serializable guarantees equivalent serial outcome.",
+    "trace": [
+      "T1 reads balance, T2 changes it",
+      "visibility depends on isolation level"
+    ],
+    "captain_byte": {
+      "concept_narration": "Isolation levels constrain concurrency anomalies; exact database behavior varies; serializable guarantees equivalent serial outcome.",
+      "trace_narration": [
+        "T1 reads balance, T2 changes it",
+        "visibility depends on isolation level"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.013",
+      "prompt": "Which standard isolation level gives serial-equivalent execution?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.014",
+    "topic": "Dirty reads",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dirty reads: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "A dirty read observes another transaction's uncommitted write which may later roll back.",
+    "trace": [
+      "T1 writes balance50 uncommitted",
+      "T2 reads50",
+      "T1 rollback to100"
+    ],
+    "captain_byte": {
+      "concept_narration": "A dirty read observes another transaction's uncommitted write which may later roll back.",
+      "trace_narration": [
+        "T1 writes balance50 uncommitted",
+        "T2 reads50",
+        "T1 rollback to100"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.014",
+      "prompt": "Which value was dirty-read?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.015",
+    "topic": "Nonrepeatable reads",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Nonrepeatable reads: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "A nonrepeatable read occurs when rereading same row sees a different committed value due to another transaction.",
+    "trace": [
+      "T1 reads10",
+      "T2 updates20 and commits",
+      "T1 rereads20"
+    ],
+    "captain_byte": {
+      "concept_narration": "A nonrepeatable read occurs when rereading same row sees a different committed value due to another transaction.",
+      "trace_narration": [
+        "T1 reads10",
+        "T2 updates20 and commits",
+        "T1 rereads20"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.015",
+      "prompt": "What changed in this anomaly?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.016",
+    "topic": "Phantoms",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Phantoms: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "A phantom occurs when repeating a predicate query sees changed matching row set due to concurrent inserts/deletes or updates.",
+    "trace": [
+      "T1 counts active rows=2",
+      "T2 inserts active row and commits",
+      "T1 counts3"
+    ],
+    "captain_byte": {
+      "concept_narration": "A phantom occurs when repeating a predicate query sees changed matching row set due to concurrent inserts/deletes or updates.",
+      "trace_narration": [
+        "T1 counts active rows=2",
+        "T2 inserts active row and commits",
+        "T1 counts3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.016",
+      "prompt": "How does phantom differ from nonrepeatable row read?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.017",
+    "topic": "Serializability",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Serializability: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Serializable execution is equivalent in outcome to some serial transaction order; conflict-serializable schedules have acyclic precedence graph.",
+    "trace": [
+      "T1 writes X before T2 reads X",
+      "edge T1→T2",
+      "order T1,T2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Serializable execution is equivalent in outcome to some serial transaction order; conflict-serializable schedules have acyclic precedence graph.",
+      "trace_narration": [
+        "T1 writes X before T2 reads X",
+        "edge T1→T2",
+        "order T1,T2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.017",
+      "prompt": "If conflict graph has T1→T2 and T2→T1, is it conflict-serializable?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.018",
+    "topic": "Locks",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Locks: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Locks coordinate conflicting access; shared locks can coexist while exclusive lock conflicts with shared/exclusive on same item under ordinary S/X model.",
+    "trace": [
+      "T1 holds S(X)",
+      "T2 S(X) allowed",
+      "T3 X(X) waits"
+    ],
+    "captain_byte": {
+      "concept_narration": "Locks coordinate conflicting access; shared locks can coexist while exclusive lock conflicts with shared/exclusive on same item under ordinary S/X model.",
+      "trace_narration": [
+        "T1 holds S(X)",
+        "T2 S(X) allowed",
+        "T3 X(X) waits"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.018",
+      "prompt": "Can another shared lock coexist with a shared lock in this model?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.019",
+    "topic": "Deadlocks",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Deadlocks: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Deadlock occurs when transactions wait cyclically for resources; DBMS can detect cycles and abort a victim.",
+    "trace": [
+      "T1 locks A, T2 locks B",
+      "T1 waits B",
+      "T2 waits A"
+    ],
+    "captain_byte": {
+      "concept_narration": "Deadlock occurs when transactions wait cyclically for resources; DBMS can detect cycles and abort a victim.",
+      "trace_narration": [
+        "T1 locks A, T2 locks B",
+        "T1 waits B",
+        "T2 waits A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.019",
+      "prompt": "What is a common resolution?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.020",
+    "topic": "MVCC",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "MVCC: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Multiversion concurrency control keeps row versions so readers may use snapshots while writers create newer versions; conflict rules still matter.",
+    "trace": [
+      "reader snapshot sees v1",
+      "writer commits v2",
+      "reader retains v1 under fixed snapshot"
+    ],
+    "captain_byte": {
+      "concept_narration": "Multiversion concurrency control keeps row versions so readers may use snapshots while writers create newer versions; conflict rules still matter.",
+      "trace_narration": [
+        "reader snapshot sees v1",
+        "writer commits v2",
+        "reader retains v1 under fixed snapshot"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.020",
+      "prompt": "Does MVCC eliminate every possible write conflict?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.021",
+    "topic": "Indexes",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Indexes: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Indexes store search structures over columns or expressions and introduce maintenance cost.",
+    "trace": [
+      "index on customer_id",
+      "lookup matching orders",
+      "inserts update both table and index"
+    ],
+    "captain_byte": {
+      "concept_narration": "Indexes store search structures over columns or expressions and introduce maintenance cost.",
+      "trace_narration": [
+        "index on customer_id",
+        "lookup matching orders",
+        "inserts update both table and index"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.021",
+      "prompt": "What is a common cost of adding many indexes?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.022",
+    "topic": "B trees",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "B trees: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Balanced B-tree family supports ordered searches and range traversal with high fanout; B+ tree typically keeps records or pointers in leaves.",
+    "trace": [
+      "root separates keys at 20",
+      "search 7 descends left",
+      "find leaf"
+    ],
+    "captain_byte": {
+      "concept_narration": "Balanced B-tree family supports ordered searches and range traversal with high fanout; B+ tree typically keeps records or pointers in leaves.",
+      "trace_narration": [
+        "root separates keys at 20",
+        "search 7 descends left",
+        "find leaf"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.022",
+      "prompt": "Why are B-tree indexes useful for ranges?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.023",
+    "topic": "Hash indexes",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Hash indexes: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Hash indexes map keys to buckets and primarily support equality lookup; collisions need resolution.",
+    "trace": [
+      "hash(42)→bucket2",
+      "compare stored keys",
+      "exact match"
+    ],
+    "captain_byte": {
+      "concept_narration": "Hash indexes map keys to buckets and primarily support equality lookup; collisions need resolution.",
+      "trace_narration": [
+        "hash(42)→bucket2",
+        "compare stored keys",
+        "exact match"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.023",
+      "prompt": "Is a hash index naturally suited to BETWEEN range scans?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.024",
+    "topic": "Query optimization",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Query optimization: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Optimizer estimates costs and selects physical plan alternatives based on statistics and available operations.",
+    "trace": [
+      "small filtered table",
+      "nested-loop index lookups candidate; large joins",
+      "hash join candidate"
+    ],
+    "captain_byte": {
+      "concept_narration": "Optimizer estimates costs and selects physical plan alternatives based on statistics and available operations.",
+      "trace_narration": [
+        "small filtered table",
+        "nested-loop index lookups candidate; large joins",
+        "hash join candidate"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.024",
+      "prompt": "Why can inaccurate row estimates harm plans?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.025",
+    "topic": "Recovery",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Recovery: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Database recovery uses logs and checkpoints to restore a consistent state after crash under its storage protocol.",
+    "trace": [
+      "T1 commits logged update",
+      "crash before data page flush",
+      "replay redo as needed"
+    ],
+    "captain_byte": {
+      "concept_narration": "Database recovery uses logs and checkpoints to restore a consistent state after crash under its storage protocol.",
+      "trace_narration": [
+        "T1 commits logged update",
+        "crash before data page flush",
+        "replay redo as needed"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.025",
+      "prompt": "Which mechanism records changes for crash recovery?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.026",
+    "topic": "WAL",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "WAL: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Write-ahead logging requires relevant log records durable before affected data pages are persisted; commit durability depends on configured log flushing.",
+    "trace": [
+      "update page",
+      "write log",
+      "flush log",
+      "later flush page"
+    ],
+    "captain_byte": {
+      "concept_narration": "Write-ahead logging requires relevant log records durable before affected data pages are persisted; commit durability depends on configured log flushing.",
+      "trace_narration": [
+        "update page",
+        "write log",
+        "flush log",
+        "later flush page"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.026",
+      "prompt": "Which must reach durable storage first under WAL rule?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.027",
+    "topic": "Replication",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Replication: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Replication maintains copies across nodes; synchronous and asynchronous approaches differ in acknowledgement and lag.",
+    "trace": [
+      "primary commits",
+      "async sends change",
+      "replica applies later"
+    ],
+    "captain_byte": {
+      "concept_narration": "Replication maintains copies across nodes; synchronous and asynchronous approaches differ in acknowledgement and lag.",
+      "trace_narration": [
+        "primary commits",
+        "async sends change",
+        "replica applies later"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.027",
+      "prompt": "Can an asynchronous replica temporarily return stale reads?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dbms.028",
+    "topic": "Partitioning",
+    "domain": "dbms",
+    "domain_label": "Database management",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Partitioning: Explain data integrity, storage or concurrency with concrete evidence.",
+    "concept": "Partitioning divides logical table data by key or strategy; partition pruning can avoid scanning irrelevant partitions.",
+    "trace": [
+      "orders partitioned by month",
+      "query March dates",
+      "scan March partition if pruned"
+    ],
+    "captain_byte": {
+      "concept_narration": "Partitioning divides logical table data by key or strategy; partition pruning can avoid scanning irrelevant partitions.",
+      "trace_narration": [
+        "orders partitioned by month",
+        "query March dates",
+        "scan March partition if pruned"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dbms.028",
+      "prompt": "Does partitioning automatically improve every query?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dbms.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

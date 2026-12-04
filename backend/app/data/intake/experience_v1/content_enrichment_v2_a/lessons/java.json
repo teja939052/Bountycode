@@ -1,0 +1,2138 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.001",
+    "topic": "JVM JDK JRE",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "JVM JDK JRE: Explain Java behavior and reason about implementation choices.",
+    "concept": "JDK supplies development tools such as javac; JVM executes bytecode; runtime libraries support execution.",
+    "trace": [
+      "Hello.java",
+      "javac",
+      "Hello.class",
+      "JVM executes bytecode"
+    ],
+    "captain_byte": {
+      "concept_narration": "JDK supplies development tools such as javac; JVM executes bytecode; runtime libraries support execution.",
+      "trace_narration": [
+        "Hello.java",
+        "javac",
+        "Hello.class",
+        "JVM executes bytecode"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.001",
+      "prompt": "Which tool compiles Java source into bytecode?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.002",
+    "topic": "Primitive types",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Primitive types: Explain Java behavior and reason about implementation choices.",
+    "concept": "Java defines eight primitive types with fixed specifications; int is signed 32-bit.",
+    "trace": [
+      "int x=7",
+      "stored primitive value; boolean b=true",
+      "logical value"
+    ],
+    "captain_byte": {
+      "concept_narration": "Java defines eight primitive types with fixed specifications; int is signed 32-bit.",
+      "trace_narration": [
+        "int x=7",
+        "stored primitive value; boolean b=true",
+        "logical value"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.002",
+      "prompt": "How many bits are in Java int?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.003",
+    "topic": "Conversions",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Conversions: Explain Java behavior and reason about implementation choices.",
+    "concept": "Widening numeric conversions are often implicit; narrowing usually needs a cast and may lose information.",
+    "trace": [
+      "double d=3.9",
+      "(int)d=3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Widening numeric conversions are often implicit; narrowing usually needs a cast and may lose information.",
+      "trace_narration": [
+        "double d=3.9",
+        "(int)d=3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.003",
+      "prompt": "What is (int)-3.9?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.004",
+    "topic": "Operators",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Operators: Explain Java behavior and reason about implementation choices.",
+    "concept": "Java arithmetic, relational and logical operations follow defined type promotion and short-circuit rules.",
+    "trace": [
+      "7/3 with ints",
+      "2; 7%3",
+      "1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Java arithmetic, relational and logical operations follow defined type promotion and short-circuit rules.",
+      "trace_narration": [
+        "7/3 with ints",
+        "2; 7%3",
+        "1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.004",
+      "prompt": "What is 10/4 with both operands int?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.005",
+    "topic": "Strings",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Strings: Explain Java behavior and reason about implementation choices.",
+    "concept": "String objects are immutable; content equality uses equals rather than reference equality.",
+    "trace": [
+      "s=\"cat\"",
+      "s.toUpperCase() returns CAT",
+      "s unchanged"
+    ],
+    "captain_byte": {
+      "concept_narration": "String objects are immutable; content equality uses equals rather than reference equality.",
+      "trace_narration": [
+        "s=\"cat\"",
+        "s.toUpperCase() returns CAT",
+        "s unchanged"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.005",
+      "prompt": "What method tests two strings' character content?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.006",
+    "topic": "StringBuilder",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "StringBuilder: Explain Java behavior and reason about implementation choices.",
+    "concept": "StringBuilder maintains mutable character content for repeated edits; it is not inherently thread-safe.",
+    "trace": [
+      "builder append(\"a\")",
+      "append(\"b\")",
+      "toString()=\"ab\""
+    ],
+    "captain_byte": {
+      "concept_narration": "StringBuilder maintains mutable character content for repeated edits; it is not inherently thread-safe.",
+      "trace_narration": [
+        "builder append(\"a\")",
+        "append(\"b\")",
+        "toString()=\"ab\""
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.006",
+      "prompt": "What is result after append(\"c\") before toString()?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.007",
+    "topic": "Arrays",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Arrays: Explain Java behavior and reason about implementation choices.",
+    "concept": "Java arrays have fixed length and zero-based indices; out-of-range access throws an exception.",
+    "trace": [
+      "int[] a={3,5,8}",
+      "a.length=3",
+      "a[2]=8"
+    ],
+    "captain_byte": {
+      "concept_narration": "Java arrays have fixed length and zero-based indices; out-of-range access throws an exception.",
+      "trace_narration": [
+        "int[] a={3,5,8}",
+        "a.length=3",
+        "a[2]=8"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.007",
+      "prompt": "What exception is raised for a[3]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.008",
+    "topic": "Control flow",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Control flow: Explain Java behavior and reason about implementation choices.",
+    "concept": "if, switch and loops control execution; conditions for if and while must be boolean.",
+    "trace": [
+      "x=3",
+      "if(x>0) true",
+      "print positive"
+    ],
+    "captain_byte": {
+      "concept_narration": "if, switch and loops control execution; conditions for if and while must be boolean.",
+      "trace_narration": [
+        "x=3",
+        "if(x>0) true",
+        "print positive"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.008",
+      "prompt": "Is if(1) valid Java?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.009",
+    "topic": "Methods",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Methods: Explain Java behavior and reason about implementation choices.",
+    "concept": "Methods define named behavior with parameters and a result type; void means no returned value.",
+    "trace": [
+      "static int square(int x)",
+      "square(4)=16"
+    ],
+    "captain_byte": {
+      "concept_narration": "Methods define named behavior with parameters and a result type; void means no returned value.",
+      "trace_narration": [
+        "static int square(int x)",
+        "square(4)=16"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.009",
+      "prompt": "What is square(6)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.010",
+    "topic": "Overloading",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Overloading: Explain Java behavior and reason about implementation choices.",
+    "concept": "Overloading chooses among methods with different parameter lists at compile time.",
+    "trace": [
+      "f(int) and f(String)",
+      "f(5) selects int",
+      "f(\"5\") selects String"
+    ],
+    "captain_byte": {
+      "concept_narration": "Overloading chooses among methods with different parameter lists at compile time.",
+      "trace_narration": [
+        "f(int) and f(String)",
+        "f(5) selects int",
+        "f(\"5\") selects String"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.010",
+      "prompt": "Can methods be overloaded solely by return type?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.011",
+    "topic": "Pass by value",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pass by value: Explain Java behavior and reason about implementation choices.",
+    "concept": "Java copies argument values into parameters; object arguments copy the reference value, not the object.",
+    "trace": [
+      "f(Box b){b.x=7;}",
+      "caller box.x changes; assigning b=new Box does not rebind caller"
+    ],
+    "captain_byte": {
+      "concept_narration": "Java copies argument values into parameters; object arguments copy the reference value, not the object.",
+      "trace_narration": [
+        "f(Box b){b.x=7;}",
+        "caller box.x changes; assigning b=new Box does not rebind caller"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.011",
+      "prompt": "Can reassigning parameter b change caller's variable to a new Box?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.012",
+    "topic": "References",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "References: Explain Java behavior and reason about implementation choices.",
+    "concept": "A reference variable denotes an object or null; multiple references may denote one object.",
+    "trace": [
+      "Box a=new Box(); Box b=a",
+      "b.x=4",
+      "a.x=4"
+    ],
+    "captain_byte": {
+      "concept_narration": "A reference variable denotes an object or null; multiple references may denote one object.",
+      "trace_narration": [
+        "Box a=new Box(); Box b=a",
+        "b.x=4",
+        "a.x=4"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.012",
+      "prompt": "What does a==b test for these references?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.013",
+    "topic": "Classes",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Classes: Explain Java behavior and reason about implementation choices.",
+    "concept": "A class defines fields, methods and constructors; instances hold nonstatic state.",
+    "trace": [
+      "Counter a,b created",
+      "a.inc()",
+      "a.n=1,b.n=0"
+    ],
+    "captain_byte": {
+      "concept_narration": "A class defines fields, methods and constructors; instances hold nonstatic state.",
+      "trace_narration": [
+        "Counter a,b created",
+        "a.inc()",
+        "a.n=1,b.n=0"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.013",
+      "prompt": "Is b.n changed by a.inc() if n is an instance field?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.014",
+    "topic": "Constructors",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Constructors: Explain Java behavior and reason about implementation choices.",
+    "concept": "Constructors initialize objects, have the class name and no return type; overloads can offer alternatives.",
+    "trace": [
+      "Point(int x){this.x=x;}",
+      "new Point(5)",
+      "x=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Constructors initialize objects, have the class name and no return type; overloads can offer alternatives.",
+      "trace_narration": [
+        "Point(int x){this.x=x;}",
+        "new Point(5)",
+        "x=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.014",
+      "prompt": "What is x for new Point(9)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.015",
+    "topic": "Static members",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Static members: Explain Java behavior and reason about implementation choices.",
+    "concept": "Static members belong to a class rather than an individual instance.",
+    "trace": [
+      "static count=0",
+      "constructor increments",
+      "create two objects",
+      "count=2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Static members belong to a class rather than an individual instance.",
+      "trace_narration": [
+        "static count=0",
+        "constructor increments",
+        "create two objects",
+        "count=2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.015",
+      "prompt": "What is count after a third construction?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.016",
+    "topic": "Access modifiers",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Access modifiers: Explain Java behavior and reason about implementation choices.",
+    "concept": "public, protected, package-private and private control visibility; encapsulation protects invariants.",
+    "trace": [
+      "private balance",
+      "public deposit validates positive amounts"
+    ],
+    "captain_byte": {
+      "concept_narration": "public, protected, package-private and private control visibility; encapsulation protects invariants.",
+      "trace_narration": [
+        "private balance",
+        "public deposit validates positive amounts"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.016",
+      "prompt": "Can unrelated class code read private balance directly?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.017",
+    "topic": "Inheritance",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Inheritance: Explain Java behavior and reason about implementation choices.",
+    "concept": "A class extends one direct superclass and can implement multiple interfaces.",
+    "trace": [
+      "Dog extends Animal",
+      "inherits accessible methods",
+      "Dog can override behavior"
+    ],
+    "captain_byte": {
+      "concept_narration": "A class extends one direct superclass and can implement multiple interfaces.",
+      "trace_narration": [
+        "Dog extends Animal",
+        "inherits accessible methods",
+        "Dog can override behavior"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.017",
+      "prompt": "Can a Java class extend two classes directly?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.018",
+    "topic": "Overriding",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Overriding: Explain Java behavior and reason about implementation choices.",
+    "concept": "An instance method override supplies subclass behavior for a compatible inherited signature.",
+    "trace": [
+      "Animal.sound returns A",
+      "Dog.sound returns D",
+      "Dog instance returns D"
+    ],
+    "captain_byte": {
+      "concept_narration": "An instance method override supplies subclass behavior for a compatible inherited signature.",
+      "trace_narration": [
+        "Animal.sound returns A",
+        "Dog.sound returns D",
+        "Dog instance returns D"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.018",
+      "prompt": "Does a different parameter list alone create an override?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.019",
+    "topic": "Dynamic dispatch",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dynamic dispatch: Explain Java behavior and reason about implementation choices.",
+    "concept": "Virtual instance method calls choose the implementation based on runtime object type.",
+    "trace": [
+      "Animal a=new Dog()",
+      "a.sound() selects Dog override"
+    ],
+    "captain_byte": {
+      "concept_narration": "Virtual instance method calls choose the implementation based on runtime object type.",
+      "trace_narration": [
+        "Animal a=new Dog()",
+        "a.sound() selects Dog override"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.019",
+      "prompt": "If a later refers to Cat, which sound implementation executes?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.020",
+    "topic": "Abstract classes",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Abstract classes: Explain Java behavior and reason about implementation choices.",
+    "concept": "An abstract class cannot be directly instantiated and may combine implemented and abstract methods.",
+    "trace": [
+      "abstract Shape.area()",
+      "Circle implements",
+      "new Circle allowed"
+    ],
+    "captain_byte": {
+      "concept_narration": "An abstract class cannot be directly instantiated and may combine implemented and abstract methods.",
+      "trace_narration": [
+        "abstract Shape.area()",
+        "Circle implements",
+        "new Circle allowed"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.020",
+      "prompt": "Can new Shape() instantiate abstract Shape?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.021",
+    "topic": "Interfaces",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Interfaces: Explain Java behavior and reason about implementation choices.",
+    "concept": "An interface defines a contract; classes can implement multiple interfaces; default methods may supply behavior.",
+    "trace": [
+      "class Printer implements Printable",
+      "print method satisfies contract"
+    ],
+    "captain_byte": {
+      "concept_narration": "An interface defines a contract; classes can implement multiple interfaces; default methods may supply behavior.",
+      "trace_narration": [
+        "class Printer implements Printable",
+        "print method satisfies contract"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.021",
+      "prompt": "Can one class implement Printable and Closeable?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.022",
+    "topic": "Object equality",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Object equality: Explain Java behavior and reason about implementation choices.",
+    "concept": "Object.equals defines logical equality when overridden; default Object equality is reference identity.",
+    "trace": [
+      "two String objects with same text",
+      "equals true",
+      "== may false"
+    ],
+    "captain_byte": {
+      "concept_narration": "Object.equals defines logical equality when overridden; default Object equality is reference identity.",
+      "trace_narration": [
+        "two String objects with same text",
+        "equals true",
+        "== may false"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.022",
+      "prompt": "What must equals return for x compared to itself under its contract?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.023",
+    "topic": "HashCode",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "HashCode: Explain Java behavior and reason about implementation choices.",
+    "concept": "Equal objects must have equal hash codes; unequal objects may collide.",
+    "trace": [
+      "a.equals(b) true",
+      "a.hashCode()==b.hashCode() required",
+      "HashMap can find key"
+    ],
+    "captain_byte": {
+      "concept_narration": "Equal objects must have equal hash codes; unequal objects may collide.",
+      "trace_narration": [
+        "a.equals(b) true",
+        "a.hashCode()==b.hashCode() required",
+        "HashMap can find key"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.023",
+      "prompt": "Does equal hash code guarantee equals true?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.024",
+    "topic": "Exceptions",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Exceptions: Explain Java behavior and reason about implementation choices.",
+    "concept": "Exceptions signal failures; try/catch handles matching types and finally provides cleanup.",
+    "trace": [
+      "Integer.parseInt(\"x\")",
+      "NumberFormatException",
+      "catch handles"
+    ],
+    "captain_byte": {
+      "concept_narration": "Exceptions signal failures; try/catch handles matching types and finally provides cleanup.",
+      "trace_narration": [
+        "Integer.parseInt(\"x\")",
+        "NumberFormatException",
+        "catch handles"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.024",
+      "prompt": "What happens if no matching handler exists in the current method?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.025",
+    "topic": "Checked exceptions",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Checked exceptions: Explain Java behavior and reason about implementation choices.",
+    "concept": "Checked exceptions generally must be caught or declared; unchecked RuntimeException subclasses need not be.",
+    "trace": [
+      "IOException from read",
+      "catch IOException or throws IOException"
+    ],
+    "captain_byte": {
+      "concept_narration": "Checked exceptions generally must be caught or declared; unchecked RuntimeException subclasses need not be.",
+      "trace_narration": [
+        "IOException from read",
+        "catch IOException or throws IOException"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.025",
+      "prompt": "Is NullPointerException checked?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.026",
+    "topic": "Generics",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Generics: Explain Java behavior and reason about implementation choices.",
+    "concept": "Generics provide parameterized types and compile-time type checks; primitive types require wrapper types in generics.",
+    "trace": [
+      "List<String>",
+      "add(\"hi\") allowed",
+      "add(3) rejected"
+    ],
+    "captain_byte": {
+      "concept_narration": "Generics provide parameterized types and compile-time type checks; primitive types require wrapper types in generics.",
+      "trace_narration": [
+        "List<String>",
+        "add(\"hi\") allowed",
+        "add(3) rejected"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.026",
+      "prompt": "What type argument replaces int for List of integers?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.027",
+    "topic": "Wildcards",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Wildcards: Explain Java behavior and reason about implementation choices.",
+    "concept": "? extends T supports reading as T from unknown subtype; ? super T supports adding T to unknown supertype.",
+    "trace": [
+      "List<? extends Number>",
+      "read Number",
+      "cannot safely add Integer"
+    ],
+    "captain_byte": {
+      "concept_narration": "? extends T supports reading as T from unknown subtype; ? super T supports adding T to unknown supertype.",
+      "trace_narration": [
+        "List<? extends Number>",
+        "read Number",
+        "cannot safely add Integer"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.027",
+      "prompt": "Can you safely add an arbitrary Integer to List<? extends Number>?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.028",
+    "topic": "ArrayList",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "ArrayList: Explain Java behavior and reason about implementation choices.",
+    "concept": "ArrayList uses resizable array storage; indexed access is constant time and middle shifts cost linear time.",
+    "trace": [
+      "[2,4]",
+      "add(6)",
+      "[2,4,6]",
+      "get(1)=4"
+    ],
+    "captain_byte": {
+      "concept_narration": "ArrayList uses resizable array storage; indexed access is constant time and middle shifts cost linear time.",
+      "trace_narration": [
+        "[2,4]",
+        "add(6)",
+        "[2,4,6]",
+        "get(1)=4"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.028",
+      "prompt": "What is size after remove(0)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.029",
+    "topic": "LinkedList",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "LinkedList: Explain Java behavior and reason about implementation choices.",
+    "concept": "LinkedList is a doubly linked implementation of List and Deque; indexed lookup requires traversal.",
+    "trace": [
+      "[2,4]",
+      "addFirst(1)",
+      "[1,2,4]",
+      "removeLast()=4"
+    ],
+    "captain_byte": {
+      "concept_narration": "LinkedList is a doubly linked implementation of List and Deque; indexed lookup requires traversal.",
+      "trace_narration": [
+        "[2,4]",
+        "addFirst(1)",
+        "[1,2,4]",
+        "removeLast()=4"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.029",
+      "prompt": "What is getFirst() afterward?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.029",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.030",
+    "topic": "HashMap",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "HashMap: Explain Java behavior and reason about implementation choices.",
+    "concept": "HashMap stores key-value mappings with hash/equality semantics; iteration order is not guaranteed.",
+    "trace": [
+      "put(\"a\",1)",
+      "put(\"a\",5)",
+      "get(\"a\")=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "HashMap stores key-value mappings with hash/equality semantics; iteration order is not guaranteed.",
+      "trace_narration": [
+        "put(\"a\",1)",
+        "put(\"a\",5)",
+        "get(\"a\")=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.030",
+      "prompt": "How many entries are present?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.030",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.031",
+    "topic": "TreeMap",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "TreeMap: Explain Java behavior and reason about implementation choices.",
+    "concept": "TreeMap stores mappings in sorted key order, with logarithmic key operations.",
+    "trace": [
+      "put(3,C),put(1,A),put(2,B)",
+      "firstKey()=1"
+    ],
+    "captain_byte": {
+      "concept_narration": "TreeMap stores mappings in sorted key order, with logarithmic key operations.",
+      "trace_narration": [
+        "put(3,C),put(1,A),put(2,B)",
+        "firstKey()=1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.031",
+      "prompt": "What is lastKey() with natural ordering?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.031",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.032",
+    "topic": "HashSet",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "HashSet: Explain Java behavior and reason about implementation choices.",
+    "concept": "HashSet stores distinct elements using hashCode and equals; ordering is unspecified.",
+    "trace": [
+      "add 4,2,4",
+      "size=2"
+    ],
+    "captain_byte": {
+      "concept_narration": "HashSet stores distinct elements using hashCode and equals; ordering is unspecified.",
+      "trace_narration": [
+        "add 4,2,4",
+        "size=2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.032",
+      "prompt": "What does add(4) return if 4 already exists?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.032",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.033",
+    "topic": "TreeSet",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "TreeSet: Explain Java behavior and reason about implementation choices.",
+    "concept": "TreeSet maintains distinct elements in comparator order; comparison determines equivalence.",
+    "trace": [
+      "add 4,2,4",
+      "iteration 2,4"
+    ],
+    "captain_byte": {
+      "concept_narration": "TreeSet maintains distinct elements in comparator order; comparison determines equivalence.",
+      "trace_narration": [
+        "add 4,2,4",
+        "iteration 2,4"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.033",
+      "prompt": "What is first() with natural ordering?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.033",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.034",
+    "topic": "Deque",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Deque: Explain Java behavior and reason about implementation choices.",
+    "concept": "Deque supports both ends and can act as queue or stack; ArrayDeque disallows null.",
+    "trace": [
+      "addLast(2)",
+      "addFirst(1)",
+      "removeLast()=2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Deque supports both ends and can act as queue or stack; ArrayDeque disallows null.",
+      "trace_narration": [
+        "addLast(2)",
+        "addFirst(1)",
+        "removeLast()=2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.034",
+      "prompt": "What is removeFirst() next?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.034",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.035",
+    "topic": "PriorityQueue",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "PriorityQueue: Explain Java behavior and reason about implementation choices.",
+    "concept": "Java PriorityQueue defaults to least element by natural ordering; iteration is not guaranteed sorted.",
+    "trace": [
+      "offer 5,1,3",
+      "poll=1",
+      "peek=3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Java PriorityQueue defaults to least element by natural ordering; iteration is not guaranteed sorted.",
+      "trace_narration": [
+        "offer 5,1,3",
+        "poll=1",
+        "peek=3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.035",
+      "prompt": "What is next poll result?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.035",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.036",
+    "topic": "Comparable",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Comparable: Explain Java behavior and reason about implementation choices.",
+    "concept": "Comparable defines natural order via compareTo; negative, zero and positive represent relative order.",
+    "trace": [
+      "Person compareTo uses age",
+      "age 20 before 30"
+    ],
+    "captain_byte": {
+      "concept_narration": "Comparable defines natural order via compareTo; negative, zero and positive represent relative order.",
+      "trace_narration": [
+        "Person compareTo uses age",
+        "age 20 before 30"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.036",
+      "prompt": "What sign should Integer.valueOf(20).compareTo(30) have?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.036",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.037",
+    "topic": "Comparator",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Comparator: Explain Java behavior and reason about implementation choices.",
+    "concept": "Comparator supplies external ordering and can compose keys.",
+    "trace": [
+      "Comparator.comparingInt(Person::age).reversed()",
+      "age 30 before 20"
+    ],
+    "captain_byte": {
+      "concept_narration": "Comparator supplies external ordering and can compose keys.",
+      "trace_narration": [
+        "Comparator.comparingInt(Person::age).reversed()",
+        "age 30 before 20"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.037",
+      "prompt": "Which age comes first among 18 and 25 with descending comparator?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.037",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.038",
+    "topic": "Iterators",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Iterators: Explain Java behavior and reason about implementation choices.",
+    "concept": "Iterator traverses collections; supported remove removes last returned element safely according to its contract.",
+    "trace": [
+      "next returns first",
+      "next returns second",
+      "hasNext false at end"
+    ],
+    "captain_byte": {
+      "concept_narration": "Iterator traverses collections; supported remove removes last returned element safely according to its contract.",
+      "trace_narration": [
+        "next returns first",
+        "next returns second",
+        "hasNext false at end"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.038",
+      "prompt": "Should next be called when hasNext is false?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.038",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.039",
+    "topic": "Streams",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Streams: Explain Java behavior and reason about implementation choices.",
+    "concept": "Streams express lazy pipelines with intermediate operations and terminal consumption; streams cannot be reused after consumption.",
+    "trace": [
+      "[1,2,3]",
+      "filter even",
+      "map double",
+      "collect [4]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Streams express lazy pipelines with intermediate operations and terminal consumption; streams cannot be reused after consumption.",
+      "trace_narration": [
+        "[1,2,3]",
+        "filter even",
+        "map double",
+        "collect [4]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.039",
+      "prompt": "What is count() after filter even on [1,2,3,4]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.039",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.040",
+    "topic": "Lambda",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Lambda: Explain Java behavior and reason about implementation choices.",
+    "concept": "Lambda expressions implement functional interfaces and may capture effectively final local variables.",
+    "trace": [
+      "x -> x*2 implements IntUnaryOperator",
+      "applyAsInt(5)=10"
+    ],
+    "captain_byte": {
+      "concept_narration": "Lambda expressions implement functional interfaces and may capture effectively final local variables.",
+      "trace_narration": [
+        "x -> x*2 implements IntUnaryOperator",
+        "applyAsInt(5)=10"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.040",
+      "prompt": "Can a lambda capture a local variable that is subsequently reassigned?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.040",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.041",
+    "topic": "Optional",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Optional: Explain Java behavior and reason about implementation choices.",
+    "concept": "Optional represents presence or absence of a nonnull value; orElse supplies fallback.",
+    "trace": [
+      "Optional.empty()",
+      "orElse(\"guest\") returns guest"
+    ],
+    "captain_byte": {
+      "concept_narration": "Optional represents presence or absence of a nonnull value; orElse supplies fallback.",
+      "trace_narration": [
+        "Optional.empty()",
+        "orElse(\"guest\") returns guest"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.041",
+      "prompt": "What does Optional.of(\"Sam\").orElse(\"guest\") return?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.041",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.042",
+    "topic": "File IO",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "File IO: Explain Java behavior and reason about implementation choices.",
+    "concept": "Java I/O uses streams/readers/writers and NIO files; choose encoding and close resources.",
+    "trace": [
+      "Files.readString(path,UTF_8)",
+      "text or IOException"
+    ],
+    "captain_byte": {
+      "concept_narration": "Java I/O uses streams/readers/writers and NIO files; choose encoding and close resources.",
+      "trace_narration": [
+        "Files.readString(path,UTF_8)",
+        "text or IOException"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.042",
+      "prompt": "Which resource pattern ensures a reader is closed at block exit?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.042",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.043",
+    "topic": "Try with resources",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Try with resources: Explain Java behavior and reason about implementation choices.",
+    "concept": "try-with-resources closes AutoCloseable resources, in reverse declaration order.",
+    "trace": [
+      "open A then B",
+      "body executes",
+      "close B then A"
+    ],
+    "captain_byte": {
+      "concept_narration": "try-with-resources closes AutoCloseable resources, in reverse declaration order.",
+      "trace_narration": [
+        "open A then B",
+        "body executes",
+        "close B then A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.043",
+      "prompt": "Which closes first if both initialized successfully?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.043",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.044",
+    "topic": "Packages",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Packages: Explain Java behavior and reason about implementation choices.",
+    "concept": "Packages organize class names and control package access; imports allow shorter names.",
+    "trace": [
+      "package p; class A",
+      "another class imports p.A",
+      "uses A"
+    ],
+    "captain_byte": {
+      "concept_narration": "Packages organize class names and control package access; imports allow shorter names.",
+      "trace_narration": [
+        "package p; class A",
+        "another class imports p.A",
+        "uses A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.044",
+      "prompt": "Does import copy a class into the source file?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.044",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.045",
+    "topic": "Threads",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Threads: Explain Java behavior and reason about implementation choices.",
+    "concept": "Threads execute concurrently and may share heap objects; start launches new execution while run is ordinary method call.",
+    "trace": [
+      "new Thread(task)",
+      "start()",
+      "task executes on new thread"
+    ],
+    "captain_byte": {
+      "concept_narration": "Threads execute concurrently and may share heap objects; start launches new execution while run is ordinary method call.",
+      "trace_narration": [
+        "new Thread(task)",
+        "start()",
+        "task executes on new thread"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.045",
+      "prompt": "Does directly invoking t.run() create a new thread?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.045",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.046",
+    "topic": "Synchronization",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Synchronization: Explain Java behavior and reason about implementation choices.",
+    "concept": "synchronized protects critical sections using monitors and establishes memory visibility guarantees.",
+    "trace": [
+      "thread A locks m",
+      "writes shared count",
+      "releases",
+      "B acquires m"
+    ],
+    "captain_byte": {
+      "concept_narration": "synchronized protects critical sections using monitors and establishes memory visibility guarantees.",
+      "trace_narration": [
+        "thread A locks m",
+        "writes shared count",
+        "releases",
+        "B acquires m"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.046",
+      "prompt": "Can two threads simultaneously hold the same intrinsic monitor?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.046",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.047",
+    "topic": "Memory model basics",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Memory model basics: Explain Java behavior and reason about implementation choices.",
+    "concept": "Happens-before relationships define visibility and ordering across threads; volatile reads/writes establish appropriate ordering but not compound atomicity.",
+    "trace": [
+      "volatile count",
+      "two threads read 0",
+      "both write 1 after ++"
+    ],
+    "captain_byte": {
+      "concept_narration": "Happens-before relationships define visibility and ordering across threads; volatile reads/writes establish appropriate ordering but not compound atomicity.",
+      "trace_narration": [
+        "volatile count",
+        "two threads read 0",
+        "both write 1 after ++"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.047",
+      "prompt": "Is volatile count++ atomic?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.047",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.048",
+    "topic": "Garbage collection",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Garbage collection: Explain Java behavior and reason about implementation choices.",
+    "concept": "Garbage collection reclaims unreachable managed objects at nondeterministic times; external resources still require explicit cleanup.",
+    "trace": [
+      "object referenced by a",
+      "a=null and no other paths",
+      "eligible for GC"
+    ],
+    "captain_byte": {
+      "concept_narration": "Garbage collection reclaims unreachable managed objects at nondeterministic times; external resources still require explicit cleanup.",
+      "trace_narration": [
+        "object referenced by a",
+        "a=null and no other paths",
+        "eligible for GC"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.048",
+      "prompt": "Is collection immediately guaranteed once an object becomes unreachable?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.048",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.java.049",
+    "topic": "Testing",
+    "domain": "java",
+    "domain_label": "Java",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Testing: Explain Java behavior and reason about implementation choices.",
+    "concept": "Use automated assertions for typical, boundary and exceptional behavior; isolate dependencies where useful.",
+    "trace": [
+      "Typical case: divide(8,2) returns 4.",
+      "Failure case: divisor zero must trigger the documented exception."
+    ],
+    "captain_byte": {
+      "concept_narration": "Use automated assertions for typical, boundary and exceptional behavior; isolate dependencies where useful.",
+      "trace_narration": [
+        "Typical case: divide(8,2) returns 4.",
+        "Failure case: divisor zero must trigger the documented exception."
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.java.049",
+      "prompt": "Which test checks zero divisor handling?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.java.049",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

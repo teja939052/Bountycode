@@ -1,0 +1,1008 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.001",
+    "topic": "Assignment",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Assignment: Trace logic without relying on a particular programming language.",
+    "concept": "Assignment stores the evaluated right side in the left variable; assume ordinary sequential pseudocode.",
+    "trace": [
+      "x←3",
+      "y←x+2",
+      "x←y*2",
+      "x=10"
+    ],
+    "captain_byte": {
+      "concept_narration": "Assignment stores the evaluated right side in the left variable; assume ordinary sequential pseudocode.",
+      "trace_narration": [
+        "x←3",
+        "y←x+2",
+        "x←y*2",
+        "x=10"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.001",
+      "prompt": "What is y at the end?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.002",
+    "topic": "Arithmetic precedence",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Arithmetic precedence: Trace logic without relying on a particular programming language.",
+    "concept": "Use parentheses then multiplication/division before addition/subtraction under stated conventions.",
+    "trace": [
+      "3+2*5",
+      "3+10",
+      "13"
+    ],
+    "captain_byte": {
+      "concept_narration": "Use parentheses then multiplication/division before addition/subtraction under stated conventions.",
+      "trace_narration": [
+        "3+2*5",
+        "3+10",
+        "13"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.002",
+      "prompt": "What is (3+2)*5?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.003",
+    "topic": "Integer division",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Integer division: Trace logic without relying on a particular programming language.",
+    "concept": "For nonnegative integers, DIV gives quotient without remainder.",
+    "trace": [
+      "17 DIV 5=3",
+      "remainder 2"
+    ],
+    "captain_byte": {
+      "concept_narration": "For nonnegative integers, DIV gives quotient without remainder.",
+      "trace_narration": [
+        "17 DIV 5=3",
+        "remainder 2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.003",
+      "prompt": "What is 23 DIV 4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "mod",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.004",
+    "topic": "Modulo",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Modulo: Trace logic without relying on a particular programming language.",
+    "concept": "For nonnegative values, MOD returns the remainder after integer division.",
+    "trace": [
+      "17 MOD 5=2",
+      "5*3+2=17"
+    ],
+    "captain_byte": {
+      "concept_narration": "For nonnegative values, MOD returns the remainder after integer division.",
+      "trace_narration": [
+        "17 MOD 5=2",
+        "5*3+2=17"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.004",
+      "prompt": "What is 23 MOD 4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "mod",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.005",
+    "topic": "Boolean expressions",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Boolean expressions: Trace logic without relying on a particular programming language.",
+    "concept": "Combine comparisons with AND, OR and NOT according to stated precedence.",
+    "trace": [
+      "x=4",
+      "x>2 AND x<5",
+      "true AND true",
+      "true"
+    ],
+    "captain_byte": {
+      "concept_narration": "Combine comparisons with AND, OR and NOT according to stated precedence.",
+      "trace_narration": [
+        "x=4",
+        "x>2 AND x<5",
+        "true AND true",
+        "true"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.005",
+      "prompt": "What is the expression for x=5?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "truth",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.006",
+    "topic": "Conditionals",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Conditionals: Trace logic without relying on a particular programming language.",
+    "concept": "IF executes the then branch if condition is true, otherwise the else branch.",
+    "trace": [
+      "x=8",
+      "IF x MOD 2=0 THEN even ELSE odd",
+      "even"
+    ],
+    "captain_byte": {
+      "concept_narration": "IF executes the then branch if condition is true, otherwise the else branch.",
+      "trace_narration": [
+        "x=8",
+        "IF x MOD 2=0 THEN even ELSE odd",
+        "even"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.006",
+      "prompt": "What output for x=9?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.007",
+    "topic": "Nested conditions",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Nested conditions: Trace logic without relying on a particular programming language.",
+    "concept": "Nested decisions are evaluated only after entering their enclosing branch.",
+    "trace": [
+      "x=8",
+      "x>0 yes",
+      "x>10 no",
+      "small positive"
+    ],
+    "captain_byte": {
+      "concept_narration": "Nested decisions are evaluated only after entering their enclosing branch.",
+      "trace_narration": [
+        "x=8",
+        "x>0 yes",
+        "x>10 no",
+        "small positive"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.007",
+      "prompt": "What branch for x=12?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.008",
+    "topic": "For loops",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "For loops: Trace logic without relying on a particular programming language.",
+    "concept": "A FOR loop visits a defined range; always specify whether its endpoint is included.",
+    "trace": [
+      "FOR i=1 TO 3 inclusive",
+      "1,2,3"
+    ],
+    "captain_byte": {
+      "concept_narration": "A FOR loop visits a defined range; always specify whether its endpoint is included.",
+      "trace_narration": [
+        "FOR i=1 TO 3 inclusive",
+        "1,2,3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.008",
+      "prompt": "How many iterations from 2 to 6 inclusive?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.009",
+    "topic": "While loops",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "While loops: Trace logic without relying on a particular programming language.",
+    "concept": "WHILE tests first and repeats until condition becomes false.",
+    "trace": [
+      "n=3",
+      "print n",
+      "n←n−1",
+      "3,2,1",
+      "stop"
+    ],
+    "captain_byte": {
+      "concept_narration": "WHILE tests first and repeats until condition becomes false.",
+      "trace_narration": [
+        "n=3",
+        "print n",
+        "n←n−1",
+        "3,2,1",
+        "stop"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.009",
+      "prompt": "What prints for n initially 0?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.010",
+    "topic": "Loop bounds",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Loop bounds: Trace logic without relying on a particular programming language.",
+    "concept": "Correct bounds determine which indices or numbers are visited; use explicit conventions.",
+    "trace": [
+      "length=4",
+      "FOR i=0 TO length−1 inclusive",
+      "0,1,2,3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Correct bounds determine which indices or numbers are visited; use explicit conventions.",
+      "trace_narration": [
+        "length=4",
+        "FOR i=0 TO length−1 inclusive",
+        "0,1,2,3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.010",
+      "prompt": "What invalid index appears if upper bound is length inclusive?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.011",
+    "topic": "Nested loops",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Nested loops: Trace logic without relying on a particular programming language.",
+    "concept": "Each outer iteration runs the inner loop unless interrupted.",
+    "trace": [
+      "i=1..2, j=1..3",
+      "pairs (1,1),(1,2),(1,3),(2,1),(2,2),(2,3)"
+    ],
+    "captain_byte": {
+      "concept_narration": "Each outer iteration runs the inner loop unless interrupted.",
+      "trace_narration": [
+        "i=1..2, j=1..3",
+        "pairs (1,1),(1,2),(1,3),(2,1),(2,2),(2,3)"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.011",
+      "prompt": "How many pairs for i=1..3,j=1..4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.012",
+    "topic": "Counters",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Counters: Trace logic without relying on a particular programming language.",
+    "concept": "Count occurrences by incrementing only when predicate holds.",
+    "trace": [
+      "[1,5,2,7]",
+      "count values >3",
+      "0,1,1,2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Count occurrences by incrementing only when predicate holds.",
+      "trace_narration": [
+        "[1,5,2,7]",
+        "count values >3",
+        "0,1,1,2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.012",
+      "prompt": "What count for [4,4,0] with same predicate?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "aggregate",
+      "scope": "teaching_only",
+      "defaults": {
+        "op": "count even"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.013",
+    "topic": "Accumulators",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Accumulators: Trace logic without relying on a particular programming language.",
+    "concept": "Combine a sequence using running state with correct identity.",
+    "trace": [
+      "total←0",
+      "add 2",
+      "2",
+      "add 5",
+      "7"
+    ],
+    "captain_byte": {
+      "concept_narration": "Combine a sequence using running state with correct identity.",
+      "trace_narration": [
+        "total←0",
+        "add 2",
+        "2",
+        "add 5",
+        "7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.013",
+      "prompt": "What total after adding 4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "aggregate",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.014",
+    "topic": "Arrays",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Arrays: Trace logic without relying on a particular programming language.",
+    "concept": "Use zero-based indexes here; each element can be read or updated independently.",
+    "trace": [
+      "A=[5,2,8]",
+      "A[1]←9",
+      "[5,9,8]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Use zero-based indexes here; each element can be read or updated independently.",
+      "trace_narration": [
+        "A=[5,2,8]",
+        "A[1]←9",
+        "[5,9,8]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.014",
+      "prompt": "What is A[2] afterward?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.015",
+    "topic": "Strings",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Strings: Trace logic without relying on a particular programming language.",
+    "concept": "Treat strings as sequences of characters with explicit indexing and length conventions.",
+    "trace": [
+      "S=\"CAT\"",
+      "character indices 0:C,1:A,2:T"
+    ],
+    "captain_byte": {
+      "concept_narration": "Treat strings as sequences of characters with explicit indexing and length conventions.",
+      "trace_narration": [
+        "S=\"CAT\"",
+        "character indices 0:C,1:A,2:T"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.015",
+      "prompt": "What is S[1] under zero-based indexing?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.016",
+    "topic": "Functions",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Functions: Trace logic without relying on a particular programming language.",
+    "concept": "FUNCTION defines reusable computation; RETURN sends a value to its caller.",
+    "trace": [
+      "FUNCTION F(x): RETURN x*x+1",
+      "F(2)=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "FUNCTION defines reusable computation; RETURN sends a value to its caller.",
+      "trace_narration": [
+        "FUNCTION F(x): RETURN x*x+1",
+        "F(2)=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.016",
+      "prompt": "What is F(3)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.017",
+    "topic": "Recursion",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Recursion: Trace logic without relying on a particular programming language.",
+    "concept": "Recursive calls reduce problem size until base case; return values combine on unwinding.",
+    "trace": [
+      "F(0)=0; F(n)=n+F(n−1)",
+      "F(3)=3+2+1=6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Recursive calls reduce problem size until base case; return values combine on unwinding.",
+      "trace_narration": [
+        "F(0)=0; F(n)=n+F(n−1)",
+        "F(3)=3+2+1=6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.017",
+      "prompt": "What is F(4)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.018",
+    "topic": "Bitwise operations",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bitwise operations: Trace logic without relying on a particular programming language.",
+    "concept": "Bitwise AND, OR, XOR act on individual binary digits, not Boolean truth of whole integers.",
+    "trace": [
+      "6=110,3=011",
+      "XOR=101=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Bitwise AND, OR, XOR act on individual binary digits, not Boolean truth of whole integers.",
+      "trace_narration": [
+        "6=110,3=011",
+        "XOR=101=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.018",
+      "prompt": "What is 6 AND 3 bitwise?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "bits",
+      "scope": "teaching_only",
+      "defaults": {
+        "op": "XOR"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.019",
+    "topic": "Trace tables",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Trace tables: Trace logic without relying on a particular programming language.",
+    "concept": "A trace table records variable values at successive execution points.",
+    "trace": [
+      "x=1,y=0",
+      "y←y+x",
+      "x←x+1",
+      "y←y+x",
+      "x=2,y=3"
+    ],
+    "captain_byte": {
+      "concept_narration": "A trace table records variable values at successive execution points.",
+      "trace_narration": [
+        "x=1,y=0",
+        "y←y+x",
+        "x←x+1",
+        "y←y+x",
+        "x=2,y=3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.019",
+      "prompt": "What is y after another y←y+x?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.020",
+    "topic": "Output prediction",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Output prediction: Trace logic without relying on a particular programming language.",
+    "concept": "Trace statements and branches in execution order; output is separate from variable state.",
+    "trace": [
+      "x=2",
+      "PRINT x",
+      "x←x*3",
+      "PRINT x",
+      "output 2,6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Trace statements and branches in execution order; output is separate from variable state.",
+      "trace_narration": [
+        "x=2",
+        "PRINT x",
+        "x←x*3",
+        "PRINT x",
+        "output 2,6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.020",
+      "prompt": "What if first PRINT is removed?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.021",
+    "topic": "Complexity",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Complexity: Trace logic without relying on a particular programming language.",
+    "concept": "Count loop iterations as functions of input size; nested dependent ranges require summation.",
+    "trace": [
+      "i=1..n, j=1..i",
+      "1+2+...+n=n(n+1)/2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Count loop iterations as functions of input size; nested dependent ranges require summation.",
+      "trace_narration": [
+        "i=1..n, j=1..i",
+        "1+2+...+n=n(n+1)/2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.021",
+      "prompt": "What asymptotic time growth follows?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.pseudocode.022",
+    "topic": "Debugging",
+    "domain": "pseudocode",
+    "domain_label": "Pseudocode",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Debugging: Trace logic without relying on a particular programming language.",
+    "concept": "Locate first deviation between expected and traced state; test corrected logic.",
+    "trace": [
+      "sum of A expected 6 for [1,2,3]",
+      "loop visits first two",
+      "fix inclusive upper index"
+    ],
+    "captain_byte": {
+      "concept_narration": "Locate first deviation between expected and traced state; test corrected logic.",
+      "trace_narration": [
+        "sum of A expected 6 for [1,2,3]",
+        "loop visits first two",
+        "fix inclusive upper index"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.pseudocode.022",
+      "prompt": "What valid last index should loop reach?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.pseudocode.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

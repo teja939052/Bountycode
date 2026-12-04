@@ -1,0 +1,816 @@
+[
+  {
+    "assessment_id": "check.v2.sql.001",
+    "planning_id": "plan.sql.001",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "SELECT name, salary",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Use a comma-separated projection"
+      },
+      {
+        "level": 2,
+        "text": "FROM still identifies table"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.002",
+    "planning_id": "plan.sql.002",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "Only 40",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Equality is included"
+      },
+      {
+        "level": 2,
+        "text": "NULL comparison is UNKNOWN"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.003",
+    "planning_id": "plan.sql.003",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "salary IS NULL",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Ordinary equality does not test missingness"
+      },
+      {
+        "level": 2,
+        "text": "Use IS"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.004",
+    "planning_id": "plan.sql.004",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "TRUE",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "OR needs one true operand"
+      },
+      {
+        "level": 2,
+        "text": "UNKNOWN cannot cancel true"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.005",
+    "planning_id": "plan.sql.005",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "A",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Ascending score lowest first"
+      },
+      {
+        "level": 2,
+        "text": "Name breaks ties"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.006",
+    "planning_id": "plan.sql.006",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "2",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Compare whole projected pair"
+      },
+      {
+        "level": 2,
+        "text": "Remove identical pair only"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.007",
+    "planning_id": "plan.sql.007",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "2",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Count IT rows"
+      },
+      {
+        "level": 2,
+        "text": "Do not sum salaries"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.008",
+    "planning_id": "plan.sql.008",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "HAVING AVG(salary)>50",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Average belongs to a group"
+      },
+      {
+        "level": 2,
+        "text": "Apply after aggregation"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.009",
+    "planning_id": "plan.sql.009",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "0",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Count nonnull values only"
+      },
+      {
+        "level": 2,
+        "text": "Neither qualifies"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.010",
+    "planning_id": "plan.sql.010",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "No",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "No matching department row"
+      },
+      {
+        "level": 2,
+        "text": "Inner join drops it"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.011",
+    "planning_id": "plan.sql.011",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "2",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Both employees are preserved"
+      },
+      {
+        "level": 2,
+        "text": "Missing right values are NULL"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.012",
+    "planning_id": "plan.sql.012",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "2",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Right side is departments"
+      },
+      {
+        "level": 2,
+        "text": "Keep its unmatched row"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.013",
+    "planning_id": "plan.sql.013",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "3",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "One matching pair"
+      },
+      {
+        "level": 2,
+        "text": "One unmatched per side"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.014",
+    "planning_id": "plan.sql.014",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "20",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Every left row pairs with all right rows"
+      },
+      {
+        "level": 2,
+        "text": "Multiply counts"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.015",
+    "planning_id": "plan.sql.015",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "Distinguish two roles of the same table",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Both references share column names"
+      },
+      {
+        "level": 2,
+        "text": "Qualify columns"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.016",
+    "planning_id": "plan.sql.016",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "salary > 30",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Substitute scalar result"
+      },
+      {
+        "level": 2,
+        "text": "Comparison is strict"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.017",
+    "planning_id": "plan.sql.017",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "HR average",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Outer alias supplies department"
+      },
+      {
+        "level": 2,
+        "text": "Not global average"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.018",
+    "planning_id": "plan.sql.018",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "No",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "EXISTS tests row presence"
+      },
+      {
+        "level": 2,
+        "text": "Value is irrelevant"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.019",
+    "planning_id": "plan.sql.019",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "No",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "No true comparison but one unknown"
+      },
+      {
+        "level": 2,
+        "text": "NOT UNKNOWN remains UNKNOWN"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.020",
+    "planning_id": "plan.sql.020",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "4",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Keep both copies of 2"
+      },
+      {
+        "level": 2,
+        "text": "Sum row counts"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.021",
+    "planning_id": "plan.sql.021",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "4",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Find shared value"
+      },
+      {
+        "level": 2,
+        "text": "Distinct output"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.022",
+    "planning_id": "plan.sql.022",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "3",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Start with left set"
+      },
+      {
+        "level": 2,
+        "text": "Remove shared values"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.023",
+    "planning_id": "plan.sql.023",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "No",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Its scope is the statement"
+      },
+      {
+        "level": 2,
+        "text": "Persistence requires separate DDL"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.024",
+    "planning_id": "plan.sql.024",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "5",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Rows with n<5 generate successor"
+      },
+      {
+        "level": 2,
+        "text": "5 generates none"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.025",
+    "planning_id": "plan.sql.025",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "2",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Window annotates rows"
+      },
+      {
+        "level": 2,
+        "text": "It does not collapse groups"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.026",
+    "planning_id": "plan.sql.026",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "2",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Tied scores still get distinct row numbers"
+      },
+      {
+        "level": 2,
+        "text": "Name order decides"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.027",
+    "planning_id": "plan.sql.027",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "3",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Two rows precede it"
+      },
+      {
+        "level": 2,
+        "text": "Gap remains after tie"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.028",
+    "planning_id": "plan.sql.028",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "10",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Add previous total7 and current3"
+      },
+      {
+        "level": 2,
+        "text": "Frame includes current row"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.029",
+    "planning_id": "plan.sql.029",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "A",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "First condition matches"
+      },
+      {
+        "level": 2,
+        "text": "Later branches skipped"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.030",
+    "planning_id": "plan.sql.030",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "No",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "CHECK accepts UNKNOWN as well as TRUE"
+      },
+      {
+        "level": 2,
+        "text": "Add NOT NULL"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.031",
+    "planning_id": "plan.sql.031",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "INSERT",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Distinguish insertion from modification"
+      },
+      {
+        "level": 2,
+        "text": "Provide column values"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.032",
+    "planning_id": "plan.sql.032",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "All rows are targeted",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "No filter remains"
+      },
+      {
+        "level": 2,
+        "text": "Assignment applies to each row"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.033",
+    "planning_id": "plan.sql.033",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "3",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Remove only matching row"
+      },
+      {
+        "level": 2,
+        "text": "Keep other rows"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.034",
+    "planning_id": "plan.sql.034",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "COMMIT",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Finish transaction successfully"
+      },
+      {
+        "level": 2,
+        "text": "Rollback undoes changes"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.035",
+    "planning_id": "plan.sql.035",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "No",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "View normally evaluates its definition"
+      },
+      {
+        "level": 2,
+        "text": "Materialized view differs"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.036",
+    "planning_id": "plan.sql.036",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "No",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Cost and predicate shape matter"
+      },
+      {
+        "level": 2,
+        "text": "Planner may prefer scan"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  },
+  {
+    "assessment_id": "check.v2.sql.037",
+    "planning_id": "plan.sql.037",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "response_type": "free_response",
+    "reference_answer": "Poor cardinality estimates or stale/inadequate statistics",
+    "progressive_hints": [
+      {
+        "level": 1,
+        "text": "Compare predicted and observed row counts"
+      },
+      {
+        "level": 2,
+        "text": "Planner choices depend on estimates"
+      }
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "accepted_variants": [],
+    "grading_note": "Reference answer only. Review exact/semantic rubric and accepted variants before canonical grading; do not grade all free text by exact match.",
+    "provenance": "original_authored_draft"
+  }
+]

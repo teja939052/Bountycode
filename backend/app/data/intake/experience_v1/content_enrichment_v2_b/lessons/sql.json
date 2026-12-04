@@ -1,0 +1,1661 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.001",
+    "topic": "SELECT",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "SELECT: Predict query results and express data requirements precisely.",
+    "concept": "SELECT projects expressions from result rows; without ORDER BY row order is not guaranteed.",
+    "trace": [
+      "Employees(id,name,salary)",
+      "SELECT name FROM Employees",
+      "only name column"
+    ],
+    "captain_byte": {
+      "concept_narration": "SELECT projects expressions from result rows; without ORDER BY row order is not guaranteed.",
+      "trace_narration": [
+        "Employees(id,name,salary)",
+        "SELECT name FROM Employees",
+        "only name column"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.001",
+      "prompt": "Which clause selects both name and salary?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.002",
+    "topic": "WHERE",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "WHERE: Predict query results and express data requirements precisely.",
+    "concept": "WHERE retains rows whose predicate is TRUE; FALSE and UNKNOWN are discarded.",
+    "trace": [
+      "salaries 20,40,NULL",
+      "WHERE salary>30",
+      "only 40"
+    ],
+    "captain_byte": {
+      "concept_narration": "WHERE retains rows whose predicate is TRUE; FALSE and UNKNOWN are discarded.",
+      "trace_narration": [
+        "salaries 20,40,NULL",
+        "WHERE salary>30",
+        "only 40"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.002",
+      "prompt": "What rows pass salary>=40 among 20,40,NULL?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlFilter",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.003",
+    "topic": "NULL",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "NULL: Predict query results and express data requirements precisely.",
+    "concept": "NULL represents absent or unknown information; use IS NULL, not = NULL, to test it.",
+    "trace": [
+      "salary=NULL",
+      "salary=30 UNKNOWN",
+      "salary IS NULL TRUE"
+    ],
+    "captain_byte": {
+      "concept_narration": "NULL represents absent or unknown information; use IS NULL, not = NULL, to test it.",
+      "trace_narration": [
+        "salary=NULL",
+        "salary=30 UNKNOWN",
+        "salary IS NULL TRUE"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.003",
+      "prompt": "Which predicate finds missing salary?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.004",
+    "topic": "Three valued logic",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Three valued logic: Predict query results and express data requirements precisely.",
+    "concept": "SQL predicates use TRUE, FALSE and UNKNOWN; WHERE keeps TRUE only.",
+    "trace": [
+      "NULL>5 UNKNOWN",
+      "UNKNOWN AND FALSE becomes FALSE"
+    ],
+    "captain_byte": {
+      "concept_narration": "SQL predicates use TRUE, FALSE and UNKNOWN; WHERE keeps TRUE only.",
+      "trace_narration": [
+        "NULL>5 UNKNOWN",
+        "UNKNOWN AND FALSE becomes FALSE"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.004",
+      "prompt": "What is UNKNOWN OR TRUE?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.005",
+    "topic": "ORDER BY",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "ORDER BY: Predict query results and express data requirements precisely.",
+    "concept": "ORDER BY sorts final results by listed keys; add unique tie-breaker for deterministic ties.",
+    "trace": [
+      "rows (A,10),(B,20),(C,20)",
+      "ORDER BY score DESC,name ASC",
+      "B,C,A"
+    ],
+    "captain_byte": {
+      "concept_narration": "ORDER BY sorts final results by listed keys; add unique tie-breaker for deterministic ties.",
+      "trace_narration": [
+        "rows (A,10),(B,20),(C,20)",
+        "ORDER BY score DESC,name ASC",
+        "B,C,A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.005",
+      "prompt": "What comes first with ORDER BY score ASC,name ASC?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.006",
+    "topic": "DISTINCT",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "DISTINCT: Predict query results and express data requirements precisely.",
+    "concept": "DISTINCT eliminates duplicate projected rows, considering all selected expressions together.",
+    "trace": [
+      "(A,1),(A,2),(A,1)",
+      "SELECT DISTINCT name",
+      "A"
+    ],
+    "captain_byte": {
+      "concept_narration": "DISTINCT eliminates duplicate projected rows, considering all selected expressions together.",
+      "trace_narration": [
+        "(A,1),(A,2),(A,1)",
+        "SELECT DISTINCT name",
+        "A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.006",
+      "prompt": "How many rows for SELECT DISTINCT name,score?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.007",
+    "topic": "GROUP BY",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "GROUP BY: Predict query results and express data requirements precisely.",
+    "concept": "GROUP BY forms groups with equal key values and allows aggregate calculations per group.",
+    "trace": [
+      "(IT,10),(IT,20),(HR,5)",
+      "group IT sum30, HR sum5"
+    ],
+    "captain_byte": {
+      "concept_narration": "GROUP BY forms groups with equal key values and allows aggregate calculations per group.",
+      "trace_narration": [
+        "(IT,10),(IT,20),(HR,5)",
+        "group IT sum30, HR sum5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.007",
+      "prompt": "What is COUNT(*) for IT?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlGroup",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.008",
+    "topic": "HAVING",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "HAVING: Predict query results and express data requirements precisely.",
+    "concept": "HAVING filters groups after aggregation, unlike WHERE which filters rows before grouping.",
+    "trace": [
+      "IT count2, HR count1",
+      "HAVING COUNT(*)>=2",
+      "IT"
+    ],
+    "captain_byte": {
+      "concept_narration": "HAVING filters groups after aggregation, unlike WHERE which filters rows before grouping.",
+      "trace_narration": [
+        "IT count2, HR count1",
+        "HAVING COUNT(*)>=2",
+        "IT"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.008",
+      "prompt": "Which clause filters departments by average salary>50?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlGroup",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.009",
+    "topic": "Aggregate functions",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Aggregate functions: Predict query results and express data requirements precisely.",
+    "concept": "COUNT(*) counts rows; COUNT(col) ignores NULL; SUM/AVG ignore NULL and may return NULL for no nonnull inputs.",
+    "trace": [
+      "values 10,NULL,20",
+      "COUNT(*)=3,COUNT(v)=2,SUM=30,AVG=15"
+    ],
+    "captain_byte": {
+      "concept_narration": "COUNT(*) counts rows; COUNT(col) ignores NULL; SUM/AVG ignore NULL and may return NULL for no nonnull inputs.",
+      "trace_narration": [
+        "values 10,NULL,20",
+        "COUNT(*)=3,COUNT(v)=2,SUM=30,AVG=15"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.009",
+      "prompt": "What is COUNT(v) for NULL,NULL?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlGroup",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.010",
+    "topic": "INNER JOIN",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "INNER JOIN: Predict query results and express data requirements precisely.",
+    "concept": "INNER JOIN returns row combinations meeting the join condition; unmatched rows are excluded.",
+    "trace": [
+      "employees dept 1,2; departments 1,3",
+      "ON dept=id",
+      "only matching 1"
+    ],
+    "captain_byte": {
+      "concept_narration": "INNER JOIN returns row combinations meeting the join condition; unmatched rows are excluded.",
+      "trace_narration": [
+        "employees dept 1,2; departments 1,3",
+        "ON dept=id",
+        "only matching 1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.010",
+      "prompt": "Does employee dept2 appear?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlJoin",
+      "scope": "teaching_only",
+      "defaults": {
+        "mode": "INNER"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.011",
+    "topic": "LEFT JOIN",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "LEFT JOIN: Predict query results and express data requirements precisely.",
+    "concept": "LEFT JOIN retains every left row and fills right columns with NULL if unmatched.",
+    "trace": [
+      "employee A dept1,B dept2; department 1 IT",
+      "A IT,B NULL"
+    ],
+    "captain_byte": {
+      "concept_narration": "LEFT JOIN retains every left row and fills right columns with NULL if unmatched.",
+      "trace_narration": [
+        "employee A dept1,B dept2; department 1 IT",
+        "A IT,B NULL"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.011",
+      "prompt": "How many result rows if each department has at most one match?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlJoin",
+      "scope": "teaching_only",
+      "defaults": {
+        "mode": "LEFT"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.012",
+    "topic": "RIGHT JOIN",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "RIGHT JOIN: Predict query results and express data requirements precisely.",
+    "concept": "RIGHT JOIN preserves all right rows and NULL-extends unmatched left rows; can rewrite as LEFT JOIN with sides swapped.",
+    "trace": [
+      "employees dept1 only; departments 1,2",
+      "right join",
+      "dept1 matched,dept2 NULL employee"
+    ],
+    "captain_byte": {
+      "concept_narration": "RIGHT JOIN preserves all right rows and NULL-extends unmatched left rows; can rewrite as LEFT JOIN with sides swapped.",
+      "trace_narration": [
+        "employees dept1 only; departments 1,2",
+        "right join",
+        "dept1 matched,dept2 NULL employee"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.012",
+      "prompt": "Which unmatched department is preserved?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlJoin",
+      "scope": "teaching_only",
+      "defaults": {
+        "mode": "RIGHT"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.013",
+    "topic": "FULL JOIN",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "FULL JOIN: Predict query results and express data requirements precisely.",
+    "concept": "FULL OUTER JOIN retains matches and unmatched rows from both sides, with NULL extension.",
+    "trace": [
+      "A keys1,2; B keys2,3",
+      "results (1,NULL),(2,2),(NULL,3)"
+    ],
+    "captain_byte": {
+      "concept_narration": "FULL OUTER JOIN retains matches and unmatched rows from both sides, with NULL extension.",
+      "trace_narration": [
+        "A keys1,2; B keys2,3",
+        "results (1,NULL),(2,2),(NULL,3)"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.013",
+      "prompt": "How many rows with unique keys in this example?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlJoin",
+      "scope": "teaching_only",
+      "defaults": {
+        "mode": "FULL"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.014",
+    "topic": "Cross join",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Cross join: Predict query results and express data requirements precisely.",
+    "concept": "CROSS JOIN forms Cartesian product: every left row combined with every right row.",
+    "trace": [
+      "A=[a,b], B=[1,2,3]",
+      "a1,a2,a3,b1,b2,b3"
+    ],
+    "captain_byte": {
+      "concept_narration": "CROSS JOIN forms Cartesian product: every left row combined with every right row.",
+      "trace_narration": [
+        "A=[a,b], B=[1,2,3]",
+        "a1,a2,a3,b1,b2,b3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.014",
+      "prompt": "How many rows for 4 left and 5 right rows?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sqlJoin",
+      "scope": "teaching_only",
+      "defaults": {
+        "mode": "CROSS"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.015",
+    "topic": "Self join",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Self join: Predict query results and express data requirements precisely.",
+    "concept": "A self join uses aliases for different roles of the same table.",
+    "trace": [
+      "Employees e has manager_id",
+      "join Employees m ON e.manager_id=m.id",
+      "employee and manager names"
+    ],
+    "captain_byte": {
+      "concept_narration": "A self join uses aliases for different roles of the same table.",
+      "trace_narration": [
+        "Employees e has manager_id",
+        "join Employees m ON e.manager_id=m.id",
+        "employee and manager names"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.015",
+      "prompt": "Why use aliases e and m?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.016",
+    "topic": "Subqueries",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Subqueries: Predict query results and express data requirements precisely.",
+    "concept": "A subquery returns a value, row or relation for an outer query; scalar subqueries require at most one row.",
+    "trace": [
+      "WHERE salary>(SELECT AVG(salary) FROM Emp)",
+      "compare each employee with average"
+    ],
+    "captain_byte": {
+      "concept_narration": "A subquery returns a value, row or relation for an outer query; scalar subqueries require at most one row.",
+      "trace_narration": [
+        "WHERE salary>(SELECT AVG(salary) FROM Emp)",
+        "compare each employee with average"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.016",
+      "prompt": "What condition selects salaries above 30 if scalar average is 30?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.017",
+    "topic": "Correlated subqueries",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Correlated subqueries: Predict query results and express data requirements precisely.",
+    "concept": "A correlated subquery references outer row values; optimizer may transform it but semantics depend on outer row.",
+    "trace": [
+      "employee e",
+      "compare salary to AVG of employees WHERE dept=e.dept",
+      "department-specific comparison"
+    ],
+    "captain_byte": {
+      "concept_narration": "A correlated subquery references outer row values; optimizer may transform it but semantics depend on outer row.",
+      "trace_narration": [
+        "employee e",
+        "compare salary to AVG of employees WHERE dept=e.dept",
+        "department-specific comparison"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.017",
+      "prompt": "Which department average is used for an HR employee?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.018",
+    "topic": "EXISTS",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "EXISTS: Predict query results and express data requirements precisely.",
+    "concept": "EXISTS tests whether subquery returns any row, independent of selected expressions.",
+    "trace": [
+      "customer A orders2, B orders0",
+      "WHERE EXISTS matching order",
+      "A"
+    ],
+    "captain_byte": {
+      "concept_narration": "EXISTS tests whether subquery returns any row, independent of selected expressions.",
+      "trace_narration": [
+        "customer A orders2, B orders0",
+        "WHERE EXISTS matching order",
+        "A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.018",
+      "prompt": "Does SELECT NULL inside EXISTS make a returned row false?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.019",
+    "topic": "IN and NULL",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "IN and NULL: Predict query results and express data requirements precisely.",
+    "concept": "IN is equality against alternatives; NOT IN with NULL can become UNKNOWN when no equal match exists.",
+    "trace": [
+      "x=3; list (1,NULL)",
+      "IN UNKNOWN",
+      "NOT IN UNKNOWN"
+    ],
+    "captain_byte": {
+      "concept_narration": "IN is equality against alternatives; NOT IN with NULL can become UNKNOWN when no equal match exists.",
+      "trace_narration": [
+        "x=3; list (1,NULL)",
+        "IN UNKNOWN",
+        "NOT IN UNKNOWN"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.019",
+      "prompt": "Does WHERE 3 NOT IN (1,NULL) keep the row?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.020",
+    "topic": "UNION",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "UNION: Predict query results and express data requirements precisely.",
+    "concept": "UNION combines compatible result sets and eliminates duplicates; UNION ALL retains them.",
+    "trace": [
+      "[1,2] UNION [2,3]",
+      "1,2,3"
+    ],
+    "captain_byte": {
+      "concept_narration": "UNION combines compatible result sets and eliminates duplicates; UNION ALL retains them.",
+      "trace_narration": [
+        "[1,2] UNION [2,3]",
+        "1,2,3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.020",
+      "prompt": "How many rows with UNION ALL?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.021",
+    "topic": "INTERSECT",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "INTERSECT: Predict query results and express data requirements precisely.",
+    "concept": "INTERSECT returns distinct rows common to both compatible result sets by default.",
+    "trace": [
+      "[1,2,2] INTERSECT [2,3]",
+      "2"
+    ],
+    "captain_byte": {
+      "concept_narration": "INTERSECT returns distinct rows common to both compatible result sets by default.",
+      "trace_narration": [
+        "[1,2,2] INTERSECT [2,3]",
+        "2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.021",
+      "prompt": "What is intersection of [1,4] and [2,4,5]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.022",
+    "topic": "EXCEPT",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "EXCEPT: Predict query results and express data requirements precisely.",
+    "concept": "EXCEPT returns distinct rows in first result but not second by default.",
+    "trace": [
+      "[1,2,3] EXCEPT [2,4]",
+      "1,3"
+    ],
+    "captain_byte": {
+      "concept_narration": "EXCEPT returns distinct rows in first result but not second by default.",
+      "trace_narration": [
+        "[1,2,3] EXCEPT [2,4]",
+        "1,3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.022",
+      "prompt": "What is [2,3] EXCEPT [1,2]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.023",
+    "topic": "CTE",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "CTE: Predict query results and express data requirements precisely.",
+    "concept": "WITH defines named query expressions for use in a statement; materialization behavior depends on database and query.",
+    "trace": [
+      "WITH totals AS (SELECT dept,SUM(salary) ... GROUP BY dept)",
+      "SELECT from totals"
+    ],
+    "captain_byte": {
+      "concept_narration": "WITH defines named query expressions for use in a statement; materialization behavior depends on database and query.",
+      "trace_narration": [
+        "WITH totals AS (SELECT dept,SUM(salary) ... GROUP BY dept)",
+        "SELECT from totals"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.023",
+      "prompt": "Does a normal CTE automatically create a persistent table?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.024",
+    "topic": "Recursive CTE",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Recursive CTE: Predict query results and express data requirements precisely.",
+    "concept": "A recursive CTE combines anchor rows with recursive expansion until no new working rows remain; guard cycles and termination.",
+    "trace": [
+      "anchor n=1",
+      "recursively n+1 while n<3",
+      "1,2,3"
+    ],
+    "captain_byte": {
+      "concept_narration": "A recursive CTE combines anchor rows with recursive expansion until no new working rows remain; guard cycles and termination.",
+      "trace_narration": [
+        "anchor n=1",
+        "recursively n+1 while n<3",
+        "1,2,3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.024",
+      "prompt": "What last n with predicate n<5 on current row?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.025",
+    "topic": "Window functions",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Window functions: Predict query results and express data requirements precisely.",
+    "concept": "Window functions compute across related rows while retaining each result row, unlike grouped aggregates.",
+    "trace": [
+      "IT salaries10,20",
+      "SUM(salary) OVER(PARTITION BY dept)",
+      "each IT row shows30"
+    ],
+    "captain_byte": {
+      "concept_narration": "Window functions compute across related rows while retaining each result row, unlike grouped aggregates.",
+      "trace_narration": [
+        "IT salaries10,20",
+        "SUM(salary) OVER(PARTITION BY dept)",
+        "each IT row shows30"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.025",
+      "prompt": "How many IT rows remain after the window calculation?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.026",
+    "topic": "ROW_NUMBER",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "ROW_NUMBER: Predict query results and express data requirements precisely.",
+    "concept": "ROW_NUMBER assigns consecutive numbers in window ordering; use tie-breaker for deterministic ranking.",
+    "trace": [
+      "scores A20,B20,C10 order score DESC,name ASC",
+      "A1,B2,C3"
+    ],
+    "captain_byte": {
+      "concept_narration": "ROW_NUMBER assigns consecutive numbers in window ordering; use tie-breaker for deterministic ranking.",
+      "trace_narration": [
+        "scores A20,B20,C10 order score DESC,name ASC",
+        "A1,B2,C3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.026",
+      "prompt": "What number for B?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.027",
+    "topic": "RANK",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "RANK: Predict query results and express data requirements precisely.",
+    "concept": "RANK assigns equal ranks to ties and leaves gaps after them; DENSE_RANK leaves no gaps.",
+    "trace": [
+      "scores 20,20,10",
+      "RANK 1,1,3",
+      "DENSE_RANK 1,1,2"
+    ],
+    "captain_byte": {
+      "concept_narration": "RANK assigns equal ranks to ties and leaves gaps after them; DENSE_RANK leaves no gaps.",
+      "trace_narration": [
+        "scores 20,20,10",
+        "RANK 1,1,3",
+        "DENSE_RANK 1,1,2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.027",
+      "prompt": "What is RANK of lowest score?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.028",
+    "topic": "Running totals",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Running totals: Predict query results and express data requirements precisely.",
+    "concept": "Use ordered window aggregate with explicit ROWS frame for deterministic cumulative totals; unique order helps.",
+    "trace": [
+      "values by id 2,5,3",
+      "SUM OVER ORDER BY id ROWS UNBOUNDED PRECEDING",
+      "2,7,10"
+    ],
+    "captain_byte": {
+      "concept_narration": "Use ordered window aggregate with explicit ROWS frame for deterministic cumulative totals; unique order helps.",
+      "trace_narration": [
+        "values by id 2,5,3",
+        "SUM OVER ORDER BY id ROWS UNBOUNDED PRECEDING",
+        "2,7,10"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.028",
+      "prompt": "What running total at third row?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.029",
+    "topic": "CASE",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "CASE: Predict query results and express data requirements precisely.",
+    "concept": "CASE evaluates WHEN conditions in order and returns corresponding expression; ELSE supplies fallback.",
+    "trace": [
+      "score75",
+      "CASE WHEN >=90 A WHEN >=60 pass ELSE fail",
+      "pass"
+    ],
+    "captain_byte": {
+      "concept_narration": "CASE evaluates WHEN conditions in order and returns corresponding expression; ELSE supplies fallback.",
+      "trace_narration": [
+        "score75",
+        "CASE WHEN >=90 A WHEN >=60 pass ELSE fail",
+        "pass"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.029",
+      "prompt": "What result for score95?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.029",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.030",
+    "topic": "Constraints",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Constraints: Predict query results and express data requirements precisely.",
+    "concept": "Database constraints enforce data invariants such as NOT NULL, UNIQUE, CHECK and referential integrity.",
+    "trace": [
+      "CHECK salary>=0",
+      "insert -1 rejected; NOT NULL separately rejects NULL"
+    ],
+    "captain_byte": {
+      "concept_narration": "Database constraints enforce data invariants such as NOT NULL, UNIQUE, CHECK and referential integrity.",
+      "trace_narration": [
+        "CHECK salary>=0",
+        "insert -1 rejected; NOT NULL separately rejects NULL"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.030",
+      "prompt": "Does CHECK salary>=0 by itself necessarily reject NULL in SQL?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.030",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.031",
+    "topic": "INSERT",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "INSERT: Predict query results and express data requirements precisely.",
+    "concept": "INSERT adds rows; explicitly list target columns and use bound parameters in application code.",
+    "trace": [
+      "INSERT INTO emp(id,name) VALUES (1,'A')",
+      "one new row"
+    ],
+    "captain_byte": {
+      "concept_narration": "INSERT adds rows; explicitly list target columns and use bound parameters in application code.",
+      "trace_narration": [
+        "INSERT INTO emp(id,name) VALUES (1,'A')",
+        "one new row"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.031",
+      "prompt": "Which statement adds another row?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.031",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.032",
+    "topic": "UPDATE",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "UPDATE: Predict query results and express data requirements precisely.",
+    "concept": "UPDATE changes matching rows; WHERE is essential to restrict scope when not updating all.",
+    "trace": [
+      "employees ids1,2",
+      "UPDATE emp SET salary=30 WHERE id=2",
+      "only second changes"
+    ],
+    "captain_byte": {
+      "concept_narration": "UPDATE changes matching rows; WHERE is essential to restrict scope when not updating all.",
+      "trace_narration": [
+        "employees ids1,2",
+        "UPDATE emp SET salary=30 WHERE id=2",
+        "only second changes"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.032",
+      "prompt": "What happens if WHERE is omitted?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.032",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.033",
+    "topic": "DELETE",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "DELETE: Predict query results and express data requirements precisely.",
+    "concept": "DELETE removes matching rows subject to constraints and transaction rules; WHERE limits affected rows.",
+    "trace": [
+      "ids1,2,3",
+      "DELETE FROM emp WHERE id=2",
+      "1,3 remain"
+    ],
+    "captain_byte": {
+      "concept_narration": "DELETE removes matching rows subject to constraints and transaction rules; WHERE limits affected rows.",
+      "trace_narration": [
+        "ids1,2,3",
+        "DELETE FROM emp WHERE id=2",
+        "1,3 remain"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.033",
+      "prompt": "Which ids remain if then deleting id=1?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.033",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.034",
+    "topic": "Transactions",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Transactions: Predict query results and express data requirements precisely.",
+    "concept": "Transactions group operations into atomic units with COMMIT or ROLLBACK; isolation controls concurrent visibility.",
+    "trace": [
+      "BEGIN",
+      "debit A10",
+      "credit B10",
+      "failure",
+      "ROLLBACK reverses both"
+    ],
+    "captain_byte": {
+      "concept_narration": "Transactions group operations into atomic units with COMMIT or ROLLBACK; isolation controls concurrent visibility.",
+      "trace_narration": [
+        "BEGIN",
+        "debit A10",
+        "credit B10",
+        "failure",
+        "ROLLBACK reverses both"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.034",
+      "prompt": "Which command makes successful pending changes durable under normal configured guarantees?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.034",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.035",
+    "topic": "Views",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Views: Predict query results and express data requirements precisely.",
+    "concept": "A normal view stores a query definition and exposes its result as a relation; not necessarily stored rows.",
+    "trace": [
+      "CREATE VIEW active AS SELECT ... WHERE active=true",
+      "query view",
+      "underlying current rows"
+    ],
+    "captain_byte": {
+      "concept_narration": "A normal view stores a query definition and exposes its result as a relation; not necessarily stored rows.",
+      "trace_narration": [
+        "CREATE VIEW active AS SELECT ... WHERE active=true",
+        "query view",
+        "underlying current rows"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.035",
+      "prompt": "Does an ordinary view necessarily store an independent copy of every row?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.035",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.036",
+    "topic": "Indexes",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Indexes: Predict query results and express data requirements precisely.",
+    "concept": "Indexes trade storage and update work for faster suitable lookups or ordering; optimizer decides whether to use them.",
+    "trace": [
+      "index on id",
+      "seek id=42",
+      "fetch matching row rather than scan all"
+    ],
+    "captain_byte": {
+      "concept_narration": "Indexes trade storage and update work for faster suitable lookups or ordering; optimizer decides whether to use them.",
+      "trace_narration": [
+        "index on id",
+        "seek id=42",
+        "fetch matching row rather than scan all"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.036",
+      "prompt": "Does creating an index guarantee every query uses it?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.036",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.sql.037",
+    "topic": "Query plans",
+    "domain": "sql",
+    "domain_label": "SQL",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Query plans: Predict query results and express data requirements precisely.",
+    "concept": "A query plan describes scans, joins and aggregations selected by optimizer; EXPLAIN and runtime analysis help diagnose performance.",
+    "trace": [
+      "filter on selective key",
+      "index scan candidate",
+      "compare estimated and actual rows"
+    ],
+    "captain_byte": {
+      "concept_narration": "A query plan describes scans, joins and aggregations selected by optimizer; EXPLAIN and runtime analysis help diagnose performance.",
+      "trace_narration": [
+        "filter on selective key",
+        "index scan candidate",
+        "compare estimated and actual rows"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.sql.037",
+      "prompt": "What can a large estimate-vs-actual row mismatch suggest?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.sql.037",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

@@ -1,0 +1,2181 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.001",
+    "topic": "Names and objects",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Names and objects: Predict Python behavior and write dependable code.",
+    "concept": "Assignment binds a name to an object; it does not automatically copy that object.",
+    "trace": [
+      "a=[1]; b=a",
+      "b.append(2)",
+      "a is [1,2]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Assignment binds a name to an object; it does not automatically copy that object.",
+      "trace_narration": [
+        "a=[1]; b=a",
+        "b.append(2)",
+        "a is [1,2]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.001",
+      "prompt": "What is a after b.append(3)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.002",
+    "topic": "Numbers",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Numbers: Predict Python behavior and write dependable code.",
+    "concept": "Python int has arbitrary precision subject to resources; float is binary floating point with rounding.",
+    "trace": [
+      "7//3=2",
+      "7/3≈2.333",
+      "7%3=1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Python int has arbitrary precision subject to resources; float is binary floating point with rounding.",
+      "trace_narration": [
+        "7//3=2",
+        "7/3≈2.333",
+        "7%3=1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.002",
+      "prompt": "What is -7//3?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.003",
+    "topic": "Strings",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Strings: Predict Python behavior and write dependable code.",
+    "concept": "Strings are immutable Unicode sequences; operations return new strings.",
+    "trace": [
+      "s='cat'",
+      "s.upper() returns CAT",
+      "original s unchanged"
+    ],
+    "captain_byte": {
+      "concept_narration": "Strings are immutable Unicode sequences; operations return new strings.",
+      "trace_narration": [
+        "s='cat'",
+        "s.upper() returns CAT",
+        "original s unchanged"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.003",
+      "prompt": "What is s if upper() is called without assigning the result?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.004",
+    "topic": "Slicing",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Slicing: Predict Python behavior and write dependable code.",
+    "concept": "Slices select start-inclusive, stop-exclusive indices with optional step.",
+    "trace": [
+      "a=[0,1,2,3,4]",
+      "a[1:4:2]",
+      "[1,3]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Slices select start-inclusive, stop-exclusive indices with optional step.",
+      "trace_narration": [
+        "a=[0,1,2,3,4]",
+        "a[1:4:2]",
+        "[1,3]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.004",
+      "prompt": "What is a[::-1]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.005",
+    "topic": "Lists",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Lists: Predict Python behavior and write dependable code.",
+    "concept": "Lists are mutable ordered sequences supporting indexed access and append.",
+    "trace": [
+      "a=[2,4]",
+      "append(6)",
+      "a[1]=9",
+      "[2,9,6]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Lists are mutable ordered sequences supporting indexed access and append.",
+      "trace_narration": [
+        "a=[2,4]",
+        "append(6)",
+        "a[1]=9",
+        "[2,9,6]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.005",
+      "prompt": "What is len(a) afterward?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.006",
+    "topic": "Tuples",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Tuples: Predict Python behavior and write dependable code.",
+    "concept": "Tuples are immutable sequences, though their contained objects can be mutable.",
+    "trace": [
+      "t=(1,[2])",
+      "t[1].append(3)",
+      "(1,[2,3])"
+    ],
+    "captain_byte": {
+      "concept_narration": "Tuples are immutable sequences, though their contained objects can be mutable.",
+      "trace_narration": [
+        "t=(1,[2])",
+        "t[1].append(3)",
+        "(1,[2,3])"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.006",
+      "prompt": "Can t[0]=5 succeed?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.007",
+    "topic": "Sets",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Sets: Predict Python behavior and write dependable code.",
+    "concept": "Sets store distinct hashable elements and support union, intersection and difference.",
+    "trace": [
+      "{1,2} & {2,3}",
+      "{2}"
+    ],
+    "captain_byte": {
+      "concept_narration": "Sets store distinct hashable elements and support union, intersection and difference.",
+      "trace_narration": [
+        "{1,2} & {2,3}",
+        "{2}"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.007",
+      "prompt": "What is {1,2} - {2,3}?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.008",
+    "topic": "Dictionaries",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dictionaries: Predict Python behavior and write dependable code.",
+    "concept": "Dictionaries map hashable keys to values and preserve insertion order in modern Python.",
+    "trace": [
+      "d={'a':1}",
+      "d['b']=2",
+      "d['a']=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Dictionaries map hashable keys to values and preserve insertion order in modern Python.",
+      "trace_narration": [
+        "d={'a':1}",
+        "d['b']=2",
+        "d['a']=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.008",
+      "prompt": "How many keys are present?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.009",
+    "topic": "Mutability",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Mutability: Predict Python behavior and write dependable code.",
+    "concept": "Mutable objects can change in place; immutable objects require a new value for changes.",
+    "trace": [
+      "a=[1]; a.append(2) modifies list",
+      "s='a'; s+='b' rebinds string"
+    ],
+    "captain_byte": {
+      "concept_narration": "Mutable objects can change in place; immutable objects require a new value for changes.",
+      "trace_narration": [
+        "a=[1]; a.append(2) modifies list",
+        "s='a'; s+='b' rebinds string"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.009",
+      "prompt": "Is int mutable?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.010",
+    "topic": "Aliasing",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Aliasing: Predict Python behavior and write dependable code.",
+    "concept": "Aliasing occurs when multiple names refer to the same object; changes through one alias are visible through others.",
+    "trace": [
+      "a=[0]; b=a",
+      "b[0]=7",
+      "a[0]=7"
+    ],
+    "captain_byte": {
+      "concept_narration": "Aliasing occurs when multiple names refer to the same object; changes through one alias are visible through others.",
+      "trace_narration": [
+        "a=[0]; b=a",
+        "b[0]=7",
+        "a[0]=7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.010",
+      "prompt": "Does b is a evaluate True?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.011",
+    "topic": "Shallow copy",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Shallow copy: Predict Python behavior and write dependable code.",
+    "concept": "A shallow copy duplicates the outer container but shares nested objects.",
+    "trace": [
+      "a=[[1]]; b=a.copy()",
+      "b[0].append(2)",
+      "a=[[1,2]]"
+    ],
+    "captain_byte": {
+      "concept_narration": "A shallow copy duplicates the outer container but shares nested objects.",
+      "trace_narration": [
+        "a=[[1]]; b=a.copy()",
+        "b[0].append(2)",
+        "a=[[1,2]]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.011",
+      "prompt": "Does appending a new outer item to b also append to a?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.012",
+    "topic": "Deep copy",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Deep copy: Predict Python behavior and write dependable code.",
+    "concept": "deepcopy recursively copies supported nested objects and handles repeated references through memoization.",
+    "trace": [
+      "a=[[1]]; b=deepcopy(a)",
+      "b[0].append(2)",
+      "a unchanged"
+    ],
+    "captain_byte": {
+      "concept_narration": "deepcopy recursively copies supported nested objects and handles repeated references through memoization.",
+      "trace_narration": [
+        "a=[[1]]; b=deepcopy(a)",
+        "b[0].append(2)",
+        "a unchanged"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.012",
+      "prompt": "What is a[0] after mutating b[0] in this example?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.013",
+    "topic": "Truthiness",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Truthiness: Predict Python behavior and write dependable code.",
+    "concept": "Zero, None and empty built-in containers are falsey; nonempty strings are truthy even if their text is 'False'.",
+    "trace": [
+      "bool([])=False",
+      "bool('0')=True"
+    ],
+    "captain_byte": {
+      "concept_narration": "Zero, None and empty built-in containers are falsey; nonempty strings are truthy even if their text is 'False'.",
+      "trace_narration": [
+        "bool([])=False",
+        "bool('0')=True"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.013",
+      "prompt": "What is bool('False')?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.014",
+    "topic": "Operators",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Operators: Predict Python behavior and write dependable code.",
+    "concept": "Arithmetic, comparison and Boolean operators have distinct semantics; and/or return selected operands.",
+    "trace": [
+      "0 or 5",
+      "5; 3 and 7",
+      "7"
+    ],
+    "captain_byte": {
+      "concept_narration": "Arithmetic, comparison and Boolean operators have distinct semantics; and/or return selected operands.",
+      "trace_narration": [
+        "0 or 5",
+        "5; 3 and 7",
+        "7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.014",
+      "prompt": "What is [] or 'default'?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.015",
+    "topic": "Branching",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Branching: Predict Python behavior and write dependable code.",
+    "concept": "if/elif/else selects the first truthy branch; later branches are skipped.",
+    "trace": [
+      "x=7",
+      "if x>10 false",
+      "elif x>5 true",
+      "branch B"
+    ],
+    "captain_byte": {
+      "concept_narration": "if/elif/else selects the first truthy branch; later branches are skipped.",
+      "trace_narration": [
+        "x=7",
+        "if x>10 false",
+        "elif x>5 true",
+        "branch B"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.015",
+      "prompt": "Which branch executes for x=12?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.016",
+    "topic": "Loops",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Loops: Predict Python behavior and write dependable code.",
+    "concept": "for iterates over an iterable; while repeats while a condition is truthy.",
+    "trace": [
+      "for x in [2,4,6]",
+      "visits 2 then 4 then 6"
+    ],
+    "captain_byte": {
+      "concept_narration": "for iterates over an iterable; while repeats while a condition is truthy.",
+      "trace_narration": [
+        "for x in [2,4,6]",
+        "visits 2 then 4 then 6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.016",
+      "prompt": "What is sum(x for x in [2,4,6])?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.017",
+    "topic": "Range",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Range: Predict Python behavior and write dependable code.",
+    "concept": "range represents an arithmetic sequence with exclusive stop and optional step.",
+    "trace": [
+      "range(2,9,3)",
+      "2,5,8"
+    ],
+    "captain_byte": {
+      "concept_narration": "range represents an arithmetic sequence with exclusive stop and optional step.",
+      "trace_narration": [
+        "range(2,9,3)",
+        "2,5,8"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.017",
+      "prompt": "What is list(range(5,0,-2))?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "loop",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.018",
+    "topic": "Comprehensions",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Comprehensions: Predict Python behavior and write dependable code.",
+    "concept": "Comprehensions build collections by transforming and optionally filtering iterable elements.",
+    "trace": [
+      "[x*x for x in range(5) if x%2==0]",
+      "[0,4,16]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Comprehensions build collections by transforming and optionally filtering iterable elements.",
+      "trace_narration": [
+        "[x*x for x in range(5) if x%2==0]",
+        "[0,4,16]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.018",
+      "prompt": "What is [x+1 for x in [1,3] if x>1]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.019",
+    "topic": "Functions",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Functions: Predict Python behavior and write dependable code.",
+    "concept": "def creates a callable with parameters; return supplies a result or None when absent.",
+    "trace": [
+      "def f(x): return x*2",
+      "f(5)=10"
+    ],
+    "captain_byte": {
+      "concept_narration": "def creates a callable with parameters; return supplies a result or None when absent.",
+      "trace_narration": [
+        "def f(x): return x*2",
+        "f(5)=10"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.019",
+      "prompt": "What does a function with no executed return statement return?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.020",
+    "topic": "Arguments",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Arguments: Predict Python behavior and write dependable code.",
+    "concept": "Python supports positional, keyword, default and variadic parameters; binding follows the function signature.",
+    "trace": [
+      "def f(a,b=2): return a+b",
+      "f(3,b=4)=7"
+    ],
+    "captain_byte": {
+      "concept_narration": "Python supports positional, keyword, default and variadic parameters; binding follows the function signature.",
+      "trace_narration": [
+        "def f(a,b=2): return a+b",
+        "f(3,b=4)=7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.020",
+      "prompt": "What is f(3)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.021",
+    "topic": "Mutable defaults",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Mutable defaults: Predict Python behavior and write dependable code.",
+    "concept": "Default objects are evaluated when the function is defined and reused; use None for a fresh list per call.",
+    "trace": [
+      "def f(x,a=[]): a.append(x); return a",
+      "f(1) then f(2) returns [1,2]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Default objects are evaluated when the function is defined and reused; use None for a fresh list per call.",
+      "trace_narration": [
+        "def f(x,a=[]): a.append(x); return a",
+        "f(1) then f(2) returns [1,2]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.021",
+      "prompt": "What does f(3) return after those calls?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.022",
+    "topic": "Scope",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Scope: Predict Python behavior and write dependable code.",
+    "concept": "Python resolves names through local, enclosing, global and built-in scopes; assignment usually creates a local binding.",
+    "trace": [
+      "x=1 outside",
+      "function x=2 local",
+      "outside still 1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Python resolves names through local, enclosing, global and built-in scopes; assignment usually creates a local binding.",
+      "trace_narration": [
+        "x=1 outside",
+        "function x=2 local",
+        "outside still 1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.022",
+      "prompt": "What is global x after the function returns?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.023",
+    "topic": "Closures",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Closures: Predict Python behavior and write dependable code.",
+    "concept": "A closure retains access to enclosing bindings after the enclosing function returns.",
+    "trace": [
+      "make(n) returns lambda x: x+n",
+      "add3=make(3)",
+      "add3(4)=7"
+    ],
+    "captain_byte": {
+      "concept_narration": "A closure retains access to enclosing bindings after the enclosing function returns.",
+      "trace_narration": [
+        "make(n) returns lambda x: x+n",
+        "add3=make(3)",
+        "add3(4)=7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.023",
+      "prompt": "What is add3(10)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.024",
+    "topic": "Lambda",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Lambda: Predict Python behavior and write dependable code.",
+    "concept": "A lambda creates a small anonymous function containing one expression.",
+    "trace": [
+      "key=lambda x: x[1]",
+      "sort [(a,3),(b,1)] by second value"
+    ],
+    "captain_byte": {
+      "concept_narration": "A lambda creates a small anonymous function containing one expression.",
+      "trace_narration": [
+        "key=lambda x: x[1]",
+        "sort [(a,3),(b,1)] by second value"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.024",
+      "prompt": "Which pair comes first?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.025",
+    "topic": "Decorators",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Decorators: Predict Python behavior and write dependable code.",
+    "concept": "A decorator transforms or wraps a function at definition time; @d is approximately f=d(f).",
+    "trace": [
+      "d wraps f",
+      "wrapper logs then calls f",
+      "f() now invokes wrapper"
+    ],
+    "captain_byte": {
+      "concept_narration": "A decorator transforms or wraps a function at definition time; @d is approximately f=d(f).",
+      "trace_narration": [
+        "d wraps f",
+        "wrapper logs then calls f",
+        "f() now invokes wrapper"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.025",
+      "prompt": "When is the decorator expression applied?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.026",
+    "topic": "Iterators",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Iterators: Predict Python behavior and write dependable code.",
+    "concept": "An iterator supplies successive values via next and raises StopIteration when exhausted.",
+    "trace": [
+      "it=iter([4,5])",
+      "next 4",
+      "next 5",
+      "next raises StopIteration"
+    ],
+    "captain_byte": {
+      "concept_narration": "An iterator supplies successive values via next and raises StopIteration when exhausted.",
+      "trace_narration": [
+        "it=iter([4,5])",
+        "next 4",
+        "next 5",
+        "next raises StopIteration"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.026",
+      "prompt": "Does calling iter(it) restart an ordinary iterator?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.027",
+    "topic": "Generators",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Generators: Predict Python behavior and write dependable code.",
+    "concept": "A generator yields values lazily, pausing execution between yields.",
+    "trace": [
+      "def g(): yield 1; yield 2",
+      "next(gobj)=1",
+      "next=2"
+    ],
+    "captain_byte": {
+      "concept_narration": "A generator yields values lazily, pausing execution between yields.",
+      "trace_narration": [
+        "def g(): yield 1; yield 2",
+        "next(gobj)=1",
+        "next=2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.027",
+      "prompt": "What happens on the third next(gobj)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.028",
+    "topic": "Exceptions",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Exceptions: Predict Python behavior and write dependable code.",
+    "concept": "try/except catches matching exceptions; finally runs during normal exit or unwinding.",
+    "trace": [
+      "int('x') raises ValueError",
+      "matching except runs",
+      "finally runs"
+    ],
+    "captain_byte": {
+      "concept_narration": "try/except catches matching exceptions; finally runs during normal exit or unwinding.",
+      "trace_narration": [
+        "int('x') raises ValueError",
+        "matching except runs",
+        "finally runs"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.028",
+      "prompt": "Which exception does int('abc') normally raise?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.029",
+    "topic": "Context managers",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Context managers: Predict Python behavior and write dependable code.",
+    "concept": "with invokes enter/exit methods to manage resources and cleanup even when exceptions occur.",
+    "trace": [
+      "with open(...) as f",
+      "read",
+      "leave block",
+      "file closed"
+    ],
+    "captain_byte": {
+      "concept_narration": "with invokes enter/exit methods to manage resources and cleanup even when exceptions occur.",
+      "trace_narration": [
+        "with open(...) as f",
+        "read",
+        "leave block",
+        "file closed"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.029",
+      "prompt": "Is f normally closed when an exception leaves the with block?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.029",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.030",
+    "topic": "Files",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Files: Predict Python behavior and write dependable code.",
+    "concept": "Use context managers, explicit modes and encodings for text I/O; read returns content.",
+    "trace": [
+      "with open('a.txt','w',encoding='utf-8') as f",
+      "write 'hi'",
+      "close"
+    ],
+    "captain_byte": {
+      "concept_narration": "Use context managers, explicit modes and encodings for text I/O; read returns content.",
+      "trace_narration": [
+        "with open('a.txt','w',encoding='utf-8') as f",
+        "write 'hi'",
+        "close"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.030",
+      "prompt": "Does mode 'w' normally truncate an existing file?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.030",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.031",
+    "topic": "Modules",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Modules: Predict Python behavior and write dependable code.",
+    "concept": "A module is a Python code unit imported as an object; imported top-level code normally executes once per interpreter cache.",
+    "trace": [
+      "import math",
+      "math.sqrt(9)=3.0"
+    ],
+    "captain_byte": {
+      "concept_narration": "A module is a Python code unit imported as an object; imported top-level code normally executes once per interpreter cache.",
+      "trace_narration": [
+        "import math",
+        "math.sqrt(9)=3.0"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.031",
+      "prompt": "What is math.sqrt(16)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.031",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.032",
+    "topic": "Packages",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Packages: Predict Python behavior and write dependable code.",
+    "concept": "Packages organize modules into import namespaces; regular packages commonly have __init__.py, namespace packages may not.",
+    "trace": [
+      "pkg/util.py",
+      "from pkg import util",
+      "util.f()"
+    ],
+    "captain_byte": {
+      "concept_narration": "Packages organize modules into import namespaces; regular packages commonly have __init__.py, namespace packages may not.",
+      "trace_narration": [
+        "pkg/util.py",
+        "from pkg import util",
+        "util.f()"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.032",
+      "prompt": "Must every Python package have __init__.py under modern Python?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.032",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.033",
+    "topic": "Classes",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Classes: Predict Python behavior and write dependable code.",
+    "concept": "Classes define behavior and construct instances; methods normally receive the instance as self.",
+    "trace": [
+      "class Counter: def __init__(self): self.n=0",
+      "c=Counter()",
+      "c.n=0"
+    ],
+    "captain_byte": {
+      "concept_narration": "Classes define behavior and construct instances; methods normally receive the instance as self.",
+      "trace_narration": [
+        "class Counter: def __init__(self): self.n=0",
+        "c=Counter()",
+        "c.n=0"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.033",
+      "prompt": "What is c.n after c.n+=1?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.033",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.034",
+    "topic": "Instance attributes",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Instance attributes: Predict Python behavior and write dependable code.",
+    "concept": "Instance attributes belong to individual objects; assignment through self sets that object's state.",
+    "trace": [
+      "a=Counter(); b=Counter()",
+      "a.n=9",
+      "b.n remains 0"
+    ],
+    "captain_byte": {
+      "concept_narration": "Instance attributes belong to individual objects; assignment through self sets that object's state.",
+      "trace_narration": [
+        "a=Counter(); b=Counter()",
+        "a.n=9",
+        "b.n remains 0"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.034",
+      "prompt": "Does a.n=9 automatically update b.n?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.034",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.035",
+    "topic": "Class attributes",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Class attributes: Predict Python behavior and write dependable code.",
+    "concept": "Class attributes are looked up through instances when no instance attribute shadows them; mutable class attributes can be shared.",
+    "trace": [
+      "class C: x=1",
+      "a=C(); b=C(); a.x=4",
+      "b.x=1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Class attributes are looked up through instances when no instance attribute shadows them; mutable class attributes can be shared.",
+      "trace_narration": [
+        "class C: x=1",
+        "a=C(); b=C(); a.x=4",
+        "b.x=1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.035",
+      "prompt": "What is C.x after assigning a.x=4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.035",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.036",
+    "topic": "Inheritance",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Inheritance: Predict Python behavior and write dependable code.",
+    "concept": "A subclass reuses and overrides base behavior; super supports cooperative method calls.",
+    "trace": [
+      "Base.f returns A",
+      "Child overrides f returns B",
+      "Child().f()=B"
+    ],
+    "captain_byte": {
+      "concept_narration": "A subclass reuses and overrides base behavior; super supports cooperative method calls.",
+      "trace_narration": [
+        "Base.f returns A",
+        "Child overrides f returns B",
+        "Child().f()=B"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.036",
+      "prompt": "Which method runs for Child().f() if Child does not override f?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.036",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.037",
+    "topic": "MRO",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "MRO: Predict Python behavior and write dependable code.",
+    "concept": "Python's method resolution order determines attribute lookup in multiple inheritance, using C3 linearization.",
+    "trace": [
+      "class C(A,B) with unrelated bases defining f",
+      "lookup C,A,B,object"
+    ],
+    "captain_byte": {
+      "concept_narration": "Python's method resolution order determines attribute lookup in multiple inheritance, using C3 linearization.",
+      "trace_narration": [
+        "class C(A,B) with unrelated bases defining f",
+        "lookup C,A,B,object"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.037",
+      "prompt": "Which f is chosen if C has no f and A and B do?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.037",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.038",
+    "topic": "Properties",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Properties: Predict Python behavior and write dependable code.",
+    "concept": "property exposes controlled attribute access through getter and optional setter methods.",
+    "trace": [
+      "p.radius getter returns _r",
+      "setter rejects negative values"
+    ],
+    "captain_byte": {
+      "concept_narration": "property exposes controlled attribute access through getter and optional setter methods.",
+      "trace_narration": [
+        "p.radius getter returns _r",
+        "setter rejects negative values"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.038",
+      "prompt": "Does p.radius=−1 bypass a rejecting property setter?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.038",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.039",
+    "topic": "Dataclasses",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dataclasses: Predict Python behavior and write dependable code.",
+    "concept": "dataclass generates common methods such as __init__ and __repr__ from annotated fields; default_factory creates fresh mutable defaults.",
+    "trace": [
+      "@dataclass class P: x:int; y:int",
+      "P(2,3).x=2"
+    ],
+    "captain_byte": {
+      "concept_narration": "dataclass generates common methods such as __init__ and __repr__ from annotated fields; default_factory creates fresh mutable defaults.",
+      "trace_narration": [
+        "@dataclass class P: x:int; y:int",
+        "P(2,3).x=2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.039",
+      "prompt": "Which dataclass field option creates a fresh list for each instance?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.039",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.040",
+    "topic": "Type hints",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Type hints: Predict Python behavior and write dependable code.",
+    "concept": "Annotations describe intended types for tools and readers; Python does not generally enforce them at runtime.",
+    "trace": [
+      "def f(x:int)->int: return x",
+      "f('hi') still returns hi absent checks"
+    ],
+    "captain_byte": {
+      "concept_narration": "Annotations describe intended types for tools and readers; Python does not generally enforce them at runtime.",
+      "trace_narration": [
+        "def f(x:int)->int: return x",
+        "f('hi') still returns hi absent checks"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.040",
+      "prompt": "Do annotations alone reject every wrong runtime argument type?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.040",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.041",
+    "topic": "Equality and identity",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Equality and identity: Predict Python behavior and write dependable code.",
+    "concept": "== compares values using equality protocol; is checks whether two references denote one object.",
+    "trace": [
+      "a=[1]; b=[1]",
+      "a==b True",
+      "a is b False"
+    ],
+    "captain_byte": {
+      "concept_narration": "== compares values using equality protocol; is checks whether two references denote one object.",
+      "trace_narration": [
+        "a=[1]; b=[1]",
+        "a==b True",
+        "a is b False"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.041",
+      "prompt": "What is a is a?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.041",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.042",
+    "topic": "Hashability",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Hashability: Predict Python behavior and write dependable code.",
+    "concept": "Hashable objects have stable hash values consistent with equality; mutable lists are unhashable.",
+    "trace": [
+      "d={(1,2):'ok'} valid",
+      "d[[1,2]] invalid"
+    ],
+    "captain_byte": {
+      "concept_narration": "Hashable objects have stable hash values consistent with equality; mutable lists are unhashable.",
+      "trace_narration": [
+        "d={(1,2):'ok'} valid",
+        "d[[1,2]] invalid"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.042",
+      "prompt": "Can a tuple containing a list be a dictionary key?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.042",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.043",
+    "topic": "Sorting",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Sorting: Predict Python behavior and write dependable code.",
+    "concept": "sorted returns a new list; list.sort mutates in place; Python sorting is stable.",
+    "trace": [
+      "a=[3,1,2]",
+      "b=sorted(a)=[1,2,3]",
+      "a unchanged"
+    ],
+    "captain_byte": {
+      "concept_narration": "sorted returns a new list; list.sort mutates in place; Python sorting is stable.",
+      "trace_narration": [
+        "a=[3,1,2]",
+        "b=sorted(a)=[1,2,3]",
+        "a unchanged"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.043",
+      "prompt": "What does a.sort() return?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.043",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.044",
+    "topic": "Collections",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Collections: Predict Python behavior and write dependable code.",
+    "concept": "collections offers specialized containers such as Counter and deque.",
+    "trace": [
+      "Counter('aba')",
+      "a:2,b:1"
+    ],
+    "captain_byte": {
+      "concept_narration": "collections offers specialized containers such as Counter and deque.",
+      "trace_narration": [
+        "Counter('aba')",
+        "a:2,b:1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.044",
+      "prompt": "What is Counter('banana')['a']?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.044",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.045",
+    "topic": "Heapq",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Heapq: Predict Python behavior and write dependable code.",
+    "concept": "heapq maintains a min-heap in a list; heappop removes the smallest item.",
+    "trace": [
+      "heapify([5,1,3])",
+      "heappop returns 1",
+      "next smallest 3"
+    ],
+    "captain_byte": {
+      "concept_narration": "heapq maintains a min-heap in a list; heappop removes the smallest item.",
+      "trace_narration": [
+        "heapify([5,1,3])",
+        "heappop returns 1",
+        "next smallest 3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.045",
+      "prompt": "What does heappop return next?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.045",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.046",
+    "topic": "Bisect",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bisect: Predict Python behavior and write dependable code.",
+    "concept": "bisect_left returns insertion index before existing equals in a sorted sequence; bisect_right returns after equals.",
+    "trace": [
+      "[1,3,3,5]",
+      "bisect_left(3)=1",
+      "bisect_right(3)=3"
+    ],
+    "captain_byte": {
+      "concept_narration": "bisect_left returns insertion index before existing equals in a sorted sequence; bisect_right returns after equals.",
+      "trace_narration": [
+        "[1,3,3,5]",
+        "bisect_left(3)=1",
+        "bisect_right(3)=3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.046",
+      "prompt": "What is bisect_left([1,3,3,5],4)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.046",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.047",
+    "topic": "Recursion",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Recursion: Predict Python behavior and write dependable code.",
+    "concept": "Recursive functions need a base case and progress; Python limits recursion depth.",
+    "trace": [
+      "fact(3)",
+      "3*fact(2)",
+      "3*2*fact(1)",
+      "6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Recursive functions need a base case and progress; Python limits recursion depth.",
+      "trace_narration": [
+        "fact(3)",
+        "3*fact(2)",
+        "3*2*fact(1)",
+        "6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.047",
+      "prompt": "What is fact(4) with fact(1)=1?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.047",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.048",
+    "topic": "Testing",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Testing: Predict Python behavior and write dependable code.",
+    "concept": "Use repeatable tests with explicit assertions and edge cases; test behavior rather than implementation details.",
+    "trace": [
+      "reverse tested on [],[1],[1,2]",
+      "expected [],[1],[2,1]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Use repeatable tests with explicit assertions and edge cases; test behavior rather than implementation details.",
+      "trace_narration": [
+        "reverse tested on [],[1],[1,2]",
+        "expected [],[1],[2,1]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.048",
+      "prompt": "What expected value should a reverse([]) test assert?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.048",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.049",
+    "topic": "Virtual environments",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Virtual environments: Predict Python behavior and write dependable code.",
+    "concept": "A virtual environment isolates installed Python packages from other environments; activate or invoke its interpreter explicitly.",
+    "trace": [
+      "python -m venv .venv",
+      "use .venv interpreter",
+      "install dependencies there"
+    ],
+    "captain_byte": {
+      "concept_narration": "A virtual environment isolates installed Python packages from other environments; activate or invoke its interpreter explicitly.",
+      "trace_narration": [
+        "python -m venv .venv",
+        "use .venv interpreter",
+        "install dependencies there"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.049",
+      "prompt": "Does a virtual environment necessarily change the system Python installation?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.049",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.python.050",
+    "topic": "Async basics",
+    "domain": "python",
+    "domain_label": "Python",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Async basics: Predict Python behavior and write dependable code.",
+    "concept": "async functions return coroutine objects; await suspends the current coroutine while awaiting compatible work, enabling cooperative concurrency.",
+    "trace": [
+      "async task awaits I/O",
+      "event loop runs another ready task",
+      "original resumes"
+    ],
+    "captain_byte": {
+      "concept_narration": "async functions return coroutine objects; await suspends the current coroutine while awaiting compatible work, enabling cooperative concurrency.",
+      "trace_narration": [
+        "async task awaits I/O",
+        "event loop runs another ready task",
+        "original resumes"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.python.050",
+      "prompt": "Does declaring a CPU-heavy function async automatically run it in parallel?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.python.050",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

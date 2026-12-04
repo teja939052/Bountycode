@@ -1,0 +1,1866 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.001",
+    "topic": "Number systems",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Number systems: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Place value depends on base; each digit contributes digit times base raised to position.",
+    "trace": [
+      "binary 1011",
+      "8+0+2+1",
+      "decimal11"
+    ],
+    "captain_byte": {
+      "concept_narration": "Place value depends on base; each digit contributes digit times base raised to position.",
+      "trace_narration": [
+        "binary 1011",
+        "8+0+2+1",
+        "decimal11"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.001",
+      "prompt": "Convert binary 1101 to decimal.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.002",
+    "topic": "Divisibility",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Divisibility: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Divisibility rules identify exact factors; for 3 and 9 use digit sum in decimal.",
+    "trace": [
+      "372",
+      "digit sum12",
+      "divisible by3 but not9"
+    ],
+    "captain_byte": {
+      "concept_narration": "Divisibility rules identify exact factors; for 3 and 9 use digit sum in decimal.",
+      "trace_narration": [
+        "372",
+        "digit sum12",
+        "divisible by3 but not9"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.002",
+      "prompt": "Is 729 divisible by9?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.003",
+    "topic": "HCF LCM",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "HCF LCM: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "HCF is greatest common divisor; LCM is least positive common multiple; for positive a,b product equals HCF times LCM.",
+    "trace": [
+      "12=2²*3,18=2*3²",
+      "HCF6, LCM36"
+    ],
+    "captain_byte": {
+      "concept_narration": "HCF is greatest common divisor; LCM is least positive common multiple; for positive a,b product equals HCF times LCM.",
+      "trace_narration": [
+        "12=2²*3,18=2*3²",
+        "HCF6, LCM36"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.003",
+      "prompt": "Find LCM of 8 and12.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "gcd",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.004",
+    "topic": "Fractions",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Fractions: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Use common denominators for addition and multiply numerators/denominators for products; simplify by common factors.",
+    "trace": [
+      "1/3+1/6",
+      "2/6+1/6",
+      "1/2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Use common denominators for addition and multiply numerators/denominators for products; simplify by common factors.",
+      "trace_narration": [
+        "1/3+1/6",
+        "2/6+1/6",
+        "1/2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.004",
+      "prompt": "Compute 3/4−1/6.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.005",
+    "topic": "Decimals",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Decimals: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Decimal place values are powers of ten; align decimal points for addition and track scales in multiplication.",
+    "trace": [
+      "1.2*0.3",
+      "12*3=36",
+      "two decimal places",
+      "0.36"
+    ],
+    "captain_byte": {
+      "concept_narration": "Decimal place values are powers of ten; align decimal points for addition and track scales in multiplication.",
+      "trace_narration": [
+        "1.2*0.3",
+        "12*3=36",
+        "two decimal places",
+        "0.36"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.005",
+      "prompt": "Compute 0.4*0.25.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.006",
+    "topic": "Percentages",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Percentages: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "p percent means p/100; identify the correct base before calculating percentage change.",
+    "trace": [
+      "20% of 250",
+      "0.2*250",
+      "50"
+    ],
+    "captain_byte": {
+      "concept_narration": "p percent means p/100; identify the correct base before calculating percentage change.",
+      "trace_narration": [
+        "20% of 250",
+        "0.2*250",
+        "50"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.006",
+      "prompt": "What is 15% of 360?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "percent",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.007",
+    "topic": "Successive percentages",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Successive percentages: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Sequential changes multiply factors rather than adding rates.",
+    "trace": [
+      "100 increased20%→120",
+      "decreased20%→96",
+      "net −4%"
+    ],
+    "captain_byte": {
+      "concept_narration": "Sequential changes multiply factors rather than adding rates.",
+      "trace_narration": [
+        "100 increased20%→120",
+        "decreased20%→96",
+        "net −4%"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.007",
+      "prompt": "What is net change after +10% then −10%?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "percent",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.008",
+    "topic": "Profit loss",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Profit loss: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Profit equals selling price minus cost; ordinary profit percentage uses cost as denominator.",
+    "trace": [
+      "cost200,sell250",
+      "profit50",
+      "25%"
+    ],
+    "captain_byte": {
+      "concept_narration": "Profit equals selling price minus cost; ordinary profit percentage uses cost as denominator.",
+      "trace_narration": [
+        "cost200,sell250",
+        "profit50",
+        "25%"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.008",
+      "prompt": "Find loss percentage if cost500,sell425.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.009",
+    "topic": "Discount",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Discount: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Discount is reduction from marked price; successive discounts multiply remaining price factors.",
+    "trace": [
+      "marked1000,20% off →800",
+      "another10% off→720"
+    ],
+    "captain_byte": {
+      "concept_narration": "Discount is reduction from marked price; successive discounts multiply remaining price factors.",
+      "trace_narration": [
+        "marked1000,20% off →800",
+        "another10% off→720"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.009",
+      "prompt": "Final price of 800 after 15% discount?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "percent",
+      "scope": "teaching_only",
+      "defaults": {
+        "base": "1000",
+        "rates": "-20,-10"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.010",
+    "topic": "Simple interest",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Simple interest: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Simple interest uses principal only: I=P*r*t with annual rate as fraction and time in years.",
+    "trace": [
+      "P1000,r10%,t2",
+      "I200",
+      "amount1200"
+    ],
+    "captain_byte": {
+      "concept_narration": "Simple interest uses principal only: I=P*r*t with annual rate as fraction and time in years.",
+      "trace_narration": [
+        "P1000,r10%,t2",
+        "I200",
+        "amount1200"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.010",
+      "prompt": "Find simple interest on 2000 at 5% for3 years.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.011",
+    "topic": "Compound interest",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Compound interest: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Compounding grows current balance each period; annual amount=P(1+r)^n.",
+    "trace": [
+      "1000 at10% annually",
+      "year1 1100",
+      "year2 1210"
+    ],
+    "captain_byte": {
+      "concept_narration": "Compounding grows current balance each period; annual amount=P(1+r)^n.",
+      "trace_narration": [
+        "1000 at10% annually",
+        "year1 1100",
+        "year2 1210"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.011",
+      "prompt": "Compound interest on 1000 after 2 years at10%?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.012",
+    "topic": "Ratio",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Ratio: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "A ratio compares quantities in common units; equivalent ratios multiply or divide all terms equally.",
+    "trace": [
+      "divide 60 in 2:3",
+      "total parts5",
+      "shares24,36"
+    ],
+    "captain_byte": {
+      "concept_narration": "A ratio compares quantities in common units; equivalent ratios multiply or divide all terms equally.",
+      "trace_narration": [
+        "divide 60 in 2:3",
+        "total parts5",
+        "shares24,36"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.012",
+      "prompt": "Divide 84 in 3:4; larger share?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.013",
+    "topic": "Proportion",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Proportion: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Direct proportion keeps y/x constant; inverse proportion keeps xy constant under stated assumptions.",
+    "trace": [
+      "3 identical notebooks cost90",
+      "unit30",
+      "5 cost150"
+    ],
+    "captain_byte": {
+      "concept_narration": "Direct proportion keeps y/x constant; inverse proportion keeps xy constant under stated assumptions.",
+      "trace_narration": [
+        "3 identical notebooks cost90",
+        "unit30",
+        "5 cost150"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.013",
+      "prompt": "Cost of 7 notebooks at same unit price?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.014",
+    "topic": "Partnership",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Partnership: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Under proportional profit sharing, each partner's weight is capital times duration invested.",
+    "trace": [
+      "A invests 1000 for12 months,B2000 for6",
+      "both weight12000",
+      "equal shares"
+    ],
+    "captain_byte": {
+      "concept_narration": "Under proportional profit sharing, each partner's weight is capital times duration invested.",
+      "trace_narration": [
+        "A invests 1000 for12 months,B2000 for6",
+        "both weight12000",
+        "equal shares"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.014",
+      "prompt": "Profit 6000: what is A's share?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.015",
+    "topic": "Averages",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Averages: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Arithmetic mean is sum divided by count; changing one value changes total accordingly.",
+    "trace": [
+      "scores 10,20,30",
+      "total60",
+      "average20"
+    ],
+    "captain_byte": {
+      "concept_narration": "Arithmetic mean is sum divided by count; changing one value changes total accordingly.",
+      "trace_narration": [
+        "scores 10,20,30",
+        "total60",
+        "average20"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.015",
+      "prompt": "Add score40; new average?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.016",
+    "topic": "Weighted average",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Weighted average: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Weighted mean is sum(value*weight) divided by total weight; groups of different sizes require weighting.",
+    "trace": [
+      "2 students avg80,3 avg60",
+      "total160+180=340",
+      "avg68"
+    ],
+    "captain_byte": {
+      "concept_narration": "Weighted mean is sum(value*weight) divided by total weight; groups of different sizes require weighting.",
+      "trace_narration": [
+        "2 students avg80,3 avg60",
+        "total160+180=340",
+        "avg68"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.016",
+      "prompt": "Combined average for 4 scores averaging50 and 6 averaging70?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "weighted",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.017",
+    "topic": "Mixtures",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Mixtures: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Conserve amount of component: total solute equals sum of volumes times concentrations under additive-volume assumption.",
+    "trace": [
+      "2 L at20% +3 L at40%",
+      "solute0.4+1.2=1.6 L",
+      "32%"
+    ],
+    "captain_byte": {
+      "concept_narration": "Conserve amount of component: total solute equals sum of volumes times concentrations under additive-volume assumption.",
+      "trace_narration": [
+        "2 L at20% +3 L at40%",
+        "solute0.4+1.2=1.6 L",
+        "32%"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.017",
+      "prompt": "Mix 1 L at10% and1 L at30%; concentration?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.018",
+    "topic": "Alligation",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Alligation: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "For two concentrations bracketing target, amounts ratio low:high=(high−target):(target−low).",
+    "trace": [
+      "20%,50% to make30%",
+      "low:high=20:10=2:1"
+    ],
+    "captain_byte": {
+      "concept_narration": "For two concentrations bracketing target, amounts ratio low:high=(high−target):(target−low).",
+      "trace_narration": [
+        "20%,50% to make30%",
+        "low:high=20:10=2:1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.018",
+      "prompt": "Ratio of 10% and40% solutions for target20%?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.019",
+    "topic": "Time work",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Time work: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "If a worker completes job in t time units, constant rate=1/t; independent rates add.",
+    "trace": [
+      "A6 days,B3 days",
+      "1/6+1/3=1/2 job/day",
+      "2 days"
+    ],
+    "captain_byte": {
+      "concept_narration": "If a worker completes job in t time units, constant rate=1/t; independent rates add.",
+      "trace_narration": [
+        "A6 days,B3 days",
+        "1/6+1/3=1/2 job/day",
+        "2 days"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.019",
+      "prompt": "A4 days,B12 days together take how long?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "work",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.020",
+    "topic": "Pipes cisterns",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pipes cisterns: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Combine filling rates positively and draining rates negatively; reciprocal of positive net rate gives fill time.",
+    "trace": [
+      "fill in4h, drain in12h",
+      "net1/4−1/12=1/6 →6h"
+    ],
+    "captain_byte": {
+      "concept_narration": "Combine filling rates positively and draining rates negatively; reciprocal of positive net rate gives fill time.",
+      "trace_narration": [
+        "fill in4h, drain in12h",
+        "net1/4−1/12=1/6 →6h"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.020",
+      "prompt": "Fill in3h and drain in6h simultaneously; time?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "work",
+      "scope": "teaching_only",
+      "defaults": {
+        "mode": "drain"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.021",
+    "topic": "Speed distance time",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Speed distance time: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "For constant speed, distance=speed*time; average speed uses total distance divided by total time.",
+    "trace": [
+      "60 km/h for2h →120 km; next30 km in1h",
+      "average150/3=50"
+    ],
+    "captain_byte": {
+      "concept_narration": "For constant speed, distance=speed*time; average speed uses total distance divided by total time.",
+      "trace_narration": [
+        "60 km/h for2h →120 km; next30 km in1h",
+        "average150/3=50"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.021",
+      "prompt": "Travel 90 km in1.5h; speed?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.022",
+    "topic": "Trains",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Trains: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Crossing time equals distance needed to clear object divided by relative speed; include train length and platform length when relevant.",
+    "trace": [
+      "train120m,platform180m,speed15m/s",
+      "distance300m →20s"
+    ],
+    "captain_byte": {
+      "concept_narration": "Crossing time equals distance needed to clear object divided by relative speed; include train length and platform length when relevant.",
+      "trace_narration": [
+        "train120m,platform180m,speed15m/s",
+        "distance300m →20s"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.022",
+      "prompt": "Train100m at20m/s passes a pole in how long?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.023",
+    "topic": "Boats streams",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Boats streams: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Downstream speed=still-water speed+current; upstream=still-water speed−current.",
+    "trace": [
+      "boat10,current2 km/h",
+      "downstream12,upstream8"
+    ],
+    "captain_byte": {
+      "concept_narration": "Downstream speed=still-water speed+current; upstream=still-water speed−current.",
+      "trace_narration": [
+        "boat10,current2 km/h",
+        "downstream12,upstream8"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.023",
+      "prompt": "Time for 24km upstream at these speeds?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.024",
+    "topic": "Relative speed",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Relative speed: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "For collinear motion, closing speed is sum in opposite directions or absolute difference in same direction.",
+    "trace": [
+      "cars60 and40 km/h toward each other, distance100",
+      "closing100 →1h"
+    ],
+    "captain_byte": {
+      "concept_narration": "For collinear motion, closing speed is sum in opposite directions or absolute difference in same direction.",
+      "trace_narration": [
+        "cars60 and40 km/h toward each other, distance100",
+        "closing100 →1h"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.024",
+      "prompt": "Same direction speeds60 and40; gap40 km; catch time?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.025",
+    "topic": "Ages",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Ages: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Model present ages as variables; both ages increase by same elapsed years, keeping age difference constant.",
+    "trace": [
+      "A20,B10",
+      "after5 years25,15",
+      "difference10"
+    ],
+    "captain_byte": {
+      "concept_narration": "Model present ages as variables; both ages increase by same elapsed years, keeping age difference constant.",
+      "trace_narration": [
+        "A20,B10",
+        "after5 years25,15",
+        "difference10"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.025",
+      "prompt": "After 8 years, what is age difference?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.026",
+    "topic": "Linear equations",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Linear equations: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Preserve equality by applying same operation to both sides; isolate unknown.",
+    "trace": [
+      "3x+5=20",
+      "3x=15",
+      "x=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Preserve equality by applying same operation to both sides; isolate unknown.",
+      "trace_narration": [
+        "3x+5=20",
+        "3x=15",
+        "x=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.026",
+      "prompt": "Solve 2x−4=10.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.027",
+    "topic": "Quadratic equations",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Quadratic equations: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Quadratics ax²+bx+c=0 can be solved by factoring or formula; check roots by substitution.",
+    "trace": [
+      "x²−5x+6=0",
+      "(x−2)(x−3)=0",
+      "roots2,3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Quadratics ax²+bx+c=0 can be solved by factoring or formula; check roots by substitution.",
+      "trace_narration": [
+        "x²−5x+6=0",
+        "(x−2)(x−3)=0",
+        "roots2,3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.027",
+      "prompt": "Roots of x²−7x+12=0?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.028",
+    "topic": "Sequences",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Sequences: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Identify a rule that fits given terms; finite sequences may admit many rules, so use stated or simplest intended pattern.",
+    "trace": [
+      "2,5,8,11",
+      "differences3",
+      "arithmetic rule"
+    ],
+    "captain_byte": {
+      "concept_narration": "Identify a rule that fits given terms; finite sequences may admit many rules, so use stated or simplest intended pattern.",
+      "trace_narration": [
+        "2,5,8,11",
+        "differences3",
+        "arithmetic rule"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.028",
+      "prompt": "Next term assuming constant difference in 4,9,14,19?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.029",
+    "topic": "Arithmetic progression",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Arithmetic progression: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "AP has constant difference d; nth term a+(n−1)d; sum n(a+last)/2.",
+    "trace": [
+      "a3,d4",
+      "terms3,7,11,15",
+      "fourth15"
+    ],
+    "captain_byte": {
+      "concept_narration": "AP has constant difference d; nth term a+(n−1)d; sum n(a+last)/2.",
+      "trace_narration": [
+        "a3,d4",
+        "terms3,7,11,15",
+        "fourth15"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.029",
+      "prompt": "Sixth term for a2,d3?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.029",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.030",
+    "topic": "Geometric progression",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Geometric progression: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "GP has constant ratio r; nth term a*r^(n−1); finite sums use geometric-series formula.",
+    "trace": [
+      "a2,r3",
+      "2,6,18,54"
+    ],
+    "captain_byte": {
+      "concept_narration": "GP has constant ratio r; nth term a*r^(n−1); finite sums use geometric-series formula.",
+      "trace_narration": [
+        "a2,r3",
+        "2,6,18,54"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.030",
+      "prompt": "Fifth term for a1,r2?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.030",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.031",
+    "topic": "Permutations",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Permutations: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Permutations count ordered arrangements; choosing r from n distinct objects without replacement gives n!/(n−r)!.",
+    "trace": [
+      "3 choices for first,2 second",
+      "P(3,2)=6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Permutations count ordered arrangements; choosing r from n distinct objects without replacement gives n!/(n−r)!.",
+      "trace_narration": [
+        "3 choices for first,2 second",
+        "P(3,2)=6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.031",
+      "prompt": "How many ordered pairs from 5 distinct people without repeat?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.031",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.032",
+    "topic": "Combinations",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Combinations: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Combinations count unordered selections; C(n,r)=n!/(r!(n−r)!).",
+    "trace": [
+      "choose2 from A,B,C",
+      "AB,AC,BC →3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Combinations count unordered selections; C(n,r)=n!/(r!(n−r)!).",
+      "trace_narration": [
+        "choose2 from A,B,C",
+        "AB,AC,BC →3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.032",
+      "prompt": "How many groups of 2 from 6 people?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.032",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.033",
+    "topic": "Probability",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Probability: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "For equally likely outcomes, probability is favorable count divided by total count; use conditional or weighted models when not equally likely.",
+    "trace": [
+      "fair die",
+      "even outcomes2,4,6",
+      "3/6=1/2"
+    ],
+    "captain_byte": {
+      "concept_narration": "For equally likely outcomes, probability is favorable count divided by total count; use conditional or weighted models when not equally likely.",
+      "trace_narration": [
+        "fair die",
+        "even outcomes2,4,6",
+        "3/6=1/2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.033",
+      "prompt": "Probability of rolling greater than4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.033",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.034",
+    "topic": "Conditional probability",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Conditional probability: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "P(A given B)=P(A∩B)/P(B) when P(B)>0; restrict sample space to B.",
+    "trace": [
+      "fair die given even",
+      "outcomes2,4,6",
+      ">3 outcomes4,6 →2/3"
+    ],
+    "captain_byte": {
+      "concept_narration": "P(A given B)=P(A∩B)/P(B) when P(B)>0; restrict sample space to B.",
+      "trace_narration": [
+        "fair die given even",
+        "outcomes2,4,6",
+        ">3 outcomes4,6 →2/3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.034",
+      "prompt": "Given roll is odd, probability it exceeds3?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.034",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.035",
+    "topic": "Sets",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Sets: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Union combines elements, intersection keeps common elements; inclusion-exclusion corrects double counting.",
+    "trace": [
+      "20 like A,15 like B,5 both",
+      "union30"
+    ],
+    "captain_byte": {
+      "concept_narration": "Union combines elements, intersection keeps common elements; inclusion-exclusion corrects double counting.",
+      "trace_narration": [
+        "20 like A,15 like B,5 both",
+        "union30"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.035",
+      "prompt": "If 12 like tea,10 coffee,4 both, how many like at least one?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.035",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.036",
+    "topic": "Mensuration",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Mensuration: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Area and volume formulas depend on shape and dimensions; maintain consistent units.",
+    "trace": [
+      "rectangle length8,width3",
+      "area24",
+      "perimeter22"
+    ],
+    "captain_byte": {
+      "concept_narration": "Area and volume formulas depend on shape and dimensions; maintain consistent units.",
+      "trace_narration": [
+        "rectangle length8,width3",
+        "area24",
+        "perimeter22"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.036",
+      "prompt": "Area of circle radius7 using π=22/7?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.036",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.037",
+    "topic": "Geometry",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Geometry: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Euclidean angle and length relationships solve figures; identify right angles and similar triangles.",
+    "trace": [
+      "right triangle legs3,4",
+      "hypotenuse sqrt(9+16)=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Euclidean angle and length relationships solve figures; identify right angles and similar triangles.",
+      "trace_narration": [
+        "right triangle legs3,4",
+        "hypotenuse sqrt(9+16)=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.037",
+      "prompt": "Hypotenuse for legs6,8?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.037",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.038",
+    "topic": "Data interpretation tables",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Data interpretation tables: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Read row/column units and compute requested comparisons from table values, avoiding denominator mistakes.",
+    "trace": [
+      "sales table Jan20,Feb30,Mar50",
+      "total100",
+      "Feb share30%"
+    ],
+    "captain_byte": {
+      "concept_narration": "Read row/column units and compute requested comparisons from table values, avoiding denominator mistakes.",
+      "trace_narration": [
+        "sales table Jan20,Feb30,Mar50",
+        "total100",
+        "Feb share30%"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.038",
+      "prompt": "Percent increase from Jan20 to Feb30?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.038",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.039",
+    "topic": "Bar charts",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bar charts: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Bar height represents numeric magnitude; compare values using axis scale rather than visual impression alone.",
+    "trace": [
+      "A40,B60,C50 units",
+      "B largest",
+      "B−A=20"
+    ],
+    "captain_byte": {
+      "concept_narration": "Bar height represents numeric magnitude; compare values using axis scale rather than visual impression alone.",
+      "trace_narration": [
+        "A40,B60,C50 units",
+        "B largest",
+        "B−A=20"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.039",
+      "prompt": "B exceeds A by what percent relative to A?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.039",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.040",
+    "topic": "Pie charts",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pie charts: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "A slice represents proportion of whole; angle=360° times fraction.",
+    "trace": [
+      "total200, category50",
+      "share25%",
+      "angle90°"
+    ],
+    "captain_byte": {
+      "concept_narration": "A slice represents proportion of whole; angle=360° times fraction.",
+      "trace_narration": [
+        "total200, category50",
+        "share25%",
+        "angle90°"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.040",
+      "prompt": "Angle for category30 out of total120?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.040",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.041",
+    "topic": "Caselets",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Caselets: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Translate narrative data into organized variables or table, then apply relevant arithmetic.",
+    "trace": [
+      "shop sold 30 pens at10 and20 at15",
+      "revenues300,300",
+      "total600"
+    ],
+    "captain_byte": {
+      "concept_narration": "Translate narrative data into organized variables or table, then apply relevant arithmetic.",
+      "trace_narration": [
+        "shop sold 30 pens at10 and20 at15",
+        "revenues300,300",
+        "total600"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.041",
+      "prompt": "Average revenue per pen?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.041",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.quant.042",
+    "topic": "Estimation",
+    "domain": "quant",
+    "domain_label": "Quantitative aptitude",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Estimation: Recognize the mathematical relationship and compute a result without guessing.",
+    "concept": "Round values to convenient approximations and preserve order of magnitude; report that result is approximate.",
+    "trace": [
+      "198*49",
+      "about200*50",
+      "about10,000"
+    ],
+    "captain_byte": {
+      "concept_narration": "Round values to convenient approximations and preserve order of magnitude; report that result is approximate.",
+      "trace_narration": [
+        "198*49",
+        "about200*50",
+        "about10,000"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.quant.042",
+      "prompt": "Estimate 302*19 using nearest convenient hundreds/tens.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.quant.042",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

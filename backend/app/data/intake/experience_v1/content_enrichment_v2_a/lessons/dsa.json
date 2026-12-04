@@ -1,0 +1,3794 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.001",
+    "topic": "Arrays",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Arrays: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Arrays give constant-time indexed access to contiguous elements; scanning finds an unsorted target in linear time.",
+    "trace": [
+      "[7,2,5]",
+      "read index 0:7",
+      "index 1:2",
+      "index 2:5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Arrays give constant-time indexed access to contiguous elements; scanning finds an unsorted target in linear time.",
+      "trace_narration": [
+        "[7,2,5]",
+        "read index 0:7",
+        "index 1:2",
+        "index 2:5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.001",
+      "prompt": "Which zero-based index contains 5?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "scan",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.002",
+    "topic": "Matrices",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Matrices: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A matrix uses row and column indices; nested iteration can visit every cell in O(rows*cols).",
+    "trace": [
+      "[[1,2],[3,4]]",
+      "row 0 values 1,2",
+      "row 1 values 3,4"
+    ],
+    "captain_byte": {
+      "concept_narration": "A matrix uses row and column indices; nested iteration can visit every cell in O(rows*cols).",
+      "trace_narration": [
+        "[[1,2],[3,4]]",
+        "row 0 values 1,2",
+        "row 1 values 3,4"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.002",
+      "prompt": "What is the sum of column 1 with zero-based indices?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.003",
+    "topic": "Strings",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Strings: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A string is a sequence of characters; linear scans can compare, count or transform characters.",
+    "trace": [
+      "\"level\"",
+      "compare first/last l",
+      "e/e",
+      "middle v",
+      "palindrome"
+    ],
+    "captain_byte": {
+      "concept_narration": "A string is a sequence of characters; linear scans can compare, count or transform characters.",
+      "trace_narration": [
+        "\"level\"",
+        "compare first/last l",
+        "e/e",
+        "middle v",
+        "palindrome"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.003",
+      "prompt": "Is \"lever\" a palindrome?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.004",
+    "topic": "Hashing",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Hashing: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Hash tables map keys to buckets and use equality to resolve collisions; average constant-time operations require suitable distribution.",
+    "trace": [
+      "two-sum target 9, [2,7,4]",
+      "see 2, need 7",
+      "see 7, need 2 found"
+    ],
+    "captain_byte": {
+      "concept_narration": "Hash tables map keys to buckets and use equality to resolve collisions; average constant-time operations require suitable distribution.",
+      "trace_narration": [
+        "two-sum target 9, [2,7,4]",
+        "see 2, need 7",
+        "see 7, need 2 found"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.004",
+      "prompt": "Which indices solve target 9?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "twoSum",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.005",
+    "topic": "Frequency maps",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Frequency maps: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A frequency map counts occurrences by key and can detect repetitions or anagrams.",
+    "trace": [
+      "[4,2,4,1]",
+      "{4:1}",
+      "{4:1,2:1}",
+      "{4:2,2:1,1:1}"
+    ],
+    "captain_byte": {
+      "concept_narration": "A frequency map counts occurrences by key and can detect repetitions or anagrams.",
+      "trace_narration": [
+        "[4,2,4,1]",
+        "{4:1}",
+        "{4:1,2:1}",
+        "{4:2,2:1,1:1}"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.005",
+      "prompt": "What is frequency of 2 after appending another 2?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "frequency",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.006",
+    "topic": "Prefix sums",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Prefix sums: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Define P[0]=0 and P[i+1]=P[i]+A[i]; inclusive range l..r sum is P[r+1]-P[l].",
+    "trace": [
+      "A=[2,5,3]",
+      "P=[0,2,7,10]",
+      "sum indices 1..2=10−2=8"
+    ],
+    "captain_byte": {
+      "concept_narration": "Define P[0]=0 and P[i+1]=P[i]+A[i]; inclusive range l..r sum is P[r+1]-P[l].",
+      "trace_narration": [
+        "A=[2,5,3]",
+        "P=[0,2,7,10]",
+        "sum indices 1..2=10−2=8"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.006",
+      "prompt": "What is sum indices 0..1?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "prefix",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.007",
+    "topic": "Difference arrays",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Difference arrays: Recognize when the technique applies and trace its state correctly.",
+    "concept": "For inclusive addition l..r, add delta at l and subtract at r+1; prefix sums reconstruct the values.",
+    "trace": [
+      "five zeros",
+      "update [1,3] by 3",
+      "diff [0,3,0,0,-3,0]",
+      "values [0,3,3,3,0]"
+    ],
+    "captain_byte": {
+      "concept_narration": "For inclusive addition l..r, add delta at l and subtract at r+1; prefix sums reconstruct the values.",
+      "trace_narration": [
+        "five zeros",
+        "update [1,3] by 3",
+        "diff [0,3,0,0,-3,0]",
+        "values [0,3,3,3,0]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.007",
+      "prompt": "After also adding -2 to indices 2..4, what array results?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "difference",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.008",
+    "topic": "Two pointers",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Two pointers: Recognize when the technique applies and trace its state correctly.",
+    "concept": "On sorted arrays, compare a pair sum with target and move the pointer that can correct the mismatch.",
+    "trace": [
+      "[1,3,5,8], target 8",
+      "1+8=9 too high",
+      "right moves to 5",
+      "1+5=6 low",
+      "left moves to 3",
+      "3+5=8"
+    ],
+    "captain_byte": {
+      "concept_narration": "On sorted arrays, compare a pair sum with target and move the pointer that can correct the mismatch.",
+      "trace_narration": [
+        "[1,3,5,8], target 8",
+        "1+8=9 too high",
+        "right moves to 5",
+        "1+5=6 low",
+        "left moves to 3",
+        "3+5=8"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.008",
+      "prompt": "For target 9, which values form the first outer pair?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "twoPointers",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.009",
+    "topic": "Fixed sliding window",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Fixed sliding window: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Maintain a running aggregate for k consecutive elements; remove departing value and add incoming value.",
+    "trace": [
+      "[2,1,5,3], k=2",
+      "sum 3",
+      "remove 2 add 5 sum 6",
+      "remove 1 add 3 sum 8"
+    ],
+    "captain_byte": {
+      "concept_narration": "Maintain a running aggregate for k consecutive elements; remove departing value and add incoming value.",
+      "trace_narration": [
+        "[2,1,5,3], k=2",
+        "sum 3",
+        "remove 2 add 5 sum 6",
+        "remove 1 add 3 sum 8"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.009",
+      "prompt": "What is maximum window sum for k=2 in [4,2,1,5]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "fixedWindow",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.010",
+    "topic": "Variable sliding window",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Variable sliding window: Recognize when the technique applies and trace its state correctly.",
+    "concept": "For nonnegative values, expand right and shrink left to maintain a monotone constraint such as sum at most K.",
+    "trace": [
+      "[2,1,4], K=4",
+      "window [2,1] sum3",
+      "add4 sum7",
+      "shrink twice",
+      "[4]"
+    ],
+    "captain_byte": {
+      "concept_narration": "For nonnegative values, expand right and shrink left to maintain a monotone constraint such as sum at most K.",
+      "trace_narration": [
+        "[2,1,4], K=4",
+        "window [2,1] sum3",
+        "add4 sum7",
+        "shrink twice",
+        "[4]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.010",
+      "prompt": "What is longest subarray length with sum at most 4 in [1,2,1,3]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "variableWindow",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.011",
+    "topic": "Kadane",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Kadane: Recognize when the technique applies and trace its state correctly.",
+    "concept": "At each position, maximum ending sum is max(current value, previous ending sum plus value); track best overall.",
+    "trace": [
+      "[-2,3,-1,4]",
+      "endings -2,3,2,6",
+      "best 6"
+    ],
+    "captain_byte": {
+      "concept_narration": "At each position, maximum ending sum is max(current value, previous ending sum plus value); track best overall.",
+      "trace_narration": [
+        "[-2,3,-1,4]",
+        "endings -2,3,2,6",
+        "best 6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.011",
+      "prompt": "What is maximum nonempty subarray sum of [-5,-2,-8]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "kadane",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.012",
+    "topic": "Binary search",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Binary search: Recognize when the technique applies and trace its state correctly.",
+    "concept": "In a sorted sequence, compare midpoint with target and discard half using maintained bounds.",
+    "trace": [
+      "[1,4,6,9,12], target9",
+      "mid6 low",
+      "search right",
+      "mid9 found"
+    ],
+    "captain_byte": {
+      "concept_narration": "In a sorted sequence, compare midpoint with target and discard half using maintained bounds.",
+      "trace_narration": [
+        "[1,4,6,9,12], target9",
+        "mid6 low",
+        "search right",
+        "mid9 found"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.012",
+      "prompt": "With bounds lo=0,hi=4 inclusive, which initial midpoint index is used?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "binary",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.013",
+    "topic": "Binary search on answer",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Binary search on answer: Recognize when the technique applies and trace its state correctly.",
+    "concept": "For a monotone feasibility predicate, search the first feasible or last feasible candidate rather than array elements.",
+    "trace": [
+      "minimum capacity for [3,4,5] in 2 contiguous shipments",
+      "capacity 6 fails",
+      "7 succeeds",
+      "boundary 7"
+    ],
+    "captain_byte": {
+      "concept_narration": "For a monotone feasibility predicate, search the first feasible or last feasible candidate rather than array elements.",
+      "trace_narration": [
+        "minimum capacity for [3,4,5] in 2 contiguous shipments",
+        "capacity 6 fails",
+        "7 succeeds",
+        "boundary 7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.013",
+      "prompt": "If feasibility first becomes true at 11, what is smallest feasible candidate?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.014",
+    "topic": "Merge sort",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Merge sort: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Recursively sort halves, then merge their sorted fronts; time O(n log n), array auxiliary space O(n).",
+    "trace": [
+      "[4,1,3,2]",
+      "halves [4,1],[3,2]",
+      "sorted [1,4],[2,3]",
+      "merge [1,2,3,4]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Recursively sort halves, then merge their sorted fronts; time O(n log n), array auxiliary space O(n).",
+      "trace_narration": [
+        "[4,1,3,2]",
+        "halves [4,1],[3,2]",
+        "sorted [1,4],[2,3]",
+        "merge [1,2,3,4]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.014",
+      "prompt": "What is first emitted value when merging [2,6] and [1,5]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "mergeSort",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.015",
+    "topic": "Quick sort",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Quick sort: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Partition around a pivot, then sort partitions; average O(n log n), worst O(n²) for poor pivots.",
+    "trace": [
+      "[4,2,5,1], pivot4",
+      "less [2,1]",
+      "pivot4",
+      "greater [5]",
+      "sort less"
+    ],
+    "captain_byte": {
+      "concept_narration": "Partition around a pivot, then sort partitions; average O(n log n), worst O(n²) for poor pivots.",
+      "trace_narration": [
+        "[4,2,5,1], pivot4",
+        "less [2,1]",
+        "pivot4",
+        "greater [5]",
+        "sort less"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.015",
+      "prompt": "In a three-way partition around 3, where does value 3 belong?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "quickSort",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.016",
+    "topic": "Heap sort",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Heap sort: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Build a max heap, swap root with last unsorted element and restore heap in shrinking prefix.",
+    "trace": [
+      "[2,5,1]",
+      "max heap [5,2,1]",
+      "swap root to last [1,2,5]",
+      "restore [2,1,5]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Build a max heap, swap root with last unsorted element and restore heap in shrinking prefix.",
+      "trace_narration": [
+        "[2,5,1]",
+        "max heap [5,2,1]",
+        "swap root to last [1,2,5]",
+        "restore [2,1,5]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.016",
+      "prompt": "Which value is fixed at last position first?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.017",
+    "topic": "Counting sort",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Counting sort: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Count values over a bounded integer range; use counts or cumulative positions to place elements; O(n+k).",
+    "trace": [
+      "[2,0,2,1]",
+      "counts [1,1,2]",
+      "emit 0,1,2,2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Count values over a bounded integer range; use counts or cumulative positions to place elements; O(n+k).",
+      "trace_narration": [
+        "[2,0,2,1]",
+        "counts [1,1,2]",
+        "emit 0,1,2,2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.017",
+      "prompt": "What is count of value 3 in [3,1,3,0]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "counting",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.018",
+    "topic": "Stable sorting",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Stable sorting: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A stable sort preserves the relative order of records with equal keys.",
+    "trace": [
+      "[(A,2),(B,1),(C,2)]",
+      "sorted by key",
+      "B,A,C"
+    ],
+    "captain_byte": {
+      "concept_narration": "A stable sort preserves the relative order of records with equal keys.",
+      "trace_narration": [
+        "[(A,2),(B,1),(C,2)]",
+        "sorted by key",
+        "B,A,C"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.018",
+      "prompt": "Which record comes before C among equal key 2 records?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.019",
+    "topic": "Linked list reversal",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Linked list reversal: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Iteratively save next, redirect current.next to previous, then advance both pointers.",
+    "trace": [
+      "A→B→C",
+      "A→null",
+      "B→A",
+      "C→B→A"
+    ],
+    "captain_byte": {
+      "concept_narration": "Iteratively save next, redirect current.next to previous, then advance both pointers.",
+      "trace_narration": [
+        "A→B→C",
+        "A→null",
+        "B→A",
+        "C→B→A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.019",
+      "prompt": "What must be saved before changing current.next?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.020",
+    "topic": "Fast slow pointers",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Fast slow pointers: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Two pointers moving at different rates can locate a middle node or detect a cycle.",
+    "trace": [
+      "A→B→C→D→E",
+      "slow B fast C",
+      "slow C fast E",
+      "stop"
+    ],
+    "captain_byte": {
+      "concept_narration": "Two pointers moving at different rates can locate a middle node or detect a cycle.",
+      "trace_narration": [
+        "A→B→C→D→E",
+        "slow B fast C",
+        "slow C fast E",
+        "stop"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.020",
+      "prompt": "Which middle node is found for this odd-length list?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.021",
+    "topic": "Cycle detection",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Cycle detection: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Floyd's algorithm detects a linked-list cycle when slow and fast meet; a second phase locates entry.",
+    "trace": [
+      "A→B→C→D→B",
+      "slow B fast C",
+      "slow C fast B",
+      "slow D fast D",
+      "meeting"
+    ],
+    "captain_byte": {
+      "concept_narration": "Floyd's algorithm detects a linked-list cycle when slow and fast meet; a second phase locates entry.",
+      "trace_narration": [
+        "A→B→C→D→B",
+        "slow B fast C",
+        "slow C fast B",
+        "slow D fast D",
+        "meeting"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.021",
+      "prompt": "Can two pointers meet again in a finite acyclic list when advanced with valid end checks?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.022",
+    "topic": "Merge lists",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Merge lists: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Merge two sorted linked lists by choosing smaller head and advancing only that list.",
+    "trace": [
+      "1→4 and 2→3",
+      "choose1",
+      "choose2",
+      "choose3",
+      "append4"
+    ],
+    "captain_byte": {
+      "concept_narration": "Merge two sorted linked lists by choosing smaller head and advancing only that list.",
+      "trace_narration": [
+        "1→4 and 2→3",
+        "choose1",
+        "choose2",
+        "choose3",
+        "append4"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.022",
+      "prompt": "What is merged order of 1→5 and 2→6?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.023",
+    "topic": "Stack",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Stack: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A stack implements LIFO and supports matching delimiters, undo and depth-first traversal.",
+    "trace": [
+      "read '(' push",
+      "read '[' push",
+      "read ']' pop '['",
+      "read ')' pop '('"
+    ],
+    "captain_byte": {
+      "concept_narration": "A stack implements LIFO and supports matching delimiters, undo and depth-first traversal.",
+      "trace_narration": [
+        "read '(' push",
+        "read '[' push",
+        "read ']' pop '['",
+        "read ')' pop '('"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.023",
+      "prompt": "Is \"([)]\" balanced?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "stack",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.024",
+    "topic": "Monotonic stack",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Monotonic stack: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Maintain a stack of unresolved indices in monotone order; when a larger value arrives, resolve smaller earlier values.",
+    "trace": [
+      "[2,1,3]",
+      "push0",
+      "push1",
+      "3 pops1 and0",
+      "next greater index2 for both"
+    ],
+    "captain_byte": {
+      "concept_narration": "Maintain a stack of unresolved indices in monotone order; when a larger value arrives, resolve smaller earlier values.",
+      "trace_narration": [
+        "[2,1,3]",
+        "push0",
+        "push1",
+        "3 pops1 and0",
+        "next greater index2 for both"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.024",
+      "prompt": "What is next strictly greater value after first 2 in [2,2,4]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "nextGreater",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.025",
+    "topic": "Queue",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Queue: Recognize when the technique applies and trace its state correctly.",
+    "concept": "FIFO queues process items in arrival order and support BFS.",
+    "trace": [
+      "enqueue A,B,C",
+      "dequeue A",
+      "front B"
+    ],
+    "captain_byte": {
+      "concept_narration": "FIFO queues process items in arrival order and support BFS.",
+      "trace_narration": [
+        "enqueue A,B,C",
+        "dequeue A",
+        "front B"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.025",
+      "prompt": "Which item leaves next after A?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.026",
+    "topic": "Monotonic deque",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Monotonic deque: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Maintain candidate indices for sliding maximum in decreasing value order; evict expired indices and dominated values.",
+    "trace": [
+      "[1,3,2], k2",
+      "deque [3] after 3 removes1",
+      "window max3",
+      "add2, max3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Maintain candidate indices for sliding maximum in decreasing value order; evict expired indices and dominated values.",
+      "trace_narration": [
+        "[1,3,2], k2",
+        "deque [3] after 3 removes1",
+        "window max3",
+        "add2, max3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.026",
+      "prompt": "Maximums of [4,1,5,2] with k2?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "windowMax",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.027",
+    "topic": "Heap",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Heap: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A binary heap maintains parent priority over children; insert sifts up, remove root sifts down.",
+    "trace": [
+      "min heap [1,4,3]",
+      "insert 0",
+      "bubble to root",
+      "[0,1,3,4]"
+    ],
+    "captain_byte": {
+      "concept_narration": "A binary heap maintains parent priority over children; insert sifts up, remove root sifts down.",
+      "trace_narration": [
+        "min heap [1,4,3]",
+        "insert 0",
+        "bubble to root",
+        "[0,1,3,4]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.027",
+      "prompt": "What is minimum after removing root 0?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.028",
+    "topic": "Top K",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Top K: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Keep a min heap of size k for k largest values; replace root only when a larger candidate arrives.",
+    "trace": [
+      "k2, [3,1,5,2]",
+      "heap [1,3]",
+      "5 replaces1",
+      "2 ignored",
+      "{3,5}"
+    ],
+    "captain_byte": {
+      "concept_narration": "Keep a min heap of size k for k largest values; replace root only when a larger candidate arrives.",
+      "trace_narration": [
+        "k2, [3,1,5,2]",
+        "heap [1,3]",
+        "5 replaces1",
+        "2 ignored",
+        "{3,5}"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.028",
+      "prompt": "What are two largest values in [6,2,8,4]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.029",
+    "topic": "Intervals",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Intervals: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Sort by start and merge overlaps by extending end; define whether endpoints touch or overlap.",
+    "trace": [
+      "closed [1,3],[2,5],[7,8]",
+      "merge first two [1,5]",
+      "keep [7,8]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Sort by start and merge overlaps by extending end; define whether endpoints touch or overlap.",
+      "trace_narration": [
+        "closed [1,3],[2,5],[7,8]",
+        "merge first two [1,5]",
+        "keep [7,8]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.029",
+      "prompt": "For closed intervals [1,2] and [2,4], what merged interval results?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.029",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "intervals",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.030",
+    "topic": "Sweep line",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Sweep line: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Convert intervals into boundary events, sort events and maintain active count; tie order depends on endpoint conventions.",
+    "trace": [
+      "half-open [1,4),[2,5)",
+      "starts at1,2",
+      "active2",
+      "ends4,5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Convert intervals into boundary events, sort events and maintain active count; tie order depends on endpoint conventions.",
+      "trace_narration": [
+        "half-open [1,4),[2,5)",
+        "starts at1,2",
+        "active2",
+        "ends4,5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.030",
+      "prompt": "Maximum concurrent intervals for [1,3),[3,5)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.030",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sweep",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.031",
+    "topic": "Recursion",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Recursion: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Recursion solves smaller instances using a base case; stack frames store unfinished computation.",
+    "trace": [
+      "sum(3)=3+sum(2)",
+      "+sum(1)",
+      "+sum(0)=0",
+      "return6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Recursion solves smaller instances using a base case; stack frames store unfinished computation.",
+      "trace_narration": [
+        "sum(3)=3+sum(2)",
+        "+sum(1)",
+        "+sum(0)=0",
+        "return6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.031",
+      "prompt": "What is sum(5) for this recurrence?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.031",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.032",
+    "topic": "Backtracking",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Backtracking: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Build a partial solution, explore feasible choices, undo each choice and try alternatives.",
+    "trace": [
+      "choose A",
+      "choose B",
+      "emit AB",
+      "undo B",
+      "choose C",
+      "emit AC"
+    ],
+    "captain_byte": {
+      "concept_narration": "Build a partial solution, explore feasible choices, undo each choice and try alternatives.",
+      "trace_narration": [
+        "choose A",
+        "choose B",
+        "emit AB",
+        "undo B",
+        "choose C",
+        "emit AC"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.032",
+      "prompt": "Why undo a choice after returning from recursive branch?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.032",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.033",
+    "topic": "Subsets",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Subsets: Recognize when the technique applies and trace its state correctly.",
+    "concept": "For each distinct input position, recursively choose exclude or include; n positions give 2^n subsets.",
+    "trace": [
+      "[A,B]",
+      "exclude A/exclude B {}",
+      "{B}",
+      "{A}",
+      "{A,B}"
+    ],
+    "captain_byte": {
+      "concept_narration": "For each distinct input position, recursively choose exclude or include; n positions give 2^n subsets.",
+      "trace_narration": [
+        "[A,B]",
+        "exclude A/exclude B {}",
+        "{B}",
+        "{A}",
+        "{A,B}"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.033",
+      "prompt": "How many subsets of 3 distinct elements?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.033",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "subsets",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.034",
+    "topic": "Permutations",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Permutations: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Generate orderings by choosing each unused element per position; n distinct elements give n! permutations.",
+    "trace": [
+      "[A,B,C]",
+      "choose A",
+      "choose B or C",
+      "ABC,ACB",
+      "other first choices"
+    ],
+    "captain_byte": {
+      "concept_narration": "Generate orderings by choosing each unused element per position; n distinct elements give n! permutations.",
+      "trace_narration": [
+        "[A,B,C]",
+        "choose A",
+        "choose B or C",
+        "ABC,ACB",
+        "other first choices"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.034",
+      "prompt": "How many permutations of four distinct elements?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.034",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.035",
+    "topic": "Combination sum",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Combination sum: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Explore nondecreasing candidate choices to avoid order duplicates; for reusable positive candidates, recurse with remaining target.",
+    "trace": [
+      "candidates [2,3], target7",
+      "choose2 twice",
+      "remain3",
+      "choose3",
+      "[2,2,3]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Explore nondecreasing candidate choices to avoid order duplicates; for reusable positive candidates, recurse with remaining target.",
+      "trace_narration": [
+        "candidates [2,3], target7",
+        "choose2 twice",
+        "remain3",
+        "choose3",
+        "[2,2,3]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.035",
+      "prompt": "With reusable [2,3], what combination sums to 6 using only 3?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.035",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.036",
+    "topic": "Binary trees",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Binary trees: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A binary tree node has at most two children; recursive properties combine left and right subtrees.",
+    "trace": [
+      "root A with children B,C; B child D",
+      "leaves D,C"
+    ],
+    "captain_byte": {
+      "concept_narration": "A binary tree node has at most two children; recursive properties combine left and right subtrees.",
+      "trace_narration": [
+        "root A with children B,C; B child D",
+        "leaves D,C"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.036",
+      "prompt": "How many leaves in this tree?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.036",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.037",
+    "topic": "Tree traversals",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Tree traversals: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Preorder visits root-left-right; inorder left-root-right; postorder left-right-root; BFS by level.",
+    "trace": [
+      "root A left B right C",
+      "preorder A,B,C",
+      "inorder B,A,C",
+      "postorder B,C,A"
+    ],
+    "captain_byte": {
+      "concept_narration": "Preorder visits root-left-right; inorder left-root-right; postorder left-right-root; BFS by level.",
+      "trace_narration": [
+        "root A left B right C",
+        "preorder A,B,C",
+        "inorder B,A,C",
+        "postorder B,C,A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.037",
+      "prompt": "What is postorder for this tree?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.037",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.038",
+    "topic": "BST",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "BST: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A binary search tree orders keys in left subtree below node and right above, under a defined duplicate policy.",
+    "trace": [
+      "insert 5,3,8",
+      "root5,left3,right8",
+      "search8 moves right"
+    ],
+    "captain_byte": {
+      "concept_narration": "A binary search tree orders keys in left subtree below node and right above, under a defined duplicate policy.",
+      "trace_narration": [
+        "insert 5,3,8",
+        "root5,left3,right8",
+        "search8 moves right"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.038",
+      "prompt": "Where would distinct key4 be inserted?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.038",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.039",
+    "topic": "Lowest common ancestor",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Lowest common ancestor: Recognize when the technique applies and trace its state correctly.",
+    "concept": "LCA is deepest node that is ancestor of both targets; for BSTs, compare both keys against current node.",
+    "trace": [
+      "BST root5,left3,right8; 3 children2,4",
+      "LCA(2,4)=3"
+    ],
+    "captain_byte": {
+      "concept_narration": "LCA is deepest node that is ancestor of both targets; for BSTs, compare both keys against current node.",
+      "trace_narration": [
+        "BST root5,left3,right8; 3 children2,4",
+        "LCA(2,4)=3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.039",
+      "prompt": "What is LCA(2,8)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.039",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.040",
+    "topic": "Tree diameter",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Tree diameter: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Diameter is longest path between two nodes; in edge units, combine left and right subtree heights at every node.",
+    "trace": [
+      "root A with children B,C; B child D",
+      "path D-B-A-C has 3 edges"
+    ],
+    "captain_byte": {
+      "concept_narration": "Diameter is longest path between two nodes; in edge units, combine left and right subtree heights at every node.",
+      "trace_narration": [
+        "root A with children B,C; B child D",
+        "path D-B-A-C has 3 edges"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.040",
+      "prompt": "What is diameter in edges of a three-node chain?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.040",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.041",
+    "topic": "Trie",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Trie: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A trie stores strings by shared prefixes; terminal markers distinguish words from prefixes.",
+    "trace": [
+      "insert cat,car",
+      "c→a shared",
+      "t and r terminal branches"
+    ],
+    "captain_byte": {
+      "concept_narration": "A trie stores strings by shared prefixes; terminal markers distinguish words from prefixes.",
+      "trace_narration": [
+        "insert cat,car",
+        "c→a shared",
+        "t and r terminal branches"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.041",
+      "prompt": "Is \"ca\" necessarily a stored word?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.041",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.042",
+    "topic": "Graph representation",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Graph representation: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Adjacency lists store neighbors and suit sparse graphs; adjacency matrices allow direct edge lookup with O(V²) space.",
+    "trace": [
+      "undirected edges A-B,A-C",
+      "list A:[B,C],B:[A],C:[A]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Adjacency lists store neighbors and suit sparse graphs; adjacency matrices allow direct edge lookup with O(V²) space.",
+      "trace_narration": [
+        "undirected edges A-B,A-C",
+        "list A:[B,C],B:[A],C:[A]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.042",
+      "prompt": "How many adjacency entries represent 3 undirected non-self edges?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.042",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "bfs",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.043",
+    "topic": "BFS",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "BFS: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Breadth-first search explores a graph level by level using a queue; it finds shortest edge-count paths in unweighted graphs.",
+    "trace": [
+      "A connects B,C; B connects D",
+      "enqueue A",
+      "visit B,C",
+      "visit D"
+    ],
+    "captain_byte": {
+      "concept_narration": "Breadth-first search explores a graph level by level using a queue; it finds shortest edge-count paths in unweighted graphs.",
+      "trace_narration": [
+        "A connects B,C; B connects D",
+        "enqueue A",
+        "visit B,C",
+        "visit D"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.043",
+      "prompt": "What is unweighted distance from A to D?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.043",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "bfs",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.044",
+    "topic": "DFS",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "DFS: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Depth-first search explores a branch before backtracking, using recursion or explicit stack and visited set.",
+    "trace": [
+      "A neighbors B,C; B neighbor D",
+      "visit A,B,D",
+      "backtrack",
+      "C"
+    ],
+    "captain_byte": {
+      "concept_narration": "Depth-first search explores a branch before backtracking, using recursion or explicit stack and visited set.",
+      "trace_narration": [
+        "A neighbors B,C; B neighbor D",
+        "visit A,B,D",
+        "backtrack",
+        "C"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.044",
+      "prompt": "Why mark vertices visited in cyclic graphs?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.044",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "dfs",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.045",
+    "topic": "Connected components",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Connected components: Recognize when the technique applies and trace its state correctly.",
+    "concept": "In an undirected graph, start a traversal at each unvisited vertex; each traversal discovers one component.",
+    "trace": [
+      "edges A-B and C-D, isolated E",
+      "components {A,B},{C,D},{E}"
+    ],
+    "captain_byte": {
+      "concept_narration": "In an undirected graph, start a traversal at each unvisited vertex; each traversal discovers one component.",
+      "trace_narration": [
+        "edges A-B and C-D, isolated E",
+        "components {A,B},{C,D},{E}"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.045",
+      "prompt": "How many components?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.045",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.046",
+    "topic": "Cycle detection directed",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Cycle detection directed: Recognize when the technique applies and trace its state correctly.",
+    "concept": "DFS detects a directed cycle via an edge to an active recursion-stack vertex, not merely any visited vertex.",
+    "trace": [
+      "A→B→C→A",
+      "A active",
+      "B active",
+      "C active",
+      "edge to active A"
+    ],
+    "captain_byte": {
+      "concept_narration": "DFS detects a directed cycle via an edge to an active recursion-stack vertex, not merely any visited vertex.",
+      "trace_narration": [
+        "A→B→C→A",
+        "A active",
+        "B active",
+        "C active",
+        "edge to active A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.046",
+      "prompt": "Does an edge to an already finished vertex alone prove a directed cycle?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.046",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.047",
+    "topic": "Topological sort",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Topological sort: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A topological order puts every directed edge's source before destination; exists exactly for DAGs.",
+    "trace": [
+      "A→C,B→C",
+      "zero indegree A,B",
+      "remove both",
+      "C becomes eligible"
+    ],
+    "captain_byte": {
+      "concept_narration": "A topological order puts every directed edge's source before destination; exists exactly for DAGs.",
+      "trace_narration": [
+        "A→C,B→C",
+        "zero indegree A,B",
+        "remove both",
+        "C becomes eligible"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.047",
+      "prompt": "Can graph A→B→A have a topological ordering?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.047",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "topo",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.048",
+    "topic": "Dijkstra",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dijkstra: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Dijkstra finalizes lowest tentative distance and relaxes outgoing edges; requires nonnegative edge weights.",
+    "trace": [
+      "A→B=4,A→C=1,C→B=2",
+      "C finalized1",
+      "B improved to3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Dijkstra finalizes lowest tentative distance and relaxes outgoing edges; requires nonnegative edge weights.",
+      "trace_narration": [
+        "A→B=4,A→C=1,C→B=2",
+        "C finalized1",
+        "B improved to3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.048",
+      "prompt": "Shortest distance A to B?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.048",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "dijkstra",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.049",
+    "topic": "Bellman Ford",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bellman Ford: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Relax all edges up to V−1 passes; an additional reachable relaxation signals a negative-weight cycle.",
+    "trace": [
+      "A→B=4,A→C=5,B→C=−2",
+      "relax B4",
+      "C min(5,2)=2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Relax all edges up to V−1 passes; an additional reachable relaxation signals a negative-weight cycle.",
+      "trace_narration": [
+        "A→B=4,A→C=5,B→C=−2",
+        "relax B4",
+        "C min(5,2)=2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.049",
+      "prompt": "Can Bellman-Ford handle negative edges without reachable negative cycles?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.049",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.050",
+    "topic": "Floyd Warshall",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Floyd Warshall: Recognize when the technique applies and trace its state correctly.",
+    "concept": "All-pairs DP considers intermediate vertices k; update d[i,j]=min(d[i,j],d[i,k]+d[k,j]).",
+    "trace": [
+      "A→B=3,B→C=2,A→C=9",
+      "via B cost5",
+      "replace9 by5"
+    ],
+    "captain_byte": {
+      "concept_narration": "All-pairs DP considers intermediate vertices k; update d[i,j]=min(d[i,j],d[i,k]+d[k,j]).",
+      "trace_narration": [
+        "A→B=3,B→C=2,A→C=9",
+        "via B cost5",
+        "replace9 by5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.050",
+      "prompt": "What is updated A→C cost?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.050",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.051",
+    "topic": "Union find",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Union find: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Disjoint-set union tracks representatives; path compression and union by size/rank make repeated operations efficient.",
+    "trace": [
+      "parents separate A,B,C",
+      "union A,B",
+      "union B,C",
+      "all share representative"
+    ],
+    "captain_byte": {
+      "concept_narration": "Disjoint-set union tracks representatives; path compression and union by size/rank make repeated operations efficient.",
+      "trace_narration": [
+        "parents separate A,B,C",
+        "union A,B",
+        "union B,C",
+        "all share representative"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.051",
+      "prompt": "Does find(A)==find(C) after both unions?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.051",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "unionFind",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.052",
+    "topic": "Kruskal",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Kruskal: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Sort undirected weighted edges ascending; add edge if it joins different DSU components to build minimum spanning tree or forest.",
+    "trace": [
+      "AB1,BC2,AC4",
+      "take AB",
+      "take BC",
+      "reject AC cycle"
+    ],
+    "captain_byte": {
+      "concept_narration": "Sort undirected weighted edges ascending; add edge if it joins different DSU components to build minimum spanning tree or forest.",
+      "trace_narration": [
+        "AB1,BC2,AC4",
+        "take AB",
+        "take BC",
+        "reject AC cycle"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.052",
+      "prompt": "Total MST weight?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.052",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.053",
+    "topic": "Prim",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Prim: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Grow an MST from a vertex by repeatedly adding cheapest edge crossing from tree to outside.",
+    "trace": [
+      "start A; AB2,AC5,BC1",
+      "choose AB2",
+      "choose BC1",
+      "all reached"
+    ],
+    "captain_byte": {
+      "concept_narration": "Grow an MST from a vertex by repeatedly adding cheapest edge crossing from tree to outside.",
+      "trace_narration": [
+        "start A; AB2,AC5,BC1",
+        "choose AB2",
+        "choose BC1",
+        "all reached"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.053",
+      "prompt": "Total tree cost?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.053",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.054",
+    "topic": "Bipartite graphs",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bipartite graphs: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A graph is bipartite iff it can be colored with two colors so adjacent vertices differ, equivalently no odd cycle for undirected graphs.",
+    "trace": [
+      "A-B-C-D-A",
+      "colors 0,1,0,1",
+      "valid"
+    ],
+    "captain_byte": {
+      "concept_narration": "A graph is bipartite iff it can be colored with two colors so adjacent vertices differ, equivalently no odd cycle for undirected graphs.",
+      "trace_narration": [
+        "A-B-C-D-A",
+        "colors 0,1,0,1",
+        "valid"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.054",
+      "prompt": "Can a triangle be two-colored?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.054",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.055",
+    "topic": "Greedy",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Greedy: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Greedy chooses locally best decisions; correctness requires a proof such as exchange argument, not intuition alone.",
+    "trace": [
+      "unit-profit interval scheduling",
+      "earliest finish leaves maximum room",
+      "repeat"
+    ],
+    "captain_byte": {
+      "concept_narration": "Greedy chooses locally best decisions; correctness requires a proof such as exchange argument, not intuition alone.",
+      "trace_narration": [
+        "unit-profit interval scheduling",
+        "earliest finish leaves maximum room",
+        "repeat"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.055",
+      "prompt": "Does largest coin first always minimize coin count for arbitrary denominations?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.055",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "activity",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.056",
+    "topic": "Activity selection",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Activity selection: Recognize when the technique applies and trace its state correctly.",
+    "concept": "For maximum number of nonoverlapping unweighted intervals, choose earliest finish then compatible next.",
+    "trace": [
+      "[0,5],[0,2],[2,3],[3,4]",
+      "pick [0,2]",
+      "[2,3]",
+      "[3,4]"
+    ],
+    "captain_byte": {
+      "concept_narration": "For maximum number of nonoverlapping unweighted intervals, choose earliest finish then compatible next.",
+      "trace_narration": [
+        "[0,5],[0,2],[2,3],[3,4]",
+        "pick [0,2]",
+        "[2,3]",
+        "[3,4]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.056",
+      "prompt": "How many selected when touching endpoints permitted?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.056",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "activity",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.057",
+    "topic": "Dynamic programming",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dynamic programming: Recognize when the technique applies and trace its state correctly.",
+    "concept": "DP stores solutions to overlapping subproblems; define state, recurrence, base cases and evaluation order.",
+    "trace": [
+      "stairs with steps1 or2",
+      "f0=1,f1=1",
+      "f2=2",
+      "f3=3",
+      "f4=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "DP stores solutions to overlapping subproblems; define state, recurrence, base cases and evaluation order.",
+      "trace_narration": [
+        "stairs with steps1 or2",
+        "f0=1,f1=1",
+        "f2=2",
+        "f3=3",
+        "f4=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.057",
+      "prompt": "How many ways for 5 stairs?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.057",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "stairs",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.058",
+    "topic": "Memoization",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Memoization: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Top-down DP caches subproblem results; same state reuses cache instead of recomputing.",
+    "trace": [
+      "fib(4) calls fib(3),fib(2)",
+      "fib(2) computed once",
+      "cached reuse"
+    ],
+    "captain_byte": {
+      "concept_narration": "Top-down DP caches subproblem results; same state reuses cache instead of recomputing.",
+      "trace_narration": [
+        "fib(4) calls fib(3),fib(2)",
+        "fib(2) computed once",
+        "cached reuse"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.058",
+      "prompt": "What identifies a Fibonacci cache entry?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.058",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.059",
+    "topic": "Tabulation",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Tabulation: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Bottom-up DP computes smaller dependencies before larger states.",
+    "trace": [
+      "f0=0,f1=1",
+      "f2=1",
+      "f3=2",
+      "f4=3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Bottom-up DP computes smaller dependencies before larger states.",
+      "trace_narration": [
+        "f0=0,f1=1",
+        "f2=1",
+        "f3=2",
+        "f4=3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.059",
+      "prompt": "What is f5?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.059",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "stairs",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.060",
+    "topic": "Knapsack",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Knapsack: Recognize when the technique applies and trace its state correctly.",
+    "concept": "0/1 knapsack chooses each item at most once; DP compares skip with take from remaining capacity.",
+    "trace": [
+      "capacity5, items (weight2,value4),(3,5),(4,6)",
+      "combine first two",
+      "value9"
+    ],
+    "captain_byte": {
+      "concept_narration": "0/1 knapsack chooses each item at most once; DP compares skip with take from remaining capacity.",
+      "trace_narration": [
+        "capacity5, items (weight2,value4),(3,5),(4,6)",
+        "combine first two",
+        "value9"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.060",
+      "prompt": "Best value for capacity3 using these items?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.060",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "knapsack",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.061",
+    "topic": "Coin change",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Coin change: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Minimum-coin unbounded DP uses dp[0]=0 and dp[x]=1+min(dp[x-c]) for reachable valid predecessors.",
+    "trace": [
+      "coins 1,3,4",
+      "dp3=1,dp4=1,dp5=2,dp6=2 via 3+3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Minimum-coin unbounded DP uses dp[0]=0 and dp[x]=1+min(dp[x-c]) for reachable valid predecessors.",
+      "trace_narration": [
+        "coins 1,3,4",
+        "dp3=1,dp4=1,dp5=2,dp6=2 via 3+3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.061",
+      "prompt": "Minimum coins for amount7?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.061",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "coins",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.062",
+    "topic": "LCS",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "LCS: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Longest common subsequence DP matches equal final characters or takes max of dropping one from either prefix.",
+    "trace": [
+      "ABC vs BAC",
+      "common AC or BC length2",
+      "cannot match all3 in order"
+    ],
+    "captain_byte": {
+      "concept_narration": "Longest common subsequence DP matches equal final characters or takes max of dropping one from either prefix.",
+      "trace_narration": [
+        "ABC vs BAC",
+        "common AC or BC length2",
+        "cannot match all3 in order"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.062",
+      "prompt": "LCS length of ABC and AC?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.062",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "lcs",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.063",
+    "topic": "LIS",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "LIS: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Longest increasing subsequence can be solved O(n²) DP or O(n log n) tails using lower_bound for strict increase.",
+    "trace": [
+      "[3,1,2,5]",
+      "tails [3]",
+      "[1]",
+      "[1,2]",
+      "[1,2,5]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Longest increasing subsequence can be solved O(n²) DP or O(n log n) tails using lower_bound for strict increase.",
+      "trace_narration": [
+        "[3,1,2,5]",
+        "tails [3]",
+        "[1]",
+        "[1,2]",
+        "[1,2,5]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.063",
+      "prompt": "Strict LIS length of [2,2,2]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.063",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "lis",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.064",
+    "topic": "Edit distance",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Edit distance: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Levenshtein DP minimizes insertions, deletions and substitutions of unit cost.",
+    "trace": [
+      "cat→cut changes a to u",
+      "cost1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Levenshtein DP minimizes insertions, deletions and substitutions of unit cost.",
+      "trace_narration": [
+        "cat→cut changes a to u",
+        "cost1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.064",
+      "prompt": "Distance from cat to cats?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.064",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "edit",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.065",
+    "topic": "Grid DP",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Grid DP: Recognize when the technique applies and trace its state correctly.",
+    "concept": "For right/down paths in an unobstructed grid, ways at cell equal ways above plus left with valid boundaries.",
+    "trace": [
+      "2x3 grid",
+      "first row 1,1,1",
+      "second row 1,2,3"
+    ],
+    "captain_byte": {
+      "concept_narration": "For right/down paths in an unobstructed grid, ways at cell equal ways above plus left with valid boundaries.",
+      "trace_narration": [
+        "2x3 grid",
+        "first row 1,1,1",
+        "second row 1,2,3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.065",
+      "prompt": "How many paths in 3x3 grid from top-left to bottom-right?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.065",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "grid",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.066",
+    "topic": "Tree DP",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Tree DP: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Tree DP combines child states after processing subtrees, often with parent-dependent choices.",
+    "trace": [
+      "subtree size of leaf=1",
+      "parent with two leaves size=3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Tree DP combines child states after processing subtrees, often with parent-dependent choices.",
+      "trace_narration": [
+        "subtree size of leaf=1",
+        "parent with two leaves size=3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.066",
+      "prompt": "Subtree size of root with child subtree sizes 3 and 4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.066",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.067",
+    "topic": "Bitmask DP",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bitmask DP: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A bitmask encodes a subset; DP transitions by adding or removing a selected element, often O(2^n n²).",
+    "trace": [
+      "mask 0101 encodes elements0,2",
+      "add element1",
+      "0111"
+    ],
+    "captain_byte": {
+      "concept_narration": "A bitmask encodes a subset; DP transitions by adding or removing a selected element, often O(2^n n²).",
+      "trace_narration": [
+        "mask 0101 encodes elements0,2",
+        "add element1",
+        "0111"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.067",
+      "prompt": "Decimal mask after setting bit3 of 0011?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.067",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "subsets",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.068",
+    "topic": "Fenwick tree",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Fenwick tree: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A Fenwick tree stores partial sums using lowbit; update moves i+=i&-i, prefix query moves i-=i&-i with 1-based indices.",
+    "trace": [
+      "n8 update index3",
+      "visit3 →4 →8",
+      "stop"
+    ],
+    "captain_byte": {
+      "concept_narration": "A Fenwick tree stores partial sums using lowbit; update moves i+=i&-i, prefix query moves i-=i&-i with 1-based indices.",
+      "trace_narration": [
+        "n8 update index3",
+        "visit3 →4 →8",
+        "stop"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.068",
+      "prompt": "Which indices are visited for prefix query at index6?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.068",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.069",
+    "topic": "Segment tree",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Segment tree: Recognize when the technique applies and trace its state correctly.",
+    "concept": "A segment tree recursively partitions ranges; aggregate queries combine covered nodes, point updates update ancestor aggregates.",
+    "trace": [
+      "[2,4,1,3]",
+      "child sums6,4",
+      "root10",
+      "update index2 to5",
+      "root14"
+    ],
+    "captain_byte": {
+      "concept_narration": "A segment tree recursively partitions ranges; aggregate queries combine covered nodes, point updates update ancestor aggregates.",
+      "trace_narration": [
+        "[2,4,1,3]",
+        "child sums6,4",
+        "root10",
+        "update index2 to5",
+        "root14"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.069",
+      "prompt": "What is sum of first two values after update?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.069",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.070",
+    "topic": "Lazy propagation",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Lazy propagation: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Store pending range updates on fully covered nodes and push only when descending; update node aggregate consistently.",
+    "trace": [
+      "four zeros",
+      "add3 entire range",
+      "root sum12 and lazy3",
+      "descend left, push to children"
+    ],
+    "captain_byte": {
+      "concept_narration": "Store pending range updates on fully covered nodes and push only when descending; update node aggregate consistently.",
+      "trace_narration": [
+        "four zeros",
+        "add3 entire range",
+        "root sum12 and lazy3",
+        "descend left, push to children"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.070",
+      "prompt": "What is sum of left two positions after push?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.070",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.071",
+    "topic": "GCD",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "GCD: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Euclidean algorithm repeatedly replaces (a,b) with (b,a mod b) until b=0.",
+    "trace": [
+      "48,18",
+      "18,12",
+      "12,6",
+      "6,0",
+      "gcd6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Euclidean algorithm repeatedly replaces (a,b) with (b,a mod b) until b=0.",
+      "trace_narration": [
+        "48,18",
+        "18,12",
+        "12,6",
+        "6,0",
+        "gcd6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.071",
+      "prompt": "What is gcd(21,14)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.071",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "gcd",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.072",
+    "topic": "Sieve",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Sieve: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Sieve of Eratosthenes marks multiples starting at p² for each unmarked p up to sqrt(n).",
+    "trace": [
+      "n10",
+      "mark multiples2:4,6,8,10",
+      "mark multiples3:9",
+      "primes2,3,5,7"
+    ],
+    "captain_byte": {
+      "concept_narration": "Sieve of Eratosthenes marks multiples starting at p² for each unmarked p up to sqrt(n).",
+      "trace_narration": [
+        "n10",
+        "mark multiples2:4,6,8,10",
+        "mark multiples3:9",
+        "primes2,3,5,7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.072",
+      "prompt": "Is 9 prime?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.072",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "sieve",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.073",
+    "topic": "Modular arithmetic",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Modular arithmetic: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Reduce operands modulo m to manage large arithmetic; multiplication and addition respect congruence; division needs invertibility.",
+    "trace": [
+      "(17+9) mod5",
+      "(2+4) mod5 →1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Reduce operands modulo m to manage large arithmetic; multiplication and addition respect congruence; division needs invertibility.",
+      "trace_narration": [
+        "(17+9) mod5",
+        "(2+4) mod5 →1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.073",
+      "prompt": "What is (7*8) mod5?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.073",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "mod",
+      "scope": "teaching_only",
+      "defaults": {
+        "a": "26",
+        "b": "5"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.074",
+    "topic": "Bit manipulation",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bit manipulation: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Bit masks test, set, clear and toggle individual bits; x & (x−1) clears lowest set bit for positive x.",
+    "trace": [
+      "x=12 binary1100",
+      "x−1=1011",
+      "AND1000=8"
+    ],
+    "captain_byte": {
+      "concept_narration": "Bit masks test, set, clear and toggle individual bits; x & (x−1) clears lowest set bit for positive x.",
+      "trace_narration": [
+        "x=12 binary1100",
+        "x−1=1011",
+        "AND1000=8"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.074",
+      "prompt": "What is 10 & 9 in decimal?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.074",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "bits",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.075",
+    "topic": "Rolling hash",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Rolling hash: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Maintain polynomial hash for successive substrings by removing outgoing contribution and appending incoming value; collisions require verification.",
+    "trace": [
+      "base10 mod101, digits 2,3,4 length2",
+      "hash23",
+      "remove20 then multiply by10 add4 →34"
+    ],
+    "captain_byte": {
+      "concept_narration": "Maintain polynomial hash for successive substrings by removing outgoing contribution and appending incoming value; collisions require verification.",
+      "trace_narration": [
+        "base10 mod101, digits 2,3,4 length2",
+        "hash23",
+        "remove20 then multiply by10 add4 →34"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.075",
+      "prompt": "Can equal rolling hashes prove strings identical without checking?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.075",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.076",
+    "topic": "KMP",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "KMP: Recognize when the technique applies and trace its state correctly.",
+    "concept": "KMP uses prefix-function lengths to reuse already matched prefix on mismatch, achieving O(n+m).",
+    "trace": [
+      "pattern ABA",
+      "prefix [0,0,1]",
+      "after full match fallback length1 permits overlaps"
+    ],
+    "captain_byte": {
+      "concept_narration": "KMP uses prefix-function lengths to reuse already matched prefix on mismatch, achieving O(n+m).",
+      "trace_narration": [
+        "pattern ABA",
+        "prefix [0,0,1]",
+        "after full match fallback length1 permits overlaps"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.076",
+      "prompt": "How many overlapping matches of ABA in ABABA?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.076",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "kmp",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.077",
+    "topic": "Z algorithm",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Z algorithm: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Z[i] is length of longest prefix matching substring starting at i; maintain rightmost matching box to compute in linear time.",
+    "trace": [
+      "s=ababa",
+      "Z[1]=0",
+      "Z[2]=3",
+      "Z[3]=0",
+      "Z[4]=1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Z[i] is length of longest prefix matching substring starting at i; maintain rightmost matching box to compute in linear time.",
+      "trace_narration": [
+        "s=ababa",
+        "Z[1]=0",
+        "Z[2]=3",
+        "Z[3]=0",
+        "Z[4]=1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.077",
+      "prompt": "What is Z[2] for aaaa, with Z[0] convention irrelevant?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.077",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.078",
+    "topic": "Amortized analysis",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Amortized analysis: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Amortized bounds distribute occasional expensive operations over a sequence, without assuming random inputs.",
+    "trace": [
+      "dynamic array capacity1→2→4→8; copies1+2+4 across growth",
+      "total linear work"
+    ],
+    "captain_byte": {
+      "concept_narration": "Amortized bounds distribute occasional expensive operations over a sequence, without assuming random inputs.",
+      "trace_narration": [
+        "dynamic array capacity1→2→4→8; copies1+2+4 across growth",
+        "total linear work"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.078",
+      "prompt": "Why can push_back be amortized O(1) despite costly reallocations?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.078",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.dsa.079",
+    "topic": "Complexity proofs",
+    "domain": "dsa",
+    "domain_label": "Data structures & algorithms",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Complexity proofs: Recognize when the technique applies and trace its state correctly.",
+    "concept": "Prove asymptotic bounds by counting work, solving recurrences or bounding sums; distinguish worst and amortized cases.",
+    "trace": [
+      "nested loops j<i",
+      "work 0+1+...+(n−1)=n(n−1)/2",
+      "Θ(n²)"
+    ],
+    "captain_byte": {
+      "concept_narration": "Prove asymptotic bounds by counting work, solving recurrences or bounding sums; distinguish worst and amortized cases.",
+      "trace_narration": [
+        "nested loops j<i",
+        "work 0+1+...+(n−1)=n(n−1)/2",
+        "Θ(n²)"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.dsa.079",
+      "prompt": "What recurrence describes merge sort with linear merge?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.dsa.079",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

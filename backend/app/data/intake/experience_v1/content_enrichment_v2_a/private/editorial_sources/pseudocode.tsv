@@ -1,0 +1,22 @@
+Assignment|Assignment stores the evaluated right side in the left variable; assume ordinary sequential pseudocode.|x←3 → y←x+2 → x←y*2 → x=10|What is y at the end?|5|y was set before x changed;No later assignment to y
+Arithmetic precedence|Use parentheses then multiplication/division before addition/subtraction under stated conventions.|3+2*5 → 3+10 → 13|What is (3+2)*5?|25|Evaluate bracketed addition;Multiply result
+Integer division|For nonnegative integers, DIV gives quotient without remainder.|17 DIV 5=3 → remainder 2|What is 23 DIV 4?|5|Find how many full groups of 4 fit;Ignore leftover
+Modulo|For nonnegative values, MOD returns the remainder after integer division.|17 MOD 5=2 → 5*3+2=17|What is 23 MOD 4?|3|Find quotient times divisor;Subtract from dividend
+Boolean expressions|Combine comparisons with AND, OR and NOT according to stated precedence.|x=4 → x>2 AND x<5 → true AND true → true|What is the expression for x=5?|false|Second comparison is strict;Both must be true
+Conditionals|IF executes the then branch if condition is true, otherwise the else branch.|x=8 → IF x MOD 2=0 THEN even ELSE odd → even|What output for x=9?|odd|Compute remainder;Nonzero fails equality
+Nested conditions|Nested decisions are evaluated only after entering their enclosing branch.|x=8 → x>0 yes → x>10 no → small positive|What branch for x=12?|large positive|Outer positive condition passes;Inner threshold passes
+For loops|A FOR loop visits a defined range; always specify whether its endpoint is included.|FOR i=1 TO 3 inclusive → 1,2,3|How many iterations from 2 to 6 inclusive?|5|Both endpoints counted;Subtract start then add one
+While loops|WHILE tests first and repeats until condition becomes false.|n=3 → print n → n←n−1 → 3,2,1 → stop|What prints for n initially 0?|Nothing|Check condition before execution;0 is not positive
+Loop bounds|Correct bounds determine which indices or numbers are visited; use explicit conventions.|length=4 → FOR i=0 TO length−1 inclusive → 0,1,2,3|What invalid index appears if upper bound is length inclusive?|4|Valid last index is length−1;Length itself is outside
+Nested loops|Each outer iteration runs the inner loop unless interrupted.|i=1..2, j=1..3 → pairs (1,1),(1,2),(1,3),(2,1),(2,2),(2,3)|How many pairs for i=1..3,j=1..4?|12|Multiply iteration counts;Both ranges inclusive
+Counters|Count occurrences by incrementing only when predicate holds.|[1,5,2,7] → count values >3 → 0,1,1,2|What count for [4,4,0] with same predicate?|2|Check each value;Increment on >3
+Accumulators|Combine a sequence using running state with correct identity.|total←0 → add 2 → 2 → add 5 → 7|What total after adding 4?|11|Start from prior total;Add new value
+Arrays|Use zero-based indexes here; each element can be read or updated independently.|A=[5,2,8] → A[1]←9 → [5,9,8]|What is A[2] afterward?|8|Only index 1 changed;Read index 2
+Strings|Treat strings as sequences of characters with explicit indexing and length conventions.|S="CAT" → character indices 0:C,1:A,2:T|What is S[1] under zero-based indexing?|A|Start indexing at zero;Second character
+Functions|FUNCTION defines reusable computation; RETURN sends a value to its caller.|FUNCTION F(x): RETURN x*x+1 → F(2)=5|What is F(3)?|10|Square 3;Add 1
+Recursion|Recursive calls reduce problem size until base case; return values combine on unwinding.|F(0)=0; F(n)=n+F(n−1) → F(3)=3+2+1=6|What is F(4)?|10|Use F(3)=6;Add 4
+Bitwise operations|Bitwise AND, OR, XOR act on individual binary digits, not Boolean truth of whole integers.|6=110,3=011 → XOR=101=5|What is 6 AND 3 bitwise?|2|Align bits;Only both-one positions remain
+Trace tables|A trace table records variable values at successive execution points.|x=1,y=0 → y←y+x → x←x+1 → y←y+x → x=2,y=3|What is y after another y←y+x?|5|Use latest x and y;Add them
+Output prediction|Trace statements and branches in execution order; output is separate from variable state.|x=2 → PRINT x → x←x*3 → PRINT x → output 2,6|What if first PRINT is removed?|6|State update remains;Only final print occurs
+Complexity|Count loop iterations as functions of input size; nested dependent ranges require summation.|i=1..n, j=1..i → 1+2+...+n=n(n+1)/2|What asymptotic time growth follows?|O(n²)|Dominant term is n²;Ignore lower-order terms
+Debugging|Locate first deviation between expected and traced state; test corrected logic.|sum of A expected 6 for [1,2,3] → loop visits first two → fix inclusive upper index|What valid last index should loop reach?|2|Array length is 3;Zero-based last index is 2

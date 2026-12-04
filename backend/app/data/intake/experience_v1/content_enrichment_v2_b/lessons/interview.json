@@ -1,0 +1,920 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.001",
+    "topic": "Self introduction",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Self introduction: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "A focused introduction links present role, relevant skills, concrete experience and target role; avoid unrelated personal biography.",
+    "trace": [
+      "engineering student",
+      "built inventory project",
+      "explains API/testing contribution",
+      "interested in developer role"
+    ],
+    "captain_byte": {
+      "concept_narration": "A focused introduction links present role, relevant skills, concrete experience and target role; avoid unrelated personal biography.",
+      "trace_narration": [
+        "engineering student",
+        "built inventory project",
+        "explains API/testing contribution",
+        "interested in developer role"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.001",
+      "prompt": "What evidence should support a claim of backend skill?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.002",
+    "topic": "Resume evidence",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Resume evidence: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Every resume claim should be accurate, explainable and supported by artifacts or measurements with clear context.",
+    "trace": [
+      "claim reduced response time",
+      "show baseline p95, workload and revised measurement",
+      "explain method"
+    ],
+    "captain_byte": {
+      "concept_narration": "Every resume claim should be accurate, explainable and supported by artifacts or measurements with clear context.",
+      "trace_narration": [
+        "claim reduced response time",
+        "show baseline p95, workload and revised measurement",
+        "explain method"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.002",
+      "prompt": "What should you do if you cannot substantiate a claimed 50% improvement?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.003",
+    "topic": "Project explanation",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Project explanation: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Explain problem, users, architecture, your contribution, tradeoffs, testing and limitations in a coherent sequence.",
+    "trace": [
+      "inventory app",
+      "stock errors",
+      "database transactions",
+      "personal implementation",
+      "tests and remaining constraints"
+    ],
+    "captain_byte": {
+      "concept_narration": "Explain problem, users, architecture, your contribution, tradeoffs, testing and limitations in a coherent sequence.",
+      "trace_narration": [
+        "inventory app",
+        "stock errors",
+        "database transactions",
+        "personal implementation",
+        "tests and remaining constraints"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.003",
+      "prompt": "Which detail distinguishes your own work in a team project?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.004",
+    "topic": "STAR responses",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "STAR responses: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "STAR structures behavioral answers as Situation, Task, Action, Result; action and result should be concrete and truthful.",
+    "trace": [
+      "deadline risk",
+      "responsible for API",
+      "split tasks and added tests",
+      "delivered endpoint with passing checks"
+    ],
+    "captain_byte": {
+      "concept_narration": "STAR structures behavioral answers as Situation, Task, Action, Result; action and result should be concrete and truthful.",
+      "trace_narration": [
+        "deadline risk",
+        "responsible for API",
+        "split tasks and added tests",
+        "delivered endpoint with passing checks"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.004",
+      "prompt": "Which STAR component describes what you personally did?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.005",
+    "topic": "Behavioral questions",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Behavioral questions: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Behavioral answers use past evidence to demonstrate skills such as collaboration, learning and accountability.",
+    "trace": [
+      "conflict about design",
+      "ask teammate's rationale",
+      "compare options",
+      "agree and document choice"
+    ],
+    "captain_byte": {
+      "concept_narration": "Behavioral answers use past evidence to demonstrate skills such as collaboration, learning and accountability.",
+      "trace_narration": [
+        "conflict about design",
+        "ask teammate's rationale",
+        "compare options",
+        "agree and document choice"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.005",
+      "prompt": "What should a failure story include beyond the failure itself?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.006",
+    "topic": "Technical communication",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Technical communication: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Explain technical ideas at audience-appropriate depth with example, assumptions and tradeoffs.",
+    "trace": [
+      "hash map",
+      "key-value lookup",
+      "example frequency count",
+      "average constant lookup caveat"
+    ],
+    "captain_byte": {
+      "concept_narration": "Explain technical ideas at audience-appropriate depth with example, assumptions and tradeoffs.",
+      "trace_narration": [
+        "hash map",
+        "key-value lookup",
+        "example frequency count",
+        "average constant lookup caveat"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.006",
+      "prompt": "What should you clarify before claiming constant-time lookup?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.007",
+    "topic": "Clarifying constraints",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Clarifying constraints: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Before solving, ask about input bounds, validity, duplicates, ordering, expected output and edge cases that affect algorithm choice.",
+    "trace": [
+      "two-sum request",
+      "ask sorted? duplicates? indices or values? one answer?",
+      "choose suitable method"
+    ],
+    "captain_byte": {
+      "concept_narration": "Before solving, ask about input bounds, validity, duplicates, ordering, expected output and edge cases that affect algorithm choice.",
+      "trace_narration": [
+        "two-sum request",
+        "ask sorted? duplicates? indices or values? one answer?",
+        "choose suitable method"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.007",
+      "prompt": "What constraint determines whether sorted two-pointer technique is directly applicable?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.008",
+    "topic": "Think aloud",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Think aloud: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "State relevant assumptions and reasoning concisely while solving; communicate decisions rather than every mental detail.",
+    "trace": [
+      "read problem",
+      "propose brute force",
+      "identify repeated work",
+      "choose hash map",
+      "discuss tests"
+    ],
+    "captain_byte": {
+      "concept_narration": "State relevant assumptions and reasoning concisely while solving; communicate decisions rather than every mental detail.",
+      "trace_narration": [
+        "read problem",
+        "propose brute force",
+        "identify repeated work",
+        "choose hash map",
+        "discuss tests"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.008",
+      "prompt": "What should you do if your first proposed approach fails a counterexample?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.009",
+    "topic": "Complexity explanation",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Complexity explanation: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Define n, count dominant operations and auxiliary memory; distinguish expected, worst-case and amortized bounds.",
+    "trace": [
+      "single pass with hash map",
+      "n insert/lookups average",
+      "O(n) expected time, O(n) space"
+    ],
+    "captain_byte": {
+      "concept_narration": "Define n, count dominant operations and auxiliary memory; distinguish expected, worst-case and amortized bounds.",
+      "trace_narration": [
+        "single pass with hash map",
+        "n insert/lookups average",
+        "O(n) expected time, O(n) space"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.009",
+      "prompt": "What extra space does storing up to n distinct keys require?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.010",
+    "topic": "Testing aloud",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Testing aloud: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Describe representative, edge and adversarial tests with expected results, not just input examples.",
+    "trace": [
+      "max subarray",
+      "normal positive/mixed",
+      "all negatives",
+      "one element",
+      "empty contract"
+    ],
+    "captain_byte": {
+      "concept_narration": "Describe representative, edge and adversarial tests with expected results, not just input examples.",
+      "trace_narration": [
+        "max subarray",
+        "normal positive/mixed",
+        "all negatives",
+        "one element",
+        "empty contract"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.010",
+      "prompt": "Which case exposes incorrect best=0 for nonempty maximum subarray?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.011",
+    "topic": "Debugging interview",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Debugging interview: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Reproduce wrong result, trace first mismatch, isolate cause, apply minimal fix and retest regression.",
+    "trace": [
+      "binary search misses last index",
+      "trace hi bound",
+      "fix interval convention",
+      "test first/last/absent"
+    ],
+    "captain_byte": {
+      "concept_narration": "Reproduce wrong result, trace first mismatch, isolate cause, apply minimal fix and retest regression.",
+      "trace_narration": [
+        "binary search misses last index",
+        "trace hi bound",
+        "fix interval convention",
+        "test first/last/absent"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.011",
+      "prompt": "Why test absent target after fixing binary search?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.012",
+    "topic": "SQL interview",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "SQL interview: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Clarify table schema, join cardinality, NULL behavior and grouping before constructing query; validate with small data.",
+    "trace": [
+      "customers and orders",
+      "want customers without orders",
+      "NOT EXISTS correlated subquery",
+      "avoids NULL trap"
+    ],
+    "captain_byte": {
+      "concept_narration": "Clarify table schema, join cardinality, NULL behavior and grouping before constructing query; validate with small data.",
+      "trace_narration": [
+        "customers and orders",
+        "want customers without orders",
+        "NOT EXISTS correlated subquery",
+        "avoids NULL trap"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.012",
+      "prompt": "Which clause filters groups by COUNT(*) after GROUP BY?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.013",
+    "topic": "OOP interview",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "OOP interview: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Explain encapsulation, abstraction, inheritance and polymorphism with justified examples rather than memorized definitions.",
+    "trace": [
+      "Payment interface",
+      "implementations Card and UPI",
+      "caller invokes pay without provider details"
+    ],
+    "captain_byte": {
+      "concept_narration": "Explain encapsulation, abstraction, inheritance and polymorphism with justified examples rather than memorized definitions.",
+      "trace_narration": [
+        "Payment interface",
+        "implementations Card and UPI",
+        "caller invokes pay without provider details"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.013",
+      "prompt": "Which concept lets same interface call select different implementation?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.014",
+    "topic": "OS interview",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "OS interview: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Distinguish process resources from thread execution and explain scheduling, synchronization and memory with concrete scenarios.",
+    "trace": [
+      "two threads share counter",
+      "race leads lost update",
+      "mutex guards increment"
+    ],
+    "captain_byte": {
+      "concept_narration": "Distinguish process resources from thread execution and explain scheduling, synchronization and memory with concrete scenarios.",
+      "trace_narration": [
+        "two threads share counter",
+        "race leads lost update",
+        "mutex guards increment"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.014",
+      "prompt": "Which memory is normally shared by threads in same process: heap or stack?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.015",
+    "topic": "Networking interview",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Networking interview: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Trace a request through name resolution, transport establishment, optional TLS and application protocol; state version assumptions.",
+    "trace": [
+      "HTTPS over TCP example",
+      "DNS resolves",
+      "TCP handshake",
+      "TLS",
+      "HTTP request"
+    ],
+    "captain_byte": {
+      "concept_narration": "Trace a request through name resolution, transport establishment, optional TLS and application protocol; state version assumptions.",
+      "trace_narration": [
+        "HTTPS over TCP example",
+        "DNS resolves",
+        "TCP handshake",
+        "TLS",
+        "HTTP request"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.015",
+      "prompt": "Which protocol resolves domain names to addresses?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.016",
+    "topic": "HR questions",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "HR questions: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Answer motivation and work preferences honestly, using specific role fit and examples; avoid fabricated experience.",
+    "trace": [
+      "why this role",
+      "connect job responsibilities with demonstrated skills",
+      "identify learning goals"
+    ],
+    "captain_byte": {
+      "concept_narration": "Answer motivation and work preferences honestly, using specific role fit and examples; avoid fabricated experience.",
+      "trace_narration": [
+        "why this role",
+        "connect job responsibilities with demonstrated skills",
+        "identify learning goals"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.016",
+      "prompt": "What is stronger than saying \"I am hardworking\" alone?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.017",
+    "topic": "Mock interview",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Mock interview: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "A mock should reproduce relevant timing and task conditions, followed by rubric-based feedback and targeted repair.",
+    "trace": [
+      "timed coding task",
+      "explain approach",
+      "implement",
+      "test",
+      "review correctness and communication"
+    ],
+    "captain_byte": {
+      "concept_narration": "A mock should reproduce relevant timing and task conditions, followed by rubric-based feedback and targeted repair.",
+      "trace_narration": [
+        "timed coding task",
+        "explain approach",
+        "implement",
+        "test",
+        "review correctness and communication"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.017",
+      "prompt": "Should feedback focus only on final correct answer?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.018",
+    "topic": "Group discussion",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Group discussion: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Contribute relevant points, acknowledge others, support claims and summarize without dominating or interrupting.",
+    "trace": [
+      "participant offers concern",
+      "respond with evidence",
+      "invite another view",
+      "summarize agreement"
+    ],
+    "captain_byte": {
+      "concept_narration": "Contribute relevant points, acknowledge others, support claims and summarize without dominating or interrupting.",
+      "trace_narration": [
+        "participant offers concern",
+        "respond with evidence",
+        "invite another view",
+        "summarize agreement"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.018",
+      "prompt": "How should you disagree professionally?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.019",
+    "topic": "Communication practice",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Communication practice: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Use structured explanations, plain language and active listening; check understanding and refine from feedback.",
+    "trace": [
+      "explain cache",
+      "define purpose",
+      "give familiar example",
+      "mention stale-data tradeoff",
+      "ask listener to restate"
+    ],
+    "captain_byte": {
+      "concept_narration": "Use structured explanations, plain language and active listening; check understanding and refine from feedback.",
+      "trace_narration": [
+        "explain cache",
+        "define purpose",
+        "give familiar example",
+        "mention stale-data tradeoff",
+        "ask listener to restate"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.019",
+      "prompt": "What confirms whether explanation was understood?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.interview.020",
+    "topic": "Offer evaluation",
+    "domain": "interview",
+    "domain_label": "Interview preparation",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Offer evaluation: Explain the concept with concrete, defensible interview evidence.",
+    "concept": "Compare written terms, role, learning, compensation structure, location and obligations; ask clarifying questions and avoid assuming headline CTC equals take-home.",
+    "trace": [
+      "offer lists fixed pay, variable bonus and benefits",
+      "separate recurring cash from conditional amounts",
+      "compare terms"
+    ],
+    "captain_byte": {
+      "concept_narration": "Compare written terms, role, learning, compensation structure, location and obligations; ask clarifying questions and avoid assuming headline CTC equals take-home.",
+      "trace_narration": [
+        "offer lists fixed pay, variable bonus and benefits",
+        "separate recurring cash from conditional amounts",
+        "compare terms"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.interview.020",
+      "prompt": "Does headline CTC necessarily equal monthly take-home pay times twelve?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.interview.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

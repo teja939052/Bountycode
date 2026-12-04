@@ -1,0 +1,1547 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.001",
+    "topic": "Problem definition",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Problem definition: Turn a problem statement into an explicit, testable solution.",
+    "concept": "State the goal, input, output and success conditions before selecting an algorithm.",
+    "trace": [
+      "Vague request find best score",
+      "define maximum integer in nonempty list",
+      "expected single value"
+    ],
+    "captain_byte": {
+      "concept_narration": "State the goal, input, output and success conditions before selecting an algorithm.",
+      "trace_narration": [
+        "Vague request find best score",
+        "define maximum integer in nonempty list",
+        "expected single value"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.001",
+      "prompt": "What must be clarified for an empty score list?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.002",
+    "topic": "Inputs and outputs",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Inputs and outputs: Turn a problem statement into an explicit, testable solution.",
+    "concept": "An interface specifies what data enters and what result must leave, including types and formats.",
+    "trace": [
+      "Input prices [4,6], tax 10%",
+      "total 10",
+      "output 11"
+    ],
+    "captain_byte": {
+      "concept_narration": "An interface specifies what data enters and what result must leave, including types and formats.",
+      "trace_narration": [
+        "Input prices [4,6], tax 10%",
+        "total 10",
+        "output 11"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.002",
+      "prompt": "For checking whether n is even, what is a natural output type?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.003",
+    "topic": "Constraints",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Constraints: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Constraints restrict valid inputs and feasible solutions; input size often determines acceptable complexity.",
+    "trace": [
+      "n=100",
+      "quadratic 10,000 operations; n=100,000",
+      "10 billion"
+    ],
+    "captain_byte": {
+      "concept_narration": "Constraints restrict valid inputs and feasible solutions; input size often determines acceptable complexity.",
+      "trace_narration": [
+        "n=100",
+        "quadratic 10,000 operations; n=100,000",
+        "10 billion"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.003",
+      "prompt": "Which is generally more scalable for n=100,000: O(n) or O(n²)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.004",
+    "topic": "Decomposition",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Decomposition: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Split a large problem into smaller tasks with clear responsibilities and interfaces.",
+    "trace": [
+      "checkout",
+      "calculate subtotal",
+      "validate coupon",
+      "calculate total",
+      "produce receipt"
+    ],
+    "captain_byte": {
+      "concept_narration": "Split a large problem into smaller tasks with clear responsibilities and interfaces.",
+      "trace_narration": [
+        "checkout",
+        "calculate subtotal",
+        "validate coupon",
+        "calculate total",
+        "produce receipt"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.004",
+      "prompt": "Which subtask should verify an expired coupon?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.005",
+    "topic": "Abstraction",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Abstraction: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Abstraction retains relevant behavior and hides unnecessary implementation details.",
+    "trace": [
+      "route planner uses graph of locations and costs",
+      "ignores building colors",
+      "computes path"
+    ],
+    "captain_byte": {
+      "concept_narration": "Abstraction retains relevant behavior and hides unnecessary implementation details.",
+      "trace_narration": [
+        "route planner uses graph of locations and costs",
+        "ignores building colors",
+        "computes path"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.005",
+      "prompt": "Which detail is usually unnecessary for shortest road distance: road length or house color?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.006",
+    "topic": "Pattern recognition",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pattern recognition: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Recognize repeated problem structures, not superficial keywords, to transfer solutions.",
+    "trace": [
+      "Repeated range sums",
+      "build prefix sums",
+      "each query uses subtraction"
+    ],
+    "captain_byte": {
+      "concept_narration": "Recognize repeated problem structures, not superficial keywords, to transfer solutions.",
+      "trace_narration": [
+        "Repeated range sums",
+        "build prefix sums",
+        "each query uses subtraction"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.006",
+      "prompt": "Which pattern helps many static contiguous sum queries?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.007",
+    "topic": "Algorithm design",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Algorithm design: Turn a problem statement into an explicit, testable solution.",
+    "concept": "An algorithm is a finite, unambiguous procedure meeting the problem specification.",
+    "trace": [
+      "max list",
+      "initialize best first",
+      "compare each next value",
+      "return best"
+    ],
+    "captain_byte": {
+      "concept_narration": "An algorithm is a finite, unambiguous procedure meeting the problem specification.",
+      "trace_narration": [
+        "max list",
+        "initialize best first",
+        "compare each next value",
+        "return best"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.007",
+      "prompt": "Why initialize best to first element rather than 0 for a nonempty arbitrary integer list?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.008",
+    "topic": "Sequence",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Sequence: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Statements execute in specified order unless control flow changes it; order can affect state.",
+    "trace": [
+      "x=2",
+      "x=x+3",
+      "x=x*2",
+      "10"
+    ],
+    "captain_byte": {
+      "concept_narration": "Statements execute in specified order unless control flow changes it; order can affect state.",
+      "trace_narration": [
+        "x=2",
+        "x=x+3",
+        "x=x*2",
+        "10"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.008",
+      "prompt": "What if multiplication comes before addition?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.009",
+    "topic": "State",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "State: Turn a problem statement into an explicit, testable solution.",
+    "concept": "State is information that persists between operations and determines later behavior.",
+    "trace": [
+      "counter starts 0",
+      "event increments",
+      "event increments",
+      "state 2"
+    ],
+    "captain_byte": {
+      "concept_narration": "State is information that persists between operations and determines later behavior.",
+      "trace_narration": [
+        "counter starts 0",
+        "event increments",
+        "event increments",
+        "state 2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.009",
+      "prompt": "What state is needed to count processed items?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.010",
+    "topic": "Assignment",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Assignment: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Assignment updates a variable or binding; its right side uses the current values before the update.",
+    "trace": [
+      "x=3",
+      "x=x+2",
+      "x=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Assignment updates a variable or binding; its right side uses the current values before the update.",
+      "trace_narration": [
+        "x=3",
+        "x=x+2",
+        "x=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.010",
+      "prompt": "What is x after another x=x+2?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.011",
+    "topic": "Arithmetic",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Arithmetic: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Arithmetic operations obey grouping rules and input type semantics.",
+    "trace": [
+      "2+3*4",
+      "multiplication 12",
+      "addition 14"
+    ],
+    "captain_byte": {
+      "concept_narration": "Arithmetic operations obey grouping rules and input type semantics.",
+      "trace_narration": [
+        "2+3*4",
+        "multiplication 12",
+        "addition 14"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.011",
+      "prompt": "What is (2+3)*4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.012",
+    "topic": "Boolean logic",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Boolean logic: Turn a problem statement into an explicit, testable solution.",
+    "concept": "AND requires both true, OR at least one, NOT negates truth.",
+    "trace": [
+      "true AND false=false",
+      "NOT false=true"
+    ],
+    "captain_byte": {
+      "concept_narration": "AND requires both true, OR at least one, NOT negates truth.",
+      "trace_narration": [
+        "true AND false=false",
+        "NOT false=true"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.012",
+      "prompt": "What is false OR true?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "truth",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.013",
+    "topic": "Truth tables",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Truth tables: Turn a problem statement into an explicit, testable solution.",
+    "concept": "A truth table enumerates all input Boolean combinations to evaluate an expression.",
+    "trace": [
+      "A,B=00,01,10,11",
+      "A AND B=0,0,0,1"
+    ],
+    "captain_byte": {
+      "concept_narration": "A truth table enumerates all input Boolean combinations to evaluate an expression.",
+      "trace_narration": [
+        "A,B=00,01,10,11",
+        "A AND B=0,0,0,1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.013",
+      "prompt": "What is XOR for A=1,B=1?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "truth",
+      "scope": "teaching_only",
+      "defaults": {
+        "op": "XOR"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.014",
+    "topic": "Short circuit",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Short circuit: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Short-circuit evaluation skips unnecessary right operands, enabling safe guards.",
+    "trace": [
+      "p is not null AND p.value>0",
+      "if p null, second part not evaluated"
+    ],
+    "captain_byte": {
+      "concept_narration": "Short-circuit evaluation skips unnecessary right operands, enabling safe guards.",
+      "trace_narration": [
+        "p is not null AND p.value>0",
+        "if p null, second part not evaluated"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.014",
+      "prompt": "When left operand of OR is true, is right evaluated under short-circuit semantics?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.015",
+    "topic": "Branching",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Branching: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Branches choose execution based on condition values; cases may be mutually exclusive.",
+    "trace": [
+      "score=75",
+      "if score>=90 no",
+      "else if >=60 yes",
+      "pass"
+    ],
+    "captain_byte": {
+      "concept_narration": "Branches choose execution based on condition values; cases may be mutually exclusive.",
+      "trace_narration": [
+        "score=75",
+        "if score>=90 no",
+        "else if >=60 yes",
+        "pass"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.015",
+      "prompt": "Which branch for score 95?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.016",
+    "topic": "Iteration",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Iteration: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Iteration repeats a body over a range or while a condition holds, often updating state.",
+    "trace": [
+      "for i in 0..2",
+      "visit 0,1,2",
+      "stop"
+    ],
+    "captain_byte": {
+      "concept_narration": "Iteration repeats a body over a range or while a condition holds, often updating state.",
+      "trace_narration": [
+        "for i in 0..2",
+        "visit 0,1,2",
+        "stop"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.016",
+      "prompt": "How many visits for i from 0 inclusive to 5 exclusive?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "loop",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.017",
+    "topic": "Counters",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Counters: Turn a problem statement into an explicit, testable solution.",
+    "concept": "A counter tracks the number of events satisfying a condition.",
+    "trace": [
+      "[2,3,6]",
+      "even 2 count 1",
+      "3 unchanged",
+      "6 count 2"
+    ],
+    "captain_byte": {
+      "concept_narration": "A counter tracks the number of events satisfying a condition.",
+      "trace_narration": [
+        "[2,3,6]",
+        "even 2 count 1",
+        "3 unchanged",
+        "6 count 2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.017",
+      "prompt": "How many even values in [1,4,8,9]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "aggregate",
+      "scope": "teaching_only",
+      "defaults": {
+        "op": "count even"
+      }
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.018",
+    "topic": "Accumulators",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Accumulators: Turn a problem statement into an explicit, testable solution.",
+    "concept": "An accumulator combines successive values using a running operation.",
+    "trace": [
+      "sum=0",
+      "+4=4",
+      "+6=10",
+      "+2=12"
+    ],
+    "captain_byte": {
+      "concept_narration": "An accumulator combines successive values using a running operation.",
+      "trace_narration": [
+        "sum=0",
+        "+4=4",
+        "+6=10",
+        "+2=12"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.018",
+      "prompt": "What is product accumulator for [2,3,4] starting at 1?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "aggregate",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.019",
+    "topic": "Nested loops",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Nested loops: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Nested loops iterate an inner range for each outer step; total work sums inner counts.",
+    "trace": [
+      "outer 2 iterations",
+      "inner 3 each",
+      "6 visits"
+    ],
+    "captain_byte": {
+      "concept_narration": "Nested loops iterate an inner range for each outer step; total work sums inner counts.",
+      "trace_narration": [
+        "outer 2 iterations",
+        "inner 3 each",
+        "6 visits"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.019",
+      "prompt": "How many visits for 4 outer and 5 inner each?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.020",
+    "topic": "Functions",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Functions: Turn a problem statement into an explicit, testable solution.",
+    "concept": "A function packages reusable computation with inputs and outputs.",
+    "trace": [
+      "convert Celsius to Fahrenheit",
+      "f(0)=32",
+      "f(100)=212"
+    ],
+    "captain_byte": {
+      "concept_narration": "A function packages reusable computation with inputs and outputs.",
+      "trace_narration": [
+        "convert Celsius to Fahrenheit",
+        "f(0)=32",
+        "f(100)=212"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.020",
+      "prompt": "Why use one conversion function in several screens?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.021",
+    "topic": "Parameters",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Parameters: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Parameters are named inputs to a function; arguments are actual supplied values.",
+    "trace": [
+      "area(w,h)=w*h",
+      "area(3,4) binds w=3,h=4",
+      "12"
+    ],
+    "captain_byte": {
+      "concept_narration": "Parameters are named inputs to a function; arguments are actual supplied values.",
+      "trace_narration": [
+        "area(w,h)=w*h",
+        "area(3,4) binds w=3,h=4",
+        "12"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.021",
+      "prompt": "What does area(5,2) return?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.022",
+    "topic": "Return values",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Return values: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Return communicates computed result to caller and ends function execution.",
+    "trace": [
+      "f(x)=x+1",
+      "y=f(4)",
+      "y=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Return communicates computed result to caller and ends function execution.",
+      "trace_narration": [
+        "f(x)=x+1",
+        "y=f(4)",
+        "y=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.022",
+      "prompt": "What is y for f(9)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.023",
+    "topic": "Scope",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Scope: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Scope controls visibility of names; local variables can be separate from outer names.",
+    "trace": [
+      "outer n=5",
+      "function local n=2",
+      "function returns",
+      "outer n=5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Scope controls visibility of names; local variables can be separate from outer names.",
+      "trace_narration": [
+        "outer n=5",
+        "function local n=2",
+        "function returns",
+        "outer n=5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.023",
+      "prompt": "What value does outer n retain?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.024",
+    "topic": "Flowcharts",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Flowcharts: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Flowcharts represent control flow with process nodes, decisions and arrows.",
+    "trace": [
+      "start",
+      "input n",
+      "n even? yes prints even / no prints odd",
+      "end"
+    ],
+    "captain_byte": {
+      "concept_narration": "Flowcharts represent control flow with process nodes, decisions and arrows.",
+      "trace_narration": [
+        "start",
+        "input n",
+        "n even? yes prints even / no prints odd",
+        "end"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.024",
+      "prompt": "Which branch for n=7?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.025",
+    "topic": "Dry runs",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dry runs: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Dry runs manually trace values after each statement to understand or debug algorithms.",
+    "trace": [
+      "sum=0",
+      "i=1 sum1",
+      "i=2 sum3",
+      "i=3 sum6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Dry runs manually trace values after each statement to understand or debug algorithms.",
+      "trace_narration": [
+        "sum=0",
+        "i=1 sum1",
+        "i=2 sum3",
+        "i=3 sum6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.025",
+      "prompt": "What is sum after i=4 if loop continues?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.026",
+    "topic": "Debugging",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Debugging: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Reproduce, hypothesize, inspect, fix and retest a defect using concrete evidence.",
+    "trace": [
+      "expected 5 elements",
+      "got 4",
+      "trace shows i<n−1",
+      "change bound",
+      "verify"
+    ],
+    "captain_byte": {
+      "concept_narration": "Reproduce, hypothesize, inspect, fix and retest a defect using concrete evidence.",
+      "trace_narration": [
+        "expected 5 elements",
+        "got 4",
+        "trace shows i<n−1",
+        "change bound",
+        "verify"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.026",
+      "prompt": "What test exposes an off-by-one that skips sole element?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.027",
+    "topic": "Test design",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Test design: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Choose cases that distinguish correct from incorrect behavior, including boundaries and invalid inputs.",
+    "trace": [
+      "Contract: return maximum of a nonempty integer list.",
+      "Try typical [3,1], negative [-3,-1], and singleton [5].",
+      "Check empty input according to the specified contract."
+    ],
+    "captain_byte": {
+      "concept_narration": "Choose cases that distinguish correct from incorrect behavior, including boundaries and invalid inputs.",
+      "trace_narration": [
+        "Contract: return maximum of a nonempty integer list.",
+        "Try typical [3,1], negative [-3,-1], and singleton [5].",
+        "Check empty input according to the specified contract."
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.027",
+      "prompt": "Which test catches initializing best to zero?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.028",
+    "topic": "Boundary cases",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Boundary cases: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Boundary cases lie at or near valid-domain limits and often expose indexing or condition errors.",
+    "trace": [
+      "valid ages >=18",
+      "test 17,18,19",
+      "false,true,true"
+    ],
+    "captain_byte": {
+      "concept_narration": "Boundary cases lie at or near valid-domain limits and often expose indexing or condition errors.",
+      "trace_narration": [
+        "valid ages >=18",
+        "test 17,18,19",
+        "false,true,true"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.028",
+      "prompt": "Which exact age tests inclusive lower bound?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.029",
+    "topic": "Invariants",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Invariants: Turn a problem statement into an explicit, testable solution.",
+    "concept": "An invariant is a property maintained at a specific point in every iteration, useful for correctness proofs.",
+    "trace": [
+      "prefix sum loop",
+      "before index i, total equals sum of first i elements",
+      "update maintains"
+    ],
+    "captain_byte": {
+      "concept_narration": "An invariant is a property maintained at a specific point in every iteration, useful for correctness proofs.",
+      "trace_narration": [
+        "prefix sum loop",
+        "before index i, total equals sum of first i elements",
+        "update maintains"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.029",
+      "prompt": "What should total represent before processing index 3?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.029",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.030",
+    "topic": "Termination",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Termination: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Termination follows when a well-founded measure decreases toward a stopping condition.",
+    "trace": [
+      "n=5",
+      "n=4",
+      "n=3",
+      "...",
+      "n=0 stops"
+    ],
+    "captain_byte": {
+      "concept_narration": "Termination follows when a well-founded measure decreases toward a stopping condition.",
+      "trace_narration": [
+        "n=5",
+        "n=4",
+        "n=3",
+        "...",
+        "n=0 stops"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.030",
+      "prompt": "Why does while n>0 with n unchanged risk nontermination?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.030",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.031",
+    "topic": "Correctness",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Correctness: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Prove that initialization establishes invariant, each step preserves it and termination yields desired result.",
+    "trace": [
+      "max best initialized first",
+      "compare next preserves max of prefix",
+      "entire list processed"
+    ],
+    "captain_byte": {
+      "concept_narration": "Prove that initialization establishes invariant, each step preserves it and termination yields desired result.",
+      "trace_narration": [
+        "max best initialized first",
+        "compare next preserves max of prefix",
+        "entire list processed"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.031",
+      "prompt": "What must best represent when every element is processed?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.031",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.032",
+    "topic": "Time complexity",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Time complexity: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Time complexity describes how operation count grows with input size.",
+    "trace": [
+      "n values",
+      "one comparison each",
+      "linear growth"
+    ],
+    "captain_byte": {
+      "concept_narration": "Time complexity describes how operation count grows with input size.",
+      "trace_narration": [
+        "n values",
+        "one comparison each",
+        "linear growth"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.032",
+      "prompt": "If a loop doubles i each iteration until n, what is its growth?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.032",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.033",
+    "topic": "Space complexity",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Space complexity: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Space complexity tracks memory growth; distinguish total memory from auxiliary storage.",
+    "trace": [
+      "sum scans array with one accumulator",
+      "O(1) auxiliary space"
+    ],
+    "captain_byte": {
+      "concept_narration": "Space complexity tracks memory growth; distinguish total memory from auxiliary storage.",
+      "trace_narration": [
+        "sum scans array with one accumulator",
+        "O(1) auxiliary space"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.033",
+      "prompt": "What auxiliary space is needed to copy n elements into new array?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.033",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.ct.034",
+    "topic": "Tradeoffs",
+    "domain": "ct",
+    "domain_label": "Computational thinking",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Tradeoffs: Turn a problem statement into an explicit, testable solution.",
+    "concept": "Choose between alternatives based on input, speed, memory and implementation constraints.",
+    "trace": [
+      "hash lookup uses extra table",
+      "faster repeated searches; linear scan uses little extra memory"
+    ],
+    "captain_byte": {
+      "concept_narration": "Choose between alternatives based on input, speed, memory and implementation constraints.",
+      "trace_narration": [
+        "hash lookup uses extra table",
+        "faster repeated searches; linear scan uses little extra memory"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.ct.034",
+      "prompt": "Which approach suits one search with severe auxiliary memory limit?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.ct.034",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

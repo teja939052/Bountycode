@@ -1,0 +1,1115 @@
+{
+  "scan": {
+    "title": "Find a value",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "7,2,5,9",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "target",
+        "label": "Target",
+        "default": "5"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.001",
+      "plan.cpp.048"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "frequency": {
+    "title": "Frequency table",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "4,2,4,1",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.005"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "prefix": {
+    "title": "Range sum with prefixes",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "2,5,3,4",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "left",
+        "label": "Left index",
+        "default": "1"
+      },
+      {
+        "key": "right",
+        "label": "Right index",
+        "default": "2"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.006"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "difference": {
+    "title": "Range additions",
+    "fields": [
+      {
+        "key": "n",
+        "label": "Array length",
+        "default": "5"
+      },
+      {
+        "key": "updates",
+        "label": "Updates",
+        "default": "1:3:3,2:4:-2",
+        "helper": "left:right:delta; zero-based inclusive bounds"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.007"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "twoSum": {
+    "title": "Complement lookup",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "2,7,4",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "target",
+        "label": "Target sum",
+        "default": "9"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.004"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "twoPointers": {
+    "title": "Move toward a target",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "1,3,5,8",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "target",
+        "label": "Target sum",
+        "default": "8"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.008"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "fixedWindow": {
+    "title": "Fixed window sum",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "2,1,5,3",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "k",
+        "label": "Window size",
+        "default": "2"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.009"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "variableWindow": {
+    "title": "Longest sum-limited window",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "1,2,1,3",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "k",
+        "label": "Maximum sum",
+        "default": "4"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.010"
+    ],
+    "scope": "teaching_only",
+    "note": "Nonnegative integer values only; the shrink rule does not generalize to arbitrary negatives."
+  },
+  "kadane": {
+    "title": "Best contiguous sum",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "-2,3,-1,4",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.011"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "binary": {
+    "title": "Halve a sorted search range",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "1,4,6,9,12",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "target",
+        "label": "Target",
+        "default": "9"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.012"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "insertion": {
+    "title": "Build a sorted prefix",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "4,2,5,1",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [],
+    "scope": "teaching_only",
+    "note": "Illustrates insertion sort as an additional lab; no planning ID is claimed."
+  },
+  "mergeSort": {
+    "title": "Divide and merge",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "4,1,3,2",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.014"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "quickSort": {
+    "title": "Three-way partition",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "4,2,5,1,4",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.015"
+    ],
+    "scope": "teaching_only",
+    "note": "Teaching variant uses extra arrays, not an in-place partition."
+  },
+  "counting": {
+    "title": "Count integer buckets",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "2,0,2,1",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.017"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "stack": {
+    "title": "Match brackets",
+    "fields": [
+      {
+        "key": "text",
+        "label": "Bracket sequence",
+        "default": "([{}])"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.023"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "nextGreater": {
+    "title": "Resolve next greater values",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "2,1,3,2",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.024"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "windowMax": {
+    "title": "Sliding maximum",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "4,1,5,2",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "k",
+        "label": "Window size",
+        "default": "2"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.026"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "intervals": {
+    "title": "Merge closed intervals",
+    "fields": [
+      {
+        "key": "intervals",
+        "label": "Intervals",
+        "default": "1:3,2:5,7:8",
+        "helper": "Comma-separated start:end pairs"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.029"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "activity": {
+    "title": "Select nonoverlapping activities",
+    "fields": [
+      {
+        "key": "intervals",
+        "label": "Intervals",
+        "default": "0:5,0:2,2:3,3:4",
+        "helper": "Comma-separated start:end pairs"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.055",
+      "plan.dsa.056"
+    ],
+    "scope": "teaching_only",
+    "note": "Greedy illustration for equal-value activity selection, not arbitrary greedy problems."
+  },
+  "sweep": {
+    "title": "Count active half-open intervals",
+    "fields": [
+      {
+        "key": "intervals",
+        "label": "Intervals",
+        "default": "1:4,2:5,5:8",
+        "helper": "Comma-separated start:end pairs"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.030"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "subsets": {
+    "title": "Enumerate position subsets",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "1,2,3",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.033",
+      "plan.dsa.067"
+    ],
+    "scope": "teaching_only",
+    "note": "Bitmask enumeration demonstrates subset state representation, not a complete bitmask-DP solver."
+  },
+  "bfs": {
+    "title": "Traverse by distance levels",
+    "fields": [
+      {
+        "key": "n",
+        "label": "Number of vertices",
+        "default": "5"
+      },
+      {
+        "key": "edges",
+        "label": "Edges",
+        "default": "0:1,0:2,1:3,2:4",
+        "helper": "Comma-separated from:to"
+      },
+      {
+        "key": "start",
+        "label": "Starting vertex",
+        "default": "0"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.043",
+      "plan.dsa.042"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "dfs": {
+    "title": "Explore with a stack",
+    "fields": [
+      {
+        "key": "n",
+        "label": "Number of vertices",
+        "default": "5"
+      },
+      {
+        "key": "edges",
+        "label": "Edges",
+        "default": "0:1,0:2,1:3,2:4",
+        "helper": "Comma-separated from:to"
+      },
+      {
+        "key": "start",
+        "label": "Starting vertex",
+        "default": "0"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.044"
+    ],
+    "scope": "teaching_only",
+    "note": "Undirected iterative stack traversal; exact order depends on neighbor order and visitation strategy."
+  },
+  "topo": {
+    "title": "Order prerequisites",
+    "fields": [
+      {
+        "key": "n",
+        "label": "Number of vertices",
+        "default": "4"
+      },
+      {
+        "key": "edges",
+        "label": "Edges",
+        "default": "0:2,1:2,2:3",
+        "helper": "Comma-separated from:to"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.047"
+    ],
+    "scope": "teaching_only",
+    "note": "Edges are directed from prerequisite to dependent; returns no order for a cycle."
+  },
+  "dijkstra": {
+    "title": "Nonnegative directed shortest paths",
+    "fields": [
+      {
+        "key": "n",
+        "label": "Number of vertices",
+        "default": "4"
+      },
+      {
+        "key": "edges",
+        "label": "Directed edges",
+        "default": "0:1:4,0:2:1,2:1:2,1:3:3",
+        "helper": "Comma-separated from:to:weight"
+      },
+      {
+        "key": "start",
+        "label": "Starting vertex",
+        "default": "0"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.048"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "unionFind": {
+    "title": "Join disjoint sets",
+    "fields": [
+      {
+        "key": "n",
+        "label": "Number of vertices",
+        "default": "5"
+      },
+      {
+        "key": "edges",
+        "label": "Edges",
+        "default": "0:1,1:2,3:4",
+        "helper": "Comma-separated from:to"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.051"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "stairs": {
+    "title": "Count staircase paths",
+    "fields": [
+      {
+        "key": "n",
+        "label": "Number of stairs",
+        "default": "5"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.057",
+      "plan.dsa.059"
+    ],
+    "scope": "teaching_only",
+    "note": "Bottom-up recurrence example; illustrates DP and tabulation."
+  },
+  "knapsack": {
+    "title": "0/1 capacity choices",
+    "fields": [
+      {
+        "key": "capacity",
+        "label": "Capacity",
+        "default": "5"
+      },
+      {
+        "key": "items",
+        "label": "Items",
+        "default": "2:4,3:5,4:6",
+        "helper": "weight:value pairs"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.060"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "coins": {
+    "title": "Minimum reusable coins",
+    "fields": [
+      {
+        "key": "coins",
+        "label": "Denominations",
+        "default": "1,3,4",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "amount",
+        "label": "Amount",
+        "default": "6"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.061"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "lcs": {
+    "title": "Common subsequence table",
+    "fields": [
+      {
+        "key": "a",
+        "label": "First text",
+        "default": "ABC"
+      },
+      {
+        "key": "b",
+        "label": "Second text",
+        "default": "BAC"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.062"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "lis": {
+    "title": "Increasing subsequence tails",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "3,1,2,5",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.063"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "edit": {
+    "title": "Levenshtein edit table",
+    "fields": [
+      {
+        "key": "a",
+        "label": "First text",
+        "default": "cat"
+      },
+      {
+        "key": "b",
+        "label": "Second text",
+        "default": "cut"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.064"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "grid": {
+    "title": "Count grid paths",
+    "fields": [
+      {
+        "key": "rows",
+        "label": "Rows",
+        "default": "3"
+      },
+      {
+        "key": "cols",
+        "label": "Columns",
+        "default": "3"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.065"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "gcd": {
+    "title": "Euclidean remainders",
+    "fields": [
+      {
+        "key": "a",
+        "label": "First integer",
+        "default": "48"
+      },
+      {
+        "key": "b",
+        "label": "Second integer",
+        "default": "18"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.071",
+      "plan.quant.003"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "sieve": {
+    "title": "Mark composite values",
+    "fields": [
+      {
+        "key": "n",
+        "label": "Upper limit",
+        "default": "20"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.072"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "bits": {
+    "title": "Compare individual bits",
+    "fields": [
+      {
+        "key": "a",
+        "label": "First integer",
+        "default": "6"
+      },
+      {
+        "key": "b",
+        "label": "Second integer",
+        "default": "3"
+      },
+      {
+        "key": "op",
+        "label": "Operator",
+        "default": "AND",
+        "options": [
+          "AND",
+          "OR",
+          "XOR"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.074",
+      "plan.c.051",
+      "plan.pseudocode.018"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "mod": {
+    "title": "Quotient and remainder",
+    "fields": [
+      {
+        "key": "a",
+        "label": "Dividend",
+        "default": "23"
+      },
+      {
+        "key": "b",
+        "label": "Positive divisor",
+        "default": "4"
+      }
+    ],
+    "planning_ids": [
+      "plan.pseudocode.003",
+      "plan.pseudocode.004",
+      "plan.dsa.073"
+    ],
+    "scope": "teaching_only",
+    "note": "Mathematical nonnegative remainder with positive modulus; language-specific negative remainder rules can differ."
+  },
+  "kmp": {
+    "title": "Find overlapping pattern matches",
+    "fields": [
+      {
+        "key": "text",
+        "label": "Text",
+        "default": "ABABA"
+      },
+      {
+        "key": "pattern",
+        "label": "Pattern",
+        "default": "ABA"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.076"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "page": {
+    "title": "Compare page replacement",
+    "fields": [
+      {
+        "key": "capacity",
+        "label": "Frame count",
+        "default": "2"
+      },
+      {
+        "key": "refs",
+        "label": "Page references",
+        "default": "1,2,1,3",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "policy",
+        "label": "Policy",
+        "default": "FIFO",
+        "options": [
+          "FIFO",
+          "LRU"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.os.022",
+      "plan.os.023"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "schedule": {
+    "title": "Compare CPU scheduling",
+    "fields": [
+      {
+        "key": "bursts",
+        "label": "CPU bursts",
+        "default": "5,2,1",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "policy",
+        "label": "Policy",
+        "default": "FCFS",
+        "options": [
+          "FCFS",
+          "SJF",
+          "RR"
+        ]
+      },
+      {
+        "key": "quantum",
+        "label": "Round-robin quantum",
+        "default": "2"
+      }
+    ],
+    "planning_ids": [
+      "plan.os.005",
+      "plan.os.006",
+      "plan.os.007",
+      "plan.os.009",
+      "plan.os.010"
+    ],
+    "scope": "teaching_only",
+    "note": "All jobs arrive at time zero and have no I/O; SJF is nonpreemptive."
+  },
+  "subnet": {
+    "title": "IPv4 network range",
+    "fields": [
+      {
+        "key": "ip",
+        "label": "IPv4 address",
+        "default": "192.0.2.70"
+      },
+      {
+        "key": "prefix",
+        "label": "Prefix length",
+        "default": "26"
+      }
+    ],
+    "planning_ids": [
+      "plan.cn.006",
+      "plan.cn.007",
+      "plan.cn.008"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "percent": {
+    "title": "Successive changes",
+    "fields": [
+      {
+        "key": "base",
+        "label": "Starting value",
+        "default": "100"
+      },
+      {
+        "key": "rates",
+        "label": "Percentage changes",
+        "default": "20,-20",
+        "helper": "Comma-separated whole numbers"
+      }
+    ],
+    "planning_ids": [
+      "plan.quant.006",
+      "plan.quant.007",
+      "plan.quant.009"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "weighted": {
+    "title": "Combine weighted groups",
+    "fields": [
+      {
+        "key": "items",
+        "label": "Groups",
+        "default": "80:2,60:3",
+        "helper": "value:weight pairs"
+      }
+    ],
+    "planning_ids": [
+      "plan.quant.016"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "work": {
+    "title": "Combine work or pipe rates",
+    "fields": [
+      {
+        "key": "a",
+        "label": "First completion time",
+        "default": "4"
+      },
+      {
+        "key": "b",
+        "label": "Second completion time",
+        "default": "12"
+      },
+      {
+        "key": "mode",
+        "label": "Second rate",
+        "default": "add",
+        "options": [
+          "add",
+          "drain"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.quant.019",
+      "plan.quant.020"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "directions": {
+    "title": "Trace compass movement",
+    "fields": [
+      {
+        "key": "moves",
+        "label": "Moves",
+        "default": "N:3,E:4",
+        "helper": "N/S/E/W:distance, comma-separated"
+      }
+    ],
+    "planning_ids": [
+      "plan.reasoning.006"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "truth": {
+    "title": "Evaluate Boolean operators",
+    "fields": [
+      {
+        "key": "a",
+        "label": "First value",
+        "default": "true",
+        "options": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "key": "b",
+        "label": "Second value",
+        "default": "false",
+        "options": [
+          "true",
+          "false"
+        ]
+      },
+      {
+        "key": "op",
+        "label": "Operator",
+        "default": "AND",
+        "options": [
+          "AND",
+          "OR",
+          "XOR"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.ct.012",
+      "plan.ct.013",
+      "plan.pseudocode.005"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "loop": {
+    "title": "Explore exclusive loop bounds",
+    "fields": [
+      {
+        "key": "start",
+        "label": "Start",
+        "default": "0"
+      },
+      {
+        "key": "stop",
+        "label": "Exclusive stop",
+        "default": "5"
+      },
+      {
+        "key": "step",
+        "label": "Step",
+        "default": "1"
+      }
+    ],
+    "planning_ids": [
+      "plan.ct.016",
+      "plan.python.017",
+      "plan.c.013"
+    ],
+    "scope": "teaching_only",
+    "note": "This is an exclusive-stop teaching model; use it for equivalent bounds, not all language loop syntax."
+  },
+  "aggregate": {
+    "title": "Follow a running accumulator",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "2,3,6",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "op",
+        "label": "Operation",
+        "default": "sum",
+        "options": [
+          "sum",
+          "product",
+          "count even",
+          "maximum"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.ct.017",
+      "plan.ct.018",
+      "plan.pseudocode.012",
+      "plan.pseudocode.013"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "sqlFilter": {
+    "title": "Filter numeric rows",
+    "fields": [
+      {
+        "key": "rows",
+        "label": "Rows",
+        "default": "1:20,2:40,3:50",
+        "helper": "id:value pairs; non-NULL integers"
+      },
+      {
+        "key": "threshold",
+        "label": "Threshold",
+        "default": "30"
+      },
+      {
+        "key": "op",
+        "label": "Comparison",
+        "default": ">",
+        "options": [
+          ">",
+          ">=",
+          "="
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.sql.002"
+    ],
+    "scope": "teaching_only",
+    "note": "Illustrates numeric row filtering only; NULL semantics are explained in the lesson trace."
+  },
+  "sqlGroup": {
+    "title": "Group and filter aggregates",
+    "fields": [
+      {
+        "key": "rows",
+        "label": "Rows",
+        "default": "1:10,1:20,2:5",
+        "helper": "group:value pairs"
+      },
+      {
+        "key": "minCount",
+        "label": "Minimum group count",
+        "default": "2"
+      }
+    ],
+    "planning_ids": [
+      "plan.sql.007",
+      "plan.sql.008",
+      "plan.sql.009"
+    ],
+    "scope": "teaching_only",
+    "note": "Editable teaching example; this is not a scored attempt."
+  },
+  "sqlJoin": {
+    "title": "Explore join cardinality",
+    "fields": [
+      {
+        "key": "left",
+        "label": "Left keys",
+        "default": "1,2",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "right",
+        "label": "Right keys",
+        "default": "1,3",
+        "helper": "Comma-separated whole numbers"
+      },
+      {
+        "key": "mode",
+        "label": "Join type",
+        "default": "LEFT",
+        "options": [
+          "INNER",
+          "LEFT",
+          "RIGHT",
+          "FULL",
+          "CROSS"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.sql.010",
+      "plan.sql.011",
+      "plan.sql.012",
+      "plan.sql.013",
+      "plan.sql.014"
+    ],
+    "scope": "teaching_only",
+    "note": "Keys are non-NULL integers; duplicate keys demonstrate multiplicity. NULL in output indicates an unmatched row."
+  }
+}
