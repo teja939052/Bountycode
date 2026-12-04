@@ -9,7 +9,7 @@ interface Props {
   onStepComplete: (correct: boolean) => void;
 }
 // Only explicit, semantically matching IDs. Generic engine IDs are not aliases.
-const families = ["stack","queue","binary","insertion","bfs","percentage","two_sum_sorted","fixed_window","prefix_sum","hash_pair","next_greater","kadane"] as const;
+const families = ['stack','queue','binary','insertion','bfs','percentage','two_sum_sorted','fixed_window','prefix_sum','hash_pair','next_greater','kadane','bubble','selection','merge_sort','quick_sort','heap','linked_reverse','lower_bound','variable_window','difference','recursion','subsets','lis','coin_change','intervals','gcd','bits','dfs','dijkstra','topological','dsu','bst','loop_state','c_copy','cpp_reference','python_alias','java_alias'] as const;
 const explicit: Record<string,string> = Object.fromEntries(families.map(f => [`studio_${f}_v1`,f]));
 export function InteractiveLaboratoryPage({lessonId,stepData}:Props) {
   const transport = useCallback(async (path:string,body:Record<string,unknown>) => {

@@ -14,7 +14,9 @@ FAMILIES = {
  'percentage': ('Successive percentages', 'The base changes after each operation', 'aptitude.percentage'),
 }
 
+from . import advanced
 FAMILIES.update(patterns.PATTERNS)
+FAMILIES.update(advanced.META)
 
 def require(condition, message):
     if not condition: raise ValueError(message)
@@ -25,6 +27,7 @@ def integer(x, lo, hi):
 
 def initial(family, seed=0):
     require(family in FAMILIES, 'Unknown family')
+    if family in advanced.META: return advanced.initial(family,seed)
     if family in patterns.PATTERNS: return patterns.initial(family,seed)
     r=random.Random(seed)
     s={'family':family,'seed':seed,'message':'Explore the model, then predict an outcome.','done':False,'tick':0}
@@ -45,6 +48,7 @@ def amounts(s):
     return [base,after,final]
 
 def transition(state, action, value=None):
+    if state['family'] in advanced.META: return advanced.transition(state,action,value)
     if state['family'] in patterns.PATTERNS: return patterns.transition(state,action,value)
     s=deepcopy(state); f=s['family']; s['tick']+=1
     if action=='reset': return initial(f,s['seed'])
@@ -94,6 +98,7 @@ def transition(state, action, value=None):
     return s
 
 def public(state):
+    if state['family'] in advanced.META: return advanced.public(state)
     if state['family'] in patterns.PATTERNS: return patterns.public(state)
     s=deepcopy(state);s.pop('seed',None)
     if s['family']=='percentage':s['amounts']=amounts(s)[:s['stage']+1]
@@ -101,6 +106,7 @@ def public(state):
 
 def task(family, seed, level=0):
     """A separate unseen activity; never derive assessment from a revealed scene."""
+    if family in advanced.META: return advanced.task(family,seed,integer(level,0,2))
     if family in patterns.PATTERNS: return patterns.task(family,seed,integer(level,0,2))
     r=random.Random(seed); level=integer(level,0,2); a=r.sample(range(1,90),3+level); hypotheses={}; unit='integer'
     if family in ('stack','queue'):

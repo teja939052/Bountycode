@@ -1,5 +1,6 @@
 """Reference teaching policy. Store this state inside existing durable lesson sessions in production."""
 from copy import deepcopy
+from .guidance import decision,public_decision
 from .engine import initial,transition,public,task,public_task,feedback,probe,require
 
 def start(family,seed):
@@ -14,6 +15,8 @@ def act(state,action,value=None):
     if action=='challenge':
         require(s['phase'] in ('explore','review'),'Finish the current activity first');new_task(s);s.update(phase='challenge',message='Solve without using the visual model.');return s
     if s['phase']=='explore':
+        if action=='predict':
+            d=decision(s['scene']);require(d is not None and type(value) is int and 0<=value<len(d['choices']),'No valid prediction');s['message']=('Correct. ' if value==d['correct'] else 'Not quite. ')+d['why']+' Step forward to observe the result.';return s
         if action=='back':
             require(s['history'],'No previous state');s['scene']=s['history'].pop()
         else:
@@ -39,4 +42,4 @@ def act(state,action,value=None):
     raise ValueError('Unsupported action for current phase')
 
 def view(s):
-    return {'phase':s['phase'],'scene':public(s['scene']) if s['phase']=='explore' else None,'can_back':bool(s['history']),'task':public_task(s['task']) if s['task'] and s['phase']!='review' else None,'message':s['message'],'level':s['level'],'hints':s['hint_count'],'evidence_count':len(s['evidence']),'independent_successes':sum(e['correct'] and not e['assisted'] and e['phase']=='challenge' for e in s['evidence'])}
+    return {'decision':public_decision(s['scene']) if s['phase']=='explore' else None,'phase':s['phase'],'scene':public(s['scene']) if s['phase']=='explore' else None,'can_back':bool(s['history']),'task':public_task(s['task']) if s['task'] and s['phase']!='review' else None,'message':s['message'],'level':s['level'],'hints':s['hint_count'],'evidence_count':len(s['evidence']),'independent_successes':sum(e['correct'] and not e['assisted'] and e['phase']=='challenge' for e in s['evidence'])}
