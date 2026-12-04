@@ -1,0 +1,1179 @@
+[
+  {
+    "planning_id": "plan.cn.001",
+    "domain": "cn",
+    "topic": "OSI model",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.001",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply OSI model to a concrete example.",
+    "explanation": "Seven-layer conceptual model separates physical, link, network, transport, session, presentation and application functions.",
+    "worked_example": "IP routing maps primarily to network layer; TCP to transport.",
+    "quiz": {
+      "prompt": "Layer of IP routing?",
+      "answer": "Network",
+      "hints": [
+        "Routing crosses networks."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "OSI model",
+      "related_concept": "Layering",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain OSI model and how it relates to Layering.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Seven-layer conceptual model separates physical, link, network, transport, session, presentation and application functions.",
+      "prediction_checkpoint": "Layer of IP routing?",
+      "worked_reveal": "IP routing maps primarily to network layer; TCP to transport.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.002",
+    "domain": "cn",
+    "topic": "TCP IP model",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.002",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply TCP IP model to a concrete example.",
+    "explanation": "Internet model groups application, transport, internet and link functions; mappings to OSI are approximate.",
+    "worked_example": "HTTP application, TCP transport, IP internet, Ethernet link.",
+    "quiz": {
+      "prompt": "Layer of TCP?",
+      "answer": "Transport",
+      "hints": [
+        "End-to-end delivery semantics."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "TCP IP model",
+      "related_concept": "OSI model",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain TCP IP model and how it relates to OSI model.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Internet model groups application, transport, internet and link functions; mappings to OSI are approximate.",
+      "prediction_checkpoint": "Layer of TCP?",
+      "worked_reveal": "HTTP application, TCP transport, IP internet, Ethernet link.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.003",
+    "domain": "cn",
+    "topic": "Ethernet",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.003",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Ethernet to a concrete example.",
+    "explanation": "Ethernet frames carry link-layer addresses and payload; switches forward based on learned MAC information.",
+    "worked_example": "A switch learns source MAC on ingress port.",
+    "quiz": {
+      "prompt": "Which address does it learn from?",
+      "answer": "Source MAC",
+      "hints": [
+        "Learning records where sender is reachable."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Ethernet",
+      "related_concept": "Switching",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Ethernet and how it relates to Switching.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Ethernet frames carry link-layer addresses and payload; switches forward based on learned MAC information.",
+      "prediction_checkpoint": "Which address does it learn from?",
+      "worked_reveal": "A switch learns source MAC on ingress port.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.004",
+    "domain": "cn",
+    "topic": "MAC addresses",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.004",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply MAC addresses to a concrete example.",
+    "explanation": "Link-layer identifiers are used for local frame delivery; they may be locally administered or randomized.",
+    "worked_example": "Host sends frame to default gateway MAC for remote IP destination.",
+    "quiz": {
+      "prompt": "Does remote server MAC need to be known by sender?",
+      "answer": "No",
+      "hints": [
+        "Local next hop receives frame."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "MAC addresses",
+      "related_concept": "ARP",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain MAC addresses and how it relates to ARP.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Link-layer identifiers are used for local frame delivery; they may be locally administered or randomized.",
+      "prediction_checkpoint": "Does remote server MAC need to be known by sender?",
+      "worked_reveal": "Host sends frame to default gateway MAC for remote IP destination.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.005",
+    "domain": "cn",
+    "topic": "ARP",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.005",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply ARP to a concrete example.",
+    "explanation": "ARP resolves IPv4 addresses to local link-layer addresses; IPv6 uses neighbor discovery instead.",
+    "worked_example": "Host broadcasts ARP request for local gateway IPv4 address.",
+    "quiz": {
+      "prompt": "What does reply provide?",
+      "answer": "MAC address",
+      "hints": [
+        "It resolves local link destination."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "ARP",
+      "related_concept": "IPv4",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain ARP and how it relates to IPv4.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "ARP resolves IPv4 addresses to local link-layer addresses; IPv6 uses neighbor discovery instead.",
+      "prediction_checkpoint": "What does reply provide?",
+      "worked_reveal": "Host broadcasts ARP request for local gateway IPv4 address.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.006",
+    "domain": "cn",
+    "topic": "IPv4",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.006",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply IPv4 to a concrete example.",
+    "explanation": "IPv4 addresses are 32-bit values written as four octets; prefixes define network bits.",
+    "worked_example": "192.0.2.5 with /24 belongs to 192.0.2.0/24.",
+    "quiz": {
+      "prompt": "Number of bits?",
+      "answer": "32",
+      "hints": [
+        "Four eight-bit octets."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "IPv4",
+      "related_concept": "Subnetting",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain IPv4 and how it relates to Subnetting.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "IPv4 addresses are 32-bit values written as four octets; prefixes define network bits.",
+      "prediction_checkpoint": "Number of bits?",
+      "worked_reveal": "192.0.2.5 with /24 belongs to 192.0.2.0/24.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.007",
+    "domain": "cn",
+    "topic": "Subnetting",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.007",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Subnetting to a concrete example.",
+    "explanation": "A prefix /p fixes p network bits; IPv4 block has 2^(32-p) addresses. Ordinary /26 LAN has 62 usable hosts.",
+    "worked_example": "192.0.2.0/26 spans .0 to .63.",
+    "quiz": {
+      "prompt": "Total addresses?",
+      "answer": "64",
+      "hints": [
+        "Six host bits."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Subnetting",
+      "related_concept": "IPv4",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Subnetting and how it relates to IPv4.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A prefix /p fixes p network bits; IPv4 block has 2^(32-p) addresses. Ordinary /26 LAN has 62 usable hosts.",
+      "prediction_checkpoint": "Total addresses?",
+      "worked_reveal": "192.0.2.0/26 spans .0 to .63.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "subnet",
+      "args": [
+        "192.0.2.70",
+        26
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.cn.009",
+    "domain": "cn",
+    "topic": "IPv6",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.009",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply IPv6 to a concrete example.",
+    "explanation": "IPv6 uses 128-bit addresses, hexadecimal groups and zero compression; no broadcast address mechanism.",
+    "worked_example": "2001:db8:0:0:0:0:0:1 compresses to 2001:db8::1.",
+    "quiz": {
+      "prompt": "Address length in bits?",
+      "answer": "128",
+      "hints": [
+        "Eight 16-bit groups."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "IPv6",
+      "related_concept": "Addressing",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain IPv6 and how it relates to Addressing.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "IPv6 uses 128-bit addresses, hexadecimal groups and zero compression; no broadcast address mechanism.",
+      "prediction_checkpoint": "Address length in bits?",
+      "worked_reveal": "2001:db8:0:0:0:0:0:1 compresses to 2001:db8::1.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.010",
+    "domain": "cn",
+    "topic": "Routing",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.010",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Routing to a concrete example.",
+    "explanation": "Routers select next hop based on forwarding table, generally longest matching prefix.",
+    "worked_example": "Destination 10.1.2.3 matches /8 and 10.1.0.0/16; select /16.",
+    "quiz": {
+      "prompt": "Which prefix wins?",
+      "answer": "/16",
+      "hints": [
+        "More specific match."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Routing",
+      "related_concept": "Subnetting",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Routing and how it relates to Subnetting.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Routers select next hop based on forwarding table, generally longest matching prefix.",
+      "prediction_checkpoint": "Which prefix wins?",
+      "worked_reveal": "Destination 10.1.2.3 matches /8 and 10.1.0.0/16; select /16.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.011",
+    "domain": "cn",
+    "topic": "Switching",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.011",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Switching to a concrete example.",
+    "explanation": "Layer-2 switch forwards known unicast to learned port and floods unknown unicast within relevant VLAN.",
+    "worked_example": "MAC B learned on port 3; frame destined B forwards there.",
+    "quiz": {
+      "prompt": "Destination port?",
+      "answer": "3",
+      "hints": [
+        "Look up destination MAC."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Switching",
+      "related_concept": "Ethernet",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Switching and how it relates to Ethernet.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Layer-2 switch forwards known unicast to learned port and floods unknown unicast within relevant VLAN.",
+      "prediction_checkpoint": "Destination port?",
+      "worked_reveal": "MAC B learned on port 3; frame destined B forwards there.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.012",
+    "domain": "cn",
+    "topic": "DNS",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.012",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply DNS to a concrete example.",
+    "explanation": "DNS resolves names and other records through distributed hierarchy and caching; TTL limits cache reuse.",
+    "worked_example": "A record maps example name to IPv4 address.",
+    "quiz": {
+      "prompt": "Record type for IPv6 address?",
+      "answer": "AAAA",
+      "hints": [
+        "A is IPv4."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "DNS",
+      "related_concept": "Name resolution",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain DNS and how it relates to Name resolution.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "DNS resolves names and other records through distributed hierarchy and caching; TTL limits cache reuse.",
+      "prediction_checkpoint": "Record type for IPv6 address?",
+      "worked_reveal": "A record maps example name to IPv4 address.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.013",
+    "domain": "cn",
+    "topic": "DHCP",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.013",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply DHCP to a concrete example.",
+    "explanation": "DHCP supplies leased network configuration; typical IPv4 exchange Discover, Offer, Request, Acknowledge.",
+    "worked_example": "Client broadcasts Discover before selecting offered address.",
+    "quiz": {
+      "prompt": "What follows Offer in typical exchange?",
+      "answer": "Request",
+      "hints": [
+        "Client requests selected offer."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "DHCP",
+      "related_concept": "IP configuration",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain DHCP and how it relates to IP configuration.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "DHCP supplies leased network configuration; typical IPv4 exchange Discover, Offer, Request, Acknowledge.",
+      "prediction_checkpoint": "What follows Offer in typical exchange?",
+      "worked_reveal": "Client broadcasts Discover before selecting offered address.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.014",
+    "domain": "cn",
+    "topic": "NAT",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.014",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply NAT to a concrete example.",
+    "explanation": "Network address translation rewrites addresses and often ports while maintaining mapping state.",
+    "worked_example": "Two private hosts share public IP through distinct translated ports.",
+    "quiz": {
+      "prompt": "What distinguishes simultaneous mapped flows?",
+      "answer": "Translation tuple",
+      "hints": [
+        "Ports and addresses identify flows."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "NAT",
+      "related_concept": "Transport ports",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain NAT and how it relates to Transport ports.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Network address translation rewrites addresses and often ports while maintaining mapping state.",
+      "prediction_checkpoint": "What distinguishes simultaneous mapped flows?",
+      "worked_reveal": "Two private hosts share public IP through distinct translated ports.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.015",
+    "domain": "cn",
+    "topic": "TCP handshake",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.015",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply TCP handshake to a concrete example.",
+    "explanation": "TCP establishes connection through SYN, SYN-ACK, ACK, synchronizing sequence state.",
+    "worked_example": "Client SYN seq 100, server acknowledges 101; SYN consumes sequence number.",
+    "quiz": {
+      "prompt": "Next expected client sequence?",
+      "answer": "101",
+      "hints": [
+        "SYN consumes one."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "TCP handshake",
+      "related_concept": "TCP reliability",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain TCP handshake and how it relates to TCP reliability.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "TCP establishes connection through SYN, SYN-ACK, ACK, synchronizing sequence state.",
+      "prediction_checkpoint": "Next expected client sequence?",
+      "worked_reveal": "Client SYN seq 100, server acknowledges 101; SYN consumes sequence number.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.017",
+    "domain": "cn",
+    "topic": "Flow control",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.017",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Flow control to a concrete example.",
+    "explanation": "Receiver advertises available receive window to prevent sender overwhelming it.",
+    "worked_example": "Receiver window zero means sender must respect flow-control restrictions.",
+    "quiz": {
+      "prompt": "Whose capacity is protected?",
+      "answer": "Receiver",
+      "hints": [
+        "Advertised window reflects receive buffer."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Flow control",
+      "related_concept": "TCP",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Flow control and how it relates to TCP.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Receiver advertises available receive window to prevent sender overwhelming it.",
+      "prediction_checkpoint": "Whose capacity is protected?",
+      "worked_reveal": "Receiver window zero means sender must respect flow-control restrictions.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.018",
+    "domain": "cn",
+    "topic": "Congestion control",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.018",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Congestion control to a concrete example.",
+    "explanation": "Sender adjusts network injection based on congestion signals; distinct from receiver flow control.",
+    "worked_example": "Loss or explicit congestion notification may reduce congestion window.",
+    "quiz": {
+      "prompt": "Which window responds to network congestion?",
+      "answer": "Congestion window",
+      "hints": [
+        "Receiver window is flow control."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Congestion control",
+      "related_concept": "TCP",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Congestion control and how it relates to TCP.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Sender adjusts network injection based on congestion signals; distinct from receiver flow control.",
+      "prediction_checkpoint": "Which window responds to network congestion?",
+      "worked_reveal": "Loss or explicit congestion notification may reduce congestion window.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.019",
+    "domain": "cn",
+    "topic": "UDP",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.019",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply UDP to a concrete example.",
+    "explanation": "UDP provides datagrams without built-in reliable ordered delivery or connection handshake.",
+    "worked_example": "Datagram B may arrive before A or not arrive at all.",
+    "quiz": {
+      "prompt": "Does UDP guarantee ordering?",
+      "answer": "No",
+      "hints": [
+        "Application must add needed reliability."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "UDP",
+      "related_concept": "Transport",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain UDP and how it relates to Transport.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "UDP provides datagrams without built-in reliable ordered delivery or connection handshake.",
+      "prediction_checkpoint": "Does UDP guarantee ordering?",
+      "worked_reveal": "Datagram B may arrive before A or not arrive at all.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.020",
+    "domain": "cn",
+    "topic": "HTTP",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.020",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply HTTP to a concrete example.",
+    "explanation": "HTTP request/response semantics use methods, status codes and headers; transport depends on version.",
+    "worked_example": "GET requests representation; 404 indicates resource not found in ordinary semantics.",
+    "quiz": {
+      "prompt": "Status for not found?",
+      "answer": "404",
+      "hints": [
+        "Read status class and code."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "HTTP",
+      "related_concept": "Application protocol",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain HTTP and how it relates to Application protocol.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "HTTP request/response semantics use methods, status codes and headers; transport depends on version.",
+      "prediction_checkpoint": "Status for not found?",
+      "worked_reveal": "GET requests representation; 404 indicates resource not found in ordinary semantics.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.021",
+    "domain": "cn",
+    "topic": "HTTPS",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.021",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply HTTPS to a concrete example.",
+    "explanation": "HTTPS is HTTP over a secured TLS connection; it protects transport, not all application behavior.",
+    "worked_example": "Valid TLS protects credentials against passive network observation.",
+    "quiz": {
+      "prompt": "Does HTTPS guarantee site is trustworthy?",
+      "answer": "No",
+      "hints": [
+        "Encryption is not proof of benign intent."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "HTTPS",
+      "related_concept": "TLS",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain HTTPS and how it relates to TLS.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "HTTPS is HTTP over a secured TLS connection; it protects transport, not all application behavior.",
+      "prediction_checkpoint": "Does HTTPS guarantee site is trustworthy?",
+      "worked_reveal": "Valid TLS protects credentials against passive network observation.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.022",
+    "domain": "cn",
+    "topic": "TLS",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.022",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply TLS to a concrete example.",
+    "explanation": "TLS negotiates secure session keys and authenticates peer according to configuration; certificate validation matters.",
+    "worked_example": "Client verifies server certificate chain and hostname.",
+    "quiz": {
+      "prompt": "What does hostname check bind identity to?",
+      "answer": "Requested hostname",
+      "hints": [
+        "Certificate must match target."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "TLS",
+      "related_concept": "HTTPS",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain TLS and how it relates to HTTPS.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "TLS negotiates secure session keys and authenticates peer according to configuration; certificate validation matters.",
+      "prediction_checkpoint": "What does hostname check bind identity to?",
+      "worked_reveal": "Client verifies server certificate chain and hostname.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.023",
+    "domain": "cn",
+    "topic": "Sockets",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.023",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Sockets to a concrete example.",
+    "explanation": "Sockets are OS communication endpoints; TCP server listens and accepts connections, connected sockets transfer data.",
+    "worked_example": "Server listens on port 8080 and accepts client.",
+    "quiz": {
+      "prompt": "Which socket handles accepted connection?",
+      "answer": "Connected socket",
+      "hints": [
+        "Listening socket remains for new connections."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Sockets",
+      "related_concept": "Ports",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Sockets and how it relates to Ports.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Sockets are OS communication endpoints; TCP server listens and accepts connections, connected sockets transfer data.",
+      "prediction_checkpoint": "Which socket handles accepted connection?",
+      "worked_reveal": "Server listens on port 8080 and accepts client.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.024",
+    "domain": "cn",
+    "topic": "Ports",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.024",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Ports to a concrete example.",
+    "explanation": "Transport ports are 16-bit identifiers used with IP addresses and protocol to demultiplex traffic.",
+    "worked_example": "TCP port 443 and UDP port 443 belong to distinct transport namespaces.",
+    "quiz": {
+      "prompt": "Port field size?",
+      "answer": "16 bits",
+      "hints": [
+        "Range is 0..65535."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Ports",
+      "related_concept": "Sockets",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Ports and how it relates to Sockets.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Transport ports are 16-bit identifiers used with IP addresses and protocol to demultiplex traffic.",
+      "prediction_checkpoint": "Port field size?",
+      "worked_reveal": "TCP port 443 and UDP port 443 belong to distinct transport namespaces.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.025",
+    "domain": "cn",
+    "topic": "Latency",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.025",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Latency to a concrete example.",
+    "explanation": "Latency is delay, including propagation, processing, queueing and transmission; distinguish one-way from RTT.",
+    "worked_example": "One-way 20 ms each direction gives 40 ms RTT ignoring processing.",
+    "quiz": {
+      "prompt": "RTT?",
+      "answer": "40 ms",
+      "hints": [
+        "Add outbound and return delays."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Latency",
+      "related_concept": "Networks",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Latency and how it relates to Networks.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Latency is delay, including propagation, processing, queueing and transmission; distinguish one-way from RTT.",
+      "prediction_checkpoint": "RTT?",
+      "worked_reveal": "One-way 20 ms each direction gives 40 ms RTT ignoring processing.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.026",
+    "domain": "cn",
+    "topic": "Bandwidth",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.026",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Bandwidth to a concrete example.",
+    "explanation": "Bandwidth is capacity per unit time; transmission time equals bits divided by rate, ignoring overhead.",
+    "worked_example": "8 megabits over 4 megabits/s takes 2 seconds.",
+    "quiz": {
+      "prompt": "Time?",
+      "answer": "2 seconds",
+      "hints": [
+        "Divide bits by bits per second."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Bandwidth",
+      "related_concept": "Latency",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Bandwidth and how it relates to Latency.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Bandwidth is capacity per unit time; transmission time equals bits divided by rate, ignoring overhead.",
+      "prediction_checkpoint": "Time?",
+      "worked_reveal": "8 megabits over 4 megabits/s takes 2 seconds.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.027",
+    "domain": "cn",
+    "topic": "Packet loss",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.027",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Packet loss to a concrete example.",
+    "explanation": "Packets can be dropped due to congestion or errors; impact depends on application and recovery protocol.",
+    "worked_example": "5 losses out of 100 transmitted gives 5% loss.",
+    "quiz": {
+      "prompt": "Loss rate?",
+      "answer": "5%",
+      "hints": [
+        "Divide lost by sent."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Packet loss",
+      "related_concept": "Reliability",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Packet loss and how it relates to Reliability.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Packets can be dropped due to congestion or errors; impact depends on application and recovery protocol.",
+      "prediction_checkpoint": "Loss rate?",
+      "worked_reveal": "5 losses out of 100 transmitted gives 5% loss.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.cn.028",
+    "domain": "cn",
+    "topic": "Load balancing",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.cn.028",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Load balancing to a concrete example.",
+    "explanation": "Distribute requests across healthy backends; algorithm, health checks and session state influence behavior.",
+    "worked_example": "Round-robin across A,B,C assigns requests 1,2,3 then A.",
+    "quiz": {
+      "prompt": "Fourth backend?",
+      "answer": "A",
+      "hints": [
+        "Cycle through three backends."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Load balancing",
+      "related_concept": "Distributed systems",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Load balancing and how it relates to Distributed systems.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Distribute requests across healthy backends; algorithm, health checks and session state influence behavior.",
+      "prediction_checkpoint": "Fourth backend?",
+      "worked_reveal": "Round-robin across A,B,C assigns requests 1,2,3 then A.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  }
+]

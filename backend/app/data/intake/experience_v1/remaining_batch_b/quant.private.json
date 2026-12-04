@@ -1,0 +1,1774 @@
+[
+  {
+    "planning_id": "plan.quant.001",
+    "domain": "quant",
+    "topic": "Number systems",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.001",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Number systems to a concrete example.",
+    "explanation": "Positional notation weights each digit by a power of its base.",
+    "worked_example": "1011 base 2 =8+0+2+1=11.",
+    "quiz": {
+      "prompt": "1101 base 2 in decimal?",
+      "answer": "13",
+      "hints": [
+        "Use weights 8,4,2,1."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Number systems",
+      "related_concept": "Place value",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Number systems and how it relates to Place value.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Positional notation weights each digit by a power of its base.",
+      "prediction_checkpoint": "1101 base 2 in decimal?",
+      "worked_reveal": "1011 base 2 =8+0+2+1=11.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.002",
+    "domain": "quant",
+    "topic": "Divisibility",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.002",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Divisibility to a concrete example.",
+    "explanation": "A number is divisible by 3 exactly when its digit sum is divisible by 3.",
+    "worked_example": "372 has digit sum 12, divisible by 3.",
+    "quiz": {
+      "prompt": "Is 425 divisible by 3?",
+      "answer": "No",
+      "hints": [
+        "Sum its digits."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Divisibility",
+      "related_concept": "Remainders",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Divisibility and how it relates to Remainders.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A number is divisible by 3 exactly when its digit sum is divisible by 3.",
+      "prediction_checkpoint": "Is 425 divisible by 3?",
+      "worked_reveal": "372 has digit sum 12, divisible by 3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.003",
+    "domain": "quant",
+    "topic": "HCF LCM",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.003",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply HCF LCM to a concrete example.",
+    "explanation": "HCF is greatest common divisor; for positive integers product equals HCF times LCM.",
+    "worked_example": "12 and 18 have HCF 6, LCM 36.",
+    "quiz": {
+      "prompt": "LCM of 8 and 12?",
+      "answer": "24",
+      "hints": [
+        "Use HCF 4."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "HCF LCM",
+      "related_concept": "Prime factors",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain HCF LCM and how it relates to Prime factors.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "HCF is greatest common divisor; for positive integers product equals HCF times LCM.",
+      "prediction_checkpoint": "LCM of 8 and 12?",
+      "worked_reveal": "12 and 18 have HCF 6, LCM 36.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "gcd",
+      "args": [
+        12,
+        18
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.quant.004",
+    "domain": "quant",
+    "topic": "Fractions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.004",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Fractions to a concrete example.",
+    "explanation": "Add fractions with common denominators; multiplication multiplies numerators and denominators.",
+    "worked_example": "1/3+1/6=2/6+1/6=1/2.",
+    "quiz": {
+      "prompt": "1/4+1/8?",
+      "answer": "3/8",
+      "hints": [
+        "Convert quarters to eighths."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Fractions",
+      "related_concept": "Equivalent fractions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Fractions and how it relates to Equivalent fractions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Add fractions with common denominators; multiplication multiplies numerators and denominators.",
+      "prediction_checkpoint": "1/4+1/8?",
+      "worked_reveal": "1/3+1/6=2/6+1/6=1/2.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.005",
+    "domain": "quant",
+    "topic": "Decimals",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.005",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Decimals to a concrete example.",
+    "explanation": "Decimal places represent powers of ten; align place values for addition.",
+    "worked_example": "2.35+0.7=2.35+0.70=3.05.",
+    "quiz": {
+      "prompt": "4.2-0.35?",
+      "answer": "3.85",
+      "hints": [
+        "Write 4.20."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Decimals",
+      "related_concept": "Place value",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Decimals and how it relates to Place value.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Decimal places represent powers of ten; align place values for addition.",
+      "prediction_checkpoint": "4.2-0.35?",
+      "worked_reveal": "2.35+0.7=2.35+0.70=3.05.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.006",
+    "domain": "quant",
+    "topic": "Percentages",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.006",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Percentages to a concrete example.",
+    "explanation": "Percent means per hundred; identify the base before computing a part.",
+    "worked_example": "15% of 240 =36.",
+    "quiz": {
+      "prompt": "25% of 360?",
+      "answer": "90",
+      "hints": [
+        "One quarter of the base."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Percentages",
+      "related_concept": "Fractions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Percentages and how it relates to Fractions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Percent means per hundred; identify the base before computing a part.",
+      "prediction_checkpoint": "25% of 360?",
+      "worked_reveal": "15% of 240 =36.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.007",
+    "domain": "quant",
+    "topic": "Successive percentages",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.007",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Successive percentages to a concrete example.",
+    "explanation": "Multiply successive change factors, not add percentages when bases change.",
+    "worked_example": "100 rises 20% to 120 then falls 20% to 96.",
+    "quiz": {
+      "prompt": "Net change?",
+      "answer": "-4%",
+      "hints": [
+        "Multiply 1.2 by 0.8."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Successive percentages",
+      "related_concept": "Percentage base",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Successive percentages and how it relates to Percentage base.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Multiply successive change factors, not add percentages when bases change.",
+      "prediction_checkpoint": "Net change?",
+      "worked_reveal": "100 rises 20% to 120 then falls 20% to 96.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "percent",
+      "args": [
+        100,
+        [
+          20,
+          -20
+        ]
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.quant.008",
+    "domain": "quant",
+    "topic": "Profit loss",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.008",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Profit loss to a concrete example.",
+    "explanation": "Profit percentage is profit divided by cost price, not selling price.",
+    "worked_example": "Cost 80, selling 100: profit 20, rate 25%.",
+    "quiz": {
+      "prompt": "Cost 200, sale 180: loss percentage?",
+      "answer": "10%",
+      "hints": [
+        "Divide loss 20 by cost 200."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Profit loss",
+      "related_concept": "Percentages",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Profit loss and how it relates to Percentages.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Profit percentage is profit divided by cost price, not selling price.",
+      "prediction_checkpoint": "Cost 200, sale 180: loss percentage?",
+      "worked_reveal": "Cost 80, selling 100: profit 20, rate 25%.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.009",
+    "domain": "quant",
+    "topic": "Discount",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.009",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Discount to a concrete example.",
+    "explanation": "Discount is measured against marked price; selling price multiplies by remaining fraction.",
+    "worked_example": "Marked 500, discount 12%: pay 440.",
+    "quiz": {
+      "prompt": "20% off 750?",
+      "answer": "600",
+      "hints": [
+        "Keep 80%."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Discount",
+      "related_concept": "Percentages",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Discount and how it relates to Percentages.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Discount is measured against marked price; selling price multiplies by remaining fraction.",
+      "prediction_checkpoint": "20% off 750?",
+      "worked_reveal": "Marked 500, discount 12%: pay 440.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.010",
+    "domain": "quant",
+    "topic": "Simple interest",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.010",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Simple interest to a concrete example.",
+    "explanation": "Interest equals principal times annual rate times years, with no compounding.",
+    "worked_example": "1000 at 8% for 2 years earns 160.",
+    "quiz": {
+      "prompt": "Interest on 2000 at 5% for 3 years?",
+      "answer": "300",
+      "hints": [
+        "Multiply 2000 by .05 by 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Simple interest",
+      "related_concept": "Rates",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Simple interest and how it relates to Rates.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Interest equals principal times annual rate times years, with no compounding.",
+      "prediction_checkpoint": "Interest on 2000 at 5% for 3 years?",
+      "worked_reveal": "1000 at 8% for 2 years earns 160.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.011",
+    "domain": "quant",
+    "topic": "Compound interest",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.011",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Compound interest to a concrete example.",
+    "explanation": "Balance grows by a factor each compounding period.",
+    "worked_example": "1000 at 10% annually for 2 years becomes 1210.",
+    "quiz": {
+      "prompt": "Interest earned?",
+      "answer": "210",
+      "hints": [
+        "Subtract principal from balance."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Compound interest",
+      "related_concept": "Geometric progression",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Compound interest and how it relates to Geometric progression.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Balance grows by a factor each compounding period.",
+      "prediction_checkpoint": "Interest earned?",
+      "worked_reveal": "1000 at 10% annually for 2 years becomes 1210.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.012",
+    "domain": "quant",
+    "topic": "Ratio",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.012",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Ratio to a concrete example.",
+    "explanation": "A ratio partitions a total into proportional shares.",
+    "worked_example": "Ratio 2:3 of 50 gives 20 and 30.",
+    "quiz": {
+      "prompt": "Smaller share of 84 in ratio 3:4?",
+      "answer": "36",
+      "hints": [
+        "Divide total by 7 then multiply by 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Ratio",
+      "related_concept": "Fractions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Ratio and how it relates to Fractions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A ratio partitions a total into proportional shares.",
+      "prediction_checkpoint": "Smaller share of 84 in ratio 3:4?",
+      "worked_reveal": "Ratio 2:3 of 50 gives 20 and 30.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.013",
+    "domain": "quant",
+    "topic": "Proportion",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.013",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Proportion to a concrete example.",
+    "explanation": "Equal ratios imply cross-products equal when denominators are nonzero.",
+    "worked_example": "3/5=x/20 gives x=12.",
+    "quiz": {
+      "prompt": "7/9=x/27?",
+      "answer": "21",
+      "hints": [
+        "Denominator triples."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Proportion",
+      "related_concept": "Scaling",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Proportion and how it relates to Scaling.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Equal ratios imply cross-products equal when denominators are nonzero.",
+      "prediction_checkpoint": "7/9=x/27?",
+      "worked_reveal": "3/5=x/20 gives x=12.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.014",
+    "domain": "quant",
+    "topic": "Partnership",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.014",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Partnership to a concrete example.",
+    "explanation": "Under agreed capital-time proportional sharing, weight each investment by duration.",
+    "worked_example": "A invests 100 for 12 months, B 200 for 3: weights 1200:600.",
+    "quiz": {
+      "prompt": "A share of profit 900?",
+      "answer": "600",
+      "hints": [
+        "Weights simplify to 2:1."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Partnership",
+      "related_concept": "Weighted ratio",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Partnership and how it relates to Weighted ratio.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Under agreed capital-time proportional sharing, weight each investment by duration.",
+      "prediction_checkpoint": "A share of profit 900?",
+      "worked_reveal": "A invests 100 for 12 months, B 200 for 3: weights 1200:600.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.015",
+    "domain": "quant",
+    "topic": "Averages",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.015",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Averages to a concrete example.",
+    "explanation": "Arithmetic mean equals sum divided by count; combine groups using counts as weights.",
+    "worked_example": "Mean of 4,6,8 is 6.",
+    "quiz": {
+      "prompt": "Mean of 2,8,11?",
+      "answer": "7",
+      "hints": [
+        "Sum then divide by 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Averages",
+      "related_concept": "Aggregation",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Averages and how it relates to Aggregation.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Arithmetic mean equals sum divided by count; combine groups using counts as weights.",
+      "prediction_checkpoint": "Mean of 2,8,11?",
+      "worked_reveal": "Mean of 4,6,8 is 6.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.017",
+    "domain": "quant",
+    "topic": "Mixtures",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.017",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Mixtures to a concrete example.",
+    "explanation": "Conserved solute amount equals concentration times volume assuming additive volumes.",
+    "worked_example": "Mix 2 L at 20% and 3 L at 50%: 1.9 L solute in 5 L.",
+    "quiz": {
+      "prompt": "Final concentration?",
+      "answer": "38%",
+      "hints": [
+        "Divide total solute by total volume."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Mixtures",
+      "related_concept": "Weighted mean",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Mixtures and how it relates to Weighted mean.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Conserved solute amount equals concentration times volume assuming additive volumes.",
+      "prediction_checkpoint": "Final concentration?",
+      "worked_reveal": "Mix 2 L at 20% and 3 L at 50%: 1.9 L solute in 5 L.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.018",
+    "domain": "quant",
+    "topic": "Alligation",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.018",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Alligation to a concrete example.",
+    "explanation": "For two concentrations around a target, quantities are in inverse ratio of deviations.",
+    "worked_example": "Mix 20% and 50% to get 30%: low:high=20:10.",
+    "quiz": {
+      "prompt": "Ratio low:high?",
+      "answer": "2:1",
+      "hints": [
+        "Target is closer to low concentration."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Alligation",
+      "related_concept": "Mixtures",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Alligation and how it relates to Mixtures.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For two concentrations around a target, quantities are in inverse ratio of deviations.",
+      "prediction_checkpoint": "Ratio low:high?",
+      "worked_reveal": "Mix 20% and 50% to get 30%: low:high=20:10.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.020",
+    "domain": "quant",
+    "topic": "Pipes cisterns",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.020",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Pipes cisterns to a concrete example.",
+    "explanation": "Add filling rates and subtract draining rates in tank fractions per unit time.",
+    "worked_example": "Fill in 6 h and drain in 12 h: net 1/12 tank per hour.",
+    "quiz": {
+      "prompt": "Time to fill?",
+      "answer": "12 hours",
+      "hints": [
+        "Invert the net rate."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Pipes cisterns",
+      "related_concept": "Work rates",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Pipes cisterns and how it relates to Work rates.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Add filling rates and subtract draining rates in tank fractions per unit time.",
+      "prediction_checkpoint": "Time to fill?",
+      "worked_reveal": "Fill in 6 h and drain in 12 h: net 1/12 tank per hour.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.021",
+    "domain": "quant",
+    "topic": "Speed distance time",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.021",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Speed distance time to a concrete example.",
+    "explanation": "For constant speed, distance equals speed times time; use consistent units.",
+    "worked_example": "60 km/h for 2.5 h covers 150 km.",
+    "quiz": {
+      "prompt": "Distance at 45 km/h for 2 h?",
+      "answer": "90 km",
+      "hints": [
+        "Multiply rate and duration."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Speed distance time",
+      "related_concept": "Units",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Speed distance time and how it relates to Units.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For constant speed, distance equals speed times time; use consistent units.",
+      "prediction_checkpoint": "Distance at 45 km/h for 2 h?",
+      "worked_reveal": "60 km/h for 2.5 h covers 150 km.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.022",
+    "domain": "quant",
+    "topic": "Trains",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.022",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Trains to a concrete example.",
+    "explanation": "To pass a point travel train length; to pass a platform travel both lengths.",
+    "worked_example": "120 m train passes 180 m platform at 15 m/s in 20 s.",
+    "quiz": {
+      "prompt": "Time to pass a pole?",
+      "answer": "8 s",
+      "hints": [
+        "Only train length matters."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Trains",
+      "related_concept": "Relative speed",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Trains and how it relates to Relative speed.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "To pass a point travel train length; to pass a platform travel both lengths.",
+      "prediction_checkpoint": "Time to pass a pole?",
+      "worked_reveal": "120 m train passes 180 m platform at 15 m/s in 20 s.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.023",
+    "domain": "quant",
+    "topic": "Boats streams",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.023",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Boats streams to a concrete example.",
+    "explanation": "Downstream speed adds current; upstream subtracts it.",
+    "worked_example": "Still-water speed 10 km/h, current 2: downstream 12, upstream 8.",
+    "quiz": {
+      "prompt": "Time upstream for 24 km?",
+      "answer": "3 hours",
+      "hints": [
+        "Use upstream speed 8."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Boats streams",
+      "related_concept": "Rates",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Boats streams and how it relates to Rates.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Downstream speed adds current; upstream subtracts it.",
+      "prediction_checkpoint": "Time upstream for 24 km?",
+      "worked_reveal": "Still-water speed 10 km/h, current 2: downstream 12, upstream 8.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.024",
+    "domain": "quant",
+    "topic": "Relative speed",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.024",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Relative speed to a concrete example.",
+    "explanation": "For same direction subtract speeds; opposite directions add speeds.",
+    "worked_example": "Cars approach at 40 and 60 km/h, gap 200 km closes in 2 h.",
+    "quiz": {
+      "prompt": "Same-direction gap 40 km with speeds 60 and 40?",
+      "answer": "2 hours",
+      "hints": [
+        "Closing speed is 20."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Relative speed",
+      "related_concept": "Motion",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Relative speed and how it relates to Motion.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For same direction subtract speeds; opposite directions add speeds.",
+      "prediction_checkpoint": "Same-direction gap 40 km with speeds 60 and 40?",
+      "worked_reveal": "Cars approach at 40 and 60 km/h, gap 200 km closes in 2 h.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.025",
+    "domain": "quant",
+    "topic": "Ages",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.025",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Ages to a concrete example.",
+    "explanation": "Translate age relationships into equations; age differences remain constant.",
+    "worked_example": "A is 20, B 12; after 4 years they are 24 and 16.",
+    "quiz": {
+      "prompt": "Age difference after 10 years?",
+      "answer": "8",
+      "hints": [
+        "Both increase equally."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Ages",
+      "related_concept": "Linear equations",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Ages and how it relates to Linear equations.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Translate age relationships into equations; age differences remain constant.",
+      "prediction_checkpoint": "Age difference after 10 years?",
+      "worked_reveal": "A is 20, B 12; after 4 years they are 24 and 16.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.026",
+    "domain": "quant",
+    "topic": "Linear equations",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.026",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Linear equations to a concrete example.",
+    "explanation": "Apply the same reversible operation to both sides to isolate an unknown.",
+    "worked_example": "3x+5=20 gives 3x=15, x=5.",
+    "quiz": {
+      "prompt": "2x-4=10?",
+      "answer": "7",
+      "hints": [
+        "Add 4 then divide by 2."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Linear equations",
+      "related_concept": "Balance",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Linear equations and how it relates to Balance.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Apply the same reversible operation to both sides to isolate an unknown.",
+      "prediction_checkpoint": "2x-4=10?",
+      "worked_reveal": "3x+5=20 gives 3x=15, x=5.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.027",
+    "domain": "quant",
+    "topic": "Quadratic equations",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.027",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Quadratic equations to a concrete example.",
+    "explanation": "Factor or use quadratic formula; roots make polynomial zero.",
+    "worked_example": "x²-5x+6=(x-2)(x-3).",
+    "quiz": {
+      "prompt": "Roots?",
+      "answer": "2 and 3",
+      "hints": [
+        "Find factors whose sum is 5 and product 6."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Quadratic equations",
+      "related_concept": "Factorization",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Quadratic equations and how it relates to Factorization.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Factor or use quadratic formula; roots make polynomial zero.",
+      "prediction_checkpoint": "Roots?",
+      "worked_reveal": "x²-5x+6=(x-2)(x-3).",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.028",
+    "domain": "quant",
+    "topic": "Sequences",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.028",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Sequences to a concrete example.",
+    "explanation": "Identify a stated recurrence or pattern; finite observations alone do not determine a unique continuation.",
+    "worked_example": "2,5,8,11 under constant difference 3 continues 14.",
+    "quiz": {
+      "prompt": "Next under that rule?",
+      "answer": "14",
+      "hints": [
+        "Add 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Sequences",
+      "related_concept": "Arithmetic progression",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Sequences and how it relates to Arithmetic progression.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Identify a stated recurrence or pattern; finite observations alone do not determine a unique continuation.",
+      "prediction_checkpoint": "Next under that rule?",
+      "worked_reveal": "2,5,8,11 under constant difference 3 continues 14.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.029",
+    "domain": "quant",
+    "topic": "Arithmetic progression",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.029",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Arithmetic progression to a concrete example.",
+    "explanation": "nth term a+(n-1)d; sum n(a+last)/2.",
+    "worked_example": "First 3, difference 4, fifth term 19.",
+    "quiz": {
+      "prompt": "Sum of first five?",
+      "answer": "55",
+      "hints": [
+        "Average first and last times count."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Arithmetic progression",
+      "related_concept": "Sequences",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Arithmetic progression and how it relates to Sequences.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "nth term a+(n-1)d; sum n(a+last)/2.",
+      "prediction_checkpoint": "Sum of first five?",
+      "worked_reveal": "First 3, difference 4, fifth term 19.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.030",
+    "domain": "quant",
+    "topic": "Geometric progression",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.030",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Geometric progression to a concrete example.",
+    "explanation": "Each term multiplies by fixed ratio; nth term ar^(n-1).",
+    "worked_example": "2,6,18,54 ratio 3.",
+    "quiz": {
+      "prompt": "Fifth term?",
+      "answer": "162",
+      "hints": [
+        "Multiply 54 by 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Geometric progression",
+      "related_concept": "Compound growth",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Geometric progression and how it relates to Compound growth.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Each term multiplies by fixed ratio; nth term ar^(n-1).",
+      "prediction_checkpoint": "Fifth term?",
+      "worked_reveal": "2,6,18,54 ratio 3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.031",
+    "domain": "quant",
+    "topic": "Permutations",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.031",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Permutations to a concrete example.",
+    "explanation": "Ordered arrangements without repetition count n!/(n-r)!.",
+    "worked_example": "Arrange two of four people: 4*3=12.",
+    "quiz": {
+      "prompt": "Arrange three of five?",
+      "answer": "60",
+      "hints": [
+        "Multiply 5,4,3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Permutations",
+      "related_concept": "Counting",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Permutations and how it relates to Counting.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Ordered arrangements without repetition count n!/(n-r)!.",
+      "prediction_checkpoint": "Arrange three of five?",
+      "worked_reveal": "Arrange two of four people: 4*3=12.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.032",
+    "domain": "quant",
+    "topic": "Combinations",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.032",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Combinations to a concrete example.",
+    "explanation": "Unordered selections count permutations divided by r!.",
+    "worked_example": "Choose 2 from 5: 5*4/2=10.",
+    "quiz": {
+      "prompt": "Choose 2 from 6?",
+      "answer": "15",
+      "hints": [
+        "Each pair is counted twice by ordering."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Combinations",
+      "related_concept": "Permutations",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Combinations and how it relates to Permutations.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Unordered selections count permutations divided by r!.",
+      "prediction_checkpoint": "Choose 2 from 6?",
+      "worked_reveal": "Choose 2 from 5: 5*4/2=10.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.033",
+    "domain": "quant",
+    "topic": "Probability",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.033",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Probability to a concrete example.",
+    "explanation": "For equally likely outcomes, probability is favorable count divided by total.",
+    "worked_example": "Fair die even outcomes 2,4,6: probability 3/6.",
+    "quiz": {
+      "prompt": "Probability of roll >4?",
+      "answer": "1/3",
+      "hints": [
+        "Two favorable faces."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Probability",
+      "related_concept": "Counting",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Probability and how it relates to Counting.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For equally likely outcomes, probability is favorable count divided by total.",
+      "prediction_checkpoint": "Probability of roll >4?",
+      "worked_reveal": "Fair die even outcomes 2,4,6: probability 3/6.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.035",
+    "domain": "quant",
+    "topic": "Sets",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.035",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Sets to a concrete example.",
+    "explanation": "Union combines elements, intersection contains shared elements; count union subtracts overlap.",
+    "worked_example": "20 know C, 15 Python, 5 both: 30 know at least one.",
+    "quiz": {
+      "prompt": "How many know only C?",
+      "answer": "15",
+      "hints": [
+        "Subtract overlap from C count."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Sets",
+      "related_concept": "Inclusion exclusion",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Sets and how it relates to Inclusion exclusion.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Union combines elements, intersection contains shared elements; count union subtracts overlap.",
+      "prediction_checkpoint": "How many know only C?",
+      "worked_reveal": "20 know C, 15 Python, 5 both: 30 know at least one.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.036",
+    "domain": "quant",
+    "topic": "Mensuration",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.036",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Mensuration to a concrete example.",
+    "explanation": "Distinguish perimeter, area and volume and their units.",
+    "worked_example": "Rectangle 8 by 3 cm has area 24 cm² and perimeter 22 cm.",
+    "quiz": {
+      "prompt": "Area of rectangle 7 by 4?",
+      "answer": "28 cm²",
+      "hints": [
+        "Multiply side lengths."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Mensuration",
+      "related_concept": "Geometry",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Mensuration and how it relates to Geometry.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Distinguish perimeter, area and volume and their units.",
+      "prediction_checkpoint": "Area of rectangle 7 by 4?",
+      "worked_reveal": "Rectangle 8 by 3 cm has area 24 cm² and perimeter 22 cm.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.037",
+    "domain": "quant",
+    "topic": "Geometry",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.037",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Geometry to a concrete example.",
+    "explanation": "Triangle interior angles sum to 180 degrees in Euclidean geometry.",
+    "worked_example": "Angles 50 and 60 leave 70 degrees.",
+    "quiz": {
+      "prompt": "Third angle with 35 and 85?",
+      "answer": "60 degrees",
+      "hints": [
+        "Subtract both from 180."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Geometry",
+      "related_concept": "Angles",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Geometry and how it relates to Angles.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Triangle interior angles sum to 180 degrees in Euclidean geometry.",
+      "prediction_checkpoint": "Third angle with 35 and 85?",
+      "worked_reveal": "Angles 50 and 60 leave 70 degrees.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.038",
+    "domain": "quant",
+    "topic": "Data interpretation tables",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.038",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Data interpretation tables to a concrete example.",
+    "explanation": "Read row/column labels and units before computing comparisons.",
+    "worked_example": "Sales Jan 40, Feb 50, Mar 60 units: total 150.",
+    "quiz": {
+      "prompt": "Feb growth over Jan?",
+      "answer": "25%",
+      "hints": [
+        "Difference 10 divided by 40."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Data interpretation tables",
+      "related_concept": "Percentages",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Data interpretation tables and how it relates to Percentages.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Read row/column labels and units before computing comparisons.",
+      "prediction_checkpoint": "Feb growth over Jan?",
+      "worked_reveal": "Sales Jan 40, Feb 50, Mar 60 units: total 150.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.039",
+    "domain": "quant",
+    "topic": "Bar charts",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.039",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Bar charts to a concrete example.",
+    "explanation": "Compare bar lengths on a common scale; check baseline and units.",
+    "worked_example": "Bars A=30,B=45,C=15 on zero baseline.",
+    "quiz": {
+      "prompt": "B exceeds A by what percent?",
+      "answer": "50%",
+      "hints": [
+        "Difference 15 divided by 30."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Bar charts",
+      "related_concept": "Ratios",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Bar charts and how it relates to Ratios.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Compare bar lengths on a common scale; check baseline and units.",
+      "prediction_checkpoint": "B exceeds A by what percent?",
+      "worked_reveal": "Bars A=30,B=45,C=15 on zero baseline.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.040",
+    "domain": "quant",
+    "topic": "Pie charts",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.040",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Pie charts to a concrete example.",
+    "explanation": "Sector angle equals share times 360 degrees.",
+    "worked_example": "90-degree sector represents one quarter of total 200.",
+    "quiz": {
+      "prompt": "Sector count?",
+      "answer": "50",
+      "hints": [
+        "90/360 times 200."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Pie charts",
+      "related_concept": "Fractions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Pie charts and how it relates to Fractions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Sector angle equals share times 360 degrees.",
+      "prediction_checkpoint": "Sector count?",
+      "worked_reveal": "90-degree sector represents one quarter of total 200.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.041",
+    "domain": "quant",
+    "topic": "Caselets",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.041",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Caselets to a concrete example.",
+    "explanation": "Translate prose to structured quantities before calculating; track overlap and totals.",
+    "worked_example": "Class 40, 24 passed math, 20 English, 10 both: 34 passed at least one.",
+    "quiz": {
+      "prompt": "Neither?",
+      "answer": "6",
+      "hints": [
+        "Subtract union from class total."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Caselets",
+      "related_concept": "Sets",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Caselets and how it relates to Sets.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Translate prose to structured quantities before calculating; track overlap and totals.",
+      "prediction_checkpoint": "Neither?",
+      "worked_reveal": "Class 40, 24 passed math, 20 English, 10 both: 34 passed at least one.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.quant.042",
+    "domain": "quant",
+    "topic": "Estimation",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.quant.042",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Estimation to a concrete example.",
+    "explanation": "Round deliberately and track whether result is approximate; use bounds when decisions depend on error.",
+    "worked_example": "198*51 is near 200*50=10000.",
+    "quiz": {
+      "prompt": "Exact product?",
+      "answer": "10098",
+      "hints": [
+        "Compute 198*50 plus 198."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Estimation",
+      "related_concept": "Error bounds",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Estimation and how it relates to Error bounds.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Round deliberately and track whether result is approximate; use bounds when decisions depend on error.",
+      "prediction_checkpoint": "Exact product?",
+      "worked_reveal": "198*51 is near 200*50=10000.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  }
+]

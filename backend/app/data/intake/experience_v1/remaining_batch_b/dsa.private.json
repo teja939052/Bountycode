@@ -1,0 +1,1238 @@
+[
+  {
+    "planning_id": "plan.dsa.054",
+    "domain": "dsa",
+    "topic": "Bipartite graphs",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.054",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Bipartite graphs to a concrete example.",
+    "explanation": "Color vertices with two colors so adjacent vertices differ; BFS propagates opposite colors. An odd cycle makes this impossible.",
+    "worked_example": "Triangle 0-1-2-0: coloring 0 red forces 1 and 2 blue, conflicting on edge 1-2.",
+    "quiz": {
+      "prompt": "Can a four-cycle be bipartite?",
+      "answer": "Yes",
+      "hints": [
+        "Alternate colors around the cycle."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Bipartite graphs",
+      "related_concept": "Odd cycles",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Bipartite graphs and how it relates to Odd cycles.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Color vertices with two colors so adjacent vertices differ; BFS propagates opposite colors. An odd cycle makes this impossible.",
+      "prediction_checkpoint": "Can a four-cycle be bipartite?",
+      "worked_reveal": "Triangle 0-1-2-0: coloring 0 red forces 1 and 2 blue, conflicting on edge 1-2.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "bipartite",
+      "args": [
+        4,
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.dsa.055",
+    "domain": "dsa",
+    "topic": "Greedy",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.055",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Greedy to a concrete example.",
+    "explanation": "Choose a locally optimal action only when an exchange or cut argument establishes global optimality.",
+    "worked_example": "Coins 1,3,4 for amount 6: greedy takes 4+1+1, optimum 3+3.",
+    "quiz": {
+      "prompt": "Is largest coin always optimal?",
+      "answer": "No",
+      "hints": [
+        "Compare the two decompositions."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Greedy",
+      "related_concept": "Dynamic programming",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Greedy and how it relates to Dynamic programming.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Choose a locally optimal action only when an exchange or cut argument establishes global optimality.",
+      "prediction_checkpoint": "Is largest coin always optimal?",
+      "worked_reveal": "Coins 1,3,4 for amount 6: greedy takes 4+1+1, optimum 3+3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.056",
+    "domain": "dsa",
+    "topic": "Activity selection",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.056",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Activity selection to a concrete example.",
+    "explanation": "For maximum count of nonoverlapping intervals, choose earliest finishing available activity; replacing the first optimal activity preserves feasibility.",
+    "worked_example": "Intervals [1,3),[2,4),[3,5): choose first and third.",
+    "quiz": {
+      "prompt": "Maximum count?",
+      "answer": "2",
+      "hints": [
+        "An interval ending at 3 permits one starting at 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Activity selection",
+      "related_concept": "Greedy exchange",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Activity selection and how it relates to Greedy exchange.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For maximum count of nonoverlapping intervals, choose earliest finishing available activity; replacing the first optimal activity preserves feasibility.",
+      "prediction_checkpoint": "Maximum count?",
+      "worked_reveal": "Intervals [1,3),[2,4),[3,5): choose first and third.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.057",
+    "domain": "dsa",
+    "topic": "Dynamic programming",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.057",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Dynamic programming to a concrete example.",
+    "explanation": "Define states whose answers depend on smaller states; reuse solutions instead of recomputing them.",
+    "worked_example": "Ways to climb 4 stairs by 1 or 2: f(0)=1,f(1)=1,f(2)=2,f(3)=3,f(4)=5.",
+    "quiz": {
+      "prompt": "Ways for 5 stairs?",
+      "answer": "8",
+      "hints": [
+        "Add the previous two counts."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Dynamic programming",
+      "related_concept": "Recurrence",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Dynamic programming and how it relates to Recurrence.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Define states whose answers depend on smaller states; reuse solutions instead of recomputing them.",
+      "prediction_checkpoint": "Ways for 5 stairs?",
+      "worked_reveal": "Ways to climb 4 stairs by 1 or 2: f(0)=1,f(1)=1,f(2)=2,f(3)=3,f(4)=5.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "stairs",
+      "args": [
+        5
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.dsa.058",
+    "domain": "dsa",
+    "topic": "Memoization",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.058",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Memoization to a concrete example.",
+    "explanation": "Cache function results by all state parameters; recursion explores only needed states.",
+    "worked_example": "fib(5) calls fib(3) repeatedly without a cache; memoization computes each index once.",
+    "quiz": {
+      "prompt": "What must a cache key include?",
+      "answer": "All state parameters",
+      "hints": [
+        "Two calls with different inputs can have different results."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Memoization",
+      "related_concept": "Overlapping subproblems",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Memoization and how it relates to Overlapping subproblems.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Cache function results by all state parameters; recursion explores only needed states.",
+      "prediction_checkpoint": "What must a cache key include?",
+      "worked_reveal": "fib(5) calls fib(3) repeatedly without a cache; memoization computes each index once.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.059",
+    "domain": "dsa",
+    "topic": "Tabulation",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.059",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Tabulation to a concrete example.",
+    "explanation": "Evaluate dependency states bottom-up in an order that makes required predecessors available.",
+    "worked_example": "Fibonacci table 0,1,1,2,3,5 fills from left to right.",
+    "quiz": {
+      "prompt": "Which indices are needed for f(6)?",
+      "answer": "4 and 5",
+      "hints": [
+        "Use the recurrence f(n)=f(n-1)+f(n-2)."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Tabulation",
+      "related_concept": "Dependency order",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Tabulation and how it relates to Dependency order.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Evaluate dependency states bottom-up in an order that makes required predecessors available.",
+      "prediction_checkpoint": "Which indices are needed for f(6)?",
+      "worked_reveal": "Fibonacci table 0,1,1,2,3,5 fills from left to right.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "stairs",
+      "args": [
+        6
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.dsa.060",
+    "domain": "dsa",
+    "topic": "Knapsack",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.060",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Knapsack to a concrete example.",
+    "explanation": "For 0/1 knapsack each item can be selected once; dp[w] tracks maximum value for capacity w, updated descending.",
+    "worked_example": "Weights 2,3; values 4,5; capacity 3: choose second item, value 5.",
+    "quiz": {
+      "prompt": "Why update capacities descending?",
+      "answer": "Prevent reuse of the same item",
+      "hints": [
+        "Ascending updates can read a value just written by this item."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Knapsack",
+      "related_concept": "State transitions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Knapsack and how it relates to State transitions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For 0/1 knapsack each item can be selected once; dp[w] tracks maximum value for capacity w, updated descending.",
+      "prediction_checkpoint": "Why update capacities descending?",
+      "worked_reveal": "Weights 2,3; values 4,5; capacity 3: choose second item, value 5.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "knapsack",
+      "args": [
+        5,
+        [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.dsa.061",
+    "domain": "dsa",
+    "topic": "Coin change",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.061",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Coin change to a concrete example.",
+    "explanation": "Minimum unbounded coin count uses dp[0]=0 and dp[a]=min(dp[a-c]+1) over reachable amounts.",
+    "worked_example": "Coins 1,3,4; dp[6]=2 via 3+3.",
+    "quiz": {
+      "prompt": "Minimum coins for 7?",
+      "answer": "2",
+      "hints": [
+        "Try 3 and 4."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Coin change",
+      "related_concept": "Unbounded DP",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Coin change and how it relates to Unbounded DP.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Minimum unbounded coin count uses dp[0]=0 and dp[a]=min(dp[a-c]+1) over reachable amounts.",
+      "prediction_checkpoint": "Minimum coins for 7?",
+      "worked_reveal": "Coins 1,3,4; dp[6]=2 via 3+3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.062",
+    "domain": "dsa",
+    "topic": "LCS",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.062",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply LCS to a concrete example.",
+    "explanation": "Longest common subsequence permits gaps but preserves order; match extends diagonal, mismatch takes maximum of neighboring prefixes.",
+    "worked_example": "ABC and AC have LCS AC of length 2.",
+    "quiz": {
+      "prompt": "LCS length of ABC and BAC?",
+      "answer": "2",
+      "hints": [
+        "Try AC or BC."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "LCS",
+      "related_concept": "Sequence DP",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain LCS and how it relates to Sequence DP.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Longest common subsequence permits gaps but preserves order; match extends diagonal, mismatch takes maximum of neighboring prefixes.",
+      "prediction_checkpoint": "LCS length of ABC and BAC?",
+      "worked_reveal": "ABC and AC have LCS AC of length 2.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "lcs",
+      "args": [
+        "ABC",
+        "BAC"
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.dsa.063",
+    "domain": "dsa",
+    "topic": "LIS",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.063",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply LIS to a concrete example.",
+    "explanation": "Longest strictly increasing subsequence preserves indices but need not be contiguous; tails method replaces first tail >= value.",
+    "worked_example": "3,1,2,5 gives tails [1,2,5] and length 3.",
+    "quiz": {
+      "prompt": "LIS length of 2,2,2?",
+      "answer": "1",
+      "hints": [
+        "Strict means equal values cannot extend."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "LIS",
+      "related_concept": "Binary search",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain LIS and how it relates to Binary search.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Longest strictly increasing subsequence preserves indices but need not be contiguous; tails method replaces first tail >= value.",
+      "prediction_checkpoint": "LIS length of 2,2,2?",
+      "worked_reveal": "3,1,2,5 gives tails [1,2,5] and length 3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.064",
+    "domain": "dsa",
+    "topic": "Edit distance",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.064",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Edit distance to a concrete example.",
+    "explanation": "Unit-cost Levenshtein distance minimizes insertions, deletions and substitutions using prefix states.",
+    "worked_example": "cat to cut needs one substitution.",
+    "quiz": {
+      "prompt": "Distance from empty string to abc?",
+      "answer": "3",
+      "hints": [
+        "Every character needs an insertion."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Edit distance",
+      "related_concept": "String DP",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Edit distance and how it relates to String DP.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Unit-cost Levenshtein distance minimizes insertions, deletions and substitutions using prefix states.",
+      "prediction_checkpoint": "Distance from empty string to abc?",
+      "worked_reveal": "cat to cut needs one substitution.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.065",
+    "domain": "dsa",
+    "topic": "Grid DP",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.065",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Grid DP to a concrete example.",
+    "explanation": "For right/down paths without obstacles, ways[r,c]=ways[r-1,c]+ways[r,c-1] with valid boundaries.",
+    "worked_example": "2 by 3 grid: three paths from upper left to lower right.",
+    "quiz": {
+      "prompt": "Paths in 3 by 3 grid?",
+      "answer": "6",
+      "hints": [
+        "Choose positions of two down moves among four."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Grid DP",
+      "related_concept": "Combinations",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Grid DP and how it relates to Combinations.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For right/down paths without obstacles, ways[r,c]=ways[r-1,c]+ways[r,c-1] with valid boundaries.",
+      "prediction_checkpoint": "Paths in 3 by 3 grid?",
+      "worked_reveal": "2 by 3 grid: three paths from upper left to lower right.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.066",
+    "domain": "dsa",
+    "topic": "Tree DP",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.066",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Tree DP to a concrete example.",
+    "explanation": "Root a tree; compute subtree states from child results, excluding parent edges.",
+    "worked_example": "Maximum independent set on a root with two leaf children: exclude root and include both leaves.",
+    "quiz": {
+      "prompt": "Maximum selected nodes?",
+      "answer": "2",
+      "hints": [
+        "Adjacent nodes cannot both be selected."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Tree DP",
+      "related_concept": "Postorder traversal",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Tree DP and how it relates to Postorder traversal.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Root a tree; compute subtree states from child results, excluding parent edges.",
+      "prediction_checkpoint": "Maximum selected nodes?",
+      "worked_reveal": "Maximum independent set on a root with two leaf children: exclude root and include both leaves.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.067",
+    "domain": "dsa",
+    "topic": "Bitmask DP",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.067",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Bitmask DP to a concrete example.",
+    "explanation": "Encode a subset by bits; transition by adding or removing elements, often with an extra endpoint state.",
+    "worked_example": "Mask 101 represents elements 0 and 2; adding 1 gives 111.",
+    "quiz": {
+      "prompt": "Decimal value of 111?",
+      "answer": "7",
+      "hints": [
+        "Weights are 1,2,4."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Bitmask DP",
+      "related_concept": "Subset states",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Bitmask DP and how it relates to Subset states.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Encode a subset by bits; transition by adding or removing elements, often with an extra endpoint state.",
+      "prediction_checkpoint": "Decimal value of 111?",
+      "worked_reveal": "Mask 101 represents elements 0 and 2; adding 1 gives 111.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.068",
+    "domain": "dsa",
+    "topic": "Fenwick tree",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.068",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Fenwick tree to a concrete example.",
+    "explanation": "A one-indexed Fenwick tree aggregates ranges ending at i of length i & -i; prefix queries subtract lowbit, updates add it.",
+    "worked_example": "For i=6, lowbit=2; prefix visits 6,4 then stops.",
+    "quiz": {
+      "prompt": "Next query index after 12?",
+      "answer": "8",
+      "hints": [
+        "Subtract the lowest set bit, 4."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Fenwick tree",
+      "related_concept": "Prefix sums",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Fenwick tree and how it relates to Prefix sums.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A one-indexed Fenwick tree aggregates ranges ending at i of length i & -i; prefix queries subtract lowbit, updates add it.",
+      "prediction_checkpoint": "Next query index after 12?",
+      "worked_reveal": "For i=6, lowbit=2; prefix visits 6,4 then stops.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.069",
+    "domain": "dsa",
+    "topic": "Segment tree",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.069",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Segment tree to a concrete example.",
+    "explanation": "Recursively split intervals; nodes store associative aggregates, enabling logarithmic point updates and range queries.",
+    "worked_example": "Array [2,4,1,7]: root sum 14, left sum 6, right sum 8.",
+    "quiz": {
+      "prompt": "Sum of indices 1 through 2?",
+      "answer": "5",
+      "hints": [
+        "Combine 4 and 1."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Segment tree",
+      "related_concept": "Range aggregation",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Segment tree and how it relates to Range aggregation.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Recursively split intervals; nodes store associative aggregates, enabling logarithmic point updates and range queries.",
+      "prediction_checkpoint": "Sum of indices 1 through 2?",
+      "worked_reveal": "Array [2,4,1,7]: root sum 14, left sum 6, right sum 8.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.070",
+    "domain": "dsa",
+    "topic": "Lazy propagation",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.070",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Lazy propagation to a concrete example.",
+    "explanation": "Defer range updates using tags; push tags before descending, compose in correct order, scale sum changes by interval length.",
+    "worked_example": "Add 3 to a four-element node with sum 10: sum becomes 22.",
+    "quiz": {
+      "prompt": "New sum after adding 2 to all four?",
+      "answer": "30",
+      "hints": [
+        "Increase by 2 times interval length."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Lazy propagation",
+      "related_concept": "Segment tree",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Lazy propagation and how it relates to Segment tree.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Defer range updates using tags; push tags before descending, compose in correct order, scale sum changes by interval length.",
+      "prediction_checkpoint": "New sum after adding 2 to all four?",
+      "worked_reveal": "Add 3 to a four-element node with sum 10: sum becomes 22.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.071",
+    "domain": "dsa",
+    "topic": "GCD",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.071",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply GCD to a concrete example.",
+    "explanation": "Euclid replaces (a,b) by (b,a mod b) until b=0; gcd is preserved.",
+    "worked_example": "gcd(48,18): (18,12),(12,6),(6,0).",
+    "quiz": {
+      "prompt": "gcd(21,14)?",
+      "answer": "7",
+      "hints": [
+        "Compute remainder then repeat."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "GCD",
+      "related_concept": "Divisibility",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain GCD and how it relates to Divisibility.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Euclid replaces (a,b) by (b,a mod b) until b=0; gcd is preserved.",
+      "prediction_checkpoint": "gcd(21,14)?",
+      "worked_reveal": "gcd(48,18): (18,12),(12,6),(6,0).",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "gcd",
+      "args": [
+        48,
+        18
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.dsa.072",
+    "domain": "dsa",
+    "topic": "Sieve",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.072",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Sieve to a concrete example.",
+    "explanation": "Mark multiples of each unmarked prime beginning at p squared; smaller multiples were handled already.",
+    "worked_example": "Up to 10, mark 4,6,8,10 for 2 and 9 for 3.",
+    "quiz": {
+      "prompt": "Primes up to 10?",
+      "answer": "2,3,5,7",
+      "hints": [
+        "1 is not prime."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Sieve",
+      "related_concept": "Prime factors",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Sieve and how it relates to Prime factors.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Mark multiples of each unmarked prime beginning at p squared; smaller multiples were handled already.",
+      "prediction_checkpoint": "Primes up to 10?",
+      "worked_reveal": "Up to 10, mark 4,6,8,10 for 2 and 9 for 3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.073",
+    "domain": "dsa",
+    "topic": "Modular arithmetic",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.073",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Modular arithmetic to a concrete example.",
+    "explanation": "Addition and multiplication preserve congruence; division requires an invertible divisor modulo m.",
+    "worked_example": "(17+9) mod 5 = (2+4) mod 5 =1.",
+    "quiz": {
+      "prompt": "(7*8) mod 5?",
+      "answer": "1",
+      "hints": [
+        "Reduce factors to 2 and 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Modular arithmetic",
+      "related_concept": "Remainders",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Modular arithmetic and how it relates to Remainders.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Addition and multiplication preserve congruence; division requires an invertible divisor modulo m.",
+      "prediction_checkpoint": "(7*8) mod 5?",
+      "worked_reveal": "(17+9) mod 5 = (2+4) mod 5 =1.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.074",
+    "domain": "dsa",
+    "topic": "Bit manipulation",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.074",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Bit manipulation to a concrete example.",
+    "explanation": "AND tests shared set bits, OR sets bits, XOR toggles bits; use explicit unsigned widths when needed.",
+    "worked_example": "1010 XOR 0010 =1000.",
+    "quiz": {
+      "prompt": "Decimal result of 10 & 3?",
+      "answer": "2",
+      "hints": [
+        "Compare binary 1010 and 0011."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Bit manipulation",
+      "related_concept": "Bit masks",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Bit manipulation and how it relates to Bit masks.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "AND tests shared set bits, OR sets bits, XOR toggles bits; use explicit unsigned widths when needed.",
+      "prediction_checkpoint": "Decimal result of 10 & 3?",
+      "worked_reveal": "1010 XOR 0010 =1000.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.075",
+    "domain": "dsa",
+    "topic": "Rolling hash",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.075",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Rolling hash to a concrete example.",
+    "explanation": "Maintain polynomial hash when a window shifts by removing outgoing contribution and adding incoming value; collisions require verification.",
+    "worked_example": "Base 10 mod 101: hash 123 is 22; next window 234 hashes to 32.",
+    "quiz": {
+      "prompt": "Does equal hash prove equal strings?",
+      "answer": "No",
+      "hints": [
+        "Different strings can share a remainder."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Rolling hash",
+      "related_concept": "Hashing",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Rolling hash and how it relates to Hashing.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Maintain polynomial hash when a window shifts by removing outgoing contribution and adding incoming value; collisions require verification.",
+      "prediction_checkpoint": "Does equal hash prove equal strings?",
+      "worked_reveal": "Base 10 mod 101: hash 123 is 22; next window 234 hashes to 32.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.076",
+    "domain": "dsa",
+    "topic": "KMP",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.076",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply KMP to a concrete example.",
+    "explanation": "Prefix function stores longest proper prefix that is also suffix; mismatch falls back without rescanning consumed text.",
+    "worked_example": "Pattern abab has prefix array [0,0,1,2].",
+    "quiz": {
+      "prompt": "Last prefix value for ababa?",
+      "answer": "3",
+      "hints": [
+        "Prefix aba is also suffix."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "KMP",
+      "related_concept": "String matching",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain KMP and how it relates to String matching.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Prefix function stores longest proper prefix that is also suffix; mismatch falls back without rescanning consumed text.",
+      "prediction_checkpoint": "Last prefix value for ababa?",
+      "worked_reveal": "Pattern abab has prefix array [0,0,1,2].",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.077",
+    "domain": "dsa",
+    "topic": "Z algorithm",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.077",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Z algorithm to a concrete example.",
+    "explanation": "Z[i] is longest prefix match starting at i; reuse the rightmost matching interval to avoid redundant comparisons.",
+    "worked_example": "For aaaa, Z[1]=3,Z[2]=2,Z[3]=1.",
+    "quiz": {
+      "prompt": "Z[2] for ababa?",
+      "answer": "3",
+      "hints": [
+        "Compare aba with the prefix."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Z algorithm",
+      "related_concept": "Prefix matching",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Z algorithm and how it relates to Prefix matching.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Z[i] is longest prefix match starting at i; reuse the rightmost matching interval to avoid redundant comparisons.",
+      "prediction_checkpoint": "Z[2] for ababa?",
+      "worked_reveal": "For aaaa, Z[1]=3,Z[2]=2,Z[3]=1.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.078",
+    "domain": "dsa",
+    "topic": "Amortized analysis",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.078",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Amortized analysis to a concrete example.",
+    "explanation": "Bound total cost across a sequence, not average over random inputs; occasional expensive operations can be paid by many cheap ones.",
+    "worked_example": "Doubling array copies 1+2+4+8=15 elements over growth to capacity 16.",
+    "quiz": {
+      "prompt": "Amortized append cost with doubling?",
+      "answer": "O(1)",
+      "hints": [
+        "Geometric series is linear in final capacity."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Amortized analysis",
+      "related_concept": "Aggregate analysis",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Amortized analysis and how it relates to Aggregate analysis.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Bound total cost across a sequence, not average over random inputs; occasional expensive operations can be paid by many cheap ones.",
+      "prediction_checkpoint": "Amortized append cost with doubling?",
+      "worked_reveal": "Doubling array copies 1+2+4+8=15 elements over growth to capacity 16.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dsa.079",
+    "domain": "dsa",
+    "topic": "Complexity proofs",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dsa.079",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Complexity proofs to a concrete example.",
+    "explanation": "Use explicit upper/lower bounds or summations; distinguish worst-case, average-case and amortized claims.",
+    "worked_example": "Loop i=1..n with j=1..i performs n(n+1)/2 operations.",
+    "quiz": {
+      "prompt": "Tight asymptotic bound?",
+      "answer": "Theta(n^2)",
+      "hints": [
+        "The quadratic term dominates."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Complexity proofs",
+      "related_concept": "Summations",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Complexity proofs and how it relates to Summations.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Use explicit upper/lower bounds or summations; distinguish worst-case, average-case and amortized claims.",
+      "prediction_checkpoint": "Tight asymptotic bound?",
+      "worked_reveal": "Loop i=1..n with j=1..i performs n(n+1)/2 operations.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  }
+]

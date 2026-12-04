@@ -1,0 +1,1532 @@
+[
+  {
+    "planning_id": "plan.sql.001",
+    "domain": "sql",
+    "topic": "SELECT",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.001",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply SELECT to a concrete example.",
+    "explanation": "Projection chooses output expressions; SQL retains duplicates unless DISTINCT is specified.",
+    "worked_example": "SELECT name FROM employees returns one name per input row.",
+    "quiz": {
+      "prompt": "Does SELECT name alone remove duplicates?",
+      "answer": "No",
+      "hints": [
+        "Look for DISTINCT."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "SELECT",
+      "related_concept": "Relational projection",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain SELECT and how it relates to Relational projection.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Projection chooses output expressions; SQL retains duplicates unless DISTINCT is specified.",
+      "prediction_checkpoint": "Does SELECT name alone remove duplicates?",
+      "worked_reveal": "SELECT name FROM employees returns one name per input row.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.002",
+    "domain": "sql",
+    "topic": "WHERE",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.002",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply WHERE to a concrete example.",
+    "explanation": "WHERE retains rows for which the predicate is TRUE; FALSE and UNKNOWN are excluded.",
+    "worked_example": "WHERE salary>50000 excludes salary NULL and 40000.",
+    "quiz": {
+      "prompt": "Is a salary of 50000 retained?",
+      "answer": "No",
+      "hints": [
+        "The comparison is strict."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "WHERE",
+      "related_concept": "Three-valued logic",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain WHERE and how it relates to Three-valued logic.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "WHERE retains rows for which the predicate is TRUE; FALSE and UNKNOWN are excluded.",
+      "prediction_checkpoint": "Is a salary of 50000 retained?",
+      "worked_reveal": "WHERE salary>50000 excludes salary NULL and 40000.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.003",
+    "domain": "sql",
+    "topic": "NULL",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.003",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply NULL to a concrete example.",
+    "explanation": "NULL represents missing or unknown information; ordinary comparisons to NULL yield UNKNOWN.",
+    "worked_example": "WHERE salary IS NULL finds missing salary values.",
+    "quiz": {
+      "prompt": "Predicate to find nonmissing salary?",
+      "answer": "salary IS NOT NULL",
+      "hints": [
+        "Use IS rather than equals."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "NULL",
+      "related_concept": "WHERE",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain NULL and how it relates to WHERE.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "NULL represents missing or unknown information; ordinary comparisons to NULL yield UNKNOWN.",
+      "prediction_checkpoint": "Predicate to find nonmissing salary?",
+      "worked_reveal": "WHERE salary IS NULL finds missing salary values.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.005",
+    "domain": "sql",
+    "topic": "ORDER BY",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.005",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply ORDER BY to a concrete example.",
+    "explanation": "Only explicit ordering guarantees output order; add tie breakers for deterministic ties.",
+    "worked_example": "ORDER BY salary DESC,id ASC sorts high salaries first then lower IDs.",
+    "quiz": {
+      "prompt": "Which direction gives smallest salary first?",
+      "answer": "ASC",
+      "hints": [
+        "Ascending increases values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "ORDER BY",
+      "related_concept": "Sorting",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain ORDER BY and how it relates to Sorting.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Only explicit ordering guarantees output order; add tie breakers for deterministic ties.",
+      "prediction_checkpoint": "Which direction gives smallest salary first?",
+      "worked_reveal": "ORDER BY salary DESC,id ASC sorts high salaries first then lower IDs.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.006",
+    "domain": "sql",
+    "topic": "DISTINCT",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.006",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply DISTINCT to a concrete example.",
+    "explanation": "DISTINCT removes duplicate output tuples, not duplicates of an arbitrary single column.",
+    "worked_example": "SELECT DISTINCT city,department keeps unique pairs.",
+    "quiz": {
+      "prompt": "How many distinct pairs in (A,X),(A,Y),(A,X)?",
+      "answer": "2",
+      "hints": [
+        "Compare both columns."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "DISTINCT",
+      "related_concept": "Sets",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain DISTINCT and how it relates to Sets.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "DISTINCT removes duplicate output tuples, not duplicates of an arbitrary single column.",
+      "prediction_checkpoint": "How many distinct pairs in (A,X),(A,Y),(A,X)?",
+      "worked_reveal": "SELECT DISTINCT city,department keeps unique pairs.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.007",
+    "domain": "sql",
+    "topic": "GROUP BY",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.007",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply GROUP BY to a concrete example.",
+    "explanation": "Grouping partitions rows by key; aggregates compute a value for each group.",
+    "worked_example": "Rows (A,10),(A,20),(B,5) give SUM by key A=30,B=5.",
+    "quiz": {
+      "prompt": "COUNT(*) for group A?",
+      "answer": "2",
+      "hints": [
+        "Count rows not amounts."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "GROUP BY",
+      "related_concept": "Aggregates",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain GROUP BY and how it relates to Aggregates.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Grouping partitions rows by key; aggregates compute a value for each group.",
+      "prediction_checkpoint": "COUNT(*) for group A?",
+      "worked_reveal": "Rows (A,10),(A,20),(B,5) give SUM by key A=30,B=5.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.009",
+    "domain": "sql",
+    "topic": "Aggregate functions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.009",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Aggregate functions to a concrete example.",
+    "explanation": "COUNT(*) counts rows; COUNT(column) counts non-null values; SUM ignores null values.",
+    "worked_example": "Values 10,NULL,20 give COUNT(*)=3,COUNT(v)=2,SUM(v)=30.",
+    "quiz": {
+      "prompt": "AVG(v)?",
+      "answer": "15",
+      "hints": [
+        "Divide sum by nonnull count."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Aggregate functions",
+      "related_concept": "NULL",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Aggregate functions and how it relates to NULL.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "COUNT(*) counts rows; COUNT(column) counts non-null values; SUM ignores null values.",
+      "prediction_checkpoint": "AVG(v)?",
+      "worked_reveal": "Values 10,NULL,20 give COUNT(*)=3,COUNT(v)=2,SUM(v)=30.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.010",
+    "domain": "sql",
+    "topic": "INNER JOIN",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.010",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply INNER JOIN to a concrete example.",
+    "explanation": "Join emits every matching pair; duplicate matching keys multiply rows.",
+    "worked_example": "One customer with two orders yields two joined rows.",
+    "quiz": {
+      "prompt": "Customer with no orders yields how many rows?",
+      "answer": "0",
+      "hints": [
+        "An inner join requires a match."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "INNER JOIN",
+      "related_concept": "Foreign keys",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain INNER JOIN and how it relates to Foreign keys.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Join emits every matching pair; duplicate matching keys multiply rows.",
+      "prediction_checkpoint": "Customer with no orders yields how many rows?",
+      "worked_reveal": "One customer with two orders yields two joined rows.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.011",
+    "domain": "sql",
+    "topic": "LEFT JOIN",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.011",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply LEFT JOIN to a concrete example.",
+    "explanation": "Preserve every left row; if no match, right columns become NULL.",
+    "worked_example": "Customers A,B; two orders for A: output A twice and B once.",
+    "quiz": {
+      "prompt": "Total output rows?",
+      "answer": "3",
+      "hints": [
+        "Include the unmatched customer."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "LEFT JOIN",
+      "related_concept": "INNER JOIN",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain LEFT JOIN and how it relates to INNER JOIN.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Preserve every left row; if no match, right columns become NULL.",
+      "prediction_checkpoint": "Total output rows?",
+      "worked_reveal": "Customers A,B; two orders for A: output A twice and B once.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.012",
+    "domain": "sql",
+    "topic": "RIGHT JOIN",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.012",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply RIGHT JOIN to a concrete example.",
+    "explanation": "Preserve right-side rows even without a left match; equivalent to swapped LEFT JOIN with matching projection.",
+    "worked_example": "L keys 1,2; R keys 2,3: right join yields matches for 2 and unmatched 3.",
+    "quiz": {
+      "prompt": "Which key is unmatched but preserved?",
+      "answer": "3",
+      "hints": [
+        "Look at keys exclusive to right."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "RIGHT JOIN",
+      "related_concept": "LEFT JOIN",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain RIGHT JOIN and how it relates to LEFT JOIN.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Preserve right-side rows even without a left match; equivalent to swapped LEFT JOIN with matching projection.",
+      "prediction_checkpoint": "Which key is unmatched but preserved?",
+      "worked_reveal": "L keys 1,2; R keys 2,3: right join yields matches for 2 and unmatched 3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.013",
+    "domain": "sql",
+    "topic": "FULL JOIN",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.013",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply FULL JOIN to a concrete example.",
+    "explanation": "Preserve matches and unmatched rows from both sides with NULL padding.",
+    "worked_example": "L keys 1,2 and R keys 2,3: one matched pair and two unmatched rows.",
+    "quiz": {
+      "prompt": "Output count?",
+      "answer": "3",
+      "hints": [
+        "Both unmatched sides survive."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "FULL JOIN",
+      "related_concept": "Outer joins",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain FULL JOIN and how it relates to Outer joins.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Preserve matches and unmatched rows from both sides with NULL padding.",
+      "prediction_checkpoint": "Output count?",
+      "worked_reveal": "L keys 1,2 and R keys 2,3: one matched pair and two unmatched rows.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.014",
+    "domain": "sql",
+    "topic": "Cross join",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.014",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Cross join to a concrete example.",
+    "explanation": "Cartesian product pairs each left row with each right row.",
+    "worked_example": "Three colors and four sizes yield 12 combinations.",
+    "quiz": {
+      "prompt": "Rows from 2 by 5 inputs?",
+      "answer": "10",
+      "hints": [
+        "Multiply counts."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Cross join",
+      "related_concept": "Cartesian product",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Cross join and how it relates to Cartesian product.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Cartesian product pairs each left row with each right row.",
+      "prediction_checkpoint": "Rows from 2 by 5 inputs?",
+      "worked_reveal": "Three colors and four sizes yield 12 combinations.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.015",
+    "domain": "sql",
+    "topic": "Self join",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.015",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Self join to a concrete example.",
+    "explanation": "Join a table to itself using distinct aliases; often connects hierarchical relationships.",
+    "worked_example": "employees e LEFT JOIN employees m ON e.manager_id=m.id returns employee-manager pairs.",
+    "quiz": {
+      "prompt": "Which alias denotes manager?",
+      "answer": "m",
+      "hints": [
+        "Read the ON clause."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Self join",
+      "related_concept": "Foreign keys",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Self join and how it relates to Foreign keys.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Join a table to itself using distinct aliases; often connects hierarchical relationships.",
+      "prediction_checkpoint": "Which alias denotes manager?",
+      "worked_reveal": "employees e LEFT JOIN employees m ON e.manager_id=m.id returns employee-manager pairs.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.016",
+    "domain": "sql",
+    "topic": "Subqueries",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.016",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Subqueries to a concrete example.",
+    "explanation": "A subquery supplies rows or a scalar; scalar context requires at most one row.",
+    "worked_example": "SELECT name FROM emp WHERE salary>(SELECT AVG(salary) FROM emp).",
+    "quiz": {
+      "prompt": "What is the inner query's result type?",
+      "answer": "Scalar aggregate",
+      "hints": [
+        "AVG without grouping gives one row."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Subqueries",
+      "related_concept": "Aggregates",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Subqueries and how it relates to Aggregates.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A subquery supplies rows or a scalar; scalar context requires at most one row.",
+      "prediction_checkpoint": "What is the inner query's result type?",
+      "worked_reveal": "SELECT name FROM emp WHERE salary>(SELECT AVG(salary) FROM emp).",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.017",
+    "domain": "sql",
+    "topic": "Correlated subqueries",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.017",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Correlated subqueries to a concrete example.",
+    "explanation": "Inner query references outer row; logical evaluation depends on that row, optimizer may rewrite.",
+    "worked_example": "WHERE salary>(SELECT AVG(b.salary) FROM emp b WHERE b.dept=a.dept).",
+    "quiz": {
+      "prompt": "What outer value is referenced?",
+      "answer": "a.dept",
+      "hints": [
+        "Locate the outer alias."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Correlated subqueries",
+      "related_concept": "Subqueries",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Correlated subqueries and how it relates to Subqueries.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Inner query references outer row; logical evaluation depends on that row, optimizer may rewrite.",
+      "prediction_checkpoint": "What outer value is referenced?",
+      "worked_reveal": "WHERE salary>(SELECT AVG(b.salary) FROM emp b WHERE b.dept=a.dept).",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.018",
+    "domain": "sql",
+    "topic": "EXISTS",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.018",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply EXISTS to a concrete example.",
+    "explanation": "EXISTS checks whether a subquery returns any row, irrespective of selected values.",
+    "worked_example": "WHERE EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.id).",
+    "quiz": {
+      "prompt": "Does two matching orders duplicate customer row?",
+      "answer": "No",
+      "hints": [
+        "EXISTS returns a truth value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "EXISTS",
+      "related_concept": "Correlated subqueries",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain EXISTS and how it relates to Correlated subqueries.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "EXISTS checks whether a subquery returns any row, irrespective of selected values.",
+      "prediction_checkpoint": "Does two matching orders duplicate customer row?",
+      "worked_reveal": "WHERE EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.id).",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.019",
+    "domain": "sql",
+    "topic": "IN and NULL",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.019",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply IN and NULL to a concrete example.",
+    "explanation": "IN is comparison against a set; NOT IN with NULL can yield UNKNOWN when no match exists.",
+    "worked_example": "5 NOT IN (1,NULL) is UNKNOWN, so WHERE excludes it.",
+    "quiz": {
+      "prompt": "Truth of 1 IN (1,NULL)?",
+      "answer": "TRUE",
+      "hints": [
+        "One TRUE comparison suffices."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "IN and NULL",
+      "related_concept": "Three-valued logic",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain IN and NULL and how it relates to Three-valued logic.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "IN is comparison against a set; NOT IN with NULL can yield UNKNOWN when no match exists.",
+      "prediction_checkpoint": "Truth of 1 IN (1,NULL)?",
+      "worked_reveal": "5 NOT IN (1,NULL) is UNKNOWN, so WHERE excludes it.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.020",
+    "domain": "sql",
+    "topic": "UNION",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.020",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply UNION to a concrete example.",
+    "explanation": "UNION removes duplicate result tuples; UNION ALL keeps them; inputs need compatible columns.",
+    "worked_example": "A={1,2}, B={2,3}; UNION yields 1,2,3.",
+    "quiz": {
+      "prompt": "UNION ALL row count?",
+      "answer": "4",
+      "hints": [
+        "Keep duplicate 2."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "UNION",
+      "related_concept": "DISTINCT",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain UNION and how it relates to DISTINCT.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "UNION removes duplicate result tuples; UNION ALL keeps them; inputs need compatible columns.",
+      "prediction_checkpoint": "UNION ALL row count?",
+      "worked_reveal": "A={1,2}, B={2,3}; UNION yields 1,2,3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.021",
+    "domain": "sql",
+    "topic": "INTERSECT",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.021",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply INTERSECT to a concrete example.",
+    "explanation": "INTERSECT yields distinct tuples present in both result sets by default.",
+    "worked_example": "A={1,2,3}, B={2,3,4}: intersection 2,3.",
+    "quiz": {
+      "prompt": "Intersection count?",
+      "answer": "2",
+      "hints": [
+        "Find common values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "INTERSECT",
+      "related_concept": "Sets",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain INTERSECT and how it relates to Sets.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "INTERSECT yields distinct tuples present in both result sets by default.",
+      "prediction_checkpoint": "Intersection count?",
+      "worked_reveal": "A={1,2,3}, B={2,3,4}: intersection 2,3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.022",
+    "domain": "sql",
+    "topic": "EXCEPT",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.022",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply EXCEPT to a concrete example.",
+    "explanation": "EXCEPT returns distinct left tuples absent from right by default.",
+    "worked_example": "A={1,2,3}, B={2,4}: result 1,3.",
+    "quiz": {
+      "prompt": "B EXCEPT A?",
+      "answer": "4",
+      "hints": [
+        "Reverse the operands."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "EXCEPT",
+      "related_concept": "Sets",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain EXCEPT and how it relates to Sets.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "EXCEPT returns distinct left tuples absent from right by default.",
+      "prediction_checkpoint": "B EXCEPT A?",
+      "worked_reveal": "A={1,2,3}, B={2,4}: result 1,3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.023",
+    "domain": "sql",
+    "topic": "CTE",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.023",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply CTE to a concrete example.",
+    "explanation": "WITH names a query expression for use in a statement; it is not automatically a permanent table.",
+    "worked_example": "WITH totals AS (SELECT dept,SUM(salary) s FROM emp GROUP BY dept) SELECT * FROM totals.",
+    "quiz": {
+      "prompt": "Is totals persistent after statement?",
+      "answer": "No",
+      "hints": [
+        "It is statement-scoped."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "CTE",
+      "related_concept": "Subqueries",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain CTE and how it relates to Subqueries.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "WITH names a query expression for use in a statement; it is not automatically a permanent table.",
+      "prediction_checkpoint": "Is totals persistent after statement?",
+      "worked_reveal": "WITH totals AS (SELECT dept,SUM(salary) s FROM emp GROUP BY dept) SELECT * FROM totals.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.024",
+    "domain": "sql",
+    "topic": "Recursive CTE",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.024",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Recursive CTE to a concrete example.",
+    "explanation": "Use anchor and recursive member with a terminating condition; UNION ALL retains repeated rows.",
+    "worked_example": "WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM t WHERE n<3) SELECT n FROM t.",
+    "quiz": {
+      "prompt": "Generated values ignoring order?",
+      "answer": "1,2,3",
+      "hints": [
+        "Stop expanding at 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Recursive CTE",
+      "related_concept": "Recursion",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Recursive CTE and how it relates to Recursion.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Use anchor and recursive member with a terminating condition; UNION ALL retains repeated rows.",
+      "prediction_checkpoint": "Generated values ignoring order?",
+      "worked_reveal": "WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM t WHERE n<3) SELECT n FROM t.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.025",
+    "domain": "sql",
+    "topic": "Window functions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.025",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Window functions to a concrete example.",
+    "explanation": "Window functions compute over related rows without collapsing them; OVER defines partition/order/frame.",
+    "worked_example": "SUM(v) OVER(PARTITION BY dept) repeats departmental sum on each row.",
+    "quiz": {
+      "prompt": "Does a window sum reduce row count?",
+      "answer": "No",
+      "hints": [
+        "Unlike GROUP BY it retains rows."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Window functions",
+      "related_concept": "Aggregates",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Window functions and how it relates to Aggregates.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Window functions compute over related rows without collapsing them; OVER defines partition/order/frame.",
+      "prediction_checkpoint": "Does a window sum reduce row count?",
+      "worked_reveal": "SUM(v) OVER(PARTITION BY dept) repeats departmental sum on each row.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.027",
+    "domain": "sql",
+    "topic": "RANK",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.027",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply RANK to a concrete example.",
+    "explanation": "RANK assigns tied rows equal rank and leaves gaps; DENSE_RANK leaves no gaps.",
+    "worked_example": "Descending scores 90,90,80 have ranks 1,1,3.",
+    "quiz": {
+      "prompt": "Dense ranks?",
+      "answer": "1,1,2",
+      "hints": [
+        "Count distinct score groups."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "RANK",
+      "related_concept": "Window functions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain RANK and how it relates to Window functions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "RANK assigns tied rows equal rank and leaves gaps; DENSE_RANK leaves no gaps.",
+      "prediction_checkpoint": "Dense ranks?",
+      "worked_reveal": "Descending scores 90,90,80 have ranks 1,1,3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.028",
+    "domain": "sql",
+    "topic": "Running totals",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.028",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Running totals to a concrete example.",
+    "explanation": "Ordered window aggregate with explicit ROWS frame accumulates through current row; order must be deterministic.",
+    "worked_example": "Values 3,5,2 in id order: sums 3,8,10.",
+    "quiz": {
+      "prompt": "Second running total?",
+      "answer": "8",
+      "hints": [
+        "Add first two values."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Running totals",
+      "related_concept": "Window frames",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Running totals and how it relates to Window frames.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Ordered window aggregate with explicit ROWS frame accumulates through current row; order must be deterministic.",
+      "prediction_checkpoint": "Second running total?",
+      "worked_reveal": "Values 3,5,2 in id order: sums 3,8,10.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.029",
+    "domain": "sql",
+    "topic": "CASE",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.029",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply CASE to a concrete example.",
+    "explanation": "CASE evaluates conditions in order and returns first matching result; ELSE handles remaining cases.",
+    "worked_example": "CASE WHEN score>=60 THEN 'pass' ELSE 'retry' END.",
+    "quiz": {
+      "prompt": "Result for 59?",
+      "answer": "retry",
+      "hints": [
+        "59 fails threshold."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "CASE",
+      "related_concept": "Conditionals",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain CASE and how it relates to Conditionals.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "CASE evaluates conditions in order and returns first matching result; ELSE handles remaining cases.",
+      "prediction_checkpoint": "Result for 59?",
+      "worked_reveal": "CASE WHEN score>=60 THEN 'pass' ELSE 'retry' END.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.030",
+    "domain": "sql",
+    "topic": "Constraints",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.030",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Constraints to a concrete example.",
+    "explanation": "Constraints enforce integrity; primary key unique/non-null, foreign key references valid key, CHECK rejects FALSE.",
+    "worked_example": "CHECK(price>=0) rejects -1; use NOT NULL separately to reject NULL.",
+    "quiz": {
+      "prompt": "Does CHECK alone necessarily reject NULL?",
+      "answer": "No",
+      "hints": [
+        "UNKNOWN does not violate CHECK."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Constraints",
+      "related_concept": "Integrity",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Constraints and how it relates to Integrity.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Constraints enforce integrity; primary key unique/non-null, foreign key references valid key, CHECK rejects FALSE.",
+      "prediction_checkpoint": "Does CHECK alone necessarily reject NULL?",
+      "worked_reveal": "CHECK(price>=0) rejects -1; use NOT NULL separately to reject NULL.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.031",
+    "domain": "sql",
+    "topic": "INSERT",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.031",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply INSERT to a concrete example.",
+    "explanation": "INSERT creates rows; specify columns to avoid positional ambiguity and respect constraints.",
+    "worked_example": "INSERT INTO t(id,name) VALUES(1,'Ada').",
+    "quiz": {
+      "prompt": "How many rows added by this statement if successful?",
+      "answer": "1",
+      "hints": [
+        "One VALUES tuple."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "INSERT",
+      "related_concept": "DML",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain INSERT and how it relates to DML.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "INSERT creates rows; specify columns to avoid positional ambiguity and respect constraints.",
+      "prediction_checkpoint": "How many rows added by this statement if successful?",
+      "worked_reveal": "INSERT INTO t(id,name) VALUES(1,'Ada').",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.032",
+    "domain": "sql",
+    "topic": "UPDATE",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.032",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply UPDATE to a concrete example.",
+    "explanation": "UPDATE changes matching rows; no WHERE means all rows are eligible.",
+    "worked_example": "UPDATE emp SET salary=salary+100 WHERE id=2.",
+    "quiz": {
+      "prompt": "Which rows change?",
+      "answer": "Rows with id=2",
+      "hints": [
+        "Inspect predicate."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "UPDATE",
+      "related_concept": "WHERE",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain UPDATE and how it relates to WHERE.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "UPDATE changes matching rows; no WHERE means all rows are eligible.",
+      "prediction_checkpoint": "Which rows change?",
+      "worked_reveal": "UPDATE emp SET salary=salary+100 WHERE id=2.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.033",
+    "domain": "sql",
+    "topic": "DELETE",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.033",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply DELETE to a concrete example.",
+    "explanation": "DELETE removes rows selected by predicate; it does not drop table definition.",
+    "worked_example": "DELETE FROM emp WHERE id=2.",
+    "quiz": {
+      "prompt": "Does table cease to exist?",
+      "answer": "No",
+      "hints": [
+        "DELETE affects rows."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "DELETE",
+      "related_concept": "DML",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain DELETE and how it relates to DML.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "DELETE removes rows selected by predicate; it does not drop table definition.",
+      "prediction_checkpoint": "Does table cease to exist?",
+      "worked_reveal": "DELETE FROM emp WHERE id=2.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.034",
+    "domain": "sql",
+    "topic": "Transactions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.034",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Transactions to a concrete example.",
+    "explanation": "A transaction groups operations; COMMIT makes changes durable under database guarantees, ROLLBACK discards uncommitted changes.",
+    "worked_example": "BEGIN; UPDATE account SET balance=balance-10 WHERE id=1; ROLLBACK.",
+    "quiz": {
+      "prompt": "Net change if rollback succeeds?",
+      "answer": "0",
+      "hints": [
+        "Update was uncommitted."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Transactions",
+      "related_concept": "ACID",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Transactions and how it relates to ACID.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A transaction groups operations; COMMIT makes changes durable under database guarantees, ROLLBACK discards uncommitted changes.",
+      "prediction_checkpoint": "Net change if rollback succeeds?",
+      "worked_reveal": "BEGIN; UPDATE account SET balance=balance-10 WHERE id=1; ROLLBACK.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.035",
+    "domain": "sql",
+    "topic": "Views",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.035",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Views to a concrete example.",
+    "explanation": "An ordinary view stores a query definition rather than a separate materialized result.",
+    "worked_example": "CREATE VIEW active AS SELECT * FROM emp WHERE active=1.",
+    "quiz": {
+      "prompt": "Does ordinary view automatically store separate snapshot?",
+      "answer": "No",
+      "hints": [
+        "Query definition is reused."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Views",
+      "related_concept": "Projection",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Views and how it relates to Projection.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "An ordinary view stores a query definition rather than a separate materialized result.",
+      "prediction_checkpoint": "Does ordinary view automatically store separate snapshot?",
+      "worked_reveal": "CREATE VIEW active AS SELECT * FROM emp WHERE active=1.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.036",
+    "domain": "sql",
+    "topic": "Indexes",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.036",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Indexes to a concrete example.",
+    "explanation": "Indexes accelerate suitable access patterns but consume storage and maintenance cost; optimizer may choose scan.",
+    "worked_example": "Index on emp(id) can locate id=42 efficiently.",
+    "quiz": {
+      "prompt": "Are indexes free on writes?",
+      "answer": "No",
+      "hints": [
+        "Changes may update index entries."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Indexes",
+      "related_concept": "Query plans",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Indexes and how it relates to Query plans.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Indexes accelerate suitable access patterns but consume storage and maintenance cost; optimizer may choose scan.",
+      "prediction_checkpoint": "Are indexes free on writes?",
+      "worked_reveal": "Index on emp(id) can locate id=42 efficiently.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.sql.037",
+    "domain": "sql",
+    "topic": "Query plans",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.sql.037",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Query plans to a concrete example.",
+    "explanation": "Plans describe operators, access paths and estimated costs; actual runtime may differ from estimates.",
+    "worked_example": "Selective equality with index may use index scan; broad query may use sequential scan.",
+    "quiz": {
+      "prompt": "Does index existence guarantee index scan?",
+      "answer": "No",
+      "hints": [
+        "Optimizer compares alternatives."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Query plans",
+      "related_concept": "Cost estimation",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Query plans and how it relates to Cost estimation.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Plans describe operators, access paths and estimated costs; actual runtime may differ from estimates.",
+      "prediction_checkpoint": "Does index existence guarantee index scan?",
+      "worked_reveal": "Selective equality with index may use index scan; broad query may use sequential scan.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  }
+]

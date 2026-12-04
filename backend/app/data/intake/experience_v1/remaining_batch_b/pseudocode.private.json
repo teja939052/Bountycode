@@ -1,0 +1,902 @@
+[
+  {
+    "planning_id": "plan.pseudocode.001",
+    "domain": "pseudocode",
+    "topic": "Assignment",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.001",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Assignment to a concrete example.",
+    "explanation": "Evaluate right side using current state, then store into left variable.",
+    "worked_example": "x←4; x←x+2 gives x=6.",
+    "quiz": {
+      "prompt": "After x←x*2?",
+      "answer": "12",
+      "hints": [
+        "Use current x=6."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Assignment",
+      "related_concept": "State",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Assignment and how it relates to State.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Evaluate right side using current state, then store into left variable.",
+      "prediction_checkpoint": "After x←x*2?",
+      "worked_reveal": "x←4; x←x+2 gives x=6.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.002",
+    "domain": "pseudocode",
+    "topic": "Arithmetic precedence",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.002",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Arithmetic precedence to a concrete example.",
+    "explanation": "Under stated conventional precedence, multiplication precedes addition; parentheses override.",
+    "worked_example": "2+3*4=14.",
+    "quiz": {
+      "prompt": "(2+3)*4?",
+      "answer": "20",
+      "hints": [
+        "Evaluate parentheses first."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Arithmetic precedence",
+      "related_concept": "Expressions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Arithmetic precedence and how it relates to Expressions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Under stated conventional precedence, multiplication precedes addition; parentheses override.",
+      "prediction_checkpoint": "(2+3)*4?",
+      "worked_reveal": "2+3*4=14.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.003",
+    "domain": "pseudocode",
+    "topic": "Integer division",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.003",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Integer division to a concrete example.",
+    "explanation": "Define DIV as floor division for nonnegative operands and MOD as remainder.",
+    "worked_example": "17 DIV 5=3; 17 MOD 5=2.",
+    "quiz": {
+      "prompt": "23 MOD 4?",
+      "answer": "3",
+      "hints": [
+        "23=4*5+3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Integer division",
+      "related_concept": "Remainders",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Integer division and how it relates to Remainders.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Define DIV as floor division for nonnegative operands and MOD as remainder.",
+      "prediction_checkpoint": "23 MOD 4?",
+      "worked_reveal": "17 DIV 5=3; 17 MOD 5=2.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.005",
+    "domain": "pseudocode",
+    "topic": "Boolean expressions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.005",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Boolean expressions to a concrete example.",
+    "explanation": "AND requires both operands true; OR requires at least one.",
+    "worked_example": "true AND false is false.",
+    "quiz": {
+      "prompt": "NOT(false OR false)?",
+      "answer": "true",
+      "hints": [
+        "Evaluate OR first."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Boolean expressions",
+      "related_concept": "Truth tables",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Boolean expressions and how it relates to Truth tables.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "AND requires both operands true; OR requires at least one.",
+      "prediction_checkpoint": "NOT(false OR false)?",
+      "worked_reveal": "true AND false is false.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.006",
+    "domain": "pseudocode",
+    "topic": "Conditionals",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.006",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Conditionals to a concrete example.",
+    "explanation": "An if/else selects exactly one branch according to condition.",
+    "worked_example": "x=4; IF x>5 THEN print A ELSE print B prints B.",
+    "quiz": {
+      "prompt": "Output if x=6?",
+      "answer": "A",
+      "hints": [
+        "6 exceeds 5."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Conditionals",
+      "related_concept": "Boolean expressions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Conditionals and how it relates to Boolean expressions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "An if/else selects exactly one branch according to condition.",
+      "prediction_checkpoint": "Output if x=6?",
+      "worked_reveal": "x=4; IF x>5 THEN print A ELSE print B prints B.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.007",
+    "domain": "pseudocode",
+    "topic": "Nested conditions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.007",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Nested conditions to a concrete example.",
+    "explanation": "An inner condition runs only when control reaches it.",
+    "worked_example": "IF x>0 THEN IF x MOD 2=0 THEN print E; x=-2 prints nothing.",
+    "quiz": {
+      "prompt": "Output x=4?",
+      "answer": "E",
+      "hints": [
+        "Both tests hold."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Nested conditions",
+      "related_concept": "Control flow",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Nested conditions and how it relates to Control flow.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "An inner condition runs only when control reaches it.",
+      "prediction_checkpoint": "Output x=4?",
+      "worked_reveal": "IF x>0 THEN IF x MOD 2=0 THEN print E; x=-2 prints nothing.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.008",
+    "domain": "pseudocode",
+    "topic": "For loops",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.008",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply For loops to a concrete example.",
+    "explanation": "Specify inclusive or exclusive bounds; inclusive 1..n visits n integers for n>=1.",
+    "worked_example": "FOR i=1..3 PRINT i emits 1,2,3.",
+    "quiz": {
+      "prompt": "Iteration count for 2..5 inclusive?",
+      "answer": "4",
+      "hints": [
+        "Subtract endpoints and add one."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "For loops",
+      "related_concept": "Boundaries",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain For loops and how it relates to Boundaries.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Specify inclusive or exclusive bounds; inclusive 1..n visits n integers for n>=1.",
+      "prediction_checkpoint": "Iteration count for 2..5 inclusive?",
+      "worked_reveal": "FOR i=1..3 PRINT i emits 1,2,3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.009",
+    "domain": "pseudocode",
+    "topic": "While loops",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.009",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply While loops to a concrete example.",
+    "explanation": "Test condition before each iteration and ensure state can eventually falsify it.",
+    "worked_example": "x=3; WHILE x>0: x←x-1 ends at zero.",
+    "quiz": {
+      "prompt": "Iterations?",
+      "answer": "3",
+      "hints": [
+        "Trace 3,2,1."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "While loops",
+      "related_concept": "Termination",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain While loops and how it relates to Termination.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Test condition before each iteration and ensure state can eventually falsify it.",
+      "prediction_checkpoint": "Iterations?",
+      "worked_reveal": "x=3; WHILE x>0: x←x-1 ends at zero.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.011",
+    "domain": "pseudocode",
+    "topic": "Nested loops",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.011",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Nested loops to a concrete example.",
+    "explanation": "Count inner executions for each outer value; dependent bounds require summation.",
+    "worked_example": "FOR i=1..3 FOR j=1..i executes 1+2+3 times.",
+    "quiz": {
+      "prompt": "Total?",
+      "answer": "6",
+      "hints": [
+        "Sum inner counts."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Nested loops",
+      "related_concept": "Complexity",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Nested loops and how it relates to Complexity.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Count inner executions for each outer value; dependent bounds require summation.",
+      "prediction_checkpoint": "Total?",
+      "worked_reveal": "FOR i=1..3 FOR j=1..i executes 1+2+3 times.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.012",
+    "domain": "pseudocode",
+    "topic": "Counters",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.012",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Counters to a concrete example.",
+    "explanation": "A counter tracks number of events; update only when relevant event occurs.",
+    "worked_example": "Count evens in [2,3,4]: increment twice.",
+    "quiz": {
+      "prompt": "Count evens in [1,6,8,9]?",
+      "answer": "2",
+      "hints": [
+        "Check each remainder mod 2."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Counters",
+      "related_concept": "Conditionals",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Counters and how it relates to Conditionals.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A counter tracks number of events; update only when relevant event occurs.",
+      "prediction_checkpoint": "Count evens in [1,6,8,9]?",
+      "worked_reveal": "Count evens in [2,3,4]: increment twice.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.013",
+    "domain": "pseudocode",
+    "topic": "Accumulators",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.013",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Accumulators to a concrete example.",
+    "explanation": "An accumulator combines values using a running state and appropriate identity.",
+    "worked_example": "sum starts 0; add 3,5,2 gives 10.",
+    "quiz": {
+      "prompt": "Product of 2,3,4 starting 1?",
+      "answer": "24",
+      "hints": [
+        "Multiply rather than add."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Accumulators",
+      "related_concept": "Loop invariant",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Accumulators and how it relates to Loop invariant.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "An accumulator combines values using a running state and appropriate identity.",
+      "prediction_checkpoint": "Product of 2,3,4 starting 1?",
+      "worked_reveal": "sum starts 0; add 3,5,2 gives 10.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.014",
+    "domain": "pseudocode",
+    "topic": "Arrays",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.014",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Arrays to a concrete example.",
+    "explanation": "Use explicit indexing convention and bounds; zero-based length n has indices 0..n-1.",
+    "worked_example": "A=[7,8,9]; A[1]=8.",
+    "quiz": {
+      "prompt": "A[2]?",
+      "answer": "9",
+      "hints": [
+        "Index starts at zero."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Arrays",
+      "related_concept": "Indexing",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Arrays and how it relates to Indexing.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Use explicit indexing convention and bounds; zero-based length n has indices 0..n-1.",
+      "prediction_checkpoint": "A[2]?",
+      "worked_reveal": "A=[7,8,9]; A[1]=8.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.015",
+    "domain": "pseudocode",
+    "topic": "Strings",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.015",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Strings to a concrete example.",
+    "explanation": "A string is an ordered character sequence; define indexing convention.",
+    "worked_example": "S='CODE' zero-based S[1]='O'.",
+    "quiz": {
+      "prompt": "S[3]?",
+      "answer": "E",
+      "hints": [
+        "Count from zero."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Strings",
+      "related_concept": "Arrays",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Strings and how it relates to Arrays.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A string is an ordered character sequence; define indexing convention.",
+      "prediction_checkpoint": "S[3]?",
+      "worked_reveal": "S='CODE' zero-based S[1]='O'.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.016",
+    "domain": "pseudocode",
+    "topic": "Functions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.016",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Functions to a concrete example.",
+    "explanation": "A function maps arguments to result; returning differs from printing.",
+    "worked_example": "f(x)=2*x; y=f(3)+1 gives 7.",
+    "quiz": {
+      "prompt": "f(5)?",
+      "answer": "10",
+      "hints": [
+        "Substitute 5."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Functions",
+      "related_concept": "Parameters",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Functions and how it relates to Parameters.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A function maps arguments to result; returning differs from printing.",
+      "prediction_checkpoint": "f(5)?",
+      "worked_reveal": "f(x)=2*x; y=f(3)+1 gives 7.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.017",
+    "domain": "pseudocode",
+    "topic": "Recursion",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.017",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Recursion to a concrete example.",
+    "explanation": "A recursive call must move toward a base case; each invocation has its own local state.",
+    "worked_example": "f(0)=1; f(n)=n*f(n-1); f(3)=6.",
+    "quiz": {
+      "prompt": "f(4)?",
+      "answer": "24",
+      "hints": [
+        "Multiply 4 by f(3)."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Recursion",
+      "related_concept": "Call stack",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Recursion and how it relates to Call stack.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A recursive call must move toward a base case; each invocation has its own local state.",
+      "prediction_checkpoint": "f(4)?",
+      "worked_reveal": "f(0)=1; f(n)=n*f(n-1); f(3)=6.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.018",
+    "domain": "pseudocode",
+    "topic": "Bitwise operations",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.018",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Bitwise operations to a concrete example.",
+    "explanation": "Operate on binary representations bit by bit; specify nonnegative inputs here.",
+    "worked_example": "6 AND 3 = 110 AND 011 =010.",
+    "quiz": {
+      "prompt": "6 XOR 3?",
+      "answer": "5",
+      "hints": [
+        "Bits differ in positions 2 and 0."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Bitwise operations",
+      "related_concept": "Bit masks",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Bitwise operations and how it relates to Bit masks.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Operate on binary representations bit by bit; specify nonnegative inputs here.",
+      "prediction_checkpoint": "6 XOR 3?",
+      "worked_reveal": "6 AND 3 = 110 AND 011 =010.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.019",
+    "domain": "pseudocode",
+    "topic": "Trace tables",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.019",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Trace tables to a concrete example.",
+    "explanation": "Record state after each executed instruction; keep rows in execution order.",
+    "worked_example": "x=1; x=x+2; x=x*3 yields rows 1,3,9.",
+    "quiz": {
+      "prompt": "Final x?",
+      "answer": "9",
+      "hints": [
+        "Use updated value 3."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Trace tables",
+      "related_concept": "Assignment",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Trace tables and how it relates to Assignment.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Record state after each executed instruction; keep rows in execution order.",
+      "prediction_checkpoint": "Final x?",
+      "worked_reveal": "x=1; x=x+2; x=x*3 yields rows 1,3,9.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.020",
+    "domain": "pseudocode",
+    "topic": "Output prediction",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.020",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Output prediction to a concrete example.",
+    "explanation": "Track output separately from state; only print instructions emit values.",
+    "worked_example": "x=2; PRINT x; x=x+1; PRINT x emits 2 then 3.",
+    "quiz": {
+      "prompt": "Final output sequence?",
+      "answer": "2,3",
+      "hints": [
+        "Assignment alone emits nothing."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Output prediction",
+      "related_concept": "Trace tables",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Output prediction and how it relates to Trace tables.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Track output separately from state; only print instructions emit values.",
+      "prediction_checkpoint": "Final output sequence?",
+      "worked_reveal": "x=2; PRINT x; x=x+1; PRINT x emits 2 then 3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.021",
+    "domain": "pseudocode",
+    "topic": "Complexity",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.021",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Complexity to a concrete example.",
+    "explanation": "Count operations as a function of input size, ignoring constant factors asymptotically.",
+    "worked_example": "One pass through n items costs Theta(n).",
+    "quiz": {
+      "prompt": "Two consecutive full passes?",
+      "answer": "Theta(n)",
+      "hints": [
+        "2n is linear."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Complexity",
+      "related_concept": "Asymptotics",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Complexity and how it relates to Asymptotics.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Count operations as a function of input size, ignoring constant factors asymptotically.",
+      "prediction_checkpoint": "Two consecutive full passes?",
+      "worked_reveal": "One pass through n items costs Theta(n).",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.pseudocode.022",
+    "domain": "pseudocode",
+    "topic": "Debugging",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.pseudocode.022",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Debugging to a concrete example.",
+    "explanation": "Find first deviation from expected state; test boundaries after repair.",
+    "worked_example": "Summing n items with i=0..n inclusive accesses invalid index n.",
+    "quiz": {
+      "prompt": "Correct inclusive upper bound?",
+      "answer": "n-1",
+      "hints": [
+        "Last index is one below length."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Debugging",
+      "related_concept": "Arrays",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Debugging and how it relates to Arrays.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Find first deviation from expected state; test boundaries after repair.",
+      "prediction_checkpoint": "Correct inclusive upper bound?",
+      "worked_reveal": "Summing n items with i=0..n inclusive accesses invalid index n.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  }
+]

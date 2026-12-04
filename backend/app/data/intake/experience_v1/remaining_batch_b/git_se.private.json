@@ -1,0 +1,1127 @@
+[
+  {
+    "planning_id": "plan.git_se.001",
+    "domain": "git_se",
+    "topic": "Git working tree",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.001",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Git working tree to a concrete example.",
+    "explanation": "Working tree contains checked-out files; index stages snapshot for next commit, HEAD identifies current commit.",
+    "worked_example": "Edit a tracked file without staging; git diff shows unstaged changes.",
+    "quiz": {
+      "prompt": "Is modification already committed?",
+      "answer": "No",
+      "hints": [
+        "Working tree differs from HEAD."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Git working tree",
+      "related_concept": "Staging",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Git working tree and how it relates to Staging.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Working tree contains checked-out files; index stages snapshot for next commit, HEAD identifies current commit.",
+      "prediction_checkpoint": "Is modification already committed?",
+      "worked_reveal": "Edit a tracked file without staging; git diff shows unstaged changes.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.003",
+    "domain": "git_se",
+    "topic": "Commits",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.003",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Commits to a concrete example.",
+    "explanation": "Commit records snapshot, parents and metadata; object identity depends on contents and metadata.",
+    "worked_example": "Stage file then commit records staged version, not subsequent unstaged edits.",
+    "quiz": {
+      "prompt": "Which snapshot is committed?",
+      "answer": "Index",
+      "hints": [
+        "Commit uses staged state."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Commits",
+      "related_concept": "Git working tree",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Commits and how it relates to Git working tree.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Commit records snapshot, parents and metadata; object identity depends on contents and metadata.",
+      "prediction_checkpoint": "Which snapshot is committed?",
+      "worked_reveal": "Stage file then commit records staged version, not subsequent unstaged edits.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.004",
+    "domain": "git_se",
+    "topic": "Branches",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.004",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Branches to a concrete example.",
+    "explanation": "Branch is movable reference to commit; switching changes current branch and checked-out state subject to safety checks.",
+    "worked_example": "Create feature at main then commit on feature; main reference unchanged.",
+    "quiz": {
+      "prompt": "Which reference advances?",
+      "answer": "feature",
+      "hints": [
+        "Commit advances current branch."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Branches",
+      "related_concept": "Commits",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Branches and how it relates to Commits.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Branch is movable reference to commit; switching changes current branch and checked-out state subject to safety checks.",
+      "prediction_checkpoint": "Which reference advances?",
+      "worked_reveal": "Create feature at main then commit on feature; main reference unchanged.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.005",
+    "domain": "git_se",
+    "topic": "Merge",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.005",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Merge to a concrete example.",
+    "explanation": "Merge combines histories; fast-forward moves pointer when possible, divergent histories may create merge commit.",
+    "worked_example": "Main and feature both have new commits after shared base; merge can produce two-parent commit.",
+    "quiz": {
+      "prompt": "Typical divergent merge commit parent count?",
+      "answer": "2",
+      "hints": [
+        "One parent from each history."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Merge",
+      "related_concept": "Branches",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Merge and how it relates to Branches.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Merge combines histories; fast-forward moves pointer when possible, divergent histories may create merge commit.",
+      "prediction_checkpoint": "Typical divergent merge commit parent count?",
+      "worked_reveal": "Main and feature both have new commits after shared base; merge can produce two-parent commit.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.006",
+    "domain": "git_se",
+    "topic": "Rebase",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.006",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Rebase to a concrete example.",
+    "explanation": "Replay commits on new base, normally creating new commit identities; coordinate before rewriting shared history.",
+    "worked_example": "Feature commit F replayed onto updated main becomes F-prime.",
+    "quiz": {
+      "prompt": "Does identity usually change?",
+      "answer": "Yes",
+      "hints": [
+        "Parent changes."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Rebase",
+      "related_concept": "Commits",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Rebase and how it relates to Commits.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Replay commits on new base, normally creating new commit identities; coordinate before rewriting shared history.",
+      "prediction_checkpoint": "Does identity usually change?",
+      "worked_reveal": "Feature commit F replayed onto updated main becomes F-prime.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.007",
+    "domain": "git_se",
+    "topic": "Conflicts",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.007",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Conflicts to a concrete example.",
+    "explanation": "Conflict occurs when Git cannot automatically reconcile changes; resolve intended behavior then stage resolved files.",
+    "worked_example": "Both branches modify same line differently; inspect markers and choose correct combined logic.",
+    "quiz": {
+      "prompt": "Is deleting markers alone enough?",
+      "answer": "No",
+      "hints": [
+        "Result must be semantically correct."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Conflicts",
+      "related_concept": "Merge",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Conflicts and how it relates to Merge.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Conflict occurs when Git cannot automatically reconcile changes; resolve intended behavior then stage resolved files.",
+      "prediction_checkpoint": "Is deleting markers alone enough?",
+      "worked_reveal": "Both branches modify same line differently; inspect markers and choose correct combined logic.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.008",
+    "domain": "git_se",
+    "topic": "Remote tracking",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.008",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Remote tracking to a concrete example.",
+    "explanation": "Remote-tracking refs represent locally fetched remote state; fetch updates them without merging current branch.",
+    "worked_example": "git fetch updates origin/main while local main stays unchanged.",
+    "quiz": {
+      "prompt": "Does fetch automatically merge?",
+      "answer": "No",
+      "hints": [
+        "Fetch retrieves refs and objects."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Remote tracking",
+      "related_concept": "Branches",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Remote tracking and how it relates to Branches.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Remote-tracking refs represent locally fetched remote state; fetch updates them without merging current branch.",
+      "prediction_checkpoint": "Does fetch automatically merge?",
+      "worked_reveal": "git fetch updates origin/main while local main stays unchanged.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.009",
+    "domain": "git_se",
+    "topic": "Pull requests",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.009",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Pull requests to a concrete example.",
+    "explanation": "A pull request proposes changes for review and checks before merging; branch protection may enforce requirements.",
+    "worked_example": "Feature PR fails tests; fix branch and push updates same PR.",
+    "quiz": {
+      "prompt": "Should passing review alone override required failing CI?",
+      "answer": "No",
+      "hints": [
+        "Required checks still apply."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Pull requests",
+      "related_concept": "Code review",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Pull requests and how it relates to Code review.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A pull request proposes changes for review and checks before merging; branch protection may enforce requirements.",
+      "prediction_checkpoint": "Should passing review alone override required failing CI?",
+      "worked_reveal": "Feature PR fails tests; fix branch and push updates same PR.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.011",
+    "domain": "git_se",
+    "topic": "Reset",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.011",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Reset to a concrete example.",
+    "explanation": "Reset modes change HEAD/current branch and optionally index/working tree; --hard can discard tracked changes.",
+    "worked_example": "Soft reset moves current branch to target while retaining index and working tree.",
+    "quiz": {
+      "prompt": "Which mode preserves staged state?",
+      "answer": "--soft",
+      "hints": [
+        "It changes reference only."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Reset",
+      "related_concept": "Git working tree",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Reset and how it relates to Git working tree.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Reset modes change HEAD/current branch and optionally index/working tree; --hard can discard tracked changes.",
+      "prediction_checkpoint": "Which mode preserves staged state?",
+      "worked_reveal": "Soft reset moves current branch to target while retaining index and working tree.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.012",
+    "domain": "git_se",
+    "topic": "Gitignore",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.012",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Gitignore to a concrete example.",
+    "explanation": "Ignore patterns affect untracked files; already tracked files are not automatically removed.",
+    "worked_example": "Add tracked config to .gitignore; Git still reports edits.",
+    "quiz": {
+      "prompt": "Is tracked file automatically ignored?",
+      "answer": "No",
+      "hints": [
+        "Tracking state persists."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Gitignore",
+      "related_concept": "Index",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Gitignore and how it relates to Index.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Ignore patterns affect untracked files; already tracked files are not automatically removed.",
+      "prediction_checkpoint": "Is tracked file automatically ignored?",
+      "worked_reveal": "Add tracked config to .gitignore; Git still reports edits.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.013",
+    "domain": "git_se",
+    "topic": "Testing",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.013",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Testing to a concrete example.",
+    "explanation": "Tests compare observed behavior with expected behavior for selected cases; passing tests do not prove absence of defects.",
+    "worked_example": "Sum function tests empty input and negatives as well as normal case.",
+    "quiz": {
+      "prompt": "Does one passing example prove correctness?",
+      "answer": "No",
+      "hints": [
+        "Other inputs remain untested."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Testing",
+      "related_concept": "Edge cases",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Testing and how it relates to Edge cases.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Tests compare observed behavior with expected behavior for selected cases; passing tests do not prove absence of defects.",
+      "prediction_checkpoint": "Does one passing example prove correctness?",
+      "worked_reveal": "Sum function tests empty input and negatives as well as normal case.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.014",
+    "domain": "git_se",
+    "topic": "Unit tests",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.014",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Unit tests to a concrete example.",
+    "explanation": "Test small unit with controlled dependencies and deterministic assertions.",
+    "worked_example": "Test pure discount calculator with input 100 and 20%, expect 80.",
+    "quiz": {
+      "prompt": "Expected value?",
+      "answer": "80",
+      "hints": [
+        "Keep 80 percent."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Unit tests",
+      "related_concept": "Testing",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Unit tests and how it relates to Testing.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Test small unit with controlled dependencies and deterministic assertions.",
+      "prediction_checkpoint": "Expected value?",
+      "worked_reveal": "Test pure discount calculator with input 100 and 20%, expect 80.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.015",
+    "domain": "git_se",
+    "topic": "Integration tests",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.015",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Integration tests to a concrete example.",
+    "explanation": "Exercise interactions among components such as service and real database transaction.",
+    "worked_example": "Create order and verify committed database row using isolated test DB.",
+    "quiz": {
+      "prompt": "What interaction is checked?",
+      "answer": "Service and database",
+      "hints": [
+        "Unit mock alone cannot verify transaction behavior."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Integration tests",
+      "related_concept": "Unit tests",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Integration tests and how it relates to Unit tests.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Exercise interactions among components such as service and real database transaction.",
+      "prediction_checkpoint": "What interaction is checked?",
+      "worked_reveal": "Create order and verify committed database row using isolated test DB.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.016",
+    "domain": "git_se",
+    "topic": "Regression tests",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.016",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Regression tests to a concrete example.",
+    "explanation": "Preserve a reproducible failing case to prevent recurrence after fix.",
+    "worked_example": "Bug: empty array crashes; add test expecting defined empty result.",
+    "quiz": {
+      "prompt": "What case should remain in suite?",
+      "answer": "Empty array",
+      "hints": [
+        "It reproduces prior defect."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Regression tests",
+      "related_concept": "Debugging",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Regression tests and how it relates to Debugging.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Preserve a reproducible failing case to prevent recurrence after fix.",
+      "prediction_checkpoint": "What case should remain in suite?",
+      "worked_reveal": "Bug: empty array crashes; add test expecting defined empty result.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.017",
+    "domain": "git_se",
+    "topic": "Requirements",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.017",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Requirements to a concrete example.",
+    "explanation": "Specify observable behavior and constraints with acceptance criteria; distinguish functional and nonfunctional requirements.",
+    "worked_example": "Password reset link expires after 15 minutes and is single-use.",
+    "quiz": {
+      "prompt": "Is expiry measurable?",
+      "answer": "Yes",
+      "hints": [
+        "Test before and after boundary."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Requirements",
+      "related_concept": "Acceptance criteria",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Requirements and how it relates to Acceptance criteria.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Specify observable behavior and constraints with acceptance criteria; distinguish functional and nonfunctional requirements.",
+      "prediction_checkpoint": "Is expiry measurable?",
+      "worked_reveal": "Password reset link expires after 15 minutes and is single-use.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.018",
+    "domain": "git_se",
+    "topic": "Agile",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.018",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Agile to a concrete example.",
+    "explanation": "Deliver small increments, inspect feedback and adapt; agile is not absence of planning or documentation.",
+    "worked_example": "Release small feature, observe usage, revise backlog.",
+    "quiz": {
+      "prompt": "Does agile prohibit documentation?",
+      "answer": "No",
+      "hints": [
+        "Documentation supports delivery when useful."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Agile",
+      "related_concept": "Iterative delivery",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Agile and how it relates to Iterative delivery.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Deliver small increments, inspect feedback and adapt; agile is not absence of planning or documentation.",
+      "prediction_checkpoint": "Does agile prohibit documentation?",
+      "worked_reveal": "Release small feature, observe usage, revise backlog.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.019",
+    "domain": "git_se",
+    "topic": "SDLC",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.019",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply SDLC to a concrete example.",
+    "explanation": "Lifecycle spans requirements, design, implementation, verification, deployment and maintenance; phases can iterate.",
+    "worked_example": "After deployment, monitor defects and patch them.",
+    "quiz": {
+      "prompt": "Which ongoing activity handles defects?",
+      "answer": "Maintenance",
+      "hints": [
+        "Release is not the end."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "SDLC",
+      "related_concept": "Testing",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain SDLC and how it relates to Testing.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Lifecycle spans requirements, design, implementation, verification, deployment and maintenance; phases can iterate.",
+      "prediction_checkpoint": "Which ongoing activity handles defects?",
+      "worked_reveal": "After deployment, monitor defects and patch them.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.020",
+    "domain": "git_se",
+    "topic": "Design principles",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.020",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Design principles to a concrete example.",
+    "explanation": "Favor cohesion, explicit interfaces and low coupling; avoid abstractions without need.",
+    "worked_example": "Separate price calculation from UI rendering so calculation can be tested alone.",
+    "quiz": {
+      "prompt": "Which property improves?",
+      "answer": "Separation of concerns",
+      "hints": [
+        "Independent responsibilities."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Design principles",
+      "related_concept": "Modularity",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Design principles and how it relates to Modularity.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Favor cohesion, explicit interfaces and low coupling; avoid abstractions without need.",
+      "prediction_checkpoint": "Which property improves?",
+      "worked_reveal": "Separate price calculation from UI rendering so calculation can be tested alone.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.021",
+    "domain": "git_se",
+    "topic": "SOLID",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.021",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply SOLID to a concrete example.",
+    "explanation": "Five OO guidelines include single responsibility, open/closed, substitution, interface segregation and dependency inversion.",
+    "worked_example": "Payment service depends on payment port rather than concrete gateway.",
+    "quiz": {
+      "prompt": "Which principle?",
+      "answer": "Dependency inversion",
+      "hints": [
+        "High-level policy depends on abstraction."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "SOLID",
+      "related_concept": "Interfaces",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain SOLID and how it relates to Interfaces.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Five OO guidelines include single responsibility, open/closed, substitution, interface segregation and dependency inversion.",
+      "prediction_checkpoint": "Which principle?",
+      "worked_reveal": "Payment service depends on payment port rather than concrete gateway.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.022",
+    "domain": "git_se",
+    "topic": "Code review",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.022",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Code review to a concrete example.",
+    "explanation": "Review correctness, security, maintainability and tests; distinguish blocking issues from preferences.",
+    "worked_example": "PR accepts client-supplied user ID for protected action; request server-derived identity.",
+    "quiz": {
+      "prompt": "Is authorization flaw blocking?",
+      "answer": "Yes",
+      "hints": [
+        "It enables unauthorized access."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Code review",
+      "related_concept": "Security basics",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Code review and how it relates to Security basics.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Review correctness, security, maintainability and tests; distinguish blocking issues from preferences.",
+      "prediction_checkpoint": "Is authorization flaw blocking?",
+      "worked_reveal": "PR accepts client-supplied user ID for protected action; request server-derived identity.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.023",
+    "domain": "git_se",
+    "topic": "CI CD",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.023",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply CI CD to a concrete example.",
+    "explanation": "CI validates integrated changes automatically; delivery/deployment pipelines promote tested artifacts with controls.",
+    "worked_example": "Build and tests run on each PR; deployment requires approval.",
+    "quiz": {
+      "prompt": "What prevents untested artifact promotion?",
+      "answer": "Pipeline quality gates",
+      "hints": [
+        "Require successful checks."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "CI CD",
+      "related_concept": "Testing",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain CI CD and how it relates to Testing.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "CI validates integrated changes automatically; delivery/deployment pipelines promote tested artifacts with controls.",
+      "prediction_checkpoint": "What prevents untested artifact promotion?",
+      "worked_reveal": "Build and tests run on each PR; deployment requires approval.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.024",
+    "domain": "git_se",
+    "topic": "Logging",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.024",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Logging to a concrete example.",
+    "explanation": "Structured logs record operational events with context; avoid secrets and unnecessary personal data.",
+    "worked_example": "Log request ID, duration and error category rather than password.",
+    "quiz": {
+      "prompt": "Should passwords be logged?",
+      "answer": "No",
+      "hints": [
+        "Secrets must not appear in logs."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Logging",
+      "related_concept": "Observability",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Logging and how it relates to Observability.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Structured logs record operational events with context; avoid secrets and unnecessary personal data.",
+      "prediction_checkpoint": "Should passwords be logged?",
+      "worked_reveal": "Log request ID, duration and error category rather than password.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.025",
+    "domain": "git_se",
+    "topic": "Monitoring",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.025",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Monitoring to a concrete example.",
+    "explanation": "Track metrics, logs and traces to detect degradation; alerts should reflect actionable impact.",
+    "worked_example": "Monitor error rate and latency percentiles for checkout endpoint.",
+    "quiz": {
+      "prompt": "Which metric measures failed requests proportion?",
+      "answer": "Error rate",
+      "hints": [
+        "Failures divided by total requests."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Monitoring",
+      "related_concept": "Logging",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Monitoring and how it relates to Logging.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Track metrics, logs and traces to detect degradation; alerts should reflect actionable impact.",
+      "prediction_checkpoint": "Which metric measures failed requests proportion?",
+      "worked_reveal": "Monitor error rate and latency percentiles for checkout endpoint.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.026",
+    "domain": "git_se",
+    "topic": "Security basics",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.026",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Security basics to a concrete example.",
+    "explanation": "Enforce authentication, authorization, input validation and least privilege; do not trust client assertions.",
+    "worked_example": "Server checks authenticated user owns requested record.",
+    "quiz": {
+      "prompt": "Which control checks ownership?",
+      "answer": "Authorization",
+      "hints": [
+        "Authentication identifies user, not access rights."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Security basics",
+      "related_concept": "API contracts",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Security basics and how it relates to API contracts.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Enforce authentication, authorization, input validation and least privilege; do not trust client assertions.",
+      "prediction_checkpoint": "Which control checks ownership?",
+      "worked_reveal": "Server checks authenticated user owns requested record.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.git_se.027",
+    "domain": "git_se",
+    "topic": "API contracts",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.git_se.027",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply API contracts to a concrete example.",
+    "explanation": "Define request/response schemas, status semantics, versioning and error behavior; validate both sides.",
+    "worked_example": "Invalid input returns documented 422 without mutating data.",
+    "quiz": {
+      "prompt": "Should invalid input mutate data?",
+      "answer": "No",
+      "hints": [
+        "Validation precedes write."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "API contracts",
+      "related_concept": "Requirements",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain API contracts and how it relates to Requirements.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Define request/response schemas, status semantics, versioning and error behavior; validate both sides.",
+      "prediction_checkpoint": "Should invalid input mutate data?",
+      "worked_reveal": "Invalid input returns documented 422 without mutating data.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  }
+]

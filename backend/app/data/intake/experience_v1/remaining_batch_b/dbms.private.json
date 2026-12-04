@@ -1,0 +1,1172 @@
+[
+  {
+    "planning_id": "plan.dbms.001",
+    "domain": "dbms",
+    "topic": "Relational model",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.001",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Relational model to a concrete example.",
+    "explanation": "Relations represent tuples over attributes with domains; relational theory uses sets while SQL tables may contain duplicates.",
+    "worked_example": "Student(id,name) has one tuple per student when id is key.",
+    "quiz": {
+      "prompt": "Attribute identifying student?",
+      "answer": "id",
+      "hints": [
+        "Names can repeat."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Relational model",
+      "related_concept": "Keys",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Relational model and how it relates to Keys.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Relations represent tuples over attributes with domains; relational theory uses sets while SQL tables may contain duplicates.",
+      "prediction_checkpoint": "Attribute identifying student?",
+      "worked_reveal": "Student(id,name) has one tuple per student when id is key.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.002",
+    "domain": "dbms",
+    "topic": "Keys",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.002",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Keys to a concrete example.",
+    "explanation": "Candidate keys are minimal superkeys; primary key is chosen candidate; composite keys contain multiple attributes.",
+    "worked_example": "Enrollment(student_id,course_id) uniquely identifies one enrollment per pair.",
+    "quiz": {
+      "prompt": "Can student_id alone be key if students take many courses?",
+      "answer": "No",
+      "hints": [
+        "It repeats across courses."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Keys",
+      "related_concept": "Functional dependencies",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Keys and how it relates to Functional dependencies.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Candidate keys are minimal superkeys; primary key is chosen candidate; composite keys contain multiple attributes.",
+      "prediction_checkpoint": "Can student_id alone be key if students take many courses?",
+      "worked_reveal": "Enrollment(student_id,course_id) uniquely identifies one enrollment per pair.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.003",
+    "domain": "dbms",
+    "topic": "Foreign keys",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.003",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Foreign keys to a concrete example.",
+    "explanation": "Referential integrity requires nonnull foreign-key values to match referenced unique keys under defined rules.",
+    "worked_example": "Order.customer_id references Customer.id; inserting missing customer id fails.",
+    "quiz": {
+      "prompt": "What constraint enforces existence?",
+      "answer": "Foreign key",
+      "hints": [
+        "It links referencing and referenced tables."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Foreign keys",
+      "related_concept": "Keys",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Foreign keys and how it relates to Keys.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Referential integrity requires nonnull foreign-key values to match referenced unique keys under defined rules.",
+      "prediction_checkpoint": "What constraint enforces existence?",
+      "worked_reveal": "Order.customer_id references Customer.id; inserting missing customer id fails.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.005",
+    "domain": "dbms",
+    "topic": "Normalization 1NF",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.005",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Normalization 1NF to a concrete example.",
+    "explanation": "First normal form models each attribute as a single value from its domain; avoid repeating groups in introductory relational design.",
+    "worked_example": "Student(id,phones list) becomes StudentPhone(id,phone) with one phone per row.",
+    "quiz": {
+      "prompt": "What separates repeating phones?",
+      "answer": "Separate rows",
+      "hints": [
+        "Use a relation for the multivalued fact."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Normalization 1NF",
+      "related_concept": "Relational model",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Normalization 1NF and how it relates to Relational model.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "First normal form models each attribute as a single value from its domain; avoid repeating groups in introductory relational design.",
+      "prediction_checkpoint": "What separates repeating phones?",
+      "worked_reveal": "Student(id,phones list) becomes StudentPhone(id,phone) with one phone per row.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.006",
+    "domain": "dbms",
+    "topic": "Normalization 2NF",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.006",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Normalization 2NF to a concrete example.",
+    "explanation": "A 1NF relation is in 2NF when nonprime attributes do not depend on proper subsets of candidate keys.",
+    "worked_example": "Enrollment(S,C,student_name,grade), key S,C; S determines student_name.",
+    "quiz": {
+      "prompt": "Which attribute has partial dependency?",
+      "answer": "student_name",
+      "hints": [
+        "It depends only on S."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Normalization 2NF",
+      "related_concept": "Functional dependencies",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Normalization 2NF and how it relates to Functional dependencies.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A 1NF relation is in 2NF when nonprime attributes do not depend on proper subsets of candidate keys.",
+      "prediction_checkpoint": "Which attribute has partial dependency?",
+      "worked_reveal": "Enrollment(S,C,student_name,grade), key S,C; S determines student_name.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.007",
+    "domain": "dbms",
+    "topic": "Normalization 3NF",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.007",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Normalization 3NF to a concrete example.",
+    "explanation": "For every nontrivial FD X→A, X must be superkey or A prime; addresses transitive dependencies in common cases.",
+    "worked_example": "Emp(id,dept,dept_name), id→dept, dept→dept_name; move dept_name to Dept.",
+    "quiz": {
+      "prompt": "Which dependency causes issue?",
+      "answer": "dept→dept_name",
+      "hints": [
+        "dept is not an employee superkey."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Normalization 3NF",
+      "related_concept": "2NF",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Normalization 3NF and how it relates to 2NF.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For every nontrivial FD X→A, X must be superkey or A prime; addresses transitive dependencies in common cases.",
+      "prediction_checkpoint": "Which dependency causes issue?",
+      "worked_reveal": "Emp(id,dept,dept_name), id→dept, dept→dept_name; move dept_name to Dept.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.008",
+    "domain": "dbms",
+    "topic": "BCNF",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.008",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply BCNF to a concrete example.",
+    "explanation": "Every determinant of a nontrivial FD must be a superkey; stronger than 3NF.",
+    "worked_example": "R(student,course,instructor), FDs student,course→instructor and instructor→course. Instructor is not superkey.",
+    "quiz": {
+      "prompt": "Which FD violates BCNF?",
+      "answer": "instructor→course",
+      "hints": [
+        "Instructor alone cannot identify student."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "BCNF",
+      "related_concept": "3NF",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain BCNF and how it relates to 3NF.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Every determinant of a nontrivial FD must be a superkey; stronger than 3NF.",
+      "prediction_checkpoint": "Which FD violates BCNF?",
+      "worked_reveal": "R(student,course,instructor), FDs student,course→instructor and instructor→course. Instructor is not superkey.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.009",
+    "domain": "dbms",
+    "topic": "Lossless decomposition",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.009",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Lossless decomposition to a concrete example.",
+    "explanation": "A decomposition is lossless if joining projections reconstructs exactly legal original relation; for binary split common attributes determining one side suffice.",
+    "worked_example": "R(A,B,C), A→B; split AB and AC, overlap A determines AB.",
+    "quiz": {
+      "prompt": "Lossless under given FD?",
+      "answer": "Yes",
+      "hints": [
+        "Common A determines one component."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Lossless decomposition",
+      "related_concept": "Functional dependencies",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Lossless decomposition and how it relates to Functional dependencies.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A decomposition is lossless if joining projections reconstructs exactly legal original relation; for binary split common attributes determining one side suffice.",
+      "prediction_checkpoint": "Lossless under given FD?",
+      "worked_reveal": "R(A,B,C), A→B; split AB and AC, overlap A determines AB.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.010",
+    "domain": "dbms",
+    "topic": "Dependency preservation",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.010",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Dependency preservation to a concrete example.",
+    "explanation": "Dependencies can be enforced on decomposed relations without joining if projected FD closure entails original FDs.",
+    "worked_example": "R(A,B,C), A→B,B→C split AB and BC preserves both.",
+    "quiz": {
+      "prompt": "Can B→C be checked locally?",
+      "answer": "Yes",
+      "hints": [
+        "Both attributes in BC."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Dependency preservation",
+      "related_concept": "Decomposition",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Dependency preservation and how it relates to Decomposition.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Dependencies can be enforced on decomposed relations without joining if projected FD closure entails original FDs.",
+      "prediction_checkpoint": "Can B→C be checked locally?",
+      "worked_reveal": "R(A,B,C), A→B,B→C split AB and BC preserves both.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.011",
+    "domain": "dbms",
+    "topic": "ER modeling",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.011",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply ER modeling to a concrete example.",
+    "explanation": "Model entities, attributes and relationship cardinality before mapping to tables.",
+    "worked_example": "Many students enroll in many courses; Enrollment represents relationship.",
+    "quiz": {
+      "prompt": "Which table resolves many-to-many?",
+      "answer": "Enrollment",
+      "hints": [
+        "Store pair of foreign keys."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "ER modeling",
+      "related_concept": "Relational model",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain ER modeling and how it relates to Relational model.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Model entities, attributes and relationship cardinality before mapping to tables.",
+      "prediction_checkpoint": "Which table resolves many-to-many?",
+      "worked_reveal": "Many students enroll in many courses; Enrollment represents relationship.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.012",
+    "domain": "dbms",
+    "topic": "ACID",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.012",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply ACID to a concrete example.",
+    "explanation": "Atomicity all-or-nothing, consistency preserves declared invariants, isolation controls concurrency, durability persists committed changes.",
+    "worked_example": "Transfer debit and credit in one transaction; failure rolls both back.",
+    "quiz": {
+      "prompt": "Which property prevents partial transfer?",
+      "answer": "Atomicity",
+      "hints": [
+        "Both operations form one unit."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "ACID",
+      "related_concept": "Transactions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain ACID and how it relates to Transactions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Atomicity all-or-nothing, consistency preserves declared invariants, isolation controls concurrency, durability persists committed changes.",
+      "prediction_checkpoint": "Which property prevents partial transfer?",
+      "worked_reveal": "Transfer debit and credit in one transaction; failure rolls both back.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.013",
+    "domain": "dbms",
+    "topic": "Isolation levels",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.013",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Isolation levels to a concrete example.",
+    "explanation": "Isolation constrains anomalies; actual guarantees vary by database implementation.",
+    "worked_example": "Read committed prevents dirty reads but may allow nonrepeatable reads.",
+    "quiz": {
+      "prompt": "Can read committed permit changed value on reread?",
+      "answer": "Yes",
+      "hints": [
+        "Another transaction may commit between reads."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Isolation levels",
+      "related_concept": "Concurrency",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Isolation levels and how it relates to Concurrency.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Isolation constrains anomalies; actual guarantees vary by database implementation.",
+      "prediction_checkpoint": "Can read committed permit changed value on reread?",
+      "worked_reveal": "Read committed prevents dirty reads but may allow nonrepeatable reads.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.015",
+    "domain": "dbms",
+    "topic": "Nonrepeatable reads",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.015",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Nonrepeatable reads to a concrete example.",
+    "explanation": "A transaction rereads same row and sees a different committed value due to concurrent update.",
+    "worked_example": "T1 reads 10; T2 commits 20; T1 reads 20.",
+    "quiz": {
+      "prompt": "Anomaly?",
+      "answer": "Nonrepeatable read",
+      "hints": [
+        "Same row different value."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Nonrepeatable reads",
+      "related_concept": "Isolation",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Nonrepeatable reads and how it relates to Isolation.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A transaction rereads same row and sees a different committed value due to concurrent update.",
+      "prediction_checkpoint": "Anomaly?",
+      "worked_reveal": "T1 reads 10; T2 commits 20; T1 reads 20.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.016",
+    "domain": "dbms",
+    "topic": "Phantoms",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.016",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Phantoms to a concrete example.",
+    "explanation": "Repeated predicate query sees changed matching row set due to concurrent writes.",
+    "worked_example": "T1 finds 2 orders over 100; T2 inserts matching order; repeat finds 3.",
+    "quiz": {
+      "prompt": "Anomaly?",
+      "answer": "Phantom",
+      "hints": [
+        "Predicate membership changed."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Phantoms",
+      "related_concept": "Isolation",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Phantoms and how it relates to Isolation.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Repeated predicate query sees changed matching row set due to concurrent writes.",
+      "prediction_checkpoint": "Anomaly?",
+      "worked_reveal": "T1 finds 2 orders over 100; T2 inserts matching order; repeat finds 3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.017",
+    "domain": "dbms",
+    "topic": "Serializability",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.017",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Serializability to a concrete example.",
+    "explanation": "Concurrent execution must be equivalent to some serial ordering of transactions; conflict serializability can be tested by acyclic precedence graph.",
+    "worked_example": "Edges T1→T2 and T2→T1 form cycle.",
+    "quiz": {
+      "prompt": "Conflict serializable?",
+      "answer": "No",
+      "hints": [
+        "Cycle prevents topological order."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Serializability",
+      "related_concept": "Precedence graphs",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Serializability and how it relates to Precedence graphs.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Concurrent execution must be equivalent to some serial ordering of transactions; conflict serializability can be tested by acyclic precedence graph.",
+      "prediction_checkpoint": "Conflict serializable?",
+      "worked_reveal": "Edges T1→T2 and T2→T1 form cycle.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.018",
+    "domain": "dbms",
+    "topic": "Locks",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.018",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Locks to a concrete example.",
+    "explanation": "Shared/exclusive locks coordinate access; compatibility rules determine whether transactions wait.",
+    "worked_example": "Two shared locks compatible; exclusive lock conflicts with shared lock on same item.",
+    "quiz": {
+      "prompt": "Can exclusive lock coexist with another transaction's shared lock?",
+      "answer": "No",
+      "hints": [
+        "Exclusive requires incompatible access absent."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Locks",
+      "related_concept": "Synchronization",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Locks and how it relates to Synchronization.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Shared/exclusive locks coordinate access; compatibility rules determine whether transactions wait.",
+      "prediction_checkpoint": "Can exclusive lock coexist with another transaction's shared lock?",
+      "worked_reveal": "Two shared locks compatible; exclusive lock conflicts with shared lock on same item.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.019",
+    "domain": "dbms",
+    "topic": "Deadlocks",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.019",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Deadlocks to a concrete example.",
+    "explanation": "Transactions wait cyclically for resources held by each other; detection can abort a victim.",
+    "worked_example": "T1 holds A waits B; T2 holds B waits A.",
+    "quiz": {
+      "prompt": "Wait-for graph contains what?",
+      "answer": "Cycle",
+      "hints": [
+        "Follow both waiting edges."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Deadlocks",
+      "related_concept": "Locks",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Deadlocks and how it relates to Locks.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Transactions wait cyclically for resources held by each other; detection can abort a victim.",
+      "prediction_checkpoint": "Wait-for graph contains what?",
+      "worked_reveal": "T1 holds A waits B; T2 holds B waits A.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.020",
+    "domain": "dbms",
+    "topic": "MVCC",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.020",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply MVCC to a concrete example.",
+    "explanation": "Maintain row versions so readers can use a snapshot while writers create newer versions; visibility depends on isolation.",
+    "worked_example": "Snapshot sees value 10 even after another transaction commits 20 under repeatable snapshot.",
+    "quiz": {
+      "prompt": "Value seen by same snapshot?",
+      "answer": "10",
+      "hints": [
+        "Snapshot visibility remains fixed."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "MVCC",
+      "related_concept": "Isolation",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain MVCC and how it relates to Isolation.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Maintain row versions so readers can use a snapshot while writers create newer versions; visibility depends on isolation.",
+      "prediction_checkpoint": "Value seen by same snapshot?",
+      "worked_reveal": "Snapshot sees value 10 even after another transaction commits 20 under repeatable snapshot.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.021",
+    "domain": "dbms",
+    "topic": "Indexes",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.021",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Indexes to a concrete example.",
+    "explanation": "Index structures map search keys to row locations; selectivity and access pattern determine benefit.",
+    "worked_example": "Index on (a,b) commonly supports a-only equality efficiently.",
+    "quiz": {
+      "prompt": "Does index guarantee faster every query?",
+      "answer": "No",
+      "hints": [
+        "Broad scans may be cheaper."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Indexes",
+      "related_concept": "Query optimization",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Indexes and how it relates to Query optimization.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Index structures map search keys to row locations; selectivity and access pattern determine benefit.",
+      "prediction_checkpoint": "Does index guarantee faster every query?",
+      "worked_reveal": "Index on (a,b) commonly supports a-only equality efficiently.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.022",
+    "domain": "dbms",
+    "topic": "B trees",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.022",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply B trees to a concrete example.",
+    "explanation": "Balanced multiway search trees maintain ordered keys and logarithmic-height access; B+ trees keep data entries at leaves.",
+    "worked_example": "Range 10..20 can traverse ordered leaf entries.",
+    "quiz": {
+      "prompt": "Which query type benefits from sorted leaves?",
+      "answer": "Range query",
+      "hints": [
+        "Adjacent keys are ordered."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "B trees",
+      "related_concept": "Indexes",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain B trees and how it relates to Indexes.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Balanced multiway search trees maintain ordered keys and logarithmic-height access; B+ trees keep data entries at leaves.",
+      "prediction_checkpoint": "Which query type benefits from sorted leaves?",
+      "worked_reveal": "Range 10..20 can traverse ordered leaf entries.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.023",
+    "domain": "dbms",
+    "topic": "Hash indexes",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.023",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Hash indexes to a concrete example.",
+    "explanation": "Hash maps equality keys to buckets; collisions handled by structure; ordering not preserved.",
+    "worked_example": "Hash key 42 locates bucket directly.",
+    "quiz": {
+      "prompt": "Suitable for ordered range traversal?",
+      "answer": "No",
+      "hints": [
+        "Hash order is unrelated to key order."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Hash indexes",
+      "related_concept": "Hashing",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Hash indexes and how it relates to Hashing.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Hash maps equality keys to buckets; collisions handled by structure; ordering not preserved.",
+      "prediction_checkpoint": "Suitable for ordered range traversal?",
+      "worked_reveal": "Hash key 42 locates bucket directly.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.024",
+    "domain": "dbms",
+    "topic": "Query optimization",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.024",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Query optimization to a concrete example.",
+    "explanation": "Choose equivalent plan with lower estimated work using statistics and cost model.",
+    "worked_example": "Filter highly selective rows before joining when semantics permit.",
+    "quiz": {
+      "prompt": "Does estimated cost equal guaranteed time?",
+      "answer": "No",
+      "hints": [
+        "Estimates depend on statistics."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Query optimization",
+      "related_concept": "Query plans",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Query optimization and how it relates to Query plans.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Choose equivalent plan with lower estimated work using statistics and cost model.",
+      "prediction_checkpoint": "Does estimated cost equal guaranteed time?",
+      "worked_reveal": "Filter highly selective rows before joining when semantics permit.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.025",
+    "domain": "dbms",
+    "topic": "Recovery",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.025",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Recovery to a concrete example.",
+    "explanation": "Restore consistent database after failures using log and recovery protocols.",
+    "worked_example": "Redo durable committed changes missing from data pages; undo incomplete changes where protocol requires.",
+    "quiz": {
+      "prompt": "Should uncommitted changes survive crash as committed?",
+      "answer": "No",
+      "hints": [
+        "Atomicity must be preserved."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Recovery",
+      "related_concept": "WAL",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Recovery and how it relates to WAL.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Restore consistent database after failures using log and recovery protocols.",
+      "prediction_checkpoint": "Should uncommitted changes survive crash as committed?",
+      "worked_reveal": "Redo durable committed changes missing from data pages; undo incomplete changes where protocol requires.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.026",
+    "domain": "dbms",
+    "topic": "WAL",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.026",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply WAL to a concrete example.",
+    "explanation": "Write-ahead logging persists relevant log records before corresponding dirty data pages; commit durability requires appropriate log flush.",
+    "worked_example": "Update page in memory, flush log before page flush.",
+    "quiz": {
+      "prompt": "What must reach durable storage first?",
+      "answer": "Log",
+      "hints": [
+        "Recovery needs a record of the change."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "WAL",
+      "related_concept": "Recovery",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain WAL and how it relates to Recovery.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Write-ahead logging persists relevant log records before corresponding dirty data pages; commit durability requires appropriate log flush.",
+      "prediction_checkpoint": "What must reach durable storage first?",
+      "worked_reveal": "Update page in memory, flush log before page flush.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.027",
+    "domain": "dbms",
+    "topic": "Replication",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.027",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Replication to a concrete example.",
+    "explanation": "Maintain copies across nodes; asynchronous replicas can lag, synchronous policies trade latency for durability guarantees.",
+    "worked_example": "Primary commits then async replica applies later.",
+    "quiz": {
+      "prompt": "Can replica temporarily return stale data?",
+      "answer": "Yes",
+      "hints": [
+        "Replication lag is possible."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Replication",
+      "related_concept": "Distributed systems",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Replication and how it relates to Distributed systems.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Maintain copies across nodes; asynchronous replicas can lag, synchronous policies trade latency for durability guarantees.",
+      "prediction_checkpoint": "Can replica temporarily return stale data?",
+      "worked_reveal": "Primary commits then async replica applies later.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.dbms.028",
+    "domain": "dbms",
+    "topic": "Partitioning",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.dbms.028",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Partitioning to a concrete example.",
+    "explanation": "Divide table into parts by a key; pruning can skip irrelevant partitions.",
+    "worked_example": "Monthly date partitions; query only January can prune other months.",
+    "quiz": {
+      "prompt": "Which mechanism skips unrelated partitions?",
+      "answer": "Partition pruning",
+      "hints": [
+        "Predicate restricts partition key."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Partitioning",
+      "related_concept": "Query optimization",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Partitioning and how it relates to Query optimization.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Divide table into parts by a key; pruning can skip irrelevant partitions.",
+      "prediction_checkpoint": "Which mechanism skips unrelated partitions?",
+      "worked_reveal": "Monthly date partitions; query only January can prune other months.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  }
+]

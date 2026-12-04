@@ -1,0 +1,1184 @@
+[
+  {
+    "planning_id": "plan.os.001",
+    "domain": "os",
+    "topic": "Processes",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.001",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Processes to a concrete example.",
+    "explanation": "A process is an executing program with its own virtual address space and OS-managed resources.",
+    "worked_example": "Two instances of the same executable usually have separate address spaces.",
+    "quiz": {
+      "prompt": "Do they automatically share ordinary globals?",
+      "answer": "No",
+      "hints": [
+        "Program file is not the process state."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Processes",
+      "related_concept": "Virtual memory",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Processes and how it relates to Virtual memory.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A process is an executing program with its own virtual address space and OS-managed resources.",
+      "prediction_checkpoint": "Do they automatically share ordinary globals?",
+      "worked_reveal": "Two instances of the same executable usually have separate address spaces.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.002",
+    "domain": "os",
+    "topic": "Threads",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.002",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Threads to a concrete example.",
+    "explanation": "Threads in a process share address space but have individual execution contexts and stacks.",
+    "worked_example": "Two threads can access a shared counter, each with its own local stack.",
+    "quiz": {
+      "prompt": "Is shared counter increment automatically atomic?",
+      "answer": "No",
+      "hints": [
+        "Read-modify-write may interleave."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Threads",
+      "related_concept": "Race conditions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Threads and how it relates to Race conditions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Threads in a process share address space but have individual execution contexts and stacks.",
+      "prediction_checkpoint": "Is shared counter increment automatically atomic?",
+      "worked_reveal": "Two threads can access a shared counter, each with its own local stack.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.003",
+    "domain": "os",
+    "topic": "Context switching",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.003",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Context switching to a concrete example.",
+    "explanation": "Save current execution context and restore another; switches cost time and can disturb caches.",
+    "worked_example": "Scheduler switches from P1 to P2 by restoring P2 registers and instruction pointer.",
+    "quiz": {
+      "prompt": "Does a switch necessarily execute useful application work?",
+      "answer": "No",
+      "hints": [
+        "It is scheduling overhead."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Context switching",
+      "related_concept": "Scheduling",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Context switching and how it relates to Scheduling.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Save current execution context and restore another; switches cost time and can disturb caches.",
+      "prediction_checkpoint": "Does a switch necessarily execute useful application work?",
+      "worked_reveal": "Scheduler switches from P1 to P2 by restoring P2 registers and instruction pointer.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.004",
+    "domain": "os",
+    "topic": "System calls",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.004",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply System calls to a concrete example.",
+    "explanation": "A controlled kernel entry requests OS services; not all library functions require a syscall.",
+    "worked_example": "read requests data through OS file descriptor interface.",
+    "quiz": {
+      "prompt": "Why not access device directly from ordinary user code?",
+      "answer": "Privilege protection",
+      "hints": [
+        "Kernel mediates protected resources."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "System calls",
+      "related_concept": "Kernel user mode",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain System calls and how it relates to Kernel user mode.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A controlled kernel entry requests OS services; not all library functions require a syscall.",
+      "prediction_checkpoint": "Why not access device directly from ordinary user code?",
+      "worked_reveal": "read requests data through OS file descriptor interface.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.006",
+    "domain": "os",
+    "topic": "Scheduling SJF",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.006",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Scheduling SJF to a concrete example.",
+    "explanation": "Nonpreemptive shortest-job-first chooses ready task with smallest known burst; cannot choose not-yet-arrived tasks.",
+    "worked_example": "All arrive 0, bursts 5,2,3: order 2,3,5.",
+    "quiz": {
+      "prompt": "First burst length?",
+      "answer": "2",
+      "hints": [
+        "Choose shortest ready job."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Scheduling SJF",
+      "related_concept": "Waiting time",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Scheduling SJF and how it relates to Waiting time.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Nonpreemptive shortest-job-first chooses ready task with smallest known burst; cannot choose not-yet-arrived tasks.",
+      "prediction_checkpoint": "First burst length?",
+      "worked_reveal": "All arrive 0, bursts 5,2,3: order 2,3,5.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.007",
+    "domain": "os",
+    "topic": "Round robin",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.007",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Round robin to a concrete example.",
+    "explanation": "Each ready process receives up to quantum of CPU time then unfinished jobs return to queue.",
+    "worked_example": "P1 burst 5,P2 burst 3, both arrival 0,q=2: slices P1 2,P2 2,P1 2,P2 1,P1 1.",
+    "quiz": {
+      "prompt": "Completion time of P2?",
+      "answer": "7",
+      "hints": [
+        "Sum slices before and including final P2 slice."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Round robin",
+      "related_concept": "Scheduling",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Round robin and how it relates to Scheduling.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Each ready process receives up to quantum of CPU time then unfinished jobs return to queue.",
+      "prediction_checkpoint": "Completion time of P2?",
+      "worked_reveal": "P1 burst 5,P2 burst 3, both arrival 0,q=2: slices P1 2,P2 2,P1 2,P2 1,P1 1.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.008",
+    "domain": "os",
+    "topic": "Priority scheduling",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.008",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Priority scheduling to a concrete example.",
+    "explanation": "Choose ready process by specified priority convention; aging can mitigate starvation.",
+    "worked_example": "Smaller number higher priority: A=3,B=1,C=2 chooses B.",
+    "quiz": {
+      "prompt": "Which executes first if all ready?",
+      "answer": "B",
+      "hints": [
+        "Use stated priority convention."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Priority scheduling",
+      "related_concept": "Starvation",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Priority scheduling and how it relates to Starvation.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Choose ready process by specified priority convention; aging can mitigate starvation.",
+      "prediction_checkpoint": "Which executes first if all ready?",
+      "worked_reveal": "Smaller number higher priority: A=3,B=1,C=2 chooses B.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.009",
+    "domain": "os",
+    "topic": "Waiting time",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.009",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Waiting time to a concrete example.",
+    "explanation": "For CPU-only jobs without blocking, waiting=turnaround-burst.",
+    "worked_example": "Arrival 2, completion 10, burst 5 gives waiting 3.",
+    "quiz": {
+      "prompt": "Waiting time?",
+      "answer": "3",
+      "hints": [
+        "8 turnaround minus 5 burst."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Waiting time",
+      "related_concept": "Turnaround time",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Waiting time and how it relates to Turnaround time.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "For CPU-only jobs without blocking, waiting=turnaround-burst.",
+      "prediction_checkpoint": "Waiting time?",
+      "worked_reveal": "Arrival 2, completion 10, burst 5 gives waiting 3.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.010",
+    "domain": "os",
+    "topic": "Turnaround time",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.010",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Turnaround time to a concrete example.",
+    "explanation": "Turnaround is elapsed time between arrival and completion, including waiting and execution.",
+    "worked_example": "Arrival 3, completion 12 gives 9.",
+    "quiz": {
+      "prompt": "Arrival 4, completion 11?",
+      "answer": "7",
+      "hints": [
+        "Subtract arrival."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Turnaround time",
+      "related_concept": "Scheduling",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Turnaround time and how it relates to Scheduling.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Turnaround is elapsed time between arrival and completion, including waiting and execution.",
+      "prediction_checkpoint": "Arrival 4, completion 11?",
+      "worked_reveal": "Arrival 3, completion 12 gives 9.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.011",
+    "domain": "os",
+    "topic": "Synchronization",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.011",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Synchronization to a concrete example.",
+    "explanation": "Coordinate concurrent access and ordering to preserve invariants.",
+    "worked_example": "Protect shared increment with same mutex around read-modify-write.",
+    "quiz": {
+      "prompt": "What must both threads use?",
+      "answer": "Same mutex",
+      "hints": [
+        "Independent locks do not coordinate access."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Synchronization",
+      "related_concept": "Race conditions",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Synchronization and how it relates to Race conditions.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Coordinate concurrent access and ordering to preserve invariants.",
+      "prediction_checkpoint": "What must both threads use?",
+      "worked_reveal": "Protect shared increment with same mutex around read-modify-write.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.012",
+    "domain": "os",
+    "topic": "Mutex",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.012",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Mutex to a concrete example.",
+    "explanation": "A mutex grants exclusive ownership of a critical section; obey ownership and release rules.",
+    "worked_example": "Thread A owns mutex; B waits until A releases.",
+    "quiz": {
+      "prompt": "Can B enter protected section while A owns lock?",
+      "answer": "No",
+      "hints": [
+        "Only one owner."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Mutex",
+      "related_concept": "Synchronization",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Mutex and how it relates to Synchronization.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "A mutex grants exclusive ownership of a critical section; obey ownership and release rules.",
+      "prediction_checkpoint": "Can B enter protected section while A owns lock?",
+      "worked_reveal": "Thread A owns mutex; B waits until A releases.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.013",
+    "domain": "os",
+    "topic": "Semaphore",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.013",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Semaphore to a concrete example.",
+    "explanation": "Counting semaphore represents permits; acquire waits when no permit available; release returns one.",
+    "worked_example": "Pool of 3 permits, two acquired leaves one.",
+    "quiz": {
+      "prompt": "Remaining permits?",
+      "answer": "1",
+      "hints": [
+        "Subtract acquired permits."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Semaphore",
+      "related_concept": "Resource pools",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Semaphore and how it relates to Resource pools.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Counting semaphore represents permits; acquire waits when no permit available; release returns one.",
+      "prediction_checkpoint": "Remaining permits?",
+      "worked_reveal": "Pool of 3 permits, two acquired leaves one.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.014",
+    "domain": "os",
+    "topic": "Race conditions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.014",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Race conditions to a concrete example.",
+    "explanation": "Outcome depends on interleaving of operations; data races have language-specific semantics.",
+    "worked_example": "Two unsynchronized read-modify-write increments can both read 0 and write 1 in an illustrative interleaving.",
+    "quiz": {
+      "prompt": "Expected count after two correctly synchronized increments?",
+      "answer": "2",
+      "hints": [
+        "Each increment must take effect."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Race conditions",
+      "related_concept": "Atomic operations",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Race conditions and how it relates to Atomic operations.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Outcome depends on interleaving of operations; data races have language-specific semantics.",
+      "prediction_checkpoint": "Expected count after two correctly synchronized increments?",
+      "worked_reveal": "Two unsynchronized read-modify-write increments can both read 0 and write 1 in an illustrative interleaving.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.015",
+    "domain": "os",
+    "topic": "Deadlock conditions",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.015",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Deadlock conditions to a concrete example.",
+    "explanation": "Coffman conditions are mutual exclusion, hold-and-wait, no preemption and circular wait.",
+    "worked_example": "A holds lock X waits Y, B holds Y waits X.",
+    "quiz": {
+      "prompt": "Which condition is broken by globally ordered acquisition?",
+      "answer": "Circular wait",
+      "hints": [
+        "All acquisitions follow one order."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Deadlock conditions",
+      "related_concept": "Locks",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Deadlock conditions and how it relates to Locks.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Coffman conditions are mutual exclusion, hold-and-wait, no preemption and circular wait.",
+      "prediction_checkpoint": "Which condition is broken by globally ordered acquisition?",
+      "worked_reveal": "A holds lock X waits Y, B holds Y waits X.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.016",
+    "domain": "os",
+    "topic": "Deadlock avoidance",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.016",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Deadlock avoidance to a concrete example.",
+    "explanation": "Grant resource request only if resulting state remains safe under known maximum claims, as in Banker's algorithm.",
+    "worked_example": "Available 2 units; A needs 2 to finish and releases 3 held units; B can then finish if needs <=5.",
+    "quiz": {
+      "prompt": "Can A finish first?",
+      "answer": "Yes",
+      "hints": [
+        "Available meets A's remaining need."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Deadlock avoidance",
+      "related_concept": "Safe sequence",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Deadlock avoidance and how it relates to Safe sequence.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Grant resource request only if resulting state remains safe under known maximum claims, as in Banker's algorithm.",
+      "prediction_checkpoint": "Can A finish first?",
+      "worked_reveal": "Available 2 units; A needs 2 to finish and releases 3 held units; B can then finish if needs <=5.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.017",
+    "domain": "os",
+    "topic": "Virtual memory",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.017",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Virtual memory to a concrete example.",
+    "explanation": "Virtual addresses translate to physical frames with OS and hardware support; not all pages must be resident.",
+    "worked_example": "Virtual pages 0 and 1 can map to noncontiguous physical frames.",
+    "quiz": {
+      "prompt": "Must neighboring virtual pages be physically adjacent?",
+      "answer": "No",
+      "hints": [
+        "Translation maps pages independently."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Virtual memory",
+      "related_concept": "Paging",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Virtual memory and how it relates to Paging.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Virtual addresses translate to physical frames with OS and hardware support; not all pages must be resident.",
+      "prediction_checkpoint": "Must neighboring virtual pages be physically adjacent?",
+      "worked_reveal": "Virtual pages 0 and 1 can map to noncontiguous physical frames.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.018",
+    "domain": "os",
+    "topic": "Paging",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.018",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Paging to a concrete example.",
+    "explanation": "Split virtual addresses into page number and offset with fixed page size.",
+    "worked_example": "Page size 1024, virtual address 2500: page 2, offset 452.",
+    "quiz": {
+      "prompt": "Offset?",
+      "answer": "452",
+      "hints": [
+        "2500 mod 1024."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Paging",
+      "related_concept": "Address translation",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Paging and how it relates to Address translation.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Split virtual addresses into page number and offset with fixed page size.",
+      "prediction_checkpoint": "Offset?",
+      "worked_reveal": "Page size 1024, virtual address 2500: page 2, offset 452.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.019",
+    "domain": "os",
+    "topic": "Segmentation",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.019",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Segmentation to a concrete example.",
+    "explanation": "Variable-size logical segments use base and limit; offset must be within segment bounds.",
+    "worked_example": "Base 1000, limit length 200, offset 50 translates 1050.",
+    "quiz": {
+      "prompt": "Is offset 200 valid?",
+      "answer": "No",
+      "hints": [
+        "Offsets range 0..199."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Segmentation",
+      "related_concept": "Memory protection",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Segmentation and how it relates to Memory protection.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Variable-size logical segments use base and limit; offset must be within segment bounds.",
+      "prediction_checkpoint": "Is offset 200 valid?",
+      "worked_reveal": "Base 1000, limit length 200, offset 50 translates 1050.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.020",
+    "domain": "os",
+    "topic": "Page tables",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.020",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Page tables to a concrete example.",
+    "explanation": "Map virtual page numbers to frames and permission/status bits.",
+    "worked_example": "Page 2 maps frame 7, page size 1024, offset 20 → physical 7188.",
+    "quiz": {
+      "prompt": "Physical address?",
+      "answer": "7188",
+      "hints": [
+        "7*1024+20."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Page tables",
+      "related_concept": "Paging",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Page tables and how it relates to Paging.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Map virtual page numbers to frames and permission/status bits.",
+      "prediction_checkpoint": "Physical address?",
+      "worked_reveal": "Page 2 maps frame 7, page size 1024, offset 20 → physical 7188.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.021",
+    "domain": "os",
+    "topic": "TLB",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.021",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply TLB to a concrete example.",
+    "explanation": "Cache recent address translations; TLB miss requires translation lookup and is not necessarily page fault.",
+    "worked_example": "Translation absent from TLB but present page table entry is resident.",
+    "quiz": {
+      "prompt": "Is this necessarily page fault?",
+      "answer": "No",
+      "hints": [
+        "Page table can supply valid translation."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "TLB",
+      "related_concept": "Page tables",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain TLB and how it relates to Page tables.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Cache recent address translations; TLB miss requires translation lookup and is not necessarily page fault.",
+      "prediction_checkpoint": "Is this necessarily page fault?",
+      "worked_reveal": "Translation absent from TLB but present page table entry is resident.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.023",
+    "domain": "os",
+    "topic": "LRU",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.023",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply LRU to a concrete example.",
+    "explanation": "Evict least recently used resident page when full; update recency on hits.",
+    "worked_example": "Capacity 2, access A,B,A,C: evict B when C arrives.",
+    "quiz": {
+      "prompt": "Final resident pages?",
+      "answer": "A,C",
+      "hints": [
+        "A was touched more recently than B."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "LRU",
+      "related_concept": "Caching",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain LRU and how it relates to Caching.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Evict least recently used resident page when full; update recency on hits.",
+      "prediction_checkpoint": "Final resident pages?",
+      "worked_reveal": "Capacity 2, access A,B,A,C: evict B when C arrives.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": {
+      "engine": "lru",
+      "args": [
+        2,
+        [
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "scope": "teaching_only"
+    },
+    "interactive_status": "ENGINE_AVAILABLE_NOT_INTEGRATED"
+  },
+  {
+    "planning_id": "plan.os.024",
+    "domain": "os",
+    "topic": "Thrashing",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.024",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Thrashing to a concrete example.",
+    "explanation": "Excessive paging occurs when active working sets exceed available memory, reducing useful execution.",
+    "worked_example": "Processes repeatedly fault on pages recently evicted.",
+    "quiz": {
+      "prompt": "Does adding more active processes always improve throughput?",
+      "answer": "No",
+      "hints": [
+        "Memory pressure may increase faults."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Thrashing",
+      "related_concept": "Working set",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Thrashing and how it relates to Working set.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Excessive paging occurs when active working sets exceed available memory, reducing useful execution.",
+      "prediction_checkpoint": "Does adding more active processes always improve throughput?",
+      "worked_reveal": "Processes repeatedly fault on pages recently evicted.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.025",
+    "domain": "os",
+    "topic": "File systems",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.025",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply File systems to a concrete example.",
+    "explanation": "Organize persistent files, directories, metadata and block allocation; names and stored data are distinct.",
+    "worked_example": "Two directory entries may refer to same inode on systems supporting hard links.",
+    "quiz": {
+      "prompt": "Does deleting one hard link always remove data immediately?",
+      "answer": "No",
+      "hints": [
+        "Other references can remain."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "File systems",
+      "related_concept": "Storage metadata",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain File systems and how it relates to Storage metadata.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Organize persistent files, directories, metadata and block allocation; names and stored data are distinct.",
+      "prediction_checkpoint": "Does deleting one hard link always remove data immediately?",
+      "worked_reveal": "Two directory entries may refer to same inode on systems supporting hard links.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.026",
+    "domain": "os",
+    "topic": "IO",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.026",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply IO to a concrete example.",
+    "explanation": "I/O moves data between computing system and devices; buffering and asynchronous operations can reduce waiting.",
+    "worked_example": "Buffered writes may return before storage persistence.",
+    "quiz": {
+      "prompt": "Does write success alone always imply durable storage?",
+      "answer": "No",
+      "hints": [
+        "Flush semantics matter."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "IO",
+      "related_concept": "Buffers",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain IO and how it relates to Buffers.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "I/O moves data between computing system and devices; buffering and asynchronous operations can reduce waiting.",
+      "prediction_checkpoint": "Does write success alone always imply durable storage?",
+      "worked_reveal": "Buffered writes may return before storage persistence.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.027",
+    "domain": "os",
+    "topic": "Interrupts",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.027",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Interrupts to a concrete example.",
+    "explanation": "Interrupts notify CPU of events; handlers service event then resume or schedule work.",
+    "worked_example": "Device completion interrupt avoids continuous polling.",
+    "quiz": {
+      "prompt": "What mechanism avoids busy polling in this example?",
+      "answer": "Interrupt",
+      "hints": [
+        "Device signals event."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Interrupts",
+      "related_concept": "IO",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Interrupts and how it relates to IO.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Interrupts notify CPU of events; handlers service event then resume or schedule work.",
+      "prediction_checkpoint": "What mechanism avoids busy polling in this example?",
+      "worked_reveal": "Device completion interrupt avoids continuous polling.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  },
+  {
+    "planning_id": "plan.os.028",
+    "domain": "os",
+    "topic": "Kernel user mode",
+    "status": "DRAFT_AUTHORED_REVIEW_REQUIRED",
+    "canonical_skill_id": null,
+    "lesson_id": "draft.b.plan.os.028",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "revision": 1,
+    "objective": "Explain and apply Kernel user mode to a concrete example.",
+    "explanation": "Privilege levels restrict operations; system calls transition through controlled entry points.",
+    "worked_example": "User process cannot directly alter protected page-table registers.",
+    "quiz": {
+      "prompt": "Which mode handles privileged operation?",
+      "answer": "Kernel mode",
+      "hints": [
+        "Hardware enforces privilege."
+      ],
+      "grading": "human_review_required"
+    },
+    "mind_map": {
+      "center": "Kernel user mode",
+      "related_concept": "System calls",
+      "relationship_status": "AUTHOR_REVIEW_REQUIRED"
+    },
+    "active_recall": "Without looking, explain Kernel user mode and how it relates to System calls.",
+    "independent_task": {
+      "prompt": "Answer the quiz without assistance, then justify the answer using the governing rule and give a contrasting example.",
+      "rubric": [
+        "Correct result",
+        "Correct reasoning",
+        "Valid contrasting example"
+      ],
+      "grading": "human_review_required"
+    },
+    "captain_byte": {
+      "narration": "Privilege levels restrict operations; system calls transition through controlled entry points.",
+      "prediction_checkpoint": "Which mode handles privileged operation?",
+      "worked_reveal": "User process cannot directly alter protected page-table registers.",
+      "scene_status": "TEXT_DRAFT"
+    },
+    "lab": null,
+    "interactive_status": "LAB_AUTHORING_REQUIRED"
+  }
+]
