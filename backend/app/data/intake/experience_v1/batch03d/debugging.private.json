@@ -1,0 +1,514 @@
+[
+  {
+    "id": "bc03d.c.loop-bound",
+    "language": "c",
+    "title": "Off-by-one traversal",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "The upper bound excludes the final element.",
+    "public": {
+      "task": "Repair the program so it prints 20 without hardcoding the output.",
+      "code": "#include <stdio.h>\nint main(){int a[]={4,7,9}; int s=0; for(int i=0;i<2;i++)s+=a[i]; printf(\"%d\\n\",s); return 0;}\n"
+    },
+    "private": {
+      "observed_output": "11",
+      "expected_output": "20",
+      "reference": "#include <stdio.h>\nint main(){int a[]={4,7,9}; int s=0; for(int i=0;i<3;i++)s+=a[i]; printf(\"%d\\n\",s); return 0;}\n",
+      "explanation": "The upper bound excludes the final element.",
+      "hints": [
+        "Trace the visited indices.",
+        "The valid indices are 0, 1 and 2.",
+        "Use the element count as the exclusive bound."
+      ]
+    },
+    "reflection": [
+      "Predict the output before running.",
+      "Explain the first incorrect assumption.",
+      "Construct a different input that exposes the same bug."
+    ],
+    "mind_map": {
+      "nodes": [
+        "language rule",
+        "program state",
+        "observed output",
+        "repair",
+        "regression test"
+      ],
+      "edges": [
+        [
+          "language rule",
+          "program state"
+        ],
+        [
+          "program state",
+          "observed output"
+        ],
+        [
+          "observed output",
+          "repair"
+        ],
+        [
+          "repair",
+          "regression test"
+        ]
+      ]
+    },
+    "assessment": {
+      "mode": "human_review_required",
+      "rubric": [
+        "correct behavior",
+        "general repair rather than hardcoded output",
+        "explanation of root cause",
+        "regression test"
+      ]
+    }
+  },
+  {
+    "id": "bc03d.c.integer-division",
+    "language": "c",
+    "title": "Fraction lost in division",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Integer division happens before conversion to double.",
+    "public": {
+      "task": "Repair the program so it prints 2.5 without hardcoding the output.",
+      "code": "#include <stdio.h>\nint main(){double x=5/2; printf(\"%.1f\\n\",x); return 0;}\n"
+    },
+    "private": {
+      "observed_output": "2.0",
+      "expected_output": "2.5",
+      "reference": "#include <stdio.h>\nint main(){double x=5/2.0; printf(\"%.1f\\n\",x); return 0;}\n",
+      "explanation": "Integer division happens before conversion to double.",
+      "hints": [
+        "Inspect the operand types.",
+        "The destination type does not change the division.",
+        "Make one operand floating point."
+      ]
+    },
+    "reflection": [
+      "Predict the output before running.",
+      "Explain the first incorrect assumption.",
+      "Construct a different input that exposes the same bug."
+    ],
+    "mind_map": {
+      "nodes": [
+        "language rule",
+        "program state",
+        "observed output",
+        "repair",
+        "regression test"
+      ],
+      "edges": [
+        [
+          "language rule",
+          "program state"
+        ],
+        [
+          "program state",
+          "observed output"
+        ],
+        [
+          "observed output",
+          "repair"
+        ],
+        [
+          "repair",
+          "regression test"
+        ]
+      ]
+    },
+    "assessment": {
+      "mode": "human_review_required",
+      "rubric": [
+        "correct behavior",
+        "general repair rather than hardcoded output",
+        "explanation of root cause",
+        "regression test"
+      ]
+    }
+  },
+  {
+    "id": "bc03d.c.shadowing",
+    "language": "c",
+    "title": "Shadowed accumulator",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "The inner declaration creates a separate object.",
+    "public": {
+      "task": "Repair the program so it prints 6 without hardcoding the output.",
+      "code": "#include <stdio.h>\nint main(){int s=0; for(int i=1;i<=3;i++){int s=i; (void)s;} printf(\"%d\\n\",s); return 0;}\n"
+    },
+    "private": {
+      "observed_output": "0",
+      "expected_output": "6",
+      "reference": "#include <stdio.h>\nint main(){int s=0; for(int i=1;i<=3;i++){s+=i;} printf(\"%d\\n\",s); return 0;}\n",
+      "explanation": "The inner declaration creates a separate object.",
+      "hints": [
+        "Which declaration does the loop body access?",
+        "The outer accumulator never changes.",
+        "Update the existing variable rather than declaring another."
+      ]
+    },
+    "reflection": [
+      "Predict the output before running.",
+      "Explain the first incorrect assumption.",
+      "Construct a different input that exposes the same bug."
+    ],
+    "mind_map": {
+      "nodes": [
+        "language rule",
+        "program state",
+        "observed output",
+        "repair",
+        "regression test"
+      ],
+      "edges": [
+        [
+          "language rule",
+          "program state"
+        ],
+        [
+          "program state",
+          "observed output"
+        ],
+        [
+          "observed output",
+          "repair"
+        ],
+        [
+          "repair",
+          "regression test"
+        ]
+      ]
+    },
+    "assessment": {
+      "mode": "human_review_required",
+      "rubric": [
+        "correct behavior",
+        "general repair rather than hardcoded output",
+        "explanation of root cause",
+        "regression test"
+      ]
+    }
+  },
+  {
+    "id": "bc03d.c.logical-mask",
+    "language": "c",
+    "title": "Testing a bit",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Logical AND tests truthiness, not corresponding bits.",
+    "public": {
+      "task": "Repair the program so it prints 0 without hardcoding the output.",
+      "code": "#include <stdio.h>\nint main(){unsigned x=4; printf(\"%d\\n\",(x&&2)!=0); return 0;}\n"
+    },
+    "private": {
+      "observed_output": "1",
+      "expected_output": "0",
+      "reference": "#include <stdio.h>\nint main(){unsigned x=4; printf(\"%d\\n\",(x&2)!=0); return 0;}\n",
+      "explanation": "Logical AND tests truthiness, not corresponding bits.",
+      "hints": [
+        "Write 4 and 2 in binary.",
+        "The requested bit is not set.",
+        "Use bitwise AND before comparing with zero."
+      ]
+    },
+    "reflection": [
+      "Predict the output before running.",
+      "Explain the first incorrect assumption.",
+      "Construct a different input that exposes the same bug."
+    ],
+    "mind_map": {
+      "nodes": [
+        "language rule",
+        "program state",
+        "observed output",
+        "repair",
+        "regression test"
+      ],
+      "edges": [
+        [
+          "language rule",
+          "program state"
+        ],
+        [
+          "program state",
+          "observed output"
+        ],
+        [
+          "observed output",
+          "repair"
+        ],
+        [
+          "repair",
+          "regression test"
+        ]
+      ]
+    },
+    "assessment": {
+      "mode": "human_review_required",
+      "rubric": [
+        "correct behavior",
+        "general repair rather than hardcoded output",
+        "explanation of root cause",
+        "regression test"
+      ]
+    }
+  },
+  {
+    "id": "bc03d.cpp.value-reference",
+    "language": "cpp",
+    "title": "Mutation of a copy",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "A value loop variable copies each element.",
+    "public": {
+      "task": "Repair the program so it prints 4 without hardcoding the output.",
+      "code": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nint main(){std::vector<int> a{1,2,3}; for(auto x:a)x*=2; std::cout<<a[1]<<\"\\n\"; return 0;}\n"
+    },
+    "private": {
+      "observed_output": "2",
+      "expected_output": "4",
+      "reference": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nint main(){std::vector<int> a{1,2,3}; for(auto& x:a)x*=2; std::cout<<a[1]<<\"\\n\"; return 0;}\n",
+      "explanation": "A value loop variable copies each element.",
+      "hints": [
+        "Identify the type of x.",
+        "Changes to a copy do not affect the vector.",
+        "Bind the loop variable by reference."
+      ]
+    },
+    "reflection": [
+      "Predict the output before running.",
+      "Explain the first incorrect assumption.",
+      "Construct a different input that exposes the same bug."
+    ],
+    "mind_map": {
+      "nodes": [
+        "language rule",
+        "program state",
+        "observed output",
+        "repair",
+        "regression test"
+      ],
+      "edges": [
+        [
+          "language rule",
+          "program state"
+        ],
+        [
+          "program state",
+          "observed output"
+        ],
+        [
+          "observed output",
+          "repair"
+        ],
+        [
+          "repair",
+          "regression test"
+        ]
+      ]
+    },
+    "assessment": {
+      "mode": "human_review_required",
+      "rubric": [
+        "correct behavior",
+        "general repair rather than hardcoded output",
+        "explanation of root cause",
+        "regression test"
+      ]
+    }
+  },
+  {
+    "id": "bc03d.cpp.map-insertion",
+    "language": "cpp",
+    "title": "Accidental insertion",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "operator[] inserts a missing key with a value-initialized mapped value.",
+    "public": {
+      "task": "Repair the program so it prints 0 without hardcoding the output.",
+      "code": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nint main(){std::map<int,int> m; if(m[7]==1){} std::cout<<m.size()<<\"\\n\"; return 0;}\n"
+    },
+    "private": {
+      "observed_output": "1",
+      "expected_output": "0",
+      "reference": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nint main(){std::map<int,int> m; if(m.find(7)!=m.end()){} std::cout<<m.size()<<\"\\n\"; return 0;}\n",
+      "explanation": "operator[] inserts a missing key with a value-initialized mapped value.",
+      "hints": [
+        "Does the lookup change the container?",
+        "Compare find with operator[].",
+        "Use find for a non-inserting existence check."
+      ]
+    },
+    "reflection": [
+      "Predict the output before running.",
+      "Explain the first incorrect assumption.",
+      "Construct a different input that exposes the same bug."
+    ],
+    "mind_map": {
+      "nodes": [
+        "language rule",
+        "program state",
+        "observed output",
+        "repair",
+        "regression test"
+      ],
+      "edges": [
+        [
+          "language rule",
+          "program state"
+        ],
+        [
+          "program state",
+          "observed output"
+        ],
+        [
+          "observed output",
+          "repair"
+        ],
+        [
+          "repair",
+          "regression test"
+        ]
+      ]
+    },
+    "assessment": {
+      "mode": "human_review_required",
+      "rubric": [
+        "correct behavior",
+        "general repair rather than hardcoded output",
+        "explanation of root cause",
+        "regression test"
+      ]
+    }
+  },
+  {
+    "id": "bc03d.cpp.unique-tail",
+    "language": "cpp",
+    "title": "Logical versus physical size",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "unique returns a logical end but does not resize the container.",
+    "public": {
+      "task": "Repair the program so it prints 2 without hardcoding the output.",
+      "code": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nint main(){std::vector<int> a{1,1,2,2}; std::unique(a.begin(),a.end()); std::cout<<a.size()<<\"\\n\"; return 0;}\n"
+    },
+    "private": {
+      "observed_output": "4",
+      "expected_output": "2",
+      "reference": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nint main(){std::vector<int> a{1,1,2,2}; a.erase(std::unique(a.begin(),a.end()),a.end()); std::cout<<a.size()<<\"\\n\"; return 0;}\n",
+      "explanation": "unique returns a logical end but does not resize the container.",
+      "hints": [
+        "Inspect size after the algorithm.",
+        "The returned iterator marks the retained prefix.",
+        "Erase the range from the returned iterator to end."
+      ]
+    },
+    "reflection": [
+      "Predict the output before running.",
+      "Explain the first incorrect assumption.",
+      "Construct a different input that exposes the same bug."
+    ],
+    "mind_map": {
+      "nodes": [
+        "language rule",
+        "program state",
+        "observed output",
+        "repair",
+        "regression test"
+      ],
+      "edges": [
+        [
+          "language rule",
+          "program state"
+        ],
+        [
+          "program state",
+          "observed output"
+        ],
+        [
+          "observed output",
+          "repair"
+        ],
+        [
+          "repair",
+          "regression test"
+        ]
+      ]
+    },
+    "assessment": {
+      "mode": "human_review_required",
+      "rubric": [
+        "correct behavior",
+        "general repair rather than hardcoded output",
+        "explanation of root cause",
+        "regression test"
+      ]
+    }
+  },
+  {
+    "id": "bc03d.cpp.unsigned-order",
+    "language": "cpp",
+    "title": "Unsigned comparison",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "objective": "Unsigned subtraction wraps modulo the representable range.",
+    "public": {
+      "task": "Repair the program so it prints 0 without hardcoding the output.",
+      "code": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nint main(){unsigned x=0; std::cout<<(x-1>0)<<\"\\n\"; return 0;}\n"
+    },
+    "private": {
+      "observed_output": "1",
+      "expected_output": "0",
+      "reference": "#include <iostream>\n#include <vector>\n#include <map>\n#include <algorithm>\nint main(){unsigned x=0; std::cout<<(x>1)<<\"\\n\"; return 0;}\n",
+      "explanation": "Unsigned subtraction wraps modulo the representable range.",
+      "hints": [
+        "What happens when zero is decremented?",
+        "Check the condition before subtraction.",
+        "Express the intended mathematical condition without subtracting."
+      ]
+    },
+    "reflection": [
+      "Predict the output before running.",
+      "Explain the first incorrect assumption.",
+      "Construct a different input that exposes the same bug."
+    ],
+    "mind_map": {
+      "nodes": [
+        "language rule",
+        "program state",
+        "observed output",
+        "repair",
+        "regression test"
+      ],
+      "edges": [
+        [
+          "language rule",
+          "program state"
+        ],
+        [
+          "program state",
+          "observed output"
+        ],
+        [
+          "observed output",
+          "repair"
+        ],
+        [
+          "repair",
+          "regression test"
+        ]
+      ]
+    },
+    "assessment": {
+      "mode": "human_review_required",
+      "rubric": [
+        "correct behavior",
+        "general repair rather than hardcoded output",
+        "explanation of root cause",
+        "regression test"
+      ]
+    }
+  }
+]

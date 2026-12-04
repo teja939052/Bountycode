@@ -1,0 +1,51 @@
+[
+  {
+    "id": "bc03d.c.inventory",
+    "language": "c",
+    "title": "Bounded inventory ledger",
+    "requirements": [
+      "Store up to 100 unique integer IDs and nonnegative quantities",
+      "Add, update, find and remove records",
+      "Reject duplicate IDs and invalid quantities without changing state",
+      "Report total quantity using a sufficiently wide integer type"
+    ],
+    "milestones": [
+      "Design struct and invariants",
+      "Implement bounded search",
+      "Implement transactional updates",
+      "Test empty, full and duplicate cases"
+    ],
+    "assessment_cases": [
+      "empty lookup",
+      "duplicate insertion",
+      "capacity boundary",
+      "negative update",
+      "remove missing ID"
+    ],
+    "status": "UNVERIFIED/UNPUBLISHED"
+  },
+  {
+    "id": "bc03d.cpp.frequency",
+    "language": "cpp",
+    "title": "Word frequency index",
+    "requirements": [
+      "Read whitespace-separated words",
+      "Count case-sensitive tokens",
+      "Return top k ordered by decreasing count then ascending word",
+      "Handle empty input and k=0"
+    ],
+    "milestones": [
+      "Build map",
+      "Define strict comparator",
+      "Sort and truncate",
+      "Test ties and repeated words"
+    ],
+    "assessment_cases": [
+      "empty input",
+      "ties",
+      "k greater than distinct count",
+      "repeated token"
+    ],
+    "status": "UNVERIFIED/UNPUBLISHED"
+  }
+]
