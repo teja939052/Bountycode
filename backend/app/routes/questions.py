@@ -1,7 +1,7 @@
 """Authenticated public question catalog. Grading keys stay server-side."""
 from typing import Optional
 from pydantic import BaseModel, Field
-from app.services import released_practice
+from app.services import released_practice, released_assessment
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 
@@ -62,6 +62,29 @@ async def answer_released_practice(session_id: UUID, req: PracticeAnswer, user=D
 @router.post("/practice/{session_id}/hint")
 async def hint_released_practice(session_id: UUID, req: PracticeHint, user=Depends(get_current_user), session=Depends(get_session)):
     result = await released_practice.hint(session, UUID(str(user["id"])), session_id, req.operation_id, req.version)
+    await session.commit()
+    return result
+
+class AssessmentStart(BaseModel):
+    skill_id: str = Field(min_length=1, max_length=150)
+
+@router.get("/assessment/catalog")
+async def assessment_catalog(user=Depends(get_current_user), session=Depends(get_session)):
+    return {"skills": await released_assessment.catalog(session, UUID(str(user["id"])))}
+
+@router.post("/assessment/start")
+async def assessment_start(req: AssessmentStart, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_assessment.start(session, UUID(str(user["id"])), req.skill_id)
+    await session.commit()
+    return result
+
+@router.get("/assessment/{session_id}")
+async def assessment_view(session_id: UUID, user=Depends(get_current_user), session=Depends(get_session)):
+    return await released_assessment.view(session, UUID(str(user["id"])), session_id)
+
+@router.post("/assessment/{session_id}/answer")
+async def assessment_answer(session_id: UUID, req: PracticeAnswer, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_assessment.answer(session, UUID(str(user["id"])), session_id, req.operation_id, req.option_id, req.version)
     await session.commit()
     return result
 
