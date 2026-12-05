@@ -1,6 +1,7 @@
 import { requestWithRetry as request } from "./request.ts";
 
 export const studyApi = {
+  getNextAction() { return request("/api/v1/journey/next-action", {cache:"no-store"}); },
   getCategories() {
     return request("/api/v1/study/categories");
   },
