@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import api from '../services/api';
 import useAuthStore from '../store/authStore';
 import { Card, getRarityColor } from '../components/ui/Card';
-import DiamondsBar from '../components/XPBar';
+import XPBar from '../components/XPBar';
 import VirtualList from '../components/ui/VirtualList';
 import { LeaderboardRowSkeleton } from '../components/ui/Skeleton';
 import type { LeaderboardEntry } from '../services/api/types';
