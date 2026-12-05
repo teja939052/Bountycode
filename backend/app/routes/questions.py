@@ -61,5 +61,5 @@ async def check_if_solved(question_id: str, user=Depends(get_current_user), sess
     from app.repositories.assessments import SolvedProblemRepository
     if await question_store.get_student_question(question_id, session=session) is None:
         raise HTTPException(404, "Question not available")
-    solved = await SolvedProblemRepository(session).get_by_user_and_question(UUID(str(user["id"])), question_id)
-    return {"solved": bool(solved)}
+    solved = await SolvedProblemRepository(session).get_solved_problem_ids(UUID(str(user["id"])), [question_id])
+    return {"solved": question_id in solved}
