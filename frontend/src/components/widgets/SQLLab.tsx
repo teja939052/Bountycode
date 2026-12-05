@@ -161,12 +161,8 @@ const SQLLab = ({
 
       const result: Array<Record<string, any>> = [];
       for (const [key, groupRows] of Object.entries(groups)) {
-        let value: any;
-        if (aggFunc === "count") value = groupRows.length;
-        else if (aggFunc === "sum") value = groupRows.reduce((sum, r) => sum + (r[aggColumn] || 0), 0);
-        else if (aggFunc === "avg") value = groupRows.reduce((sum, r) => sum + (r[aggColumn] || 0), 0) / groupRows.length;
-        else if (aggFunc === "min") value = Math.min(...groupRows.map(r => r[aggColumn] || 0));
-        else if (aggFunc === "max") value = Math.max(...groupRows.map(r => r[aggColumn] || 0));
+        const numericValues = groupRows.map(r => r[aggColumn]).filter(v => typeof v === "number" && Number.isFinite(v));
+        const value = numericValues.length ? numericValues.reduce((sum, v) => sum + v, 0) / numericValues.length : null;
         result.push({ [groupBy]: key, [`${aggFunc}_${aggColumn}`]: value });
       }
 
@@ -421,12 +417,12 @@ const SQLLab = ({
             <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
               <div className="font-bold text-text-primary mb-2">Operations</div>
               <div className="space-y-1">
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("select")} disabled={sessionError !== null}>SELECT</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("filter")} disabled={sessionError !== null}>WHERE</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("join")} disabled={sessionError !== null}>INNER JOIN</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("left_join")} disabled={sessionError !== null}>LEFT JOIN</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("aggregate")} disabled={sessionError !== null}>GROUP BY</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("subquery")} disabled={sessionError !== null}>Subquery</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("select")} disabled={sessionError !== null}>SELECT</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("filter")} disabled={sessionError !== null}>WHERE</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("join")} disabled={sessionError !== null}>INNER JOIN</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("left_join")} disabled={sessionError !== null}>LEFT JOIN</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("aggregate")} disabled={sessionError !== null}>GROUP BY</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("subquery")} disabled={sessionError !== null}>Subquery</Button>
               </div>
             </div>
           </div>
