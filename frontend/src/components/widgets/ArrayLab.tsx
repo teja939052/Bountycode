@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
@@ -106,13 +106,13 @@ export function ArrayLab({
   }, [left, right, array, mode]);
 
   // Pre-compute mode buttons outside JSX
-  const modeButtons = [ "traverse", "two_pointer", "sliding" ].map(function (m) {
+  const modeButtons = ([ "traverse", "two_pointer", "sliding" ] as const).map(function (m) {
     return (
       <Button
         key={m}
         variant={mode === m ? "primary" : "outline"}
         size="sm"
-        onClick={function () { setMode(m); }}
+        onClick={function () { setMode(m); setLeft(0); setRight(m === "sliding" ? Math.min(2, array.length - 1) : array.length - 1); setSteps([]); setCompleted(false); }}
       >
         {m.replace("_", " ").toUpperCase()}
       </Button>
