@@ -17,4 +17,4 @@ const bySlug:Readonly<Record<string,string>>={
  "quant_percentages":"percentages","quant_percentages_01":"percentages",
  "dsa_binary_search_01":"binary-search",
 };
-export const demoForLesson=(slug:string):Demo|undefined=>Object.hasOwn(bySlug,slug)?demos[bySlug[slug]]:undefined;
+export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
