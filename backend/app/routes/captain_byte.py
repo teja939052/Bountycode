@@ -14,6 +14,7 @@ Captain Byte never awards mastery, never reveals private answers, and
 respects activity-type assistance restrictions.
 """
 
+from dataclasses import asdict
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from typing import Optional, Dict, Any, List
@@ -91,6 +92,6 @@ async def captain_byte_respond(
     )
 
     response = await get_captain_byte_response(
-        str(uid), context, request.student_message
+        str(uid), asdict(context), request.student_message
     )
     return {"success": True, **response}

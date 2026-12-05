@@ -3,6 +3,7 @@ import {
   Routes,
   Route,
   useLocation,
+  useNavigate,
   Navigate,
 } from "react-router-dom";
 import {
@@ -39,6 +40,7 @@ const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
+import type { Area } from "@/components/learning/experience/contracts";
 
 import {
   Login,
@@ -148,6 +150,12 @@ import {
 
 function AnimatedRoutes() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const params = new URLSearchParams(location.search);
+  const areas: readonly Area[] = ["today", "journey", "practice", "companies", "assessments", "interview", "progress", "profile"];
+  const requestedArea = params.get("area") as Area | null;
+  const prepareArea: Area = requestedArea && areas.includes(requestedArea) ? requestedArea : "today";
+  const prepareId = params.get("id") || undefined;
   const lastTrackedPath = useRef(null);
 
   // Track page views for analytics (throttled: once per path, StrictMode-safe)
@@ -634,20 +642,12 @@ function AnimatedRoutes() {
           element={
             <ProtectedRoute>
               <StudentExperience
-                target={{ area: "today" }}
+                target={{ area: prepareArea, id: prepareId }}
                 port={experienceApi}
                 navigate={(t) => {
-                  const areaMap: Record<string, string> = {
-                    today: "/prepare",
-                    journey: "/prepare",
-                    practice: "/prepare",
-                    companies: "/prepare",
-                    assessments: "/prepare",
-                    interview: "/prepare",
-                    progress: "/prepare",
-                    profile: "/prepare",
-                  };
-                  window.location.href = areaMap[t.area] ?? "/prepare";
+                  const next = new URLSearchParams({ area: t.area });
+                  if (t.id) next.set("id", t.id);
+                  navigate("/prepare?" + next.toString());
                 }}
               />
             </ProtectedRoute>
