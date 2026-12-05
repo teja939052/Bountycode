@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useLearningGuide } from "../../hooks/useLearningGuide";
+
 import { Play, Check, Trophy, Zap } from "lucide-react";
 import api from "../../services/api";
 
@@ -43,77 +43,37 @@ export function MiniProjectLesson({
     isSubmitted: false,
     attempts: 0,
   });
-  const { advanceToPractice, markComplete, awardXP } = useLearningGuide("user_123");
+
   const [editCode, setEditCode] = useState(lesson.codeTemplate);
 
-  // Execute code
+  // Formative public examples only; real completion requires an owned assessment.
   const runCode = useCallback(async () => {
-    setState({
-      ...state,
-      isRunning: true,
-      executionResult: null,
-      executionError: null,
-      testResults: [],
-    });
-
-    try {
-      const res = await api.compiler.execute({
-        code: editCode,
-        language: lesson.language,
-      });
-
-      setState({
-        ...state,
-        isRunning: false,
-        executionResult: res.output || null,
-        executionError: res.error || null,
-      });
-
-      // Run test cases if available
-      let results = [];
-      if (lesson.testCases && res.output) {
-        for (const tc of lesson.testCases) {
-          const passed = res.output.includes(tc.expectedOutput);
-          results.push({
-            passed,
-            output: res.output,
-          });
+    if(state.isRunning)return;
+    setState(prev=>({...prev,isRunning:true,executionResult:null,executionError:null,testResults:[],isSubmitted:false}));
+    try{
+      const examples=lesson.testCases || [];
+      const results:MiniProjectState["testResults"]=[];
+      let output="";
+      if(examples.length){
+        for(const tc of examples){
+          const res=await api.compiler.executeCode({code:editCode,language:lesson.language,stdin:tc.input});
+          output=res.output || "";
+          results.push({passed:res.success===true && output.trim()===tc.expectedOutput.trim(),output:res.success?output:(res.error||output||"Execution failed")});
         }
+      }else{
+        const res=await api.compiler.executeCode({code:editCode,language:lesson.language});
+        if(!res.success)throw Error(res.error||"Execution failed");
+        output=res.output||"";
       }
-      setState({
-        ...state,
-        testResults: results,
-      });
-    } catch (err) {
-      setState({
-        ...state,
-        isRunning: false,
-        executionError: "Execution failed",
-        testResults: [],
-      });
-    }
-  }, [editCode, lesson.language]);
-
-  // Check if all tests pass
-  const allTestsPass = state.testResults.every((t) => t.passed);
-
-  // Submit project
-  const submitProject = useCallback(async () => {
-    setState({
-      ...state,
-      isSubmitted: true,
-      attempts: state.attempts + 1,
-    });
-
-    // Award XP
-    awardXP(50);
-
-    onComplete({
-      id: lesson.id,
-      isCompleted: allTestsPass,
-      xpEarned: allTestsPass ? 50 : 25,
-    });
-  }, [allTestsPass, awardXP]);
+      setState(prev=>({...prev,isRunning:false,executionResult:output,testResults:results,isSubmitted:true}));
+    }catch(err){setState(prev=>({...prev,isRunning:false,executionError:err instanceof Error?err.message:"Execution failed",testResults:[],isSubmitted:false}))}
+  },[editCode,lesson,state.isRunning]);
+  const allTestsPass=state.testResults.length>0 && state.testResults.every(t=>t.passed);
+  const submitProject=useCallback(()=>{
+    if(!allTestsPass)return;
+    // Report exploration status, never verified completion or XP.
+    onComplete({id:lesson.id,isCompleted:false,xpEarned:0});
+  },[allTestsPass,onComplete,lesson.id]);
 
   return (
     <div className="p-6 bg-[var(--pp-surface)] border border-[var(--pp-border)] rounded-2xl shadow-soft-lg">
@@ -134,7 +94,7 @@ export function MiniProjectLesson({
         </div>
         <textarea
           value={editCode}
-          onChange={(e) => setEditCode(e.target.value)}
+          disabled={state.isRunning} onChange={(e) => {setEditCode(e.target.value);setState(prev=>({...prev,testResults:[],isSubmitted:false,executionResult:null}))}}
           className="w-full rounded-xl border border-border p-4 font-mono text-sm text-text-primary bg-surface-2 resize-none focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[200px]"
         />
       </div>
@@ -150,7 +110,7 @@ export function MiniProjectLesson({
       </div>
 
       {/* Execution Results */}
-      {state.executionResult !== null || state.executionError !== null && (
+      {(state.executionResult !== null || state.executionError !== null) && (
         <div className={`mb-4 p-4 rounded-xl border-t-4 ${
           state.executionError
             ? "bg-error/10 border border-error/20 text-error"
@@ -201,7 +161,7 @@ export function MiniProjectLesson({
               disabled={!allTestsPass}
               className="flex-1 px-4 py-2 rounded-xl bg-success text-white text-sm font-medium hover:bg-success/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              ✅ Submit Project
+              Finish example practice (no mastery)
             </button>
             {!allTestsPass && (
               <button
