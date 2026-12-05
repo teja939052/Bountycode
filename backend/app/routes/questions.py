@@ -35,10 +35,12 @@ class PracticeStart(BaseModel):
     question_id: str = Field(min_length=1, max_length=200)
 
 class PracticeAnswer(BaseModel):
+    version: str = Field(min_length=1, max_length=100)
     operation_id: UUID
     option_id: str = Field(min_length=1, max_length=8)
 
 class PracticeHint(BaseModel):
+    version: str = Field(min_length=1, max_length=100)
     operation_id: UUID
 
 @router.post("/practice/start")
@@ -53,13 +55,13 @@ async def view_released_practice(session_id: UUID, user=Depends(get_current_user
 
 @router.post("/practice/{session_id}/answer")
 async def answer_released_practice(session_id: UUID, req: PracticeAnswer, user=Depends(get_current_user), session=Depends(get_session)):
-    result = await released_practice.answer(session, UUID(str(user["id"])), session_id, req.operation_id, req.option_id)
+    result = await released_practice.answer(session, UUID(str(user["id"])), session_id, req.operation_id, req.option_id, req.version)
     await session.commit()
     return result
 
 @router.post("/practice/{session_id}/hint")
 async def hint_released_practice(session_id: UUID, req: PracticeHint, user=Depends(get_current_user), session=Depends(get_session)):
-    result = await released_practice.hint(session, UUID(str(user["id"])), session_id, req.operation_id)
+    result = await released_practice.hint(session, UUID(str(user["id"])), session_id, req.operation_id, req.version)
     await session.commit()
     return result
 
