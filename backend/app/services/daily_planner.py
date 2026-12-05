@@ -33,6 +33,8 @@ from app.services.adaptive_action_planner import score_action
 from app.data.company_blueprints import get_blueprint
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content.curriculum_quarantine import is_servable
+from app.content.lesson_access import lesson_available
+from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.services.skill_taxonomy import is_canonical, all_canonical_ids
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
 
@@ -352,7 +354,7 @@ class DailyPlanner:
             if not isinstance(lesson, dict):
                 continue
             lesson_id = lesson.get("lesson_id", slug)
-            if lesson_id in seen or not is_servable(slug) or not is_servable(lesson_id):
+            if lesson_id in seen or not lesson_available(lesson, slug):
                 continue
             trust = str(lesson.get("trust_status", "")).upper()
             publication = str(lesson.get("serving_status", lesson.get("publication_status", ""))).upper()
@@ -374,6 +376,10 @@ class DailyPlanner:
                 continue
             language = lesson.get("language")
             if language not in (None, "c", "cpp", "python", "java"):
+                continue
+            try:
+                adapt_for_lesson_player(lesson, slug)
+            except (TypeError, ValueError, AttributeError):
                 continue
             seen.add(lesson_id)
             records.append(CatalogRecord(
