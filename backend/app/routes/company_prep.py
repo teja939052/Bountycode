@@ -5,6 +5,7 @@ from typing import Optional, List, Dict, Any
 from app.services.assessment_engine import AssessmentEngine, AssessmentSession, AssessmentDefinition
 from app.services import question_store
 from app.config import get_settings
+from app.middleware.auth import get_current_user
 
 settings = get_settings()
 router = APIRouter(prefix="/api/v1/company-prep", tags=["company-prep"])
@@ -17,15 +18,12 @@ except Exception:
     BLUEPRINTS = {}
 
 # Question bank access
-def get_company_questions(company: str, difficulty: Optional[str] = None, limit: int = 50):
-    """Get company-specific questions from the question store (servable only)."""
-    questions = question_store.find({"company": {"$in": [company]}})
-    qs = question_store.find({"company": {"$in": [company]}}).only_verified().to_list()
-    # Filter by difficulty if specified
+async def get_company_questions(company: str, difficulty: Optional[str] = None, limit: int = 50):
+    query = {"company": company}
     if difficulty:
-        qs = [q for q in qs if q.get("difficulty") == difficulty]
-    # Return up to limit
-    return qs[:limit] if limit else qs
+        query["difficulty"] = difficulty
+    return (await question_store.find(query))[:limit]
+
 
 def get_company_blueprint(company_name: str) -> Optional[dict]:
     """Get company preparation blueprint."""
@@ -57,11 +55,11 @@ async def get_blueprint(company_name: str):
 async def company_questions(
     company: str,
     difficulty: Optional[str] = Query(None),
-    limit: int = Query(50),
-    engine: Any = Depends(lambda: None),  # placeholder
+    limit: int = Query(50, ge=1, le=100),
+    user=Depends(get_current_user),
 ):
     """Get company-specific questions."""
-    questions = get_company_questions(company, difficulty, limit)
+    questions = await get_company_questions(company, difficulty, limit)
     return {
         "company": company,
         "questions": questions,
@@ -100,13 +98,4 @@ async def start_company_assessment(
     if not bp:
         raise HTTPException(status_code=404, detail="Company blueprint not found")
     
-    # Create assessment session
-    # In full implementation, would use AssessmentDefinition and AssessmentSession
-    return {
-        "company": company,
-        "assessment_id": f"{company.lower()}_assessment",
-        "blueprint": bp.get("name", company),
-        "ai_mode": ai_mode,
-        "stages": bp.get("structure", {}),
-        "message": f"Assessment started for {bp.get('name', company)}",
-    }
+    raise HTTPException(503, "Verified company assessment session integration is unavailable")
