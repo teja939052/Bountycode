@@ -43,7 +43,7 @@ type PatternPageData = {
   pattern: string;
   verified_only: boolean;
   total: number;
-  mastered: number;
+  mastered?: number;
   solved: number;
   attempted: number;
   remaining: number;
@@ -611,7 +611,7 @@ export default function PatternPage() {
   const [tab, setTab] = useState<"python" | "java">("python");
   const [template, setTemplate] = useState<"fixed" | "variable">("fixed");
 
-  const mastered = data ? data.mastered : 0;
+
   const checklistDone = checked.filter(Boolean).length;
   const hasEditorial = meta.focus;
 
@@ -695,7 +695,7 @@ export default function PatternPage() {
                 <div className="text-xs text-gray-500">Solved</div>
               </div>
               <div className="card p-4">
-                <div className="text-2xl font-bold text-indigo-500">{data.mastered}</div>
+                <div className="text-2xl font-bold text-indigo-500">{data.mastered ?? "Not measured"}</div>
                 <div className="text-xs text-gray-500">Mastered (8.0+)</div>
               </div>
               <div className="card p-4">
