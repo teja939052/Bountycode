@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, CheckCircle, Play, User, GraduationCap, Briefcase,
-  Clock, Calendar, Target, Menu, ChevronRight
+  Clock, Calendar, Target, Menu, ChevronRight, Rocket
 } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
@@ -130,7 +130,7 @@ export default function OnboardingPage() {
     if (stepIndex > 0) setStepIndex((i) => i - 1);
   }, [stepIndex]);
 
-  const submitOnboarding = useCallback(async (): void => {
+  const submitOnboarding = useCallback(async (): Promise<void> => {
     setSubmitting(true);
     try {
       await api.onboarding.savePreferences({
