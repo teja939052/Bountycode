@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
-import { useLearningGuide } from "../hooks/useLearningGuide";
+import { useLearningGuide } from "../../hooks/useLearningGuide";
 import { Play, Check, Trophy, Zap } from "lucide-react";
-import api from "../services/api";
+import api from "../../services/api";
 
 type MiniProjectLesson = {
   id: string;
