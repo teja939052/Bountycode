@@ -244,7 +244,7 @@ const DPDiscoveryLab = ({
             {/* Controls */}
             <div className="flex flex-wrap gap-2">
               <button
-                onClick={setIsConstructionMode((v) => !v)}
+                onClick={() => setIsConstructionMode((v) => !v)}
                 className={`text-xs font-mono px-3 py-1.5 rounded border ${isConstructionMode ? "bg-primary text-white border-primary" : "bg-white border-border text-text-primary"}`}
               >
                 {isConstructionMode ? "Auto Mode" : "Manual Mode"}

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import useReducedMotion from "../hooks/useReducedMotion";
+import useReducedMotion from "../../hooks/useReducedMotion";
 
 export default function BadgeCard({
   userId,

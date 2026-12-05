@@ -1,46 +1,10 @@
-"""Question Content Governance — canonical ownership & trust contract.
+"""Question bank source inventory.
 
-This module is the single written source of truth for *which runtime system
-owns which question model and which on-disk banks feed it*. It does NOT load,
-serve, or transform any question. It exists so that the two purpose-specific
-runtime readers (question_store and quiz_service) do not silently diverge into
-conflicting sources of truth, and so that every on-disk bank has one clear owner.
-
-ARCHITECTURE DECISION (Content Excellence Phase)
------------------------------------------------
-BountyCode maintains TWO purpose-specific runtime readers on purpose:
-
-1. question_store  (app.services.question_store)
-      Owner  : placement / coding question bank (DSA, LeetCode-style, Striver,
-                difficulty+testcase+constraints model).
-      Banks  : verified-only runtime pool from:
-                app/data/verified_placement_questions.json (TRUSTED)
-                app/data/sql_practice_bank.json (TRUSTED)
-                app/data/interview_practice_bank.json (TRUSTED)
-                app/data/india_placement_depth.json (TRUSTED)
-      Consumers: browse, solve, daily problem, company prep, OA.
-      High-stakes OA / readiness / company assessments MUST consume this pool
-      (verified content only).
-      Unverified/dirty banks are isolated and only loaded on explicit admin
-      request via question_store.load_unverified() / find_unverified().
-
-2. quiz_service   (app.services.quiz_service)
-      Owner  : curated interactive-quiz model (MCQ, learning objects, practice
-                modes, boss battle, mock-interview-with-timer).
-      Banks  : app/content/questions/curated/curated.json,
-                app/content/questions/curated/learning_objects.json,
-                app/content/questions/curated/placement_questions.json.
-      Consumers: quiz, practice, mock interview, boss battle, speed run, code golf.
-
-Do NOT rewrite quiz_service to use question_store.
-Do NOT create a third question system.
-These models and responsibilities differ on purpose:
-     question_store == the rigorous, test-cased coding/placement bank.
-     quiz_service  == the curated, interactive learning-object model.
-
-The shared quality standard that BOTH must respect lives in
-app.services.question_standard (Placement Question Standard: fields, tiers,
-role mapping). Treat question_standard as the non-negotiable quality gate.
+Historical owner and trust labels below are inventory classifications only.
+They do not grant runtime access. The canonical question_store resolves all
+student question retrieval against live PostgreSQL TRUSTED + PUBLISHED metadata
+and an exact reviewed source hash. Quiz, company prep and practice must use
+that boundary. Intake and offline artifacts remain excluded.
 """
 
 from __future__ import annotations
@@ -57,11 +21,7 @@ from typing import Dict, List
 # ---------------------------------------------------------------------------
 TRUST_STATES = ("UNVERIFIED", "AUTOMATED_CHECKED", "HUMAN_REVIEWED", "TRUSTED")
 
-# Publishing order is trust-gated: only TRUSTED/AUTOMATED_CHECKED content may
-# enter high-stakes OA, readiness, and company assessments. quiz_service's
-# curated set is interactively authored; question_store carries the verified
-# runtime pool. Neither bypasses question_standard for paid/premium content.
-
+# Only explicit TRUSTED + PUBLISHED release metadata authorizes serving.
 
 # ---------------------------------------------------------------------------
 # Ownership registry: every immutable runtime question bank file -> owner.

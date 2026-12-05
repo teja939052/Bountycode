@@ -14,6 +14,7 @@ export interface AuthUser {
   role?: string;
   onboarding?: Record<string, unknown>;
   usage?: UsageStats;
+  xp?: number;
   diamonds?: number;
   level?: number;
   streak?: number;

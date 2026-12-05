@@ -91,7 +91,7 @@ const EquationBalance = forwardRef<HTMLDivElement, EquationBalanceProps>(
 <motion.div
              className="relative flex items-end justify-between w-full"
              animate={{ rotate: tilt }}
-             origin="center"
+             style={{ transformOrigin: "center" }}
              transition={{ type: "spring", stiffness: 220, damping: 22 }}
            >
              <Pan side="left" value={leftValue} label={leftLabel} balanced={balanced} heavier={leftValue > rightValue} />

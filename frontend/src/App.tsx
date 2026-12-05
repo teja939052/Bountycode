@@ -4,6 +4,7 @@ import {
   Route,
   useLocation,
   useNavigate,
+  useParams,
   Navigate,
 } from "react-router-dom";
 import {
@@ -251,7 +252,7 @@ function AnimatedRoutes() {
           path="/learn/subjects/:subjectKey"
           element={
             <FeatureErrorBoundary featureName="SubjectOverview">
-              <SubjectOverview />
+              <SubjectOverviewRoute />
             </FeatureErrorBoundary>
           }
         />
@@ -259,7 +260,7 @@ function AnimatedRoutes() {
           path="/learn/module/:skillId"
           element={
             <FeatureErrorBoundary featureName="ModuleOverview">
-              <ModuleOverview />
+              <ModuleOverviewRoute />
             </FeatureErrorBoundary>
           }
         />
@@ -267,7 +268,7 @@ function AnimatedRoutes() {
           path="/learn/lesson/:lessonId"
           element={
             <FeatureErrorBoundary featureName="ConceptWorkspace">
-              <ConceptWorkspace />
+              <ConceptWorkspaceRoute />
             </FeatureErrorBoundary>
           }
         />
@@ -949,3 +950,7 @@ export default function App() {
     </ErrorBoundary>
   );
 }
+
+function SubjectOverviewRoute(){const {subjectKey}=useParams();return subjectKey?<SubjectOverview subjectKey={subjectKey}/>:<Navigate to="/learn" replace/>;}
+function ModuleOverviewRoute(){const {skillId}=useParams();return skillId?<ModuleOverview skillId={skillId}/>:<Navigate to="/learn" replace/>;}
+function ConceptWorkspaceRoute(){const {lessonId}=useParams();return lessonId?<ConceptWorkspace lessonId={lessonId}/>:<Navigate to="/learn" replace/>;}

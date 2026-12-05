@@ -50,8 +50,8 @@ export default function StreakConstellation({ streak = 0, longestStreak = 0, cla
   useEffect(() => {
     if (!svgRef.current) return;
 
-    const stars = svgRef.current.querySelectorAll('.constellation-star');
-    const lines = svgRef.current.querySelectorAll('.constellation-line');
+    const stars = svgRef.current.querySelectorAll<SVGElement>('.constellation-star');
+    const lines = svgRef.current.querySelectorAll<SVGElement>('.constellation-line');
 
     lines.forEach((el, i) => {
       el.style.opacity = '0';

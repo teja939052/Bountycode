@@ -17,6 +17,7 @@ from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
 from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
+from app.content.lesson_public import public_lesson_content
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -102,7 +103,6 @@ class InteractResponse(BaseModel):
     next_state: str
     misconception_id: Optional[str] = None
     hint: Optional[str] = None
-    private_data: Dict[str, Any] = Field(default_factory=dict)
 
 
 class ViewResponse(BaseModel):
@@ -187,6 +187,8 @@ async def interact(
     )
 
     if error:
+        if error == "submission_conflict":
+            raise HTTPException(status_code=409, detail="Submission ID reused with different input")
         if error == "session_ownership_mismatch":
             raise HTTPException(status_code=403, detail="Session ownership mismatch")
         if error == "lesson_quarantined":
@@ -211,8 +213,24 @@ async def interact(
         next_state=result.next_state.value,
         misconception_id=result.misconception_id,
         hint=result.hint,
-        private_data=result.private_data,
     )
+
+
+class HintRequest(BaseModel):
+    step_id: str = Field(min_length=1, max_length=300)
+
+
+@router.post("/{session_id}/hint")
+async def reveal_hint(session_id: UUID, req: HintRequest, user=Depends(get_current_user)):
+    """Commit authored hint disclosure before returning it to the owner."""
+    uid = user.get("id") if isinstance(user, dict) else getattr(user, "id", None)
+    if not uid:
+        raise HTTPException(401, "Unauthenticated")
+    hint, error = await LESSON_RUNTIME.get_hint(str(session_id), req.step_id, student_id=str(uid))
+    if error:
+        status = 403 if error in {"session_ownership_mismatch", "hint_unavailable"} else 404 if error in {"session_not_found", "lesson_not_found", "step_not_found"} else 409
+        raise HTTPException(status, error)
+    return {"hint": hint, "assisted": True}
 
 
 @router.get("/{session_id}/view/{step_id:path}", response_model=ViewResponse)
@@ -253,16 +271,16 @@ async def get_simulation_view(
 
 
 @router.get("/content/{slug}")
-async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1)):
+async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1), user=Depends(get_current_user)):
     """Get lesson content by slug for frontend rendering."""
     lesson = LESSON_CONTENT_CACHE.get(slug)
-    if lesson is None:
-        raise HTTPException(status_code=404, detail=f"Lesson not found: {slug}")
-    return lesson
+    if lesson is None or not is_servable(slug):
+        raise HTTPException(status_code=404, detail="Lesson not available")
+    return public_lesson_content(lesson)
 
 
 @router.get("/content")
-async def list_lesson_content():
+async def list_lesson_content(user=Depends(get_current_user)):
     """List all available lesson content slugs."""
     return {
         "lessons": [
@@ -273,6 +291,6 @@ async def list_lesson_content():
                 "canonical_skill": ldict.get("canonical_skill", ""),
                 "estimated_minutes": ldict.get("estimated_minutes", 15),
             }
-            for lid, ldict in LESSON_CONTENT_CACHE.items()
+            for lid, ldict in LESSON_CONTENT_CACHE.items() if is_servable(lid)
         ]
     }

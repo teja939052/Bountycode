@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, plus-work]
   pull_request:
     branches: [main]
   schedule:
@@ -11,27 +11,19 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_DB_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
     services:
-      mongodb:
-        image: mongo:7.0
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bountycode_test
         ports:
-          - 27017:27017
+          - 5432:5432
         options: >-
-          --health-cmd "mongosh --eval 'db.adminCommand({ ping: 1 })'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    defaults:
-      run:
-        working-directory: backend
-
-    services:
-      mongodb:
-        image: mongo:7.0
-        ports:
-          - 27017:27017
-        options: >-
-          --health-cmd "mongosh --eval 'db.runCommand({ ping: 1 })'"
+          --health-cmd "pg_isready -U postgres -d bountycode_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -44,6 +36,9 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+    defaults:
+      run:
+        working-directory: backend
 
     steps:
       - uses: actions/checkout@v4
@@ -70,32 +65,21 @@ jobs:
 
       # ── Test stages (mirror Makefile) ────────────────────────────────
       - name: test-backend-unit
-        run: make test-backend-unit
-        env:
-          DATABASE_NAME: placementpro_test_core_loop
-          MONGODB_URL: mongodb://127.0.0.1:27017
+        run: make -C .. test-backend-unit
 
       - name: test-backend-integration
-        run: make test-backend-integration
-        env:
-          DATABASE_NAME: placementpro_test_core_loop
-          MONGODB_URL: mongodb://127.0.0.1:27017
+        run: make -C .. test-backend-integration
 
       - name: test-e2e
-        run: make test-e2e
-        env:
-          DATABASE_NAME: placementpro_test_core_loop
-          MONGODB_URL: mongodb://127.0.0.1:27017
+        run: make -C .. test-e2e
 
       - name: test-content
-        run: make test-content
-        env:
-          DATABASE_NAME: placementpro_test_core_loop
-          MONGODB_URL: mongodb://127.0.0.1:27017
+        run: make -C .. test-content
 
       - name: Check alembic migrations
         run: |
           pip install alembic
+          alembic upgrade head
           alembic check
 
   frontend:

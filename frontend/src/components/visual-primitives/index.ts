@@ -13,7 +13,7 @@ export { default as ProcessBlock } from "./ProcessBlock";
 export { default as Timeline } from "./Timeline";
 export { default as GraphNode } from "./GraphNode";
 export { default as GraphEdge } from "./GraphEdge";
-export { default as TableCell } from "./TableCell";
+export { TableCell } from "./TableCell";
 export { default as CommitNode } from "./CommitNode";
 export { default as ConstraintSlot } from "./ConstraintSlot";
 export { default as EquationBalance } from "./EquationBalance";

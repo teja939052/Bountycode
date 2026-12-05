@@ -11,7 +11,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from app.database import get_session, AsyncSession
+from app.database import get_session_factory, AsyncSession
 from app.repositories.learning import (
     LearnerSkillStateRepository,
     SkillRepository,
@@ -72,7 +72,7 @@ async def assess_skill(
     skill_id: str,
 ) -> dict:
     """Assess user's skill using BKT mastery from persisted evidence."""
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         user = await _get_user(session, user_id)
         if not user:
             return {"user_id": user_id, "skill_id": skill_id, "error": "user_not_found"}
@@ -122,7 +122,7 @@ async def get_user_skills(
     user_id: str,
 ) -> list:
     """Get user's skills with BKT mastery estimates."""
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         user = await _get_user(session, user_id)
         if not user:
             return []

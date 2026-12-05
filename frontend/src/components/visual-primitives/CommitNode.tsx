@@ -177,4 +177,4 @@ const CommitNode = forwardRef<HTMLDivElement, CommitNodeProps>(
 CommitNode.displayName = "CommitNode";
 export default CommitNode;
 
-export type { CommitNodeProps };
+

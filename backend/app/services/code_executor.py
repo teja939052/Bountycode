@@ -570,6 +570,8 @@ int main() {
         Execute code against multiple test cases in parallel using asyncio.gather.
         Returns pass/fail for each test case at lightning speed.
         """
+        if not test_cases:
+            return {"success": False, "all_passed": False, "passed_count": 0, "total_count": 0, "score": 0, "error": "No grading test cases configured"}
         if len(test_cases) > self.MAX_TEST_CASES:
             return {
                 "success": False,

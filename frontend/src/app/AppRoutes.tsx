@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { lazy } from "react";
-import CodingWorkspace from "../components/practice-universal/CodingWorkspace";
+
 import PracticeArena from "../pages/PracticeArena";
 import MockArena from "../pages/MockArena";
 import MistakeNotebook from "../pages/MistakeNotebook";
@@ -228,7 +228,7 @@ export function AnimatedRoutes() {
             </FeatureErrorBoundary>
           }
         />
-        <Route path="/practice/:questionId/code" element={<CodingWorkspace configuration={{ skill_id: "coding", language: "python", code: "", expected_output: "", error_message: "", hints_used: 0, attempt_number: 1, time_spent_seconds: 0, question_id: "", metadata: {} }} onSubmit={() => {}} onHint={() => {}} onComplete={() => {}} />} />
+        <Route path="/practice/:questionId/code" element={<SolveProblem />} />
 
         {/* Interview Routes */}
         <Route

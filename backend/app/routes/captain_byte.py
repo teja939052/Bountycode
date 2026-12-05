@@ -16,12 +16,12 @@ respects activity-type assistance restrictions.
 
 from dataclasses import asdict
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, Dict, Any, List
 
 from app.middleware.auth import get_current_user
 from app.services.captain_byte import (
-    CaptainByte, ActivityContext, get_captain_byte_response,
+    CaptainByte, ActivityContext, get_captain_byte_response, captain_byte_contextual,
 )
 
 router = APIRouter(prefix="/api/v1/captain-byte", tags=["captain-byte"])
@@ -95,3 +95,46 @@ async def captain_byte_respond(
         str(uid), asdict(context), request.student_message
     )
     return {"success": True, **response}
+
+
+class LessonExplanationRequest(BaseModel):
+    lesson_id: str = Field(min_length=1, max_length=255)
+    step_id: str = Field(min_length=1, max_length=255)
+    student_message: str = Field(min_length=1, max_length=1000)
+
+
+@router.post("/lesson-explanation")
+async def lesson_explanation(req: LessonExplanationRequest, user=Depends(get_current_user)):
+    """Optional formative teaching, not an assessment or evidence writer."""
+    from app.content.curriculum.registry import get_lesson_dict
+    from app.content.curriculum_quarantine import is_servable
+
+    uid = user.get("id") or user.get("_id")
+    if not uid:
+        raise HTTPException(401, "Unauthenticated")
+    lesson = get_lesson_dict(req.lesson_id) if is_servable(req.lesson_id) else None
+    if not isinstance(lesson, dict):
+        raise HTTPException(404, "Lesson unavailable")
+    step = next((s for s in lesson.get("steps", []) if isinstance(s, dict) and s.get("step_id") == req.step_id), None)
+    if step is None:
+        raise HTTPException(404, "Lesson step unavailable")
+    # Restrict this endpoint to explicit teaching steps. Never supply quiz
+    # options, answer keys, evaluator context, or client-declared assessment mode.
+    if step.get("step_type") not in {"explain", "discover", "intuition", "teach", "demonstrate"}:
+        raise HTTPException(403, "Alternative explanations are available on teaching steps only")
+    content = step.get("content")
+    if not isinstance(content, str) or not content.strip():
+        raise HTTPException(422, "No authored explanation available")
+    title = str(lesson.get("title") or req.lesson_id)[:200]
+    objective = str(step.get("title") or title)[:200]
+    return await captain_byte_contextual(
+        skill=str(lesson.get("skill_id") or lesson.get("srs_concept_tag") or title)[:200],
+        objective=objective,
+        public_task="Explain the teaching concept using a different small example.",
+        mode="learning",
+        student_message=req.student_message.strip(),
+        facts=[{"id": "authored_explanation", "text": content[:1200]}],
+        tools=[],
+        authored_fallback=content[:1200],
+        user_id=str(uid),
+    )

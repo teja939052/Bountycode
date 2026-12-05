@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Lightbulb, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -138,7 +138,7 @@ export default function ClozeTokens({
             )}
             {token.hint && submitted && !isCorrect && (
               <button
-                onClick={() => setShowHint(setShowHint === tokenId ? null : tokenId)}
+                onClick={() => setShowHint(showHint === tokenId ? null : tokenId)}
                 className="ml-1 text-amber-600 hover:text-amber-600"
               >
                 <Lightbulb size={14} />

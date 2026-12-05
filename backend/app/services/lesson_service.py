@@ -82,45 +82,36 @@ def _find_step(lesson: dict, step_id: str) -> Optional[dict]:
     return None
 
 
-def _grade_step_answer(step: dict, answer: Optional[str]) -> Tuple[bool, str]:
-    """Server-authoritative grading for a step answer.
-
-    Returns (correct, explanation).
-
-    Fails closed for step types with no deterministic server-held key:
-    unknown formats do NOT return True.
-    """
+def _grade_step_answer(step: dict, answer: Optional[str]) -> Tuple[Optional[bool], str]:
+    """Grade only supported, explicitly keyed formats. No client verdicts."""
     step_type = step.get("step_type", "")
-
-    # MCQ / interactive single-choice
-    correct_index = step.get("correct_index")
+    if step_type in ("code_lab", "sql_lab"):
+        return None, "Server execution is required; this answer has not been graded."
+    if answer is None or not str(answer).strip():
+        return None, "Submit an answer to check your understanding."
     options = step.get("options", [])
-    if correct_index is not None and options:
+    key = step.get("correct_index")
+    if type(key) is int and isinstance(options, list) and 0 <= key < len(options):
         try:
             idx = int(str(answer))
         except (TypeError, ValueError):
-            return False, f"Correct answer: {options[correct_index]}"
-        if idx == correct_index:
-            return True, step.get("explanation", "Correct.")
-        return False, f"Not quite. Correct answer: {options[correct_index]}"
-
-    # predict_output / fill_blank — exact match against expected output
-    expected = step.get("answer_placeholder") or step.get("expected_output")
-    if expected and answer is not None:
-        if str(answer).strip() == str(expected).strip():
-            return True, step.get("explanation", "Correct.")
-        return False, f"Not quite. Expected: {expected}"
-
-    # code_lab / sql_lab / ct_interactive / explain — code executed by
-    # canonical compiler service; correctness returned as None (pending
-    # server-authoritative evaluation), not False (failed mastery).
-    if step_type in ("code_lab", "sql_lab"):
-        return None, "Code submitted for server evaluation."
-    if step_type in ("ct_interactive", "explain"):
-        return False, "Interaction recorded as exposure."
-
-    # Default: unknown step type — fail closed, do not award correctness.
-    return False, "No server-authoritative grading key for this step type."
+            return False, "Choose one of the available options."
+        if idx == key:
+            return True, step.get("explanation") or "Correct."
+        return False, "Not quite. Revisit the reasoning and try again."
+    if step_type == "order_steps":
+        key = step.get("correct_order")
+        if isinstance(key, list) and all(type(x) is int for x in key):
+            try:
+                order = [int(x.strip()) for x in str(answer).split(",")]
+            except ValueError:
+                return False, "Enter a valid sequence."
+            return (True, "Correct.") if order == key else (False, "Reconsider the order and retry.")
+    if step_type in ("predict_output", "fill_blank", "predict"):
+        expected = step.get("expected_output", step.get("answer"))
+        if isinstance(expected, (str, int, float)) and not isinstance(expected, bool):
+            return (True, step.get("explanation") or "Correct.") if str(answer).strip() == str(expected).strip() else (False, "Trace the example again and retry.")
+    return None, "This activity has no supported server-side grading key."
 
 
 async def get_lesson(lesson_id: str) -> dict:
@@ -137,7 +128,7 @@ async def get_user_progress(user_id: str, lesson_id: str) -> dict:
         result = await session.execute(
             select(UserLearningProgress).where(
                 UserLearningProgress.user_id == user_id,
-                UserLearningProgress.module_id == lesson_id,
+                UserLearningProgress.module_id == _lesson_slug_to_module_id(lesson_id),
             )
         )
         progress = result.scalar_one_or_none()
@@ -155,7 +146,7 @@ async def get_user_progress(user_id: str, lesson_id: str) -> dict:
             "user_id": str(progress.user_id),
             "lesson_id": str(progress.module_id),
             "completed": bool(progress.completed_at is not None),
-            "score": progress.score,
+            "score": getattr(progress, "score", None),
             "current_step": progress.current_step,
             "xp_earned": progress.xp_earned,
             "completed_steps": progress.completed_steps or [],
@@ -226,7 +217,7 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
         if not lesson:
             raise ValueError(f"Lesson not found: {lesson_id}")
 
-        module_id = await _get_or_create_module_id(session, lesson_id)
+        module_id = _lesson_slug_to_module_id(lesson_id)
 
         step = _find_step(lesson, step_id)
         if step is None:
@@ -241,59 +232,23 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
         progress = result.scalar_one_or_none()
         completed_steps = list(progress.completed_steps or []) if progress else []
 
-        if step_id in completed_steps:
-            raise ValueError(f"Step already completed: {step_id}")
-
         correct, explanation = _grade_step_answer(step, answer)
 
-        # Record exposure (step was attempted) regardless of correctness.
-        # Only mark as "completed" if correct.
-        attempt_record = {
-            "step_id": step_id,
-            "correct": correct,
-            "explanation": explanation,
-        }
-        # completed_steps tracks steps the student has been exposed to,
-        # not steps they mastered.
-        exposure_steps = completed_steps + [step_id]
-
-        if progress:
-            progress.completed_steps = exposure_steps
-            progress.current_step = len(exposure_steps)
-        else:
-            progress = UserLearningProgress(
-                user_id=user_id,
-                module_id=module_id,
-                completed_steps=exposure_steps,
-                current_step=len(exposure_steps),
-                xp_earned=0,
-                badge_unlocked=None,
-                completed_at=None,
-            )
-            session.add(progress)
-        await session.flush()
-        await session.refresh(progress)
-
-        # Determine lesson completion: all steps exposed AND the last step correct.
-        all_steps = lesson.get("steps", [])
-        lesson_complete = (
-            len(exposure_steps) >= len(all_steps) and correct
-        )
-        if lesson_complete and progress.completed_at is None:
-            progress.completed_at = func.now()
-            await session.flush()
-            await session.refresh(progress)
-
+        # Legacy completed_steps contains exposures, including incorrect attempts.
+        # Do not treat it as verified assessment evidence or derive mastery from it.
+        # This endpoint provides formative feedback only. Canonical evidence and
+        # completion must be recorded by the authenticated assessment runtime.
+        lesson_complete = False
         return {
-            "user_id": str(progress.user_id),
-            "lesson_id": str(progress.module_id),
+            "user_id": str(user_id),
+            "lesson_id": lesson_id,
             "step_id": step_id,
             "correct": correct,
             "explanation": explanation,
-            "completed": bool(progress.completed_at is not None),
-            "completed_steps": progress.completed_steps or [],
-            "current_step": progress.current_step,
-            "lesson_complete": lesson_complete,
+            "completed": False,
+            "completed_steps": completed_steps,
+            "current_step": progress.current_step if progress else 0,
+            "lesson_complete": False,
         }
     return await _run(_op)
 
@@ -312,7 +267,7 @@ async def get_progress(user_id: str) -> dict:
             {
                 "lesson_id": str(row.module_id),
                 "completed": bool(row.completed_at is not None),
-                "score": row.score,
+                "score": getattr(row, "score", None),
                 "current_step": row.current_step,
             }
             for row in rows
@@ -370,29 +325,8 @@ async def sanitize_lesson(lesson_id_or_lesson: str | dict) -> dict:
         lesson = get_lesson_dict(lesson_id_or_lesson)
     if not lesson:
         return {"lesson_id": str(lesson_id_or_lesson)}
-    sanitized = dict(lesson)
-    safe_steps = []
-    for step in lesson.get("steps", []):
-        safe_step = {k: v for k, v in step.items() if k not in ("correct_index", "correct_order", "answer")}
-        safe_steps.append(safe_step)
-    sanitized["steps"] = safe_steps
-    if "assessment" in sanitized:
-        assessment = sanitized["assessment"]
-        if isinstance(assessment, dict):
-            # Assessment stored as dict with "questions" list
-            safe_questions = []
-            for q in assessment.get("questions", []):
-                safe_q = {k: v for k, v in q.items() if k not in ("correct_index", "answer")}
-                safe_questions.append(safe_q)
-            sanitized["assessment"] = {"questions": safe_questions}
-        elif isinstance(assessment, list):
-            # Assessment stored as list of question dicts
-            safe_questions = []
-            for q in assessment:
-                safe_q = {k: v for k, v in q.items() if k not in ("correct_index", "answer")}
-                safe_questions.append(safe_q)
-            sanitized["assessment"] = safe_questions
-    return sanitized
+    from app.content.lesson_public import public_lesson_content
+    return public_lesson_content(lesson)
 
 
 async def search_lessons(q: str, track: Optional[str] = None) -> List[dict]:

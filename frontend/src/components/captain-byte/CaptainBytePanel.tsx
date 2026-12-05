@@ -238,7 +238,7 @@ export default function CaptainBytePanel({
               compact ? "h-8 text-[11px] p-1.5" : "h-12"
             }`}
             rows={compact ? 1 : 2}
-            maxRows={compact ? 1 : 4}
+
           />
           <button
             onClick={sendMessage}
