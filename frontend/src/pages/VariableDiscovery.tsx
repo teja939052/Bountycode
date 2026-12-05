@@ -168,7 +168,7 @@ const VariableDiscovery = () => {
         timeout: 10,
       });
       if (result.success) {
-        setOutput(result.stdout || "(no output)");
+        setOutput(result.stdout ?? result.output ?? "(no output)");
       } else {
         setOutput(result.stderr || result.error || "Execution failed");
       }
@@ -183,7 +183,7 @@ const VariableDiscovery = () => {
   const checkSandboxAnswer = useCallback(async () => {
     const expected = sandbox.test_cases[0].expected_output.trim();
     const result = await handleRunCode();
-    const actual = (result?.stdout || "").trim();
+    const actual = (result?.stdout ?? result?.output ?? "").trim();
     const passed = result?.success === true && actual === expected;
     setCheckResult(passed ? "pass" : "fail");
   }, [handleRunCode, sandbox.test_cases]);
@@ -191,7 +191,7 @@ const VariableDiscovery = () => {
   const checkTransferAnswer = useCallback(async () => {
     const expected = transfer.expected_output.trim();
     const result = await handleRunCode();
-    const actual = (result?.stdout || "").trim();
+    const actual = (result?.stdout ?? result?.output ?? "").trim();
     const passed = result?.success === true && actual === expected;
     setCheckResult(passed ? "pass" : "fail");
     if (passed) {
@@ -723,7 +723,7 @@ const VariableDiscovery = () => {
                 transition={{ delay: 0.3 }}
               >
                 <p className="text-3xl font-bold text-green-600">
-                  Practice finished
+                  Formative practice finished
                 </p>
                 <p className="text-xs text-brand-muted font-mono">XP EARNED</p>
               </motion.div>
