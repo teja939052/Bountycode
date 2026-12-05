@@ -1,7 +1,12 @@
 import { requestWithRetry as request } from "./request.ts";
 
 export const studyApi = {
-  getNextAction() { return request("/api/v1/journey/next-action", {cache:"no-store"}); },
+  getNextAction(params: {target_skill_id?:string;time_budget_minutes?:number} = {}) {
+    if (!params.target_skill_id) return request("/api/v1/study/today", {cache:"no-store"});
+    const query = new URLSearchParams({target_skill_id:params.target_skill_id});
+    if(params.time_budget_minutes!==undefined) query.set("time_budget_minutes",String(params.time_budget_minutes));
+    return request("/api/v1/journey/next-action?"+query,{cache:"no-store"});
+  },
   getCategories() {
     return request("/api/v1/study/categories");
   },
