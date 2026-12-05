@@ -311,7 +311,6 @@ export default function LearningModules() {
         type={celebrationData?.type || "confetti"}
         title={celebrationData?.title || ""}
         subtitle={celebrationData?.subtitle || ""}
-        xp={celebrationData?.xp || 0}
         onClose={() => {
           setShowCelebration(false);
           setCelebrationData(null);
