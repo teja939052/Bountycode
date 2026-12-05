@@ -613,30 +613,31 @@ class LessonRuntime:
 
     # ── Evaluation ───────────────────────────────────────────────
 
-    def _evaluate_default_step(
-        self,
-        step: Any,
-        action: str,
-        action_payload: Dict[str, Any],
-    ) -> InteractionResult:
-        """Default evaluation for steps without a simulation engine."""
-        step_type = getattr(step, "step_type", "explain")
-
-        if step_type in ("predict_output", "fill_blank", "debug_choice"):
-            return self._evaluate_choice_step(step, action_payload)
-        if step_type in ("code_lab", "sql_lab"):
-            return self._evaluate_code_step(step, action_payload)
-        if step_type == "order_steps":
-            return self._evaluate_order_step(step, action_payload)
-
-        # Teaching interaction — no mastery awarded
-        return InteractionResult(
-            correct=None,
-            score=0.0,
-            max_score=0.0,
-            feedback="Teaching interaction recorded.",
-            next_state=LessonState.TRANSITIONING,
-        )
+    def _evaluate_default_step(self, step: Any, action: str, action_payload: Dict[str, Any]) -> InteractionResult:
+        """Only explicitly supported teaching actions can advance the lesson."""
+        data = step if isinstance(step, dict) else step.model_dump()
+        kind = data.get("step_type")
+        if kind in {"predict_output", "fill_blank", "debug_choice", "practice", "predict", "quiz", "assessment", "retrieve", "transfer"}:
+            if action not in {"submit_answer", "select_option", "predict_variable", "check_answer"}:
+                return InteractionResult(feedback="Submit an answer first.", next_state=LessonState.ACTING)
+            from app.services.lesson_service import _grade_step_answer
+            value = action_payload.get("selected_index", action_payload.get("predicted_value", action_payload.get("submitted_result")))
+            correct, feedback = _grade_step_answer(data, None if value is None else str(value))
+            return InteractionResult(correct=correct, score=1.0 if correct is True else 0.0,
+                feedback=feedback, next_state=LessonState.TRANSITIONING if correct is True else LessonState.FEEDBACK)
+        if kind == "order_steps":
+            order = action_payload.get("order")
+            key = data.get("correct_order")
+            if not isinstance(order, list) or not isinstance(key, list) or not key or not all(type(i) is int for i in order + key):
+                return InteractionResult(feedback="A supported ordering submission is required.", next_state=LessonState.ACTING)
+            correct = order == key
+            return InteractionResult(correct=correct, score=float(correct), feedback="Correct ordering." if correct else "Reconsider the order.",
+                next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK)
+        if kind in {"code_lab", "sql_lab", "build", "code", "debug"}:
+            return InteractionResult(feedback="This step requires a connected server grader. No result recorded.", next_state=LessonState.FEEDBACK)
+        if kind in {"explain", "discover", "intuition", "teach", "demonstrate"} and action in {"continue", "advance", "acknowledge"}:
+            return InteractionResult(max_score=0.0, feedback="Teaching step completed.", next_state=LessonState.TRANSITIONING)
+        return InteractionResult(feedback="This activity or action is not supported.", next_state=LessonState.ERROR)
 
     async def get_hint(
         self, session_id: str, step_id: str, *, student_id: str
