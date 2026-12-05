@@ -9,10 +9,11 @@ export interface ArrayCellProps {
   sorted?: boolean;
   active?: boolean;
   width?: number;
+  pivot?: boolean;
 }
 
 const ArrayCell = forwardRef<HTMLDivElement, ArrayCellProps>(
-  ({ value, index, highlighted, compared, sorted, active, width = 60, ...props }, ref) => {
+  ({ value, index, highlighted, compared, sorted, active, pivot, width = 60, ...props }, ref) => {
     const barHeight = Math.max(20, Math.min(200, Number(value) || 20));
     return (
       <motion.div
@@ -25,6 +26,7 @@ const ArrayCell = forwardRef<HTMLDivElement, ArrayCellProps>(
           compared ? "ring-2 ring-rose-500" : "",
           sorted ? "bg-emerald-500/20 border-emerald-400/40" : "bg-surface border border-border",
           active ? "bg-primary/10" : "",
+          pivot ? "ring-2 ring-amber-500" : "",
         ].join(" ").trim()}
         style={{ width }}
         {...props}
@@ -47,3 +49,5 @@ const ArrayCell = forwardRef<HTMLDivElement, ArrayCellProps>(
 
 ArrayCell.displayName = "ArrayCell";
 export default ArrayCell;
+
+export { ArrayCell };
