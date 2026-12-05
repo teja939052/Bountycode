@@ -25,12 +25,13 @@ export default function DebugChallengePage({
   fixedCode = "# Fixed code",
 }: DebugChallengePageProps) {
   const [userCode, setUserCode] = useState(buggyCode);
+  const [runMessage,setRunMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [correct, setCorrect] = useState<boolean | null>(null);
   const navigate = useNavigate();
 
   const handleSubmit = useCallback(() => {
-    const isCorrect = userCode.trim() === fixedCode.trim();
+    const isCorrect = userCode.trim() === fixedCode.trim() && fixedCode !== "# Fixed code";
     setCorrect(isCorrect);
     setSubmitted(true);
   }, [userCode, fixedCode]);
@@ -43,9 +44,10 @@ export default function DebugChallengePage({
 
   const handleRun = useCallback(async () => {
     try {
-      await api.compiler.execute({ language, code: userCode });
+      const result = await api.compiler.executeCode({ language, code: userCode });
+      setRunMessage(result.success ? result.output || "Program ran without output." : result.error || "Execution failed.");
     } catch (err: any) {
-      // Execution errors are expected - user needs to fix them
+      setRunMessage(err?.message || "Execution unavailable.");
     }
   }, [userCode, language]);
 
@@ -59,13 +61,14 @@ export default function DebugChallengePage({
           </div>
           {submitted && (
             <span className={`text-[10px] font-bold ${correct ? "text-emerald-600" : "text-rose-600"}`}>
-              {correct ? "Fixed!" : "Try Again"}
+              {correct ? "Matches example solution" : "Compare with example"}
             </span>
           )}
         </div>
       </div>
 
       <div className="p-6">
+        {runMessage && <pre role="status" className="mb-3 whitespace-pre-wrap rounded-lg border p-3 text-xs">{runMessage}</pre>}
         <div className="mb-6">
           <div className="flex items-start gap-3">
             <Lightbulb size={16} className="text-amber-500 mt-0.5" />
