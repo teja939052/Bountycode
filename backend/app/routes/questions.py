@@ -1,5 +1,7 @@
 """Authenticated public question catalog. Grading keys stay server-side."""
 from typing import Optional
+from pydantic import BaseModel, Field
+from app.services import released_practice
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 
@@ -28,6 +30,38 @@ async def browse_questions(
     return {"questions": questions[(page-1)*limit:page*limit], "total": total,
             "page": page, "pages": (total+limit-1)//limit}
 
+
+class PracticeStart(BaseModel):
+    question_id: str = Field(min_length=1, max_length=200)
+
+class PracticeAnswer(BaseModel):
+    operation_id: UUID
+    option_id: str = Field(min_length=1, max_length=8)
+
+class PracticeHint(BaseModel):
+    operation_id: UUID
+
+@router.post("/practice/start")
+async def start_released_practice(req: PracticeStart, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_practice.start(session, UUID(str(user["id"])), req.question_id)
+    await session.commit()
+    return result
+
+@router.get("/practice/{session_id}")
+async def view_released_practice(session_id: UUID, user=Depends(get_current_user), session=Depends(get_session)):
+    return await released_practice.view(session, UUID(str(user["id"])), session_id)
+
+@router.post("/practice/{session_id}/answer")
+async def answer_released_practice(session_id: UUID, req: PracticeAnswer, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_practice.answer(session, UUID(str(user["id"])), session_id, req.operation_id, req.option_id)
+    await session.commit()
+    return result
+
+@router.post("/practice/{session_id}/hint")
+async def hint_released_practice(session_id: UUID, req: PracticeHint, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_practice.hint(session, UUID(str(user["id"])), session_id, req.operation_id)
+    await session.commit()
+    return result
 
 # Static paths must precede the parameterized detail path.
 @router.get("/filters")
