@@ -378,13 +378,24 @@ class LessonRuntime:
         """
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
-            db_session = await repo.get_by_id(UUID(session_id))
+            db_session = await repo.get_by_id_for_update(UUID(session_id))
             if db_session is None:
                 return None, "session_not_found"
 
             # Enforce session ownership
             if str(db_session.user_id) != student_id:
                 return None, "session_ownership_mismatch"
+
+            if not is_servable(db_session.lesson_id):
+                return None, "lesson_quarantined"
+
+            submission_id = action_payload.get("submission_id")
+            if submission_id:
+                for existing in db_session.submissions or []:
+                    if existing.get("submission_id") == submission_id:
+                        if existing.get("payload") != action_payload or existing.get("action") != action:
+                            return None, "submission_conflict"
+                        return InteractionResult.model_validate(existing["result"]).model_copy(update={"private_data": {}}), None
 
             if db_session.completed:
                 return None, "lesson_completed"
@@ -417,14 +428,6 @@ class LessonRuntime:
 
             if attempt_number > db_session.max_retries_per_step:
                 return None, "max_retries_exceeded"
-
-            # Idempotency check — reject duplicate submission IDs
-            submission_id = action_payload.get("submission_id")
-            if submission_id:
-                for existing in db_session.submissions:
-                    if existing.get("submission_id") == submission_id:
-                        # Return previous result without re-recording
-                        return InteractionResult.model_validate(existing["result"]).model_copy(update={"private_data": {}}), None
 
             # Evaluate using simulation engine if attached, else default evaluator
             engine_id = getattr(step, "simulation_engine_id", step.get("simulation_engine_id") if isinstance(step, dict) else None)
@@ -459,7 +462,7 @@ class LessonRuntime:
 
             # Persist submission to DB session state
             submissions = list(db_session.submissions or [])
-            submissions.append(submission.model_dump())
+            submissions.append({**submission.model_dump(mode="json"), "action": action})
 
             # Persist scored evidence to PostgreSQL when result is scored
             if result.correct is not None:
@@ -512,7 +515,7 @@ class LessonRuntime:
 
             # Update session state
             db_session.submissions = submissions
-            db_session.step_results[step_id] = result.model_dump()
+            db_session.step_results = {**(db_session.step_results or {}), step_id: result.model_dump(mode="json")}
             db_session.hints_used = db_session.hints_used or {}
             db_session.simulation_states = db_session.simulation_states or {}
 
@@ -673,53 +676,42 @@ class LessonRuntime:
         )
 
     async def get_hint(
-        self,
-        session_id: str,
-        step_id: str,
+        self, session_id: str, step_id: str, *, student_id: str
     ) -> Tuple[Optional[str], Optional[str]]:
-        """Get progressive hint for a step. Returns (hint, error)."""
+        """Disclose only the next authored hint for the owner's current teaching step."""
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
-            db_session = await repo.get_by_id(UUID(session_id))
+            db_session = await repo.get_by_id_for_update(UUID(session_id))
             if db_session is None:
                 return None, "session_not_found"
-
-            lesson = get_lesson_by_id(db_session.lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+            if str(db_session.user_id) != student_id:
+                return None, "session_ownership_mismatch"
+            if db_session.completed or not is_servable(db_session.lesson_id):
+                return None, "hint_unavailable"
+            index = db_session.current_step_index
+            if step_id != f"{db_session.lesson_id}_step_{index}":
+                return None, "invalid_step_id"
+            lesson = get_lesson_by_id(db_session.lesson_id) or EXAMPLE_BY_ID.get(db_session.lesson_id) or get_lesson_dict(db_session.lesson_id)
             if lesson is None:
                 return None, "lesson_not_found"
-
-            # Parse step index from step_id (format: lesson_id_step_index)
-            try:
-                step_index = int(step_id.rsplit("_", 1)[-1])
-            except (ValueError, IndexError):
-                return None, "invalid_step_id"
-
-            if step_index >= len(lesson.steps):
+            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
+            if not 0 <= index < len(steps):
                 return None, "step_not_found"
-
-            step = lesson.steps[step_index]
-
-            # LessonStep has singular 'hint' for manipulate steps; use empty list otherwise
-            hints = getattr(step, "hints", None) or (
-                [step.hint] if getattr(step, "hint", None) else []
-            )
-            current_hints_used = db_session.hints_used.get(step_id, 0)
-
-            if current_hints_used >= len(hints):
+            step = steps[index]
+            data = step if isinstance(step, dict) else step.model_dump()
+            if data.get("step_type") not in {"explain", "discover", "manipulate", "practice", "teach", "demonstrate"}:
+                return None, "hint_unavailable"
+            hints = data.get("hints") or ([data["hint"]] if data.get("hint") else [])
+            used = dict(db_session.hints_used or {})
+            count = used.get(step_id, 0)
+            if not isinstance(hints, list) or count >= len(hints):
                 return None, "no_more_hints"
-
-            hint = hints[current_hints_used]
-
-            # Update hints_used
-            db_session.hints_used = db_session.hints_used or {}
-            db_session.hints_used[step_id] = current_hints_used + 1
-            await repo.update(str(db_session.id), {
-                "hints_used": db_session.hints_used,
-                "updated_at": datetime.now(timezone.utc),
-            })
-
+            hint = hints[count]
+            if not isinstance(hint, str) or not hint.strip():
+                return None, "hint_unavailable"
+            used[step_id] = count + 1
+            await repo.update(db_session.id, {"hints_used": used, "updated_at": datetime.now(timezone.utc)})
+            await session.commit()
             return hint, None
 
     # ── Evaluation ───────────────────────────────────────────────
