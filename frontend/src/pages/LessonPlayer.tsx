@@ -1028,34 +1028,19 @@ export default function LessonPlayer() {
                     <div className="mt-3 rounded-xl border border-white/10 bg-[#0d1117] overflow-hidden">
                       <div className="bg-[#161b22] border-b border-white/5 px-4 py-2 flex items-center justify-between">
                         <span className="text-xs font-mono text-text-muted">Step-by-step execution</span>
-                        <span className="text-[10px] font-mono text-text-muted">{traceResult.steps.length} steps</span>
+                        <span className="text-[10px] font-mono text-text-muted">{traceResult.steps?.length ?? 0} steps</span>
                       </div>
                       <CodeTracer
                         code={codeDraft}
                         language="python"
                         className="mt-0"
                       />
-              </div>
-            )}
-          )
-
-            {step.page_type && (
-              <DynamicLessonPage
-                pageType={step.page_type}
-                language={lesson?.language || "python"}
-                lessonId={lessonSlug}
-                lessonData={step}
-                onComplete={() => {
-                  setCtInteracted(true);
-                  setAnswerResult({
-                    correct: true,
-                    correctIndex: null,
-                    explanation: "Page interaction complete. Continue to the next step.",
-                  });
-                }}
-              />
-            )}
-          )
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           {step.step_type === "sql_lab" && (
             <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
