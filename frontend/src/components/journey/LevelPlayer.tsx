@@ -90,6 +90,8 @@ interface LevelContent {
     description?: string;
     hint?: string;
     mental_model?: string;
+  mastery?: string;
+  mastery_evidence?: string[];
     xp_reward?: number;
     rarity?: string;
     color?: string;
@@ -932,9 +934,9 @@ export function LevelPlayer({ worldId, level, onClose, onMastered, worldContent:
                 <p className="text-sm font-medium text-yellow-900">
                   {currentStep.content.mastery || "Prove you can apply this independently."}
                 </p>
-                {currentStep.content.mastery_evidence?.length > 0 && (
+                {(currentStep.content.mastery_evidence?.length ?? 0) > 0 && (
                   <ul className="mt-2 space-y-1">
-                    {currentStep.content.mastery_evidence.map((item, idx) => (
+                    {currentStep.content.mastery_evidence?.map((item, idx) => (
                       <li key={idx} className="text-xs text-yellow-800 list-disc list-inside">{item}</li>
                     ))}
                   </ul>
