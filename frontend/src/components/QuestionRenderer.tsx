@@ -1,7 +1,24 @@
 import { useState, useCallback } from "react";
 import { Card } from "@/components/design-system/Card";
 import { Button } from "@/components/design-system/Button";
-import { QuestionItem, QuestionDetail } from "@/services/api/types";
+import { QuestionDetail } from "@/services/api/types";
+
+function stringValue(value: unknown, fallback = ""): string {
+  return typeof value === "string" ? value : fallback;
+}
+function stringList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+}
+function optionList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.map(item => typeof item === "string" ? item : item && typeof item.text === "string" ? item.text : "");
+}
+function indexList(value: string): number[] {
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.filter((item): item is number => Number.isInteger(item)) : [];
+  } catch { return []; }
+}
 
 type QuestionRendererProps = {
   question: QuestionDetail;
@@ -60,7 +77,7 @@ function SingleChoiceRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const options = question.options || [];
+  const options = optionList(question.options);
   const selectedIndex = answer ? parseInt(answer, 10) : -1;
 
   return (
@@ -108,7 +125,7 @@ function MultipleChoiceRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const options = question.options || [];
+  const options = optionList(question.options);
   const selected = new Set(answer ? answer.split(",").map(String) : []);
 
   return (
@@ -193,8 +210,8 @@ function CodingRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const starterCode = question.starter_code || "";
-  const language = question.language || "python";
+  const starterCode = stringValue(question.starter_code);
+  const language = stringValue(question.language, "python");
 
   return (
     <div className="space-y-3">
@@ -239,7 +256,7 @@ function OutputPredictionRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const code = question.code_snippet || "";
+  const code = stringValue(question.code_snippet);
 
   return (
     <div className="space-y-3">
@@ -280,7 +297,7 @@ function DebuggingRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const buggyCode = question.buggy_code || "";
+  const buggyCode = stringValue(question.buggy_code);
   const lines = buggyCode.split("\n");
 
   return (
@@ -333,8 +350,8 @@ function ParsonsRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const blocks = question.code_blocks || [];
-  const selected = answer ? JSON.parse(answer) : [];
+  const blocks = stringList(question.code_blocks);
+  const selected = indexList(answer);
 
   return (
     <div className="space-y-3">
@@ -391,7 +408,7 @@ function AlgorithmTracingRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const traceSteps = question.trace_steps || [];
+  const traceSteps = Array.isArray(question.trace_steps) ? question.trace_steps : [];
 
   return (
     <div className="space-y-3">
@@ -440,8 +457,8 @@ function SQLRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const schema = question.schema || "";
-  const starterQuery = question.starter_query || "SELECT * FROM ";
+  const schema = stringValue(question.schema);
+  const starterQuery = stringValue(question.starter_query, "SELECT * FROM ");
 
   return (
     <div className="space-y-3">
@@ -478,8 +495,8 @@ function SQLResultRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const query = question.query || "";
-  const tableData = question.table_data || [];
+  const query = stringValue(question.query);
+  const tableData = Array.isArray(question.table_data) ? question.table_data.filter(row => row && typeof row === "object" && !Array.isArray(row)) : [];
 
   return (
     <div className="space-y-3">
@@ -540,8 +557,8 @@ function ConstraintRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const entities = question.entities || [];
-  const constraints = question.constraints || [];
+  const entities = stringList(question.entities);
+  const constraints = stringList(question.constraints);
 
   return (
     <div className="space-y-3">
@@ -581,7 +598,7 @@ function SentenceRenderer({
   setAnswer: (answer: string) => void;
   disabled?: boolean;
 }) {
-  const words = question.words || [];
+  const words = stringList(question.words);
   const currentWords = answer ? answer.split(" ") : [];
 
   return (
@@ -650,8 +667,9 @@ export function QuestionRenderer({
   setAnswer,
   disabled = false,
 }: QuestionRendererProps) {
-  const type = question.type || "single_choice";
-  const Renderer = RENDERER_MAP[type] || SingleChoiceRenderer;
+  const type = stringValue(question.type, "single_choice");
+  const Renderer = RENDERER_MAP[type] || (type === "code" ? CodingRenderer : type === "single" || type === "mcq" || type === "aptitude" ? SingleChoiceRenderer : null);
+  if (!Renderer) return <p role="alert">This question format is not supported by this practice view.</p>;
 
   return (
     <Renderer
@@ -675,8 +693,8 @@ export function QuestionHint({
   level?: number;
   onHint?: () => void;
 }) {
-  const [currentHint, setCurrentHint] = useState(level);
-  const hints = question.hints || [];
+  const [currentHint, setCurrentHint] = useState(0);
+  const hints = stringList(question.hints);
 
   return (
     <div className="space-y-2">
@@ -693,12 +711,12 @@ export function QuestionHint({
           <span>Get Hint</span>
         </button>
         <span className="text-[10px] text-text-muted">
-          {currentHint + 1}/{hints.length}
+          {currentHint}/{hints.length}
         </span>
       </div>
-      {currentHint < hints.length && (
+      {currentHint > 0 && currentHint <= hints.length && (
         <div className="rounded-lg border border-border bg-surface/30 p-3 text-xs text-text-secondary">
-          {hints[currentHint]}
+          {hints[currentHint - 1]}
         </div>
       )}
     </div>
