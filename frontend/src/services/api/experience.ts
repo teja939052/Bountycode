@@ -40,11 +40,11 @@ export const experienceApi = {
           })),
         }));
       case "practice":
-        return request("/api/v1/questions/browse").then((a: any[]) => ({
+        return request<{questions: any[]}>("/api/v1/questions/browse").then((a) => ({
           kind: "practice",
-          activities: (a ?? []).map((q: any) => ({
+          activities: (a.questions ?? []).map((q: any) => ({
             id: q.id ?? q.slug,
-            title: q.title ?? q.slug,
+            title: q.title ?? q.question ?? q.id,
             domain: q.topic ?? "programming",
             kind: q.kind ?? "practice",
             minutes: q.estimated_minutes ?? 15,
@@ -152,7 +152,7 @@ export const experienceApi = {
         } as LinkTarget);
       }
       case "launch_activity": {
-        return experienceApi.load({ area: "practice", id: command.activity_id });
+        throw new Error("Practice session integration is not yet available.");
       }
       case "launch_skill": {
         return experienceApi.load({ area: "journey", id: command.skill_id });
