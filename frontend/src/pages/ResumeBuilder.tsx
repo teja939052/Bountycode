@@ -68,7 +68,7 @@ export default function ResumeBuilder() {
   const handleExport = async (format) => {
     if (!resumeId) return;
     try {
-      const blob = await api.exportResume(resumeId, format);
+      const blob = await api.resume.exportResume(resumeId, format === "pdf" ? "pdf" : "docx");
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
