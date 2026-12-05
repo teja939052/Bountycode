@@ -90,8 +90,6 @@ interface LevelContent {
     description?: string;
     hint?: string;
     mental_model?: string;
-  mastery?: string;
-  mastery_evidence?: string[];
     xp_reward?: number;
     rarity?: string;
     color?: string;
@@ -109,6 +107,8 @@ interface LevelContent {
   story?: { location?: string; npc?: string; line?: string };
   tutor?: { name?: string; avatar?: string; discover?: string; explain?: string };
   mental_model?: string;
+  mastery?: string;
+  mastery_evidence?: string[];
 }
 
 type StepType =
