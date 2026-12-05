@@ -92,40 +92,25 @@ async def get_study_today(user=Depends(get_current_user), budget_minutes: Option
 
 @router.post("/activity")
 async def record_study_activity(activity: ActivityRecord, user=Depends(get_current_user)):
-    """Record a learning activity through the canonical pipeline.
-
-    Server-authoritative when attempt_id is provided: resolves score and
-    correctness from the referenced attempt record.
-
-    Legacy mode (no attempt_id): forwards activity_type, score, and
-    metadata through record_learning_activity for downstream validation.
-    Clients cannot set mastery outcomes or fabricate rewards.
-    """
-    from app.services.adaptive_learning import record_learning_activity
-
+    """Acknowledge an owned, already recorded attempt. Never write duplicate evidence."""
+    from app.repositories.learning import LearningAttemptRepository
     uid = user.get("id") or user.get("_id")
     if not uid:
-        raise HTTPException(status_code=401, detail="Unauthenticated")
-
-    event: Dict[str, Any] = {
-        "activity_type": activity.activity_type,
-        "action": activity.action,
-        "activity_data": {**activity.activity_data, **activity.metadata},
-        # award_reward is resolved server-side from attempt evidence
-    }
-
-    if activity.attempt_id:
-        # Validate attempt_id is a valid UUID
-        try:
-            UUID(activity.attempt_id)
-        except (ValueError, AttributeError):
-            raise HTTPException(status_code=400, detail="Invalid attempt_id")
-        event["attempt_id"] = activity.attempt_id
-    else:
+        raise HTTPException(401, "Unauthenticated")
+    if not activity.attempt_id:
         raise HTTPException(422, "A server-graded attempt reference is required")
-
-    result = await record_learning_activity(str(uid), event)
-    return {"success": True, "result": result}
+    try:
+        attempt_id = UUID(activity.attempt_id)
+        user_id = UUID(str(uid))
+    except (ValueError, TypeError):
+        raise HTTPException(422, "Invalid attempt reference")
+    async with get_session_factory()() as session:
+        attempt = await LearningAttemptRepository(session).get_by_id(attempt_id)
+        if attempt is None or attempt.user_id != user_id:
+            raise HTTPException(404, "Attempt not found")
+        return {"success": True, "result": {"attempt_id": str(attempt.id),
+                "score": attempt.score, "passed": attempt.passed,
+                "evidence_type": attempt.evidence_type, "already_recorded": True}}
 
 
 # Study preferences use a namespaced key in the existing onboarding JSONB
