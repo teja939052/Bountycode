@@ -715,11 +715,11 @@ const TreeLab = ({
             <div className="rounded-lg border border-border bg-surface p-3 text-[11px]">
               <div className="font-bold text-text-primary mb-2">Operations</div>
               <div className="space-y-1">
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("insert")} disabled={sessionError !== null}>Insert</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("search")} disabled={sessionError !== null}>Search</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("delete")} disabled={sessionError !== null}>Delete</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("traverse")} disabled={sessionError !== null}>Traverse</Button>
-                <Button variant="outline" size="xs" className="w-full justify-start" onClick={() => runOperation("balance")} disabled={sessionError !== null}>Balance Check</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("insert")} disabled={sessionError !== null}>Insert</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("search")} disabled={sessionError !== null}>Search</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("delete")} disabled={sessionError !== null}>Delete</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("traverse")} disabled={sessionError !== null}>Traverse</Button>
+                <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => runOperation("balance")} disabled={sessionError !== null}>Balance Check</Button>
               </div>
             </div>
           </div>
