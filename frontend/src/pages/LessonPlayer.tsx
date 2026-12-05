@@ -448,10 +448,10 @@ export default function LessonPlayer() {
     setSaving(true);
     setAssessmentError("");
     try {
-      const result = await api.post("/api/v1/lessons/formative-check", {
+      const result = await api.lessons.formativeCheck({
         lesson_id: lessonSlug,
         answers: assessmentAnswers,
-      }) as any;
+      });
       setAssessmentResult(result);
       setAssessmentError(result.passed
         ? "Knowledge check passed. Verified completion and mastery are not recorded by this check."
