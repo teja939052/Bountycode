@@ -218,6 +218,8 @@ class PostgresLearningService:
         }
         fingerprint = _compute_fingerprint(fingerprint_payload)
 
+        # Serialize all canonical writes for this learner, including first skill-state creation.
+        await session.execute(select(User.id).where(User.id == user_id).with_for_update())
         # -- Idempotency: check by idempotency_key directly --
         if idempotency_key:
             existing = await self.attempt_repo.get_by_idempotency_key(user_id, idempotency_key)
@@ -453,7 +455,7 @@ class PostgresLearningService:
                 from app.services.question_store import get_grading_question
                 released = await get_grading_question(question_id, session=session, version=content_version, lock=True)
                 eligible = bool(released and released.get("skill_id") == skill.name)
-            independent = eligible and hints_used == 0 and attempt_number == 1
+            independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
 
             # 2. Determine diagnosis codes (server-computed on failure)
             passed = score >= 7
@@ -500,7 +502,7 @@ class PostgresLearningService:
                     "company": company,
                     "content_version": content_version,
                     "grading_version": grading_version,
-                    "difficulty": activity_data.get("difficulty"),
+                    "difficulty": released.get("difficulty") if eligible else None,
                     "trust_status": "TRUSTED" if eligible else "UNVERIFIED",
                     "server_graded": eligible,
                     "verification_version": activity_data.get("verification_version"),
@@ -540,29 +542,13 @@ class PostgresLearningService:
                 )
                 mastery_before = existing_state.mastery_level if existing_state else None
 
-                from app.services.mastery_engine import record_solve
-                mastery_result = record_solve(
-                    topic=activity_data.get("topic", "unknown"),
-                    sub_topic=activity_data.get("sub_topic", "general"),
-                    question_id=question_id or "",
-                    question_type=activity_data.get("question_type", "coding"),
-                    difficulty=activity_data.get("difficulty", "medium"),
-                    is_correct=passed,
-                    trust_status=activity_data.get("trust_status", "unverified"),
-                    is_transfer=bool(activity_data.get("is_transfer", False)),
-                    existing_stats=activity_data.get("existing_stats"),
-                    prerequisite_skills=activity_data.get("prerequisite_skills"),
-                    prerequisites_met=bool(activity_data.get("prerequisites_met", True)),
-                )
-
+                from app.services.evidence_aggregate import independent_rows, independent_summary
+                summary = independent_summary(await independent_rows(session, user_id, skill_uuid))
+                mastery_after = f"level_{summary['level']}"
                 await self.skill_state_repo.create_or_update(
-                    user_id=user_id,
-                    skill_id=skill_uuid,
-                    score=int(score),
-                    mastery_level=f"level_{mastery_result['current_level']}",
-                    total_attempts=mastery_result["total_attempts"],
+                    user_id=user_id, skill_id=skill_uuid, score=summary["score"],
+                    mastery_level=mastery_after, total_attempts=summary["distinct_questions"],
                 )
-                mastery_after = f"level_{mastery_result['current_level']}"
                 bkt_updated = True
 
                 # Record BKT observation (one per encounter)
@@ -572,8 +558,8 @@ class PostgresLearningService:
                         encounter_id=encounter_id_obj,
                         skill_id=skill_uuid,
                         score=int(score),
-                        mastery_level=f"level_{mastery_result['current_level']}",
-                        evidence_count=mastery_result["unique_questions_attempted"],
+                        mastery_level=mastery_after,
+                        evidence_count=summary["distinct_questions"],
                         score_at_snapshot=int(score),
                     )
                 )
@@ -583,8 +569,8 @@ class PostgresLearningService:
                 await snapshot_repo.create({
                     "user_id": user_id,
                     "skill_id": skill_uuid,
-                    "mastery_level": f"level_{mastery_result['current_level']}",
-                    "evidence_count": mastery_result["unique_questions_attempted"],
+                    "mastery_level": mastery_after,
+                    "evidence_count": summary["distinct_questions"],
                     "score_at_snapshot": int(score),
                 })
 
@@ -610,7 +596,7 @@ class PostgresLearningService:
                             )
                             state.interval = existing_card.interval
                             state.repetitions = existing_card.repetitions
-                            state.ease_factor = existing_card.ease_factor / 1000.0
+                            state.ease_factor = min(5.0, max(1.3, existing_card.ease_factor / 1000.0))
                             state.next_review = existing_card.next_review
                         else:
                             state = engine.create_new_card(
@@ -629,7 +615,8 @@ class PostgresLearningService:
                             ease_factor=round(state.ease_factor * 1000),
                         )
                 except Exception as exc:
-                    logger.warning("SRS update skipped for %s: %s", user_id, exc)
+                    logger.exception("SRS write failed for %s", user_id)
+                    raise
 
             # 7. Repair mission on failure
             repair_id = None
@@ -677,7 +664,8 @@ class PostgresLearningService:
                             })
                         )
                 except Exception as exc:
-                    logger.warning("Auto-repair mission failed for %s: %s", user_id, exc)
+                    logger.exception("Repair write failed for %s", user_id)
+                    raise
 
             # ── Mission lifecycle transitions ──
             # Completion driven by canonical activity completion, not client click.
@@ -762,7 +750,8 @@ class PostgresLearningService:
                         xp_awarded = int(prac_result.get("xp_gained", 0) or 0)
                         diamonds = xp_awarded
                 except Exception as exc:
-                    logger.warning("Gamification record failed for %s: %s", user_id, exc)
+                    logger.exception("Reward write failed for %s", user_id)
+                    raise
 
         return {
             "recorded": True,
