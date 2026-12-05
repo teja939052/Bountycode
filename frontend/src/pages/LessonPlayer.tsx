@@ -669,6 +669,9 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
+  const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
+    candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
+  );
   const progress = ((currentStep + 1) / (lesson.steps.length + 1)) * 100;
   const preferredLanguage = String(learnerProfile?.preferred_language || "cpp").toLowerCase();
   const preferredLanguageLabel = ({
@@ -1206,6 +1209,9 @@ export default function LessonPlayer() {
                 <p className="text-sm leading-6 text-text-primary">
                   {answerResult.explanation || "Review the worked example and try the concept again."}
                 </p>
+                {!answerResult.correct && repairTeachingStep?.step_id && (
+                  <LessonExplanation key={lessonSlug + ":repair:" + currentStep} lessonId={lessonSlug} stepId={repairTeachingStep.step_id} intervention />
+                )}
                 {!answerResult.correct && step.step_type !== "code_lab" && (
                   <button
                     type="button"
