@@ -8,6 +8,8 @@ export default function LessonExplanation({ lessonId, stepId, intervention = fal
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const lock = useRef(false);
+  const requestAbort = useRef<AbortController | null>(null);
+  useEffect(() => () => requestAbort.current?.abort(), []);
   const spoken = useRef<SpeechSynthesisUtterance | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const voiceSupported = typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
@@ -29,18 +31,22 @@ export default function LessonExplanation({ lessonId, stepId, intervention = fal
     lock.current = true;
     setBusy(true);
     setError("");
+    setReply(null);
+    const controller = new AbortController();
+    requestAbort.current = controller;
     try {
       const result = await requestWithRetry<Reply>("/api/v1/captain-byte/lesson-explanation", {
         method: "POST",
+        signal: controller.signal,
         body: JSON.stringify({ lesson_id: lessonId, step_id: stepId, student_message: text.trim() }),
       }, 0);
       if (!result || typeof result.message !== "string" || !result.message.trim()) throw new Error("No explanation returned");
-      setReply(result);
+      if (!controller.signal.aborted) setReply(result);
     } catch {
-      setError("Captain Byte is unavailable. You can still continue with the authored lesson.");
+      if (!controller.signal.aborted) setError("Captain Byte is unavailable. You can still continue with the authored lesson.");
     } finally {
       lock.current = false;
-      setBusy(false);
+      if (!controller.signal.aborted) setBusy(false);
     }
   }
   return <details open={intervention || undefined} className="mt-6 rounded-xl border border-emerald-500/30 p-4">
