@@ -53,6 +53,25 @@ export type CurriculumActionResponse = {
 };
 
 export const curriculumApi = {
+  // Existing catalog metadata endpoints; distinct from owned runtime sessions.
+  getMeta: () => request("/api/v1/curriculum/meta"),
+  getStats: () => request("/api/v1/curriculum/stats"),
+  listPhases: () => request("/api/v1/curriculum/phases"),
+  listRoles: () => request("/api/v1/curriculum/roles"),
+  getRoleDetail: (roleId:string) => request("/api/v1/curriculum/roles/"+encodeURIComponent(roleId)),
+  getRolePhase: (roleId:string,phaseId:string) => request("/api/v1/curriculum/roles/"+encodeURIComponent(roleId)+"/phase/"+encodeURIComponent(phaseId)),
+  listModules: (filters:Record<string,unknown>={}) => {
+    const q=new URLSearchParams();
+    for(const k of ["phase","topic","difficulty"])if(typeof filters[k]==="string"&&filters[k])q.set(k,String(filters[k]));
+    return request("/api/v1/curriculum/modules?"+q.toString());
+  },
+  getModuleDetail: (id:string) => request("/api/v1/curriculum/modules/"+encodeURIComponent(id)),
+  listCompanies: () => request("/api/v1/curriculum/companies"),
+  getCompanyDetail: (id:string) => request("/api/v1/curriculum/companies/"+encodeURIComponent(id)),
+  getCurriculumPath: (roleId:string,company?:string|null) => {
+    const q=new URLSearchParams({role_id:roleId});if(company)q.set("company",company);
+    return request("/api/v1/curriculum/path?"+q.toString());
+  },
   /** List curriculum topics with their activities (public metadata only). */
   catalog: () =>
     request<CurriculumCatalogResponse>("/api/v1/learning-studio/curriculum/catalog", {
