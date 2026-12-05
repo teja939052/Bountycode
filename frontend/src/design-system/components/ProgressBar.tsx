@@ -23,12 +23,12 @@ const sizeStyles: Record<ProgressBarProps["size"], string> = {
 
 const colorStyles: Record<ProgressBarProps["color"], string> = {
   primary: colors.brand.primary,
-  xp: colors.semantic.xp,
-  achievement: colors.semantic.achievement,
-  boss: colors.semantic.boss,
-  info: colors.semantic.info,
-  success: colors.semantic.success,
-  warning: colors.semantic.warning,
+  xp: colors.brand.primary,
+  achievement: colors.semantic.success.DEFAULT,
+  boss: colors.semantic.warning.DEFAULT,
+  info: colors.semantic.info.DEFAULT,
+  success: colors.semantic.success.DEFAULT,
+  warning: colors.semantic.warning.DEFAULT,
 };
 
 export function ProgressBar({
@@ -70,7 +70,7 @@ export function ProgressBar({
         aria-valuenow={percentage}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label={label || "Progress"}
+        aria-label={typeof label === "string" ? label : "Progress"}
       >
         <div
           className={`
@@ -85,7 +85,7 @@ export function ProgressBar({
           }}
         />
       </div>
-      <style jsx={true as any}>{`
+      <style>{`
         @keyframes stripe {
           from { background-position: 0 0; }
           to { background-position: 40px 0; }
