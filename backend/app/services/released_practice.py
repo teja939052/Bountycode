@@ -24,7 +24,7 @@ def _question_id(row):
     return row.lesson_id[len(PREFIX):]
 
 def _eligible(q):
-    if q is None or q.get("format") != "single":
+    if q is None or q.get("format") != "single" or q.get("assessment_only") is True:
         raise HTTPException(404, "Released multiple-choice practice is unavailable")
     return q
 
