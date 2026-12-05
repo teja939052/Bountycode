@@ -28,6 +28,7 @@ const binarySearchTrace = (array: number[], target: number) => {
     mid: number;
     array: number[];
     target: number;
+    direction?: "left" | "right";
   }> = [];
 
   let low = 0;
@@ -67,13 +68,13 @@ const BinarySearchLab = ({
   className,
 }: BinarySearchLabProps) => {
   const initialArray = Array.isArray(parameters?.array)
-    ? (parameters.array as number[]).slice()
+    ? parameters.array.filter((v): v is number => typeof v === "number" && Number.isFinite(v)).slice(0, 20).sort((a,b)=>a-b)
     : DEFAULT_ARRAY;
-  const initialTarget = Number(parameters?.target) || DEFAULT_TARGET;
+  const initialTarget = typeof parameters?.target === "number" && Number.isFinite(parameters.target) ? parameters.target : DEFAULT_TARGET;
 
   const [array, setArray] = useState<number[]>(initialArray);
   const [target, setTarget] = useState<number>(initialTarget);
-  const [frames] = useMemo<SearchFrame[]>(() => binarySearchTrace(array, target), [array, target]);
+  const frames = useMemo<SearchFrame[]>(() => binarySearchTrace(array, target), [array, target]);
   const [stepIndex, setStepIndex] = useState(0);
   const [predictions, setPredictions] = useState<Set<number>>(new Set());
 
@@ -142,7 +143,7 @@ const BinarySearchLab = ({
   const submitPrediction = useCallback(
     (predictedMid: number) => {
       if (!current || current.type !== "compare") return;
-      const next = frames[stepIndex + 1];
+      const next = frames.slice(stepIndex + 1).find(f => f.type !== "move");
       const correct =
         next &&
         (next.type === "compare" || next.type === "found") &&
@@ -162,7 +163,7 @@ const BinarySearchLab = ({
     [current, stepIndex, frames, onAction]
   );
 
-  const isPredictionSubmitted = stepIndex > 0 && predictions.has(stepIndex - 1);
+  const isPredictionSubmitted = predictions.has(stepIndex);
 
   const isScored = parameters?.scored === true;
   const sessionError = isScored && (!sessionId || !sessionStudentId)
@@ -286,7 +287,7 @@ const BinarySearchLab = ({
                     <Button
                       key={i}
                       variant="outline"
-                      size="xs"
+                      size="sm"
                       onClick={() => submitPrediction(i)}
                       disabled={i < current.low || i > current.high}
                     >
