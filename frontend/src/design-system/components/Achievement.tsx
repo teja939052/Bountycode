@@ -207,7 +207,7 @@ export function Achievement({
                 value={progress}
                 max={maxProgress}
                 size="sm"
-                color={rarity === "legendary" ? "achievement" : rarity === "epic" ? "rare" : rarity === "rare" ? "info" : rarity === "uncommon" ? "info" : "primary"}
+                color={rarity === "legendary" ? "achievement" : rarity === "epic" ? "achievement" : rarity === "rare" ? "info" : rarity === "uncommon" ? "info" : "primary"}
                 showLabel
               />
             </div>
