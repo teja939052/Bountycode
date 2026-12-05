@@ -856,7 +856,7 @@ export default function LessonPlayer() {
 
           {step.content && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
-            : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)
+            : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
           {foundationDemo && <FoundationDemo key={lessonSlug + ":" + foundationDemo.id} demo={foundationDemo} preferredLanguage={preferredLanguage}/>}
 
