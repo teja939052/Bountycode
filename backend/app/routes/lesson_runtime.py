@@ -17,6 +17,7 @@ from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
 from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
+from app.content.lesson_public import public_lesson_content
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -270,16 +271,16 @@ async def get_simulation_view(
 
 
 @router.get("/content/{slug}")
-async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1)):
+async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1), user=Depends(get_current_user)):
     """Get lesson content by slug for frontend rendering."""
     lesson = LESSON_CONTENT_CACHE.get(slug)
-    if lesson is None:
-        raise HTTPException(status_code=404, detail=f"Lesson not found: {slug}")
-    return lesson
+    if lesson is None or not is_servable(slug):
+        raise HTTPException(status_code=404, detail="Lesson not available")
+    return public_lesson_content(lesson)
 
 
 @router.get("/content")
-async def list_lesson_content():
+async def list_lesson_content(user=Depends(get_current_user)):
     """List all available lesson content slugs."""
     return {
         "lessons": [
@@ -290,6 +291,6 @@ async def list_lesson_content():
                 "canonical_skill": ldict.get("canonical_skill", ""),
                 "estimated_minutes": ldict.get("estimated_minutes", 15),
             }
-            for lid, ldict in LESSON_CONTENT_CACHE.items()
+            for lid, ldict in LESSON_CONTENT_CACHE.items() if is_servable(lid)
         ]
     }
