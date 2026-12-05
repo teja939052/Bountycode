@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -24,15 +24,18 @@ import {requestWithRetry} from "../services/api/request";
 import type {StudyProfile} from "../components/learning/experience/contracts";
 import LessonExplanation from "../components/learning/LessonExplanation";
 import CaptainConcept from "../components/learning/CaptainConcept";
-import FoundationDemo from "../components/learning/foundation-labs/FoundationDemo";
+
 import { demoForLesson } from "../components/learning/foundation-labs/registry";
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
 import CodeTracer from "../components/learning/CodeTracer";
 import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBuilder, MemoryDiagram, AlgorithmDesigner } from "../components/learning";
-import LearningResourcesPanel from "../components/learning/LearningResourcesPanel";
+
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
+
+const FoundationDemo = lazy(() => import("../components/learning/foundation-labs/FoundationDemo"));
+const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
 type Step = {
   step_id?: string;
@@ -135,6 +138,7 @@ export default function LessonPlayer() {
     reading: { label: "Reading mode", description: "Keep the full concept guide, worked examples and common mistakes open while learning." },
   }[learningPreference] || { label: "Balanced mode", description: "Read the concept, follow a worked example, then practise it." };
 
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [lesson, setLesson] = useState<LessonContent | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(0);
@@ -204,11 +208,8 @@ export default function LessonPlayer() {
     setCodeLabResult(null);
     setHintsRevealed(0);
 
-    Promise.all([
-      api.lessons.get(lessonSlug),
-      api.lessons.progress().catch(() => null),
-    ])
-      .then(([lessonResponse]: [any, any]) => {
+    api.lessons.get(lessonSlug)
+      .then((lessonResponse: any) => {
         if (cancelled) return;
         const payload = lessonResponse?.data ?? lessonResponse;
         if (!payload || !Array.isArray(payload.steps) || payload.steps.length === 0) throw new Error("Invalid lesson response");
@@ -792,7 +793,7 @@ export default function LessonPlayer() {
         </section>
       ) : null}
 
-      <details className="mb-4"><summary className="cursor-pointer text-sm">Optional learning resources</summary><LearningResourcesPanel domain={lesson.domain} topic={[lessonSlug, lesson.title, ...(lesson.concepts || [])].join(" ")} /></details>
+      <details className="mb-4" onToggle={event=>setResourcesOpen(event.currentTarget.open)}><summary className="cursor-pointer text-sm">Optional learning resources</summary>{resourcesOpen&&<Suspense fallback={<p role="status">Loading resources…</p>}><LearningResourcesPanel domain={lesson.domain} topic={[lessonSlug, lesson.title, ...(lesson.concepts || [])].join(" ")} /></Suspense>}</details>
 
       {(lesson.worked_examples?.length || lesson.common_misconceptions?.length || lesson.company_applications?.length || lesson.srs_cards?.length) ? (
         <details  className="mb-4 rounded-2xl border border-white/10 bg-surface-base/70 p-4">
@@ -858,7 +859,7 @@ export default function LessonPlayer() {
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
-          {foundationDemo && <FoundationDemo key={lessonSlug + ":" + foundationDemo.id} demo={foundationDemo} preferredLanguage={preferredLanguage}/>}
+          {foundationDemo && <Suspense fallback={<p role="status">Loading learning lab…</p>}><FoundationDemo key={lessonSlug + ":" + foundationDemo.id} demo={foundationDemo} preferredLanguage={preferredLanguage}/></Suspense>}
 
           {step.example && (
             <div className="rounded-xl border border-white/5 bg-white/5 p-4 mb-4">
