@@ -1,0 +1,134 @@
+"""Independent single-question concept checks using the existing session table.
+
+No client-selected question, grading key, hint, score or transfer flag.
+Reserved releases are reviewed separately from formative practice.
+"""
+from datetime import datetime, timezone
+from uuid import UUID
+from fastapi import HTTPException
+from sqlalchemy import select
+from app.models.identity import User
+from app.models.learning import LearningSession, QuestionEncounter, Skill
+from app.services.question_store import reserved_assessment_items, get_grading_question
+from app.services.released_practice import choice_verdict
+from app.services.postgres_learning import PostgresLearningService
+from app.services.skill_taxonomy import is_canonical
+
+PREFIX = "released-assessment:"
+STATE = "independent_assessment"
+
+async def _lock_user(session, uid):
+    if (await session.execute(select(User.id).where(User.id == uid).with_for_update())).scalar_one_or_none() is None:
+        raise HTTPException(404, "User not found")
+
+async def _sessions(session, uid):
+    return (await session.execute(select(LearningSession).where(
+        LearningSession.user_id == uid, LearningSession.state == STATE
+    ).order_by(LearningSession.created_at))).scalars().all()
+
+async def _seen(session, uid):
+    encounters = (await session.execute(select(QuestionEncounter.question_id).where(
+        QuestionEncounter.user_id == uid
+    ))).scalars().all()
+    practice = (await session.execute(select(LearningSession.lesson_id).where(
+        LearningSession.user_id == uid, LearningSession.lesson_id.startswith("released-practice:")
+    ))).scalars().all()
+    return set(encounters) | {p.removeprefix("released-practice:") for p in practice}
+
+async def catalog(session, uid):
+    rows = await _sessions(session, uid)
+    seen = await _seen(session, uid)
+    active = {r.simulation_states.get("skill_id"): r.lesson_id.removeprefix(PREFIX)
+              for r in rows if not r.completed}
+    installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
+    groups = {}
+    for q in await reserved_assessment_items(session):
+        skill = q["skill_id"]
+        if skill not in installed or not is_canonical(skill):
+            continue
+        if q["id"] not in seen or active.get(skill) == q["id"]:
+            entry = groups.setdefault(skill, {"skill_id":skill,"available":0})
+            entry["available"] += 1
+    return sorted(groups.values(), key=lambda x:x["skill_id"])
+
+def _valid(q, skill):
+    return bool(q and q.get("assessment_only") is True and q.get("format") == "single" and q.get("skill_id") == skill)
+
+def _view(row, q):
+    return {"session_id":str(row.id), "question":{
+        "id":q["id"],"version":q["version"],"encounter_id":row.simulation_states["encounter_id"],
+        "prompt":q["question"],"format":"single",
+        "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]},
+        "completed":row.completed,"result":(row.step_results or {}).get("result")}
+
+async def start(session, uid, skill):
+    if not is_canonical(skill):
+        raise HTTPException(422, "Unknown skill")
+    await _lock_user(session, uid)
+    installed = (await session.execute(select(Skill.id).where(Skill.name == skill, Skill.is_active.is_(True)))).scalar_one_or_none()
+    if installed is None:
+        raise HTTPException(409, "Skill is not installed")
+    rows = await _sessions(session, uid)
+    for row in rows:
+        if row.completed or row.simulation_states.get("skill_id") != skill:
+            continue
+        q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True)
+        if _valid(q, skill):
+            return _view(row,q)
+        raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
+    seen = await _seen(session,uid)
+    reserved = await reserved_assessment_items(session, skill)
+    used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
+    for candidate in reserved:
+        if candidate["id"] in seen or candidate["id"] in used:
+            continue
+        q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True)
+        if not _valid(q,skill):
+            continue
+        row = LearningSession(user_id=uid,lesson_id=PREFIX+q["id"],content_version=q["version"],
+            state=STATE,current_step_index=0,step_results={},submissions=[],hints_used={},
+            simulation_states={},max_retries_per_step=1,completed=False)
+        session.add(row)
+        await session.flush()
+        encounter = QuestionEncounter(user_id=uid,assessment_session_id=row.id,question_id=q["id"])
+        session.add(encounter)
+        await session.flush()
+        row.simulation_states = {"skill_id":skill,"encounter_id":str(encounter.id)}
+        await session.flush()
+        return _view(row,q)
+    raise HTTPException(409, "No unused released assessment question for this skill")
+
+async def answer(session, uid, session_id, operation_id, option_id, version):
+    await _lock_user(session, uid)
+    row = (await session.execute(select(LearningSession).where(
+        LearningSession.id == session_id,LearningSession.user_id == uid,LearningSession.state == STATE
+    ).with_for_update())).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(404,"Assessment not found")
+    if row.content_version != version:
+        raise HTTPException(409,"Assessment version changed")
+    prior = (row.step_results or {}).get("submission")
+    if prior:
+        if prior != {"operation_id":str(operation_id),"option_id":option_id}:
+            raise HTTPException(409,"Assessment already answered")
+        return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"]}
+    q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=version,lock=True)
+    if not _valid(q,row.simulation_states["skill_id"]):
+        raise HTTPException(409,"Assessment release no longer available")
+    verdict = choice_verdict(q,option_id)
+    result = await PostgresLearningService(session).record_activity(
+        user_id=uid,activity_type="assessment",score=10 if verdict["correct"] else 0,
+        activity_data={"skill_id":q["skill_id"],"question_id":q["id"],
+            "content_version":version,"grading_version":"reserved-mcq-v1",
+            "server_graded":True,"submitted_answer":option_id,"source":"released_assessment",
+            "idempotency_key":"assessment:"+str(row.id),"hints_used":0,"attempt_number":1},
+        award_reward=False,assessment_session_id=row.id,encounter_id=UUID(row.simulation_states["encounter_id"]))
+    if not result.get("bkt_updated"):
+        raise HTTPException(409,"Independent evidence was not accepted")
+    outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
+        "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"]}
+    row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
+    row.completed = True
+    row.completed_at = datetime.now(timezone.utc)
+    await session.flush()
+    return {"session_id":str(row.id),"completed":True,"result":outcome}
