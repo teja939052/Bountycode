@@ -105,7 +105,7 @@ export function Achievement({
               strokeLinejoin="round"
               className={`
                 transition-colors duration-300
-                ${isUnlocked ? `text-${rarity === "legendary" ? "achievement" : rarity === "epic" ? "rare" : rarity === "rare" ? "info" : rarity === "uncommon" ? "info" : "primary"}` : "text-text-dim"}
+                ${isUnlocked ? `text-${rarity === "legendary" ? "achievement" : rarity === "epic" ? "info" : rarity === "rare" ? "info" : rarity === "uncommon" ? "info" : "primary"}` : "text-text-dim"}
               `}
             >
               {rarity === "legendary" && (
