@@ -1180,7 +1180,7 @@ export default function LessonPlayer() {
             )}
 
             {step.step_id && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string) && step.content && (
-              <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id}/>
+              <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id} content={step.content} example={step.example} reason={step.tip}/>
             )}
 
             {showExplanation && answerResult && (
@@ -1204,7 +1204,7 @@ export default function LessonPlayer() {
                   {answerResult.explanation || "Review the worked example and try the concept again."}
                 </p>
                 {!answerResult.correct && repairTeachingStep?.step_id && (
-                  <LessonExplanation key={lessonSlug + ":repair:" + currentStep} lessonId={lessonSlug} stepId={repairTeachingStep.step_id} intervention />
+                  <LessonExplanation key={lessonSlug + ":repair:" + currentStep} lessonId={lessonSlug} stepId={repairTeachingStep.step_id} content={repairTeachingStep.content} example={repairTeachingStep.example} reason={answerResult.explanation} intervention />
                 )}
                 {!answerResult.correct && step.step_type !== "code_lab" && (
                   <button
