@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Terminal, Play, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -75,67 +75,28 @@ export default function CodeSandbox({
     setAttempts((a) => a + 1);
     setSubmitted(true);
 
-    // Submit to backend for server-authoritative evaluation
-    const sid = sessionId;
-    const sStudentId = sessionStudentId;
+    const sid = sessionId || sessionIdFromProp;
+    if (!sid || !sessionStudentId) {
+      setResult(null);
+      setFeedback("An authorized lesson session is required to grade code.");
+      return;
+    }
     try {
-      if (sid && sStudentId) {
-      try {
-        const result = await api.lessonRuntime.submitInteraction(
-          sid,
-          sStudentId,
-          "run_tests",
-          {
-            submission_id: `cs_${Date.now()}`,
-            code,
-          }
-        );
-
-        setResult({
-          success: result.correct ?? false,
-          passed: result.correct ?? false,
-          stdout: result.feedback || "",
-          stderr: "",
-          testResults: [],
-        });
-
-        if (result.correct === true) {
-          setFeedback("All tests passed! Code is correct.");
-          onAction?.("complete", {});
-        } else {
-          setFeedback(result.feedback || "Some tests failed. Check your implementation.");
-          onAction?.("submit_answer", { code, correct: false });
-        }
-      } catch (err: any) {
-        setError(err?.message || "Submission failed");
-      }
-    }
-  } catch {
-    // Local evaluation fallback
-      let passed = true;
-      const testResults = testCases.map((tc) => ({
-        passed: true,
-        expected: tc.expected,
-        actual: tc.expected,
-      }));
-
+      const result = await api.lessonRuntime.submitInteraction(
+        sid, sessionStudentId, "run_tests",
+        { submission_id: crypto.randomUUID(), code }
+      );
       setResult({
-        success: passed,
-        passed,
-        stdout: "Code executed locally (server unavailable)",
-        stderr: "",
-        testResults,
+        success: result.correct === true, passed: result.correct === true,
+        stdout: result.feedback || "", stderr: "", testResults: [],
       });
-
-      if (passed) {
-        setFeedback("All tests passed! Code is correct.");
-        onAction?.("complete", {});
-      } else {
-        setFeedback("Some tests failed. Check your implementation.");
-        onAction?.("submit_answer", { code, correct: false });
-      }
+      setFeedback(result.feedback || "Server returned no verified verdict.");
+      if (result.correct === true) onAction?.("complete", {});
+    } catch {
+      setResult(null);
+      setFeedback("Grading unavailable. No successful result was recorded.");
     }
-  }, [code, skillId, sessionId, sessionStudentId, testCases, onAction]);
+  }, [code, sessionId, sessionStudentId, sessionIdFromProp, onAction]);
 
   const handleReset = useCallback(() => {
     setCode(starterCode);
