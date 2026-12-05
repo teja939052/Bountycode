@@ -60,3 +60,5 @@ const LinkedNode = forwardRef<HTMLDivElement, LinkedNodeProps>(
 
 LinkedNode.displayName = "LinkedNode";
 export default LinkedNode;
+
+export { LinkedNode };
