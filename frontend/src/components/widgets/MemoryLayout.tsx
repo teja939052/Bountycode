@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MemoryChip, ArrowLeftRight } from "lucide-react";
+import { Cpu, ArrowLeftRight } from "lucide-react";
 import { Card } from "@/components/design-system/Card";
 
 interface MemoryLayoutProps {
