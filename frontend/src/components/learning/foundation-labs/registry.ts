@@ -9,7 +9,10 @@ import {binarySearch} from "./binarySearch";
 import {prefixSums} from "./prefixSums";
 import {linearSearch} from "./linearSearch";
 import {bubbleSort} from "./bubbleSort";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort].map(d=>[d.id,d]));
+import {stackQueue} from "./stackQueue";
+import {recursion} from "./recursion";
+import {hashing} from "./hashing";
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
@@ -20,5 +23,6 @@ const bySlug:Readonly<Record<string,string>>={
  "dsa_binary_search_01":"binary-search",
  "searching_basics":"linear-search",
  "sorting_basics":"bubble-sort","arrays_basics":"arrays",
+ "stacks_queues":"stack-queue","recursion_basics":"recursion","hashing_basics":"hashing",
 };
 export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
