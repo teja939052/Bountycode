@@ -18,6 +18,7 @@ from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_public import public_lesson_content
+from app.content.lesson_access import lesson_available, preview_enabled
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -134,7 +135,7 @@ async def start_session(
 
 @router.post("/{session_id}/interact", response_model=InteractResponse)
 async def interact(
-    session_id: str = FastAPIPath(..., min_length=1),
+    session_id: UUID = FastAPIPath(...),
     req: InteractRequest = ...,
     user=Depends(get_current_user),
 ):
@@ -187,7 +188,7 @@ async def interact(
         action_payload["code"] = req.code
 
     result, error = await LESSON_RUNTIME.submit_interaction(
-        session_id=session_id,
+        session_id=str(session_id),
         student_id=student_id,
         action=req.action,
         action_payload=action_payload,
@@ -281,7 +282,7 @@ async def get_simulation_view(
 async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1), user=Depends(get_current_user)):
     """Get lesson content by slug for frontend rendering."""
     lesson = LESSON_CONTENT_CACHE.get(slug)
-    if lesson is None or not is_servable(slug):
+    if not lesson_available(lesson, slug, preview=preview_enabled()):
         raise HTTPException(status_code=404, detail="Lesson not available")
     return public_lesson_content(lesson)
 
@@ -298,6 +299,6 @@ async def list_lesson_content(user=Depends(get_current_user)):
                 "canonical_skill": ldict.get("canonical_skill", ""),
                 "estimated_minutes": ldict.get("estimated_minutes", 15),
             }
-            for lid, ldict in LESSON_CONTENT_CACHE.items() if is_servable(lid)
+            for lid, ldict in LESSON_CONTENT_CACHE.items() if lesson_available(ldict, lid, preview=preview_enabled())
         ]
     }
