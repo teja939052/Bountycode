@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 
 from app.middleware.auth import get_current_user
+from app.content.lesson_public import public_lesson_content
 from app.content.curriculum.role_curriculum import (
     ROLE_CURRICULA,
     ROLE_DISPLAY_ORDER,
@@ -199,7 +200,7 @@ async def get_skill_detail(role_id: str, skill_id: str):
     for module_id in skill.get("learning_module_ids", []):
         module = get_learning_module(module_id)
         if module:
-            learning_modules.append(module)
+            learning_modules.append(public_lesson_content(module))
 
     return {
         "skill_id": skill_id,
@@ -246,7 +247,7 @@ async def get_role_phase(role_id: str, phase_id: str):
     for module_id in module_ids:
         module = get_learning_module(module_id)
         if module:
-            modules.append({**module, "id": module_id})
+            modules.append({**public_lesson_content(module), "id": module_id})
 
     return {
         "phase_id": phase_id,
@@ -310,7 +311,7 @@ async def get_learning_module_detail(module_id: str):
 
     return {
         "id": module_id,
-        "module": module,
+        "module": public_lesson_content(module),
         "used_in_roles": used_in_roles,
     }
 
