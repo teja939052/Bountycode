@@ -25,7 +25,7 @@ import type {StudyProfile} from "../components/learning/experience/contracts";
 import LessonExplanation from "../components/learning/LessonExplanation";
 import CaptainConcept from "../components/learning/CaptainConcept";
 
-import { demoForLesson } from "../components/learning/foundation-labs/registry";
+
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
@@ -34,7 +34,7 @@ import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBui
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
-const FoundationDemo = lazy(() => import("../components/learning/foundation-labs/FoundationDemo"));
+const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
 type Step = {
@@ -678,7 +678,7 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
-  const foundationDemo = import.meta.env.VITE_FOUNDATION_LABS_PREVIEW === "true" && currentStep === 0 && step.step_type === "explain" ? demoForLesson(lessonSlug) : undefined;
+  const showFoundationLab = import.meta.env.VITE_FOUNDATION_LABS_PREVIEW === "true" && currentStep === 0 && step.step_type === "explain";
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
@@ -859,7 +859,7 @@ export default function LessonPlayer() {
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
-          {foundationDemo && <Suspense fallback={<p role="status">Loading learning lab…</p>}><FoundationDemo key={lessonSlug + ":" + foundationDemo.id} demo={foundationDemo} preferredLanguage={preferredLanguage}/></Suspense>}
+          {showFoundationLab && <Suspense fallback={<p role="status">Loading learning lab…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
 
           {step.example && (
             <div className="rounded-xl border border-white/5 bg-white/5 p-4 mb-4">
