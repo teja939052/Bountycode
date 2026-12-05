@@ -28,12 +28,12 @@ export default function CodeWorkspace({
     setIsRunning(true);
     setResult(null);
     try {
-      const response = await api.compiler.execute({
+      const response = await api.compiler.executeCode({
         language,
         code,
       });
-      setOutput(response.output || response.text || "");
-      setResult({ ok: true, text: response.output || response.text || "" });
+      setOutput(response.output || "");
+      setResult({ ok: response.success === true, text: response.output || "", error: response.success ? undefined : response.error || "Execution failed" });
     } catch (err: any) {
       setResult({ ok: false, text: "", error: err?.message || "Execution failed" });
     } finally {
@@ -66,12 +66,12 @@ export default function CodeWorkspace({
         {/* Editor */}
         <div className="flex-1 border-b border-border/50 flex flex-col">
           <div className="px-4 py-2 bg-black/20 border-b border-border/50 flex items-center justify-between">
-            <span className="text-[10px] font-mono text-text-muted">editor.py</span>
+            <span className="text-[10px] font-mono text-text-muted">{language === "python" ? "editor.py" : language === "cpp" ? "editor.cpp" : language === "java" ? "Main.java" : language === "c" ? "editor.c" : "editor"}</span>
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="xs" onClick={handleRun} disabled={isRunning}>
+              <Button variant="ghost" size="sm" onClick={handleRun} disabled={isRunning}>
                 {isRunning ? <Square size={12} /> : <Play size={12} />} Run
               </Button>
-              <Button variant="ghost" size="xs" onClick={handleReset}>
+              <Button variant="ghost" size="sm" onClick={handleReset}>
                 <RefreshCw size={12} /> Reset
               </Button>
             </div>
