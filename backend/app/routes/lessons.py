@@ -24,6 +24,14 @@ from app.services.lesson_service import (
 router = APIRouter(prefix="/api/v1/lessons", tags=["lessons"])
 
 
+async def _catalog_item(raw):
+    """Metadata only. Never send every lesson's private practice payload."""
+    slug = raw.get("slug") or raw.get("id") or raw.get("lesson_id")
+    if not isinstance(slug, str) or not is_servable(slug):
+        return None
+    return {k: raw[k] for k in ("title", "description", "domain", "difficulty", "duration_min", "est_minutes") if k in raw} | {"slug": slug, "id": slug}
+
+
 class LessonStart(BaseModel):
     lesson_id: str
 
@@ -38,14 +46,14 @@ class ExerciseSubmit(BaseModel):
 @router.get("")
 async def list_all_lessons(track: Optional[str] = None, user=Depends(get_current_user)):
     """List all lessons, optionally filtered by track."""
-    return {"lessons": [await sanitize_lesson(l) for l in await list_lessons(track=track) if is_servable(l.get("slug") or l.get("id") or "")]}
+    return {"lessons": [lesson for raw in await list_lessons(track=track) if (lesson := await _catalog_item(raw)) is not None]}
 
 
 @router.get("/search")
 async def search_lessons_route(q: str, track: Optional[str] = None, user=Depends(get_current_user)):
     """Search lessons by title, description, or step content."""
     return {
-        "lessons": [await sanitize_lesson(l) for l in await search_lessons(q, track=track) if is_servable(l.get("slug") or l.get("id") or "")],
+        "lessons": [lesson for raw in await search_lessons(q, track=track) if (lesson := await _catalog_item(raw)) is not None],
         "query": q,
     }
 
