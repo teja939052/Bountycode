@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 import { motion } from "framer-motion";
 
 export interface RangeHighlightProps {
+  className?: string;
   start: number;
   end: number; // inclusive
   label?: string;
@@ -16,14 +17,14 @@ const toneStyles: Record<string, string> = {
 };
 
 const RangeHighlight = forwardRef<HTMLDivElement, RangeHighlightProps>(
-  ({ start, end, label, tone = "compare", ...props }, ref) => {
+  ({ start, end, label, tone = "compare", className, ...props }, ref) => {
     return (
       <motion.div
         ref={ref}
         data-testid="range-highlight"
         className={[
           "absolute top-0 bottom-0 rounded-lg pointer-events-none transition-all duration-300",
-          toneStyles[tone],
+          toneStyles[tone], className || "",
         ].join(" ").trim()}
         style={{ left: `${start * 100}%`, width: `${(end - start + 1) * 100}%` }}
         {...props}
@@ -40,3 +41,5 @@ const RangeHighlight = forwardRef<HTMLDivElement, RangeHighlightProps>(
 
 RangeHighlight.displayName = "RangeHighlight";
 export default RangeHighlight;
+
+export { RangeHighlight };
