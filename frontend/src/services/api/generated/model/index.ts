@@ -74,7 +74,7 @@ export * from './clientErrorReportStack';
 export * from './clientErrorReportUrl';
 export * from './clientErrorReportUserAgent';
 export * from './codingChallengeRequest';
-export * from './companyProbabilityApiV1BountyCodebabilityCompanyGetParams';
+export * from './companyProbabilityApiV1PlacementProbabilityCompanyGetParams';
 export * from './companyQuestionBankListApiV1QuestionsCompanyCompanyQuestionsGetParams';
 export * from './completeAptitudeTestApiV1AptitudeTestIdCompletePostParams';
 export * from './completeMockRequest';
