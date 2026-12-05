@@ -21,6 +21,7 @@ import {
 import { compilerApi } from "../services/api/coding";
 import api from "../services/api";
 import LessonExplanation from "../components/learning/LessonExplanation";
+import CaptainConcept from "../components/learning/CaptainConcept";
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
@@ -593,7 +594,7 @@ export default function LessonPlayer() {
                 <h2 className="mb-4 text-base font-semibold text-text-primary">{question.prompt || question.question || question.title}</h2>
                 <div className="space-y-2">
                   {(question.options || []).map((option, optionIndex) => {
-                    const isCorrect = result && result.correct_index === optionIndex;
+                    const isCorrect = result?.correct === true && chosen === optionIndex;
                     const isChosen = chosen === optionIndex;
                     const style = result
                       ? isCorrect
@@ -628,6 +629,7 @@ export default function LessonPlayer() {
           })}
         </div>
 
+        {assessmentResult?.passed && <div className="mt-5 rounded-xl border p-4"><p className="text-sm">Knowledge check passed. This is not an independent assessment or mastery award.</p><Link className="mt-3 inline-block rounded-lg border px-4 py-2" to="/prepare">Return to preparation</Link></div>}
         {assessmentResult && !assessmentResult.passed && (
           <div className="flex flex-col gap-2">
             <button
@@ -639,15 +641,15 @@ export default function LessonPlayer() {
               }}
               className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-200"
             >
-              Retry assessment
+              Practise these questions again
             </button>
             <button
               type="button"
-              onClick={handleRepairAndRetest}
+              onClick={() => {setPhase("learn"); setCurrentStep(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
               className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20"
             >
               <Rocket size={14} className="mr-2" />
-              Repair this skill → retest
+              Review this skill
             </button>
           </div>
         )}
@@ -717,7 +719,7 @@ export default function LessonPlayer() {
             <p className="text-xs text-text-secondary">
               Step {currentStep + 1}/{lesson.steps.length + 1}
             </p>
-            <p className="text-xs text-brand-sky">+{lesson.xp_reward} XP</p>
+            <p className="text-xs text-text-secondary">Guided learning</p>
           </div>
         </div>
         <div
@@ -784,10 +786,10 @@ export default function LessonPlayer() {
         </section>
       ) : null}
 
-      <LearningResourcesPanel domain={lesson.domain} topic={[lessonSlug, lesson.title, ...(lesson.concepts || [])].join(" ")} />
+      <details className="mb-4"><summary className="cursor-pointer text-sm">Optional learning resources</summary><LearningResourcesPanel domain={lesson.domain} topic={[lessonSlug, lesson.title, ...(lesson.concepts || [])].join(" ")} /></details>
 
       {(lesson.worked_examples?.length || lesson.common_misconceptions?.length || lesson.company_applications?.length || lesson.srs_cards?.length) ? (
-        <details open={learningPreference !== "hands_on"} className="mb-4 rounded-2xl border border-white/10 bg-surface-base/70 p-4">
+        <details  className="mb-4 rounded-2xl border border-white/10 bg-surface-base/70 p-4">
           <summary className="cursor-pointer text-sm font-semibold text-text-primary">Deep dive: worked examples, common mistakes and placement practice</summary>
           <div className="mt-4 space-y-5">
             {lesson.concepts?.length ? (
@@ -846,11 +848,9 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {step.content && (
-            <p className="text-sm leading-relaxed text-text-primary mb-4">
-              {step.content}
-            </p>
-          )}
+          {step.content && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
+            ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
+            : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)
 
           {step.example && (
             <div className="rounded-xl border border-white/5 bg-white/5 p-4 mb-4">
