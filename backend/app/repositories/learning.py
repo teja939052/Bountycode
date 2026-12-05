@@ -936,6 +936,13 @@ class LearningSessionRepository(RepositoryBase):
         )
         return result.scalar_one_or_none()
 
+    async def get_by_id_for_update(self, session_id: UUID) -> Optional[LearningSession]:
+        """Serialize concurrent mutations of the same durable session."""
+        result = await self.session.execute(
+            select(LearningSession).where(LearningSession.id == session_id).with_for_update()
+        )
+        return result.scalar_one_or_none()
+
     async def get_by_user_and_lesson(
         self, user_id: UUID, lesson_id: str
     ) -> Optional[LearningSession]:
