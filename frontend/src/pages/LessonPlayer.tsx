@@ -61,6 +61,7 @@ type Step = {
 
 
 type LessonContent = {
+  language?: string;
   id: string;
   slug: string;
   title: string;
