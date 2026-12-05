@@ -1,4 +1,4 @@
-import { forwardRef, type RefAttributes } from "react";
+import { forwardRef, type MouseEventHandler } from "react";
 import { motion } from "framer-motion";
 
 export interface ArrayCellProps {
@@ -11,10 +11,11 @@ export interface ArrayCellProps {
   active?: boolean;
   width?: number;
   pivot?: boolean;
+  onClick?: MouseEventHandler<HTMLDivElement>;
 }
 
 const ArrayCell = forwardRef<HTMLDivElement, ArrayCellProps>(
-  ({ value, index, highlighted, inRange, compared, sorted, active, pivot, width = 60, ...props }, ref) => {
+  ({ value, index, highlighted, inRange, compared, sorted, active, pivot, onClick, width = 60, ...props }, ref) => {
     const barHeight = Math.max(20, Math.min(200, Number(value) || 20));
     return (
       <motion.div
@@ -30,6 +31,11 @@ const ArrayCell = forwardRef<HTMLDivElement, ArrayCellProps>(
           active ? "bg-primary/10" : "",
           pivot ? "ring-2 ring-amber-500" : "",
         ].join(" ").trim()}
+        role={onClick ? "button" : undefined}
+        tabIndex={onClick ? 0 : undefined}
+        aria-label={onClick ? `Index ${index}: ${value}` : undefined}
+        onClick={onClick}
+        onKeyDown={onClick ? e => {if(e.key === "Enter" || e.key === " "){e.preventDefault();e.currentTarget.click();}} : undefined}
         style={{ width }}
         {...props}
       >
