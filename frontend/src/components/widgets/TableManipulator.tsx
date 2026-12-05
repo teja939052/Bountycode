@@ -190,7 +190,7 @@ export default function TableManipulator({
                       <tr key={ri} className="border-b border-slate-50/50">
                         {Object.values(row).map((val, ci) => (
                           <td key={ci} className="px-2 py-1 text-text-primary">
-                            {val}
+                            {val == null ? "NULL" : String(val)}
                           </td>
                         ))}
                       </tr>
@@ -249,7 +249,7 @@ export default function TableManipulator({
                         <tr key={ri} className="border-b border-slate-50/50">
                           {Object.values(row).map((val, ci) => (
                             <td key={ci} className="px-2 py-1 text-text-primary">
-                              {val === null ? <span className="text-text-muted">NULL</span> : val}
+                              {val === null ? <span className="text-text-muted">NULL</span> : String(val)}
                             </td>
                           ))}
                         </tr>
