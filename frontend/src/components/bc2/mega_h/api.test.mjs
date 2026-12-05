@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {discoveryApi} from './api.mjs';
+test('requires authentication',async()=>{await assert.rejects(discoveryApi('/api',async()=>null,()=>{throw Error('unexpected fetch')}).list(),/Sign in/)});
+test('encodes session and sends server action',async()=>{let got;const a=discoveryApi('/api/',async()=>'token',async(...x)=>{got=x;return {ok:true,json:async()=>({revision:1})}});assert.deepEqual(await a.act('a/b',{revision:0,action:'hint'}),{revision:1});assert.equal(got[0],'/api/session/a%2Fb');assert.equal(got[1].headers.Authorization,'Bearer token');assert.equal(got[1].cache,'no-store')});
+test('conflict is explicit',async()=>{await assert.rejects(discoveryApi('/api',async()=>'x',async()=>({ok:false,status:409})).list(),/Refresh/)});
