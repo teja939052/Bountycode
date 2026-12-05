@@ -217,6 +217,8 @@ class LessonRuntime:
         version: str = "1.0.0",
     ) -> dict:
         """Start a new lesson session. Idempotent — returns existing if in progress."""
+        if not is_servable(lesson_id):
+            raise ValueError("Lesson is quarantined")
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
 
@@ -464,54 +466,9 @@ class LessonRuntime:
             submissions = list(db_session.submissions or [])
             submissions.append({**submission.model_dump(mode="json"), "action": action})
 
-            # Persist scored evidence to PostgreSQL when result is scored
-            if result.correct is not None:
-                try:
-                    skill_id_val = (
-                        step.get("canonical_skill_id")
-                        if isinstance(step, dict)
-                        else getattr(step, "canonical_skill_id", None)
-                    ) or (
-                        (
-                            step.get("canonical_skill_ids", [None])[0]
-                            if isinstance(step, dict)
-                            else getattr(step, "canonical_skill_ids", [None])[0]
-                        )
-                        if (
-                            step.get("canonical_skill_ids")
-                            if isinstance(step, dict)
-                            else getattr(step, "canonical_skill_ids", None)
-                        )
-                        else None
-                    )
-                    skill_id_uuid = None
-                    if skill_id_val:
-                        try:
-                            skill_id_uuid = UUID(skill_id_val)
-                        except (ValueError, AttributeError):
-                            skill_id_uuid = None
-                    await self._persist_scored_evidence(
-                        session=session,
-                        user_id=db_session.user_id,
-                        skill_id=skill_id_uuid,
-                        question_id=step_id,
-                        submission_id=submission.submission_id,
-                        action_payload=action_payload,
-                        content_version="1.0",
-                        grading_version="1.0",
-                        language=(
-                            step.get("language", "python")
-                            if isinstance(step, dict)
-                            else getattr(step, "language", "python")
-                        ),
-                        passed=bool(result.correct),
-                        hints_used=db_session.hints_used.get(step_id, 0),
-                        attempt_number=attempt_number,
-                        score=result.score,
-                    )
-                except Exception:
-                    await session.rollback()
-                    raise
+            # Teaching runtime scores are formative, not independent encounters.
+            # Persist the session result below, not a second evidence or reward event.
+            # Independent assessment must use the canonical graded encounter writer.
 
             # Update session state
             db_session.submissions = submissions
@@ -634,7 +591,7 @@ class LessonRuntime:
             except (ValueError, IndexError):
                 return None, "invalid_step_id"
 
-            if step_index >= len(steps):
+            if step_index < 0 or step_index >= len(steps):
                 return None, "step_not_found"
 
             step = steps[step_index]
