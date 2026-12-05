@@ -28,15 +28,15 @@ async function today(minutes?: number): Promise<Screen> {
 async function profile(): Promise<StudyProfile> {
   return request<StudyProfile>("/api/v1/study/preferences", fresh);
 }
-type ReleasedQuestion = { id: string; title: string; skill_id: string; type: string; difficulty: string; estimated_minutes: number; companies: string[] };
+type ReleasedQuestion = { id: string; title: string; skill_id: string; type: string; format?: string; difficulty: string; estimated_minutes: number; companies: string[] };
 async function releasedActivities(company?: string): Promise<ActivityCard[]> {
   const query = new URLSearchParams({ limit: "100" });
   if (company) query.set("company", company);
   const first = await request<{ questions: ReleasedQuestion[]; pages: number; total: number }>("/api/v1/questions/browse?" + query, fresh);
   // Bound the initial workspace payload. The catalog route supports pagination.
   return first.questions.map(q => ({ id: q.id, title: q.title, domain: q.skill_id.split(".")[0],
-    kind: q.type, minutes: q.estimated_minutes, difficulty: q.difficulty, launchable: false,
-    reason: "Released catalog item. Server-owned practice session integration pending." }));
+    kind: q.type, minutes: q.estimated_minutes, difficulty: q.difficulty, launchable: q.format === "single",
+    reason: q.format === "single" ? "Released question · server-owned formative practice" : "This question format requires a separate grading integration." }));
 }
 function unavailable(feature: string): never {
   throw new Error(feature + " is not connected to a verified, server-owned activity session yet.");
