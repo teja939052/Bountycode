@@ -40,6 +40,7 @@ const CelebrationOverlay = lazy(
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import ReleasedPracticePage from "./pages/ReleasedPracticePage";
+import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
 import type { Area } from "@/components/learning/experience/contracts";
@@ -232,6 +233,7 @@ function AnimatedRoutes() {
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
         <Route path="/prepare/practice/:questionId" element={<ReleasedPracticePage />} />
+        <Route path="/prepare/assessment/:skillId" element={<IndependentAssessmentPage />} />
         <Route path="/lessons/:lessonId" element={<LessonPlayer />} />
         <Route path="/skills" element={<SkillMap />} />
         <Route
