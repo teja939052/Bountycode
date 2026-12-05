@@ -51,6 +51,8 @@ import { journeyApi } from "./journey.ts";
 import { flatOverrides } from "./flatOverrides.ts";
 import { blogApi } from "./blog.ts";
 import { experienceApi } from "./experience.ts";
+import {academyApi} from "./academy.ts";
+import {tracksApi} from "./tracks.ts";
 
 const api = {
   auth: authApi,
@@ -133,9 +135,12 @@ const api = {
   lessonRuntime: lessonRuntimeApi,
   journey: journeyApi,
   experience: experienceApi,
+  academy: academyApi,
+  tracks: tracksApi,
 };
 
 export default api;
+export {tracksApi};
 export {
   authApi,
   interviewApi,
