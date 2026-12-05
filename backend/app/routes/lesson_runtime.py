@@ -57,7 +57,7 @@ router = APIRouter(prefix="/api/v1/lesson-runtime", tags=["lesson-runtime"])
 
 
 class StartSessionRequest(BaseModel):
-    lesson_id: str = Field(..., min_length=1)
+    lesson_id: str = Field(..., min_length=1, max_length=255)
 
 
 class StartSessionResponse(BaseModel):
@@ -68,8 +68,8 @@ class StartSessionResponse(BaseModel):
 
 
 class InteractRequest(BaseModel):
-    action: str = Field(..., min_length=1)
-    submission_id: Optional[str] = None
+    action: str = Field(..., min_length=1, max_length=80)
+    submission_id: Optional[str] = Field(default=None, max_length=200)
     seed: Optional[int] = None
     # Simulation exploration actions
     pointer: Optional[str] = None
@@ -92,7 +92,7 @@ class InteractRequest(BaseModel):
     # Choice/code steps
     selected_index: Optional[int] = None
     selected_option_id: Optional[str] = None
-    code: Optional[str] = None
+    code: Optional[str] = Field(default=None, max_length=16000)
 
 
 class InteractResponse(BaseModel):
@@ -116,7 +116,14 @@ async def start_session(
 ):
     """Start a durable lesson session for the authenticated student."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
-    session = await LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    try:
+        UUID(student_id)
+    except (TypeError, ValueError):
+        raise HTTPException(401, "Unauthenticated")
+    try:
+        session = await LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    except ValueError:
+        raise HTTPException(404, "Lesson not available")
     return StartSessionResponse(
         session_id=session["session_id"],
         lesson_id=session["lesson_id"],
