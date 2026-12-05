@@ -52,7 +52,7 @@ export default function AdaptivePath() {
       const [skillsRes, weakRes, planRes, recsRes, readinessRes, pathRes] = await Promise.all([
         api.getSkillAssessment(),
         api.getWeakAreasAdaptive(),
-        api.getDailyPlan(forcePlan),
+        api.adaptive.getDailyPlan(forcePlan),
         api.getRecommendations(),
         api.getReadinessScoreAdaptive(),
         api.getLearningPath(),
