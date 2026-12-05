@@ -69,6 +69,12 @@ jobs:
       - name: Usage and formative lesson regressions
         run: python -m pytest -q tests/test_usage.py tests/test_lesson_access.py tests/test_formative_lesson_boundary.py tests/test_lesson_runtime_formative_actions.py
 
+      - name: Independent assessment and mastery contracts
+        run: python -m pytest -q tests/test_evidence_aggregate.py tests/test_released_assessment.py
+
+      - name: Independent assessment PostgreSQL smoke test
+        run: python -m pytest -q tests/test_independent_assessment_postgres.py
+
       # ── Test stages (mirror Makefile) ────────────────────────────────
       - name: test-backend-unit
         run: make -C .. test-backend-unit
