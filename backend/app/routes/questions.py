@@ -20,11 +20,13 @@ async def browse_questions(
     company: Optional[str] = Query(None),
     type: Optional[str] = Query(None),
     format: Optional[str] = Query(None),
+    pattern: Optional[str] = Query(None),
+    skill_id: Optional[str] = Query(None),
     page: int = Query(1, ge=1),
     limit: int = Query(50, ge=1, le=100),
 ):
     query = {k: v for k, v in {"topic": topic, "difficulty": difficulty,
-                              "company": company, "type": type, "format": format}.items() if v is not None}
+                              "company": company, "type": type, "format": format, "pattern": pattern, "skill_id": skill_id}.items() if v is not None}
     questions = await question_store.find(query)
     total = len(questions)
     return {"questions": questions[(page-1)*limit:page*limit], "total": total,
