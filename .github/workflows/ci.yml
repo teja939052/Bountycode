@@ -63,6 +63,9 @@ jobs:
       - name: Compile check
         run: python -m compileall app/ -q
 
+      - name: Released practice contract tests
+        run: python -m pytest -q tests/test_released_practice.py
+
       # ── Test stages (mirror Makefile) ────────────────────────────────
       - name: test-backend-unit
         run: make -C .. test-backend-unit
@@ -104,6 +107,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Released practice client contracts
+        run: npx vitest run src/services/api/releasedPractice.test.ts
 
       - name: Typecheck
         run: npm run typecheck
