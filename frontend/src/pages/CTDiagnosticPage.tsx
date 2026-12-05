@@ -61,7 +61,7 @@ export default function CTDiagnosticPage() {
           skill_id: state.skillId,
         });
         if (cancelled) return;
-        const data = result?.data ?? result ?? {};
+        const data = result;
         if (data.session_id) {
           setState((s) => ({
             ...s,
@@ -106,7 +106,7 @@ export default function CTDiagnosticPage() {
         });
         if (!state.sessionId) return;
 
-        const data = result?.data ?? result ?? {};
+        const data = result;
         const isCorrect = data.correct ?? false;
 
         setState((s) => ({
@@ -147,7 +147,7 @@ export default function CTDiagnosticPage() {
       setState((s) => ({ ...s, loading: true }));
       const result = await api.ctDiagnostic.completeSession(state.sessionId);
       if (cancelledRef.current) return;
-      const data = result?.data ?? result ?? {};
+      const data = result;
       setState((s) => ({ ...s, completed: true, results: data, loading: false }));
     } catch (err: any) {
       setState((s) => ({ ...s, error: err.message || "Failed to complete diagnostic", loading: false }));
