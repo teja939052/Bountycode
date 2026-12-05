@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { compilerApi } from "../services/api/coding";
 import api from "../services/api";
+import LessonExplanation from "../components/learning/LessonExplanation";
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
@@ -1179,6 +1180,10 @@ export default function LessonPlayer() {
                   );
                 })}
               </div>
+            )}
+
+            {step.step_id && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string) && step.content && (
+              <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id}/>
             )}
 
             {showExplanation && answerResult && (
