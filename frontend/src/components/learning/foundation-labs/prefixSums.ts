@@ -1,0 +1,9 @@
+import type {Demo,Frame} from "./contracts";
+const A=[3,5,-2,7,4];
+export const prefixSums:Demo={
+ id:"prefix-sums",title:"Precompute range sums",purpose:"Repeatedly adding every element in a range wastes work when many queries use the same unchanged array. Store cumulative sums once. A difference of two prefix sums cancels everything outside the desired half-open range.",
+ controls:[{key:"left",label:"Left endpoint",min:0,max:5,initial:1},{key:"right",label:"Right endpoint (excluded)",min:0,max:5,initial:4}],
+ trace:({left,right})=>{const l=Math.min(left,right),r=Math.max(left,right);let p=[0];const f:Frame[]=[{title:"Start with P[0]=0",narration:"An empty prefix sums to zero.",cells:[{label:"P[0]",value:"0",active:true}]}];A.forEach((v,i)=>{p.push(p[i]+v);f.push({title:`Build P[${i+1}]`,narration:`Add ${v} to ${p[i]}, giving ${p[i+1]}.`,cells:p.map((x,j)=>({label:`P[${j}]`,value:String(x),active:j===i+1}))})});return [...f,{title:`Answer [${l}, ${r})`,narration:`Subtract P[${l}] from P[${r}]. The answer is ${p[r]-p[l]}.`,cells:p.map((v,i)=>({label:`P[${i}]`,value:String(v),active:i===l||i===r})),output:String(p[r]-p[l])}]},
+ code:({left,right},l)=>{const a=Math.min(left,right),b=Math.max(left,right);return l==="python"?`a=[3,5,-2,7,4]\np=[0]\nfor x in a: p.append(p[-1]+x)\nprint(p[${b}]-p[${a}])`:`${l==="java"?"int[] a":"int a[]"}={3,5,-2,7,4};\n${l==="java"?"long[] p=new long[6];":"long long p[6]={0};"}\nfor(int i=0;i<5;i++)p[i+1]=p[i]+a[i];\n${l==="c"?`printf("%lld",p[${b}]-p[${a}]);`:l==="cpp"?`std::cout << p[${b}]-p[${a}];`:`System.out.println(p[${b}]-p[${a}]);`}`;},
+ shortcut:"For a half-open range [l,r), answer P[r]−P[l]. Inclusive [l,r] uses P[r+1]−P[l]. Build O(n), query O(1).",trap:"The demo orders the endpoints and allows an empty range. Prefix arrays must be updated or rebuilt if the underlying data changes."
+};
