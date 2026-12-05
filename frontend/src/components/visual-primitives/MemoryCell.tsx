@@ -8,10 +8,12 @@ export interface MemoryCellProps {
   dereferenced?: boolean;
   null?: boolean;
   width?: number;
+  size?: string;
+  completed?: boolean;
 }
 
 const MemoryCell = forwardRef<HTMLDivElement, MemoryCellProps>(
-  ({ address, value, highlighted, dereferenced, null: isNull, width = 70, ...props }, ref) => {
+  ({ address, value, highlighted, dereferenced, null: isNull, width, size, completed, ...props }, ref) => {
     const isNullStr = String(value).toUpperCase() === "NULL" || isNull;
     return (
       <motion.div
@@ -21,10 +23,10 @@ const MemoryCell = forwardRef<HTMLDivElement, MemoryCellProps>(
         className={[
           "flex flex-col items-center gap-1 transition-all duration-300 border rounded-lg p-2",
           highlighted ? "ring-2 ring-primary bg-primary/10" : "border-border bg-surface",
-          dereferenced ? "bg-emerald-50/20 border-emerald-300/40" : "",
+          dereferenced || completed ? "bg-emerald-50/20 border-emerald-300/40" : "",
           isNullStr ? "bg-rose-50/40 border-rose-300/40" : "",
         ].join(" ").trim()}
-        style={{ width }}
+        style={{ width: width ?? (size === "sm" ? 54 : size === "lg" ? 90 : 70) }}
         {...props}
       >
         <span className="text-[9px] font-mono text-text-muted">{address}</span>
