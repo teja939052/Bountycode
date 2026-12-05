@@ -28,11 +28,8 @@ async def get_company_questions(company: str, difficulty: Optional[str] = None, 
 def get_company_blueprint(company_name: str) -> Optional[dict]:
     """Get company preparation blueprint."""
     for key, bp in BLUEPRINTS.items():
-        if bp.get("name", "").lower() == company_name.lower():
+        if key.lower() == company_name.lower() or bp.get("name", "").lower() == company_name.lower():
             return bp
-    # Also try matching by key
-    if company_name.lower() in key.lower():
-        return BLUEPRINTS.get(key)
     return None
 
 
@@ -69,7 +66,7 @@ async def company_questions(
 
 
 @router.get("/{company}/readiness")
-async def company_readiness(company: str):
+async def company_readiness(company: str, user=Depends(get_current_user)):
     """Get company readiness assessment."""
     # This would integrate with the assessment engine
     bp = get_company_blueprint(company)
@@ -83,7 +80,7 @@ async def company_readiness(company: str):
         "readiness": "Not yet assessed",
         "blueprint": bp.get("name", company),
         "competencies": bp.get("competencies", []),
-        "suggested_study_plan": "Start with Foundation assessment",
+        "suggested_study_plan": "Study released foundational activities; readiness has not been measured.",
     }
 
 
@@ -91,7 +88,7 @@ async def company_readiness(company: str):
 async def start_company_assessment(
     company: str,
     ai_mode: str = Query("prohibited"),
-    engine_dep: Any = Depends(lambda: None),
+    user=Depends(get_current_user),
 ):
     """Start a company-specific assessment."""
     bp = get_company_blueprint(company)
