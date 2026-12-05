@@ -29,6 +29,7 @@ from app.content.curriculum_manifest import (
 )
 from app.content.curriculum.registry import get_lesson_dict
 from app.content.curriculum_quarantine import is_servable
+from app.content.lesson_access import lesson_available, preview_enabled
 from app.content.world_registry import (
     ALL_WORLDS,
     get_world,
@@ -198,6 +199,22 @@ def get_activity_family(family_id: str) -> Optional[ActivityFamily]:
 # ─── Session Manager ─────────────────────────────────────────────────────
 
 
+
+def _available_runtime_lesson(lesson_id: str):
+    # Runtime and direct lesson routes share the same metadata gate.
+    if lesson_id.startswith("released-practice:"):
+        return None
+    lesson = get_lesson_by_id(lesson_id) or EXAMPLE_BY_ID.get(lesson_id) or get_lesson_dict(lesson_id)
+    if lesson is None:
+        return None
+    raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
+    return lesson if lesson_available(raw, lesson_id, preview=preview_enabled()) else None
+
+
+def _runtime_version(lesson, fallback="1.0.0"):
+    raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
+    return str(raw.get("content_version") or raw.get("version") or fallback)
+
 class LessonRuntime:
     """Manages lesson sessions with server-authoritative evaluation.
 
@@ -217,8 +234,10 @@ class LessonRuntime:
         version: str = "1.0.0",
     ) -> dict:
         """Start a new lesson session. Idempotent — returns existing if in progress."""
-        if not is_servable(lesson_id):
-            raise ValueError("Lesson is quarantined")
+        lesson = _available_runtime_lesson(lesson_id)
+        if lesson is None:
+            raise ValueError("Lesson is unavailable")
+        version = _runtime_version(lesson)
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
 
@@ -227,6 +246,8 @@ class LessonRuntime:
                 UUID(student_id), lesson_id
             )
             if existing:
+                if existing.content_version != version:
+                    raise ValueError("Lesson version changed; session migration required")
                 return {
                     "session_id": str(existing.id),
                     "lesson_id": existing.lesson_id,
@@ -240,18 +261,6 @@ class LessonRuntime:
                     "simulation_states": existing.simulation_states,
                     "completed": existing.completed,
                 }
-
-            # Validate lesson is servable (not quarantined)
-            if not is_servable(lesson_id):
-                raise ValueError(f"Lesson {lesson_id} is quarantined and cannot be served")
-
-            lesson = get_lesson_by_id(lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(lesson_id)
-            if lesson is None:
-                lesson = get_lesson_dict(lesson_id)
-            if lesson is None:
-                raise ValueError(f"Lesson {lesson_id} not found")
 
             new_session = await repo.create({
                 "user_id": UUID(student_id),
@@ -316,9 +325,7 @@ class LessonRuntime:
             if db_session is None:
                 return None, None, "session_not_found"
 
-            lesson = get_lesson_by_id(db_session.lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+            lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return {
                     "session_id": str(db_session.id),
@@ -334,8 +341,8 @@ class LessonRuntime:
                     "completed": db_session.completed,
                 }, None, "lesson_not_found"
 
-            steps = lesson.steps
-            if db_session.current_step_index >= len(steps):
+            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
+            if not 0 <= db_session.current_step_index < len(steps):
                 return {
                     "session_id": str(db_session.id),
                     "lesson_id": db_session.lesson_id,
@@ -388,8 +395,11 @@ class LessonRuntime:
             if str(db_session.user_id) != student_id:
                 return None, "session_ownership_mismatch"
 
-            if not is_servable(db_session.lesson_id):
+            lesson = _available_runtime_lesson(db_session.lesson_id)
+            if lesson is None:
                 return None, "lesson_quarantined"
+            if _runtime_version(lesson) != db_session.content_version:
+                return None, "lesson_version_changed"
 
             submission_id = action_payload.get("submission_id")
             if submission_id:
@@ -406,11 +416,7 @@ class LessonRuntime:
             if not is_servable(db_session.lesson_id):
                 return None, "lesson_quarantined"
 
-            lesson = get_lesson_by_id(db_session.lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
-            if lesson is None:
-                lesson = get_lesson_dict(db_session.lesson_id)
+            lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return None, "lesson_not_found"
 
@@ -579,11 +585,11 @@ class LessonRuntime:
             if state is None:
                 return None, "no_simulation_state"
 
-            lesson = get_lesson_by_id(db_session.lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+            lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return None, "lesson_not_found"
+            if _runtime_version(lesson) != db_session.content_version:
+                return None, "lesson_version_changed"
 
             steps = lesson.steps
             try:
@@ -648,9 +654,11 @@ class LessonRuntime:
             index = db_session.current_step_index
             if step_id != f"{db_session.lesson_id}_step_{index}":
                 return None, "invalid_step_id"
-            lesson = get_lesson_by_id(db_session.lesson_id) or EXAMPLE_BY_ID.get(db_session.lesson_id) or get_lesson_dict(db_session.lesson_id)
+            lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return None, "lesson_not_found"
+            if _runtime_version(lesson) != db_session.content_version:
+                return None, "lesson_version_changed"
             steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
             if not 0 <= index < len(steps):
                 return None, "step_not_found"
