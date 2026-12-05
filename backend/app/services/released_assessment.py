@@ -98,6 +98,19 @@ async def start(session, uid, skill):
         return _view(row,q)
     raise HTTPException(409, "No unused released assessment question for this skill")
 
+async def view(session, uid, session_id):
+    row = (await session.execute(select(LearningSession).where(
+        LearningSession.id == session_id, LearningSession.user_id == uid, LearningSession.state == STATE
+    ))).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(404, "Assessment not found")
+    if row.completed:
+        return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"]}
+    q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=row.content_version)
+    if not _valid(q,row.simulation_states["skill_id"]):
+        raise HTTPException(409, "Assessment release no longer available")
+    return _view(row,q)
+
 async def answer(session, uid, session_id, operation_id, option_id, version):
     await _lock_user(session, uid)
     row = (await session.execute(select(LearningSession).where(
