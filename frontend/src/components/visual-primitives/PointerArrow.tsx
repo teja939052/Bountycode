@@ -8,10 +8,12 @@ export interface PointerArrowProps {
   toY: number;
   highlighted?: boolean;
   label?: string;
+  color?: string;
+  strokeWidth?: number;
 }
 
 const PointerArrow = forwardRef<SVGSVGElement, PointerArrowProps>(
-  ({ fromX, fromY, toX, toY, highlighted, label, ...props }, ref) => {
+  ({ fromX, fromY, toX, toY, highlighted, label, color: customColor, strokeWidth, ...props }, ref) => {
     const dx = toX - fromX;
     const dy = toY - fromY;
     const len = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -36,17 +38,17 @@ const PointerArrow = forwardRef<SVGSVGElement, PointerArrowProps>(
           y1={fromY}
           x2={ax}
           y2={ay}
-          stroke="currentColor"
-          strokeWidth={highlighted ? 3 : 2}
+          stroke={customColor || "currentColor"}
+          strokeWidth={strokeWidth ?? (highlighted ? 3 : 2)}
           strokeLinecap="round"
-          className={color}
+          className={customColor ? undefined : color}
           animate={{ strokeDasharray: [20, 20] }}
           transition={{ repeat: Infinity, duration: 1 }}
         />
         <motion.polygon
-          points={`${ax},${ay} ${ax + perpX},${ay + perpY} ${ax - perpX},${ay - perpY}`}
-          fill="currentColor"
-          className={color.replace("stroke", "fill")}
+          points={`${toX},${toY} ${ax + perpX},${ay + perpY} ${ax - perpX},${ay - perpY}`}
+          fill={customColor || "currentColor"}
+          className={customColor ? undefined : color.replace("stroke", "fill")}
         />
         {label && (
           <text
@@ -66,3 +68,5 @@ const PointerArrow = forwardRef<SVGSVGElement, PointerArrowProps>(
 
 PointerArrow.displayName = "PointerArrow";
 export default PointerArrow;
+
+export { PointerArrow };
