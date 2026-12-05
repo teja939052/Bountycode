@@ -22,6 +22,8 @@ import { compilerApi } from "../services/api/coding";
 import api from "../services/api";
 import LessonExplanation from "../components/learning/LessonExplanation";
 import CaptainConcept from "../components/learning/CaptainConcept";
+import FoundationDemo from "../components/learning/foundation-labs/FoundationDemo";
+import { demoForLesson } from "../components/learning/foundation-labs/registry";
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
@@ -673,6 +675,7 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
+  const foundationDemo = import.meta.env.VITE_FOUNDATION_LABS_PREVIEW === "true" && currentStep === 0 && step.step_type === "explain" ? demoForLesson(lessonSlug) : undefined;
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
@@ -852,6 +855,8 @@ export default function LessonPlayer() {
           {step.content && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)
+
+          {foundationDemo && <FoundationDemo key={lessonSlug + ":" + foundationDemo.id} demo={foundationDemo} preferredLanguage={preferredLanguage}/>}
 
           {step.example && (
             <div className="rounded-xl border border-white/5 bg-white/5 p-4 mb-4">
