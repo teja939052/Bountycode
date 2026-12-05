@@ -29,17 +29,9 @@ export default function SQLWorkspace({
     setIsRunning(true);
     setResult(null);
     try {
-      const response = await api.lessonRuntime.executeSQL?.({
-        query,
-        schema,
-      }) || await api.compiler.execute({
-        language: "sql",
-        code: query,
-      });
-      setResults(response.results || response.data || []);
-      setColumns(response.columns || Object.keys(response.results?.[0] || {}));
-      setResult({ ok: true, text: "Query executed successfully" });
+      throw new Error("SQL execution requires a provisioned isolated practice database. It is not connected to this editor yet.");
     } catch (err: any) {
+      setResults([]); setColumns([]);
       setResult({ ok: false, text: "", error: err?.message || "Query failed" });
     } finally {
       setIsRunning(false);
@@ -74,10 +66,10 @@ export default function SQLWorkspace({
           <div className="px-4 py-2 bg-black/20 border-b border-border/50 flex items-center justify-between">
             <span className="text-[10px] font-mono text-text-muted">query.sql</span>
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="xs" onClick={handleRun} disabled={isRunning}>
+              <Button variant="ghost" size="sm" onClick={handleRun} disabled={isRunning}>
                 {isRunning ? <Square size={12} /> : <Play size={12} />} Execute
               </Button>
-              <Button variant="ghost" size="xs" onClick={handleReset}>
+              <Button variant="ghost" size="sm" onClick={handleReset}>
                 <RefreshCw size={12} /> Reset
               </Button>
             </div>
