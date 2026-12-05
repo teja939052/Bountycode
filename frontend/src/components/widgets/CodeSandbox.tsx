@@ -57,6 +57,7 @@ export default function CodeSandbox({
   const [attempts, setAttempts] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [sessionIdFromProp, setSessionId] = useState<string | null>(null);
+  const [localStudentId,setLocalStudentId] = useState<string | null>(null);
 
   useEffect(() => {
     const init = async () => {
@@ -64,6 +65,7 @@ export default function CodeSandbox({
         if (sessionId && sessionStudentId) return; // Use parent session
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
+        setLocalStudentId(started.student_id);
       } catch {
         // Local fallback
       }
@@ -76,14 +78,15 @@ export default function CodeSandbox({
     setSubmitted(true);
 
     const sid = sessionId || sessionIdFromProp;
-    if (!sid || !sessionStudentId) {
+    const student = sessionStudentId || localStudentId;
+    if (!sid || !student) {
       setResult(null);
       setFeedback("An authorized lesson session is required to grade code.");
       return;
     }
     try {
       const result = await api.lessonRuntime.submitInteraction(
-        sid, sessionStudentId, "run_tests",
+        sid, student, "run_tests",
         { submission_id: crypto.randomUUID(), code }
       );
       setResult({
@@ -96,7 +99,7 @@ export default function CodeSandbox({
       setResult(null);
       setFeedback("Grading unavailable. No successful result was recorded.");
     }
-  }, [code, sessionId, sessionStudentId, sessionIdFromProp, onAction]);
+  }, [code, sessionId, sessionStudentId, sessionIdFromProp, localStudentId, onAction]);
 
   const handleReset = useCallback(() => {
     setCode(starterCode);
