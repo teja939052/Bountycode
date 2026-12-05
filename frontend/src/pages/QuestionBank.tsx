@@ -188,19 +188,21 @@ export default function QuestionBank() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const form = e.target as HTMLFormElement;
+      const form = e.currentTarget as HTMLFormElement;
+      const fields = new FormData(form);
+      const field = (name:string)=>String(fields.get(name)??"");
       const payload = {
-        type: form.type.value,
-        company: [form.company.value],
-        role: form.role.value || "SDE",
-        difficulty: form.difficulty.value || "medium",
-        topic: form.topic.value,
-        sub_topic: form.sub_topic.value,
-        question: form.question.value,
-        options: form.options.value.split("\n").filter(Boolean),
-        correct_answer: form.correct_answer.value,
-        explanation: form.explanation.value,
-        hints: form.hints.value.split("\n").filter(Boolean),
+        type: field("type"),
+        company: [field("company")],
+        role: field("role") || "SDE",
+        difficulty: field("difficulty") || "medium",
+        topic: field("topic"),
+        sub_topic: field("sub_topic"),
+        question: field("question"),
+        options: field("options").split("\n").filter(Boolean),
+        correct_answer: field("correct_answer"),
+        explanation: field("explanation"),
+        hints: field("hints").split("\n").filter(Boolean),
         solution: {},
       };
       const data = await api.submitNewQuestion(payload);
