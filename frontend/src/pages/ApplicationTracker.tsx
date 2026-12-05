@@ -63,7 +63,7 @@ export default function ApplicationTracker() {
     e.preventDefault();
     setSaving(true);
     try {
-      await api.createApplication(form.company, form.role, form.job_url, form.notes);
+      await api.createApplication({company:form.company, role:form.role, job_url:form.job_url, notes:form.notes});
       setForm({ company: "", role: "", job_url: "", notes: "" });
       setShowForm(false);
       loadData();
