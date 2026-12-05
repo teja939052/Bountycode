@@ -17,7 +17,7 @@ const variantStyles: Record<ButtonProps["variant"], string> = {
     border: none;
     box-shadow: ${shadows.sm};
     &:hover:not(:disabled) {
-      background: linear-gradient(135deg, ${colors.brand.deep} 0%, ${colors.brand.darkest} 100%);
+      background: linear-gradient(135deg, ${colors.brand.deep} 0%, ${colors.brand.dark} 100%);
       box-shadow: ${shadows.md};
       transform: translateY(-1px);
     }
@@ -27,12 +27,12 @@ const variantStyles: Record<ButtonProps["variant"], string> = {
     }
   `,
   secondary: `
-    background: ${colors.background.surface2};
+    background: ${colors.background.surface};
     color: ${colors.text.primary};
     border: 1px solid ${colors.border.primary};
     &:hover:not(:disabled) {
-      background: ${colors.background.secondary};
-      border-color: ${colors.border.secondary};
+      background: ${colors.background.surfaceHover};
+      border-color: ${colors.border.soft};
     }
   `,
   ghost: `
@@ -40,7 +40,7 @@ const variantStyles: Record<ButtonProps["variant"], string> = {
     color: ${colors.brand.primary};
     border: 1px solid transparent;
     &:hover:not(:disabled) {
-      background: ${colors.brand.mint};
+      background: ${colors.brand.soft};
     }
   `,
   outline: `
@@ -48,12 +48,12 @@ const variantStyles: Record<ButtonProps["variant"], string> = {
     color: ${colors.text.primary};
     border: 1px solid ${colors.border.primary};
     &:hover:not(:disabled) {
-      background: ${colors.background.surface2};
-      border-color: ${colors.border.secondary};
+      background: ${colors.background.surface};
+      border-color: ${colors.border.soft};
     }
   `,
   destructive: `
-    background: ${colors.semantic.error};
+    background: ${colors.semantic.error.DEFAULT};
     color: ${colors.text.inverse};
     border: none;
     box-shadow: ${shadows.sm};
@@ -63,7 +63,7 @@ const variantStyles: Record<ButtonProps["variant"], string> = {
     }
   `,
   success: `
-    background: ${colors.semantic.success};
+    background: ${colors.semantic.success.DEFAULT};
     color: ${colors.text.inverse};
     border: none;
     box-shadow: ${shadows.sm};
