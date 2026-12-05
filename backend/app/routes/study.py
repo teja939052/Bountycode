@@ -9,9 +9,7 @@ to a completed server-graded attempt plus their supported action. The server
 resolves correctness, scores, and rewards from the authoritative attempt
 record — never from client-supplied values.
 
-For backward compatibility with existing frontend consumers, the endpoint
-also accepts the legacy format (activity_type, score, activity_data,
-award_reward) and forwards it through the canonical pipeline.
+Legacy score fields are ignored. An owned server-graded attempt is mandatory.
 """
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field, StrictInt
@@ -51,7 +49,7 @@ class ActivityRecord(BaseModel):
 @router.get("/sessions")
 async def list_study_sessions(user=Depends(get_current_user)):
     """List user's study sessions."""
-    return {"sessions": []}
+    raise HTTPException(503, "Durable study session listing is not connected")
 
 
 @router.post("/sessions")
@@ -61,12 +59,7 @@ async def create_study_session(
     user=Depends(get_current_user),
 ):
     """Create a new study session."""
-    return {
-        "session_id": str(user["id"]) + "-study-1",
-        "subject": subject,
-        "duration_minutes": duration_minutes,
-        "started_at": None,
-    }
+    raise HTTPException(503, "Durable study session creation is not connected")
 
 
 @router.get("/today")
