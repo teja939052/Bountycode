@@ -72,7 +72,7 @@ async def start(session, uid, skill):
     for row in rows:
         if row.completed or row.simulation_states.get("skill_id") != skill:
             continue
-        q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True)
+        q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True, allow_reserved=True)
         if _valid(q, skill):
             return _view(row,q)
         raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
@@ -82,7 +82,7 @@ async def start(session, uid, skill):
     for candidate in reserved:
         if candidate["id"] in seen or candidate["id"] in used:
             continue
-        q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True)
+        q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True, allow_reserved=True)
         if not _valid(q,skill):
             continue
         row = LearningSession(user_id=uid,lesson_id=PREFIX+q["id"],content_version=q["version"],
@@ -106,7 +106,7 @@ async def view(session, uid, session_id):
         raise HTTPException(404, "Assessment not found")
     if row.completed:
         return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"]}
-    q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=row.content_version)
+    q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=row.content_version,allow_reserved=True)
     if not _valid(q,row.simulation_states["skill_id"]):
         raise HTTPException(409, "Assessment release no longer available")
     return _view(row,q)
@@ -125,7 +125,7 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
         if prior != {"operation_id":str(operation_id),"option_id":option_id}:
             raise HTTPException(409,"Assessment already answered")
         return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"]}
-    q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=version,lock=True)
+    q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=version,lock=True, allow_reserved=True)
     if not _valid(q,row.simulation_states["skill_id"]):
         raise HTTPException(409,"Assessment release no longer available")
     verdict = choice_verdict(q,option_id)
