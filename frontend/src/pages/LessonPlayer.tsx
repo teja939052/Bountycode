@@ -473,8 +473,8 @@ export default function LessonPlayer() {
     const handleRepairAndRetest = useCallback(async () => {
       if (!lesson) return;
       // Navigate to repair mission for this lesson's skill
-      const skill = lesson.skill_id || lesson.id;
-      window.location.href = `/repair/${encodeURIComponent(skill)}`;
+      const skill = lesson.skill_id;
+      window.location.href = skill ? `/repair/${encodeURIComponent(skill)}` : "/prepare?area=practice";
     }, [lesson]);
 
   if (loading) {
@@ -634,7 +634,7 @@ export default function LessonPlayer() {
           })}
         </div>
 
-        {assessmentResult?.passed && <div className="mt-5 rounded-xl border p-4"><p className="text-sm">Knowledge check passed. This is not an independent assessment or mastery award.</p><Link className="mt-3 inline-block rounded-lg border px-4 py-2" to="/prepare">Return to preparation</Link></div>}
+        {assessmentResult?.passed && <div className="mt-5 rounded-xl border p-4"><p className="text-sm">Knowledge check passed. This is not an independent assessment or mastery award.</p><div className="mt-3 flex flex-wrap gap-3">{lesson.skill_id && <Link className="rounded border border-[#20263d] bg-[#ffc83d] px-4 py-2 text-[#20263d]" to={`/prepare/assessment/${encodeURIComponent(lesson.skill_id)}`}>Prove understanding independently</Link>}<Link className="rounded-lg border px-4 py-2" to="/prepare?area=today">Return to preparation</Link></div></div>}
         {assessmentResult && !assessmentResult.passed && (
           <div className="flex flex-col gap-2">
             <button
