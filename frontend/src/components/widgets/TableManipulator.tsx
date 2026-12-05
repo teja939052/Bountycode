@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Plus, Minus, Terminal, Database, Play, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -48,6 +48,7 @@ export default function TableManipulator({
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sessionIdFromProp, setSessionId] = useState<string | null>(null);
+  const [localStudentId,setLocalStudentId] = useState<string | null>(null);
 
   useEffect(() => {
     const init = async () => {
@@ -55,15 +56,16 @@ export default function TableManipulator({
         if (sessionId && sessionStudentId) return;
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
+        setLocalStudentId(started.student_id);
         const view = await api.lessonRuntime.getSimulationView(
           started.session_id,
           started.student_id,
           `${skillId}_step_0`
         );
-        if (view.view.current_result) {
+        if (Array.isArray(view.view.current_result)) {
           setCurrentResult(view.view.current_result);
         }
-        if (view.view.operation_history) {
+        if (Array.isArray(view.view.operation_history) && view.view.operation_history.every(v => v && typeof v.action === "string" && typeof v.detail === "string")) {
           setOperationHistory(view.view.operation_history);
         }
       } catch {
@@ -75,30 +77,28 @@ export default function TableManipulator({
 
   const handleOperation = useCallback(
     async (action: string, payload: Record<string, unknown>) => {
-      if (!sessionId) {
-        // Local fallback
-        setError(null);
-        return;
-      }
+      const sid = sessionId || sessionIdFromProp;
+      const student = sessionStudentId || localStudentId;
+      if (!sid || !student) { setError("An authorized lesson session is required for table operations."); return; }
 
       try {
         await api.lessonRuntime.submitInteraction(
-          sessionId,
-          sessionStudentId,
+          sid,
+          student,
           action,
           { ...payload, submission_id: `sql_${Date.now()}` }
         );
 
         const view = await api.lessonRuntime.getSimulationView(
-          sessionId,
-          sessionStudentId,
+          sid,
+          student,
           `${skillId}_step_0`
         );
 
-        if (view.view.current_result) {
+        if (Array.isArray(view.view.current_result)) {
           setCurrentResult(view.view.current_result);
         }
-        if (view.view.operation_history) {
+        if (Array.isArray(view.view.operation_history) && view.view.operation_history.every(v => v && typeof v.action === "string" && typeof v.detail === "string")) {
           setOperationHistory(view.view.operation_history);
         }
       } catch (err: any) {
@@ -107,7 +107,7 @@ export default function TableManipulator({
 
       onAction?.(action, payload);
     },
-    [sessionId, sessionStudentId, skillId]
+    [sessionId, sessionStudentId, sessionIdFromProp, localStudentId, skillId, onAction]
   );
 
   const handleFilter = useCallback(() => {
