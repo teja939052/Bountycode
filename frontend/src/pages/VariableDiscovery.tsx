@@ -161,7 +161,7 @@ const VariableDiscovery = () => {
     setOutput("");
     setCheckResult(null);
     try {
-      const result = await api.post("/api/v1/compiler/execute", {
+      const result = await api.compiler.executeCode({
         code,
         language: sandbox.language,
         stdin: "",
@@ -172,6 +172,7 @@ const VariableDiscovery = () => {
       } else {
         setOutput(result.stderr || result.error || "Execution failed");
       }
+      return result;
     } catch (err: any) {
       setOutput(err.message || "Failed to execute");
     } finally {
@@ -220,20 +221,9 @@ const VariableDiscovery = () => {
   };
 
   const handleCompleteLesson = useCallback(async () => {
-    setCompleting(true);
-    try {
-      const result = await api.post("/api/v1/learning/lesson/variable-discovery/complete", {});
-      setXpResult(result);
-      setPhase("celebration");
-      window.dispatchEvent(
-        new CustomEvent("xp-gained", { detail: { xp: result.xp_gained || content.xp_reward } })
-      );
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setCompleting(false);
-    }
-  }, [content.xp_reward]);
+    setXpResult(null);
+    setPhase("celebration");
+  }, []);
 
   const resetSandbox = () => {
     setCode(sandbox.starter_code);
@@ -733,7 +723,7 @@ const VariableDiscovery = () => {
                 transition={{ delay: 0.3 }}
               >
                 <p className="text-3xl font-bold text-green-600">
-                  +{xpResult?.xp_gained || content.xp_reward}
+                  Practice finished
                 </p>
                 <p className="text-xs text-brand-muted font-mono">XP EARNED</p>
               </motion.div>
