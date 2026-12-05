@@ -40,10 +40,7 @@ async function ensureAuth() {
         setAuthToken((data as { token: string }).token);
       }
     })
-    .catch((err) => {
-      refreshPromise = null;
-      throw err;
-    });
+    .finally(() => { refreshPromise = null; });
   return refreshPromise;
 }
 
@@ -231,26 +228,9 @@ export async function requestWithRetry<T = any>(
   options: ApiRequestOptions = {},
   maxRetries = 3
 ): Promise<T> {
-  const key = cacheKey(endpoint, options);
-  const now = Date.now();
-
-  if (options.method !== "POST" && memoryCache.has(key)) {
-    const cached = memoryCache.get(key)!;
-    if (now - cached.timestamp < MEMORY_CACHE_TTL) {
-      return cached.data as T;
-    }
-    memoryCache.delete(key);
-  }
-
-  // Single-flight: if the same idempotent request is already in flight,
-  // share the promise instead of firing a duplicate network call. This
-  // stops N components from each hammering the same GET on page load.
-  if (options.method !== "POST" && inFlight.has(key)) {
-    return inFlight.get(key) as Promise<T>;
-  }
-
-  pruneCache();
-
+  // Do not cache or share authenticated learner data across requests or accounts.
+  const method = (options.method || "GET").toUpperCase();
+  const retrySafe = ["GET", "HEAD", "OPTIONS"].includes(method);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...(options.headers || {}),
@@ -262,17 +242,24 @@ export async function requestWithRetry<T = any>(
 
   const run = (async () => {
     let lastError: unknown;
+    let refreshed = false;
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      if (options.signal?.aborted) throw new DOMException("Request aborted", "AbortError");
+      if (getAuthToken()) headers.Authorization = `Bearer ${getAuthToken()}`;
+      else delete headers.Authorization;
       try {
         const response = await fetch(`${API_BASE}${endpoint}`, {
           ...options,
           headers,
           credentials: "include",
+          cache: "no-store",
         });
 
-        if (response.status === 401 && attempt === 0 && !options.skipAuthRefresh) {
+        if (response.status === 401 && !refreshed && !options.skipAuthRefresh) {
           try {
+            refreshed = true;
             await ensureAuth();
+            attempt--;
             continue;
           } catch {
             throw new Error("Session expired");
@@ -282,7 +269,7 @@ export async function requestWithRetry<T = any>(
         if (!response.ok) {
           const err = await httpError(response);
 
-          if (attempt < maxRetries && isIdempotent(options.method) && isRetryable(response.status, err)) {
+          if (attempt < maxRetries && retrySafe && isRetryable(response.status, err)) {
             const delay = Math.min(1000 * Math.pow(2, attempt), 5000);
             await sleep(delay);
             continue;
@@ -298,13 +285,11 @@ export async function requestWithRetry<T = any>(
           "data" in raw
             ? (raw as { success: boolean; data: T }).data
             : raw;
-        if (options.method !== "POST") {
-          memoryCache.set(key, { data, timestamp: now });
-        }
         return data;
       } catch (err) {
         lastError = err;
-        if (attempt < maxRetries && isIdempotent(options.method) && isRetryable(undefined, err)) {
+        if (options.signal?.aborted || (err as Error)?.name === "AbortError") throw err;
+        if (attempt < maxRetries && retrySafe && isRetryable(undefined, err)) {
           const delay = Math.min(500 * Math.pow(2, attempt), 3000);
           await sleep(delay);
           continue;
@@ -329,13 +314,6 @@ export async function requestWithRetry<T = any>(
 
     throw lastError || new Error("Request failed after retries");
   })();
-
-  if (options.method !== "POST") {
-    inFlight.set(key, run);
-    run
-      .then(() => inFlight.delete(key))
-      .catch(() => inFlight.delete(key));
-  }
 
   return run as Promise<T>;
 }
