@@ -996,7 +996,7 @@ Provide 4 to 12 meaningful, educational execution steps. Focus on loop iteration
                     return remote
             except Exception:
                 pass
-        if not get_settings().USE_LOCAL_SANDBOX:
+        if not get_settings().USE_LOCAL_SANDBOX or get_settings().APP_ENVIRONMENT.lower() not in {"development", "test"}:
             return {}
         if (language or "").lower() not in LOCAL_LANGUAGES:
             return {}
