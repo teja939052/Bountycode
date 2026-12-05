@@ -12,7 +12,7 @@ from typing import Optional, Dict, Any
 from app.middleware.auth import get_current_user
 from app.services.daily_planner import get_daily_plan
 from app.services.skill_assessment import get_user_skills, get_readiness_score
-from app.services.adaptive_learning import get_next_action
+from app.services.adaptive_learning import get_next_action as select_next_action
 
 router = APIRouter(prefix="/api/v1/journey", tags=["journey"])
 
@@ -116,7 +116,7 @@ async def get_next_action(
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
-    result = await get_next_action(
+    result = await select_next_action(
         str(uid), target_skill_id, time_budget_minutes
     )
     return result
