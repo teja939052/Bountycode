@@ -402,10 +402,10 @@ class LessonRuntime:
                 return None, "lesson_not_found"
 
             # Normalize lesson access (object or dict)
-            lesson_id_val = getattr(lesson, "id", lesson.get("id", db_session.lesson_id))
+            lesson_id_val = lesson.get("id", db_session.lesson_id) if isinstance(lesson, dict) else getattr(lesson, "id", db_session.lesson_id)
             if not is_servable(lesson_id_val):
                 return None, "lesson_quarantined"
-            steps = getattr(lesson, "steps", lesson.get("steps", []))
+            steps = lesson.get("steps", []) if isinstance(lesson, dict) else getattr(lesson, "steps", [])
             if db_session.current_step_index >= len(steps):
                 return None, "no_more_steps"
 
@@ -424,7 +424,7 @@ class LessonRuntime:
                 for existing in db_session.submissions:
                     if existing.get("submission_id") == submission_id:
                         # Return previous result without re-recording
-                        return existing.get("result"), None
+                        return InteractionResult.model_validate(existing["result"]).model_copy(update={"private_data": {}}), None
 
             # Evaluate using simulation engine if attached, else default evaluator
             engine_id = getattr(step, "simulation_engine_id", step.get("simulation_engine_id") if isinstance(step, dict) else None)
@@ -506,8 +506,9 @@ class LessonRuntime:
                         attempt_number=attempt_number,
                         score=result.score,
                     )
-                except Exception:  # pragma: no cover - PostgreSQL may be unavailable
-                    pass  # In-memory submission is still recorded
+                except Exception:
+                    await session.rollback()
+                    raise
 
             # Update session state
             db_session.submissions = submissions
@@ -515,7 +516,7 @@ class LessonRuntime:
             db_session.hints_used = db_session.hints_used or {}
             db_session.simulation_states = db_session.simulation_states or {}
 
-            await repo.update(str(db_session.id), {
+            await repo.update(db_session.id, {
                 "submissions": submissions,
                 "step_results": db_session.step_results,
                 "hints_used": db_session.hints_used,
@@ -534,7 +535,7 @@ class LessonRuntime:
                 db_session.completed = True
                 new_state = LessonState.COMPLETED
 
-            await repo.update(str(db_session.id), {
+            await repo.update(db_session.id, {
                 "current_step_index": db_session.current_step_index,
                 "state": new_state.value,
                 "completed": db_session.completed,
@@ -542,6 +543,7 @@ class LessonRuntime:
             })
 
             # Strip private_data before returning to client — never leak server-side data
+            await session.commit()
             result.private_data = {}
 
             return result, None
