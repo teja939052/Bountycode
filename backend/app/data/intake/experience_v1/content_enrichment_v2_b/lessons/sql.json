@@ -160,7 +160,7 @@
       "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
     },
     "interaction": {
-      "mode": "guided_trace",
+      "mode": "editable_lab_and_guided_trace",
       "guided_reconstruction": true,
       "prediction": "Predict the answer to the independent check before submitting.",
       "scored_client_interactions": false
@@ -176,6 +176,15 @@
       "kind": "original_authored_draft",
       "baseline_commit": "1720ae33",
       "company_attribution": null
+    },
+    "lab": {
+      "engine": "nullLogic",
+      "scope": "teaching_only",
+      "defaults": {
+        "a": "UNKNOWN",
+        "b": "FALSE",
+        "op": "AND"
+      }
     }
   },
   {
@@ -1156,7 +1165,7 @@
       "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
     },
     "interaction": {
-      "mode": "guided_trace",
+      "mode": "editable_lab_and_guided_trace",
       "guided_reconstruction": true,
       "prediction": "Predict the answer to the independent check before submitting.",
       "scored_client_interactions": false
@@ -1172,6 +1181,13 @@
       "kind": "original_authored_draft",
       "baseline_commit": "1720ae33",
       "company_attribution": null
+    },
+    "lab": {
+      "engine": "rankRows",
+      "scope": "teaching_only",
+      "defaults": {
+        "values": "10,20,20"
+      }
     }
   },
   {
@@ -1200,7 +1216,7 @@
       "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
     },
     "interaction": {
-      "mode": "guided_trace",
+      "mode": "editable_lab_and_guided_trace",
       "guided_reconstruction": true,
       "prediction": "Predict the answer to the independent check before submitting.",
       "scored_client_interactions": false
@@ -1216,6 +1232,13 @@
       "kind": "original_authored_draft",
       "baseline_commit": "1720ae33",
       "company_attribution": null
+    },
+    "lab": {
+      "engine": "rankRows",
+      "scope": "teaching_only",
+      "defaults": {
+        "values": "10,20,20"
+      }
     }
   },
   {

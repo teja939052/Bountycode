@@ -1,3 +1,4 @@
+import {advanced} from './advanced.mjs';
 // BountyCode teaching-only deterministic lab runtime. Never a source of assessment evidence.
 const MAX=32;
 function num(v,min=-100000,max=100000){if(typeof v==='string'&&!v.trim())throw Error('Enter a number.');const x=Number(v);if(!Number.isSafeInteger(x)||x<min||x>max)throw Error(`Use whole numbers from ${min} to ${max}.`);return x}
@@ -62,5 +63,6 @@ sqlGroup(v){const a=pairs(v.rows,{min:-1000,max:100000}),m=new Map(),f=[],min=nu
 sqlJoin(v){const a=csv(v.left,{empty:true,limit:12}),b=csv(v.right,{empty:true,limit:12}),mode=String(v.mode);if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');const r=[],f=[],used=new Set();for(const x of a){let match=false;b.forEach((y,j)=>{if(mode==='CROSS'||x===y){r.push([x,y]);used.add(j);match=true}});if(!match&&['LEFT','FULL'].includes(mode))r.push([x,null]);f.push(fr(`Process left key ${x}`,match?'Emit matching row combinations.':'No right match.',[],[],{headers:['Left key','Right key'],rows:r.map(x=>[...x])}))}if(['RIGHT','FULL'].includes(mode))b.forEach((y,j)=>{if(!used.has(j))r.push([null,y])});f.push(fr('Join result',`${r.length} row(s).`,[],[],{headers:['Left key','Right key'],rows:r}));return done(f,r)},
 };
 E.bfs=v=>E.graphTraversal(v,false);E.dfs=v=>E.graphTraversal(v,true);E.lcs=v=>E.stringDP(v,false);E.edit=v=>E.stringDP(v,true);
+Object.assign(E,advanced);
 export const engineNames=Object.freeze(Object.keys(E).filter(x=>!['graphTraversal','stringDP'].includes(x)));
 export function runLab(name,values){if(!engineNames.includes(name))throw Error('Unknown teaching engine.');const result=E[name](values);if(result.frames.length>600)throw Error('Too many animation frames.');return result}

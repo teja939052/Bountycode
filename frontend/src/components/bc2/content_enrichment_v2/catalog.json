@@ -1111,5 +1111,451 @@
     ],
     "scope": "teaching_only",
     "note": "Keys are non-NULL integers; duplicate keys demonstrate multiplicity. NULL in output indicates an unmatched row."
+  },
+  "heapSort": {
+    "title": "Heap sort",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "5,1,4,2"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.016"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "answerSearch": {
+    "title": "Minimize largest contiguous group sum",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "7,2,5,10,8"
+      },
+      {
+        "key": "groups",
+        "label": "Groups",
+        "default": "2"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.013"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "reverseList": {
+    "title": "Reverse linked list",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "1,2,3"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.019"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "cycle": {
+    "title": "Floyd cycle detection",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "1,2,3,4"
+      },
+      {
+        "key": "entry",
+        "label": "Entry",
+        "default": "1"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.020",
+      "plan.dsa.021"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "mergeLists": {
+    "title": "Merge sorted lists",
+    "fields": [
+      {
+        "key": "left",
+        "label": "Left",
+        "default": "1,3"
+      },
+      {
+        "key": "right",
+        "label": "Right",
+        "default": "2,4"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.022"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "components": {
+    "title": "Connected components",
+    "fields": [
+      {
+        "key": "n",
+        "label": "N",
+        "default": "5"
+      },
+      {
+        "key": "edges",
+        "label": "Edges",
+        "default": "0:1,2:3"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.045"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "bipartite": {
+    "title": "Bipartite coloring",
+    "fields": [
+      {
+        "key": "n",
+        "label": "N",
+        "default": "3"
+      },
+      {
+        "key": "edges",
+        "label": "Edges",
+        "default": "0:1,1:2,2:0"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.054"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "bellman": {
+    "title": "Bellman-Ford relaxation",
+    "fields": [
+      {
+        "key": "n",
+        "label": "N",
+        "default": "3"
+      },
+      {
+        "key": "edges",
+        "label": "Edges",
+        "default": "0:1:4,1:2:-2"
+      },
+      {
+        "key": "start",
+        "label": "Start",
+        "default": "0"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.049"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "kruskal": {
+    "title": "Kruskal minimum spanning forest",
+    "fields": [
+      {
+        "key": "n",
+        "label": "N",
+        "default": "3"
+      },
+      {
+        "key": "edges",
+        "label": "Edges",
+        "default": "0:1:1,1:2:2,0:2:5"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.052"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "fenwick": {
+    "title": "Fenwick prefix query",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "2,3,4,5"
+      },
+      {
+        "key": "index",
+        "label": "Index",
+        "default": "2"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.068"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "segment": {
+    "title": "Segment tree range query",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "2,3,4,5"
+      },
+      {
+        "key": "left",
+        "label": "Left",
+        "default": "1"
+      },
+      {
+        "key": "right",
+        "label": "Right",
+        "default": "2"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.069"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "zArray": {
+    "title": "Z algorithm",
+    "fields": [
+      {
+        "key": "text",
+        "label": "Text",
+        "default": "aaaa"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.077"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "permutations": {
+    "title": "Unique permutations",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "1,1,2"
+      }
+    ],
+    "planning_ids": [
+      "plan.dsa.034"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "ratio": {
+    "title": "Divide in a ratio",
+    "fields": [
+      {
+        "key": "total",
+        "label": "Total",
+        "default": "60"
+      },
+      {
+        "key": "a",
+        "label": "A",
+        "default": "2"
+      },
+      {
+        "key": "b",
+        "label": "B",
+        "default": "3"
+      }
+    ],
+    "planning_ids": [
+      "plan.quant.012"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "interest": {
+    "title": "Simple and compound interest",
+    "fields": [
+      {
+        "key": "principal",
+        "label": "Principal",
+        "default": "1000"
+      },
+      {
+        "key": "rate",
+        "label": "Rate",
+        "default": "10"
+      },
+      {
+        "key": "years",
+        "label": "Years",
+        "default": "2"
+      },
+      {
+        "key": "mode",
+        "label": "Mode",
+        "default": "compound",
+        "options": [
+          "simple",
+          "compound"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.quant.010",
+      "plan.quant.011"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "linear": {
+    "title": "Solve linear equation",
+    "fields": [
+      {
+        "key": "a",
+        "label": "A",
+        "default": "2"
+      },
+      {
+        "key": "b",
+        "label": "B",
+        "default": "3"
+      },
+      {
+        "key": "c",
+        "label": "C",
+        "default": "11"
+      }
+    ],
+    "planning_ids": [
+      "plan.quant.026"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "progression": {
+    "title": "Arithmetic and geometric progression",
+    "fields": [
+      {
+        "key": "first",
+        "label": "First",
+        "default": "2"
+      },
+      {
+        "key": "step",
+        "label": "Step",
+        "default": "3"
+      },
+      {
+        "key": "n",
+        "label": "N",
+        "default": "4"
+      },
+      {
+        "key": "mode",
+        "label": "Mode",
+        "default": "geometric",
+        "options": [
+          "arithmetic",
+          "geometric"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.quant.029",
+      "plan.quant.030"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "rankRows": {
+    "title": "SQL window ranking (ties interchangeable for ROW_NUMBER)",
+    "fields": [
+      {
+        "key": "values",
+        "label": "Values",
+        "default": "10,20,20"
+      }
+    ],
+    "planning_ids": [
+      "plan.sql.026",
+      "plan.sql.027"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "nullLogic": {
+    "title": "SQL three-valued logic",
+    "fields": [
+      {
+        "key": "a",
+        "label": "A",
+        "default": "UNKNOWN",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "UNKNOWN"
+        ]
+      },
+      {
+        "key": "b",
+        "label": "B",
+        "default": "FALSE",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "UNKNOWN"
+        ]
+      },
+      {
+        "key": "op",
+        "label": "Op",
+        "default": "AND",
+        "options": [
+          "AND",
+          "OR"
+        ]
+      }
+    ],
+    "planning_ids": [
+      "plan.sql.004"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
+  },
+  "pageAddress": {
+    "title": "Virtual page address decomposition",
+    "fields": [
+      {
+        "key": "address",
+        "label": "Address",
+        "default": "1234"
+      },
+      {
+        "key": "size",
+        "label": "Size",
+        "default": "256"
+      }
+    ],
+    "planning_ids": [
+      "plan.os.018"
+    ],
+    "scope": "teaching_only",
+    "note": "Predict the result, change one input, and compare the intermediate states. This is not scored evidence."
   }
 }
