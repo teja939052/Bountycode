@@ -453,7 +453,7 @@ class PostgresLearningService:
             eligible = False
             if skill_exists and activity_data.get("_bound_encounter") is True and activity_data.get("server_graded") is True:
                 from app.services.question_store import get_grading_question
-                released = await get_grading_question(question_id, session=session, version=content_version, lock=True)
+                released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment")
                 eligible = bool(released and released.get("skill_id") == skill.name)
             independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
 
@@ -546,7 +546,7 @@ class PostgresLearningService:
                 summary = independent_summary(await independent_rows(session, user_id, skill_uuid))
                 mastery_after = f"level_{summary['level']}"
                 await self.skill_state_repo.create_or_update(
-                    user_id=user_id, skill_id=skill_uuid, score=summary["score"],
+                    user_id=user_id, skill_id=skill_uuid, score=10 * summary["score"],
                     mastery_level=mastery_after, total_attempts=summary["distinct_questions"],
                 )
                 bkt_updated = True
