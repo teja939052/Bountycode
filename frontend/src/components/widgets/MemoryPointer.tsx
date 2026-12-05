@@ -40,6 +40,7 @@ export default function MemoryPointer({
   const [error, setError] = useState<string | null>(null);
   const [completed, setCompleted] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [studentId,setStudentId] = useState<string | null>(null);
 
   const [challenge, setChallenge] = useState<{
     targetIndex: number;
@@ -54,22 +55,23 @@ export default function MemoryPointer({
       try {
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
+        setStudentId(started.student_id);
         const view = await api.lessonRuntime.getSimulationView(
           started.session_id,
           started.student_id,
           skillId + "_step_0"
         );
-        if (view.view.memory) {
+        if (Array.isArray(view.view.memory)) {
           setMemory(
             view.view.memory.map(function(item: [number, number]) {
               return { address: item[0], value: item[1] };
             })
           );
         }
-        if (view.view.pointers) {
-          setPointers(view.view.pointers);
+        if (view.view.pointers && typeof view.view.pointers === "object" && !Array.isArray(view.view.pointers) && Object.values(view.view.pointers).every(p => p && typeof p === "object" && (p.address === null || typeof p.address === "number") && (p.dereferenced_value === null || typeof p.dereferenced_value === "number") && typeof p.is_null === "boolean")) {
+          setPointers(view.view.pointers as PointerState);
         }
-        if (view.view.output) {
+        if (Array.isArray(view.view.output) && view.view.output.every(v=>typeof v === "string")) {
           setOutput(view.view.output);
         }
         setChallenge({
@@ -106,59 +108,46 @@ export default function MemoryPointer({
 
   const handlePointerAction = useCallback(
     async (action: string, payload: Record<string, unknown> = {}) => {
-      if (!sessionId) return;
+      if (!sessionId || !studentId) {setError("An authorized lesson session is required.");return;}
       setError(null);
 
       try {
         const result = await api.lessonRuntime.submitInteraction(
           sessionId,
-          "student",
+          studentId,
           action,
           Object.assign({}, payload, { submission_id: "mp_" + Date.now() })
         );
 
         const view = await api.lessonRuntime.getSimulationView(
           sessionId,
-          "student",
+          studentId,
           skillId + "_step_0"
         );
 
-        if (view.view.memory) {
+        if (Array.isArray(view.view.memory)) {
           setMemory(
             view.view.memory.map(function(item: [number, number]) {
               return { address: item[0], value: item[1] };
             })
           );
         }
-        if (view.view.pointers) {
-          setPointers(view.view.pointers);
+        if (view.view.pointers && typeof view.view.pointers === "object" && !Array.isArray(view.view.pointers) && Object.values(view.view.pointers).every(p => p && typeof p === "object" && (p.address === null || typeof p.address === "number") && (p.dereferenced_value === null || typeof p.dereferenced_value === "number") && typeof p.is_null === "boolean")) {
+          setPointers(view.view.pointers as PointerState);
         }
-        if (view.view.output) {
+        if (Array.isArray(view.view.output) && view.view.output.every(v=>typeof v === "string")) {
           setOutput(view.view.output);
         }
         if (view.view.error) {
           setError(String(view.view.error));
         }
 
-        if (challenge) {
-          const targetAddr = indexToAddress(challenge.targetIndex);
-          const targetCell = memory.find(function(c) {
-            return c.address === targetAddr;
-          });
-          const ptr = pointers.p;
-          if (
-            targetCell?.value === challenge.targetValue &&
-            ptr?.address === challenge.originalPointerAddress
-          ) {
-            setCompleted(true);
-            onComplete?.(true);
-          }
-        }
+        if (result.correct === true) setCompleted(true);
       } catch (err: any) {
         setError(err?.message || "Action failed");
       }
     },
-    [sessionId, skillId, memory, pointers, challenge]
+    [sessionId, studentId, skillId]
   );
 
   const isComplete = completed || (challenge
