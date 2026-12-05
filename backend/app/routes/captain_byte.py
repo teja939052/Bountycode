@@ -106,13 +106,13 @@ class LessonExplanationRequest(BaseModel):
 @router.post("/lesson-explanation")
 async def lesson_explanation(req: LessonExplanationRequest, user=Depends(get_current_user)):
     """Optional formative teaching, not an assessment or evidence writer."""
-    from app.content.curriculum.registry import get_lesson_dict
+    from app.services.lesson_service import get_public_lesson
     from app.content.curriculum_quarantine import is_servable
 
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(401, "Unauthenticated")
-    lesson = get_lesson_dict(req.lesson_id) if is_servable(req.lesson_id) else None
+    lesson = await get_public_lesson(req.lesson_id) if is_servable(req.lesson_id) else None
     if not isinstance(lesson, dict):
         raise HTTPException(404, "Lesson unavailable")
     step = next((s for s in lesson.get("steps", []) if isinstance(s, dict) and s.get("step_id") == req.step_id), None)
