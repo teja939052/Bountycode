@@ -36,13 +36,13 @@ class ExerciseSubmit(BaseModel):
 
 
 @router.get("")
-async def list_all_lessons(track: Optional[str] = None):
+async def list_all_lessons(track: Optional[str] = None, user=Depends(get_current_user)):
     """List all lessons, optionally filtered by track."""
     return {"lessons": [await sanitize_lesson(l) for l in await list_lessons(track=track) if is_servable(l.get("slug") or l.get("id") or "")]}
 
 
 @router.get("/search")
-async def search_lessons_route(q: str, track: Optional[str] = None):
+async def search_lessons_route(q: str, track: Optional[str] = None, user=Depends(get_current_user)):
     """Search lessons by title, description, or step content."""
     return {
         "lessons": [await sanitize_lesson(l) for l in await search_lessons(q, track=track) if is_servable(l.get("slug") or l.get("id") or "")],
@@ -68,7 +68,7 @@ async def get_next_lesson(user=Depends(get_current_user)):
 
 
 @router.get("/{lesson_id}")
-async def get_lesson_route(lesson_id: str):
+async def get_lesson_route(lesson_id: str, user=Depends(get_current_user)):
     """Get a single lesson with its steps (answer keys stripped)."""
     lesson = await get_public_lesson(lesson_id) if is_servable(lesson_id) else None
     if not lesson:
@@ -145,6 +145,7 @@ async def submit_lesson_exercise(req: ExerciseSubmit, user=Depends(get_current_u
             lesson_id=req.lesson_id,
             step_id=req.step_id,
             code=req.code,
+            answer=req.answer,
         )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
