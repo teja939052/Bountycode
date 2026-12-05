@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.content.curriculum.registry import get_lesson_dict, LESSON_REGISTRY, LESSON_SLUGS
 from app.content.lesson_player_adapter import adapt_for_lesson_player
+from app.content.lesson_access import lesson_available, preview_enabled
 from app.database import get_session_factory
 from app.repositories.learning import UserLearningProgressRepository
 from app.models.learning import UserLearningProgress, LearningModule
@@ -212,7 +213,7 @@ async def get_progress(user_id: str) -> dict:
 async def get_public_lesson(lesson_id: str) -> Optional[dict]:
     """Resolve the supported formative lesson format, with server-held keys."""
     raw = get_lesson_dict(lesson_id)
-    if raw is None:
+    if not lesson_available(raw, lesson_id, preview=preview_enabled()):
         return None
     try:
         return adapt_for_lesson_player(raw, lesson_id)
@@ -251,7 +252,7 @@ async def sanitize_lesson(lesson_id_or_lesson: str | dict) -> dict:
     if isinstance(lesson_id_or_lesson, dict):
         lesson = lesson_id_or_lesson
     else:
-        lesson = get_lesson_dict(lesson_id_or_lesson)
+        lesson = await get_public_lesson(lesson_id_or_lesson)
     if not lesson:
         return {"lesson_id": str(lesson_id_or_lesson)}
     from app.content.lesson_public import public_lesson_content
