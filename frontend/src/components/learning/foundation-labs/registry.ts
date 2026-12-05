@@ -7,7 +7,8 @@ import {functions} from "./functions";
 import {percentages} from "./percentages";
 import {binarySearch} from "./binarySearch";
 import {prefixSums} from "./prefixSums";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums].map(d=>[d.id,d]));
+import {linearSearch} from "./linearSearch";
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
@@ -16,5 +17,6 @@ const bySlug:Readonly<Record<string,string>>={
  "c.functions.intro.02":"functions","cpp.functions.intro.01":"functions",
  "quant_percentages":"percentages","quant_percentages_01":"percentages",
  "dsa_binary_search_01":"binary-search",
+ "searching_basics":"linear-search",
 };
 export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
