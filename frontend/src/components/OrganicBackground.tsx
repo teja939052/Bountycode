@@ -68,7 +68,7 @@ export function OrganicBackground({ showParticles = true, reducedMotion = false 
       {/* Subtle rotating gradient overlay */}
       <div
         className="absolute inset-0 opacity-10 translate-x-1/2 -translate-y-1/2 rotate-[var(--angle,0)] bg-gradient-to-br from-primary/5 via-transparent to-primary/5"
-        style={{ '--angle': `${angle}deg` }}
+        style={{ transform: `translate(50%, -50%) rotate(${angle}deg)` }}
       />
     </div>
   );
