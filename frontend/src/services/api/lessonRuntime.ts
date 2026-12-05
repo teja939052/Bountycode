@@ -15,7 +15,6 @@ export type LessonRuntimeInteractResponse = {
   next_state: string;
   misconception_id: string | null;
   hint: string | null;
-  private_data: Record<string, unknown>;
 };
 
 export type LessonRuntimeViewResponse = {
@@ -34,7 +33,7 @@ export const lessonRuntimeApi = {
   /** Submit a student interaction. Server-authoritative evaluation. */
   submitInteraction: (
     sessionId: string,
-    studentId: string,
+    _studentId: string,
     action: string,
     payload: Record<string, unknown>,
   ) =>
@@ -43,14 +42,15 @@ export const lessonRuntimeApi = {
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, student_id: studentId, action }),
+        body: JSON.stringify({ ...payload, action, submission_id: payload.submission_id ?? crypto.randomUUID() }),
       },
     ),
 
   /** Get the public view of simulation state for a step. Never leaks private data. */
-  getSimulationView: (sessionId: string, studentId: string, stepId: string) =>
+  getSimulationView: (sessionId: string, _studentId: string, stepId: string) =>
     requestWithRetry<LessonRuntimeViewResponse>(
       `/api/v1/lesson-runtime/${encodeURIComponent(sessionId)}/view/${encodeURIComponent(stepId)}`,
+      { cache: "no-store" },
     ),
 
   /** Fetch a lesson package by slug for the shared renderer. */
