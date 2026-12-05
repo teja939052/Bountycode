@@ -191,7 +191,7 @@ export default function StudyGoals() {
           <div className="space-y-4">
             {goals.map((g) => {
               const done = g.completed;
-              const progressPct = done ? 100 : g.progress_pct;
+              const progressPct = done ? 100 : g.target > 0 ? Math.min(100, Math.max(0, g.progress / g.target * 100)) : 0;
               return (
                 <div
                   key={g.id}
@@ -208,7 +208,7 @@ export default function StudyGoals() {
                     </div>
                     <div className="flex items-center gap-2 text-xs">
                       <span className="text-text-light">{g.progress}/{g.target}</span>
-                      <span className="text-text-light">🔥 {g.streak}d</span>
+                      
                       <button onClick={() => deleteGoal(g)} className="text-red-400 hover:text-red-600">
                         <Trash2 size={14} />
                       </button>
