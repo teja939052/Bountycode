@@ -83,3 +83,23 @@ async def test_missing_owner_row_does_not_fetch_grading_key(monkeypatch):
         await practice._owned(session,uuid4(),uuid4())
     assert exc.value.status_code==404
     lookup.assert_not_awaited()
+
+@pytest.mark.asyncio
+async def test_hint_operation_cannot_be_reused_as_answer(state):
+    row,q,session,user=state
+    op=uuid4()
+    await practice.hint(session,user,row.id,op,"v1")
+    with pytest.raises(HTTPException) as exc:
+        await practice.answer(session,user,row.id,op,"0","v1")
+    assert exc.value.status_code==409
+    assert not row.completed
+
+@pytest.mark.asyncio
+async def test_revoked_release_is_not_returned(monkeypatch,state):
+    row,q,session,user=state
+    monkeypatch.undo()
+    monkeypatch.setattr(practice,"get_grading_question",AsyncMock(return_value=None))
+    session.execute=AsyncMock(return_value=SimpleNamespace(scalar_one_or_none=lambda:row))
+    with pytest.raises(HTTPException) as exc:
+        await practice._owned(session,user,row.id)
+    assert exc.value.status_code==404
