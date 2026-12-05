@@ -19,7 +19,7 @@ async def get_company_tracks():
 
 
 @router.get("/path")
-async def get_learning_path(user_id: str, skill_id: str):
+async def get_learning_path(skill_id: str, user=Depends(get_current_user)):
     """Get user's learning path for a skill."""
     from app.services.learning_paths import get_learning_path
-    return await get_learning_path(user_id, skill_id)
+    return await get_learning_path(str(user['id']), skill_id)
