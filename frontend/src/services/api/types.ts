@@ -223,7 +223,9 @@ export interface LanguageInfo {
 
 export interface ExecutionResult {
   success: boolean;
-  output: string;
+  output?: string;
+  stdout?: string;
+  stderr?: string;
   error?: string;
   execution_time_ms?: number;
   memory_bytes?: number;
