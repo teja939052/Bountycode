@@ -11,6 +11,7 @@ from uuid import UUID, uuid4
 import hashlib
 import json
 import logging
+import math
 
 from fastapi import HTTPException
 from sqlalchemy.exc import IntegrityError
@@ -45,6 +46,7 @@ from app.models.learning import (
     BKTObservation,
 )
 from app.models.identity import User
+from app.services.postgres_gamification import PostgresGamificationService
 
 logger = logging.getLogger(__name__)
 
@@ -167,6 +169,11 @@ class PostgresLearningService:
         """
         if session is None:
             session = self.session
+        if session is not self.session:
+            raise ValueError("Canonical activity must use the injected transaction")
+        if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 10:
+            raise HTTPException(422, "Activity score must be between 0 and 10")
+        supplied_session_id = assessment_session_id
         # Transaction ownership is managed by the get_session() dependency
         # (commit/rollback on exit). No pre-check here.
 
@@ -184,6 +191,13 @@ class PostgresLearningService:
         hints_used = int(activity_data.get("hints_used", 0))
         attempt_number = int(activity_data.get("attempt_number", 1))
         time_spent = int(activity_data.get("time_spent_seconds", 0))
+
+        if not isinstance(question_id, str) or not question_id.strip():
+            raise HTTPException(422, "A concrete question identity is required")
+        if hints_used < 0 or attempt_number < 1 or time_spent < 0:
+            raise HTTPException(422, "Invalid activity metadata")
+        if encounter_id is not None and supplied_session_id is None:
+            raise HTTPException(422, "Encounter requires an assessment session")
 
         # -- Server-owned assessment session — never from client --
         # assessment_session_id is provided by the server-authorized session
@@ -211,6 +225,10 @@ class PostgresLearningService:
                 existing_meta = existing.attempt_metadata or {}
                 existing_fingerprint = existing_meta.get("fingerprint")
                 if existing_fingerprint == fingerprint:
+                    if supplied_session_id is not None and existing.assessment_session_id != supplied_session_id:
+                        raise HTTPException(409, "Idempotency key belongs to a different assessment session")
+                    if encounter_id is not None and existing.encounter_id != encounter_id:
+                        raise HTTPException(409, "Idempotency key belongs to a different encounter")
                     # Same key + same fingerprint → return original result
                     logger.info("Idempotent replay: user=%s key=%s", user_id, idempotency_key)
                     return {
@@ -248,6 +266,8 @@ class PostgresLearningService:
         )
         encounter = encounter_result.scalar_one_or_none()
 
+        if encounter_id is not None and (encounter is None or encounter.id != encounter_id):
+            raise HTTPException(409, "Encounter does not belong to this user, session and question")
         if encounter is None:
             # No existing encounter — create one server-side; flush to get ID
             encounter = QuestionEncounter(
@@ -458,12 +478,17 @@ class PostgresLearningService:
                 "attempt_number": attempt_number,
                 "passed": passed,
                 "idempotency_key": idempotency_key,
+                "assessment_session_id": assessment_session_id,
+                "encounter_id": encounter_id_obj,
                 "attempt_metadata": {
                     "idempotency_key": idempotency_key,
                     "fingerprint": fingerprint,
                     "source": source,
                     "role": role,
                     "company": company,
+                    "content_version": content_version,
+                    "grading_version": grading_version,
+                    "difficulty": activity_data.get("difficulty"),
                     "trust_status": activity_data.get("trust_status"),
                     "verification_version": activity_data.get("verification_version"),
                     "source_bank": activity_data.get("source_bank"),
@@ -572,7 +597,7 @@ class PostgresLearningService:
                             )
                             state.interval = existing_card.interval
                             state.repetitions = existing_card.repetitions
-                            state.ease_factor = existing_card.ease_factor
+                            state.ease_factor = existing_card.ease_factor / 1000.0
                             state.next_review = existing_card.next_review
                         else:
                             state = engine.create_new_card(
@@ -588,7 +613,7 @@ class PostgresLearningService:
                             else "medium",
                             interval=state.interval,
                             repetitions=state.repetitions,
-                            ease_factor=int(state.ease_factor * 100),
+                            ease_factor=round(state.ease_factor * 1000),
                         )
                 except Exception as exc:
                     logger.warning("SRS update skipped for %s: %s", user_id, exc)
@@ -703,7 +728,7 @@ class PostgresLearningService:
                 try:
                     gamification_service = PostgresGamificationService(session)
                     prac_result = await gamification_service.record_practice(
-                        str(user_id),
+                        user_id,
                         activity_type=activity_type,
                         score=score,
                         metadata={
@@ -735,7 +760,7 @@ class PostgresLearningService:
             "score": score,
             "diamonds": diamonds,
             "xp_awarded": xp_awarded,
-            "xp_applied": award_reward,
+            "xp_applied": xp_awarded > 0,
             "mastery_before": mastery_before,
             "mastery_after": mastery_after,
             "diagnosis_codes": diagnosis_codes,
