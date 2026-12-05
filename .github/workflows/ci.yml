@@ -66,6 +66,9 @@ jobs:
       - name: Released practice contract tests
         run: python -m pytest -q tests/test_released_practice.py
 
+      - name: Usage and formative lesson regressions
+        run: python -m pytest -q tests/test_usage.py tests/test_lesson_access.py tests/test_formative_lesson_boundary.py tests/test_lesson_runtime_formative_actions.py
+
       # ── Test stages (mirror Makefile) ────────────────────────────────
       - name: test-backend-unit
         run: make -C .. test-backend-unit
