@@ -13,7 +13,7 @@ For backward compatibility with existing frontend consumers, the endpoint
 also accepts the legacy format (activity_type, score, activity_data,
 award_reward) and forwards it through the canonical pipeline.
 """
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from typing import Dict, Any, Optional
 from uuid import UUID, uuid4
@@ -64,7 +64,7 @@ async def create_study_session(
 
 
 @router.get("/today")
-async def get_study_today(user=Depends(get_current_user)):
+async def get_study_today(user=Depends(get_current_user), budget_minutes: Optional[int] = Query(None, ge=1, le=720)):
     """Get today's personalized study plan.
 
     Returns tasks from the daily planner (new learning, practice, DSA,
@@ -74,7 +74,7 @@ async def get_study_today(user=Depends(get_current_user)):
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
-    plan = await get_daily_plan(str(uid))
+    plan = await get_daily_plan(str(uid), study_budget_minutes=budget_minutes if isinstance(budget_minutes, int) else None)
     return {
         "success": True,
         "data": plan,
