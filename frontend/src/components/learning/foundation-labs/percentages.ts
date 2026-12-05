@@ -1,0 +1,9 @@
+import type {Demo} from "./contracts";
+const fmt=(n:number)=>n.toFixed(2).replace(/\.00$/,"");
+export const percentages:Demo={
+ id:"percentages",title:"A percentage is a share of the current base",purpose:"Percent means per hundred. A 20 percent increase changes the base before the next percentage is applied. Two equal opposite percentage changes do not cancel because the second calculation uses a different amount.",
+ controls:[{key:"up",label:"Increase (%)",min:0,max:80,initial:20},{key:"down",label:"Decrease (%)",min:0,max:80,initial:20}],
+ trace:({up,down})=>{const first=1000*(1+up/100),last=first*(1-down/100);return[{title:"Original base",narration:"Start at 1000.",cells:[{label:"Original",value:"1000",active:true}]},{title:"Increase",narration:`Increase the original by ${up} percent. The new base is ${fmt(first)}.`,cells:[{label:"Original",value:"1000"},{label:"After increase",value:fmt(first),active:true}]},{title:"Decrease from new base",narration:`Remove ${down} percent of ${fmt(first)}, giving ${fmt(last)}.`,cells:[{label:"Original",value:"1000"},{label:"After increase",value:fmt(first)},{label:"Final",value:fmt(last),active:true}],output:fmt(last)}]},
+ code:({up,down},l)=>({c:`double price=1000.0;\nprice *= 1+${up}/100.0;\nprice *= 1-${down}/100.0;\nprintf("%.2f",price);`,cpp:`double price=1000.0;\nprice *= 1+${up}/100.0;\nprice *= 1-${down}/100.0;\nstd::cout << price;`,python:`price=1000\nprice *= 1+${up}/100\nprice *= 1-${down}/100\nprint(round(price,2))`,java:`double price=1000.0;\nprice *= 1+${up}/100.0;\nprice *= 1-${down}/100.0;\nSystem.out.println(price);`})[l],
+ shortcut:"For signed changes a and b, net percent = a+b+ab/100. Equal opposite changes x give a loss of x²/100 percent.",trap:"The shortcut applies to successive relative changes, not percentage-point changes. The second base is the new value."
+};
