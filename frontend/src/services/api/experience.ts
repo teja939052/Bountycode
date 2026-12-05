@@ -26,16 +26,16 @@ export const experienceApi = {
           plan: p,
         }));
       case "journey":
-        return request("/api/v1/journey/today").then((s: { skills?: any[] }) => ({
+        return request("/api/v1/journey/state").then((s: { skills?: any[] }) => ({
           kind: "journey",
           skills: (s.skills ?? []).map((sk: any) => ({
             id: sk.skill_id ?? sk.id,
             title: sk.skill_id ?? sk.id,
             domain: sk.domain ?? "programming",
-            mastery: sk.mastery_probability ?? null,
+            mastery: Number.isInteger(sk.mastery_level) && sk.mastery_level >= 0 && sk.mastery_level <= 5 ? sk.mastery_level : null,
             independent_count: sk.distinct_questions ?? 0,
             status: sk.status === "mastered" ? "mastered" : sk.status === "insufficient_evidence" ? "locked" : "available",
-            reason: [sk.reason ?? "Ready for study"],
+            reason: sk.reason ?? "Ready for study",
             activity_id: sk.activity_id,
           })),
         }));
@@ -103,10 +103,10 @@ export const experienceApi = {
             id: sk.skill_id ?? sk.id,
             title: sk.skill_id ?? sk.id,
             domain: sk.domain ?? "programming",
-            mastery: sk.mastery_probability ?? null,
+            mastery: Number.isInteger(sk.mastery_level) && sk.mastery_level >= 0 && sk.mastery_level <= 5 ? sk.mastery_level : null,
             independent_count: sk.distinct_questions ?? 0,
             status: sk.status === "mastered" ? "mastered" : sk.status === "insufficient_evidence" ? "locked" : "available",
-            reason: [sk.reason ?? "Skill progress"],
+            reason: sk.reason ?? "Skill progress",
           })),
           reviews_due: s.reviews_due ?? 0,
           completed_missions: s.completed_missions ?? 0,
@@ -120,16 +120,8 @@ export const experienceApi = {
             revision: me.revision ?? 1,
             language: me.language ?? "python",
             languages: me.languages ?? ["python", "javascript", "java", "cpp"],
-            targets: me.targets ?? [
-              { company_id: "company_1", role_id: "sde", deadline: null },
-            ],
-            options: me.options ?? [
-              {
-                id: "company_1",
-                name: "Company A",
-                roles: [{ id: "sde", name: "Software Engineer" }],
-              },
-            ],
+            targets: me.targets ?? [],
+            options: me.options ?? [],
             weekday_minutes: me.weekday_minutes ?? [30, 30, 30, 30, 30, 0, 0],
           },
         }));
@@ -142,16 +134,9 @@ export const experienceApi = {
   async execute(command: Command, operationId: string): Promise<Screen> {
     switch (command.kind) {
       case "budget": {
-        await request("/api/v1/study/activity", {
-          method: "POST",
-          body: JSON.stringify({
-            activity_type: "plan",
-            action: "replan",
-            metadata: { budget_minutes: command.minutes, operation_id: operationId },
-          }),
-        });
-        // Reload today screen after budget change
-        return experienceApi.load({ area: "today" });
+        if (!Number.isInteger(command.minutes) || command.minutes < 1 || command.minutes > 720) throw new Error("Choose 1–720 study minutes.");
+        const plan = await request<DailyPlan>("/api/v1/study/today?budget_minutes=" + command.minutes);
+        return { kind: "today", plan };
       }
       case "launch_mission": {
         const start = await request<{ session_id: string; student_id: string }>(
