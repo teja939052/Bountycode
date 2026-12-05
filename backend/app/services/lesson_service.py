@@ -155,102 +155,24 @@ async def get_user_progress(user_id: str, lesson_id: str) -> dict:
 
 
 async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> dict:
-    """Record lesson assessment score to PostgreSQL.
-
-    XP is NOT written here — it originates exclusively from the canonical
-    gamification ledger (record_practice). This service only persists the
-    lesson assessment score and completion flag.
-    """
-    async def _op(session: AsyncSession):
-        module_id = await _get_or_create_module_id(session, lesson_id)
-        result = await session.execute(
-            select(UserLearningProgress).where(
-                UserLearningProgress.user_id == user_id,
-                UserLearningProgress.module_id == module_id,
-            )
-        )
-        progress = result.scalar_one_or_none()
-        if progress:
-            progress.score = int(score)
-            if score >= 70 and progress.completed_at is None:
-                progress.completed_at = func.now()
-        else:
-            progress = UserLearningProgress(
-                user_id=user_id,
-                module_id=module_id,
-                xp_earned=0,
-                current_step=1,
-                completed_steps=[],
-                completed_at=None,
-            )
-            session.add(progress)
-        if score >= 70 and progress.completed_at is None:
-            progress.completed_at = func.now()
-        await session.flush()
-        await session.refresh(progress)
-        return {
-            "user_id": user_id,
-            "lesson_id": lesson_id,
-            "completed": bool(progress.completed_at is not None),
-            "score": int(score),
-            "current_step": progress.current_step,
-            "xp_earned": progress.xp_earned,
-            "completed_steps": progress.completed_steps or [],
-        }
-    return await _run(_op)
+    """Legacy score-only writes cannot establish verified completion."""
+    raise ValueError("Verified lesson completion requires an owned assessment encounter")
 
 
 async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", code: str = "", answer: str = "") -> dict:
-    """Complete a lesson step with server-authoritative validation.
-
-    Validates: lesson exists, step exists in that lesson, step has not already
-    been completed, and grades the answer against the server-held key.
-
-    Separates:
-    - attempt: student submitted something
-    - exposure: step was viewed/interacted (always recorded)
-    - correctness: answer was correct (server-graded, may be False)
-    - completion: all steps passed (only when every step correct)
-    """
-    async def _op(session: AsyncSession):
-        lesson = get_lesson_dict(lesson_id)
-        if not lesson:
-            raise ValueError(f"Lesson not found: {lesson_id}")
-
-        module_id = _lesson_slug_to_module_id(lesson_id)
-
-        step = _find_step(lesson, step_id)
-        if step is None:
-            raise ValueError(f"Step not found: {step_id} in lesson {lesson_id}")
-
-        result = await session.execute(
-            select(UserLearningProgress).where(
-                UserLearningProgress.user_id == user_id,
-                UserLearningProgress.module_id == module_id,
-            )
-        )
-        progress = result.scalar_one_or_none()
-        completed_steps = list(progress.completed_steps or []) if progress else []
-
-        correct, explanation = _grade_step_answer(step, answer)
-
-        # Legacy completed_steps contains exposures, including incorrect attempts.
-        # Do not treat it as verified assessment evidence or derive mastery from it.
-        # This endpoint provides formative feedback only. Canonical evidence and
-        # completion must be recorded by the authenticated assessment runtime.
-        lesson_complete = False
-        return {
-            "user_id": str(user_id),
-            "lesson_id": lesson_id,
-            "step_id": step_id,
-            "correct": correct,
-            "explanation": explanation,
-            "completed": False,
-            "completed_steps": completed_steps,
-            "current_step": progress.current_step if progress else 0,
-            "lesson_complete": False,
-        }
-    return await _run(_op)
+    """Return formative feedback without creating attempts, mastery or XP."""
+    lesson = get_lesson_dict(lesson_id)
+    if not lesson:
+        raise ValueError("Lesson not found")
+    step = _find_step(lesson, step_id)
+    if step is None:
+        raise ValueError("Step not found")
+    correct, explanation = _grade_step_answer(step, answer)
+    return {"user_id": str(user_id), "lesson_id": lesson_id, "step_id": step_id,
+            "correct": correct, "is_correct": correct, "graded": correct is not None,
+            "explanation": explanation, "feedback": explanation, "verified": False,
+            "completed": False, "step_completed": False, "lesson_complete": False,
+            "lesson_verified": False, "xp_earned": 0, "mode": "formative"}
 
 
 async def get_progress(user_id: str) -> dict:
