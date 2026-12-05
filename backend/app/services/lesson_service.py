@@ -325,29 +325,8 @@ async def sanitize_lesson(lesson_id_or_lesson: str | dict) -> dict:
         lesson = get_lesson_dict(lesson_id_or_lesson)
     if not lesson:
         return {"lesson_id": str(lesson_id_or_lesson)}
-    sanitized = dict(lesson)
-    safe_steps = []
-    for step in lesson.get("steps", []):
-        safe_step = {k: v for k, v in step.items() if k not in ("correct_index", "correct_order", "answer")}
-        safe_steps.append(safe_step)
-    sanitized["steps"] = safe_steps
-    if "assessment" in sanitized:
-        assessment = sanitized["assessment"]
-        if isinstance(assessment, dict):
-            # Assessment stored as dict with "questions" list
-            safe_questions = []
-            for q in assessment.get("questions", []):
-                safe_q = {k: v for k, v in q.items() if k not in ("correct_index", "answer")}
-                safe_questions.append(safe_q)
-            sanitized["assessment"] = {"questions": safe_questions}
-        elif isinstance(assessment, list):
-            # Assessment stored as list of question dicts
-            safe_questions = []
-            for q in assessment:
-                safe_q = {k: v for k, v in q.items() if k not in ("correct_index", "answer")}
-                safe_questions.append(safe_q)
-            sanitized["assessment"] = safe_questions
-    return sanitized
+    from app.content.lesson_public import public_lesson_content
+    return public_lesson_content(lesson)
 
 
 async def search_lessons(q: str, track: Optional[str] = None) -> List[dict]:
