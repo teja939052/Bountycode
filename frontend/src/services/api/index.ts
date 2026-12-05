@@ -54,6 +54,7 @@ import { blogApi } from "./blog.ts";
 import { experienceApi } from "./experience.ts";
 import {academyApi} from "./academy.ts";
 import {tracksApi} from "./tracks.ts";
+import {examMemoriesApi} from "./examMemories.ts";
 
 const api = {
   auth: authApi,
@@ -140,6 +141,7 @@ const api = {
   experience: experienceApi,
   academy: academyApi,
   tracks: tracksApi,
+  examMemories: examMemoriesApi,
 };
 
 export default api;
