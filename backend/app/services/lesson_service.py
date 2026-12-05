@@ -224,7 +224,7 @@ async def list_lessons(track: Optional[str] = None) -> List[dict]:
     """List all lessons, optionally filtered by track/domain."""
     lessons = []
     for slug in LESSON_SLUGS:
-        lesson = get_lesson_dict(slug)
+        lesson = await get_public_lesson(slug)
         if lesson:
             if track and lesson.get("domain", "").lower() != track.lower():
                 continue
@@ -238,11 +238,11 @@ async def next_lesson(user_id: str, current: Optional[str] = None) -> Optional[d
         try:
             idx = LESSON_SLUGS.index(current)
             if idx + 1 < len(LESSON_SLUGS):
-                return get_lesson_dict(LESSON_SLUGS[idx + 1])
+                return await get_public_lesson(LESSON_SLUGS[idx + 1])
         except ValueError:
             pass
     if LESSON_SLUGS:
-        return get_lesson_dict(LESSON_SLUGS[0])
+        return await get_public_lesson(LESSON_SLUGS[0])
     return None
 
 
@@ -263,7 +263,7 @@ async def search_lessons(q: str, track: Optional[str] = None) -> List[dict]:
     q_lower = q.lower()
     results = []
     for slug in LESSON_SLUGS:
-        lesson = get_lesson_dict(slug)
+        lesson = await get_public_lesson(slug)
         if not lesson:
             continue
         if track and lesson.get("domain", "").lower() != track.lower():
