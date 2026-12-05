@@ -29,7 +29,7 @@ async def _catalog_item(raw):
     slug = raw.get("slug") or raw.get("id") or raw.get("lesson_id")
     if not isinstance(slug, str) or not is_servable(slug):
         return None
-    return {k: raw[k] for k in ("title", "description", "domain", "difficulty", "duration_min", "est_minutes") if k in raw} | {"slug": slug, "id": slug}
+    return {k: raw[k] for k in ("title", "description", "domain", "difficulty", "duration_min", "est_minutes") if k in raw} | {"slug": slug, "id": slug, "mode": "formative"}
 
 
 class LessonStart(BaseModel):
