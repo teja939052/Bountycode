@@ -226,7 +226,7 @@ export default function Leaderboard() {
                     )}
                   </div>
                 </div>
-                <XPBar diamonds={user?.diamonds || 0} level={myRank?.level} compact className="w-32" />
+                <span className="text-sm tabular-nums">{myRank?.level != null ? `Level ${myRank.level}` : "Unranked"}</span>
               </div>
             </Card>
           </motion.div>
