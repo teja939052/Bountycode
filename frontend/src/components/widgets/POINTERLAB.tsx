@@ -23,8 +23,8 @@ const POINTERLAB = ({
   onAction?: (action: string, payload: Record<string, unknown>) => void;
   className?: string;
 }) => {
-  const arraySize = Number(parameters?.array_size) || 5;
-  const elementSize = Number(parameters?.element_size) || 4;
+  const arraySize = Math.max(1, Math.min(64, Math.trunc(Number(parameters?.array_size) || 5)));
+  const elementSize = Math.max(1, Math.min(64, Math.trunc(Number(parameters?.element_size) || 4)));
   const baseAddress = Number(parameters?.base_address) || 1000;
   const initialValues = Array.isArray(parameters?.initial_values)
     ? (parameters.initial_values as number[]).slice(0, arraySize)
@@ -33,7 +33,7 @@ const POINTERLAB = ({
   const [memory, setMemory] = useState<Record<number, number>>({});
   const [pointers, setPointers] = useState<Record<string, { address: number | null; value: number | null }>>({});
   const [output, setOutput] = useState<string[]>([]);
-  const [error, setError] = useState<string | null>([]);
+  const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<string[]>([]);
 
   const isScored = parameters?.scored === true;
