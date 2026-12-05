@@ -37,7 +37,7 @@ def mastery(seen, independent, correct, weighted, transfer, delayed):
     if any(type(x)!=int or x<0 for x in (seen,independent,correct,transfer,delayed)) or not 0<=correct<=independent<=seen or transfer>independent or delayed>independent or not isfinite(weighted) or weighted<0:raise ValueError('evidence aggregates')
     accuracy=correct/independent if independent else 0
     for level,n,a,w in [(5,20,.9,20),(4,11,.75,11),(3,6,.5,6)]:
-        if seen>=n and independent and accuracy>=a and weighted>=w and (level!=5 or transfer>=5 and delayed>=3):return level
+        if independent>=n and accuracy>=a and weighted>=w and (level!=5 or transfer>=5 and delayed>=3):return level
     return 2 if seen>=3 else 1 if seen else 0
 
 def review(previous_days,ease,success,now):
