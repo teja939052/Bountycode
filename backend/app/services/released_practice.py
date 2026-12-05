@@ -55,7 +55,7 @@ async def _owned(session, user_id: UUID, session_id: UUID):
     return row, q
 
 async def start(session, user_id: UUID, question_id: str):
-    q = _eligible(await get_grading_question(question_id, session=session, lock=True))
+    q = _eligible(await get_grading_question(question_id, session=session))
     key = lesson_key(question_id)
     await session.execute(insert(LearningSession).values(
         user_id=user_id, lesson_id=key, content_version=q["version"], state=STATE,
@@ -67,6 +67,8 @@ async def start(session, user_id: UUID, question_id: str):
     ).with_for_update())).scalar_one()
     if row.state != STATE:
         raise HTTPException(409, "Conflicting session type")
+    # Same row -> release lock order as answer/hint. Never grade a stale version.
+    q = _eligible(await get_grading_question(question_id, session=session, lock=True))
     if row.content_version != q["version"]:
         # A new release invalidates old teaching state, not recorded evidence.
         row.content_version = q["version"]
@@ -95,8 +97,10 @@ def choice_verdict(q, option_id: str):
             "feedback": (q.get("explanation") if correct and isinstance(q.get("explanation"), str)
                          else "Correct." if correct else "Not quite. Review the underlying concept before your next practice question.")}
 
-async def answer(session, user_id: UUID, session_id: UUID, operation_id: UUID, option_id: str):
+async def answer(session, user_id: UUID, session_id: UUID, operation_id: UUID, option_id: str, version: str):
     row, q = await _owned(session, user_id, session_id)
+    if q["version"] != version:
+        raise HTTPException(409, "Reload the changed question release")
     previous = (row.step_results or {}).get("submission")
     if previous:
         if previous["operation_id"] == str(operation_id) and previous["option_id"] == option_id:
@@ -110,8 +114,10 @@ async def answer(session, user_id: UUID, session_id: UUID, operation_id: UUID, o
     await session.flush()
     return _view(row, q)
 
-async def hint(session, user_id: UUID, session_id: UUID, operation_id: UUID):
+async def hint(session, user_id: UUID, session_id: UUID, operation_id: UUID, version: str):
     row, q = await _owned(session, user_id, session_id)
+    if q["version"] != version:
+        raise HTTPException(409, "Reload the changed question release")
     if row.completed:
         raise HTTPException(409, "Practice question already answered")
     state = dict(row.hints_used or {})
