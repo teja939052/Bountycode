@@ -102,19 +102,19 @@ def _release_query():
     )
 
 
-async def get_grading_question(question_id: str, *, session=None, version=None, lock=False):
+async def get_grading_question(question_id: str, *, session=None, version=None, lock=False, allow_reserved=False):
     """Server-only private payload; optional lock serializes grading with revocation."""
     if session is None:
         if lock:
             raise ValueError("lock requires caller-owned transaction")
         async with get_session_factory()() as owned:
-            return await get_grading_question(question_id, session=owned, version=version)
+            return await get_grading_question(question_id, session=owned, version=version, allow_reserved=allow_reserved)
     stmt = _release_query().where(QuestionMetadata.question_id == question_id)
     if lock:
         stmt = stmt.with_for_update(read=True)
     row = (await session.execute(stmt)).scalar_one_or_none()
     q = _resolve(row) if row is not None else None
-    return q if q is not None and (version is None or q["version"] == version) else None
+    return q if q is not None and (allow_reserved or q.get("assessment_only") is not True) and (version is None or q["version"] == version) else None
 
 
 async def get_student_question(question_id: str, *, session=None, version=None):
