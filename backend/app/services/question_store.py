@@ -1,198 +1,246 @@
-"""Question store service — PostgreSQL-backed, no MongoDB."""
+"""Canonical question retrieval: Git content + live PostgreSQL release metadata.
+
+Only the immutable source payload is cached. Trust, publication and revocation
+are checked against PostgreSQL on every read. No legacy trust promotion.
+"""
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from typing import Dict, List, Optional
+import json
+import logging
+from pathlib import Path
+from functools import lru_cache
+from copy import deepcopy
+from typing import Optional
 
-from app.database import get_session
+from sqlalchemy import select
+from app.database import get_session_factory
+from app.models.content import QuestionMetadata
+from app.services.question_governance import BANK_OWNERSHIP
+from app.services.question_release import normalize_tag, public_question, resolve_release
+from app.services.skill_taxonomy import is_canonical
 
+logger = logging.getLogger(__name__)
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+ALLOWED_BANKS = frozenset(row["bank"] for row in BANK_OWNERSHIP
+                          if row["trust"] in {"TRUSTED", "HUMAN_REVIEWED"})
 
-# ── Trust levels ─────────────────────────────────────────────────────────────
-
+# Compatibility constants are labels only, never release authority.
 TRUST_DRAFT = "draft"
 TRUST_NORMALIZED = "normalized"
 TRUST_AUTOMATED_CHECKED = "automated_checked"
 TRUST_HUMAN_REVIEWED = "human_reviewed"
 TRUST_VERIFIED = "verified"
 TRUST_QUARANTINED = "quarantined"
-
-TRUST_RANK: Dict[str, int] = {
-    TRUST_DRAFT: 0,
-    TRUST_NORMALIZED: 1,
-    TRUST_AUTOMATED_CHECKED: 2,
-    TRUST_HUMAN_REVIEWED: 3,
-    TRUST_VERIFIED: 4,
-    TRUST_QUARANTINED: -1,
-}
-
-# Module-level state (used by tests)
-_trust_transition_log: List[dict] = []
-_loaded = False
-_questions: List[dict] = []
+TRUST_RANK = {TRUST_DRAFT: 0, TRUST_NORMALIZED: 1, TRUST_AUTOMATED_CHECKED: 2,
+              TRUST_HUMAN_REVIEWED: 3, TRUST_VERIFIED: 4, TRUST_QUARANTINED: -1}
 
 
-def trust_rank(level: str) -> int:
-    """Return the numeric rank of a trust level."""
+def trust_rank(level):
     return TRUST_RANK.get(level, -999)
 
 
-# ── Question store operations ────────────────────────────────────────────────
-
-async def find(
-    query: dict,
-) -> list:
-    """Find questions in the question bank."""
-    return []
-
-
-async def find_one(
-    query: dict,
-    allow_unverified: bool = False,
-) -> Optional[dict]:
-    """Find a single question."""
-    return None
-
-
-async def load_question_bank() -> list:
-    """Load all questions from the question bank."""
-    return []
-
-
-async def count_questions(
-    query: dict,
-) -> int:
-    """Count questions matching query."""
-    return 0
+@lru_cache(maxsize=32)
+def _bank_index(bank: str) -> dict:
+    if bank not in ALLOWED_BANKS:
+        raise ValueError("bank is not eligible for release review")
+    path = (BACKEND_ROOT / bank).resolve()
+    if not path.is_relative_to(BACKEND_ROOT.resolve()):
+        raise ValueError("bank path escapes repository")
+    with path.open(encoding="utf-8-sig") as handle:
+        payload = json.load(handle)
+    if isinstance(payload, dict):
+        payload = payload.get("questions")
+    if not isinstance(payload, list):
+        raise ValueError("unsupported bank envelope")
+    index, duplicates = {}, set()
+    for item in payload:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            continue
+        qid = item["id"]
+        if qid in index:
+            duplicates.add(qid)
+        index[qid] = item
+    for qid in duplicates:
+        index.pop(qid, None)
+    return index
 
 
-async def canonical_company_key(user_id: str) -> dict:
-    """Stub for canonical_company_key."""
-    return {"user_id": user_id}
+def get_source_question(bank: str, question_id: str) -> Optional[dict]:
+    """Internal/operator access only. Never expose this function as a student route."""
+    try:
+        raw = _bank_index(bank).get(question_id)
+    except (OSError, ValueError, TypeError):
+        logger.warning("Question bank unavailable or invalid: %s", bank)
+        return None
+    return deepcopy(raw) if raw is not None else None
 
 
-async def insert_question(user_id: str) -> dict:
-    """Stub for insert_question."""
-    return {"user_id": user_id}
+def _metadata(row):
+    return {key: getattr(row, key) for key in (
+        "question_id", "trust_status", "serving_status", "is_active", "content_bank",
+        "content_version", "content_hash", "canonical_skill_id", "estimated_minutes"
+    )}
 
 
-def _is_servable(item: dict) -> bool:
-    """Check if a question item is servable (not quarantined/unverified)."""
-    if item.get("trust_status") == "unverified":
-        return False
-    if item.get("content_review_status") == "quarantined":
-        return False
+def _resolve(row):
+    if not row.canonical_skill_id or not is_canonical(row.canonical_skill_id):
+        return None
+    raw = get_source_question(row.content_bank, row.question_id)
+    if raw is None:
+        return None
+    q = resolve_release(raw, _metadata(row))
+    if q is not None:
+        q["quality_score"] = row.quality_score
+    return q
+
+
+def _release_query():
+    return select(QuestionMetadata).where(
+        QuestionMetadata.trust_status == "TRUSTED",
+        QuestionMetadata.serving_status == "PUBLISHED",
+        QuestionMetadata.is_active.is_(True),
+    )
+
+
+async def get_grading_question(question_id: str, *, session=None, version=None, lock=False):
+    """Server-only private payload; optional lock serializes grading with revocation."""
+    if session is None:
+        if lock:
+            raise ValueError("lock requires caller-owned transaction")
+        async with get_session_factory()() as owned:
+            return await get_grading_question(question_id, session=owned, version=version)
+    stmt = _release_query().where(QuestionMetadata.question_id == question_id)
+    if lock:
+        stmt = stmt.with_for_update(read=True)
+    row = (await session.execute(stmt)).scalar_one_or_none()
+    q = _resolve(row) if row is not None else None
+    return q if q is not None and (version is None or q["version"] == version) else None
+
+
+async def get_student_question(question_id: str, *, session=None, version=None):
+    q = await get_grading_question(question_id, session=session, version=version)
+    return public_question(q) if q is not None else None
+
+
+def _matches(q, query):
+    for key, wanted in query.items():
+        if key == "company":
+            key = "companies"
+        if key == "question_type":
+            key = "type"
+        if key not in {"id", "topic", "sub_topic", "difficulty", "type", "format", "companies", "skill_id", "language", "trust_status", "serving_status", "source", "pattern"}:
+            raise ValueError("unsupported question filter: " + key)
+        actual = q.get(key)
+        if isinstance(wanted, dict):
+            if set(wanted) != {"$in"} or not isinstance(wanted["$in"], list):
+                raise ValueError("unsupported question filter operator")
+            values = wanted["$in"]
+        else:
+            values = [wanted]
+        candidates = actual if isinstance(actual, list) else [actual]
+        def norm(x):
+            return normalize_tag(x) if isinstance(x, str) else x
+        if not any(norm(a) == norm(b) for a in candidates for b in values):
+            return False
     return True
 
 
-def load_all() -> list:
-    """Load all questions from the question bank."""
-    return load_question_bank()
+async def find(query=None, *, session=None):
+    """Return public DTOs only. No mutable global trust cache or private fields."""
+    query = query or {}
+    if session is None:
+        async with get_session_factory()() as owned:
+            return await find(query, session=owned)
+    stmt = _release_query().order_by(QuestionMetadata.question_id)
+    if isinstance(query.get("id"), str):
+        stmt = stmt.where(QuestionMetadata.question_id == query["id"])
+    rows = (await session.execute(stmt)).scalars().all()
+    result = []
+    for row in rows:
+        q = _resolve(row)
+        if q is not None and _matches(q, query):
+            result.append(public_question(q))
+    return result
 
 
-def _is_executable(q: dict) -> bool:
-    """Check if a question is executable (has required type-specific fields)."""
-    trust = q.get("trust_status", "")
-    if trust == TRUST_DRAFT:
-        return False
-
-    qtype = q.get("type", "")
-
-    if qtype == "coding":
-        return bool(q.get("testcases"))
-    if qtype == "sql":
-        return bool(q.get("sql_schema"))
-    if qtype in ("aptitude", "mcq"):
-        options = q.get("options", {})
-        answer = q.get("correct_answer", "")
-        return len(options) >= 4 and answer in options
-    if qtype == "interview":
-        return bool(q.get("rubric"))
-
-    return False
+async def find_one(query, allow_unverified=False):
+    if allow_unverified:
+        raise ValueError("unverified content is operator-only")
+    return next(iter(await find(query)), None)
 
 
-def transition_trust(qid: str, new_trust: str, reason: str) -> bool:
-    """Transition a question's trust level. Forward transitions only."""
-    global _questions, _trust_transition_log
+async def find_one_verified(query):
+    return await find_one(query)
 
-    if not _loaded:
-        load_all()
 
-    # Find the question
-    q = None
-    for item in _questions:
-        if item.get("id") == qid:
-            q = item
-            break
+async def load_question_bank():
+    return await find()
 
-    if q is None:
-        # Question not found — create it as DRAFT
-        q = {"id": qid, "trust_status": TRUST_DRAFT}
-        _questions.append(q)
 
-    current_trust = q.get("trust_status", TRUST_DRAFT)
+async def load_all_trusted():
+    return await find()
 
-    # QUARANTINED is terminal — can only stay
-    if current_trust == TRUST_QUARANTINED:
-        return new_trust == TRUST_QUARANTINED
 
-    current_rank = TRUST_RANK.get(current_trust, -999)
-    new_rank = TRUST_RANK.get(new_trust, -999)
+async def count_questions(query=None):
+    return len(await find(query))
 
-    # Backward transitions rejected
-    if new_rank < current_rank:
-        return False
 
-    # Same level allowed ("stay")
-    if new_rank == current_rank:
-        _trust_transition_log.append({
-            "question_id": qid,
-            "from": current_trust,
-            "to": new_trust,
-            "reason": reason,
-            "at": datetime.now(timezone.utc).isoformat(),
-        })
-        q["trust_status"] = new_trust
+async def count_trusted_questions(query=None):
+    return await count_questions(query)
+
+
+async def company_verified_bank(company):
+    items = await find({"company": company})
+    return {"items": items, "count": len(items)}
+
+
+# Old synchronous callers must be migrated, not given a stale trusted cache.
+# Fail closed while preserving import compatibility.
+def load_all():
+    raise RuntimeError("Use await load_all_trusted(); synchronous question reads are disabled")
+
+
+def get_question_for_serving(question_id):
+    raise RuntimeError("Use await get_student_question() or server-only get_grading_question()")
+
+
+def _is_servable(item):
+    return False  # A detached dictionary cannot prove live release eligibility.
+
+
+def _is_executable(item):
+    from app.services.question_release import normalize_question
+    try:
+        normalize_question(item)
         return True
-
-    # Forward transition allowed
-    _trust_transition_log.append({
-        "question_id": qid,
-        "from": current_trust,
-        "to": new_trust,
-        "reason": reason,
-        "at": datetime.now(timezone.utc).isoformat(),
-    })
-    q["trust_status"] = new_trust
-    return True
+    except (TypeError, ValueError):
+        return False
 
 
-def get_trust_transition_log() -> list:
-    """Return the audit log of trust transitions."""
-    return list(_trust_transition_log)
+_questions = []
+_loaded = False
+_trust_transition_log = []
 
 
-# ── Content trust fixes ──────────────────────────────────────────────────────
-
-def fix_stale_mcq_stamps() -> int:
-    """Fix MCQ questions with stale timestamps."""
-    return 0
+def transition_trust(*args, **kwargs):
+    raise RuntimeError("Use the audited PostgreSQL release operator; in-memory promotion is disabled")
 
 
-def fix_sql_no_test_cases() -> int:
-    """Fix SQL questions missing test cases."""
-    return 0
+def get_trust_transition_log():
+    raise RuntimeError("Read persisted trust_records, not an in-memory log")
 
 
-def fix_verified_not_executable() -> int:
-    """Fix verified questions that are not executable."""
-    return 0
+def run_all_content_trust_fixes():
+    raise RuntimeError("Content changes require independent review and a new release hash")
 
 
-def run_all_content_trust_fixes() -> dict:
-    """Run all content trust fixes."""
-    return {
-        "stale_mcq_stamps": fix_stale_mcq_stamps(),
-        "sql_no_test_cases": fix_sql_no_test_cases(),
-        "verified_not_executable": fix_verified_not_executable(),
-    }
+def fix_stale_mcq_stamps():
+    return run_all_content_trust_fixes()
+
+
+def fix_sql_no_test_cases():
+    return run_all_content_trust_fixes()
+
+
+def fix_verified_not_executable():
+    return run_all_content_trust_fixes()
