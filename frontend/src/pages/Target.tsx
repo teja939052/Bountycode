@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Building2, ArrowRight, CheckCircle2, Clock, Target } from "lucide-react";
+import { Building2, ArrowRight, CheckCircle2, Clock, Target as TargetIcon } from "lucide-react";
 import api from "../services/api";
 import Spinner from "../components/ui/Spinner";
 
@@ -122,7 +122,7 @@ export default function Target() {
                 >
                   {enrollMutation.isPending && enrollMutation.variables === track.id
                     ? <Spinner size={14} />
-                    : <><Target size={15} /> {track.enrolled ? "Continue track" : "Choose this target"} <ArrowRight size={14} /></>}
+                    : <><TargetIcon size={15} /> {track.enrolled ? "Continue track" : "Choose this target"} <ArrowRight size={14} /></>}
                 </button>
               </article>
             ))}
