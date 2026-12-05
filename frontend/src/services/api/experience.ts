@@ -70,7 +70,10 @@ export const experienceApi: ExperiencePort = {
         })) };
       }
       case "practice": return { kind: "practice", activities: await releasedActivities() };
-      case "assessments": return unavailable("Mock assessment");
+      case "assessments": {
+        const catalog = await request<{skills:{skill_id:string;available:number}[]}>("/api/v1/questions/assessment/catalog",fresh);
+        return {kind:"assessments",activities:catalog.skills.map(s=>({id:s.skill_id,title:s.skill_id.replaceAll("."," · ").replaceAll("_"," "),domain:s.skill_id.split(".")[0],kind:"Independent concept check",difficulty:"mixed",minutes:0,launchable:true,destination:"/prepare/assessment/"+encodeURIComponent(s.skill_id),reason:s.available+" unused or resumable released checks"}))};
+      }
       case "interview": return unavailable("Adaptive interview");
     }
   },
