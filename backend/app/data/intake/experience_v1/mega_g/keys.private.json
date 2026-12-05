@@ -1,0 +1,2830 @@
+[
+  {
+    "id": "g.dsa.012",
+    "stages": [
+      {
+        "id": "g.dsa.012.1",
+        "options": {
+          "g.dsa.012.1.o1": {
+            "correct": true,
+            "feedback": "The midpoint splits the remaining candidates into two groups of at most three.",
+            "signal": "correct"
+          },
+          "g.dsa.012.1.o2": {
+            "correct": false,
+            "feedback": "Probing the first value can leave six candidates.",
+            "signal": "g.dsa.012.1.misconception.1"
+          },
+          "g.dsa.012.1.o3": {
+            "correct": false,
+            "feedback": "The last value has the same worst-case imbalance.",
+            "signal": "g.dsa.012.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Compare how many values remain on either side.",
+          "Minimize the larger of the two sides."
+        ]
+      },
+      {
+        "id": "g.dsa.012.2",
+        "options": {
+          "g.dsa.012.2.o1": {
+            "correct": false,
+            "feedback": "Those values are all smaller than 18, hence smaller than 31.",
+            "signal": "g.dsa.012.2.misconception.1"
+          },
+          "g.dsa.012.2.o2": {
+            "correct": false,
+            "feedback": "18 is already known not to equal the target.",
+            "signal": "g.dsa.012.2.misconception.2"
+          },
+          "g.dsa.012.2.o3": {
+            "correct": true,
+            "feedback": "Sorted order permits discarding the probe and everything to its left.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "What does sorted order tell us about positions left of 18?",
+          "Keep only values strictly greater than this probe."
+        ]
+      },
+      {
+        "id": "g.dsa.012.3",
+        "options": {
+          "g.dsa.012.3.o1": {
+            "correct": false,
+            "feedback": "Later duplicates cannot improve the earliest index.",
+            "signal": "g.dsa.012.3.misconception.2"
+          },
+          "g.dsa.012.3.o2": {
+            "correct": true,
+            "feedback": "Record a candidate and keep searching earlier positions.",
+            "signal": "correct"
+          },
+          "g.dsa.012.3.o3": {
+            "correct": false,
+            "feedback": "Equality is enough for membership, not first occurrence.",
+            "signal": "g.dsa.012.3.misconception.1"
+          }
+        },
+        "hints": [
+          "There may be an equal value before the current one.",
+          "Preserve the candidate before shrinking the interval."
+        ]
+      },
+      {
+        "id": "g.dsa.012.4",
+        "options": {
+          "g.dsa.012.4.o1": {
+            "correct": true,
+            "feedback": "Index 2 contains 8, the first value at least 6. Lower bound need not find equality.",
+            "signal": "correct"
+          },
+          "g.dsa.012.4.o2": {
+            "correct": false,
+            "feedback": "Index 1 contains 5, which does not satisfy the predicate.",
+            "signal": "g.dsa.012.4.misconception.1"
+          },
+          "g.dsa.012.4.o3": {
+            "correct": false,
+            "feedback": "11 satisfies it but index 2 is earlier.",
+            "signal": "g.dsa.012.4.misconception.2"
+          }
+        },
+        "hints": [
+          "The predicate changes from false to true.",
+          "Identify the earliest true position, using zero-based indices."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.006",
+    "stages": [
+      {
+        "id": "g.dsa.006.1",
+        "options": {
+          "g.dsa.006.1.o1": {
+            "correct": true,
+            "feedback": "P[i] stores the sum of the first i elements. A range [l,r] is P[r+1]-P[l].",
+            "signal": "correct"
+          },
+          "g.dsa.006.1.o2": {
+            "correct": false,
+            "feedback": "Sorting loses the original positions.",
+            "signal": "g.dsa.006.1.misconception.1"
+          },
+          "g.dsa.006.1.o3": {
+            "correct": false,
+            "feedback": "The total does not identify arbitrary ranges.",
+            "signal": "g.dsa.006.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Reuse the sum of everything before each position.",
+          "Give the empty prefix a sum of zero."
+        ]
+      },
+      {
+        "id": "g.dsa.006.2",
+        "options": {
+          "g.dsa.006.2.o1": {
+            "correct": false,
+            "feedback": "That excludes index 2.",
+            "signal": "g.dsa.006.2.misconception.1"
+          },
+          "g.dsa.006.2.o2": {
+            "correct": false,
+            "feedback": "That removes index 1 as well.",
+            "signal": "g.dsa.006.2.misconception.2"
+          },
+          "g.dsa.006.2.o3": {
+            "correct": true,
+            "feedback": "Subtract the sum before the range from the sum through its right endpoint.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "The prefix index counts elements, not array positions.",
+          "Use right endpoint plus one."
+        ]
+      },
+      {
+        "id": "g.dsa.006.3",
+        "options": {
+          "g.dsa.006.3.o1": {
+            "correct": false,
+            "feedback": "The update affects all cumulative sums containing index 1.",
+            "signal": "g.dsa.006.3.misconception.2"
+          },
+          "g.dsa.006.3.o2": {
+            "correct": true,
+            "feedback": "Static prefix sums are ideal for many queries with few updates; dynamic updates may favor a Fenwick tree.",
+            "signal": "correct"
+          },
+          "g.dsa.006.3.o3": {
+            "correct": false,
+            "feedback": "P[1] contains only index 0.",
+            "signal": "g.dsa.006.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Which prefixes include the changed element?",
+          "The first affected entry is P[2]."
+        ]
+      },
+      {
+        "id": "g.dsa.006.4",
+        "options": {
+          "g.dsa.006.4.o1": {
+            "correct": true,
+            "feedback": "P[5]-P[2]=7-(-2)=9.",
+            "signal": "correct"
+          },
+          "g.dsa.006.4.o2": {
+            "correct": false,
+            "feedback": "7 is the total of all five elements.",
+            "signal": "g.dsa.006.4.misconception.1"
+          },
+          "g.dsa.006.4.o3": {
+            "correct": false,
+            "feedback": "10 excludes the final -1.",
+            "signal": "g.dsa.006.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Use P[r+1] minus P[l].",
+          "Subtract negative two from seven."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.009",
+    "stages": [
+      {
+        "id": "g.dsa.009.1",
+        "options": {
+          "g.dsa.009.1.o1": {
+            "correct": true,
+            "feedback": "Remove exactly the departing item and add exactly the entering item.",
+            "signal": "correct"
+          },
+          "g.dsa.009.1.o2": {
+            "correct": false,
+            "feedback": "The window would contain four elements.",
+            "signal": "g.dsa.009.1.misconception.1"
+          },
+          "g.dsa.009.1.o3": {
+            "correct": false,
+            "feedback": "5 remains inside the next window; 4 is not entering yet.",
+            "signal": "g.dsa.009.1.misconception.2"
+          }
+        },
+        "hints": [
+          "The next window is 1,5,3.",
+          "Compare the old and new endpoints."
+        ]
+      },
+      {
+        "id": "g.dsa.009.2",
+        "options": {
+          "g.dsa.009.2.o1": {
+            "correct": false,
+            "feedback": "The final window must also be evaluated.",
+            "signal": "g.dsa.009.2.misconception.1"
+          },
+          "g.dsa.009.2.o2": {
+            "correct": false,
+            "feedback": "That is the sum of all elements, not a size-three window.",
+            "signal": "g.dsa.009.2.misconception.2"
+          },
+          "g.dsa.009.2.o3": {
+            "correct": true,
+            "feedback": "Each of the n-k+1 windows must be considered.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Count all possible start positions.",
+          "The final window is 5,3,4."
+        ]
+      },
+      {
+        "id": "g.dsa.009.3",
+        "options": {
+          "g.dsa.009.3.o1": {
+            "correct": false,
+            "feedback": "A size-two sum is required.",
+            "signal": "g.dsa.009.3.misconception.2"
+          },
+          "g.dsa.009.3.o2": {
+            "correct": true,
+            "feedback": "Initialize from a real valid window rather than an arbitrary zero.",
+            "signal": "correct"
+          },
+          "g.dsa.009.3.o3": {
+            "correct": false,
+            "feedback": "All valid sums may be negative; zero is not a valid result.",
+            "signal": "g.dsa.009.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Can every valid candidate be below zero?",
+          "Compute the first two-element sum."
+        ]
+      },
+      {
+        "id": "g.dsa.009.4",
+        "options": {
+          "g.dsa.009.4.o1": {
+            "correct": true,
+            "feedback": "The adjacent sums are 4,2,3,4; the maximum is 4.",
+            "signal": "correct"
+          },
+          "g.dsa.009.4.o2": {
+            "correct": false,
+            "feedback": "A single element is not a size-two window.",
+            "signal": "g.dsa.009.4.misconception.1"
+          },
+          "g.dsa.009.4.o3": {
+            "correct": false,
+            "feedback": "6 and 4 are not adjacent.",
+            "signal": "g.dsa.009.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Enumerate adjacent pairs only.",
+          "Compare all four sums."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.010",
+    "stages": [
+      {
+        "id": "g.dsa.010.1",
+        "options": {
+          "g.dsa.010.1.o1": {
+            "correct": true,
+            "feedback": "Positive values let us shrink while tracking whether the threshold remains satisfied.",
+            "signal": "correct"
+          },
+          "g.dsa.010.1.o2": {
+            "correct": false,
+            "feedback": "Useful overlapping candidates would be discarded.",
+            "signal": "g.dsa.010.1.misconception.1"
+          },
+          "g.dsa.010.1.o3": {
+            "correct": false,
+            "feedback": "A shorter valid window may already exist.",
+            "signal": "g.dsa.010.1.misconception.2"
+          }
+        },
+        "hints": [
+          "We already have a valid window.",
+          "Try making it shorter without losing validity."
+        ]
+      },
+      {
+        "id": "g.dsa.010.2",
+        "options": {
+          "g.dsa.010.2.o1": {
+            "correct": false,
+            "feedback": "The full window already satisfies the threshold.",
+            "signal": "g.dsa.010.2.misconception.1"
+          },
+          "g.dsa.010.2.o2": {
+            "correct": false,
+            "feedback": "Its sum is zero.",
+            "signal": "g.dsa.010.2.misconception.2"
+          },
+          "g.dsa.010.2.o3": {
+            "correct": true,
+            "feedback": "Removing -1 would restore validity and expose [5]. Negative values break monotonic shrinking.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "What happens if the next departing element is negative?",
+          "After removing -1 the sum increases."
+        ]
+      },
+      {
+        "id": "g.dsa.010.3",
+        "options": {
+          "g.dsa.010.3.o1": {
+            "correct": false,
+            "feedback": "Sorting changes which values are contiguous.",
+            "signal": "g.dsa.010.3.misconception.2"
+          },
+          "g.dsa.010.3.o2": {
+            "correct": true,
+            "feedback": "For each prefix S, earlier prefixes S-K identify exact-sum ranges.",
+            "signal": "correct"
+          },
+          "g.dsa.010.3.o3": {
+            "correct": false,
+            "feedback": "Negative values can hide valid windows.",
+            "signal": "g.dsa.010.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Express a subarray sum as a difference.",
+          "Count earlier occurrences of S-K."
+        ]
+      },
+      {
+        "id": "g.dsa.010.4",
+        "options": {
+          "g.dsa.010.4.o1": {
+            "correct": true,
+            "feedback": "The valid ranges are [0,0], [2,2], [0,2].",
+            "signal": "correct"
+          },
+          "g.dsa.010.4.o2": {
+            "correct": false,
+            "feedback": "The entire array is also a valid subarray.",
+            "signal": "g.dsa.010.4.misconception.1"
+          },
+          "g.dsa.010.4.o3": {
+            "correct": false,
+            "feedback": "The two adjacent pairs sum to zero.",
+            "signal": "g.dsa.010.4.misconception.2"
+          }
+        },
+        "hints": [
+          "List ranges by their end position.",
+          "Include the entire array."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.004",
+    "stages": [
+      {
+        "id": "g.dsa.004.1",
+        "options": {
+          "g.dsa.004.1.o1": {
+            "correct": true,
+            "feedback": "A partner must equal target-current. In this example 4 arrives later.",
+            "signal": "correct"
+          },
+          "g.dsa.004.1.o2": {
+            "correct": false,
+            "feedback": "The target is not the needed partner.",
+            "signal": "g.dsa.004.1.misconception.1"
+          },
+          "g.dsa.004.1.o3": {
+            "correct": false,
+            "feedback": "That would sum to 10.",
+            "signal": "g.dsa.004.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Write the equation x+5=9.",
+          "Solve for x."
+        ]
+      },
+      {
+        "id": "g.dsa.004.2",
+        "options": {
+          "g.dsa.004.2.o1": {
+            "correct": false,
+            "feedback": "Integers are valid keys.",
+            "signal": "g.dsa.004.2.misconception.1"
+          },
+          "g.dsa.004.2.o2": {
+            "correct": false,
+            "feedback": "Two equal values at different indices can form a pair.",
+            "signal": "g.dsa.004.2.misconception.2"
+          },
+          "g.dsa.004.2.o3": {
+            "correct": true,
+            "feedback": "Looking only at earlier positions guarantees distinct indices.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "A pair requires two positions.",
+          "Do not allow the current index to match itself."
+        ]
+      },
+      {
+        "id": "g.dsa.004.3",
+        "options": {
+          "g.dsa.004.3.o1": {
+            "correct": false,
+            "feedback": "Membership cannot count repeated partners.",
+            "signal": "g.dsa.004.3.misconception.2"
+          },
+          "g.dsa.004.3.o2": {
+            "correct": true,
+            "feedback": "Each current value contributes the number of prior matching values.",
+            "signal": "correct"
+          },
+          "g.dsa.004.3.o3": {
+            "correct": false,
+            "feedback": "This loses multiple possible partners.",
+            "signal": "g.dsa.004.3.misconception.1"
+          }
+        },
+        "hints": [
+          "One current value may have several earlier partners.",
+          "Store counts, not just existence."
+        ]
+      },
+      {
+        "id": "g.dsa.004.4",
+        "options": {
+          "g.dsa.004.4.o1": {
+            "correct": true,
+            "feedback": "The contributions are 0+1+2+3=6.",
+            "signal": "correct"
+          },
+          "g.dsa.004.4.o2": {
+            "correct": false,
+            "feedback": "Each element has several partners; four is not the pair count.",
+            "signal": "g.dsa.004.4.misconception.1"
+          },
+          "g.dsa.004.4.o3": {
+            "correct": false,
+            "feedback": "That counts each unordered pair twice.",
+            "signal": "g.dsa.004.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Count only pairs where the earlier index comes first.",
+          "Add the number of prior twos at each step."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.043",
+    "stages": [
+      {
+        "id": "g.dsa.043.1",
+        "options": {
+          "g.dsa.043.1.o1": {
+            "correct": true,
+            "feedback": "BFS explores all nodes one edge away before nodes farther away.",
+            "signal": "correct"
+          },
+          "g.dsa.043.1.o2": {
+            "correct": false,
+            "feedback": "They are two edges from A.",
+            "signal": "g.dsa.043.1.misconception.1"
+          },
+          "g.dsa.043.1.o3": {
+            "correct": false,
+            "feedback": "D is not adjacent to A.",
+            "signal": "g.dsa.043.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Inspect the edges incident to A.",
+          "The next frontier contains its unvisited neighbors."
+        ]
+      },
+      {
+        "id": "g.dsa.043.2",
+        "options": {
+          "g.dsa.043.2.o1": {
+            "correct": false,
+            "feedback": "Putting D first changes FIFO order.",
+            "signal": "g.dsa.043.2.misconception.1"
+          },
+          "g.dsa.043.2.o2": {
+            "correct": false,
+            "feedback": "C is still waiting.",
+            "signal": "g.dsa.043.2.misconception.2"
+          },
+          "g.dsa.043.2.o3": {
+            "correct": true,
+            "feedback": "Newly discovered neighbors are enqueued at the back.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Remove the front item.",
+          "Append D behind C."
+        ]
+      },
+      {
+        "id": "g.dsa.043.3",
+        "options": {
+          "g.dsa.043.3.o1": {
+            "correct": false,
+            "feedback": "Undirected edges can revisit previous nodes.",
+            "signal": "g.dsa.043.3.misconception.2"
+          },
+          "g.dsa.043.3.o2": {
+            "correct": true,
+            "feedback": "Mark discovery when enqueueing so another parent cannot enqueue it again.",
+            "signal": "correct"
+          },
+          "g.dsa.043.3.o3": {
+            "correct": false,
+            "feedback": "D may be enqueued repeatedly.",
+            "signal": "g.dsa.043.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Two parents can discover D before it is popped.",
+          "Mark it at the first discovery."
+        ]
+      },
+      {
+        "id": "g.dsa.043.4",
+        "options": {
+          "g.dsa.043.4.o1": {
+            "correct": true,
+            "feedback": "S-R-T uses two edges; BFS finds this layer before the three-edge route.",
+            "signal": "correct"
+          },
+          "g.dsa.043.4.o2": {
+            "correct": false,
+            "feedback": "S-P-Q-T is longer than the alternative.",
+            "signal": "g.dsa.043.4.misconception.1"
+          },
+          "g.dsa.043.4.o3": {
+            "correct": false,
+            "feedback": "There is no direct S-T edge.",
+            "signal": "g.dsa.043.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Count edges along both routes.",
+          "Choose the route through R."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.023",
+    "stages": [
+      {
+        "id": "g.dsa.023.1",
+        "options": {
+          "g.dsa.023.1.o1": {
+            "correct": true,
+            "feedback": "The top is the most recent unmatched opening.",
+            "signal": "correct"
+          },
+          "g.dsa.023.1.o2": {
+            "correct": false,
+            "feedback": "That would close an older opening before the newer one.",
+            "signal": "g.dsa.023.1.misconception.1"
+          },
+          "g.dsa.023.1.o3": {
+            "correct": false,
+            "feedback": "Nested brackets must close in reverse opening order.",
+            "signal": "g.dsa.023.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Which opening was most recent?",
+          "Match the square bracket."
+        ]
+      },
+      {
+        "id": "g.dsa.023.2",
+        "options": {
+          "g.dsa.023.2.o1": {
+            "correct": false,
+            "feedback": "A round closing cannot match a square opening.",
+            "signal": "g.dsa.023.2.misconception.1"
+          },
+          "g.dsa.023.2.o2": {
+            "correct": false,
+            "feedback": "Skipping the top breaks proper nesting.",
+            "signal": "g.dsa.023.2.misconception.2"
+          },
+          "g.dsa.023.2.o3": {
+            "correct": true,
+            "feedback": "A mismatched top is enough to reject the string.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "A stack enforces nesting order.",
+          "Compare the type of the closing symbol with the top."
+        ]
+      },
+      {
+        "id": "g.dsa.023.3",
+        "options": {
+          "g.dsa.023.3.o1": {
+            "correct": false,
+            "feedback": "Parity alone does not validate matching.",
+            "signal": "g.dsa.023.3.misconception.2"
+          },
+          "g.dsa.023.3.o2": {
+            "correct": true,
+            "feedback": "Balanced input must finish with an empty stack and no earlier mismatch.",
+            "signal": "correct"
+          },
+          "g.dsa.023.3.o3": {
+            "correct": false,
+            "feedback": "No mismatch is necessary but not sufficient.",
+            "signal": "g.dsa.023.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Have all openings been matched?",
+          "Inspect the final stack."
+        ]
+      },
+      {
+        "id": "g.dsa.023.4",
+        "options": {
+          "g.dsa.023.4.o1": {
+            "correct": true,
+            "feedback": "The depth reaches 3 after { [ (, then decreases to zero.",
+            "signal": "correct"
+          },
+          "g.dsa.023.4.o2": {
+            "correct": false,
+            "feedback": "Three openings occur before the first close.",
+            "signal": "g.dsa.023.4.misconception.1"
+          },
+          "g.dsa.023.4.o3": {
+            "correct": false,
+            "feedback": "Closing symbols remove stack items.",
+            "signal": "g.dsa.023.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Track the number of unmatched openings.",
+          "Count the first three symbols."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.051",
+    "stages": [
+      {
+        "id": "g.dsa.051.1",
+        "options": {
+          "g.dsa.051.1.o1": {
+            "correct": true,
+            "feedback": "Find each argument’s representative, then join the two components.",
+            "signal": "correct"
+          },
+          "g.dsa.051.1.o2": {
+            "correct": false,
+            "feedback": "Union merges entire groups, not just the two arguments.",
+            "signal": "g.dsa.051.1.misconception.1"
+          },
+          "g.dsa.051.1.o3": {
+            "correct": false,
+            "feedback": "D is not part of the operation.",
+            "signal": "g.dsa.051.1.misconception.2"
+          }
+        },
+        "hints": [
+          "B belongs to A’s group.",
+          "Merge all members of both groups."
+        ]
+      },
+      {
+        "id": "g.dsa.051.2",
+        "options": {
+          "g.dsa.051.2.o1": {
+            "correct": false,
+            "feedback": "3 is an intermediate parent, not a root.",
+            "signal": "g.dsa.051.2.misconception.1"
+          },
+          "g.dsa.051.2.o2": {
+            "correct": false,
+            "feedback": "4 is not its own parent.",
+            "signal": "g.dsa.051.2.misconception.2"
+          },
+          "g.dsa.051.2.o3": {
+            "correct": true,
+            "feedback": "Follow links until parent[root]=root.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Keep following the parent pointer.",
+          "Stop at the self-parent."
+        ]
+      },
+      {
+        "id": "g.dsa.051.3",
+        "options": {
+          "g.dsa.051.3.o1": {
+            "correct": false,
+            "feedback": "That would destroy component membership.",
+            "signal": "g.dsa.051.3.misconception.2"
+          },
+          "g.dsa.051.3.o2": {
+            "correct": true,
+            "feedback": "Compression redirects traversed nodes toward the same root.",
+            "signal": "correct"
+          },
+          "g.dsa.051.3.o3": {
+            "correct": false,
+            "feedback": "All nodes still share one representative.",
+            "signal": "g.dsa.051.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Keep the root unchanged.",
+          "Reduce the number of links on future lookups."
+        ]
+      },
+      {
+        "id": "g.dsa.051.4",
+        "options": {
+          "g.dsa.051.4.o1": {
+            "correct": true,
+            "feedback": "A and C are already connected when A-C is processed.",
+            "signal": "correct"
+          },
+          "g.dsa.051.4.o2": {
+            "correct": false,
+            "feedback": "Its endpoints start in separate components.",
+            "signal": "g.dsa.051.4.misconception.1"
+          },
+          "g.dsa.051.4.o3": {
+            "correct": false,
+            "feedback": "C is still separate when this edge arrives.",
+            "signal": "g.dsa.051.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Check connectivity before each union.",
+          "After two edges, A and C share a root."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.057",
+    "stages": [
+      {
+        "id": "g.dsa.057.1",
+        "options": {
+          "g.dsa.057.1.o1": {
+            "correct": true,
+            "feedback": "A height uniquely determines the remaining counting subproblem under these rules.",
+            "signal": "correct"
+          },
+          "g.dsa.057.1.o2": {
+            "correct": false,
+            "feedback": "That does not affect the choices.",
+            "signal": "g.dsa.057.1.misconception.1"
+          },
+          "g.dsa.057.1.o3": {
+            "correct": false,
+            "feedback": "Different sequences can reach the same height.",
+            "signal": "g.dsa.057.1.misconception.2"
+          }
+        },
+        "hints": [
+          "What information affects the next move?",
+          "Choose a state based on position."
+        ]
+      },
+      {
+        "id": "g.dsa.057.2",
+        "options": {
+          "g.dsa.057.2.o1": {
+            "correct": false,
+            "feedback": "The final move is one of two disjoint cases, so add.",
+            "signal": "g.dsa.057.2.misconception.1"
+          },
+          "g.dsa.057.2.o2": {
+            "correct": false,
+            "feedback": "Two-step routes depend on ways[i-2].",
+            "signal": "g.dsa.057.2.misconception.2"
+          },
+          "g.dsa.057.2.o3": {
+            "correct": true,
+            "feedback": "Every route ends with a one-step or two-step move.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Partition by the final move.",
+          "Add the counts of the two predecessor states."
+        ]
+      },
+      {
+        "id": "g.dsa.057.3",
+        "options": {
+          "g.dsa.057.3.o1": {
+            "correct": false,
+            "feedback": "Adding one does not account for all two-step predecessors.",
+            "signal": "g.dsa.057.3.misconception.2"
+          },
+          "g.dsa.057.3.o2": {
+            "correct": true,
+            "feedback": "ways[5]=ways[4]+ways[3]=5+3=8.",
+            "signal": "correct"
+          },
+          "g.dsa.057.3.o3": {
+            "correct": false,
+            "feedback": "Doubling the previous result is not the recurrence.",
+            "signal": "g.dsa.057.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Use the previous two states.",
+          "Add five and three."
+        ]
+      },
+      {
+        "id": "g.dsa.057.4",
+        "options": {
+          "g.dsa.057.4.o1": {
+            "correct": true,
+            "feedback": "The routes are 1111, 13, 31. The recurrence changes to ways[i-1]+ways[i-3].",
+            "signal": "correct"
+          },
+          "g.dsa.057.4.o2": {
+            "correct": false,
+            "feedback": "Five is the count for steps 1 or 2, not 1 or 3.",
+            "signal": "g.dsa.057.4.misconception.1"
+          },
+          "g.dsa.057.4.o3": {
+            "correct": false,
+            "feedback": "The all-ones route also counts.",
+            "signal": "g.dsa.057.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Use the allowed last moves.",
+          "Count the all-ones route and both positions of a three-step move."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dsa.047",
+    "stages": [
+      {
+        "id": "g.dsa.047.1",
+        "options": {
+          "g.dsa.047.1.o1": {
+            "correct": true,
+            "feedback": "Tasks of in-degree zero have no unmet prerequisites.",
+            "signal": "correct"
+          },
+          "g.dsa.047.1.o2": {
+            "correct": false,
+            "feedback": "Both depend on earlier tasks.",
+            "signal": "g.dsa.047.1.misconception.1"
+          },
+          "g.dsa.047.1.o3": {
+            "correct": false,
+            "feedback": "B has no prerequisite either.",
+            "signal": "g.dsa.047.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Count incoming edges.",
+          "Look for nodes with zero incoming edges."
+        ]
+      },
+      {
+        "id": "g.dsa.047.2",
+        "options": {
+          "g.dsa.047.2.o1": {
+            "correct": false,
+            "feedback": "All prerequisites must be satisfied.",
+            "signal": "g.dsa.047.2.misconception.1"
+          },
+          "g.dsa.047.2.o2": {
+            "correct": false,
+            "feedback": "Downstream tasks do not remove prerequisites.",
+            "signal": "g.dsa.047.2.misconception.2"
+          },
+          "g.dsa.047.2.o3": {
+            "correct": true,
+            "feedback": "Completing A reduces C’s in-degree from 2 to 1.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "One dependency remains.",
+          "C becomes available only at in-degree zero."
+        ]
+      },
+      {
+        "id": "g.dsa.047.3",
+        "options": {
+          "g.dsa.047.3.o1": {
+            "correct": false,
+            "feedback": "The two edges form a cycle.",
+            "signal": "g.dsa.047.3.misconception.2"
+          },
+          "g.dsa.047.3.o2": {
+            "correct": true,
+            "feedback": "If nodes remain but none is available, Kahn’s algorithm cannot produce a complete topological order.",
+            "signal": "correct"
+          },
+          "g.dsa.047.3.o3": {
+            "correct": false,
+            "feedback": "Neither task has its prerequisite completed.",
+            "signal": "g.dsa.047.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Each task depends on the other.",
+          "Compare processed count with total nodes."
+        ]
+      },
+      {
+        "id": "g.dsa.047.4",
+        "options": {
+          "g.dsa.047.4.o1": {
+            "correct": true,
+            "feedback": "B and A precede C; B precedes D. Independent tasks may appear in either order.",
+            "signal": "correct"
+          },
+          "g.dsa.047.4.o2": {
+            "correct": false,
+            "feedback": "C appears before both prerequisites.",
+            "signal": "g.dsa.047.4.misconception.1"
+          },
+          "g.dsa.047.4.o3": {
+            "correct": false,
+            "feedback": "D appears before B.",
+            "signal": "g.dsa.047.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Check each arrow separately.",
+          "Every source must precede its destination."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.c.027",
+    "stages": [
+      {
+        "id": "g.c.027.1",
+        "options": {
+          "g.c.027.1.o1": {
+            "correct": true,
+            "feedback": "p stores the address of x; *p refers to x.",
+            "signal": "correct"
+          },
+          "g.c.027.1.o2": {
+            "correct": false,
+            "feedback": "Dereferencing reads the object, not its address.",
+            "signal": "g.c.027.1.misconception.1"
+          },
+          "g.c.027.1.o3": {
+            "correct": false,
+            "feedback": "That would require &p.",
+            "signal": "g.c.027.1.misconception.2"
+          }
+        },
+        "hints": [
+          "& obtains an address.",
+          "* follows the stored address."
+        ]
+      },
+      {
+        "id": "g.c.027.2",
+        "options": {
+          "g.c.027.2.o1": {
+            "correct": false,
+            "feedback": "Writing through p changes the object x.",
+            "signal": "g.c.027.2.misconception.1"
+          },
+          "g.c.027.2.o2": {
+            "correct": false,
+            "feedback": "x remains an int object.",
+            "signal": "g.c.027.2.misconception.2"
+          },
+          "g.c.027.2.o3": {
+            "correct": true,
+            "feedback": "The assignment changes the object referred to by p.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "p points at x.",
+          "Write 9 into the location p identifies."
+        ]
+      },
+      {
+        "id": "g.c.027.3",
+        "options": {
+          "g.c.027.3.o1": {
+            "correct": false,
+            "feedback": "Setting a pointer to NULL does not free an object.",
+            "signal": "g.c.027.3.misconception.2"
+          },
+          "g.c.027.3.o2": {
+            "correct": true,
+            "feedback": "q is a separate pointer variable. Reassigning it does not change x or p.",
+            "signal": "correct"
+          },
+          "g.c.027.3.o3": {
+            "correct": false,
+            "feedback": "Changing q does not write through it.",
+            "signal": "g.c.027.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Compare q=NULL with *q=0.",
+          "The assignment targets q itself."
+        ]
+      },
+      {
+        "id": "g.c.027.4",
+        "options": {
+          "g.c.027.4.o1": {
+            "correct": true,
+            "feedback": "After reassignment, *p names b, so b becomes 7.",
+            "signal": "correct"
+          },
+          "g.c.027.4.o2": {
+            "correct": false,
+            "feedback": "p was reassigned to b before the write.",
+            "signal": "g.c.027.4.misconception.1"
+          },
+          "g.c.027.4.o3": {
+            "correct": false,
+            "feedback": "Only the currently pointed-to object changes.",
+            "signal": "g.c.027.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Track p after every assignment.",
+          "The final pointer target is b."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.cpp.017",
+    "stages": [
+      {
+        "id": "g.cpp.017.1",
+        "options": {
+          "g.cpp.017.1.o1": {
+            "correct": true,
+            "feedback": "RAII binds resource lifetime to an owning object.",
+            "signal": "correct"
+          },
+          "g.cpp.017.1.o2": {
+            "correct": false,
+            "feedback": "Its destructor manages the resource.",
+            "signal": "g.cpp.017.1.misconception.1"
+          },
+          "g.cpp.017.1.o3": {
+            "correct": false,
+            "feedback": "Manual delete while the owner remains would risk double deletion.",
+            "signal": "g.cpp.017.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Which object owns the resource?",
+          "Its destructor runs at scope exit."
+        ]
+      },
+      {
+        "id": "g.cpp.017.2",
+        "options": {
+          "g.cpp.017.2.o1": {
+            "correct": false,
+            "feedback": "Constructed automatic objects are destroyed during unwinding.",
+            "signal": "g.cpp.017.2.misconception.1"
+          },
+          "g.cpp.017.2.o2": {
+            "correct": false,
+            "feedback": "Unwinding can destroy it without a local catch.",
+            "signal": "g.cpp.017.2.misconception.2"
+          },
+          "g.cpp.017.2.o3": {
+            "correct": true,
+            "feedback": "RAII is useful because normal C++ exception unwinding destroys constructed local objects.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Consider leaving scope due to an exception.",
+          "The destructor provides cleanup."
+        ]
+      },
+      {
+        "id": "g.cpp.017.3",
+        "options": {
+          "g.cpp.017.3.o1": {
+            "correct": false,
+            "feedback": "Moving transfers ownership, rather than freeing the allocation.",
+            "signal": "g.cpp.017.3.misconception.2"
+          },
+          "g.cpp.017.3.o2": {
+            "correct": true,
+            "feedback": "The move transfers ownership to b; a is empty.",
+            "signal": "correct"
+          },
+          "g.cpp.017.3.o3": {
+            "correct": false,
+            "feedback": "unique_ptr ownership is exclusive.",
+            "signal": "g.cpp.017.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Unique ownership cannot be duplicated.",
+          "Follow the destination of the move."
+        ]
+      },
+      {
+        "id": "g.cpp.017.4",
+        "options": {
+          "g.cpp.017.4.o1": {
+            "correct": true,
+            "feedback": "Use types that manage their own resources and let generated operations work when appropriate.",
+            "signal": "correct"
+          },
+          "g.cpp.017.4.o2": {
+            "correct": false,
+            "feedback": "Standard owning members already clean up.",
+            "signal": "g.cpp.017.4.misconception.1"
+          },
+          "g.cpp.017.4.o3": {
+            "correct": false,
+            "feedback": "Those members support useful value semantics.",
+            "signal": "g.cpp.017.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Do the members already own and release resources?",
+          "Avoid unnecessary manual resource management."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.python.021",
+    "stages": [
+      {
+        "id": "g.python.021.1",
+        "options": {
+          "g.python.021.1.o1": {
+            "correct": true,
+            "feedback": "The default list persists across calls that omit bag.",
+            "signal": "correct"
+          },
+          "g.python.021.1.o2": {
+            "correct": false,
+            "feedback": "The same default list is reused.",
+            "signal": "g.python.021.1.misconception.1"
+          },
+          "g.python.021.1.o3": {
+            "correct": false,
+            "feedback": "The second call appends 2 to the existing list.",
+            "signal": "g.python.021.1.misconception.2"
+          }
+        },
+        "hints": [
+          "When is the default expression evaluated?",
+          "Track the same list object across calls."
+        ]
+      },
+      {
+        "id": "g.python.021.2",
+        "options": {
+          "g.python.021.2.o1": {
+            "correct": false,
+            "feedback": "That ignores an explicitly supplied list.",
+            "signal": "g.python.021.2.misconception.1"
+          },
+          "g.python.021.2.o2": {
+            "correct": false,
+            "feedback": "That also replaces an explicitly supplied empty list.",
+            "signal": "g.python.021.2.misconception.2"
+          },
+          "g.python.021.2.o3": {
+            "correct": true,
+            "feedback": "Use None as a sentinel, then construct a new list only when omitted.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Distinguish None from an empty list.",
+          "Use identity comparison with None."
+        ]
+      },
+      {
+        "id": "g.python.021.3",
+        "options": {
+          "g.python.021.3.o1": {
+            "correct": false,
+            "feedback": "append returns None, but a is not assigned that result.",
+            "signal": "g.python.021.3.misconception.2"
+          },
+          "g.python.021.3.o2": {
+            "correct": true,
+            "feedback": "Aliasing shares the object; mutation is observable through both names.",
+            "signal": "correct"
+          },
+          "g.python.021.3.o3": {
+            "correct": false,
+            "feedback": "Both names refer to one mutable list.",
+            "signal": "g.python.021.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Are there two lists or two names?",
+          "The assignment b=a does not copy."
+        ]
+      },
+      {
+        "id": "g.python.021.4",
+        "options": {
+          "g.python.021.4.o1": {
+            "correct": true,
+            "feedback": "The shared dictionary contains a first, then b receives its prior length 1.",
+            "signal": "correct"
+          },
+          "g.python.021.4.o2": {
+            "correct": false,
+            "feedback": "The dictionary is reused.",
+            "signal": "g.python.021.4.misconception.1"
+          },
+          "g.python.021.4.o3": {
+            "correct": false,
+            "feedback": "len(cache) is evaluated before the new assignment.",
+            "signal": "g.python.021.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Track dictionary size before each assignment.",
+          "The second call starts with one key."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.java.011",
+    "stages": [
+      {
+        "id": "g.java.011.1",
+        "options": {
+          "g.java.011.1.o1": {
+            "correct": true,
+            "feedback": "Java passes the value of a into x. Reassigning x does not change a.",
+            "signal": "correct"
+          },
+          "g.java.011.1.o2": {
+            "correct": false,
+            "feedback": "The method changes its local parameter copy.",
+            "signal": "g.java.011.1.misconception.1"
+          },
+          "g.java.011.1.o3": {
+            "correct": false,
+            "feedback": "There is no assignment of zero.",
+            "signal": "g.java.011.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Which variable is assigned inside the method?",
+          "The primitive value is copied."
+        ]
+      },
+      {
+        "id": "g.java.011.2",
+        "options": {
+          "g.java.011.2.o1": {
+            "correct": false,
+            "feedback": "Both reference values refer to the same array.",
+            "signal": "g.java.011.2.misconception.1"
+          },
+          "g.java.011.2.o2": {
+            "correct": false,
+            "feedback": "No array is allocated.",
+            "signal": "g.java.011.2.misconception.2"
+          },
+          "g.java.011.2.o3": {
+            "correct": true,
+            "feedback": "The reference is copied, but the array mutation is shared.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "The method receives a copy of a reference.",
+          "Writing x[0] modifies the shared object."
+        ]
+      },
+      {
+        "id": "g.java.011.3",
+        "options": {
+          "g.java.011.3.o1": {
+            "correct": false,
+            "feedback": "The caller reference is unchanged.",
+            "signal": "g.java.011.3.misconception.2"
+          },
+          "g.java.011.3.o2": {
+            "correct": true,
+            "feedback": "The local parameter points to a new array; a still points to its original array.",
+            "signal": "correct"
+          },
+          "g.java.011.3.o3": {
+            "correct": false,
+            "feedback": "Reassigning the local reference does not change the caller reference.",
+            "signal": "g.java.011.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Separate object mutation from reference reassignment.",
+          "Only x is reassigned."
+        ]
+      },
+      {
+        "id": "g.java.011.4",
+        "options": {
+          "g.java.011.4.o1": {
+            "correct": true,
+            "feedback": "Java passes reference values by value; swapping local copies does not swap caller variables.",
+            "signal": "correct"
+          },
+          "g.java.011.4.o2": {
+            "correct": false,
+            "feedback": "Only the local references were swapped.",
+            "signal": "g.java.011.4.misconception.1"
+          },
+          "g.java.011.4.o3": {
+            "correct": false,
+            "feedback": "No array element is written.",
+            "signal": "g.java.011.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Identify whether any array cells change.",
+          "The caller references never receive assignments."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.sql.011",
+    "stages": [
+      {
+        "id": "g.sql.011.1",
+        "options": {
+          "g.sql.011.1.o1": {
+            "correct": true,
+            "feedback": "LEFT JOIN preserves every left row, adding NULLs for missing right matches.",
+            "signal": "correct"
+          },
+          "g.sql.011.1.o2": {
+            "correct": false,
+            "feedback": "The left side is preserved.",
+            "signal": "g.sql.011.1.misconception.1"
+          },
+          "g.sql.011.1.o3": {
+            "correct": false,
+            "feedback": "Unmatched right columns are NULL, not automatically zero.",
+            "signal": "g.sql.011.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Dev has no order.",
+          "Preserve the customer and fill right columns with NULL."
+        ]
+      },
+      {
+        "id": "g.sql.011.2",
+        "options": {
+          "g.sql.011.2.o1": {
+            "correct": false,
+            "feedback": "NULL>20 is UNKNOWN, not TRUE.",
+            "signal": "g.sql.011.2.misconception.1"
+          },
+          "g.sql.011.2.o2": {
+            "correct": false,
+            "feedback": "Ana’s amount satisfies the predicate.",
+            "signal": "g.sql.011.2.misconception.2"
+          },
+          "g.sql.011.2.o3": {
+            "correct": true,
+            "feedback": "WHERE keeps only TRUE predicates, so unmatched rows may be removed after the join.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "How does comparison with NULL behave?",
+          "WHERE discards UNKNOWN."
+        ]
+      },
+      {
+        "id": "g.sql.011.3",
+        "options": {
+          "g.sql.011.3.o1": {
+            "correct": false,
+            "feedback": "Sorting does not restrict matches.",
+            "signal": "g.sql.011.3.misconception.2"
+          },
+          "g.sql.011.3.o2": {
+            "correct": true,
+            "feedback": "Filter right matches in ON while preserving the left rows.",
+            "signal": "correct"
+          },
+          "g.sql.011.3.o3": {
+            "correct": false,
+            "feedback": "That removes customers without qualifying matches.",
+            "signal": "g.sql.011.3.misconception.1"
+          }
+        },
+        "hints": [
+          "The predicate should constrain matching, not final row survival.",
+          "Put it alongside the join key condition."
+        ]
+      },
+      {
+        "id": "g.sql.011.4",
+        "options": {
+          "g.sql.011.4.o1": {
+            "correct": true,
+            "feedback": "Two qualifying orders for customer 1 plus one NULL-extended row for customer 2.",
+            "signal": "correct"
+          },
+          "g.sql.011.4.o2": {
+            "correct": false,
+            "feedback": "Customer 1 produces two matches, not one.",
+            "signal": "g.sql.011.4.misconception.1"
+          },
+          "g.sql.011.4.o3": {
+            "correct": false,
+            "feedback": "The amount 10 does not match.",
+            "signal": "g.sql.011.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Count matching rows per left key.",
+          "Add the unmatched preserved customer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.sql.004",
+    "stages": [
+      {
+        "id": "g.sql.004.1",
+        "options": {
+          "g.sql.004.1.o1": {
+            "correct": true,
+            "feedback": "WHERE retains only TRUE; FALSE and UNKNOWN are excluded.",
+            "signal": "correct"
+          },
+          "g.sql.004.1.o2": {
+            "correct": false,
+            "feedback": "NULL<>3 is UNKNOWN.",
+            "signal": "g.sql.004.1.misconception.1"
+          },
+          "g.sql.004.1.o3": {
+            "correct": false,
+            "feedback": "5<>3 is TRUE.",
+            "signal": "g.sql.004.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Evaluate the predicate for each row.",
+          "NULL comparisons do not become TRUE automatically."
+        ]
+      },
+      {
+        "id": "g.sql.004.2",
+        "options": {
+          "g.sql.004.2.o1": {
+            "correct": false,
+            "feedback": "Ordinary equality does not treat unknown values as equal.",
+            "signal": "g.sql.004.2.misconception.1"
+          },
+          "g.sql.004.2.o2": {
+            "correct": false,
+            "feedback": "It is unknown, not a definite inequality.",
+            "signal": "g.sql.004.2.misconception.2"
+          },
+          "g.sql.004.2.o3": {
+            "correct": true,
+            "feedback": "Use IS NULL for null testing; equality with NULL yields UNKNOWN.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Ordinary comparisons require known operands.",
+          "The SQL truth system has a third value."
+        ]
+      },
+      {
+        "id": "g.sql.004.3",
+        "options": {
+          "g.sql.004.3.o1": {
+            "correct": false,
+            "feedback": "The false conjunct prevents truth.",
+            "signal": "g.sql.004.3.misconception.2"
+          },
+          "g.sql.004.3.o2": {
+            "correct": true,
+            "feedback": "FALSE AND anything is FALSE under SQL three-valued logic.",
+            "signal": "correct"
+          },
+          "g.sql.004.3.o3": {
+            "correct": false,
+            "feedback": "A false conjunct makes the result false regardless of the unknown operand.",
+            "signal": "g.sql.004.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Could the conjunction ever become true?",
+          "One false operand is decisive."
+        ]
+      },
+      {
+        "id": "g.sql.004.4",
+        "options": {
+          "g.sql.004.4.o1": {
+            "correct": true,
+            "feedback": "For 2 the predicate is FALSE, for 1 and NULL it is UNKNOWN; WHERE keeps none.",
+            "signal": "correct"
+          },
+          "g.sql.004.4.o2": {
+            "correct": false,
+            "feedback": "For x=1, comparison against NULL makes NOT IN UNKNOWN.",
+            "signal": "g.sql.004.4.misconception.1"
+          },
+          "g.sql.004.4.o3": {
+            "correct": false,
+            "feedback": "Neither the matching 2 nor the NULL row qualifies.",
+            "signal": "g.sql.004.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Expand NOT IN into inequalities joined by AND.",
+          "Evaluate the unknown comparison for x=1."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.dbms.004",
+    "stages": [
+      {
+        "id": "g.dbms.004.1",
+        "options": {
+          "g.dbms.004.1.o1": {
+            "correct": true,
+            "feedback": "A determinant fixes the dependent attribute across valid rows.",
+            "signal": "correct"
+          },
+          "g.dbms.004.1.o2": {
+            "correct": false,
+            "feedback": "Different students may have the same name.",
+            "signal": "g.dbms.004.1.misconception.1"
+          },
+          "g.dbms.004.1.o3": {
+            "correct": false,
+            "feedback": "Many students can earn different grades in a course.",
+            "signal": "g.dbms.004.1.misconception.2"
+          }
+        },
+        "hints": [
+          "If two rows share student_id, what must match?",
+          "Use the stated uniqueness rule."
+        ]
+      },
+      {
+        "id": "g.dbms.004.2",
+        "options": {
+          "g.dbms.004.2.o1": {
+            "correct": false,
+            "feedback": "course_id is unnecessary for determining the name.",
+            "signal": "g.dbms.004.2.misconception.1"
+          },
+          "g.dbms.004.2.o2": {
+            "correct": false,
+            "feedback": "Foreign-key status is a different property.",
+            "signal": "g.dbms.004.2.misconception.2"
+          },
+          "g.dbms.004.2.o3": {
+            "correct": true,
+            "feedback": "A non-key attribute depends on a proper subset of the composite candidate key.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Remove course_id from the determinant.",
+          "The name is still determined."
+        ]
+      },
+      {
+        "id": "g.dbms.004.3",
+        "options": {
+          "g.dbms.004.3.o1": {
+            "correct": false,
+            "feedback": "Grades are not the determinant of names.",
+            "signal": "g.dbms.004.3.misconception.2"
+          },
+          "g.dbms.004.3.o2": {
+            "correct": true,
+            "feedback": "Store each student’s name once and reference the student from enrollments.",
+            "signal": "correct"
+          },
+          "g.dbms.004.3.o3": {
+            "correct": false,
+            "feedback": "This loses student identity and the enrollment relationship.",
+            "signal": "g.dbms.004.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Group attributes by what determines them.",
+          "Keep student_id as the linking key."
+        ]
+      },
+      {
+        "id": "g.dbms.004.4",
+        "options": {
+          "g.dbms.004.4.o1": {
+            "correct": true,
+            "feedback": "By transitivity, A determines B and B determines C, so A determines C.",
+            "signal": "correct"
+          },
+          "g.dbms.004.4.o2": {
+            "correct": false,
+            "feedback": "A reverse dependency does not follow.",
+            "signal": "g.dbms.004.4.misconception.1"
+          },
+          "g.dbms.004.4.o3": {
+            "correct": false,
+            "feedback": "B→C does not imply its reverse.",
+            "signal": "g.dbms.004.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Follow the dependency arrows.",
+          "Compose A→B with B→C."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.os.014",
+    "stages": [
+      {
+        "id": "g.os.014.1",
+        "options": {
+          "g.os.014.1.o1": {
+            "correct": true,
+            "feedback": "A lost update occurs when stale reads overwrite another update.",
+            "signal": "correct"
+          },
+          "g.os.014.1.o2": {
+            "correct": false,
+            "feedback": "Both increments were based on the same old value.",
+            "signal": "g.os.014.1.misconception.1"
+          },
+          "g.os.014.1.o3": {
+            "correct": false,
+            "feedback": "Both threads write 1.",
+            "signal": "g.os.014.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Each thread computes from its own read.",
+          "The last write stores its computed 1."
+        ]
+      },
+      {
+        "id": "g.os.014.2",
+        "options": {
+          "g.os.014.2.o1": {
+            "correct": false,
+            "feedback": "Both threads can read stale state before locking.",
+            "signal": "g.os.014.2.misconception.1"
+          },
+          "g.os.014.2.o2": {
+            "correct": false,
+            "feedback": "The later writes can still overwrite each other.",
+            "signal": "g.os.014.2.misconception.2"
+          },
+          "g.os.014.2.o3": {
+            "correct": true,
+            "feedback": "The critical section must cover the compound operation.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "What operations together form an increment?",
+          "Protect read, compute and write as one region."
+        ]
+      },
+      {
+        "id": "g.os.014.3",
+        "options": {
+          "g.os.014.3.o1": {
+            "correct": false,
+            "feedback": "The described issue is circular waiting for locks.",
+            "signal": "g.os.014.3.misconception.2"
+          },
+          "g.os.014.3.o2": {
+            "correct": true,
+            "feedback": "Consistent lock acquisition order can prevent this circular-wait pattern.",
+            "signal": "correct"
+          },
+          "g.os.014.3.o3": {
+            "correct": false,
+            "feedback": "Neither can progress if each waits forever.",
+            "signal": "g.os.014.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Who can release the lock each thread wants?",
+          "Both are waiting for each other."
+        ]
+      },
+      {
+        "id": "g.os.014.4",
+        "options": {
+          "g.os.014.4.o1": {
+            "correct": true,
+            "feedback": "The two increments serialize; 10+5+5=20.",
+            "signal": "correct"
+          },
+          "g.os.014.4.o2": {
+            "correct": false,
+            "feedback": "The lock prevents the described stale-read overwrite.",
+            "signal": "g.os.014.4.misconception.1"
+          },
+          "g.os.014.4.o3": {
+            "correct": false,
+            "feedback": "Only two additions occur.",
+            "signal": "g.os.014.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Only one thread enters the critical section at a time.",
+          "Add five twice."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.os.007",
+    "stages": [
+      {
+        "id": "g.os.007.1",
+        "options": {
+          "g.os.007.1.o1": {
+            "correct": true,
+            "feedback": "The quantum expires; P1 is requeued behind P2.",
+            "signal": "correct"
+          },
+          "g.os.007.1.o2": {
+            "correct": false,
+            "feedback": "Round robin rotates unfinished processes to the back.",
+            "signal": "g.os.007.1.misconception.1"
+          },
+          "g.os.007.1.o3": {
+            "correct": false,
+            "feedback": "P2 is ready.",
+            "signal": "g.os.007.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Which process is already waiting?",
+          "Move unfinished P1 to the tail."
+        ]
+      },
+      {
+        "id": "g.os.007.2",
+        "options": {
+          "g.os.007.2.o1": {
+            "correct": false,
+            "feedback": "Only P2 ran in this slice.",
+            "signal": "g.os.007.2.misconception.1"
+          },
+          "g.os.007.2.o2": {
+            "correct": false,
+            "feedback": "CPU time was assigned to only one process.",
+            "signal": "g.os.007.2.misconception.2"
+          },
+          "g.os.007.2.o3": {
+            "correct": true,
+            "feedback": "P2 used two of its three remaining units.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Subtract time from the running process only.",
+          "P2 has one unit left."
+        ]
+      },
+      {
+        "id": "g.os.007.3",
+        "options": {
+          "g.os.007.3.o1": {
+            "correct": false,
+            "feedback": "Four is one of its waiting-related time points, not completion.",
+            "signal": "g.os.007.3.misconception.2"
+          },
+          "g.os.007.3.o2": {
+            "correct": true,
+            "feedback": "Turnaround = completion - arrival = 7-0.",
+            "signal": "correct"
+          },
+          "g.os.007.3.o3": {
+            "correct": false,
+            "feedback": "Three is its CPU burst, not turnaround.",
+            "signal": "g.os.007.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Find when P2 finishes its last slice.",
+          "Subtract its arrival time."
+        ]
+      },
+      {
+        "id": "g.os.007.4",
+        "options": {
+          "g.os.007.4.o1": {
+            "correct": true,
+            "feedback": "A runs 0–2, B runs 2–3, then A finishes 3–5.",
+            "signal": "correct"
+          },
+          "g.os.007.4.o2": {
+            "correct": false,
+            "feedback": "A runs first for two units.",
+            "signal": "g.os.007.4.misconception.1"
+          },
+          "g.os.007.4.o3": {
+            "correct": false,
+            "feedback": "B completes in its first one-unit slice before A resumes.",
+            "signal": "g.os.007.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Follow the ready queue.",
+          "B runs immediately after A’s first slice."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.cn.016",
+    "stages": [
+      {
+        "id": "g.cn.016.1",
+        "options": {
+          "g.cn.016.1.o1": {
+            "correct": true,
+            "feedback": "A cumulative ACK identifies the next byte needed for contiguous delivery.",
+            "signal": "correct"
+          },
+          "g.cn.016.1.o2": {
+            "correct": false,
+            "feedback": "There is a gap before byte 200.",
+            "signal": "g.cn.016.1.misconception.1"
+          },
+          "g.cn.016.1.o3": {
+            "correct": false,
+            "feedback": "Byte 100 is the first missing byte.",
+            "signal": "g.cn.016.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Find the first gap.",
+          "ACK points to the next expected byte."
+        ]
+      },
+      {
+        "id": "g.cn.016.2",
+        "options": {
+          "g.cn.016.2.o1": {
+            "correct": false,
+            "feedback": "The buffered later bytes are already present.",
+            "signal": "g.cn.016.2.misconception.1"
+          },
+          "g.cn.016.2.o2": {
+            "correct": false,
+            "feedback": "The gap is now filled.",
+            "signal": "g.cn.016.2.misconception.2"
+          },
+          "g.cn.016.2.o3": {
+            "correct": true,
+            "feedback": "Contiguous bytes 0–299 are available, so the next expected byte is 300.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "After filling the gap, include buffered contiguous bytes.",
+          "Advance beyond byte 299."
+        ]
+      },
+      {
+        "id": "g.cn.016.3",
+        "options": {
+          "g.cn.016.3.o1": {
+            "correct": false,
+            "feedback": "Sequence numbers cannot prevent network loss.",
+            "signal": "g.cn.016.3.misconception.2"
+          },
+          "g.cn.016.3.o2": {
+            "correct": true,
+            "feedback": "Sequence numbers locate bytes in the stream and support duplicate handling.",
+            "signal": "correct"
+          },
+          "g.cn.016.3.o3": {
+            "correct": false,
+            "feedback": "Retransmission is supposed to preserve the stream.",
+            "signal": "g.cn.016.3.misconception.1"
+          }
+        },
+        "hints": [
+          "An original segment might arrive late.",
+          "The receiver must recognize repeated byte positions."
+        ]
+      },
+      {
+        "id": "g.cn.016.4",
+        "options": {
+          "g.cn.016.4.o1": {
+            "correct": true,
+            "feedback": "The gap starting at 500 remains, even if out-of-order data is buffered.",
+            "signal": "correct"
+          },
+          "g.cn.016.4.o2": {
+            "correct": false,
+            "feedback": "Acknowledging 700 cumulatively would imply receipt of missing bytes.",
+            "signal": "g.cn.016.4.misconception.1"
+          },
+          "g.cn.016.4.o3": {
+            "correct": false,
+            "feedback": "The first expected byte remains 500.",
+            "signal": "g.cn.016.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Find the earliest missing byte.",
+          "It has not changed."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.quant.019",
+    "stages": [
+      {
+        "id": "g.quant.019.1",
+        "options": {
+          "g.quant.019.1.o1": {
+            "correct": true,
+            "feedback": "1/6+1/3=1/2 job per day.",
+            "signal": "correct"
+          },
+          "g.quant.019.1.o2": {
+            "correct": false,
+            "feedback": "Adding durations does not combine rates.",
+            "signal": "g.quant.019.1.misconception.1"
+          },
+          "g.quant.019.1.o3": {
+            "correct": false,
+            "feedback": "The given values are durations, not rates.",
+            "signal": "g.quant.019.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Convert each duration into work per day.",
+          "Use a common denominator of six."
+        ]
+      },
+      {
+        "id": "g.quant.019.2",
+        "options": {
+          "g.quant.019.2.o1": {
+            "correct": false,
+            "feedback": "Rate and time are reciprocals for one job.",
+            "signal": "g.quant.019.2.misconception.1"
+          },
+          "g.quant.019.2.o2": {
+            "correct": false,
+            "feedback": "At this rate four days would complete two jobs.",
+            "signal": "g.quant.019.2.misconception.2"
+          },
+          "g.quant.019.2.o3": {
+            "correct": true,
+            "feedback": "Time=work/rate=1/(1/2)=2 days.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Divide one job by the daily rate.",
+          "Take the reciprocal."
+        ]
+      },
+      {
+        "id": "g.quant.019.3",
+        "options": {
+          "g.quant.019.3.o1": {
+            "correct": false,
+            "feedback": "Subtract rates, not durations.",
+            "signal": "g.quant.019.3.misconception.2"
+          },
+          "g.quant.019.3.o2": {
+            "correct": true,
+            "feedback": "1/4-1/12=2/12=1/6.",
+            "signal": "correct"
+          },
+          "g.quant.019.3.o3": {
+            "correct": false,
+            "feedback": "The leak subtracts rather than adds progress.",
+            "signal": "g.quant.019.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Treat the leak as negative work.",
+          "Use denominator twelve."
+        ]
+      },
+      {
+        "id": "g.quant.019.4",
+        "options": {
+          "g.quant.019.4.o1": {
+            "correct": true,
+            "feedback": "3(1/10+1/15)=3/6=1/2 completed; half remains.",
+            "signal": "correct"
+          },
+          "g.quant.019.4.o2": {
+            "correct": false,
+            "feedback": "That is not total remaining work.",
+            "signal": "g.quant.019.4.misconception.1"
+          },
+          "g.quant.019.4.o3": {
+            "correct": false,
+            "feedback": "Combined rate is 1/6, so three days completes half.",
+            "signal": "g.quant.019.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Combine rates, multiply by time.",
+          "Subtract completed work from one."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.quant.034",
+    "stages": [
+      {
+        "id": "g.quant.034.1",
+        "options": {
+          "g.quant.034.1.o1": {
+            "correct": true,
+            "feedback": "Three of the five balls are red.",
+            "signal": "correct"
+          },
+          "g.quant.034.1.o2": {
+            "correct": false,
+            "feedback": "Divide by all equally likely outcomes, not blue outcomes.",
+            "signal": "g.quant.034.1.misconception.1"
+          },
+          "g.quant.034.1.o3": {
+            "correct": false,
+            "feedback": "That is P(blue).",
+            "signal": "g.quant.034.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Count favorable and total outcomes.",
+          "There are five total balls."
+        ]
+      },
+      {
+        "id": "g.quant.034.2",
+        "options": {
+          "g.quant.034.2.o1": {
+            "correct": false,
+            "feedback": "The first removal changed the sample space.",
+            "signal": "g.quant.034.2.misconception.1"
+          },
+          "g.quant.034.2.o2": {
+            "correct": false,
+            "feedback": "There are only four balls remaining.",
+            "signal": "g.quant.034.2.misconception.2"
+          },
+          "g.quant.034.2.o3": {
+            "correct": true,
+            "feedback": "Two red balls among four remaining gives 2/4.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Condition on what already happened.",
+          "Count remaining balls, not initial balls."
+        ]
+      },
+      {
+        "id": "g.quant.034.3",
+        "options": {
+          "g.quant.034.3.o1": {
+            "correct": false,
+            "feedback": "That is conditional on the first event.",
+            "signal": "g.quant.034.3.misconception.2"
+          },
+          "g.quant.034.3.o2": {
+            "correct": true,
+            "feedback": "P(A and B)=P(A)P(B|A)=3/10.",
+            "signal": "correct"
+          },
+          "g.quant.034.3.o3": {
+            "correct": false,
+            "feedback": "Joint probability is not the sum here.",
+            "signal": "g.quant.034.3.misconception.1"
+          }
+        },
+        "hints": [
+          "The second event must occur after the first.",
+          "Multiply the two probabilities."
+        ]
+      },
+      {
+        "id": "g.quant.034.4",
+        "options": {
+          "g.quant.034.4.o1": {
+            "correct": true,
+            "feedback": "The conditioning event limits the denominator to the 12 coders.",
+            "signal": "correct"
+          },
+          "g.quant.034.4.o2": {
+            "correct": false,
+            "feedback": "That conditions on SQL rather than coding.",
+            "signal": "g.quant.034.4.misconception.1"
+          },
+          "g.quant.034.4.o3": {
+            "correct": false,
+            "feedback": "Only five coders know SQL.",
+            "signal": "g.quant.034.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Which group is given?",
+          "Five of the twelve coders know SQL."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.reasoning.013",
+    "stages": [
+      {
+        "id": "g.reasoning.013.1",
+        "options": {
+          "g.reasoning.013.1.o1": {
+            "correct": true,
+            "feedback": "Subset inclusion is transitive: A⊆B⊆C.",
+            "signal": "correct"
+          },
+          "g.reasoning.013.1.o2": {
+            "correct": false,
+            "feedback": "The subset relation cannot be reversed.",
+            "signal": "g.reasoning.013.1.misconception.1"
+          },
+          "g.reasoning.013.1.o3": {
+            "correct": false,
+            "feedback": "That contradicts the chain if A exists.",
+            "signal": "g.reasoning.013.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Follow the containment direction.",
+          "Compose the two inclusions."
+        ]
+      },
+      {
+        "id": "g.reasoning.013.2",
+        "options": {
+          "g.reasoning.013.2.o1": {
+            "correct": false,
+            "feedback": "Only the overlapping A members are guaranteed.",
+            "signal": "g.reasoning.013.2.misconception.1"
+          },
+          "g.reasoning.013.2.o2": {
+            "correct": false,
+            "feedback": "The existing overlap contradicts that.",
+            "signal": "g.reasoning.013.2.misconception.2"
+          },
+          "g.reasoning.013.2.o3": {
+            "correct": true,
+            "feedback": "The A members that are B must also be C.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Start with the members whose existence is guaranteed.",
+          "Those B members lie inside C."
+        ]
+      },
+      {
+        "id": "g.reasoning.013.3",
+        "options": {
+          "g.reasoning.013.3.o1": {
+            "correct": false,
+            "feedback": "Only some B are C.",
+            "signal": "g.reasoning.013.3.misconception.2"
+          },
+          "g.reasoning.013.3.o2": {
+            "correct": true,
+            "feedback": "A can occupy a different part of B from the B-C overlap.",
+            "signal": "correct"
+          },
+          "g.reasoning.013.3.o3": {
+            "correct": false,
+            "feedback": "The first premise cannot be reversed.",
+            "signal": "g.reasoning.013.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Try drawing a counterexample.",
+          "Place A away from the B-C overlap."
+        ]
+      },
+      {
+        "id": "g.reasoning.013.4",
+        "options": {
+          "g.reasoning.013.4.o1": {
+            "correct": true,
+            "feedback": "The C members in A cannot belong to B.",
+            "signal": "correct"
+          },
+          "g.reasoning.013.4.o2": {
+            "correct": false,
+            "feedback": "Only some C are known to be A.",
+            "signal": "g.reasoning.013.4.misconception.1"
+          },
+          "g.reasoning.013.4.o3": {
+            "correct": false,
+            "feedback": "That contradicts the first premise.",
+            "signal": "g.reasoning.013.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Focus on the existing C-A overlap.",
+          "Those members are excluded from B."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.verbal.007",
+    "stages": [
+      {
+        "id": "g.verbal.007.1",
+        "options": {
+          "g.verbal.007.1.o1": {
+            "correct": true,
+            "feedback": "Three gerunds provide a consistent grammatical structure after enjoys.",
+            "signal": "correct"
+          },
+          "g.verbal.007.1.o2": {
+            "correct": false,
+            "feedback": "The middle item changes form.",
+            "signal": "g.verbal.007.1.misconception.1"
+          },
+          "g.verbal.007.1.o3": {
+            "correct": false,
+            "feedback": "The middle item remains inconsistent.",
+            "signal": "g.verbal.007.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Identify the forms in the list.",
+          "Use the -ing form for all three."
+        ]
+      },
+      {
+        "id": "g.verbal.007.2",
+        "options": {
+          "g.verbal.007.2.o1": {
+            "correct": false,
+            "feedback": "The paired forms differ.",
+            "signal": "g.verbal.007.2.misconception.1"
+          },
+          "g.verbal.007.2.o2": {
+            "correct": false,
+            "feedback": "The forms differ and do not fit requires here.",
+            "signal": "g.verbal.007.2.misconception.2"
+          },
+          "g.verbal.007.2.o3": {
+            "correct": true,
+            "feedback": "Use coordinated gerund phrases following requires.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "The conjunction links two equivalent tasks.",
+          "Match analyzing with writing."
+        ]
+      },
+      {
+        "id": "g.verbal.007.3",
+        "options": {
+          "g.verbal.007.3.o1": {
+            "correct": false,
+            "feedback": "The second part lacks a parallel verb.",
+            "signal": "g.verbal.007.3.misconception.2"
+          },
+          "g.verbal.007.3.o2": {
+            "correct": true,
+            "feedback": "Coordinate fixed the bug with improved performance after the correlative pair.",
+            "signal": "correct"
+          },
+          "g.verbal.007.3.o3": {
+            "correct": false,
+            "feedback": "A participle and finite verb are mixed.",
+            "signal": "g.verbal.007.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Both halves should have comparable grammatical roles.",
+          "Place not only and but also before matching verb phrases."
+        ]
+      },
+      {
+        "id": "g.verbal.007.4",
+        "options": {
+          "g.verbal.007.4.o1": {
+            "correct": true,
+            "feedback": "All three responsibilities use matching gerund phrases.",
+            "signal": "correct"
+          },
+          "g.verbal.007.4.o2": {
+            "correct": false,
+            "feedback": "The infinitive breaks parallel form.",
+            "signal": "g.verbal.007.4.misconception.1"
+          },
+          "g.verbal.007.4.o3": {
+            "correct": false,
+            "feedback": "The list mixes noun, gerund phrase and infinitive.",
+            "signal": "g.verbal.007.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Look at the first two action words.",
+          "Make documentation an action phrase."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.git_se.010",
+    "stages": [
+      {
+        "id": "g.git_se.010.1",
+        "options": {
+          "g.git_se.010.1.o1": {
+            "correct": true,
+            "feedback": "Revert creates a new commit that inverses a selected change.",
+            "signal": "correct"
+          },
+          "g.git_se.010.1.o2": {
+            "correct": false,
+            "feedback": "Reset moves the branch and may discard local changes; sharing it rewrites history.",
+            "signal": "g.git_se.010.1.misconception.1"
+          },
+          "g.git_se.010.1.o3": {
+            "correct": false,
+            "feedback": "That removes untracked files, not the commit’s changes.",
+            "signal": "g.git_se.010.1.misconception.2"
+          }
+        },
+        "hints": [
+          "The branch history is shared.",
+          "Choose the operation that adds a commit."
+        ]
+      },
+      {
+        "id": "g.git_se.010.2",
+        "options": {
+          "g.git_se.010.2.o1": {
+            "correct": false,
+            "feedback": "Revert adds R rather than removing C.",
+            "signal": "g.git_se.010.2.misconception.1"
+          },
+          "g.git_se.010.2.o2": {
+            "correct": false,
+            "feedback": "Commits and working-tree files are different objects.",
+            "signal": "g.git_se.010.2.misconception.2"
+          },
+          "g.git_se.010.2.o3": {
+            "correct": true,
+            "feedback": "The history records both the original change and its reversal.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Revert preserves ancestry.",
+          "Read the full chain."
+        ]
+      },
+      {
+        "id": "g.git_se.010.3",
+        "options": {
+          "g.git_se.010.3.o1": {
+            "correct": false,
+            "feedback": "The conflict can be handled without losing history.",
+            "signal": "g.git_se.010.3.misconception.2"
+          },
+          "g.git_se.010.3.o2": {
+            "correct": true,
+            "feedback": "Review the intended inverse changes and resolve affected files before completing the operation.",
+            "signal": "correct"
+          },
+          "g.git_se.010.3.o3": {
+            "correct": false,
+            "feedback": "Force pushing does not resolve the conflict and can harm collaborators.",
+            "signal": "g.git_se.010.3.misconception.1"
+          }
+        },
+        "hints": [
+          "A revert can conflict like other patch operations.",
+          "Use the normal conflict-resolution workflow."
+        ]
+      },
+      {
+        "id": "g.git_se.010.4",
+        "options": {
+          "g.git_se.010.4.o1": {
+            "correct": true,
+            "feedback": "Soft reset moves HEAD while retaining index and working-tree contents.",
+            "signal": "correct"
+          },
+          "g.git_se.010.4.o2": {
+            "correct": false,
+            "feedback": "Revert creates an inverse commit instead of keeping the original changes staged.",
+            "signal": "g.git_se.010.4.misconception.1"
+          },
+          "g.git_se.010.4.o3": {
+            "correct": false,
+            "feedback": "Hard reset discards tracked working-tree changes.",
+            "signal": "g.git_se.010.4.misconception.2"
+          }
+        },
+        "hints": [
+          "This branch is private and the desired state is staged changes.",
+          "Choose the reset mode that preserves the index."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.ct.029",
+    "stages": [
+      {
+        "id": "g.ct.029.1",
+        "options": {
+          "g.ct.029.1.o1": {
+            "correct": true,
+            "feedback": "The invariant specifies exactly what processed state represents.",
+            "signal": "correct"
+          },
+          "g.ct.029.1.o2": {
+            "correct": false,
+            "feedback": "Before processing all elements, the rest are missing.",
+            "signal": "g.ct.029.1.misconception.1"
+          },
+          "g.ct.029.1.o3": {
+            "correct": false,
+            "feedback": "Inputs may be negative.",
+            "signal": "g.ct.029.1.misconception.2"
+          }
+        },
+        "hints": [
+          "Relate the variable to the processed prefix.",
+          "At i=0, the empty sum is zero."
+        ]
+      },
+      {
+        "id": "g.ct.029.2",
+        "options": {
+          "g.ct.029.2.o1": {
+            "correct": false,
+            "feedback": "This loses the earlier prefix.",
+            "signal": "g.ct.029.2.misconception.1"
+          },
+          "g.ct.029.2.o2": {
+            "correct": false,
+            "feedback": "The sum would no longer cover all processed elements.",
+            "signal": "g.ct.029.2.misconception.2"
+          },
+          "g.ct.029.2.o3": {
+            "correct": true,
+            "feedback": "Adding the next element extends the processed prefix by one.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "What is the new prefix sum?",
+          "Old sum plus the newly processed value."
+        ]
+      },
+      {
+        "id": "g.ct.029.3",
+        "options": {
+          "g.ct.029.3.o1": {
+            "correct": false,
+            "feedback": "Correctness does not imply constant time.",
+            "signal": "g.ct.029.3.misconception.2"
+          },
+          "g.ct.029.3.o2": {
+            "correct": true,
+            "feedback": "At termination, the processed prefix is the entire array.",
+            "signal": "correct"
+          },
+          "g.ct.029.3.o3": {
+            "correct": false,
+            "feedback": "Negative arrays remain possible.",
+            "signal": "g.ct.029.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Substitute i=n in the invariant.",
+          "The first n elements are all elements."
+        ]
+      },
+      {
+        "id": "g.ct.029.4",
+        "options": {
+          "g.ct.029.4.o1": {
+            "correct": true,
+            "feedback": "Initialization, update by max(best,next), and termination establish correctness.",
+            "signal": "correct"
+          },
+          "g.ct.029.4.o2": {
+            "correct": false,
+            "feedback": "It is a value from the processed data.",
+            "signal": "g.ct.029.4.misconception.1"
+          },
+          "g.ct.029.4.o3": {
+            "correct": false,
+            "feedback": "That describes accumulation, not maximum.",
+            "signal": "g.ct.029.4.misconception.2"
+          }
+        },
+        "hints": [
+          "What does best summarize?",
+          "Restrict it to processed elements."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.pseudocode.010",
+    "stages": [
+      {
+        "id": "g.pseudocode.010.1",
+        "options": {
+          "g.pseudocode.010.1.o1": {
+            "correct": true,
+            "feedback": "The indices are 0,1,2,3.",
+            "signal": "correct"
+          },
+          "g.pseudocode.010.1.o2": {
+            "correct": false,
+            "feedback": "Both endpoints are included.",
+            "signal": "g.pseudocode.010.1.misconception.1"
+          },
+          "g.pseudocode.010.1.o3": {
+            "correct": false,
+            "feedback": "Index 4 is not included.",
+            "signal": "g.pseudocode.010.1.misconception.2"
+          }
+        },
+        "hints": [
+          "List every integer between the bounds.",
+          "Include both endpoints."
+        ]
+      },
+      {
+        "id": "g.pseudocode.010.2",
+        "options": {
+          "g.pseudocode.010.2.o1": {
+            "correct": false,
+            "feedback": "The initial i is 0.",
+            "signal": "g.pseudocode.010.2.misconception.1"
+          },
+          "g.pseudocode.010.2.o2": {
+            "correct": false,
+            "feedback": "It can terminate if i increments; the bound is the problem.",
+            "signal": "g.pseudocode.010.2.misconception.2"
+          },
+          "g.pseudocode.010.2.o3": {
+            "correct": true,
+            "feedback": "Valid zero-based indices are 0 through n-1.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "What happens on the final iteration?",
+          "i=n is not a valid index."
+        ]
+      },
+      {
+        "id": "g.pseudocode.010.3",
+        "options": {
+          "g.pseudocode.010.3.o1": {
+            "correct": false,
+            "feedback": "The condition is initially false.",
+            "signal": "g.pseudocode.010.3.misconception.2"
+          },
+          "g.pseudocode.010.3.o2": {
+            "correct": true,
+            "feedback": "The empty case is handled naturally by the exclusive upper bound.",
+            "signal": "correct"
+          },
+          "g.pseudocode.010.3.o3": {
+            "correct": false,
+            "feedback": "The condition is false immediately.",
+            "signal": "g.pseudocode.010.3.misconception.1"
+          }
+        },
+        "hints": [
+          "Evaluate 0<0.",
+          "The body is skipped."
+        ]
+      },
+      {
+        "id": "g.pseudocode.010.4",
+        "options": {
+          "g.pseudocode.010.4.o1": {
+            "correct": true,
+            "feedback": "1+2+3+4+5=15.",
+            "signal": "correct"
+          },
+          "g.pseudocode.010.4.o2": {
+            "correct": false,
+            "feedback": "The inner loop length depends on i, not always five.",
+            "signal": "g.pseudocode.010.4.misconception.1"
+          },
+          "g.pseudocode.010.4.o3": {
+            "correct": false,
+            "feedback": "The fifth outer iteration adds five.",
+            "signal": "g.pseudocode.010.4.misconception.2"
+          }
+        },
+        "hints": [
+          "Write the inner iteration count for each outer value.",
+          "Sum the five counts."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g.interview.007",
+    "stages": [
+      {
+        "id": "g.interview.007.1",
+        "options": {
+          "g.interview.007.1.o1": {
+            "correct": true,
+            "feedback": "Clarify outputs, distinct indices and existence guarantees before choosing a solution.",
+            "signal": "correct"
+          },
+          "g.interview.007.1.o2": {
+            "correct": false,
+            "feedback": "That is less important than the output and validity contract.",
+            "signal": "g.interview.007.1.misconception.1"
+          },
+          "g.interview.007.1.o3": {
+            "correct": false,
+            "feedback": "That makes an unsupported assumption.",
+            "signal": "g.interview.007.1.misconception.2"
+          }
+        },
+        "hints": [
+          "What could make two solutions disagree?",
+          "Ask about the result format and valid pair definition."
+        ]
+      },
+      {
+        "id": "g.interview.007.2",
+        "options": {
+          "g.interview.007.2.o1": {
+            "correct": false,
+            "feedback": "This valid pair does not test accidental self-reuse.",
+            "signal": "g.interview.007.2.misconception.1"
+          },
+          "g.interview.007.2.o2": {
+            "correct": false,
+            "feedback": "A concrete test is needed.",
+            "signal": "g.interview.007.2.misconception.2"
+          },
+          "g.interview.007.2.o3": {
+            "correct": true,
+            "feedback": "A single element equal to half the target exposes self-reuse bugs.",
+            "signal": "correct"
+          }
+        },
+        "hints": [
+          "Find a case where a value matches itself.",
+          "There must be two distinct positions."
+        ]
+      },
+      {
+        "id": "g.interview.007.3",
+        "options": {
+          "g.interview.007.3.o1": {
+            "correct": false,
+            "feedback": "Sorting without preserving indices loses the requested output.",
+            "signal": "g.interview.007.3.misconception.2"
+          },
+          "g.interview.007.3.o2": {
+            "correct": true,
+            "feedback": "A hash map supports expected constant-time complement lookup and preserves earlier indices.",
+            "signal": "correct"
+          },
+          "g.interview.007.3.o3": {
+            "correct": false,
+            "feedback": "Binary search requires an appropriate sorted or monotone property.",
+            "signal": "g.interview.007.3.misconception.1"
+          }
+        },
+        "hints": [
+          "For each value, determine the needed partner.",
+          "Use a map from value to index."
+        ]
+      },
+      {
+        "id": "g.interview.007.4",
+        "options": {
+          "g.interview.007.4.o1": {
+            "correct": true,
+            "feedback": "The output contract requires counting repeated partners, so frequencies matter.",
+            "signal": "correct"
+          },
+          "g.interview.007.4.o2": {
+            "correct": false,
+            "feedback": "That solves a different output contract.",
+            "signal": "g.interview.007.4.misconception.1"
+          },
+          "g.interview.007.4.o3": {
+            "correct": false,
+            "feedback": "That loses valid distinct-index pairs.",
+            "signal": "g.interview.007.4.misconception.2"
+          }
+        },
+        "hints": [
+          "One value can match several earlier indices.",
+          "Accumulate counts instead of returning immediately."
+        ]
+      }
+    ]
+  }
+]

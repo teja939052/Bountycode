@@ -1,0 +1,2919 @@
+[
+  {
+    "id": "g.dsa.012",
+    "planning_id": "plan.dsa.012",
+    "canonical_skill_id": null,
+    "title": "Find without scanning",
+    "purpose": "Use sorted order to eliminate impossible positions; distinguish finding a value from finding a boundary.",
+    "lab": "binary_search",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.012.1",
+        "kind": "discover",
+        "scene": [
+          "Sorted: 3 7 12 18 24 31 39",
+          "Target: 31"
+        ],
+        "prompt": "Which first probe guarantees the fewest worst-case remaining candidates?",
+        "options": [
+          {
+            "id": "g.dsa.012.1.o1",
+            "text": "18"
+          },
+          {
+            "id": "g.dsa.012.1.o2",
+            "text": "3"
+          },
+          {
+            "id": "g.dsa.012.1.o3",
+            "text": "39"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.012.2",
+        "kind": "contrast",
+        "scene": [
+          "Sorted: 3 7 12 18 24 31 39",
+          "Probe: 18 < target 31"
+        ],
+        "prompt": "Which interval can still contain the target?",
+        "options": [
+          {
+            "id": "g.dsa.012.2.o1",
+            "text": "3 7 12"
+          },
+          {
+            "id": "g.dsa.012.2.o2",
+            "text": "18 24 31 39"
+          },
+          {
+            "id": "g.dsa.012.2.o3",
+            "text": "24 31 39"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.012.3",
+        "kind": "apply",
+        "scene": [
+          "Values: 2 4 4 4 7",
+          "mid points to index 2, value 4"
+        ],
+        "prompt": "To find the first 4, what must you do after equality?",
+        "options": [
+          {
+            "id": "g.dsa.012.3.o1",
+            "text": "Search right only"
+          },
+          {
+            "id": "g.dsa.012.3.o2",
+            "text": "Save index 2 and search left"
+          },
+          {
+            "id": "g.dsa.012.3.o3",
+            "text": "Return index 2"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.012.4",
+        "kind": "transfer",
+        "scene": [
+          "Sorted: 2 5 8 11",
+          "target: 6"
+        ],
+        "prompt": "A lower-bound search returns the first index with value >= 6. What does it return?",
+        "options": [
+          {
+            "id": "g.dsa.012.4.o1",
+            "text": "2"
+          },
+          {
+            "id": "g.dsa.012.4.o2",
+            "text": "1"
+          },
+          {
+            "id": "g.dsa.012.4.o3",
+            "text": "3"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.006",
+    "planning_id": "plan.dsa.006",
+    "canonical_skill_id": null,
+    "title": "Make range sums cheap",
+    "purpose": "Build cumulative state once, then use differences to answer many range queries.",
+    "lab": "prefix_query",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.006.1",
+        "kind": "discover",
+        "scene": [
+          "Values: 4 -2 7 1",
+          "Many range-sum queries"
+        ],
+        "prompt": "Which representation lets you answer an inclusive range sum in O(1) after O(n) preprocessing?",
+        "options": [
+          {
+            "id": "g.dsa.006.1.o1",
+            "text": "Prefix sums with leading zero"
+          },
+          {
+            "id": "g.dsa.006.1.o2",
+            "text": "Sorted values"
+          },
+          {
+            "id": "g.dsa.006.1.o3",
+            "text": "A single total"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.006.2",
+        "kind": "contrast",
+        "scene": [
+          "P = [0,4,2,9,10]",
+          "Query zero-based [1,2]"
+        ],
+        "prompt": "Which expression returns the sum of -2 and 7?",
+        "options": [
+          {
+            "id": "g.dsa.006.2.o1",
+            "text": "P[2] - P[1]"
+          },
+          {
+            "id": "g.dsa.006.2.o2",
+            "text": "P[3] - P[2]"
+          },
+          {
+            "id": "g.dsa.006.2.o3",
+            "text": "P[3] - P[1]"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.006.3",
+        "kind": "apply",
+        "scene": [
+          "Values: 4 -2 7 1",
+          "Update index 1 to 6"
+        ],
+        "prompt": "What happens to the precomputed prefix array?",
+        "options": [
+          {
+            "id": "g.dsa.006.3.o1",
+            "text": "No prefix changes"
+          },
+          {
+            "id": "g.dsa.006.3.o2",
+            "text": "Every prefix after index 1 changes"
+          },
+          {
+            "id": "g.dsa.006.3.o3",
+            "text": "Only P[1] changes"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.006.4",
+        "kind": "transfer",
+        "scene": [
+          "Values: 3 -5 2 8 -1",
+          "P = [0,3,-2,0,8,7]"
+        ],
+        "prompt": "Find the inclusive sum at indices 2 through 4.",
+        "options": [
+          {
+            "id": "g.dsa.006.4.o1",
+            "text": "9"
+          },
+          {
+            "id": "g.dsa.006.4.o2",
+            "text": "7"
+          },
+          {
+            "id": "g.dsa.006.4.o3",
+            "text": "10"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.009",
+    "planning_id": "plan.dsa.009",
+    "canonical_skill_id": null,
+    "title": "Slide instead of recomputing",
+    "purpose": "Maintain a fixed-size window invariant and update it with two operations.",
+    "lab": "fixed_window",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.009.1",
+        "kind": "discover",
+        "scene": [
+          "Values: 2 1 5 3 4",
+          "k = 3",
+          "First sum = 8"
+        ],
+        "prompt": "When moving one step right, which update is correct?",
+        "options": [
+          {
+            "id": "g.dsa.009.1.o1",
+            "text": "8 - 2 + 3"
+          },
+          {
+            "id": "g.dsa.009.1.o2",
+            "text": "8 + 3"
+          },
+          {
+            "id": "g.dsa.009.1.o3",
+            "text": "8 - 5 + 4"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.009.2",
+        "kind": "contrast",
+        "scene": [
+          "Window sums: 8,9,12",
+          "k = 3"
+        ],
+        "prompt": "What is the maximum fixed-window sum?",
+        "options": [
+          {
+            "id": "g.dsa.009.2.o1",
+            "text": "9"
+          },
+          {
+            "id": "g.dsa.009.2.o2",
+            "text": "15"
+          },
+          {
+            "id": "g.dsa.009.2.o3",
+            "text": "12"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.009.3",
+        "kind": "apply",
+        "scene": [
+          "Values: -8 -3 -6",
+          "k=2"
+        ],
+        "prompt": "How should the running maximum be initialized?",
+        "options": [
+          {
+            "id": "g.dsa.009.3.o1",
+            "text": "Largest single value"
+          },
+          {
+            "id": "g.dsa.009.3.o2",
+            "text": "First valid window sum"
+          },
+          {
+            "id": "g.dsa.009.3.o3",
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.009.4",
+        "kind": "transfer",
+        "scene": [
+          "Values: 6 -2 4 -1 5",
+          "k=2"
+        ],
+        "prompt": "Which is the maximum adjacent-pair sum?",
+        "options": [
+          {
+            "id": "g.dsa.009.4.o1",
+            "text": "4"
+          },
+          {
+            "id": "g.dsa.009.4.o2",
+            "text": "6"
+          },
+          {
+            "id": "g.dsa.009.4.o3",
+            "text": "8"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.010",
+    "planning_id": "plan.dsa.010",
+    "canonical_skill_id": null,
+    "title": "Know when a window breaks",
+    "purpose": "Test the monotonic assumption behind a variable-size sliding window.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.010.1",
+        "kind": "discover",
+        "scene": [
+          "Positive values: 2 1 3 2",
+          "goal: shortest sum >= 5"
+        ],
+        "prompt": "After extending to sum 6, what is a useful next action?",
+        "options": [
+          {
+            "id": "g.dsa.010.1.o1",
+            "text": "Try removing from the left"
+          },
+          {
+            "id": "g.dsa.010.1.o2",
+            "text": "Reset the entire window"
+          },
+          {
+            "id": "g.dsa.010.1.o3",
+            "text": "Always extend until the end"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.010.2",
+        "kind": "contrast",
+        "scene": [
+          "Values: 1 -1 5",
+          "goal: shortest sum >= 5",
+          "At full window sum 5"
+        ],
+        "prompt": "A simple shrink-until-invalid rule removes 1 and stops at sum 4. What does it miss?",
+        "options": [
+          {
+            "id": "g.dsa.010.2.o1",
+            "text": "No valid window exists"
+          },
+          {
+            "id": "g.dsa.010.2.o2",
+            "text": "The window [1,-1]"
+          },
+          {
+            "id": "g.dsa.010.2.o3",
+            "text": "The one-element window [5]"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.010.3",
+        "kind": "apply",
+        "scene": [
+          "Exact subarray sum K",
+          "signed integers permitted"
+        ],
+        "prompt": "Which technique directly counts all exact-sum subarrays?",
+        "options": [
+          {
+            "id": "g.dsa.010.3.o1",
+            "text": "Sorting then scanning"
+          },
+          {
+            "id": "g.dsa.010.3.o2",
+            "text": "Prefix sums with a frequency map"
+          },
+          {
+            "id": "g.dsa.010.3.o3",
+            "text": "Positive-only shrink/expand rule"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.010.4",
+        "kind": "transfer",
+        "scene": [
+          "Values: 2 -2 2",
+          "K=2"
+        ],
+        "prompt": "How many contiguous subarrays sum to 2?",
+        "options": [
+          {
+            "id": "g.dsa.010.4.o1",
+            "text": "3"
+          },
+          {
+            "id": "g.dsa.010.4.o2",
+            "text": "2"
+          },
+          {
+            "id": "g.dsa.010.4.o3",
+            "text": "4"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.004",
+    "planning_id": "plan.dsa.004",
+    "canonical_skill_id": null,
+    "title": "Trade memory for faster lookup",
+    "purpose": "Use a hash map to remember candidates and handle duplicate values correctly.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.004.1",
+        "kind": "discover",
+        "scene": [
+          "Numbers: 8 2 5 4",
+          "target: 9"
+        ],
+        "prompt": "While processing 5, which earlier value should you look up?",
+        "options": [
+          {
+            "id": "g.dsa.004.1.o1",
+            "text": "4"
+          },
+          {
+            "id": "g.dsa.004.1.o2",
+            "text": "9"
+          },
+          {
+            "id": "g.dsa.004.1.o3",
+            "text": "5"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.004.2",
+        "kind": "contrast",
+        "scene": [
+          "Numbers: 3 3",
+          "target: 6"
+        ],
+        "prompt": "Why query the map before inserting the current index?",
+        "options": [
+          {
+            "id": "g.dsa.004.2.o1",
+            "text": "Hash maps cannot store 3"
+          },
+          {
+            "id": "g.dsa.004.2.o2",
+            "text": "The first duplicate is always invalid"
+          },
+          {
+            "id": "g.dsa.004.2.o3",
+            "text": "Avoid reusing the same index"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.004.3",
+        "kind": "apply",
+        "scene": [
+          "Numbers: 1 2 3 2",
+          "task: count all index pairs summing to 4"
+        ],
+        "prompt": "What must be stored for each prior value?",
+        "options": [
+          {
+            "id": "g.dsa.004.3.o1",
+            "text": "Only whether the value exists"
+          },
+          {
+            "id": "g.dsa.004.3.o2",
+            "text": "Frequency of prior occurrences"
+          },
+          {
+            "id": "g.dsa.004.3.o3",
+            "text": "Only the last index"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.004.4",
+        "kind": "transfer",
+        "scene": [
+          "Numbers: 2 2 2 2",
+          "target: 4"
+        ],
+        "prompt": "How many unordered distinct-index pairs exist?",
+        "options": [
+          {
+            "id": "g.dsa.004.4.o1",
+            "text": "6"
+          },
+          {
+            "id": "g.dsa.004.4.o2",
+            "text": "4"
+          },
+          {
+            "id": "g.dsa.004.4.o3",
+            "text": "12"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.043",
+    "planning_id": "plan.dsa.043",
+    "canonical_skill_id": null,
+    "title": "Explore a graph layer by layer",
+    "purpose": "Use a queue to find shortest edge-count paths in an unweighted graph.",
+    "lab": "bfs",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.043.1",
+        "kind": "discover",
+        "scene": [
+          "Edges: A-B A-C B-D C-E",
+          "Start A"
+        ],
+        "prompt": "After visiting A, which nodes are in the next BFS frontier?",
+        "options": [
+          {
+            "id": "g.dsa.043.1.o1",
+            "text": "B and C"
+          },
+          {
+            "id": "g.dsa.043.1.o2",
+            "text": "D and E"
+          },
+          {
+            "id": "g.dsa.043.1.o3",
+            "text": "Only D"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.043.2",
+        "kind": "contrast",
+        "scene": [
+          "Queue: B,C",
+          "B has neighbor D"
+        ],
+        "prompt": "Which queue follows processing B?",
+        "options": [
+          {
+            "id": "g.dsa.043.2.o1",
+            "text": "D,C"
+          },
+          {
+            "id": "g.dsa.043.2.o2",
+            "text": "D"
+          },
+          {
+            "id": "g.dsa.043.2.o3",
+            "text": "C,D"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.043.3",
+        "kind": "apply",
+        "scene": [
+          "Edges: A-B A-C B-D C-D",
+          "Start A"
+        ],
+        "prompt": "When should D be marked discovered to prevent duplicate queue entries?",
+        "options": [
+          {
+            "id": "g.dsa.043.3.o1",
+            "text": "Never, if edges are undirected"
+          },
+          {
+            "id": "g.dsa.043.3.o2",
+            "text": "When enqueued"
+          },
+          {
+            "id": "g.dsa.043.3.o3",
+            "text": "Only after all traversal ends"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.043.4",
+        "kind": "transfer",
+        "scene": [
+          "Edges: S-P P-Q Q-T S-R R-T",
+          "All edges cost 1"
+        ],
+        "prompt": "What is the shortest distance from S to T?",
+        "options": [
+          {
+            "id": "g.dsa.043.4.o1",
+            "text": "2"
+          },
+          {
+            "id": "g.dsa.043.4.o2",
+            "text": "3"
+          },
+          {
+            "id": "g.dsa.043.4.o3",
+            "text": "1"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.023",
+    "planning_id": "plan.dsa.023",
+    "canonical_skill_id": null,
+    "title": "Use the stack as memory",
+    "purpose": "Understand LIFO order and use unmatched openings as state.",
+    "lab": "brackets",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.023.1",
+        "kind": "discover",
+        "scene": [
+          "Input: ( [",
+          "Stack bottom to top: ( ["
+        ],
+        "prompt": "Which symbol must close next for a valid nesting? ",
+        "options": [
+          {
+            "id": "g.dsa.023.1.o1",
+            "text": "]"
+          },
+          {
+            "id": "g.dsa.023.1.o2",
+            "text": ")"
+          },
+          {
+            "id": "g.dsa.023.1.o3",
+            "text": "Either closing"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.023.2",
+        "kind": "contrast",
+        "scene": [
+          "Input processed: ([)]",
+          "Next symbol )",
+          "Top ["
+        ],
+        "prompt": "What should the validator do?",
+        "options": [
+          {
+            "id": "g.dsa.023.2.o1",
+            "text": "Pop [ and continue"
+          },
+          {
+            "id": "g.dsa.023.2.o2",
+            "text": "Search lower in the stack for ("
+          },
+          {
+            "id": "g.dsa.023.2.o3",
+            "text": "Reject immediately"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.023.3",
+        "kind": "apply",
+        "scene": [
+          "Input processed: ((",
+          "End of input",
+          "Stack contains two openings"
+        ],
+        "prompt": "Is the string balanced?",
+        "options": [
+          {
+            "id": "g.dsa.023.3.o1",
+            "text": "Yes, two is even"
+          },
+          {
+            "id": "g.dsa.023.3.o2",
+            "text": "No, openings remain"
+          },
+          {
+            "id": "g.dsa.023.3.o3",
+            "text": "Yes, no mismatch occurred"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.023.4",
+        "kind": "transfer",
+        "scene": [
+          "Input: {[()]}"
+        ],
+        "prompt": "What is the maximum stack depth?",
+        "options": [
+          {
+            "id": "g.dsa.023.4.o1",
+            "text": "3"
+          },
+          {
+            "id": "g.dsa.023.4.o2",
+            "text": "2"
+          },
+          {
+            "id": "g.dsa.023.4.o3",
+            "text": "6"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.051",
+    "planning_id": "plan.dsa.051",
+    "canonical_skill_id": null,
+    "title": "Merge groups without scanning all nodes",
+    "purpose": "Maintain disjoint-set representatives and distinguish union from connectivity queries.",
+    "lab": "union_find",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.051.1",
+        "kind": "discover",
+        "scene": [
+          "Groups: {A,B}, {C}, {D}",
+          "union(B,C)"
+        ],
+        "prompt": "What is the new partition?",
+        "options": [
+          {
+            "id": "g.dsa.051.1.o1",
+            "text": "{A,B,C}, {D}"
+          },
+          {
+            "id": "g.dsa.051.1.o2",
+            "text": "{A}, {B,C}, {D}"
+          },
+          {
+            "id": "g.dsa.051.1.o3",
+            "text": "{A,B}, {C,D}"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.051.2",
+        "kind": "contrast",
+        "scene": [
+          "Parent links: 4→3→2→1, 1→1"
+        ],
+        "prompt": "What does find(4) return?",
+        "options": [
+          {
+            "id": "g.dsa.051.2.o1",
+            "text": "3"
+          },
+          {
+            "id": "g.dsa.051.2.o2",
+            "text": "4"
+          },
+          {
+            "id": "g.dsa.051.2.o3",
+            "text": "1"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.051.3",
+        "kind": "apply",
+        "scene": [
+          "Parent links: 4→3→2→1",
+          "find(4) with path compression"
+        ],
+        "prompt": "What is the purpose of compression?",
+        "options": [
+          {
+            "id": "g.dsa.051.3.o1",
+            "text": "Change every node into a root"
+          },
+          {
+            "id": "g.dsa.051.3.o2",
+            "text": "Shorten future find operations"
+          },
+          {
+            "id": "g.dsa.051.3.o3",
+            "text": "Split the component"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.051.4",
+        "kind": "transfer",
+        "scene": [
+          "Undirected edges added: A-B, B-C, A-C"
+        ],
+        "prompt": "Which edge first closes a cycle?",
+        "options": [
+          {
+            "id": "g.dsa.051.4.o1",
+            "text": "A-C"
+          },
+          {
+            "id": "g.dsa.051.4.o2",
+            "text": "A-B"
+          },
+          {
+            "id": "g.dsa.051.4.o3",
+            "text": "B-C"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.057",
+    "planning_id": "plan.dsa.057",
+    "canonical_skill_id": null,
+    "title": "Reuse overlapping subproblems",
+    "purpose": "Represent a problem using states and recurrences, not memorized code.",
+    "lab": "stairs",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.057.1",
+        "kind": "discover",
+        "scene": [
+          "Climb n stairs using steps 1 or 2"
+        ],
+        "prompt": "Which state is sufficient to count ways?",
+        "options": [
+          {
+            "id": "g.dsa.057.1.o1",
+            "text": "Number of ways to reach each height"
+          },
+          {
+            "id": "g.dsa.057.1.o2",
+            "text": "The color of the last stair"
+          },
+          {
+            "id": "g.dsa.057.1.o3",
+            "text": "Only the total number of steps taken"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.057.2",
+        "kind": "contrast",
+        "scene": [
+          "ways[0]=1, ways[1]=1"
+        ],
+        "prompt": "What recurrence counts ways to reach i>=2?",
+        "options": [
+          {
+            "id": "g.dsa.057.2.o1",
+            "text": "ways[i-1]*ways[i-2]"
+          },
+          {
+            "id": "g.dsa.057.2.o2",
+            "text": "ways[i-1]+1"
+          },
+          {
+            "id": "g.dsa.057.2.o3",
+            "text": "ways[i-1]+ways[i-2]"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.057.3",
+        "kind": "apply",
+        "scene": [
+          "ways = [1,1,2,3,5]",
+          "next height 5"
+        ],
+        "prompt": "What is ways[5]?",
+        "options": [
+          {
+            "id": "g.dsa.057.3.o1",
+            "text": "6"
+          },
+          {
+            "id": "g.dsa.057.3.o2",
+            "text": "8"
+          },
+          {
+            "id": "g.dsa.057.3.o3",
+            "text": "10"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.057.4",
+        "kind": "transfer",
+        "scene": [
+          "New rule: steps 1 or 3",
+          "ways[0]=1"
+        ],
+        "prompt": "What is ways[4]?",
+        "options": [
+          {
+            "id": "g.dsa.057.4.o1",
+            "text": "3"
+          },
+          {
+            "id": "g.dsa.057.4.o2",
+            "text": "5"
+          },
+          {
+            "id": "g.dsa.057.4.o3",
+            "text": "2"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dsa.047",
+    "planning_id": "plan.dsa.047",
+    "canonical_skill_id": null,
+    "title": "Schedule work with dependencies",
+    "purpose": "Use in-degree to identify tasks that can run and detect dependency cycles.",
+    "lab": "topological",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dsa.047.1",
+        "kind": "discover",
+        "scene": [
+          "Dependencies: A→C, B→C, C→D"
+        ],
+        "prompt": "Which tasks can begin immediately?",
+        "options": [
+          {
+            "id": "g.dsa.047.1.o1",
+            "text": "A and B"
+          },
+          {
+            "id": "g.dsa.047.1.o2",
+            "text": "C and D"
+          },
+          {
+            "id": "g.dsa.047.1.o3",
+            "text": "Only A"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.047.2",
+        "kind": "contrast",
+        "scene": [
+          "A completed",
+          "B unfinished",
+          "C depends on both"
+        ],
+        "prompt": "Can C begin?",
+        "options": [
+          {
+            "id": "g.dsa.047.2.o1",
+            "text": "Yes, one predecessor finished"
+          },
+          {
+            "id": "g.dsa.047.2.o2",
+            "text": "Yes, because C precedes D"
+          },
+          {
+            "id": "g.dsa.047.2.o3",
+            "text": "No, B is still required"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.047.3",
+        "kind": "apply",
+        "scene": [
+          "Dependencies: X→Y, Y→X",
+          "No other nodes"
+        ],
+        "prompt": "What does an empty zero-in-degree queue indicate?",
+        "options": [
+          {
+            "id": "g.dsa.047.3.o1",
+            "text": "The graph has no edges"
+          },
+          {
+            "id": "g.dsa.047.3.o2",
+            "text": "A cycle prevents a full ordering"
+          },
+          {
+            "id": "g.dsa.047.3.o3",
+            "text": "Both tasks can start"
+          }
+        ]
+      },
+      {
+        "id": "g.dsa.047.4",
+        "kind": "transfer",
+        "scene": [
+          "Dependencies: A→C, B→C, B→D"
+        ],
+        "prompt": "Which sequence is valid?",
+        "options": [
+          {
+            "id": "g.dsa.047.4.o1",
+            "text": "B,A,D,C"
+          },
+          {
+            "id": "g.dsa.047.4.o2",
+            "text": "C,A,B,D"
+          },
+          {
+            "id": "g.dsa.047.4.o3",
+            "text": "A,D,B,C"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.c.027",
+    "planning_id": "plan.c.027",
+    "canonical_skill_id": null,
+    "title": "Follow addresses rather than values",
+    "purpose": "Separate a variable’s stored value, its address and the object a pointer refers to.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.c.027.1",
+        "kind": "discover",
+        "scene": [
+          "int x=7; int *p=&x;"
+        ],
+        "prompt": "What is the value of *p?",
+        "options": [
+          {
+            "id": "g.c.027.1.o1",
+            "text": "7"
+          },
+          {
+            "id": "g.c.027.1.o2",
+            "text": "The address of x"
+          },
+          {
+            "id": "g.c.027.1.o3",
+            "text": "The address of p"
+          }
+        ]
+      },
+      {
+        "id": "g.c.027.2",
+        "kind": "contrast",
+        "scene": [
+          "int x=7; int *p=&x; *p=9;"
+        ],
+        "prompt": "What is x afterward?",
+        "options": [
+          {
+            "id": "g.c.027.2.o1",
+            "text": "7"
+          },
+          {
+            "id": "g.c.027.2.o2",
+            "text": "An address"
+          },
+          {
+            "id": "g.c.027.2.o3",
+            "text": "9"
+          }
+        ]
+      },
+      {
+        "id": "g.c.027.3",
+        "kind": "apply",
+        "scene": [
+          "int x=7; int *p=&x; int *q=p; q=NULL;"
+        ],
+        "prompt": "What happens to x?",
+        "options": [
+          {
+            "id": "g.c.027.3.o1",
+            "text": "It is freed"
+          },
+          {
+            "id": "g.c.027.3.o2",
+            "text": "It stays 7"
+          },
+          {
+            "id": "g.c.027.3.o3",
+            "text": "It becomes zero"
+          }
+        ]
+      },
+      {
+        "id": "g.c.027.4",
+        "kind": "transfer",
+        "scene": [
+          "int a=2,b=4; int *p=&a; p=&b; *p+=3;"
+        ],
+        "prompt": "What are a and b?",
+        "options": [
+          {
+            "id": "g.c.027.4.o1",
+            "text": "2 and 7"
+          },
+          {
+            "id": "g.c.027.4.o2",
+            "text": "5 and 4"
+          },
+          {
+            "id": "g.c.027.4.o3",
+            "text": "5 and 7"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.cpp.017",
+    "planning_id": "plan.cpp.017",
+    "canonical_skill_id": null,
+    "title": "Let resource lifetime follow scope",
+    "purpose": "Use RAII to release resources predictably, including exceptional exits.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.cpp.017.1",
+        "kind": "discover",
+        "scene": [
+          "A local std::unique_ptr owns a heap object."
+        ],
+        "prompt": "What releases the object when the scope exits normally?",
+        "options": [
+          {
+            "id": "g.cpp.017.1.o1",
+            "text": "The unique_ptr destructor"
+          },
+          {
+            "id": "g.cpp.017.1.o2",
+            "text": "The pointer variable is ignored"
+          },
+          {
+            "id": "g.cpp.017.1.o3",
+            "text": "A mandatory manual delete"
+          }
+        ]
+      },
+      {
+        "id": "g.cpp.017.2",
+        "kind": "contrast",
+        "scene": [
+          "A function acquires a resource using an RAII wrapper, then throws."
+        ],
+        "prompt": "During normal stack unwinding, what happens to the constructed wrapper?",
+        "options": [
+          {
+            "id": "g.cpp.017.2.o1",
+            "text": "It is always leaked"
+          },
+          {
+            "id": "g.cpp.017.2.o2",
+            "text": "The exception must be caught inside the wrapper"
+          },
+          {
+            "id": "g.cpp.017.2.o3",
+            "text": "Its destructor runs"
+          }
+        ]
+      },
+      {
+        "id": "g.cpp.017.3",
+        "kind": "apply",
+        "scene": [
+          "auto a=std::make_unique<int>(5); auto b=std::move(a);"
+        ],
+        "prompt": "Who owns the allocation now?",
+        "options": [
+          {
+            "id": "g.cpp.017.3.o1",
+            "text": "Neither"
+          },
+          {
+            "id": "g.cpp.017.3.o2",
+            "text": "b"
+          },
+          {
+            "id": "g.cpp.017.3.o3",
+            "text": "Both a and b"
+          }
+        ]
+      },
+      {
+        "id": "g.cpp.017.4",
+        "kind": "transfer",
+        "scene": [
+          "A class stores std::vector<int> and std::string only."
+        ],
+        "prompt": "Which approach is usually appropriate for special member functions?",
+        "options": [
+          {
+            "id": "g.cpp.017.4.o1",
+            "text": "Rule of zero: rely on member resource management"
+          },
+          {
+            "id": "g.cpp.017.4.o2",
+            "text": "Always write a custom destructor"
+          },
+          {
+            "id": "g.cpp.017.4.o3",
+            "text": "Always disable copy and move"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.python.021",
+    "planning_id": "plan.python.021",
+    "canonical_skill_id": null,
+    "title": "Predict mutable defaults",
+    "purpose": "Recognize that default argument objects are evaluated at function definition, not every call.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.python.021.1",
+        "kind": "discover",
+        "scene": [
+          "def add(x, bag=[]): bag.append(x); return bag",
+          "add(1), then add(2)"
+        ],
+        "prompt": "What is returned by the second call?",
+        "options": [
+          {
+            "id": "g.python.021.1.o1",
+            "text": "[1,2]"
+          },
+          {
+            "id": "g.python.021.1.o2",
+            "text": "[2]"
+          },
+          {
+            "id": "g.python.021.1.o3",
+            "text": "[1]"
+          }
+        ]
+      },
+      {
+        "id": "g.python.021.2",
+        "kind": "contrast",
+        "scene": [
+          "def add(x, bag=None): ..."
+        ],
+        "prompt": "Which implementation gives a fresh default list each call?",
+        "options": [
+          {
+            "id": "g.python.021.2.o1",
+            "text": "bag=[] unconditionally"
+          },
+          {
+            "id": "g.python.021.2.o2",
+            "text": "if not bag: bag=[]"
+          },
+          {
+            "id": "g.python.021.2.o3",
+            "text": "if bag is None: bag=[]"
+          }
+        ]
+      },
+      {
+        "id": "g.python.021.3",
+        "kind": "apply",
+        "scene": [
+          "a=[]; b=a; b.append(4)"
+        ],
+        "prompt": "What is a?",
+        "options": [
+          {
+            "id": "g.python.021.3.o1",
+            "text": "None"
+          },
+          {
+            "id": "g.python.021.3.o2",
+            "text": "[4]"
+          },
+          {
+            "id": "g.python.021.3.o3",
+            "text": "[]"
+          }
+        ]
+      },
+      {
+        "id": "g.python.021.4",
+        "kind": "transfer",
+        "scene": [
+          "def f(x, cache={}): cache[x]=len(cache); return cache",
+          "f(\"a\"), f(\"b\")"
+        ],
+        "prompt": "What is the second result?",
+        "options": [
+          {
+            "id": "g.python.021.4.o1",
+            "text": "{\"a\":0,\"b\":1}"
+          },
+          {
+            "id": "g.python.021.4.o2",
+            "text": "{\"b\":0}"
+          },
+          {
+            "id": "g.python.021.4.o3",
+            "text": "{\"a\":1,\"b\":2}"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.java.011",
+    "planning_id": "plan.java.011",
+    "canonical_skill_id": null,
+    "title": "Understand Java parameter copying",
+    "purpose": "Distinguish copying a reference from mutating the object it refers to.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.java.011.1",
+        "kind": "discover",
+        "scene": [
+          "void change(int x){x=8;}",
+          "int a=3; change(a);"
+        ],
+        "prompt": "What is a afterward?",
+        "options": [
+          {
+            "id": "g.java.011.1.o1",
+            "text": "3"
+          },
+          {
+            "id": "g.java.011.1.o2",
+            "text": "8"
+          },
+          {
+            "id": "g.java.011.1.o3",
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "id": "g.java.011.2",
+        "kind": "contrast",
+        "scene": [
+          "void change(int[] x){x[0]=8;}",
+          "int[] a={3}; change(a);"
+        ],
+        "prompt": "What is a[0]?",
+        "options": [
+          {
+            "id": "g.java.011.2.o1",
+            "text": "3"
+          },
+          {
+            "id": "g.java.011.2.o2",
+            "text": "A new array"
+          },
+          {
+            "id": "g.java.011.2.o3",
+            "text": "8"
+          }
+        ]
+      },
+      {
+        "id": "g.java.011.3",
+        "kind": "apply",
+        "scene": [
+          "void change(int[] x){x=new int[]{8};}",
+          "int[] a={3}; change(a);"
+        ],
+        "prompt": "What is a[0]?",
+        "options": [
+          {
+            "id": "g.java.011.3.o1",
+            "text": "null"
+          },
+          {
+            "id": "g.java.011.3.o2",
+            "text": "3"
+          },
+          {
+            "id": "g.java.011.3.o3",
+            "text": "8"
+          }
+        ]
+      },
+      {
+        "id": "g.java.011.4",
+        "kind": "transfer",
+        "scene": [
+          "void swap(int[] a,int[] b){int[] t=a;a=b;b=t;}",
+          "x={1}, y={2}; swap(x,y);"
+        ],
+        "prompt": "What are x[0] and y[0] after the call?",
+        "options": [
+          {
+            "id": "g.java.011.4.o1",
+            "text": "1 and 2"
+          },
+          {
+            "id": "g.java.011.4.o2",
+            "text": "2 and 1"
+          },
+          {
+            "id": "g.java.011.4.o3",
+            "text": "1 and 1"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.sql.011",
+    "planning_id": "plan.sql.011",
+    "canonical_skill_id": null,
+    "title": "Keep unmatched rows with LEFT JOIN",
+    "purpose": "Distinguish matching, row preservation and post-join filtering.",
+    "lab": "left_join",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.sql.011.1",
+        "kind": "discover",
+        "scene": [
+          "Customers: (1,Ana),(2,Dev)",
+          "Orders: (1,50)"
+        ],
+        "prompt": "What does Customers LEFT JOIN Orders ON id return for Dev?",
+        "options": [
+          {
+            "id": "g.sql.011.1.o1",
+            "text": "A row with NULL order columns"
+          },
+          {
+            "id": "g.sql.011.1.o2",
+            "text": "No row"
+          },
+          {
+            "id": "g.sql.011.1.o3",
+            "text": "A row with order amount 0"
+          }
+        ]
+      },
+      {
+        "id": "g.sql.011.2",
+        "kind": "contrast",
+        "scene": [
+          "LEFT JOIN result: Ana,50; Dev,NULL"
+        ],
+        "prompt": "What does WHERE amount>20 do?",
+        "options": [
+          {
+            "id": "g.sql.011.2.o1",
+            "text": "Keeps both"
+          },
+          {
+            "id": "g.sql.011.2.o2",
+            "text": "Keeps Dev only"
+          },
+          {
+            "id": "g.sql.011.2.o3",
+            "text": "Keeps Ana only"
+          }
+        ]
+      },
+      {
+        "id": "g.sql.011.3",
+        "kind": "apply",
+        "scene": [
+          "Goal: keep all customers, join only orders above 20."
+        ],
+        "prompt": "Where should the amount predicate go?",
+        "options": [
+          {
+            "id": "g.sql.011.3.o1",
+            "text": "In ORDER BY"
+          },
+          {
+            "id": "g.sql.011.3.o2",
+            "text": "In the ON condition"
+          },
+          {
+            "id": "g.sql.011.3.o3",
+            "text": "Only in WHERE amount>20"
+          }
+        ]
+      },
+      {
+        "id": "g.sql.011.4",
+        "kind": "transfer",
+        "scene": [
+          "Customers: 1,2",
+          "Orders: (1,10),(1,30),(1,40)",
+          "LEFT JOIN ON id AND amount>20"
+        ],
+        "prompt": "How many rows result?",
+        "options": [
+          {
+            "id": "g.sql.011.4.o1",
+            "text": "3"
+          },
+          {
+            "id": "g.sql.011.4.o2",
+            "text": "2"
+          },
+          {
+            "id": "g.sql.011.4.o3",
+            "text": "4"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.sql.004",
+    "planning_id": "plan.sql.004",
+    "canonical_skill_id": null,
+    "title": "Think in three-valued logic",
+    "purpose": "Use SQL TRUE, FALSE and UNKNOWN to reason about NULL filtering.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.sql.004.1",
+        "kind": "discover",
+        "scene": [
+          "Table x: 3,NULL,5",
+          "WHERE x <> 3"
+        ],
+        "prompt": "Which rows survive?",
+        "options": [
+          {
+            "id": "g.sql.004.1.o1",
+            "text": "5 only"
+          },
+          {
+            "id": "g.sql.004.1.o2",
+            "text": "5 and NULL"
+          },
+          {
+            "id": "g.sql.004.1.o3",
+            "text": "NULL only"
+          }
+        ]
+      },
+      {
+        "id": "g.sql.004.2",
+        "kind": "contrast",
+        "scene": [
+          "Expression: NULL = NULL"
+        ],
+        "prompt": "What is its SQL truth value?",
+        "options": [
+          {
+            "id": "g.sql.004.2.o1",
+            "text": "TRUE"
+          },
+          {
+            "id": "g.sql.004.2.o2",
+            "text": "FALSE"
+          },
+          {
+            "id": "g.sql.004.2.o3",
+            "text": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "g.sql.004.3",
+        "kind": "apply",
+        "scene": [
+          "Expression: FALSE AND UNKNOWN"
+        ],
+        "prompt": "What is the truth value?",
+        "options": [
+          {
+            "id": "g.sql.004.3.o1",
+            "text": "TRUE"
+          },
+          {
+            "id": "g.sql.004.3.o2",
+            "text": "FALSE"
+          },
+          {
+            "id": "g.sql.004.3.o3",
+            "text": "UNKNOWN"
+          }
+        ]
+      },
+      {
+        "id": "g.sql.004.4",
+        "kind": "transfer",
+        "scene": [
+          "Table x: 1,2,NULL",
+          "WHERE x NOT IN (2,NULL)"
+        ],
+        "prompt": "How many rows survive?",
+        "options": [
+          {
+            "id": "g.sql.004.4.o1",
+            "text": "0"
+          },
+          {
+            "id": "g.sql.004.4.o2",
+            "text": "1"
+          },
+          {
+            "id": "g.sql.004.4.o3",
+            "text": "2"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.dbms.004",
+    "planning_id": "plan.dbms.004",
+    "canonical_skill_id": null,
+    "title": "Read dependencies, not just columns",
+    "purpose": "Identify functional dependencies from rules and use them to reason about redundancy.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.dbms.004.1",
+        "kind": "discover",
+        "scene": [
+          "Enrollment(student_id, course_id, student_name, grade)",
+          "Each student ID has one name."
+        ],
+        "prompt": "Which dependency follows from the rule?",
+        "options": [
+          {
+            "id": "g.dbms.004.1.o1",
+            "text": "student_id → student_name"
+          },
+          {
+            "id": "g.dbms.004.1.o2",
+            "text": "student_name → student_id"
+          },
+          {
+            "id": "g.dbms.004.1.o3",
+            "text": "course_id → grade"
+          }
+        ]
+      },
+      {
+        "id": "g.dbms.004.2",
+        "kind": "contrast",
+        "scene": [
+          "Composite key: (student_id,course_id)",
+          "student_id → student_name"
+        ],
+        "prompt": "Why is student_name a partial dependency?",
+        "options": [
+          {
+            "id": "g.dbms.004.2.o1",
+            "text": "It depends on the entire key"
+          },
+          {
+            "id": "g.dbms.004.2.o2",
+            "text": "It is a foreign key"
+          },
+          {
+            "id": "g.dbms.004.2.o3",
+            "text": "It depends on part of the composite key"
+          }
+        ]
+      },
+      {
+        "id": "g.dbms.004.3",
+        "kind": "apply",
+        "scene": [
+          "Need to remove repeated names from enrollment rows."
+        ],
+        "prompt": "Which decomposition reflects the dependency?",
+        "options": [
+          {
+            "id": "g.dbms.004.3.o1",
+            "text": "One table per grade"
+          },
+          {
+            "id": "g.dbms.004.3.o2",
+            "text": "Student(id,name) and Enrollment(id,course,grade)"
+          },
+          {
+            "id": "g.dbms.004.3.o3",
+            "text": "Student(name,grade) and Enrollment(course)"
+          }
+        ]
+      },
+      {
+        "id": "g.dbms.004.4",
+        "kind": "transfer",
+        "scene": [
+          "R(A,B,C), dependencies A→B and B→C",
+          "A is the key"
+        ],
+        "prompt": "Which dependency is implied?",
+        "options": [
+          {
+            "id": "g.dbms.004.4.o1",
+            "text": "A→C"
+          },
+          {
+            "id": "g.dbms.004.4.o2",
+            "text": "C→A"
+          },
+          {
+            "id": "g.dbms.004.4.o3",
+            "text": "C→B"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.os.014",
+    "planning_id": "plan.os.014",
+    "canonical_skill_id": null,
+    "title": "Expose a lost update",
+    "purpose": "Explore interleavings and understand why read-modify-write is not automatically atomic.",
+    "lab": "race",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.os.014.1",
+        "kind": "discover",
+        "scene": [
+          "Shared counter=0",
+          "Thread A reads 0",
+          "Thread B reads 0"
+        ],
+        "prompt": "If A writes 1 then B writes 1, what is final counter?",
+        "options": [
+          {
+            "id": "g.os.014.1.o1",
+            "text": "1"
+          },
+          {
+            "id": "g.os.014.1.o2",
+            "text": "2"
+          },
+          {
+            "id": "g.os.014.1.o3",
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "id": "g.os.014.2",
+        "kind": "contrast",
+        "scene": [
+          "Goal: two increments must produce 2."
+        ],
+        "prompt": "What should the same mutex protect?",
+        "options": [
+          {
+            "id": "g.os.014.2.o1",
+            "text": "Only the write operation"
+          },
+          {
+            "id": "g.os.014.2.o2",
+            "text": "Only the read operation"
+          },
+          {
+            "id": "g.os.014.2.o3",
+            "text": "The complete read-modify-write sequence"
+          }
+        ]
+      },
+      {
+        "id": "g.os.014.3",
+        "kind": "apply",
+        "scene": [
+          "A holds lock L1 and waits for L2",
+          "B holds L2 and waits for L1"
+        ],
+        "prompt": "What issue is possible?",
+        "options": [
+          {
+            "id": "g.os.014.3.o1",
+            "text": "A lost update only"
+          },
+          {
+            "id": "g.os.014.3.o2",
+            "text": "Deadlock"
+          },
+          {
+            "id": "g.os.014.3.o3",
+            "text": "A guaranteed fair schedule"
+          }
+        ]
+      },
+      {
+        "id": "g.os.014.4",
+        "kind": "transfer",
+        "scene": [
+          "counter=10",
+          "A and B each add 5",
+          "Each uses the same lock for read-modify-write"
+        ],
+        "prompt": "What is the final counter after both complete?",
+        "options": [
+          {
+            "id": "g.os.014.4.o1",
+            "text": "20"
+          },
+          {
+            "id": "g.os.014.4.o2",
+            "text": "15"
+          },
+          {
+            "id": "g.os.014.4.o3",
+            "text": "25"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.os.007",
+    "planning_id": "plan.os.007",
+    "canonical_skill_id": null,
+    "title": "Share CPU time with round robin",
+    "purpose": "Track a ready queue and time quantum to reason about responsiveness.",
+    "lab": "round_robin",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.os.007.1",
+        "kind": "discover",
+        "scene": [
+          "Processes P1=5, P2=3",
+          "Both arrive at t=0",
+          "Quantum=2",
+          "P1 first"
+        ],
+        "prompt": "Who runs after P1’s first two units?",
+        "options": [
+          {
+            "id": "g.os.007.1.o1",
+            "text": "P2"
+          },
+          {
+            "id": "g.os.007.1.o2",
+            "text": "P1 until completion"
+          },
+          {
+            "id": "g.os.007.1.o3",
+            "text": "Neither"
+          }
+        ]
+      },
+      {
+        "id": "g.os.007.2",
+        "kind": "contrast",
+        "scene": [
+          "At t=2: P1 remaining=3, P2 remaining=3",
+          "P2 runs 2"
+        ],
+        "prompt": "What is the state at t=4?",
+        "options": [
+          {
+            "id": "g.os.007.2.o1",
+            "text": "P1 remaining 1, P2 remaining 3"
+          },
+          {
+            "id": "g.os.007.2.o2",
+            "text": "Both remaining 1"
+          },
+          {
+            "id": "g.os.007.2.o3",
+            "text": "P1 remaining 3, P2 remaining 1"
+          }
+        ]
+      },
+      {
+        "id": "g.os.007.3",
+        "kind": "apply",
+        "scene": [
+          "Sequence: P1[0,2], P2[2,4], P1[4,6], P2[6,7], P1[7,8]"
+        ],
+        "prompt": "What is P2 turnaround time if arrival=0?",
+        "options": [
+          {
+            "id": "g.os.007.3.o1",
+            "text": "4"
+          },
+          {
+            "id": "g.os.007.3.o2",
+            "text": "7"
+          },
+          {
+            "id": "g.os.007.3.o3",
+            "text": "3"
+          }
+        ]
+      },
+      {
+        "id": "g.os.007.4",
+        "kind": "transfer",
+        "scene": [
+          "Processes A=4,B=1",
+          "both at t=0",
+          "quantum=2",
+          "A first"
+        ],
+        "prompt": "When does B complete?",
+        "options": [
+          {
+            "id": "g.os.007.4.o1",
+            "text": "t=3"
+          },
+          {
+            "id": "g.os.007.4.o2",
+            "text": "t=1"
+          },
+          {
+            "id": "g.os.007.4.o3",
+            "text": "t=5"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.cn.016",
+    "planning_id": "plan.cn.016",
+    "canonical_skill_id": null,
+    "title": "Recover a lost network segment",
+    "purpose": "Reason about TCP byte sequence numbers and cumulative acknowledgments.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.cn.016.1",
+        "kind": "discover",
+        "scene": [
+          "Receiver has bytes 0–99 and 200–299",
+          "Bytes 100–199 missing"
+        ],
+        "prompt": "What cumulative ACK number indicates the next expected byte?",
+        "options": [
+          {
+            "id": "g.cn.016.1.o1",
+            "text": "100"
+          },
+          {
+            "id": "g.cn.016.1.o2",
+            "text": "300"
+          },
+          {
+            "id": "g.cn.016.1.o3",
+            "text": "200"
+          }
+        ]
+      },
+      {
+        "id": "g.cn.016.2",
+        "kind": "contrast",
+        "scene": [
+          "Missing bytes 100–199 arrive; receiver retained 200–299"
+        ],
+        "prompt": "What is the cumulative ACK now?",
+        "options": [
+          {
+            "id": "g.cn.016.2.o1",
+            "text": "200"
+          },
+          {
+            "id": "g.cn.016.2.o2",
+            "text": "100"
+          },
+          {
+            "id": "g.cn.016.2.o3",
+            "text": "300"
+          }
+        ]
+      },
+      {
+        "id": "g.cn.016.3",
+        "kind": "apply",
+        "scene": [
+          "A segment may have been lost or delayed."
+        ],
+        "prompt": "Why must retransmission use sequence numbers?",
+        "options": [
+          {
+            "id": "g.cn.016.3.o1",
+            "text": "To guarantee no packets are ever lost"
+          },
+          {
+            "id": "g.cn.016.3.o2",
+            "text": "Receiver can identify duplicate bytes"
+          },
+          {
+            "id": "g.cn.016.3.o3",
+            "text": "To change the application data"
+          }
+        ]
+      },
+      {
+        "id": "g.cn.016.4",
+        "kind": "transfer",
+        "scene": [
+          "Receiver expects byte 500",
+          "Receives a segment covering 600–699 only"
+        ],
+        "prompt": "What cumulative ACK is appropriate, assuming no other missing data changes?",
+        "options": [
+          {
+            "id": "g.cn.016.4.o1",
+            "text": "500"
+          },
+          {
+            "id": "g.cn.016.4.o2",
+            "text": "700"
+          },
+          {
+            "id": "g.cn.016.4.o3",
+            "text": "600"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.quant.019",
+    "planning_id": "plan.quant.019",
+    "canonical_skill_id": null,
+    "title": "Combine work rates, not completion times",
+    "purpose": "Represent each worker’s contribution as a fraction of the whole job per unit time.",
+    "lab": "work_rates",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.quant.019.1",
+        "kind": "discover",
+        "scene": [
+          "A finishes a job in 6 days",
+          "B finishes it in 3 days"
+        ],
+        "prompt": "What is their combined daily rate?",
+        "options": [
+          {
+            "id": "g.quant.019.1.o1",
+            "text": "1/2 job per day"
+          },
+          {
+            "id": "g.quant.019.1.o2",
+            "text": "1/9 job per day"
+          },
+          {
+            "id": "g.quant.019.1.o3",
+            "text": "9 jobs per day"
+          }
+        ]
+      },
+      {
+        "id": "g.quant.019.2",
+        "kind": "contrast",
+        "scene": [
+          "Combined rate = 1/2 job per day"
+        ],
+        "prompt": "How long for one full job?",
+        "options": [
+          {
+            "id": "g.quant.019.2.o1",
+            "text": "1/2 day"
+          },
+          {
+            "id": "g.quant.019.2.o2",
+            "text": "4 days"
+          },
+          {
+            "id": "g.quant.019.2.o3",
+            "text": "2 days"
+          }
+        ]
+      },
+      {
+        "id": "g.quant.019.3",
+        "kind": "apply",
+        "scene": [
+          "A completes in 4 days",
+          "Leak undoes one job in 12 days"
+        ],
+        "prompt": "What is net daily work when both act?",
+        "options": [
+          {
+            "id": "g.quant.019.3.o1",
+            "text": "1/16"
+          },
+          {
+            "id": "g.quant.019.3.o2",
+            "text": "1/6"
+          },
+          {
+            "id": "g.quant.019.3.o3",
+            "text": "1/3"
+          }
+        ]
+      },
+      {
+        "id": "g.quant.019.4",
+        "kind": "transfer",
+        "scene": [
+          "A completes in 10 days",
+          "B in 15 days",
+          "Together for 3 days"
+        ],
+        "prompt": "What fraction remains?",
+        "options": [
+          {
+            "id": "g.quant.019.4.o1",
+            "text": "1/2"
+          },
+          {
+            "id": "g.quant.019.4.o2",
+            "text": "1/5"
+          },
+          {
+            "id": "g.quant.019.4.o3",
+            "text": "2/3"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.quant.034",
+    "planning_id": "plan.quant.034",
+    "canonical_skill_id": null,
+    "title": "Change the denominator when given information",
+    "purpose": "Use conditional probability by restricting the sample space to the given event.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.quant.034.1",
+        "kind": "discover",
+        "scene": [
+          "Bag: 3 red, 2 blue",
+          "One draw"
+        ],
+        "prompt": "What is P(red)?",
+        "options": [
+          {
+            "id": "g.quant.034.1.o1",
+            "text": "3/5"
+          },
+          {
+            "id": "g.quant.034.1.o2",
+            "text": "3/2"
+          },
+          {
+            "id": "g.quant.034.1.o3",
+            "text": "2/5"
+          }
+        ]
+      },
+      {
+        "id": "g.quant.034.2",
+        "kind": "contrast",
+        "scene": [
+          "One red removed without replacement",
+          "2 red,2 blue remain"
+        ],
+        "prompt": "What is P(second red | first red)?",
+        "options": [
+          {
+            "id": "g.quant.034.2.o1",
+            "text": "3/5"
+          },
+          {
+            "id": "g.quant.034.2.o2",
+            "text": "2/5"
+          },
+          {
+            "id": "g.quant.034.2.o3",
+            "text": "1/2"
+          }
+        ]
+      },
+      {
+        "id": "g.quant.034.3",
+        "kind": "apply",
+        "scene": [
+          "P(first red)=3/5",
+          "P(second red | first red)=1/2"
+        ],
+        "prompt": "What is P(both red)?",
+        "options": [
+          {
+            "id": "g.quant.034.3.o1",
+            "text": "1/2"
+          },
+          {
+            "id": "g.quant.034.3.o2",
+            "text": "3/10"
+          },
+          {
+            "id": "g.quant.034.3.o3",
+            "text": "11/10"
+          }
+        ]
+      },
+      {
+        "id": "g.quant.034.4",
+        "kind": "transfer",
+        "scene": [
+          "Class: 12 students code",
+          "8 know SQL",
+          "5 know both"
+        ],
+        "prompt": "Given a randomly selected coder, what is the chance they know SQL?",
+        "options": [
+          {
+            "id": "g.quant.034.4.o1",
+            "text": "5/12"
+          },
+          {
+            "id": "g.quant.034.4.o2",
+            "text": "5/8"
+          },
+          {
+            "id": "g.quant.034.4.o3",
+            "text": "8/12"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.reasoning.013",
+    "planning_id": "plan.reasoning.013",
+    "canonical_skill_id": null,
+    "title": "Test logical necessity",
+    "purpose": "Distinguish conclusions that must follow from those that merely might be true.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.reasoning.013.1",
+        "kind": "discover",
+        "scene": [
+          "All A are B",
+          "All B are C"
+        ],
+        "prompt": "Which conclusion necessarily follows?",
+        "options": [
+          {
+            "id": "g.reasoning.013.1.o1",
+            "text": "All A are C"
+          },
+          {
+            "id": "g.reasoning.013.1.o2",
+            "text": "All C are A"
+          },
+          {
+            "id": "g.reasoning.013.1.o3",
+            "text": "No A are C"
+          }
+        ]
+      },
+      {
+        "id": "g.reasoning.013.2",
+        "kind": "contrast",
+        "scene": [
+          "Some A are B",
+          "All B are C"
+        ],
+        "prompt": "Which conclusion follows?",
+        "options": [
+          {
+            "id": "g.reasoning.013.2.o1",
+            "text": "All A are C"
+          },
+          {
+            "id": "g.reasoning.013.2.o2",
+            "text": "No C are A"
+          },
+          {
+            "id": "g.reasoning.013.2.o3",
+            "text": "Some A are C"
+          }
+        ]
+      },
+      {
+        "id": "g.reasoning.013.3",
+        "kind": "apply",
+        "scene": [
+          "All A are B",
+          "Some B are C"
+        ],
+        "prompt": "Does some A are C necessarily follow?",
+        "options": [
+          {
+            "id": "g.reasoning.013.3.o1",
+            "text": "Yes, because C contains all B"
+          },
+          {
+            "id": "g.reasoning.013.3.o2",
+            "text": "No, the overlapping B members may be outside A"
+          },
+          {
+            "id": "g.reasoning.013.3.o3",
+            "text": "Yes, every B must be A"
+          }
+        ]
+      },
+      {
+        "id": "g.reasoning.013.4",
+        "kind": "transfer",
+        "scene": [
+          "No A are B",
+          "Some C are A"
+        ],
+        "prompt": "Which conclusion must follow?",
+        "options": [
+          {
+            "id": "g.reasoning.013.4.o1",
+            "text": "Some C are not B"
+          },
+          {
+            "id": "g.reasoning.013.4.o2",
+            "text": "All C are not B"
+          },
+          {
+            "id": "g.reasoning.013.4.o3",
+            "text": "Some A are B"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.verbal.007",
+    "planning_id": "plan.verbal.007",
+    "canonical_skill_id": null,
+    "title": "Make parallel ideas grammatically parallel",
+    "purpose": "Recognize matching grammatical forms in a list or paired construction.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.verbal.007.1",
+        "kind": "discover",
+        "scene": [
+          "She enjoys coding, debugging, and to test."
+        ],
+        "prompt": "Which revision makes the list parallel?",
+        "options": [
+          {
+            "id": "g.verbal.007.1.o1",
+            "text": "coding, debugging, and testing"
+          },
+          {
+            "id": "g.verbal.007.1.o2",
+            "text": "coding, to debug, and testing"
+          },
+          {
+            "id": "g.verbal.007.1.o3",
+            "text": "to code, debugging, and to test"
+          }
+        ]
+      },
+      {
+        "id": "g.verbal.007.2",
+        "kind": "contrast",
+        "scene": [
+          "The role requires analyzing data and to write reports."
+        ],
+        "prompt": "Which revision is parallel?",
+        "options": [
+          {
+            "id": "g.verbal.007.2.o1",
+            "text": "to analyze data and writing reports"
+          },
+          {
+            "id": "g.verbal.007.2.o2",
+            "text": "analyze data and to write reports"
+          },
+          {
+            "id": "g.verbal.007.2.o3",
+            "text": "analyzing data and writing reports"
+          }
+        ]
+      },
+      {
+        "id": "g.verbal.007.3",
+        "kind": "apply",
+        "scene": [
+          "Not only did she fix the bug, but also improved performance."
+        ],
+        "prompt": "Which revision preserves parallel structure?",
+        "options": [
+          {
+            "id": "g.verbal.007.3.o1",
+            "text": "She not only fixed the bug but also performance."
+          },
+          {
+            "id": "g.verbal.007.3.o2",
+            "text": "She not only fixed the bug but also improved performance."
+          },
+          {
+            "id": "g.verbal.007.3.o3",
+            "text": "Not only fixing the bug but also improved performance."
+          }
+        ]
+      },
+      {
+        "id": "g.verbal.007.4",
+        "kind": "transfer",
+        "scene": [
+          "The candidate is responsible for designing APIs, testing features, and documentation."
+        ],
+        "prompt": "Which revision is best?",
+        "options": [
+          {
+            "id": "g.verbal.007.4.o1",
+            "text": "designing APIs, testing features, and writing documentation"
+          },
+          {
+            "id": "g.verbal.007.4.o2",
+            "text": "designing APIs, to test features, and writing documentation"
+          },
+          {
+            "id": "g.verbal.007.4.o3",
+            "text": "API design, testing features, and to document"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.git_se.010",
+    "planning_id": "plan.git_se.010",
+    "canonical_skill_id": null,
+    "title": "Undo a shared change safely",
+    "purpose": "Distinguish new inverse commits from moving branch history.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.git_se.010.1",
+        "kind": "discover",
+        "scene": [
+          "Shared branch: A→B→C",
+          "C introduces a bug."
+        ],
+        "prompt": "Which operation usually undoes C while preserving shared history?",
+        "options": [
+          {
+            "id": "g.git_se.010.1.o1",
+            "text": "git revert C"
+          },
+          {
+            "id": "g.git_se.010.1.o2",
+            "text": "git reset --hard B"
+          },
+          {
+            "id": "g.git_se.010.1.o3",
+            "text": "git clean -fd"
+          }
+        ]
+      },
+      {
+        "id": "g.git_se.010.2",
+        "kind": "contrast",
+        "scene": [
+          "History after reverting C: A→B→C→R"
+        ],
+        "prompt": "What happened to C?",
+        "options": [
+          {
+            "id": "g.git_se.010.2.o1",
+            "text": "It is deleted"
+          },
+          {
+            "id": "g.git_se.010.2.o2",
+            "text": "It becomes an untracked file"
+          },
+          {
+            "id": "g.git_se.010.2.o3",
+            "text": "It remains in history"
+          }
+        ]
+      },
+      {
+        "id": "g.git_se.010.3",
+        "kind": "apply",
+        "scene": [
+          "Later edits conflict with a revert."
+        ],
+        "prompt": "What is a responsible next action?",
+        "options": [
+          {
+            "id": "g.git_se.010.3.o1",
+            "text": "Delete the repository"
+          },
+          {
+            "id": "g.git_se.010.3.o2",
+            "text": "Inspect and resolve conflicts, test, then continue or abort"
+          },
+          {
+            "id": "g.git_se.010.3.o3",
+            "text": "Force push immediately"
+          }
+        ]
+      },
+      {
+        "id": "g.git_se.010.4",
+        "kind": "transfer",
+        "scene": [
+          "A private local branch has an unwanted latest commit; you want to keep its changes staged."
+        ],
+        "prompt": "Which operation fits that specific goal?",
+        "options": [
+          {
+            "id": "g.git_se.010.4.o1",
+            "text": "git reset --soft HEAD~1"
+          },
+          {
+            "id": "g.git_se.010.4.o2",
+            "text": "git revert HEAD"
+          },
+          {
+            "id": "g.git_se.010.4.o3",
+            "text": "git reset --hard HEAD~1"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.ct.029",
+    "planning_id": "plan.ct.029",
+    "canonical_skill_id": null,
+    "title": "Use an invariant to explain correctness",
+    "purpose": "Track a statement that remains true before and after each iteration.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.ct.029.1",
+        "kind": "discover",
+        "scene": [
+          "Scan array left to right",
+          "total starts 0"
+        ],
+        "prompt": "Which invariant describes total after i elements have been processed?",
+        "options": [
+          {
+            "id": "g.ct.029.1.o1",
+            "text": "total equals the sum of the first i elements"
+          },
+          {
+            "id": "g.ct.029.1.o2",
+            "text": "total equals the final full sum at every step"
+          },
+          {
+            "id": "g.ct.029.1.o3",
+            "text": "total is always positive"
+          }
+        ]
+      },
+      {
+        "id": "g.ct.029.2",
+        "kind": "contrast",
+        "scene": [
+          "Invariant: total=sum of first i elements",
+          "Next element a[i]"
+        ],
+        "prompt": "What update preserves the invariant?",
+        "options": [
+          {
+            "id": "g.ct.029.2.o1",
+            "text": "total = a[i], then increment i"
+          },
+          {
+            "id": "g.ct.029.2.o2",
+            "text": "increment i, then skip the element"
+          },
+          {
+            "id": "g.ct.029.2.o3",
+            "text": "total += a[i], then increment i"
+          }
+        ]
+      },
+      {
+        "id": "g.ct.029.3",
+        "kind": "apply",
+        "scene": [
+          "Loop ends when i=n",
+          "Invariant still true"
+        ],
+        "prompt": "What conclusion follows?",
+        "options": [
+          {
+            "id": "g.ct.029.3.o1",
+            "text": "The algorithm is O(1) time"
+          },
+          {
+            "id": "g.ct.029.3.o2",
+            "text": "total equals the full array sum"
+          },
+          {
+            "id": "g.ct.029.3.o3",
+            "text": "total is necessarily nonnegative"
+          }
+        ]
+      },
+      {
+        "id": "g.ct.029.4",
+        "kind": "transfer",
+        "scene": [
+          "Maximum scan over a nonempty array",
+          "Initialize best=a[0]"
+        ],
+        "prompt": "Which invariant is appropriate after processing indices 0 through i?",
+        "options": [
+          {
+            "id": "g.ct.029.4.o1",
+            "text": "best is the maximum of a[0..i]"
+          },
+          {
+            "id": "g.ct.029.4.o2",
+            "text": "best is always the largest integer representable"
+          },
+          {
+            "id": "g.ct.029.4.o3",
+            "text": "best is the sum of a[0..i]"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.pseudocode.010",
+    "planning_id": "plan.pseudocode.010",
+    "canonical_skill_id": null,
+    "title": "Catch off-by-one errors before running code",
+    "purpose": "Interpret loop bounds and trace exactly which elements are visited.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.pseudocode.010.1",
+        "kind": "discover",
+        "scene": [
+          "A has length 4",
+          "FOR i FROM 0 TO 3 inclusive"
+        ],
+        "prompt": "How many iterations?",
+        "options": [
+          {
+            "id": "g.pseudocode.010.1.o1",
+            "text": "4"
+          },
+          {
+            "id": "g.pseudocode.010.1.o2",
+            "text": "3"
+          },
+          {
+            "id": "g.pseudocode.010.1.o3",
+            "text": "5"
+          }
+        ]
+      },
+      {
+        "id": "g.pseudocode.010.2",
+        "kind": "contrast",
+        "scene": [
+          "A has length n",
+          "WHILE i<=n, with i starting at 0"
+        ],
+        "prompt": "What is wrong if the body accesses A[i]?",
+        "options": [
+          {
+            "id": "g.pseudocode.010.2.o1",
+            "text": "It never visits index 0"
+          },
+          {
+            "id": "g.pseudocode.010.2.o2",
+            "text": "It always loops forever"
+          },
+          {
+            "id": "g.pseudocode.010.2.o3",
+            "text": "It accesses A[n], outside the array"
+          }
+        ]
+      },
+      {
+        "id": "g.pseudocode.010.3",
+        "kind": "apply",
+        "scene": [
+          "Goal: count n items",
+          "i=0; WHILE i<n: process; i=i+1"
+        ],
+        "prompt": "What happens for n=0?",
+        "options": [
+          {
+            "id": "g.pseudocode.010.3.o1",
+            "text": "An infinite loop"
+          },
+          {
+            "id": "g.pseudocode.010.3.o2",
+            "text": "No iterations"
+          },
+          {
+            "id": "g.pseudocode.010.3.o3",
+            "text": "One iteration"
+          }
+        ]
+      },
+      {
+        "id": "g.pseudocode.010.4",
+        "kind": "transfer",
+        "scene": [
+          "FOR i FROM 1 TO 5 inclusive",
+          "FOR j FROM 1 TO i inclusive",
+          "count++"
+        ],
+        "prompt": "What is final count if it starts at 0?",
+        "options": [
+          {
+            "id": "g.pseudocode.010.4.o1",
+            "text": "15"
+          },
+          {
+            "id": "g.pseudocode.010.4.o2",
+            "text": "25"
+          },
+          {
+            "id": "g.pseudocode.010.4.o3",
+            "text": "10"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  },
+  {
+    "id": "g.interview.007",
+    "planning_id": "plan.interview.007",
+    "canonical_skill_id": null,
+    "title": "Clarify the contract before coding",
+    "purpose": "Turn an ambiguous task into explicit constraints and examples.",
+    "lab": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "stages": [
+      {
+        "id": "g.interview.007.1",
+        "kind": "discover",
+        "scene": [
+          "Interviewer: Find a pair in an array that sums to K."
+        ],
+        "prompt": "What is the most useful first clarification?",
+        "options": [
+          {
+            "id": "g.interview.007.1.o1",
+            "text": "Do we return indices or values, and can an index be reused?"
+          },
+          {
+            "id": "g.interview.007.1.o2",
+            "text": "Which IDE do you use?"
+          },
+          {
+            "id": "g.interview.007.1.o3",
+            "text": "Can I assume the answer is always 42?"
+          }
+        ]
+      },
+      {
+        "id": "g.interview.007.2",
+        "kind": "contrast",
+        "scene": [
+          "Interviewer: Return two distinct indices; duplicates allowed."
+        ],
+        "prompt": "Which test best checks the distinct-index rule?",
+        "options": [
+          {
+            "id": "g.interview.007.2.o1",
+            "text": "[1,2], K=3 only"
+          },
+          {
+            "id": "g.interview.007.2.o2",
+            "text": "An empty explanation"
+          },
+          {
+            "id": "g.interview.007.2.o3",
+            "text": "[3], K=6 should have no pair"
+          }
+        ]
+      },
+      {
+        "id": "g.interview.007.3",
+        "kind": "apply",
+        "scene": [
+          "Array can be huge, values may be negative, input unsorted."
+        ],
+        "prompt": "Which initial approach fits expected O(n) time with extra memory?",
+        "options": [
+          {
+            "id": "g.interview.007.3.o1",
+            "text": "Sort and ignore original indices"
+          },
+          {
+            "id": "g.interview.007.3.o2",
+            "text": "Hash map of earlier values"
+          },
+          {
+            "id": "g.interview.007.3.o3",
+            "text": "Binary search directly on unsorted input"
+          }
+        ]
+      },
+      {
+        "id": "g.interview.007.4",
+        "kind": "transfer",
+        "scene": [
+          "New task: count all index pairs, not just one."
+        ],
+        "prompt": "How should the approach change?",
+        "options": [
+          {
+            "id": "g.interview.007.4.o1",
+            "text": "Store frequencies and add earlier complement counts"
+          },
+          {
+            "id": "g.interview.007.4.o2",
+            "text": "Return after the first match"
+          },
+          {
+            "id": "g.interview.007.4.o3",
+            "text": "Deduplicate all values before counting"
+          }
+        ]
+      }
+    ],
+    "provenance": "Original authored candidate, not a company-attributed question"
+  }
+]
