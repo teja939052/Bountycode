@@ -152,10 +152,7 @@ export default function InterviewSession() {
         setResult(resultData);
         setFinished(true);
         clearInterval(timerRef.current);
-        if (data.xp_gained) {
-          setXpData({ xpGained: data.xp_gained, level: data.level, streak: data.streak, newBadges: data.new_badges || [] });
-          setShowXP(true);
-        }
+        // Reward display belongs to the canonical server ledger.
         if (data.current_score >= 7) {
           setShowCelebration(true);
           setTimeout(() => setShowCelebration(false), 3000);
