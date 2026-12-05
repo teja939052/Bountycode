@@ -278,6 +278,10 @@ class PostgresLearningService:
             session.add(encounter)
             await session.flush()
             encounter_id_obj = encounter.id
+        # Only a bound, server-graded encounter may affect measured learner state.
+        # Detached legacy events remain audit records, not independent proof.
+        activity_data = {**activity_data,
+                         "_bound_encounter": encounter_id is not None and supplied_session_id is not None and bool(idempotency_key)}
         # encounter_id_obj will be set inside _run_activity_transaction from encounter.id
 
         # -- Single transaction: all writes commit or roll back together ──
@@ -443,8 +447,16 @@ class PostgresLearningService:
                         skill_uuid = skill.id
                         skill_exists = True
 
+            # A caller-provided trust label is not a release authorization.
+            eligible = False
+            if skill_exists and activity_data.get("_bound_encounter") is True and activity_data.get("server_graded") is True:
+                from app.services.question_store import get_grading_question
+                released = await get_grading_question(question_id, session=session, version=content_version, lock=True)
+                eligible = bool(released and released.get("skill_id") == skill.name)
+            independent = eligible and hints_used == 0 and attempt_number == 1
+
             # 2. Determine diagnosis codes (server-computed on failure)
-            passed = bool(activity_data.get("passed", False))
+            passed = score >= 7
             diagnosis_codes = list(activity_data.get("diagnosis_codes", []))
             if not passed and skill_uuid and not diagnosis_codes:
                 try:
@@ -465,7 +477,7 @@ class PostgresLearningService:
                     logger.warning("Auto-diagnosis failed for %s: %s", user_id, exc)
 
             # 3. Create attempt record
-            evidence_type = "assisted" if hints_used > 0 else "independent"
+            evidence_type = ("independent" if independent else "assisted") if eligible else "unverified"
             attempt = await self.attempt_repo.create({
                 "user_id": user_id,
                 "skill_id": skill_uuid,
@@ -489,7 +501,8 @@ class PostgresLearningService:
                     "content_version": content_version,
                     "grading_version": grading_version,
                     "difficulty": activity_data.get("difficulty"),
-                    "trust_status": activity_data.get("trust_status"),
+                    "trust_status": "TRUSTED" if eligible else "UNVERIFIED",
+                    "server_graded": eligible,
                     "verification_version": activity_data.get("verification_version"),
                     "source_bank": activity_data.get("source_bank"),
                     "assessment_session_id": str(assessment_session_id),
@@ -521,7 +534,7 @@ class PostgresLearningService:
             mastery_before = None
             mastery_after = None
             bkt_updated = False
-            if skill_exists and existing_bkt is None:
+            if independent and existing_bkt is None:
                 existing_state = await self.skill_state_repo.get_by_user_and_skill(
                     user_id, skill_uuid
                 )
@@ -576,7 +589,7 @@ class PostgresLearningService:
                 })
 
             # 6. SRS card update
-            if skill_exists or activity_data.get("competency_id"):
+            if independent:
                 try:
                     from app.services.spaced_repetition import (
                         SpacedRepetitionEngine,
@@ -620,7 +633,7 @@ class PostgresLearningService:
 
             # 7. Repair mission on failure
             repair_id = None
-            if not passed and skill_uuid:
+            if independent and not passed and skill_uuid:
                 if not diagnosis_codes:
                     try:
                         from app.services.diagnosis import diagnose_question_failure
@@ -670,7 +683,7 @@ class PostgresLearningService:
             # Completion driven by canonical activity completion, not client click.
             # Start: first activity for a skill with a planned repair mission → in_progress
             # Complete: passed activity for a skill with an in-progress repair mission → completed
-            if skill_uuid:
+            if independent and activity_type == "retest" and passed and activity_data.get("retest_verified") is True:
                 try:
                     open_mission = await self.repair_repo.get_open_by_user_and_skill(user_id, skill_uuid)
                     if open_mission:
@@ -724,7 +737,7 @@ class PostgresLearningService:
             # 8. Gamification / XP — shares this session, never commits independently
             diamonds = 0
             xp_awarded = 0
-            if award_reward:
+            if award_reward and independent:
                 try:
                     gamification_service = PostgresGamificationService(session)
                     prac_result = await gamification_service.record_practice(
