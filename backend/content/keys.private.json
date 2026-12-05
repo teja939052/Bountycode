@@ -1,0 +1,258 @@
+{
+  "l.practice.001": {
+    "answer": "no",
+    "hints": [
+      "Distinguish declaration from definition.",
+      "The header has no function body."
+    ],
+    "explanation": "Multiple compatible declarations are allowed; a single external definition supplies the implementation."
+  },
+  "l.practice.002": {
+    "answer": "260",
+    "hints": [
+      "Consider integer promotion.",
+      "int can represent every unsigned char value."
+    ],
+    "explanation": "Both operands promote to int, so the sum is 260, not 4."
+  },
+  "l.practice.003": {
+    "answer": "9",
+    "hints": [
+      "A reference aliases an object.",
+      "Assignment through r modifies x."
+    ],
+    "explanation": "A reference is not a separate integer copy."
+  },
+  "l.practice.004": {
+    "answer": "no",
+    "hints": [
+      "Would r permit mutation?",
+      "A non-const lvalue reference cannot bind to a const int."
+    ],
+    "explanation": "Use const int& to observe the object without enabling mutation."
+  },
+  "l.practice.005": {
+    "answer": "no",
+    "hints": [
+      "Estimate the number of comparisons.",
+      "A hash set can track seen IDs in one scan."
+    ],
+    "explanation": "Quadratic pair comparisons are unnecessary for membership; hashing is expected linear time."
+  },
+  "l.practice.006": {
+    "answer": "validation",
+    "hints": [
+      "Invalid prices could change totals.",
+      "Formatting affects presentation, not correctness."
+    ],
+    "explanation": "Validate data before calculating totals, and format the resulting output afterwards."
+  },
+  "l.practice.007": {
+    "answer": "5",
+    "hints": [
+      "This represents a half-open range.",
+      "Add indices 1 and 2."
+    ],
+    "explanation": "The range [1,3) contains -2 and 7, giving 5."
+  },
+  "l.practice.008": {
+    "answer": "-3",
+    "hints": [
+      "The effect must stop after index 3.",
+      "Subtract the increment at r+1."
+    ],
+    "explanation": "A prefix scan carries the +3 from index 1 until the -3 at index 4."
+  },
+  "l.practice.009": {
+    "answer": "true",
+    "hints": [
+      "equals is a content comparison for String.",
+      "Both objects contain the same characters."
+    ],
+    "explanation": "String.equals compares contents; == compares reference identity."
+  },
+  "l.practice.010": {
+    "answer": "stringbuilder",
+    "hints": [
+      "String is immutable.",
+      "Choose the class with append on a mutable buffer."
+    ],
+    "explanation": "StringBuilder can accumulate text without repeatedly constructing immutable intermediate strings."
+  },
+  "l.practice.011": {
+    "answer": "3",
+    "hints": [
+      "Both names reference the same list.",
+      "append mutates the existing object."
+    ],
+    "explanation": "Assignment does not copy the list."
+  },
+  "l.practice.012": {
+    "answer": "BD",
+    "hints": [
+      "Start at index 1 and stop before 4.",
+      "Visit indices 1 and 3."
+    ],
+    "explanation": "The selected characters are B and D."
+  },
+  "l.practice.013": {
+    "answer": "17",
+    "hints": [
+      "The quotient is 3.",
+      "The remainder is 2."
+    ],
+    "explanation": "The division identity reconstructs the original dividend."
+  },
+  "l.practice.014": {
+    "answer": "10",
+    "hints": [
+      "Count iterations for each outer index.",
+      "Add 1+2+3+4."
+    ],
+    "explanation": "The triangular iteration count is 10."
+  },
+  "l.practice.015": {
+    "answer": "gateway",
+    "hints": [
+      "ARP resolves a local link address.",
+      "The next hop is the router."
+    ],
+    "explanation": "The Ethernet destination is the gateway MAC, while the IP destination remains the remote host."
+  },
+  "l.practice.016": {
+    "answer": "16",
+    "hints": [
+      "IPv4 has 32 bits.",
+      "Four bits vary."
+    ],
+    "explanation": "2^4 = 16 total addresses, not necessarily 16 assignable host addresses."
+  },
+  "l.practice.017": {
+    "answer": "no",
+    "hints": [
+      "Check referential integrity.",
+      "The referenced key must exist."
+    ],
+    "explanation": "The foreign key rejects an orphan order."
+  },
+  "l.practice.018": {
+    "answer": "yes",
+    "hints": [
+      "The same course occurs in many rows.",
+      "The title depends on course_id alone."
+    ],
+    "explanation": "Repeated title storage creates update anomalies; separate course information."
+  },
+  "l.practice.019": {
+    "answer": "no",
+    "hints": [
+      "A commit records the index.",
+      "The later edit is only in the working tree."
+    ],
+    "explanation": "Stage the newer change if it should be included."
+  },
+  "l.practice.020": {
+    "answer": "git add",
+    "hints": [
+      "Mark the resolved path in the index.",
+      "Use the same staging command as usual."
+    ],
+    "explanation": "git add <path> stages the resolved content; then finish the merge or rebase."
+  },
+  "l.practice.021": {
+    "answer": "7",
+    "hints": [
+      "Nonpreemptive FCFS runs A first.",
+      "B begins at time 7."
+    ],
+    "explanation": "Waiting time is start minus arrival, 7."
+  },
+  "l.practice.022": {
+    "answer": "3",
+    "hints": [
+      "A runs first for two units.",
+      "B then needs one unit."
+    ],
+    "explanation": "B runs from time 2 to 3."
+  },
+  "l.practice.023": {
+    "answer": "0",
+    "hints": [
+      "Use multiplicative factors.",
+      "1.25 \u00d7 0.8 = 1."
+    ],
+    "explanation": "The original price is restored."
+  },
+  "l.practice.024": {
+    "answer": "25",
+    "hints": [
+      "Profit is selling price minus cost.",
+      "Divide 120 by 480 and multiply by 100."
+    ],
+    "explanation": "Profit percentage on cost is 25."
+  },
+  "l.practice.025": {
+    "answer": "3",
+    "hints": [
+      "East and west cancel.",
+      "Only northward displacement remains."
+    ],
+    "explanation": "The final position is (0,3)."
+  },
+  "l.practice.026": {
+    "answer": "23",
+    "hints": [
+      "The ranks include Mira twice.",
+      "Use total - top rank + 1."
+    ],
+    "explanation": "30-8+1=23."
+  },
+  "l.practice.027": {
+    "answer": "no",
+    "hints": [
+      "NULL is unknown, not an ordinary value.",
+      "Use IS NULL."
+    ],
+    "explanation": "Equality with NULL is UNKNOWN, and WHERE keeps only TRUE."
+  },
+  "l.practice.028": {
+    "answer": "having",
+    "hints": [
+      "WHERE filters input rows.",
+      "The grouped aggregate already exists at this stage."
+    ],
+    "explanation": "HAVING filters grouped results."
+  },
+  "l.practice.029": {
+    "answer": "is",
+    "hints": [
+      "The subject is Each.",
+      "The plural noun is inside a modifying phrase."
+    ],
+    "explanation": "Each is singular in this construction."
+  },
+  "l.practice.030": {
+    "answer": "coding",
+    "hints": [
+      "Match the grammatical forms.",
+      "Reading and writing are gerunds."
+    ],
+    "explanation": "Coding maintains the parallel structure."
+  },
+  "l.practice.031": {
+    "answer": "yes",
+    "hints": [
+      "Sorting may mutate the input.",
+      "The constraint changes viable approaches."
+    ],
+    "explanation": "Ask about mutability, input bounds and expected output before choosing an implementation."
+  },
+  "l.practice.032": {
+    "answer": "no",
+    "hints": [
+      "Distinguish evidence from impressions.",
+      "Use a verified benchmark or qualitative description."
+    ],
+    "explanation": "Unmeasured numerical claims misrepresent evidence."
+  }
+}
