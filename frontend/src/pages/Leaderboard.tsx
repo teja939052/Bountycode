@@ -72,7 +72,7 @@ export default function Leaderboard() {
         setMyRank(me);
       } else {
         const lb = await api.gamification.getLeaderboard(50, "all").catch(() => ({ entries: [] }));
-        const entries = lb.entries || [];
+        const entries: LeaderboardEntry[] = Array.isArray(lb) ? lb : Array.isArray(lb.entries) ? lb.entries : [];
         setLeaderboard(entries);
         const me = entries.find((e: LeaderboardEntry) => e.user_id === user?.id || e.name === user?.name) || null;
         setMyRank(me);
