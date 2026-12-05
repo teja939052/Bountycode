@@ -33,6 +33,7 @@ type Step = {
   step_number: number;
   step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive";
   title: string;
+  question?: string;
   content?: string;
   example?: string;
   formula?: string;
@@ -256,12 +257,12 @@ export default function LessonPlayer() {
       try {
         const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(index)});
         const result = response?.data ?? response;
-        if (!result) throw new Error("The answer could not be graded.");
+        if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The answer could not be graded.");
         setAttemptedCount((count) => count + 1);
         if (result.correct) setCorrectCount((count) => count + 1);
         setAnswerResult({
           correct: Boolean(result.correct),
-          correctIndex: Number(result.correct_index),
+          correctIndex: result.correct === true ? index : null,
           explanation: [result.feedback, result.explanation].filter(Boolean).join("\n\n"),
         });
         setShowExplanation(true);
@@ -286,7 +287,7 @@ export default function LessonPlayer() {
     try {
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(textAnswer)} );
       const result = response?.data ?? response;
-      if (!result) throw new Error("The answer could not be graded.");
+      if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The answer could not be graded.");
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
       const explanation = [result.feedback, result.explanation].filter(Boolean).join("\n\n");
@@ -404,7 +405,7 @@ export default function LessonPlayer() {
       ? Boolean(codeLabResult?.passed)
       : step.step_type === "sql_lab"
         ? Boolean(answerResult?.correct)
-        : Boolean(answerResult);
+        : Boolean(answerResult?.correct);
     if (mustAttempt && !stepCompleted) {
       setStepError(
         step.step_type === "code_lab"
@@ -446,33 +447,20 @@ export default function LessonPlayer() {
     setSaving(true);
     setAssessmentError("");
     try {
-      const res: any = await api.lessons.completeStep({
+      const result = await api.post("/api/v1/lessons/formative-check", {
         lesson_id: lessonSlug,
-        step_id: "final",
-        ...(trackId && moduleId ? { track_id: trackId, module_id: moduleId, topic_id: topicId } : {}),
-      });
-      const result = res?.data || null;
+        answers: assessmentAnswers,
+      }) as any;
       setAssessmentResult(result);
-      if (result?.passed) {
-        setCompletionData(result);
-        setCompleted(true);
-        await Promise.all([
-          queryClient.invalidateQueries({ queryKey: ["company-tracks"] }),
-          queryClient.invalidateQueries({ queryKey: ["journey", "state"] }),
-          queryClient.invalidateQueries({ queryKey: ["study", "today"] }),
-          queryClient.invalidateQueries({ queryKey: ["adaptive"] }),
-        ]);
-      } else {
-        setAssessmentError(
-          `You scored ${result?.score ?? 0}%. You need ${result?.mastery_threshold ?? 70}% to pass. Review the explanations and retry.`
-        );
-      }
-      } catch (error: any) {
-        setAssessmentError(error?.message || "Assessment submission failed. Please try again.");
-      } finally {
-        setSaving(false);
-      }
-    }, [lesson, lessonSlug, assessmentAnswers, trackId, moduleId, topicId, saving, queryClient]);
+      setAssessmentError(result.passed
+        ? "Knowledge check passed. Verified completion and mastery are not recorded by this check."
+        : "Review the explanations and retry the knowledge check.");
+    } catch (error: any) {
+      setAssessmentError(error?.message || "Unable to check answers.");
+    } finally {
+      setSaving(false);
+    }
+  }, [lesson, lessonSlug, assessmentAnswers, saving]);
 
     const handleRepairAndRetest = useCallback(async () => {
       if (!lesson) return;
@@ -580,10 +568,10 @@ export default function LessonPlayer() {
           <Link to="/academy" className="inline-flex items-center gap-1 text-xs text-text-secondary hover:text-text-primary">
             <ArrowLeft size={12} /> Learn
           </Link>
-          <p className="mt-3 text-[10px] font-mono uppercase tracking-wider text-brand-sky">Final mastery check</p>
+          <p className="mt-3 text-[10px] font-mono uppercase tracking-wider text-brand-sky">Knowledge check</p>
           <h1 className="mt-1 text-2xl font-bold">{lesson.title}</h1>
           <p className="mt-1 text-sm text-text-secondary">
-            Answer all {questions.length} questions. Pass mark: {Math.round(lesson.assessment.mastery_threshold * 100)}%.
+            Answer all {questions.length} questions. Pass mark: {Math.round(lesson.assessment.mastery_threshold > 1 ? lesson.assessment.mastery_threshold : (lesson.assessment.mastery_threshold ?? 0.7) * 100)}%.
           </p>
         </div>
 
@@ -600,7 +588,7 @@ export default function LessonPlayer() {
             return (
               <section key={index} className="rounded-2xl border border-white/10 bg-surface-base/80 p-5">
                 <p className="mb-3 text-[10px] font-mono uppercase tracking-wider text-brand-sky">Question {index + 1}</p>
-                <h2 className="mb-4 text-base font-semibold text-text-primary">{question.prompt || question.title}</h2>
+                <h2 className="mb-4 text-base font-semibold text-text-primary">{question.prompt || question.question || question.title}</h2>
                 <div className="space-y-2">
                   {(question.options || []).map((option, optionIndex) => {
                     const isCorrect = result && result.correct_index === optionIndex;
@@ -1364,7 +1352,7 @@ export default function LessonPlayer() {
               onClick={goNext}
               disabled={saving || (
                 ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "debug_choice", "api_scenario"].includes(step.step_type)
-                && !answerResult
+                && !answerResult?.correct
                ) || (step.step_type === "code_lab" && !codeLabResult?.passed) || (step.step_type === "sql_lab" && !answerResult?.correct) || (step.step_type === "ct_interactive" && !ctInteracted)}
               className="rounded-xl bg-brand-sky px-4 py-2 text-sm text-white hover:bg-brand-sky/90 disabled:opacity-50"
             >
