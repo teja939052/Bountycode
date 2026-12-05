@@ -156,3 +156,5 @@ const StackFrame = forwardRef<HTMLDivElement, StackFrameProps>(
 
 StackFrame.displayName = "StackFrame";
 export default StackFrame;
+
+export { StackFrame };
