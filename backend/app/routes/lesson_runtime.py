@@ -87,6 +87,7 @@ class InteractRequest(BaseModel):
     # Simulation submission actions
     predicted_variables: Optional[Dict[str, Any]] = None
     predicted_array: Optional[list] = None
+    order: Optional[list[int]] = Field(default=None, max_length=100)
     predicted_value: Any = None
     submitted_result: Any = None
     submitted_assignment: Optional[Dict[str, Any]] = None
@@ -174,6 +175,8 @@ async def interact(
         action_payload["predicted_variables"] = req.predicted_variables
     if req.predicted_array is not None:
         action_payload["predicted_array"] = req.predicted_array
+    if req.order is not None:
+        action_payload["order"] = req.order
     if req.predicted_value is not None:
         action_payload["predicted_value"] = req.predicted_value
     if req.submitted_result is not None:
@@ -195,6 +198,8 @@ async def interact(
     )
 
     if error:
+        if error == "lesson_version_changed":
+            raise HTTPException(409, "Lesson version changed; reload required")
         if error == "submission_conflict":
             raise HTTPException(status_code=409, detail="Submission ID reused with different input")
         if error == "session_ownership_mismatch":
