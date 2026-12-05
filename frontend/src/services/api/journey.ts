@@ -1,17 +1,8 @@
 import { requestWithRetry as request } from "./request.ts";
 
-async function fetchTodayPlan() {
-  // Prefer the service-company sprint engine (ordered curriculum + weak skills).
-  try {
-    const sprint = await request<{ success?: boolean; data?: any }>("/api/v1/sprint/today");
-    const data = (sprint as any)?.data ?? sprint;
-    if (data && (Array.isArray(data.tasks) || data.next)) {
-      return sprint;
-    }
-  } catch {
-    // Fall through to legacy Study Engine.
-  }
-  return request("/api/v1/study/today");
+import type {DailyPlan} from "../../components/learning/PreparationWorkspace";
+async function fetchTodayPlan():Promise<DailyPlan> {
+  return request<DailyPlan>("/api/v1/study/today", {cache:"no-store"});
 }
 
 export const journeyApi = {
@@ -19,7 +10,7 @@ export const journeyApi = {
   getState() {
     return request("/api/v1/journey/state");
   },
-  /** Today's plan: service-company sprint first, then Study Engine. */
+  /** Today's plan from the canonical Study Engine. */
   getToday() {
     return fetchTodayPlan();
   },
