@@ -45,9 +45,9 @@ const SortingLab = ({
   className,
 }: SortingLabProps) => {
   const [array, setArray] = useState<number[]>(
-    Array.isArray(parameters?.array) ? (parameters.array as number[]).slice() : DEFAULT_ARRAY
+    Array.isArray(parameters?.array) ? parameters.array.filter((v): v is number => typeof v === "number" && Number.isFinite(v)).slice(0,30) : DEFAULT_ARRAY
   );
-  const [frames] = useMemo(() => bubbleSortFrames(array), [array]);
+  const frames = useMemo(() => bubbleSortFrames(array), [array]);
   const [stepIndex, setStepIndex] = useState(0);
   const [algorithm, setAlgorithm] = useState("bubble");
 
@@ -119,7 +119,7 @@ const SortingLab = ({
                   value={array.join(", ")}
                   onChange={(e) => {
                     const parsed = e.target.value.split(",").map(v => Number(v.trim())).filter(v => !Number.isNaN(v));
-                    if (parsed.length > 0) setArray(parsed);
+                    if (parsed.length > 0) { setArray(parsed.filter(Number.isFinite).slice(0, 30)); setStepIndex(0); }
                   }}
                 />
                 <Button variant="outline" size="sm" onClick={reset}>
