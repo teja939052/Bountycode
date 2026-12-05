@@ -103,7 +103,7 @@ type AnswerResult = {
 } | null;
 
 export default function LessonPlayer() {
-  const { slug } = useParams();
+  const { slug, lessonId: routeLessonId } = useParams();
   const queryClient = useQueryClient();
   const { data: learnerProfileResult } = useQuery({
     queryKey: ["academy", "learner-profile"],
@@ -112,7 +112,7 @@ export default function LessonPlayer() {
     retry: 1,
   });
   const [searchParams] = useSearchParams();
-  const lessonSlug = slug || "successive_percentage_change";
+  const lessonSlug = slug || routeLessonId || "";
   const trackId = searchParams.get("track_id") || undefined;
   const moduleId = searchParams.get("module_id") || undefined;
   const topicId = searchParams.get("topic_id") || undefined;
