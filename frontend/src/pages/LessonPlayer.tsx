@@ -29,6 +29,7 @@ import LearningResourcesPanel from "../components/learning/LearningResourcesPane
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
 type Step = {
+  step_id?: string;
   step_number: number;
   step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive";
   title: string;
@@ -103,7 +104,7 @@ type AnswerResult = {
 } | null;
 
 export default function LessonPlayer() {
-  const { slug } = useParams();
+  const { slug, lessonId: routeLessonId } = useParams();
   const queryClient = useQueryClient();
   const { data: learnerProfileResult } = useQuery({
     queryKey: ["academy", "learner-profile"],
@@ -112,7 +113,7 @@ export default function LessonPlayer() {
     retry: 1,
   });
   const [searchParams] = useSearchParams();
-  const lessonSlug = slug || "successive_percentage_change";
+  const lessonSlug = slug || routeLessonId || "";
   const trackId = searchParams.get("track_id") || undefined;
   const moduleId = searchParams.get("module_id") || undefined;
   const topicId = searchParams.get("topic_id") || undefined;
@@ -199,16 +200,19 @@ export default function LessonPlayer() {
       api.lessons.get(lessonSlug),
       api.lessons.progress().catch(() => null),
     ])
-      .then(([lessonResponse, progressResponse]: [any, any]) => {
-        if (cancelled || !lessonResponse?.data) return;
-        const steps = lessonResponse.data.steps || [];
-        const savedStep = Number(progressResponse?.data?.current_step ?? 0);
+      .then(([lessonResponse]: [any, any]) => {
+        if (cancelled) return;
+        const payload = lessonResponse?.data ?? lessonResponse;
+        if (!payload || !Array.isArray(payload.steps)) throw new Error("Invalid lesson response");
+        const steps = payload.steps;
+        // Overall progress uses module UUIDs, not lesson slugs. Do not restore an unrelated lesson.
+        const savedStep = 0;
         const restoredStep = Number.isInteger(savedStep)
           ? Math.max(0, Math.min(savedStep, Math.max(steps.length - 1, 0)))
           : 0;
-        setLesson(lessonResponse.data);
+        setLesson(payload);
         setCurrentStep(restoredStep);
-        setResumedFromStep(Boolean(progressResponse?.data?.has_progress && restoredStep > 0));
+        setResumedFromStep(false);
         progressLoaded.current = true;
       })
       .catch(() => {
@@ -224,16 +228,7 @@ export default function LessonPlayer() {
     };
   }, [lessonSlug, trackId, moduleId, topicId]);
 
-  useEffect(() => {
-    if (!lesson || !progressLoaded.current) return;
-    const timeoutId = window.setTimeout(() => {
-      api.lessons.completeStep({ lesson_id: lessonSlug, step_id: String(currentStep) }).catch(() => {
-        // Resume data is a convenience. A temporary save failure must not block learning.
-      });
-    }, 250);
-    return () => window.clearTimeout(timeoutId);
-  }, [lesson, lessonSlug, currentStep]);
-
+  // Reading a step must not submit an empty graded answer.
   useEffect(() => {
     setTextAnswer("");
     setCodeLabResult(null);
@@ -259,8 +254,8 @@ export default function LessonPlayer() {
       setStepError("");
       setSaving(true);
       try {
-        const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: String(currentStep), answer: String(index)});
-        const result = response?.data;
+        const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(index)});
+        const result = response?.data ?? response;
         if (!result) throw new Error("The answer could not be graded.");
         setAttemptedCount((count) => count + 1);
         if (result.correct) setCorrectCount((count) => count + 1);
@@ -289,8 +284,8 @@ export default function LessonPlayer() {
     setStepError("");
     setSaving(true);
     try {
-      const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: String(currentStep), answer: String(textAnswer)} );
-      const result = response?.data;
+      const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(textAnswer)} );
+      const result = response?.data ?? response;
       if (!result) throw new Error("The answer could not be graded.");
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
@@ -320,8 +315,8 @@ export default function LessonPlayer() {
     setStepError("");
     setSaving(true);
     try {
-      const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: String(currentStep), answer: String(sequenceOrder)} );
-      const result = response?.data;
+      const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(sequenceOrder)} );
+      const result = response?.data ?? response;
       if (!result) throw new Error("The sequence could not be graded.");
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
@@ -364,7 +359,7 @@ export default function LessonPlayer() {
 
       // The expected output stays on the server. This check is formative only;
       // it does not award XP or certify placement mastery.
-      const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: String(currentStep), answer: String(run.stdout || "")} );
+      const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(run.stdout || "")} );
       const grade = response?.data;
       if (!grade) throw new Error("The output could not be checked.");
       const passed = Boolean(grade.correct);
@@ -1056,7 +1051,7 @@ export default function LessonPlayer() {
               <DynamicLessonPage
                 pageType={step.page_type}
                 language={lesson?.language || "python"}
-                lessonId={lessonId}
+                lessonId={lessonSlug}
                 lessonData={step}
                 onComplete={() => {
                   setCtInteracted(true);
@@ -1337,7 +1332,7 @@ export default function LessonPlayer() {
               <DynamicLessonPage
                 pageType={step.page_type}
                 language={lesson?.language || "python"}
-                lessonId={lessonId}
+                lessonId={lessonSlug}
                 lessonData={step}
                 onComplete={() => {
                   setCtInteracted(true);

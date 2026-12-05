@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 from app.middleware.auth import get_current_user
+from app.content.curriculum_quarantine import is_servable
 from app.services.lesson_service import (
     list_lessons,
     search_lessons,
@@ -36,14 +37,14 @@ class ExerciseSubmit(BaseModel):
 @router.get("")
 async def list_all_lessons(track: Optional[str] = None):
     """List all lessons, optionally filtered by track."""
-    return {"lessons": [sanitize_lesson(l) for l in list_lessons(track=track)]}
+    return {"lessons": [await sanitize_lesson(l) for l in await list_lessons(track=track) if is_servable(l.get("slug") or l.get("id") or "")]}
 
 
 @router.get("/search")
 async def search_lessons_route(q: str, track: Optional[str] = None):
     """Search lessons by title, description, or step content."""
     return {
-        "lessons": [sanitize_lesson(l) for l in search_lessons(q, track=track)],
+        "lessons": [await sanitize_lesson(l) for l in await search_lessons(q, track=track) if is_servable(l.get("slug") or l.get("id") or "")],
         "query": q,
     }
 
@@ -60,23 +61,25 @@ async def get_next_lesson(user=Depends(get_current_user)):
     progress = await get_progress(user["id"])
     current = progress.get("current_lesson")
     lesson = await next_lesson(user["id"], current)
-    if not lesson:
-        return {"lesson": None, "message": "All lessons complete!"}
-    return {"lesson": sanitize_lesson(lesson)}
+    if not lesson or not is_servable(lesson.get("slug") or lesson.get("id") or ""):
+        return {"lesson": None, "message": "No eligible next lesson available."}
+    return {"lesson": await sanitize_lesson(lesson)}
 
 
 @router.get("/{lesson_id}")
 async def get_lesson_route(lesson_id: str):
     """Get a single lesson with its steps (answer keys stripped)."""
-    lesson = get_public_lesson(lesson_id)
+    lesson = await get_public_lesson(lesson_id) if is_servable(lesson_id) else None
     if not lesson:
         raise HTTPException(status_code=404, detail="Lesson not found")
-    return lesson
+    return await sanitize_lesson(lesson)
 
 
 @router.post("/step")
 async def complete_lesson_step(req: ExerciseSubmit, user=Depends(get_current_user)):
     """Grade and complete a lesson step."""
+    if not is_servable(req.lesson_id):
+        raise HTTPException(status_code=404, detail="Lesson not available")
     try:
         return await complete_step(
             user_id=user["id"],
@@ -92,6 +95,8 @@ async def complete_lesson_step(req: ExerciseSubmit, user=Depends(get_current_use
 @router.post("/exercise")
 async def submit_lesson_exercise(req: ExerciseSubmit, user=Depends(get_current_user)):
     """Submit a lesson exercise answer."""
+    if not is_servable(req.lesson_id):
+        raise HTTPException(status_code=404, detail="Lesson not available")
     try:
         return await submit_exercise(
             user_id=user["id"],
