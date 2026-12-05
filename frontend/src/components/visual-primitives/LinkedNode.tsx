@@ -47,7 +47,7 @@ const LinkedNode = forwardRef<HTMLDivElement, LinkedNodeProps>(
             height="16"
             viewBox="0 0 16 16"
           >
-            <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refX="4" refY="4" orient="auto-start-reverse">
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
               <path d="M0,0 L0,8 L8,4 Z" fill="currentColor" />
             </marker>
             <line x1="0" y1="8" x2="12" y2="8" stroke="currentColor" strokeWidth="2" marker-end="url(#arrow)" />
