@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import { compilerApi } from "../services/api/coding";
 import api from "../services/api";
+import {requestWithRetry} from "../services/api/request";
+import type {StudyProfile} from "../components/learning/experience/contracts";
 import LessonExplanation from "../components/learning/LessonExplanation";
 import CaptainConcept from "../components/learning/CaptainConcept";
 import FoundationDemo from "../components/learning/foundation-labs/FoundationDemo";
@@ -113,8 +115,8 @@ export default function LessonPlayer() {
   const { slug, lessonId: routeLessonId } = useParams();
   const queryClient = useQueryClient();
   const { data: learnerProfileResult } = useQuery({
-    queryKey: ["academy", "learner-profile"],
-    queryFn: () => api.lessons.progress(),
+    queryKey: ["study", "preferences"],
+    queryFn: () => requestWithRetry<StudyProfile>("/api/v1/study/preferences", {cache:"no-store"}),
     staleTime: 5 * 60_000,
     retry: 1,
   });
@@ -123,7 +125,7 @@ export default function LessonPlayer() {
   const trackId = searchParams.get("track_id") || undefined;
   const moduleId = searchParams.get("module_id") || undefined;
   const topicId = searchParams.get("topic_id") || undefined;
-  const learnerProfile = (learnerProfileResult as any)?.profile;
+  const learnerProfile = {preferred_language: learnerProfileResult?.language, learning_preference:"mixed"};
   const learningPreference = learnerProfile?.learning_preference || "mixed";
   const learningMode = {
     mixed: { label: "Balanced mode", description: "Read the concept, follow a worked example, then practise it." },
