@@ -207,7 +207,7 @@ export default function LessonPlayer() {
       .then(([lessonResponse]: [any, any]) => {
         if (cancelled) return;
         const payload = lessonResponse?.data ?? lessonResponse;
-        if (!payload || !Array.isArray(payload.steps)) throw new Error("Invalid lesson response");
+        if (!payload || !Array.isArray(payload.steps) || payload.steps.length === 0) throw new Error("Invalid lesson response");
         const steps = payload.steps;
         // Overall progress uses module UUIDs, not lesson slugs. Do not restore an unrelated lesson.
         const savedStep = 0;
@@ -321,7 +321,7 @@ export default function LessonPlayer() {
     try {
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(sequenceOrder)} );
       const result = response?.data ?? response;
-      if (!result) throw new Error("The sequence could not be graded.");
+      if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The sequence could not be graded.");
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
       setAnswerResult({
@@ -433,6 +433,7 @@ export default function LessonPlayer() {
   const goBack = useCallback(() => {
     if (phase === "assessment") {
       setPhase("learn");
+      setAssessmentAnswers({});
       setAssessmentResult(null);
       setAssessmentError("");
       return;
