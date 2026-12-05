@@ -18,34 +18,34 @@ interface AchievementProps {
 
 const rarityStyles: Record<AchievementProps["rarity"], { bg: string; border: string; glow: string; text: string }> = {
   common: {
-    bg: colors.background.surface2,
+    bg: colors.background.surface,
     border: colors.border.primary,
     glow: "none",
     text: colors.text.primary,
   },
   uncommon: {
     bg: "rgba(59,130,246,0.05)",
-    border: colors.semantic.info,
+    border: colors.semantic.info.DEFAULT,
     glow: `0 0 15px rgba(59,130,246,0.15)`,
-    text: colors.semantic.info,
+    text: colors.semantic.info.DEFAULT,
   },
   rare: {
     bg: "rgba(139,92,246,0.05)",
-    border: colors.semantic.rare,
+    border: colors.semantic.info.DEFAULT,
     glow: `0 0 15px rgba(139,92,246,0.15)`,
-    text: colors.semantic.rare,
+    text: colors.semantic.info.DEFAULT,
   },
   epic: {
     bg: "rgba(236,72,153,0.05)",
-    border: colors.semantic.rare,
+    border: colors.semantic.info.DEFAULT,
     glow: `0 0 20px rgba(236,72,153,0_2)`,
     text: "#EC4899",
   },
   legendary: {
     bg: "linear-gradient(135deg, rgba(234,179,8,0.1) 0%, rgba(245,158,11,0.1) 100%)",
-    border: colors.semantic.achievement,
+    border: colors.semantic.success.DEFAULT,
     glow: `0 0 25px rgba(234,179,8,0.25)`,
-    text: colors.semantic.achievement,
+    text: colors.semantic.success.DEFAULT,
   },
 };
 
@@ -89,7 +89,7 @@ export function Achievement({
           style={{
             background: isUnlocked
               ? `linear-gradient(135deg, ${style.border}15 0%, ${style.border}05 100%)`
-              : colors.background.surface2,
+              : colors.background.surface,
             border: `1px solid ${style.border}`,
           }}
         >
@@ -105,7 +105,7 @@ export function Achievement({
               strokeLinejoin="round"
               className={`
                 transition-colors duration-300
-                ${isUnlocked ? `text-${rarity === "legendary" ? "achievement" : rarity === "epic" ? "rare" : rarity === "rare" ? "rare" : rarity === "uncommon" ? "info" : "primary"}` : "text-text-dim"}
+                ${isUnlocked ? `text-${rarity === "legendary" ? "achievement" : rarity === "epic" ? "rare" : rarity === "rare" ? "info" : rarity === "uncommon" ? "info" : "primary"}` : "text-text-dim"}
               `}
             >
               {rarity === "legendary" && (
@@ -207,7 +207,7 @@ export function Achievement({
                 value={progress}
                 max={maxProgress}
                 size="sm"
-                color={rarity === "legendary" ? "achievement" : rarity === "epic" ? "rare" : rarity === "rare" ? "rare" : rarity === "uncommon" ? "info" : "primary"}
+                color={rarity === "legendary" ? "achievement" : rarity === "epic" ? "rare" : rarity === "rare" ? "info" : rarity === "uncommon" ? "info" : "primary"}
                 showLabel
               />
             </div>
@@ -217,7 +217,7 @@ export function Achievement({
 
       {unlocked && (
         <div className="absolute top-2 right-2 w-8 h-8 rounded-full bg-success/20 flex items-center justify-center">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.semantic.success} strokeWidth="2.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.semantic.success.DEFAULT} strokeWidth="2.5">
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
