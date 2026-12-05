@@ -219,6 +219,7 @@ class Settings(BaseSettings):
 
     # Application environment (controls JSON vs human-readable logging)
     APP_ENVIRONMENT: str = os.getenv("APP_ENVIRONMENT", "development")
+    ENABLE_UNRELEASED_LESSON_PREVIEW: bool = False
 
     # Sentry (optional, env-gated — app runs without it)
     SENTRY_BACKEND_DSN: str = os.getenv("SENTRY_BACKEND_DSN", "")
