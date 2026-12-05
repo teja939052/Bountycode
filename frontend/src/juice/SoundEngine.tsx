@@ -4,7 +4,7 @@ declare global {
   }
 }
 
-type OscillatorType = OscillatorType;
+
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
@@ -14,8 +14,9 @@ class SoundEngine {
   private activeOscillators: OscillatorNode[] = [];
 
   constructor() {
-    this.enabled = localStorage.getItem('sound_enabled') !== 'false';
-    this.volume = parseFloat(localStorage.getItem('sound_volume') || '0.6');
+    this.enabled = typeof localStorage !== 'undefined' && localStorage.getItem('sound_enabled') === 'true';
+    const stored = typeof localStorage !== 'undefined' ? Number(localStorage.getItem('sound_volume') ?? '0.6') : 0.6;
+    this.volume = Number.isFinite(stored) ? Math.min(1, Math.max(0, stored)) : 0.6;
   }
 
   _ensureContext() {
