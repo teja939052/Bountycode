@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { EquationBalance } from "@/components/visual-primitives/EquationBalance";
+import EquationBalance from "@/components/visual-primitives/EquationBalance";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 
@@ -64,7 +64,7 @@ export function MathLab({
 
   var config = getTopicConfig();
 
-  const topicButtons = [ "percentages", "successive", "ratio" ].map(function (t) {
+  const topicButtons = ([ "percentages", "successive", "ratio" ] as const).map(function (t) {
     return (
       <Button
         key={t}
@@ -206,9 +206,7 @@ export function MathLab({
         </div>
 
         <div className="mt-6 flex gap-2">
-          <Button variant="outline" size="sm" onClick={function () { setCompleted(true); }}>
-            Complete
-          </Button>
+          <p className="text-xs text-text-muted">Exploration only. Complete a separate knowledge check to demonstrate understanding.</p>
         </div>
       </div>
     </Card>
