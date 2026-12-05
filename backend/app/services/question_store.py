@@ -119,7 +119,7 @@ async def get_grading_question(question_id: str, *, session=None, version=None, 
 
 async def get_student_question(question_id: str, *, session=None, version=None):
     q = await get_grading_question(question_id, session=session, version=version)
-    return public_question(q) if q is not None else None
+    return public_question(q) if q is not None and q.get("assessment_only") is not True else None
 
 
 def _matches(q, query):
@@ -158,9 +158,23 @@ async def find(query=None, *, session=None):
     result = []
     for row in rows:
         q = _resolve(row)
-        if q is not None and _matches(q, query):
+        if q is not None and q.get("assessment_only") is not True and _matches(q, query):
             result.append(public_question(q))
     return result
+
+
+async def reserved_assessment_items(session, skill_id=None):
+    """Internal inventory of deliberately reserved and released MCQs."""
+    stmt = _release_query().order_by(QuestionMetadata.question_id)
+    if skill_id is not None:
+        stmt = stmt.where(QuestionMetadata.canonical_skill_id == skill_id)
+    rows = (await session.execute(stmt)).scalars().all()
+    items = []
+    for row in rows:
+        q = _resolve(row)
+        if q and q.get("assessment_only") is True and q.get("format") == "single":
+            items.append(q)
+    return items
 
 
 async def find_one(query, allow_unverified=False):
