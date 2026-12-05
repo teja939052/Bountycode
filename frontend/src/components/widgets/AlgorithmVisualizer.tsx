@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Code2, Play, Pause, Stop, FastForward, SkipForward, RefreshCw } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Play, Pause, SkipBack, SkipForward, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 
@@ -24,6 +24,14 @@ export default function AlgorithmVisualizer({
 }: AlgorithmVisualizerProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing || currentStep >= steps.length - 1) return;
+    const timer = window.setTimeout(() => setCurrentStep(i => Math.min(i + 1, steps.length - 1)), 750);
+    return () => window.clearTimeout(timer);
+  }, [playing, currentStep, steps.length]);
+  useEffect(() => {
+    if (currentStep >= steps.length - 1) setPlaying(false);
+  }, [currentStep, steps.length]);
   const step = steps[currentStep];
 
   const handleNext = () => {
@@ -60,9 +68,9 @@ export default function AlgorithmVisualizer({
                 return (
                   <div
                     key={idx}
-                    className={`w-8 flex flex-col items-center justify-end transition-all duration-300 ${isSwapping ? "bg-rose-500/30 border-rose-500" : isComparing ? "bg-amber-500/30 border-amber-500" : isActive ? "bg-emerald-500/30 border-emerald-500" : "bg-white/10 border-border"}`}
+                    className={`border rounded-t w-8 flex flex-col items-center justify-end transition-all duration-300 ${isSwapping ? "bg-rose-500/30 border-rose-500" : isComparing ? "bg-amber-500/30 border-amber-500" : isActive ? "bg-emerald-500/30 border-emerald-500" : "bg-white/10 border-border"}`}
                     style={{ height: `${Math.max(20, (val / 100) * 160)}px` }}
-                    className={`border rounded-t border ${isSwapping ? "border-rose-500" : isComparing ? "border-amber-500" : isActive ? "border-emerald-500" : "border-border"}`}
+
                   >
                     <span className="text-[10px] text-text-muted mt-1">{val}</span>
                   </div>
@@ -75,9 +83,9 @@ export default function AlgorithmVisualizer({
         {/* Controls */}
         <div className="flex items-center gap-3 mb-6">
           <Button variant="ghost" size="sm" onClick={handlePrev} disabled={currentStep === 0}>
-            <SkipForward size={14} direction="left" /> Prev
+            <SkipBack size={14} /> Prev
           </Button>
-          <Button variant={playing ? "secondary" : "primary"} size="sm" onClick={() => setPlaying(!playing)}>
+          <Button variant={playing ? "secondary" : "primary"} size="sm" onClick={() => setPlaying(!playing)} disabled={currentStep >= steps.length - 1}>
             {playing ? <Pause size={14} /> : <Play size={14} />}
           </Button>
           <Button variant="primary" size="sm" onClick={handleNext} disabled={currentStep >= steps.length - 1}>
