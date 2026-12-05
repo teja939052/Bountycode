@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { tracksApi } from "../services/api";
+import { tracksApi } from "../services/api/tracks";
 import type { TrackOverview, TrackBrief } from "../services/api/tracks.ts";
 import {
   ArrowLeft, Clock, Building2, CheckCircle, ChevronRight, Target,
