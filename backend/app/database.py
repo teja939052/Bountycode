@@ -57,7 +57,7 @@ def get_engine() -> AsyncEngine:
         database_url = _build_database_url()
         pool_kwargs = {}
         if ":6543" in database_url:
-            pool_kwargs["statement_cache_size"] = 0
+            pool_kwargs["connect_args"] = {"statement_cache_size": 0, "prepared_statement_cache_size": 0}
             logger.info(
                 "Detected Supabase transaction pooler — disabling prepared statement cache"
             )
