@@ -10,6 +10,7 @@ from sqlalchemy import select, desc, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.content.curriculum.registry import get_lesson_dict, LESSON_REGISTRY, LESSON_SLUGS
+from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.database import get_session_factory
 from app.repositories.learning import UserLearningProgressRepository
 from app.models.learning import UserLearningProgress, LearningModule
@@ -161,7 +162,7 @@ async def record_lesson_progress(user_id: str, lesson_id: str, score: float) -> 
 
 async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", code: str = "", answer: str = "") -> dict:
     """Return formative feedback without creating attempts, mastery or XP."""
-    lesson = get_lesson_dict(lesson_id)
+    lesson = await get_public_lesson(lesson_id)
     if not lesson:
         raise ValueError("Lesson not found")
     step = _find_step(lesson, step_id)
@@ -209,8 +210,14 @@ async def get_progress(user_id: str) -> dict:
 
 
 async def get_public_lesson(lesson_id: str) -> Optional[dict]:
-    """Get public lesson content by slug/lesson_id from the registry."""
-    return get_lesson_dict(lesson_id)
+    """Resolve the supported formative lesson format, with server-held keys."""
+    raw = get_lesson_dict(lesson_id)
+    if raw is None:
+        return None
+    try:
+        return adapt_for_lesson_player(raw, lesson_id)
+    except (ValueError, TypeError, AttributeError):
+        return None
 
 
 async def list_lessons(track: Optional[str] = None) -> List[dict]:
@@ -272,28 +279,8 @@ async def search_lessons(q: str, track: Optional[str] = None) -> List[dict]:
 
 
 async def submit_exercise(user_id: str, lesson_id: str, step_id: str, code: str = "", answer: str = "") -> dict:
-    """Submit a lesson exercise answer with server-authoritative grading."""
-    lesson = get_lesson_dict(lesson_id)
-    if not lesson:
-        raise ValueError(f"Lesson not found: {lesson_id}")
-
-    step = _find_step(lesson, step_id)
-    if step is None:
-        raise ValueError(f"Step not found: {step_id} in lesson {lesson_id}")
-
-    correct, explanation = _grade_step_answer(step, answer)
-
-    # Persist step exposure regardless of correctness (exposure), but correctness
-    # reflects the actual answer evaluation.
-    await complete_step(user_id, lesson_id, step_id, code, answer)
-
-    return {
-        "user_id": user_id,
-        "lesson_id": lesson_id,
-        "step_id": step_id,
-        "correct": correct,
-        "feedback": explanation,
-    }
+    """Reuse the same formative grader and normalized authored steps."""
+    return await complete_step(user_id, lesson_id, step_id, code, answer)
 
 
 async def grade_quiz(user_id: str, answers: dict) -> dict:
