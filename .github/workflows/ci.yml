@@ -120,6 +120,9 @@ jobs:
       - name: Released practice client contracts
         run: npx vitest run src/services/api/releasedPractice.test.ts
 
+      - name: Authored deterministic teaching regressions
+        run: npx vitest run src/components/learning/foundation-labs/linearSearch.test.ts src/components/learning/foundation-labs/bubbleSort.test.ts src/components/learning/foundation-labs/structureLabs.test.ts
+
       - name: Typecheck
         run: npm run typecheck
 
