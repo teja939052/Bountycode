@@ -106,6 +106,8 @@ async def answer(session, user_id: UUID, session_id: UUID, operation_id: UUID, o
         if previous["operation_id"] == str(operation_id) and previous["option_id"] == option_id:
             return _view(row, q)
         raise HTTPException(409, "This practice question already has an answer")
+    if str(operation_id) in (row.hints_used or {}).get("operations", []):
+        raise HTTPException(409, "Operation ID already used for a hint")
     verdict = choice_verdict(q, option_id)
     row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},
                         "verdict":verdict}
@@ -118,12 +120,12 @@ async def hint(session, user_id: UUID, session_id: UUID, operation_id: UUID, ver
     row, q = await _owned(session, user_id, session_id)
     if q["version"] != version:
         raise HTTPException(409, "Reload the changed question release")
-    if row.completed:
-        raise HTTPException(409, "Practice question already answered")
     state = dict(row.hints_used or {})
     operations = list(state.get("operations", []))
     if str(operation_id) in operations:
         return _view(row, q)
+    if row.completed:
+        raise HTTPException(409, "Practice question already answered")
     current = _view(row, q)
     if current["hints_remaining"] <= 0:
         raise HTTPException(409, "No more authored hints")
