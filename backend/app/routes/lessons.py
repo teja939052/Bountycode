@@ -5,8 +5,8 @@ Answer keys never leave the server: every response passes through
 ``/progress`` and ``/next`` are not swallowed by the dynamic route.
 """
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
-from typing import Optional
+from pydantic import BaseModel, Field, StrictInt
+from typing import Optional, Dict
 from app.middleware.auth import get_current_user
 from app.content.curriculum_quarantine import is_servable
 from app.services.lesson_service import (
@@ -18,6 +18,7 @@ from app.services.lesson_service import (
     sanitize_lesson,
     submit_exercise,
     next_lesson,
+    _grade_step_answer,
 )
 
 router = APIRouter(prefix="/api/v1/lessons", tags=["lessons"])
@@ -73,6 +74,47 @@ async def get_lesson_route(lesson_id: str):
     if not lesson:
         raise HTTPException(status_code=404, detail="Lesson not found")
     return await sanitize_lesson(lesson)
+
+
+class FormativeCheck(BaseModel):
+    lesson_id: str = Field(min_length=1, max_length=255)
+    answers: Dict[str, StrictInt]
+
+
+@router.post("/formative-check")
+async def formative_check(req: FormativeCheck, user=Depends(get_current_user)):
+    """Grade authored MCQs for feedback only; no mastery, XP or completion writes."""
+    lesson = await get_public_lesson(req.lesson_id) if is_servable(req.lesson_id) else None
+    if not lesson:
+        raise HTTPException(404, "Lesson not available")
+    assessment = lesson.get("assessment")
+    questions = assessment.get("questions", []) if isinstance(assessment, dict) else assessment
+    if not isinstance(questions, list) or not 1 <= len(questions) <= 100:
+        raise HTTPException(422, "No supported knowledge check")
+    if set(req.answers) != {str(i) for i in range(len(questions))}:
+        raise HTTPException(422, "Answer every question exactly once")
+    results = []
+    for i, q in enumerate(questions):
+        if not isinstance(q, dict):
+            raise HTTPException(422, "Unsupported question")
+        options, key = q.get("options"), q.get("correct_index")
+        if not isinstance(options, list) or type(key) is not int or not 0 <= key < len(options):
+            raise HTTPException(422, "Unsupported question format")
+        choice = req.answers[str(i)]
+        if not 0 <= choice < len(options):
+            raise HTTPException(422, "Invalid option")
+        correct, feedback = _grade_step_answer(q, str(choice))
+        if correct is None:
+            raise HTTPException(422, "Question cannot be graded")
+        results.append({"index": i, "correct": correct, "explanation": feedback})
+    score = 100 * sum(r["correct"] for r in results) / len(results)
+    threshold = assessment.get("mastery_threshold", 0.7) if isinstance(assessment, dict) else 0.7
+    if type(threshold) not in (int, float) or not 0 < threshold <= 100:
+        raise HTTPException(422, "Invalid assessment threshold")
+    threshold = threshold * 100 if threshold <= 1 else threshold
+    return {"score": round(score, 2), "passed": score >= threshold,
+            "mastery_threshold": threshold, "results": results,
+            "verified_completion": False, "mode": "formative"}
 
 
 @router.post("/step")
