@@ -15,7 +15,7 @@ _PRIVATE_KEYS = frozenset({
     "solution", "solutions", "answer_key", "grading_key",
     "misconception_feedback", "fix_steps", "correctIndex", "tests",
     "correctAnswer", "correctOrder", "hiddenTests", "hiddenTestCases",
-    "expected_failure", "reference_solution", "grading", "is_correct", "isCorrect", "test_cases", "rubric", "correct_option", "expected_value",
+    "expected_failure", "reference_solution", "deterministic_answer_key", "correct_answers", "answer_keys", "private_tests", "grading", "is_correct", "isCorrect", "test_cases", "rubric", "correct_option", "expected_value",
 })
 
 
@@ -46,7 +46,7 @@ def public_lesson_content(lesson: dict[str, Any]) -> dict[str, Any]:
             continue
         if (
             original.get("type") in {"quiz", "exercise"}
-            or original.get("answer")
+            or "answer" in original
             or original.get("options")
             or original.get("test_cases")
             or original.get("expected_assignment")
@@ -65,6 +65,6 @@ def public_lesson_content(lesson: dict[str, Any]) -> dict[str, Any]:
     if isinstance(questions, list):
         for question in questions:
             if isinstance(question, dict):
-                for key in ("explanation", "hints", "hint", "repair_steps", "feedback"):
+                for key in ("explanation", "hints", "hint", "repair_steps", "feedback", "code", "example", "content", "tip", "formula", "expected_output"):
                     question.pop(key, None)
     return public
