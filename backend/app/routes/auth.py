@@ -487,7 +487,7 @@ async def onboarding_complete(
         "skill_self_assessment": req.skill_self_assessment,
         "career_goals": req.career_goals,
         "tech_interests": req.tech_interests,
-        "completed_at": datetime.now(timezone.utc),
+        "completed_at": datetime.now(timezone.utc).isoformat(),
     }
     await auth_service.update_onboarding(UUID(user["id"]), onboarding)
 
