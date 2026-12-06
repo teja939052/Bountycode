@@ -22,7 +22,7 @@ from app.models.content import QuestionMetadata
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content import lesson_release
 from app.services import daily_planner, skill_assessment, lesson_service, question_store
-from app.routes import lessons, questions, study
+from app.routes import lessons, questions, study, company_prep
 from app.database import get_session
 from app.middleware.auth import get_current_user
 from scripts.foundation_review_packet import SLUGS, BANK, build_packet
@@ -61,7 +61,7 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                     for module in (daily_planner,skill_assessment,study,question_store):
                         monkeypatch.setattr(module,"get_session_factory",lambda:scope)
                     app=FastAPI()
-                    for route in (lessons,questions,study):
+                    for route in (lessons,questions,study,company_prep):
                         app.include_router(route.router)
                     async def owned():
                         return {"id":str(user.id)}
@@ -75,6 +75,23 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                             response=await client.get("/api/v1/study/today?budget_minutes=120")
                             assert response.status_code==200,response.text
                             return response.json()["data"]
+                        # Revision is owned, durable and never counted as independent evidence.
+                        item_id="curated-06:DSA-001"
+                        base="/api/v1/company-prep/revision"
+                        detail=await client.get(base+"/item/"+item_id)
+                        assert detail.status_code==200,detail.text
+                        version=detail.json()["version"]
+                        for _ in range(2):
+                            saved=await client.post(base+"/item/"+item_id+"/reviewed",json={"version":version})
+                            assert saved.status_code==200,saved.text
+                            assert saved.json()["reviewed"] and not saved.json()["graded"]
+                        stale=await client.post(base+"/item/"+item_id+"/reviewed",json={"version":"0"*64})
+                        assert stale.status_code==409
+                        from app.services.curated_revision import reviewed_items, REVISION_STATE
+                        assert await reviewed_items(db,user.id,[item_id])=={item_id}
+                        assert await reviewed_items(db,uuid4(),[item_id])==set()
+                        assert (await db.execute(select(func.count()).select_from(LearningSession).where(LearningSession.state==REVISION_STATE))).scalar_one()==1
+                        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
                         initial=await today()
                         assert initial["next_action_id"] is None
                         # Deliberately isolated publication fixtures for actual repo content.
