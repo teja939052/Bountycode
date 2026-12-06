@@ -156,3 +156,127 @@ def test_language_lens_projection_rejects_missing_or_divergent_variants():
     projected = project_language_lenses(extra)
     assert "correct_index" not in projected["java"]
     assert "hidden_tests" not in projected["java"]["teaching_cases"][0]
+
+
+@pytest.mark.parametrize("language,standard", [("c","c17"),("cpp","c++17"),("python","python3"),("java","java17")])
+def test_bounded_fifo_against_independent_oracle(language, standard, tmp_path):
+    """Regression fixture for the underlying FIFO contract, not student evidence."""
+    import random
+    rng = random.Random(2605)
+    # Nonnegative values enqueue; -1 dequeues; -2 peeks. The first part forces
+    # underflow, overflow, wraparound, then drains. Later operations vary state.
+    ops = [-1, -2, 1, 2, 3, 4, 5, -1, -1, 6, 7, -2, -1, -1, -1, -1, -1]
+    ops += [rng.choice([-2, -1, 0, 1, 2, 3, 4, 5, 6]) for _ in range(100)]
+    expected_lines = []
+    queue = []
+    for op in ops:
+        if op >= 0:
+            if len(queue) == 4:
+                expected_lines.append("full")
+            else:
+                queue.append(op)
+                expected_lines.append("ok")
+        elif not queue:
+            expected_lines.append("empty")
+        elif op == -1:
+            expected_lines.append(str(queue.pop(0)))
+        else:
+            expected_lines.append(str(queue[0]))
+    expected = "\n".join(expected_lines) + "\n"
+    values = ",".join(map(str, ops))
+    programs = {
+        "c": r"""#include <stdio.h>
+struct Queue {int a[4], head, size;};
+static void step(struct Queue *q,int op){
+ if(op>=0){if(q->size==4){puts("full");return;}
+ q->a[(q->head+q->size)%4]=op;q->size++;puts("ok");return;}
+ if(q->size==0){puts("empty");return;}
+ printf("%d\n",q->a[q->head]);
+ if(op==-1){q->head=(q->head+1)%4;q->size--;}
+}
+int main(void){struct Queue q={{0},0,0};int ops[]={VALUES};
+ for(size_t i=0;i<sizeof ops/sizeof ops[0];i++)step(&q,ops[i]);return 0;}
+""",
+        "cpp": r"""#include <iostream>
+#include <queue>
+int main(){std::queue<int> q;int ops[]={VALUES};for(int op:ops){
+ if(op>=0){if(q.size()==4)std::cout<<"full\n";else{q.push(op);std::cout<<"ok\n";}}
+ else if(q.empty())std::cout<<"empty\n";
+ else{std::cout<<q.front()<<"\n";if(op==-1)q.pop();}
+}}
+""",
+        "python": """from collections import deque
+q=deque()
+for op in [VALUES]:
+    if op>=0:
+        if len(q)==4: print("full")
+        else: q.append(op); print("ok")
+    elif not q: print("empty")
+    elif op==-1: print(q.popleft())
+    else: print(q[0])
+""",
+        "java": """import java.util.*;
+public class Main {public static void main(String[] args){
+ Queue<Integer> q=new ArrayDeque<>();int[] ops={VALUES};
+ for(int op:ops){if(op>=0){if(q.size()==4)System.out.println("full");
+ else{q.add(op);System.out.println("ok");}}
+ else if(q.isEmpty())System.out.println("empty");
+ else System.out.println(op==-1?q.remove():q.element());}
+}}
+""",
+    }
+    # Preserve the escaped newline in C/C++ source literals.
+    code = programs[language].replace("VALUES", values)
+    run_language_example(language, standard, code, expected, tmp_path)
+
+
+@pytest.mark.parametrize("language,standard", [("c","c17"),("cpp","c++17"),("python","python3"),("java","java17")])
+def test_min_priority_queue_against_sorted_oracle(language, standard, tmp_path):
+    """Exercise empty input, duplicate priorities, negatives and deterministic variation."""
+    import random
+    rng = random.Random(2606)
+    arrays = [[], [7], [4,4,1,1], [-3,0,-3,2], list(range(12,0,-1))]
+    arrays += [[rng.randint(-9,9) for _ in range(rng.randrange(1,21))] for _ in range(12)]
+    expected = "".join(" ".join(map(str, sorted(a))) + "\n" for a in arrays)
+    # The generic runner intentionally does not pipe stdin to Python or Java
+    # examples. Embed the same authored data as source literals instead.
+    values = ",".join("{"+",".join(map(str,a))+"}" for a in arrays)
+    c_values = ",".join("{"+str(len(a))+",{"+(",".join(map(str,a)) if a else "0")+"}}" for a in arrays)
+    py_values = repr(arrays)
+    programs = {
+        "c": r"""#include <stdio.h>
+struct Input {int n;int a[20];};
+static void down(int *a,int n,int i){for(;;){int s=i,l=2*i+1,r=l+1;
+ if(l<n&&a[l]<a[s])s=l;if(r<n&&a[r]<a[s])s=r;if(s==i)return;
+ int t=a[i];a[i]=a[s];a[s]=t;i=s;}}
+int main(void){struct Input inputs[]={CVALUES};for(size_t k=0;k<sizeof inputs/sizeof inputs[0];k++){
+ int *a=inputs[k].a,n=inputs[k].n;for(int i=n/2-1;i>=0;i--)down(a,n,i);
+ int first=1;while(n){if(!first)putchar(' ');first=0;printf("%d",a[0]);
+ a[0]=a[--n];if(n)down(a,n,0);}putchar('\n');}return 0;}
+""",
+        "cpp": r"""#include <iostream>
+#include <queue>
+#include <vector>
+#include <functional>
+int main(){std::vector<std::vector<int>> inputs={VALUES};for(auto a:inputs){
+ std::priority_queue<int,std::vector<int>,std::greater<int>> q(a.begin(),a.end());
+ bool first=true;while(!q.empty()){if(!first)std::cout<<" ";first=false;std::cout<<q.top();q.pop();}
+ std::cout<<"\n";}}
+""",
+        "python": """import heapq
+for a in PYVALUES:
+    heapq.heapify(a)
+    out=[]
+    while a: out.append(str(heapq.heappop(a)))
+    print(" ".join(out))
+""",
+        "java": """import java.util.*;
+public class Main{public static void main(String[] args){
+ int[][] inputs={VALUES};for(int[] a:inputs){Queue<Integer> q=new PriorityQueue<>();
+ for(int v:a)q.add(v);StringJoiner out=new StringJoiner(" ");
+ while(!q.isEmpty())out.add(q.remove().toString());System.out.println(out);}
+}}
+""",
+    }
+    code = programs[language].replace("CVALUES", c_values).replace("PYVALUES", py_values).replace("VALUES", values)
+    run_language_example(language, standard, code, expected, tmp_path)
