@@ -4406,5 +4406,2285 @@
       "note": "No claim of actual employer exam provenance."
     },
     "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.01.v2",
+    "slug": "kinetic.pseudo.analysis.01.v2",
+    "planning_id": "plan.pseudocode.019",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.dry_run_techniques",
+    "srs_concept_tag": "pseudocode.dry_run_techniques",
+    "title": "Trace tables",
+    "domain": "pseudocode",
+    "description": "A trace table records the initial state and each executed update at consistent points.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trace tables",
+      "Trace a sum and a count in separate columns, including the initial row."
+    ],
+    "concept_explanation": {
+      "title": "Trace tables",
+      "text": "A trace table records the initial state and each executed update at consistent points. Include the loop index and any condition that determines a write. Do not combine states from different iterations."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "s←0; FOR i←1 TO 3: s←s+i; PRINT s",
+      "explanation": "After each body (i,s) is (1,1),(2,3),(3,6); the final print emits 6."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.01.v2.practice",
+        "question": "State after i=2?",
+        "options": [
+          "2,2",
+          "2,3",
+          "3,6",
+          "1,3"
+        ],
+        "correct_index": 1,
+        "explanation": "Adding two gives three.",
+        "hints": [
+          "Use the prior total one.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.01.v2.check",
+        "question": "How many body-state rows for i=1 TO 4?",
+        "options": [
+          "4",
+          "5",
+          "0",
+          "3"
+        ],
+        "correct_index": 0,
+        "explanation": "There are four executed bodies.",
+        "hints": [
+          "Exclude the separate initial row.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a sum and a count in separate columns, including the initial row."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.02.v2",
+    "slug": "kinetic.pseudo.analysis.02.v2",
+    "planning_id": "plan.pseudocode.020",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Output prediction",
+    "domain": "pseudocode",
+    "description": "Predict output by recording PRINT events, not just final variable values.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Output prediction",
+      "Write a trace with two conditional print events and a final common print."
+    ],
+    "concept_explanation": {
+      "title": "Output prediction",
+      "text": "Predict output by recording PRINT events, not just final variable values. If multiple statements print, retain their chronological order. Branches that are not selected produce no output."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←2; PRINT x; x←x+3; IF x>4 THEN PRINT x−1 ENDIF; PRINT x",
+      "explanation": "The output sequence is 2,4,5."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.02.v2.practice",
+        "question": "Same code starting x=0. Output?",
+        "options": [
+          "0,3",
+          "3,0",
+          "0,4,3",
+          "0,2,3"
+        ],
+        "correct_index": 0,
+        "explanation": "Only the first and final prints execute.",
+        "hints": [
+          "After adding three, the condition fails.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.02.v2.check",
+        "question": "What is the final x in the original?",
+        "options": [
+          "5",
+          "7",
+          "2",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "x remains five.",
+        "hints": [
+          "The print expression does not assign x.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Write a trace with two conditional print events and a final common print."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.03.v2",
+    "slug": "kinetic.pseudo.analysis.03.v2",
+    "planning_id": "plan.pseudocode.021",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.nested_iteration",
+    "srs_concept_tag": "pseudocode.nested_iteration",
+    "title": "Complexity",
+    "domain": "pseudocode",
+    "description": "Complexity describes growth in operation count as input size increases.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Complexity",
+      "Derive the operation count of a triangular loop and compare it with a rectangular loop."
+    ],
+    "concept_explanation": {
+      "title": "Complexity",
+      "text": "Complexity describes growth in operation count as input size increases. Separate exact visits from asymptotic notation. A rectangular n×n loop performs n² inner visits; a loop with one visit per input performs n."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FOR i←1 TO n: FOR j←1 TO n: c←c+1; initial c=0",
+      "explanation": "For n=3, c=9. The number of increments is Θ(n²)."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.03.v2.practice",
+        "question": "For n=5, c?",
+        "options": [
+          "25",
+          "125",
+          "10",
+          "15"
+        ],
+        "correct_index": 0,
+        "explanation": "5×5=25.",
+        "hints": [
+          "Multiply the independent counts.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.03.v2.check",
+        "question": "If the inner loop always runs four times, growth in n?",
+        "options": [
+          "Θ(1)",
+          "Θ(n²)",
+          "Θ(n)",
+          "Θ(log n)"
+        ],
+        "correct_index": 2,
+        "explanation": "A fixed factor does not change linear growth.",
+        "hints": [
+          "Count 4n increments.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Derive the operation count of a triangular loop and compare it with a rectangular loop."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.04.v2",
+    "slug": "kinetic.pseudo.analysis.04.v2",
+    "planning_id": "plan.pseudocode.022",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.off_by_one_detection",
+    "srs_concept_tag": "pseudocode.off_by_one_detection",
+    "title": "Debugging",
+    "domain": "pseudocode",
+    "description": "Debugging a trace starts by stating expected behavior and finding the first executed instruction that violates it.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Debugging",
+      "Repair the corresponding loop under a half-open FOR convention."
+    ],
+    "concept_explanation": {
+      "title": "Debugging",
+      "text": "Debugging a trace starts by stating expected behavior and finding the first executed instruction that violates it. Check whether the condition or update is wrong before editing other code. Use a minimal valid failing input."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[8,2,9]; FOR i←0 TO length(A)−2: PRINT A[i]",
+      "explanation": "The inclusive upper bound is one; index two is missed."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.04.v2.practice",
+        "question": "Which value is omitted?",
+        "options": [
+          "None",
+          "8",
+          "2",
+          "9"
+        ],
+        "correct_index": 3,
+        "explanation": "Nine is at index two.",
+        "hints": [
+          "List indices zero and one.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.04.v2.check",
+        "question": "Correct inclusive upper bound?",
+        "options": [
+          "length(A)",
+          "length(A)−1",
+          "length(A)+1",
+          "length(A)−2"
+        ],
+        "correct_index": 1,
+        "explanation": "The corrected bound includes index two.",
+        "hints": [
+          "Last valid index is length minus one.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Repair the corresponding loop under a half-open FOR convention."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.05.v2",
+    "slug": "kinetic.pseudo.analysis.05.v2",
+    "planning_id": "expand.pseudo.analysis.05",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Identify the first divergent row",
+    "domain": "pseudocode",
+    "description": "Find the first divergent row by comparing observed and expected states after each operation.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Identify the first divergent row",
+      "Construct a trace where a wrong intermediate state causes two later incorrect outputs."
+    ],
+    "concept_explanation": {
+      "title": "Identify the first divergent row",
+      "text": "Find the first divergent row by comparing observed and expected states after each operation. A later mismatch may merely be inherited from an earlier one. Inspect the update that first disagrees."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Expected totals after [2,5,3]: 2,7,10; observed: 2,5,8.",
+      "explanation": "The first divergence follows the second item: 5 instead of 7."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.05.v2.practice",
+        "question": "Which processed count first diverges?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "The second row differs.",
+        "hints": [
+          "Compare corresponding rows from the beginning.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.05.v2.check",
+        "question": "If a trace is correct through row two, where should investigation begin for a wrong row three?",
+        "options": [
+          "Only after printing",
+          "At an unrelated function",
+          "At the initial row regardless",
+          "At the update producing row three"
+        ],
+        "correct_index": 3,
+        "explanation": "The next update is the first divergence.",
+        "hints": [
+          "Look at the transition from the last correct state.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Construct a trace where a wrong intermediate state causes two later incorrect outputs."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.06.v2",
+    "slug": "kinetic.pseudo.analysis.06.v2",
+    "planning_id": "expand.pseudo.analysis.06",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.invariant_identification",
+    "srs_concept_tag": "pseudocode.invariant_identification",
+    "title": "Infer loop invariants from states",
+    "domain": "pseudocode",
+    "description": "An invariant describes what must hold at a consistent execution point.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Infer loop invariants from states",
+      "State an invariant for the count of even values after each processed prefix."
+    ],
+    "concept_explanation": {
+      "title": "Infer loop invariants from states",
+      "text": "An invariant describes what must hold at a consistent execution point. For a scan, relate stored state to the processed prefix, not to the entire unprocessed array. Verify initialization and preservation."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[7,2,5]; best←A[0]; scan indices 1,2, replacing best only when smaller value appears.",
+      "explanation": "After processing each prefix, best equals its minimum: 7,2,2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.06.v2.practice",
+        "question": "Which invariant matches the scan?",
+        "options": [
+          "best is the minimum processed value",
+          "best always equals zero",
+          "best equals the next value",
+          "best is the largest processed value"
+        ],
+        "correct_index": 0,
+        "explanation": "It maintains the minimum.",
+        "hints": [
+          "The update keeps smaller values.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.06.v2.check",
+        "question": "If a later value is 1, what should best become?",
+        "options": [
+          "1",
+          "5",
+          "7",
+          "2"
+        ],
+        "correct_index": 0,
+        "explanation": "Update preserves the prefix minimum.",
+        "hints": [
+          "One is smaller than current best two.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "State an invariant for the count of even values after each processed prefix."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.07.v2",
+    "slug": "kinetic.pseudo.analysis.07.v2",
+    "planning_id": "expand.pseudo.analysis.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Count comparisons versus body visits",
+    "domain": "pseudocode",
+    "description": "Count comparisons and body visits separately.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count comparisons versus body visits",
+      "Count condition evaluations when a break exits before the normal final check."
+    ],
+    "concept_explanation": {
+      "title": "Count comparisons versus body visits",
+      "text": "Count comparisons and body visits separately. A pre-test WHILE that runs to ordinary termination evaluates its condition once more than it executes its body. Early return or break may alter that relationship."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "i←0; WHILE i<3: i←i+1 ENDWHILE",
+      "explanation": "Three body visits; four condition checks at i=0,1,2,3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.07.v2.practice",
+        "question": "For initial i=3, checks and body visits?",
+        "options": [
+          "0,1",
+          "1,1",
+          "0,0",
+          "1,0"
+        ],
+        "correct_index": 3,
+        "explanation": "One check, zero bodies.",
+        "hints": [
+          "The initial false test still executes.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.07.v2.check",
+        "question": "For initial i=1, checks and body visits?",
+        "options": [
+          "3,3",
+          "2,2",
+          "3,2",
+          "2,3"
+        ],
+        "correct_index": 2,
+        "explanation": "Two updates and one final failed check.",
+        "hints": [
+          "Checks occur at one, two and three.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Count condition evaluations when a break exits before the normal final check."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.08.v2",
+    "slug": "kinetic.pseudo.analysis.08.v2",
+    "planning_id": "expand.pseudo.analysis.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.nested_iteration",
+    "srs_concept_tag": "pseudocode.nested_iteration",
+    "title": "Count dependent iterations",
+    "domain": "pseudocode",
+    "description": "For dependent loops, add each actual inner count.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count dependent iterations",
+      "Derive exact counts for i≤j and i<j, then compare growth."
+    ],
+    "concept_explanation": {
+      "title": "Count dependent iterations",
+      "text": "For dependent loops, add each actual inner count. Inclusive limits require careful subtraction. In this dialect an increasing FOR with start>end has zero visits."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FOR i←1 TO 4: FOR j←i TO 4: c←c+1; initial c=0",
+      "explanation": "Counts 4,3,2,1 sum to ten."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.08.v2.practice",
+        "question": "If outer end is 5 and inner end also 5?",
+        "options": [
+          "25",
+          "10",
+          "15",
+          "20"
+        ],
+        "correct_index": 2,
+        "explanation": "Total fifteen.",
+        "hints": [
+          "Sum five through one.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.08.v2.check",
+        "question": "If inner starts at i+1 and both end at 4?",
+        "options": [
+          "4",
+          "6",
+          "10",
+          "16"
+        ],
+        "correct_index": 1,
+        "explanation": "The total is six.",
+        "hints": [
+          "Counts are 3,2,1,0.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Derive exact counts for i≤j and i<j, then compare growth."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.09.v2",
+    "slug": "kinetic.pseudo.analysis.09.v2",
+    "planning_id": "expand.pseudo.analysis.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.boundary_termination",
+    "srs_concept_tag": "pseudocode.boundary_termination",
+    "title": "Trace repeated halving",
+    "domain": "pseudocode",
+    "description": "Repeated integer halving of positive state reduces it geometrically until a specified bound.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trace repeated halving",
+      "Compare halving until x≤1 with halving until x=0."
+    ],
+    "concept_explanation": {
+      "title": "Trace repeated halving",
+      "text": "Repeated integer halving of positive state reduces it geometrically until a specified bound. Count updates by listing the actual values, including rounding from DIV. Do not round logarithms without checking the exact stopping rule."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←13; c←0; WHILE x>1: x←x DIV 2; c←c+1; PRINT c",
+      "explanation": "13→6→3→1 gives three updates."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.09.v2.practice",
+        "question": "Same loop x=31, final c?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "15"
+        ],
+        "correct_index": 1,
+        "explanation": "Four updates.",
+        "hints": [
+          "Trace 31→15→7→3→1.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.09.v2.check",
+        "question": "Same loop x=1, final c?",
+        "options": [
+          "1",
+          "2",
+          "Undefined",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "No update occurs.",
+        "hints": [
+          "Initial condition is false.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare halving until x≤1 with halving until x=0."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.analysis.10.v2",
+    "slug": "kinetic.pseudo.analysis.10.v2",
+    "planning_id": "expand.pseudo.analysis.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.off_by_one_detection",
+    "srs_concept_tag": "pseudocode.off_by_one_detection",
+    "title": "Repair an off-by-one condition",
+    "domain": "pseudocode",
+    "description": "Choose loop bounds from the valid index interval.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Repair an off-by-one condition",
+      "Repair a reverse loop that unintentionally omits index zero."
+    ],
+    "concept_explanation": {
+      "title": "Repair an off-by-one condition",
+      "text": "Choose loop bounds from the valid index interval. A zero-based length-n array ends at index n−1. The inclusive FOR convention requires a different upper endpoint from an exclusive FOR convention."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[3,7]; FOR i←0 TO length(A): PRINT A[i]",
+      "explanation": "Indices zero and one print, then index two causes an error."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.analysis.10.v2.practice",
+        "question": "Which corrected inclusive bound works even for length zero?",
+        "options": [
+          "n−1",
+          "n+1",
+          "1",
+          "n"
+        ],
+        "correct_index": 0,
+        "explanation": "n−1 is the last valid index.",
+        "hints": [
+          "When n=0, end is −1 and the increasing loop is empty.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.analysis.10.v2.check",
+        "question": "For a half-open FOR i from 0 up to but excluding b, which b works?",
+        "options": [
+          "n+1",
+          "0 always",
+          "n−1",
+          "n"
+        ],
+        "correct_index": 3,
+        "explanation": "Use n as the excluded endpoint.",
+        "hints": [
+          "The endpoint is not visited.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Repair a reverse loop that unintentionally omits index zero."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.01.v2",
+    "slug": "kinetic.pseudo.mixed.01.v2",
+    "planning_id": "expand.pseudo.mixed.01",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Arithmetic with branch updates",
+    "domain": "pseudocode",
+    "description": "Trace arithmetic and decisions in statement order.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Arithmetic with branch updates",
+      "Trace all initial x from zero to ten and identify where the second branch runs."
+    ],
+    "concept_explanation": {
+      "title": "Arithmetic with branch updates",
+      "text": "Trace arithmetic and decisions in statement order. Re-evaluate a later condition after an earlier assignment. Integer DIV uses nonnegative quotient in this example."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←7; IF x MOD 2=1 THEN x←x+3 ENDIF; IF x>8 THEN x←x DIV 2 ENDIF; PRINT x",
+      "explanation": "Odd seven becomes ten, then ten becomes five."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.01.v2.practice",
+        "question": "Same code with x=4?",
+        "options": [
+          "7",
+          "5",
+          "2",
+          "4"
+        ],
+        "correct_index": 3,
+        "explanation": "Four stays unchanged.",
+        "hints": [
+          "The odd test and second threshold both fail.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.01.v2.check",
+        "question": "Same code with x=9?",
+        "options": [
+          "4",
+          "6",
+          "9",
+          "12"
+        ],
+        "correct_index": 1,
+        "explanation": "Twelve DIV two is six.",
+        "hints": [
+          "Add three before dividing.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace all initial x from zero to ten and identify where the second branch runs."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.02.v2",
+    "slug": "kinetic.pseudo.mixed.02.v2",
+    "planning_id": "expand.pseudo.mixed.02",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.counter_patterns",
+    "srs_concept_tag": "pseudocode.counter_patterns",
+    "title": "Nested loops with conditionally incremented counter",
+    "domain": "pseudocode",
+    "description": "In nested loops the counter update may be conditional.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Nested loops with conditionally incremented counter",
+      "Trace a counter that increments only for i<j and even i+j."
+    ],
+    "concept_explanation": {
+      "title": "Nested loops with conditionally incremented counter",
+      "text": "In nested loops the counter update may be conditional. Count satisfying coordinate pairs rather than every inner visit. The loop bounds give candidates; the predicate determines which count."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "c←0; FOR i←1 TO 3: FOR j←1 TO 3: IF i+j=4 THEN c←c+1 ENDIF; PRINT c",
+      "explanation": "Pairs (1,3),(2,2),(3,1) qualify; c=3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.02.v2.practice",
+        "question": "Change target sum to 5. Count?",
+        "options": [
+          "4",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "(2,3) and (3,2) qualify.",
+        "hints": [
+          "List pairs within the bounds.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.02.v2.check",
+        "question": "For original loops, total inner visits?",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "12"
+        ],
+        "correct_index": 2,
+        "explanation": "Three times three equals nine.",
+        "hints": [
+          "Count every pair, not just accepted ones.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a counter that increments only for i<j and even i+j."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.03.v2",
+    "slug": "kinetic.pseudo.mixed.03.v2",
+    "planning_id": "expand.pseudo.mixed.03",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Array scan with early return",
+    "domain": "pseudocode",
+    "description": "Early return terminates a function as soon as a qualifying item is found.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Array scan with early return",
+      "Modify the function to find the last even index without reversing the array."
+    ],
+    "concept_explanation": {
+      "title": "Array scan with early return",
+      "text": "Early return terminates a function as soon as a qualifying item is found. Check the output contract: a first index is not a value or a count. Use an explicit absent marker."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(A): FOR i←0 TO length(A)−1: IF A[i] MOD 2=0 RETURN i ENDIF; RETURN −1. PRINT f([3,5,8,2])",
+      "explanation": "The first even value is eight at index two; return 2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.03.v2.practice",
+        "question": "f([7,9,1]) returns?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "-1"
+        ],
+        "correct_index": 3,
+        "explanation": "Fallback is −1.",
+        "hints": [
+          "No even value appears.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.03.v2.check",
+        "question": "f([2,4,6]) returns?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "Return zero without scanning further.",
+        "hints": [
+          "The first position qualifies.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Modify the function to find the last even index without reversing the array."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.04.v2",
+    "slug": "kinetic.pseudo.mixed.04.v2",
+    "planning_id": "expand.pseudo.mixed.04",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.accumulator_patterns",
+    "srs_concept_tag": "pseudocode.accumulator_patterns",
+    "title": "Matrix diagonal sum",
+    "domain": "pseudocode",
+    "description": "For a square matrix, main diagonal coordinates have equal row and column indices.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Matrix diagonal sum",
+      "Explain how to avoid double-counting the center when summing both diagonals of an odd square matrix."
+    ],
+    "concept_explanation": {
+      "title": "Matrix diagonal sum",
+      "text": "For a square matrix, main diagonal coordinates have equal row and column indices. The anti-diagonal satisfies r+c=n−1. A single index can enumerate either diagonal without visiting every cell."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "M←[[1,2,3],[4,5,6],[7,8,9]]; s←0; FOR i←0 TO 2: s←s+M[i][i]; PRINT s",
+      "explanation": "Main diagonal values 1,5,9 sum to fifteen."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.04.v2.practice",
+        "question": "For [[2,4],[7,3]], main diagonal sum?",
+        "options": [
+          "6",
+          "9",
+          "11",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "2+3=5.",
+        "hints": [
+          "Add entries (0,0) and (1,1).",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.04.v2.check",
+        "question": "Same matrix, anti-diagonal sum?",
+        "options": [
+          "9",
+          "11",
+          "5",
+          "6"
+        ],
+        "correct_index": 1,
+        "explanation": "4+7=11.",
+        "hints": [
+          "Use (0,1) and (1,0).",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Explain how to avoid double-counting the center when summing both diagonals of an odd square matrix."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.05.v2",
+    "slug": "kinetic.pseudo.mixed.05.v2",
+    "planning_id": "expand.pseudo.mixed.05",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Digit extraction and reversal",
+    "domain": "pseudocode",
+    "description": "Digit extraction uses MOD 10 for the last decimal digit and DIV 10 to remove it, for nonnegative integers.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Digit extraction and reversal",
+      "Trace a digit sum instead of reversal and compare the accumulator updates."
+    ],
+    "concept_explanation": {
+      "title": "Digit extraction and reversal",
+      "text": "Digit extraction uses MOD 10 for the last decimal digit and DIV 10 to remove it, for nonnegative integers. Reversal builds a new value by multiplying the current result by ten and adding the digit. Integer reversal drops leading zeros."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←120; rev←0; WHILE x>0: rev←10*rev+x MOD 10; x←x DIV 10; PRINT rev",
+      "explanation": "Extract 0,2,1; rev becomes 0,2,21."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.05.v2.practice",
+        "question": "For x=305, output?",
+        "options": [
+          "350",
+          "53",
+          "305",
+          "503"
+        ],
+        "correct_index": 3,
+        "explanation": "5→50→503.",
+        "hints": [
+          "Extract five, zero, three.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.05.v2.check",
+        "question": "For x=0, output?",
+        "options": [
+          "Infinite",
+          "0",
+          "1",
+          "Undefined"
+        ],
+        "correct_index": 1,
+        "explanation": "Initialized rev remains zero.",
+        "hints": [
+          "The loop never enters.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a digit sum instead of reversal and compare the accumulator updates."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.06.v2",
+    "slug": "kinetic.pseudo.mixed.06.v2",
+    "planning_id": "expand.pseudo.mixed.06",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.boundary_termination",
+    "srs_concept_tag": "pseudocode.boundary_termination",
+    "title": "Loop with changing step size",
+    "domain": "pseudocode",
+    "description": "When a loop's step changes, derive the next index from its current state rather than assuming a constant stride.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Loop with changing step size",
+      "Trace an increasing step that doubles after each iteration and explain termination."
+    ],
+    "concept_explanation": {
+      "title": "Loop with changing step size",
+      "text": "When a loop's step changes, derive the next index from its current state rather than assuming a constant stride. Record the index, step and condition in separate trace columns."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "i←1; step←1; WHILE i≤8: PRINT i; i←i+step; step←step+1",
+      "explanation": "Print 1,2,4,7; next i=11 exits."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.06.v2.practice",
+        "question": "If upper bound is 4, output?",
+        "options": [
+          "1,2,4,7",
+          "1,2,3,4",
+          "1,2,4",
+          "1,3"
+        ],
+        "correct_index": 2,
+        "explanation": "Seven fails the new bound.",
+        "hints": [
+          "Updates add one, then two, then three.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.06.v2.check",
+        "question": "For original loop, final step?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct_index": 2,
+        "explanation": "Initial one becomes five.",
+        "hints": [
+          "Four body executions each increment step.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace an increasing step that doubles after each iteration and explain termination."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.07.v2",
+    "slug": "kinetic.pseudo.mixed.07.v2",
+    "planning_id": "expand.pseudo.mixed.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.scope_parameter_behavior",
+    "srs_concept_tag": "pseudocode.scope_parameter_behavior",
+    "title": "Function calls inside loops",
+    "domain": "pseudocode",
+    "description": "A function call inside a loop creates new local parameter bindings for each visit.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Function calls inside loops",
+      "Trace a loop that calls a function with two value parameters and accumulates the result."
+    ],
+    "concept_explanation": {
+      "title": "Function calls inside loops",
+      "text": "A function call inside a loop creates new local parameter bindings for each visit. Use its returned value in the caller's update. A value parameter assignment does not change the caller's loop variable."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(x): x←x+1; RETURN x*x. s←0; FOR i←1 TO 3: s←s+f(i); PRINT s",
+      "explanation": "Calls return 4,9,16, totaling 29."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.07.v2.practice",
+        "question": "What is f(2)?",
+        "options": [
+          "4",
+          "6",
+          "9",
+          "16"
+        ],
+        "correct_index": 2,
+        "explanation": "Three squared is nine.",
+        "hints": [
+          "Increment the local x before squaring.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.07.v2.check",
+        "question": "If FOR ends at 2, final s?",
+        "options": [
+          "9",
+          "13",
+          "25",
+          "5"
+        ],
+        "correct_index": 1,
+        "explanation": "4+9=13.",
+        "hints": [
+          "Only f(1) and f(2) contribute.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a loop that calls a function with two value parameters and accumulates the result."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.08.v2",
+    "slug": "kinetic.pseudo.mixed.08.v2",
+    "planning_id": "expand.pseudo.mixed.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.recursive_execution",
+    "srs_concept_tag": "pseudocode.recursive_execution",
+    "title": "Recursive sum with local state",
+    "domain": "pseudocode",
+    "description": "Local state in recursive calls belongs to each active invocation.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive sum with local state",
+      "Draw frame-local values during descent and unwinding for f(4)."
+    ],
+    "concept_explanation": {
+      "title": "Recursive sum with local state",
+      "text": "Local state in recursive calls belongs to each active invocation. Keep its value on the frame while deeper calls run. When the callee returns, resume using the caller's saved local value."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(n): IF n=0 RETURN 0; LOCAL t←2*n; RETURN t+f(n−1). PRINT f(3)",
+      "explanation": "Saved t values 6,4,2 yield 2+4+6=12."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.08.v2.practice",
+        "question": "f(2) returns?",
+        "options": [
+          "4",
+          "6",
+          "8",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "Four plus two equals six.",
+        "hints": [
+          "Keep both local t values.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.08.v2.check",
+        "question": "What is t in the n=3 frame after f(2) returns?",
+        "options": [
+          "4",
+          "6",
+          "0",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "The caller's t stays six.",
+        "hints": [
+          "Its local binding did not change.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Draw frame-local values during descent and unwinding for f(4)."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.09.v2",
+    "slug": "kinetic.pseudo.mixed.09.v2",
+    "planning_id": "expand.pseudo.mixed.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Bitwise flags inside a conditional",
+    "domain": "pseudocode",
+    "description": "Bit masks can encode independent flags in an unsigned register.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bitwise flags inside a conditional",
+      "Trace a flag test before and after toggling a selected bit with XOR."
+    ],
+    "concept_explanation": {
+      "title": "Bitwise flags inside a conditional",
+      "text": "Bit masks can encode independent flags in an unsigned register. Test a selected flag with AND and compare the result with zero. Other set bits must not make a different flag appear enabled."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit flags←10 (1010); IF (flags AND 0010₂)≠0 THEN PRINT A ELSE PRINT B",
+      "explanation": "Bit one is set; output A."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.09.v2.practice",
+        "question": "Test mask 0100₂ on the same flags. Output?",
+        "options": [
+          "Both",
+          "Error",
+          "A",
+          "B"
+        ],
+        "correct_index": 3,
+        "explanation": "The AND result is zero.",
+        "hints": [
+          "Only bit two matters.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.09.v2.check",
+        "question": "Set bit two using OR 0100₂. New flags in decimal?",
+        "options": [
+          "15",
+          "10",
+          "12",
+          "14"
+        ],
+        "correct_index": 3,
+        "explanation": "1110 equals fourteen.",
+        "hints": [
+          "Combine 1010 and 0100.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a flag test before and after toggling a selected bit with XOR."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.mixed.10.v2",
+    "slug": "kinetic.pseudo.mixed.10.v2",
+    "planning_id": "expand.pseudo.mixed.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Trace a two-stage transformation",
+    "domain": "pseudocode",
+    "description": "A two-stage transformation passes its intermediate state to a second stage.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trace a two-stage transformation",
+      "Construct two transformations that commute and two that do not."
+    ],
+    "concept_explanation": {
+      "title": "Trace a two-stage transformation",
+      "text": "A two-stage transformation passes its intermediate state to a second stage. Preserve order when the transformations do not commute. Trace the full first stage before starting the second when the contract says so."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[1,3,5]; first add 1 to every element; then multiply each by 2.",
+      "explanation": "First [2,4,6], then [4,8,12]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.mixed.10.v2.practice",
+        "question": "If the stages are reversed, output?",
+        "options": [
+          "[1,3,5]",
+          "[4,8,12]",
+          "[3,7,11]",
+          "[2,6,10]"
+        ],
+        "correct_index": 2,
+        "explanation": "[2,6,10]+1 gives [3,7,11].",
+        "hints": [
+          "Double first, then add one.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.mixed.10.v2.check",
+        "question": "For original order with A=[0,2], final array?",
+        "options": [
+          "[1,3]",
+          "[0,4]",
+          "[2,6]",
+          "[1,5]"
+        ],
+        "correct_index": 2,
+        "explanation": "(0+1)*2=2 and (2+1)*2=6.",
+        "hints": [
+          "Add one then double each entry.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Construct two transformations that commute and two that do not."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.01.v2",
+    "slug": "kinetic.pseudo.independent.01.v2",
+    "planning_id": "expand.pseudo.independent.01",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.dry_run_techniques",
+    "srs_concept_tag": "pseudocode.dry_run_techniques",
+    "title": "Predict output before reading options",
+    "domain": "pseudocode",
+    "description": "Predict an output using a written trace before inspecting answer alternatives.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Predict output before reading options",
+      "Write your own predicted trace before asking a partner to generate distractors."
+    ],
+    "concept_explanation": {
+      "title": "Predict output before reading options",
+      "text": "Predict an output using a written trace before inspecting answer alternatives. Alternatives can suggest plausible but incorrect shortcuts. Derive the answer, then compare it with the choices."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←1; FOR i←1 TO 3: x←2*x+i; PRINT x",
+      "explanation": "States 3,8,19; output 19."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.01.v2.practice",
+        "question": "Without using the alternatives as hints, trace x←2; FOR i←1 TO 2: x←2*x+i; PRINT x.",
+        "options": [
+          "8",
+          "10",
+          "12",
+          "14"
+        ],
+        "correct_index": 2,
+        "explanation": "First five, then twelve.",
+        "hints": [
+          "Record x after each body.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.01.v2.check",
+        "question": "For the same loop with starting x=0 and two visits?",
+        "options": [
+          "3",
+          "4",
+          "6",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "First one, then four.",
+        "hints": [
+          "Update using current x.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Write your own predicted trace before asking a partner to generate distractors."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.02.v2",
+    "slug": "kinetic.pseudo.independent.02.v2",
+    "planning_id": "expand.pseudo.independent.02",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.off_by_one_detection",
+    "srs_concept_tag": "pseudocode.off_by_one_detection",
+    "title": "Select a minimal counterexample",
+    "domain": "pseudocode",
+    "description": "A minimal counterexample isolates a violated claim with as little input as practical.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Select a minimal counterexample",
+      "Find a minimal counterexample to a maximum scan initialized to zero."
+    ],
+    "concept_explanation": {
+      "title": "Select a minimal counterexample",
+      "text": "A minimal counterexample isolates a violated claim with as little input as practical. When a loop skips the final index, a singleton with a qualifying last element often reveals the defect. Confirm that the test is valid."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Claim: FOR i←0 TO n−2 examines every element of a zero-based array. A=[7].",
+      "explanation": "The inclusive range 0..−1 is empty, so seven is missed."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.02.v2.practice",
+        "question": "Which smallest nonempty test disproves the claim?",
+        "options": [
+          "[7,8]",
+          "[7,8,9]",
+          "[]",
+          "[7]"
+        ],
+        "correct_index": 3,
+        "explanation": "No visits occur despite one valid element.",
+        "hints": [
+          "One element is sufficient.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.02.v2.check",
+        "question": "Does empty input disprove the claim?",
+        "options": [
+          "Only with value zero",
+          "Only in Java",
+          "Yes",
+          "No"
+        ],
+        "correct_index": 3,
+        "explanation": "Zero visits are correct for empty input.",
+        "hints": [
+          "There is nothing to visit.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Find a minimal counterexample to a maximum scan initialized to zero."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.03.v2",
+    "slug": "kinetic.pseudo.independent.03.v2",
+    "planning_id": "expand.pseudo.independent.03",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.invariant_identification",
+    "srs_concept_tag": "pseudocode.invariant_identification",
+    "title": "Choose a correction preserving behavior",
+    "domain": "pseudocode",
+    "description": "A correction should preserve the intended behavior on every valid input, not merely fix one example.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose a correction preserving behavior",
+      "Check the repaired algorithm for empty input, singleton and negative values."
+    ],
+    "concept_explanation": {
+      "title": "Choose a correction preserving behavior",
+      "text": "A correction should preserve the intended behavior on every valid input, not merely fix one example. Compare the required invariant with the proposed update. Keep unrelated operations unchanged."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "For sum, s←0 is incorrectly placed inside a loop before s←s+x. Move initialization before traversal.",
+      "explanation": "The sum then retains contributions across visits."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.03.v2.practice",
+        "question": "Which change fixes the sum for arbitrary integer lists?",
+        "options": [
+          "Return only last x",
+          "Skip negative values",
+          "Reset s after every addition",
+          "Initialize s once before the loop"
+        ],
+        "correct_index": 3,
+        "explanation": "The accumulator must survive between iterations.",
+        "hints": [
+          "Preserve the processed-prefix sum.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.03.v2.check",
+        "question": "For [2,−2,4], corrected output?",
+        "options": [
+          "6",
+          "2",
+          "0",
+          "4"
+        ],
+        "correct_index": 3,
+        "explanation": "2−2+4=4.",
+        "hints": [
+          "Add signed values.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Check the repaired algorithm for empty input, singleton and negative values."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.04.v2",
+    "slug": "kinetic.pseudo.independent.04.v2",
+    "planning_id": "expand.pseudo.independent.04",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Compare two equivalent traces",
+    "domain": "pseudocode",
+    "description": "Equivalent algorithms may produce identical results despite different intermediate states or visit orders.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compare two equivalent traces",
+      "Compare two equivalent counting approaches while noting their different trace states."
+    ],
+    "concept_explanation": {
+      "title": "Compare two equivalent traces",
+      "text": "Equivalent algorithms may produce identical results despite different intermediate states or visit orders. First define what must be equivalent: final result, full printed trace, or side effects. Here equivalence concerns the final integer sum only."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A: sum [2,5,3] in forward order. B: sum in reverse order.",
+      "explanation": "Forward totals 2,7,10; reverse totals 3,8,10. Final sums agree."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.04.v2.practice",
+        "question": "Are their intermediate running totals identical?",
+        "options": [
+          "Always undefined",
+          "Yes",
+          "No",
+          "Only final outputs differ"
+        ],
+        "correct_index": 2,
+        "explanation": "First totals two and three differ.",
+        "hints": [
+          "Compare the first processed values.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.04.v2.check",
+        "question": "Why do final mathematical integer sums agree?",
+        "options": [
+          "Addition is commutative and associative",
+          "Arrays are sorted",
+          "Both use identical trace order",
+          "All values are equal"
+        ],
+        "correct_index": 0,
+        "explanation": "Reordering exact integer addition preserves sum.",
+        "hints": [
+          "The terms are the same in another order.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare two equivalent counting approaches while noting their different trace states."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.05.v2",
+    "slug": "kinetic.pseudo.independent.05.v2",
+    "planning_id": "expand.pseudo.independent.05",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.boundary_termination",
+    "srs_concept_tag": "pseudocode.boundary_termination",
+    "title": "Find a hidden input assumption",
+    "domain": "pseudocode",
+    "description": "A trace may be valid only under a hidden assumption, such as sorted input, nonempty input, or nonzero divisor.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Find a hidden input assumption",
+      "Find the hidden assumption of an algorithm that divides by the input count."
+    ],
+    "concept_explanation": {
+      "title": "Find a hidden input assumption",
+      "text": "A trace may be valid only under a hidden assumption, such as sorted input, nonempty input, or nonzero divisor. Identify it by asking which operation or proof would fail without it."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(A): best←A[0]; FOR each x in A: IF x>best THEN best←x ENDIF; RETURN best.",
+      "explanation": "The initial read assumes A is nonempty."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.05.v2.practice",
+        "question": "Which input violates the needed assumption?",
+        "options": [
+          "[0]",
+          "[-4]",
+          "[]",
+          "[2,2]"
+        ],
+        "correct_index": 2,
+        "explanation": "Empty input has no A[0].",
+        "hints": [
+          "Find the case with no first element.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.05.v2.check",
+        "question": "Which assumption is NOT required for this maximum scan?",
+        "options": [
+          "Comparable values",
+          "Sorted order",
+          "A valid first element",
+          "Nonempty input"
+        ],
+        "correct_index": 1,
+        "explanation": "It works with unsorted comparable values.",
+        "hints": [
+          "The scan compares every value.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Find the hidden assumption of an algorithm that divides by the input count."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.06.v2",
+    "slug": "kinetic.pseudo.independent.06.v2",
+    "planning_id": "expand.pseudo.independent.06",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Distinguish error from unspecified behavior",
+    "domain": "pseudocode",
+    "description": "Distinguish an error explicitly defined by the dialect from behavior whose semantics were never specified.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish error from unspecified behavior",
+      "Write a question with explicitly declared evaluation order and compare it with an ambiguous version."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish error from unspecified behavior",
+      "text": "Distinguish an error explicitly defined by the dialect from behavior whose semantics were never specified. Do not invent a result for an ambiguous operation. An exam trace needs enough conventions to determine a unique result."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "This dialect states out-of-bounds reads are errors but has not defined evaluation order for expressions containing two side effects.",
+      "explanation": "A[3] for a length-three array is an error. An expression depending on unstated evaluation order cannot be uniquely predicted."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.06.v2.practice",
+        "question": "For length three, read A[3] under the given rules?",
+        "options": [
+          "Returns last value",
+          "Error",
+          "Automatically extends array",
+          "Returns zero"
+        ],
+        "correct_index": 1,
+        "explanation": "Index three is out of bounds.",
+        "hints": [
+          "The last valid index is two.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.06.v2.check",
+        "question": "If an answer depends on unspecified operand evaluation order, what is justified?",
+        "options": [
+          "No unique answer without a convention",
+          "Always zero",
+          "Always left-to-right",
+          "Always right-to-left"
+        ],
+        "correct_index": 0,
+        "explanation": "Clarify the dialect rather than guessing.",
+        "hints": [
+          "The needed rule is absent.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Write a question with explicitly declared evaluation order and compare it with an ambiguous version."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.07.v2",
+    "slug": "kinetic.pseudo.independent.07.v2",
+    "planning_id": "expand.pseudo.independent.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Explain why output order changes",
+    "domain": "pseudocode",
+    "description": "Output order follows when statements execute.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain why output order changes",
+      "Explain a change in output order when the first print moves after the recursive call."
+    ],
+    "concept_explanation": {
+      "title": "Explain why output order changes",
+      "text": "Output order follows when statements execute. Moving a print across a call or update can change the sequence without changing the final stored result. Explain the causal order rather than just listing numbers."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "PROCEDURE f(n): IF n=0 RETURN; PRINT n; CALL f(n−1); PRINT n. CALL f(2)",
+      "explanation": "Descent prints 2,1; unwinding prints 1,2. Output 2,1,1,2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.07.v2.practice",
+        "question": "Original procedure with n=1?",
+        "options": [
+          "1,1",
+          "0,1",
+          "1",
+          "1,0,1"
+        ],
+        "correct_index": 0,
+        "explanation": "The two prints both emit one.",
+        "hints": [
+          "One nonbase frame prints before and after its base call.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.07.v2.check",
+        "question": "If both PRINT statements are after the call, n=2 output?",
+        "options": [
+          "1,2",
+          "2,2,1,1",
+          "1,1,2,2",
+          "2,1,1,2"
+        ],
+        "correct_index": 2,
+        "explanation": "One prints twice, then two twice.",
+        "hints": [
+          "Deepest nonbase frame finishes first.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Explain a change in output order when the first print moves after the recursive call."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.08.v2",
+    "slug": "kinetic.pseudo.independent.08.v2",
+    "planning_id": "expand.pseudo.independent.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.invariant_identification",
+    "srs_concept_tag": "pseudocode.invariant_identification",
+    "title": "Infer the final state from an invariant",
+    "domain": "pseudocode",
+    "description": "A final state can sometimes be inferred from a proven invariant without enumerating every iteration.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Infer the final state from an invariant",
+      "Derive and justify an invariant for repeated subtraction by two."
+    ],
+    "concept_explanation": {
+      "title": "Infer the final state from an invariant",
+      "text": "A final state can sometimes be inferred from a proven invariant without enumerating every iteration. For an accumulator, use the relation between state and processed count. Check the invariant applies to the actual updates."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "s←5; FOR i←1 TO n: s←s+3. Invariant after k visits: s=5+3k.",
+      "explanation": "For n=10, s=35."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.08.v2.practice",
+        "question": "For n=20, final s?",
+        "options": [
+          "100",
+          "25",
+          "60",
+          "65"
+        ],
+        "correct_index": 3,
+        "explanation": "5+3×20=65.",
+        "hints": [
+          "Use the initial offset plus all increments.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.08.v2.check",
+        "question": "For n=0, final s?",
+        "options": [
+          "0",
+          "3",
+          "5",
+          "8"
+        ],
+        "correct_index": 2,
+        "explanation": "The initial value five remains.",
+        "hints": [
+          "No update executes.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Derive and justify an invariant for repeated subtraction by two."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.09.v2",
+    "slug": "kinetic.pseudo.independent.09.v2",
+    "planning_id": "expand.pseudo.independent.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.operator_precedence",
+    "srs_concept_tag": "pseudocode.operator_precedence",
+    "title": "Solve a changed arithmetic convention",
+    "domain": "pseudocode",
+    "description": "A change in arithmetic convention can change an otherwise identical trace.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Solve a changed arithmetic convention",
+      "Solve the same signed quotient trace with both conventions and explain the discrepancy."
+    ],
+    "concept_explanation": {
+      "title": "Solve a changed arithmetic convention",
+      "text": "A change in arithmetic convention can change an otherwise identical trace. Compute signed quotient and remainder according to the declared rule. Remainder is a−b*q in both conventions here."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "a←−7; q←a DIV 3; r←a−3*q; PRINT q,r. Floor convention gives −3,2.",
+      "explanation": "Truncation toward zero instead gives −2,−1."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.09.v2.practice",
+        "question": "With floor DIV, −10 DIV 4?",
+        "options": [
+          "-2",
+          "-3",
+          "2",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "The quotient is −3.",
+        "hints": [
+          "Floor −2.5 downward.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.09.v2.check",
+        "question": "With truncating DIV, remainder of −10 by 4?",
+        "options": [
+          "-2",
+          "0",
+          "-3",
+          "2"
+        ],
+        "correct_index": 0,
+        "explanation": "−10+8=−2.",
+        "hints": [
+          "Use q=−2; subtract 4*q.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Solve the same signed quotient trace with both conventions and explain the discrepancy."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.independent.10.v2",
+    "slug": "kinetic.pseudo.independent.10.v2",
+    "planning_id": "expand.pseudo.independent.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.dry_run_techniques",
+    "srs_concept_tag": "pseudocode.dry_run_techniques",
+    "title": "Explain a complete mixed trace independently",
+    "domain": "pseudocode",
+    "description": "For a mixed trace, write the contract and conventions, list state changes, mark calls and return points, and separate output events.",
+    "difficulty": "intermediate",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain a complete mixed trace independently",
+      "Explain a complete trace aloud, including branch choices, call results, and one changed input."
+    ],
+    "concept_explanation": {
+      "title": "Explain a complete mixed trace independently",
+      "text": "For a mixed trace, write the contract and conventions, list state changes, mark calls and return points, and separate output events. Explain why the result follows from the steps rather than relying on a guessed pattern."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(x): RETURN x+2. s←0; FOR i←1 TO 3: IF i MOD 2=1 THEN s←s+f(i) ELSE s←s−i ENDIF; PRINT s",
+      "explanation": "At i=1 add 3; i=2 subtract 2; i=3 add 5. Final s=6."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.independent.10.v2.practice",
+        "question": "Same loop ending at 4. Output?",
+        "options": [
+          "4",
+          "6",
+          "10",
+          "2"
+        ],
+        "correct_index": 3,
+        "explanation": "Six minus four equals two.",
+        "hints": [
+          "Subtract four after the original third visit.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.independent.10.v2.check",
+        "question": "If the ELSE update is changed to addition, original n=3 output?",
+        "options": [
+          "10",
+          "12",
+          "6",
+          "8"
+        ],
+        "correct_index": 0,
+        "explanation": "The sum is ten.",
+        "hints": [
+          "Add 3,2,5.",
+          "Write the relevant state or count after each executed step, then check the contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Explain a complete trace aloud, including branch choices, call results, and one changed input."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
   }
 ]
