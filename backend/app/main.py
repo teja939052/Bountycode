@@ -94,8 +94,7 @@ def _register_routers(app: FastAPI) -> None:
     dup_errors = validate_no_duplicate_paths()
     if dup_errors:
         details = "; ".join(dup_errors)
-        logger.warning(f"Duplicate route paths detected (known issues): {details}")
-        # TODO: Make fatal after consolidating duplicate routers (interview/mock_interview, etc.)
+        raise RuntimeError(f"Duplicate route paths detected: {details}")
 
     if failures:
         details = "; ".join(f"{name} ({err})" for name, err in failures)

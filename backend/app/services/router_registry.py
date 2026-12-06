@@ -117,7 +117,6 @@ ROUTE_REGISTRY: list[RouteEntry] = [
 
     # Daily
     RouteEntry("app.routes.daily_challenge", "router", "/api/v1/daily", ["daily-challenge"], True),
-    RouteEntry("app.routes.daily_challenge", "challenge_router", "/api/v1/daily-challenge", ["30-day-challenge"], True),
     RouteEntry("app.routes.daily_problem", "router", "/api/v1/daily-problem", ["daily-problem"], True),
 
     # Discussions
@@ -164,7 +163,6 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     # Interview
     RouteEntry("app.routes.interview", "router", "/api/v1/interview", ["interview"], True),
     RouteEntry("app.routes.interview_replay", "router", "/api/v1/interview", ["interview-replay"], True),
-    RouteEntry("app.routes.mock_interview", "router", "/api/v1/interview", ["mock-interview"], True),
     RouteEntry("app.routes.interview_chat", "router", "/api/v1/interview-chat", ["interview-chat"], True),
 
     # Interview booking
