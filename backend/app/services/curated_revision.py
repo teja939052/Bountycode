@@ -51,7 +51,7 @@ def source_tags(raw):
     assoc=raw.get("company_associations")
     if isinstance(assoc,list):
         tags.extend(a["company"] for a in assoc if isinstance(a,dict) and isinstance(a.get("company"),str))
-    return sorted({company_id(x) for x in tags})
+    return sorted({company_id(x) for x in tags if x.strip()})
 
 def source_domain(raw,default):
     if default=="aptitude":
@@ -256,7 +256,7 @@ def answer(item_id,language=""):
             if lang in LANGS and isinstance(value,dict) and isinstance(value.get("source"),str):
                 implementations[lang]=value["source"]
     # Source answer letters are preserved, not silently regraded.
-    return {"id":item_id,"answer":plain(raw.get("correct_answer") or raw.get("answer_text") or raw.get("answer") or raw.get("reference_solution") or raw.get("solution")),
+    return {"id":item_id,"answer":plain(first_present(raw,"correct_answer","answer_text","answer","reference_solution","solution")),
             "answer_key":plain(first_present(raw,"correct_option_id","answer_key","correct_index")),
             "explanation":plain(raw.get("explanation") or raw.get("solution") or raw.get("reference_solution")),
             "reference_implementations":{k:v for k,v in implementations.items() if not language or k==language},
