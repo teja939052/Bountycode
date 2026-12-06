@@ -106,7 +106,7 @@ class FormativeCheck(BaseModel):
 
 
 @router.post("/formative-check")
-async def formative_check(req: FormativeCheck, user=Depends(get_current_user)):
+async def formative_check(req: FormativeCheck, user=Depends(get_current_user), session=Depends(get_session)):
     """Grade authored MCQs; persist released formative progress only, never mastery or XP."""
     lesson = await get_public_lesson(req.lesson_id) if is_servable(req.lesson_id) else None
     if not lesson:
@@ -140,11 +140,8 @@ async def formative_check(req: FormativeCheck, user=Depends(get_current_user)):
     saved = False
     raw = get_lesson_dict(req.lesson_id)
     if passed and lesson_available(raw, req.lesson_id, preview=False):
-        from app.database import get_session_factory
         from app.services.formative_progress import record_pass
-        async with get_session_factory()() as session:
-            saved = await record_pass(session, UUID(str(user["id"])), req.lesson_id, raw)
-            await session.commit()
+        saved = await record_pass(session, UUID(str(user["id"])), req.lesson_id, raw)
     return {"score": round(score, 2), "passed": passed,
             "mastery_threshold": threshold, "results": results,
             "formative_progress_saved": saved,
