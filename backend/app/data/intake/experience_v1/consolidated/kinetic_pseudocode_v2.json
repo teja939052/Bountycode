@@ -2534,7 +2534,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "A←[4,8,4,2]; target=4; pos←−1; FOR i←0 TO 3: IF A[i]=target THEN pos←i ENDIF; PRINT pos",
+      "problem": "A←[4,8,4,2]; target←4; pos←−1\nFOR i←0 TO 3:\n  IF A[i]=target THEN pos←i ENDIF\nENDFOR\nPRINT pos",
       "explanation": "pos progresses −1→0→0→2→2, so the last occurrence is 2."
     },
     "interactive_practice": [
@@ -2610,7 +2610,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "A←[3,1,3,3]; c←0; FOR each x in A: IF x=3 THEN c←c+1 ENDIF; PRINT c",
+      "problem": "A←[3,1,3,3]; c←0\nFOR each x in A:\n  IF x=3 THEN c←c+1 ENDIF\nENDFOR\nPRINT c",
       "explanation": "The counter states are 1,1,2,3."
     },
     "interactive_practice": [
@@ -2838,7 +2838,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "A←[2,1,2,3,1]; FOR each x: F[x]←F[x]+1; PRINT F[1],F[2],F[3]",
+      "problem": "A←[2,1,2,3,1]; F defaults to 0\nFOR each x in A:\n  F[x]←F[x]+1\nENDFOR\nPRINT F[1],F[2],F[3]",
       "explanation": "Each of 1 and 2 occurs twice, and 3 once. Output 2,2,1."
     },
     "interactive_practice": [
@@ -3510,7 +3510,7 @@
     "xp_reward": 0,
     "trust_status": "UNVERIFIED",
     "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
+    "teaching_mode": "interactive_lab",
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Recursive return unwinding",
@@ -3662,7 +3662,7 @@
     "xp_reward": 0,
     "trust_status": "UNVERIFIED",
     "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
+    "teaching_mode": "interactive_lab",
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Bitwise operations",
@@ -4434,7 +4434,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "s←0; FOR i←1 TO 3: s←s+i; PRINT s",
+      "problem": "s←0\nFOR i←1 TO 3:\n  s←s+i\nENDFOR\nPRINT s",
       "explanation": "After each body (i,s) is (1,1),(2,3),(3,6); the final print emits 6."
     },
     "interactive_practice": [
@@ -5270,7 +5270,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "c←0; FOR i←1 TO 3: FOR j←1 TO 3: IF i+j=4 THEN c←c+1 ENDIF; PRINT c",
+      "problem": "c←0\nFOR i←1 TO 3:\n  FOR j←1 TO 3:\n    IF i+j=4 THEN c←c+1 ENDIF\n  ENDFOR\nENDFOR\nPRINT c",
       "explanation": "Pairs (1,3),(2,2),(3,1) qualify; c=3."
     },
     "interactive_practice": [
@@ -5422,7 +5422,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "M←[[1,2,3],[4,5,6],[7,8,9]]; s←0; FOR i←0 TO 2: s←s+M[i][i]; PRINT s",
+      "problem": "M←[[1,2,3],[4,5,6],[7,8,9]]; s←0\nFOR i←0 TO 2:\n  s←s+M[i][i]\nENDFOR\nPRINT s",
       "explanation": "Main diagonal values 1,5,9 sum to fifteen."
     },
     "interactive_practice": [
@@ -5498,7 +5498,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "x←120; rev←0; WHILE x>0: rev←10*rev+x MOD 10; x←x DIV 10; PRINT rev",
+      "problem": "x←120; rev←0\nWHILE x>0:\n  rev←10*rev+(x MOD 10)\n  x←x DIV 10\nENDWHILE\nPRINT rev",
       "explanation": "Extract 0,2,1; rev becomes 0,2,21."
     },
     "interactive_practice": [
@@ -5650,7 +5650,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "FUNCTION f(x): x←x+1; RETURN x*x. s←0; FOR i←1 TO 3: s←s+f(i); PRINT s",
+      "problem": "FUNCTION f(x):\n  x←x+1\n  RETURN x*x\nENDFUNCTION\ns←0\nFOR i←1 TO 3:\n  s←s+f(i)\nENDFOR\nPRINT s",
       "explanation": "Calls return 4,9,16, totaling 29."
     },
     "interactive_practice": [
@@ -5954,13 +5954,13 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "x←1; FOR i←1 TO 3: x←2*x+i; PRINT x",
+      "problem": "x←1\nFOR i←1 TO 3:\n  x←2*x+i\nENDFOR\nPRINT x",
       "explanation": "States 3,8,19; output 19."
     },
     "interactive_practice": [
       {
         "id": "kinetic.pseudo.independent.01.v2.practice",
-        "question": "Without using the alternatives as hints, trace x←2; FOR i←1 TO 2: x←2*x+i; PRINT x.",
+        "question": "Without using alternatives as hints, trace:\nx←2\nFOR i←1 TO 2:\n  x←2*x+i\nENDFOR\nPRINT x",
         "options": [
           "8",
           "10",
@@ -6638,7 +6638,7 @@
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
-      "problem": "FUNCTION f(x): RETURN x+2. s←0; FOR i←1 TO 3: IF i MOD 2=1 THEN s←s+f(i) ELSE s←s−i ENDIF; PRINT s",
+      "problem": "FUNCTION f(x): RETURN x+2 ENDFUNCTION\ns←0\nFOR i←1 TO 3:\n  IF i MOD 2=1 THEN s←s+f(i) ELSE s←s−i ENDIF\nENDFOR\nPRINT s",
       "explanation": "At i=1 add 3; i=2 subtract 2; i=3 add 5. Final s=6."
     },
     "interactive_practice": [
