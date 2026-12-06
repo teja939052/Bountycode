@@ -235,13 +235,13 @@
           "teaching_cases": [
             {
               "label": "Input 9007199254740991",
-              "code": "#include <stdio.h>\n#include <float.h>\n\nint main(void){if(FLT_RADIX!=2 return 0;}\n",
+              "code": "#include <stdio.h>\n#include <float.h>\nint main(void){if(FLT_RADIX!=2 || DBL_MANT_DIG!=53)return 1;volatile double a=(double)9007199254740991LL;volatile double b=a+1.0;printf(\"%d\\n\",b!=a);return 0;}\n",
               "illustrative_output": "1\n",
               "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740991, the program produces 1."
             },
             {
               "label": "Input 9007199254740992",
-              "code": "#include <stdio.h>\n#include <float.h>\n\nint main(void){if(FLT_RADIX!=2 return 0;}\n",
+              "code": "#include <stdio.h>\n#include <float.h>\nint main(void){if(FLT_RADIX!=2 || DBL_MANT_DIG!=53)return 1;volatile double a=(double)9007199254740992LL;volatile double b=a+1.0;printf(\"%d\\n\",b!=a);return 0;}\n",
               "illustrative_output": "0\n",
               "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740992, the program produces 0."
             }
@@ -1303,7 +1303,7 @@
         "c": {
           "overview": "Checked integer multiplication loop. Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
           "library": "Checked integer multiplication loop",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "The demonstrated loop uses O(n) multiplications and O(1) fixed-width storage; only valid while the count fits.",
           "pitfall": "Exponential counts quickly overflow.",
           "compile_standard": "c17",
           "teaching_cases": [
@@ -1324,7 +1324,7 @@
         "cpp": {
           "overview": "Checked integer multiplication loop. Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
           "library": "Checked integer multiplication loop",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "The demonstrated loop uses O(n) multiplications and O(1) fixed-width storage; only valid while the count fits.",
           "pitfall": "std::pow uses floating arithmetic for ordinary numeric arguments.",
           "compile_standard": "c++17",
           "teaching_cases": [
@@ -1345,7 +1345,7 @@
         "python": {
           "overview": "** for exact integer exponentiation. Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
           "library": "** for exact integer exponentiation",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "Exponentiation uses arbitrary-precision arithmetic; the result requires Theta(n) bits for base three.",
           "pitfall": "Do not enumerate merely to calculate cardinality.",
           "compile_standard": "python3",
           "teaching_cases": [
@@ -1366,7 +1366,7 @@
         "java": {
           "overview": "Integer multiplication loop or BigInteger.pow. Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
           "library": "Integer multiplication loop or BigInteger.pow",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "The demonstrated loop uses O(n) multiplications and O(1) fixed-width storage; only valid while the count fits.",
           "pitfall": "Math.pow returns double, not an exact integer.",
           "compile_standard": "java17",
           "teaching_cases": [
@@ -1661,7 +1661,7 @@
         "c": {
           "overview": "Integer ceiling-halving loop. A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
           "library": "Integer ceiling-halving loop",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "O(log n) loop iterations and O(1) scalar workspace.",
           "pitfall": "Do not evaluate floating logs at exact powers when an exact integer answer matters.",
           "compile_standard": "c17",
           "teaching_cases": [
@@ -1682,7 +1682,7 @@
         "cpp": {
           "overview": "Integer ceiling-halving loop. A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
           "library": "Integer ceiling-halving loop",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "O(log n) loop iterations and O(1) scalar workspace.",
           "pitfall": "This counts decision depth, not every binary-search comparison.",
           "compile_standard": "c++17",
           "teaching_cases": [
@@ -1703,7 +1703,7 @@
         "python": {
           "overview": "int.bit_length on n-1. A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
           "library": "int.bit_length on n-1",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "bit_length reads the integer's representation; the mathematical decision bound is ceil(log2(n)).",
           "pitfall": "Require n>=1.",
           "compile_standard": "python3",
           "teaching_cases": [
@@ -1724,7 +1724,7 @@
         "java": {
           "overview": "Integer loop or numberOfLeadingZeros. A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
           "library": "Integer loop or numberOfLeadingZeros",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "O(log n) loop iterations and O(1) scalar workspace.",
           "pitfall": "Avoid overflow in (n+1)/2 for large int.",
           "compile_standard": "java17",
           "teaching_cases": [
@@ -1840,7 +1840,7 @@
         "c": {
           "overview": "Function calls and local frames. A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
           "library": "Function calls and local frames",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "O(n) logical calls and O(n) maximum logical stack frames; physical stack use may differ with optimization.",
           "pitfall": "Compiler optimization can alter physical frames; the demo models logical depth.",
           "compile_standard": "c17",
           "teaching_cases": [
@@ -1861,7 +1861,7 @@
         "cpp": {
           "overview": "Function calls and automatic object lifetimes. A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
           "library": "Function calls and automatic object lifetimes",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "O(n) logical calls and O(n) maximum logical stack frames; physical stack use may differ with optimization.",
           "pitfall": "Tail-call optimization is not guaranteed.",
           "compile_standard": "c++17",
           "teaching_cases": [
@@ -1882,7 +1882,7 @@
         "python": {
           "overview": "Python function frames and recursion limit. A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
           "library": "Python function frames and recursion limit",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "O(n) logical calls and O(n) maximum logical stack frames; physical stack use may differ with optimization.",
           "pitfall": "Python has a recursion limit.",
           "compile_standard": "python3",
           "teaching_cases": [
@@ -1903,7 +1903,7 @@
         "java": {
           "overview": "JVM frames; StackOverflowError risk. A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
           "library": "JVM frames; StackOverflowError risk",
-          "complexity": "The number of iterations or active logical frames follows the stated recurrence; integer bit width affects arithmetic cost.",
+          "complexity": "O(n) logical calls and O(n) maximum logical stack frames; physical stack use may differ with optimization.",
           "pitfall": "Java does not guarantee tail-call elimination.",
           "compile_standard": "java17",
           "teaching_cases": [
