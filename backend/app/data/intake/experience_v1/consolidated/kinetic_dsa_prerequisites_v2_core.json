@@ -2983,13 +2983,13 @@
           "teaching_cases": [
             {
               "label": "Case A",
-              "code": "public class Main {\n public static void main(String[] args) {\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=0,c=0,count=0;System.out.printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",x,y);}}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=0,c=0,count=0;System.out.printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",x,y);}}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[(1, 0), (0, 1)]\n",
               "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case A yields \"[(1, 0), (0, 1)]\"."
             },
             {
               "label": "Case B",
-              "code": "public class Main {\n public static void main(String[] args) {\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=1,c=1,count=0;System.out.printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",x,y);}}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=1,c=1,count=0;System.out.printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",x,y);}}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[(0, 1), (1, 2), (1, 0)]\n",
               "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case B yields \"[(0, 1), (1, 2), (1, 0)]\"."
             }
@@ -3162,7 +3162,7 @@
           "teaching_cases": [
             {
               "label": "Case A",
-              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,5,0,0};System.out.printf(\"{\");int count=0;for(int i=0;i<4;i++)if(a[i]!=0){if(count++)System.out.printf(\", \");System.out.printf(\"(%d, %d): %d\",i/2,i%2,a[i]);}System.out.printf(\"}\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,5,0,0};System.out.printf(\"{\");int count=0;for(int i=0;i<4;i++)if(a[i]!=0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"(%d, %d): %d\",i/2,i%2,a[i]);}System.out.printf(\"}\\n\");\n }\n}\n",
               "illustrative_output": "{(0, 1): 5}\n",
               "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case A yields \"{(0, 1): 5}\"."
             },
@@ -4415,13 +4415,13 @@
           "teaching_cases": [
             {
               "label": "Case A",
-              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}System.out.printf(\"[\");for(int i=0;i<3;i++){if(i)System.out.printf(\", \");if(1==1)System.out.printf(\"(%d, %d)\",ids[i],a[i]);else System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}System.out.printf(\"[\");for(int i=0;i<3;i++){if(i!=0)System.out.printf(\", \");if(1==1)System.out.printf(\"(%d, %d)\",ids[i],a[i]);else System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[(1, 10), (2, 20), (0, 30)]\n",
               "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case A yields \"[(1, 10), (2, 20), (0, 30)]\"."
             },
             {
               "label": "Case B",
-              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}System.out.printf(\"[\");for(int i=0;i<3;i++){if(i)System.out.printf(\", \");if(0==1)System.out.printf(\"(%d, %d)\",ids[i],a[i]);else System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}System.out.printf(\"[\");for(int i=0;i<3;i++){if(i!=0)System.out.printf(\", \");if(0==1)System.out.printf(\"(%d, %d)\",ids[i],a[i]);else System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[10, 20, 30]\n",
               "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case B yields \"[10, 20, 30]\"."
             }

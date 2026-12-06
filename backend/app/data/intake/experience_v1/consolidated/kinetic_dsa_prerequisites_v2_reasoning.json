@@ -3341,13 +3341,13 @@
           "teaching_cases": [
             {
               "label": "Case A",
-              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,1,2};int count=0;System.out.printf(\"[\");for(int i=0;i<3;i++)if(a[i]==2){if(count++)System.out.printf(\", \");System.out.printf(\"%d\",i);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,1,2};int count=0;System.out.printf(\"[\");for(int i=0;i<3;i++)if(a[i]==2){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",i);}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[0, 2]\n",
               "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case A yields \"[0, 2]\"."
             },
             {
               "label": "Case B",
-              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,1,2};int count=0;System.out.printf(\"[\");for(int i=0;i<3;i++)if(a[i]==7){if(count++)System.out.printf(\", \");System.out.printf(\"%d\",i);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,1,2};int count=0;System.out.printf(\"[\");for(int i=0;i<3;i++)if(a[i]==7){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",i);}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[]\n",
               "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case B yields \"[]\"."
             }
@@ -3699,13 +3699,13 @@
           "teaching_cases": [
             {
               "label": "Case A",
-              "code": "public class Main {\n public static void main(String[] args) {\nint n=5,count=0;System.out.printf(\"[\");while(n>0){if(count++)System.out.printf(\", \");System.out.printf(\"%d\",n);n=n>2?n-2:0;}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=5,count=0;System.out.printf(\"[\");while(n>0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",n);n=n>2?n-2:0;}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[5, 3, 1]\n",
               "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case A yields \"[5, 3, 1]\"."
             },
             {
               "label": "Case B",
-              "code": "public class Main {\n public static void main(String[] args) {\nint n=0,count=0;System.out.printf(\"[\");while(n>0){if(count++)System.out.printf(\", \");System.out.printf(\"%d\",n);n=n>2?n-2:0;}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=0,count=0;System.out.printf(\"[\");while(n>0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",n);n=n>2?n-2:0;}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[]\n",
               "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case B yields \"[]\"."
             }
@@ -4057,13 +4057,13 @@
           "teaching_cases": [
             {
               "label": "Case A",
-              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,4,1,6};int count=0;System.out.printf(\"[\");for(int i=0;i<2;i++)if(a[i]%2==0){if(count++)System.out.printf(\", \");System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,4,1,6};int count=0;System.out.printf(\"[\");for(int i=0;i<2;i++)if(a[i]%2==0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[2, 4]\n",
               "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case A yields \"[2, 4]\"."
             },
             {
               "label": "Case B",
-              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,4,1,6};int count=0;System.out.printf(\"[\");for(int i=0;i<4;i++)if(a[i]%2==0){if(count++)System.out.printf(\", \");System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,4,1,6};int count=0;System.out.printf(\"[\");for(int i=0;i<4;i++)if(a[i]%2==0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[2, 4, 6]\n",
               "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case B yields \"[2, 4, 6]\"."
             }
@@ -4594,7 +4594,7 @@
           "teaching_cases": [
             {
               "label": "Case A",
-              "code": "public class Main {\n public static void main(String[] args) {\nSystem.out.printf(\"[\");int count=0;for(int i=0;i<2;i++)for(int j=0;j<2;j++){if(count++)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",i,j);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "code": "public class Main {\n public static void main(String[] args) {\nSystem.out.printf(\"[\");int count=0;for(int i=0;i<2;i++)for(int j=0;j<2;j++){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",i,j);}System.out.printf(\"]\\n\");\n }\n}\n",
               "illustrative_output": "[(0, 0), (0, 1), (1, 0), (1, 1)]\n",
               "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case A yields \"[(0, 0), (0, 1), (1, 0), (1, 1)]\"."
             },
