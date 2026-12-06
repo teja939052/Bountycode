@@ -32,6 +32,16 @@ DRAFT_FILES = (
     INTAKE / "kinetic_dsa_v3_reasoning_prerequisites.json",
     INTAKE / "kinetic_dsa_v3_two_pointers_core.json",
     INTAKE / "kinetic_dsa_v3_two_pointers_transfer.json",
+    INTAKE / "kinetic_dsa_v3_scan.json",
+    INTAKE / "kinetic_dsa_v3_hashing.json",
+    INTAKE / "kinetic_dsa_v3_sliding_window.json",
+    INTAKE / "kinetic_dsa_v3_prefix.json",
+    INTAKE / "kinetic_dsa_v3_binary_search.json",
+    INTAKE / "kinetic_dsa_v3_sorting.json",
+    INTAKE / "kinetic_dsa_v3_linked_list.json",
+    INTAKE / "kinetic_dsa_v3_stack.json",
+    INTAKE / "kinetic_dsa_v3_queue.json",
+    INTAKE / "kinetic_dsa_v3_heap_core.json",
 )
 
 def load_kinetic_intake():
