@@ -68,7 +68,7 @@ jobs:
         run: python -m compileall app/ -q
 
       - name: Launch API and public content regressions
-        run: python -m pytest -q tests/test_launch_study_contract.py tests/test_launch_lesson_public_boundary.py tests/test_launch_oauth.py tests/test_learning_preference_fit.py
+        run: python -m pytest -q tests/test_launch_study_contract.py tests/test_launch_lesson_public_boundary.py tests/test_launch_oauth.py tests/test_learning_preference_fit.py tests/test_daily_missions.py
 
       - name: Inventory and audit lesson release candidates
         run: |
