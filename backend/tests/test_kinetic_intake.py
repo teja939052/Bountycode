@@ -74,7 +74,7 @@ def test_draft_curriculum_identity_and_release_boundary():
             expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "dsa"}
     lessons = load_kinetic_intake()
     authored_patterns = [u for u in pattern_units if u["status"] == "DRAFT_AUTHORED"]
-    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"]
+    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 126
     for unit in authored_patterns:
         row = lessons[unit["draft_lesson_id"]]
         assert row["planning_id"] == unit["planning_id"]
@@ -180,9 +180,12 @@ def test_draft_curriculum_identity_and_release_boundary():
         assert all("teaching_cases" not in q for q in public["assessment"]["questions"])
     batch6 = expansion["production_batches"][5]
     assert batch6["target_new_units"] == 150
-    assert 24 <= batch6["new_units"] <= 150
+    assert batch6["new_units"] == 150
     assert len(set(batch6["lesson_ids"])) == len(batch6["lesson_ids"]) == batch6["new_units"]
     assert not ({slug for b in expansion["production_batches"][:5] for slug in b["lesson_ids"]} & set(batch6["lesson_ids"]))
+    assert Counter(lessons[slug]["domain"] for slug in batch6["lesson_ids"]) == {"dsa": 150}
+    assert sum(lessons[slug]["planning_id"].startswith("expand.dsa.prereq.") for slug in batch6["lesson_ids"]) == 24
+    assert sum(lessons[slug]["planning_id"].startswith("expand.pattern.") for slug in batch6["lesson_ids"]) == 126
     for slug in batch6["lesson_ids"]:
         row = lessons[slug]
         assert row["domain"] == "dsa"
