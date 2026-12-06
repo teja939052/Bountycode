@@ -204,6 +204,9 @@ jobs:
       - name: Light-theme accessibility palette regressions
         run: npx vitest run src/components/learning/experience/palette.test.js
 
+      - name: Founder vision client contract regressions
+        run: npx vitest run src/services/api/experience.consolidation.test.ts
+
       - name: Typecheck
         run: npm run typecheck
 

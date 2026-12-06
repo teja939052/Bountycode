@@ -70,3 +70,25 @@ def test_falsey_answers_still_hide_post_attempt_feedback():
 def test_empty_and_nested_private_fields():
     assert public_lesson_content({"steps": []}) == {"steps": []}
     assert public_lesson_content({"private_data": {"secret": 1}}) == {}
+
+
+async def _catalog_projection(monkeypatch):
+    from app.routes import lessons
+    from unittest.mock import Mock
+    fixture = {"slug": "sample", "title": "Sample", "correct_answer": "secret"}
+    raw = {"skill_id": "coding.variables"}
+    monkeypatch.setattr(lessons, "get_lesson_dict", lambda slug: raw)
+    monkeypatch.setattr(lessons, "is_servable", lambda slug: True)
+    gate = Mock(return_value=False)
+    monkeypatch.setattr(lessons, "lesson_available", gate)
+    item = await lessons._catalog_item(fixture)
+    assert item["released"] is False
+    assert "correct_answer" not in item
+    gate.assert_called_once_with(raw, "sample", preview=False)
+    gate.return_value = True
+    assert (await lessons._catalog_item(fixture))["released"] is True
+
+
+def test_catalog_release_marker_uses_strict_gate(monkeypatch):
+    import asyncio
+    asyncio.run(_catalog_projection(monkeypatch))
