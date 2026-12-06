@@ -23,7 +23,7 @@ def today():
 async def rows_for_day(session, uid, day):
     return (await session.execute(select(DailyLearningMission).where(
         DailyLearningMission.user_id == uid, DailyLearningMission.study_date == day,
-        DailyLearningMission.status.in_(["in_progress", "completed"])
+        DailyLearningMission.status.in_(["in_progress", "completed", "cancelled"])
     ).order_by(DailyLearningMission.created_at, DailyLearningMission.id))).scalars().all()
 
 
