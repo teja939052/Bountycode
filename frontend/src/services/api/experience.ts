@@ -1,9 +1,9 @@
 import { requestWithRetry as request } from "./request";
-import type { ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile, ActivityCard } from "@/components/learning/experience/contracts";
+import type { ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile, ActivityCard, RepairObligation } from "@/components/learning/experience/contracts";
 import type { DailyPlan } from "@/components/learning/PreparationWorkspace";
 
 type EvidenceRow = { skill_id: string; name: string; domain: string; mastery_level: unknown; distinct_questions: number };
-type Evidence = { skills: EvidenceRow[]; reviews_due: number | null; completed_missions: number | null; independent_attempts: number | null; as_of: string };
+type Evidence = { skills: EvidenceRow[]; repairs?: RepairObligation[]; reviews_due: number | null; completed_missions: number | null; independent_attempts: number | null; as_of: string };
 
 function canonicalLevel(value: unknown): number | null {
   if (typeof value === "string" && /^level_[0-5]$/.test(value)) return Number(value.slice(-1));
@@ -66,7 +66,7 @@ export const experienceApi: ExperiencePort = {
         const evidence = await request<Evidence>("/api/v1/study/evidence", fresh);
         const skills = evidence.skills.map(mapSkill);
         return target.area === "journey" ? { kind: "journey", skills, lessons: await releasedLessons() } :
-          { kind: "progress", skills, reviews_due: evidence.reviews_due,
+          { kind: "progress", skills, repairs: evidence.repairs, reviews_due: evidence.reviews_due,
             completed_missions: evidence.completed_missions, independent_attempts: evidence.independent_attempts,
             as_of: evidence.as_of };
       }
