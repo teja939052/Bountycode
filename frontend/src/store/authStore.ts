@@ -59,7 +59,10 @@ const useAuthStore = create<AuthState>((set) => ({
         credentials: "include",
       });
       if (!res.ok) throw new Error("Refresh failed");
+      const data = await res.json();
+      setAuthToken(typeof data.token === "string" ? data.token : null);
     } catch {
+      setAuthToken(null);
       set({ user: null, loading: false });
       throw new Error("Session expired");
     }
