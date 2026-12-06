@@ -137,12 +137,14 @@
         "id": "kinetic.batch09.dsa.001.v1.practice",
         "question": "[1,3,5,8], target 10, endpoints 1 and 8: which marker moves?",
         "options": [
-          "Right",
           "Both",
-          "Left"
+          "Left",
+          "Stop and declare no pair",
+          "Right"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "A larger sum is required before discarding an endpoint.",
           "Compare 9 with 10."
         ],
         "explanation": "Increasing the left value can raise the sum; decreasing the right value cannot."
@@ -153,12 +155,14 @@
         "id": "kinetic.batch09.dsa.001.v1.check",
         "question": "[2,4,7,9], target 8, endpoints 2 and 9: which marker moves?",
         "options": [
+          "Keep the left endpoint and increase the right value",
           "Neither",
           "Right",
           "Left"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Use the sorted order to decide which change reduces the sum.",
           "Compare 11 with 8."
         ],
         "explanation": "Reducing the right value can lower the sum."
@@ -317,12 +321,14 @@
         "id": "kinetic.batch09.dsa.002.v1.practice",
         "question": "[2,4,7,9], target 8, endpoints 2 and 9: which marker moves?",
         "options": [
+          "Left",
+          "Keep the left endpoint and increase the right value",
           "Neither",
-          "Right",
-          "Left"
+          "Right"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Use the sorted order to decide which change reduces the sum.",
           "Compare 11 with 8."
         ],
         "explanation": "Reducing the right value can lower the sum."
@@ -335,10 +341,12 @@
         "options": [
           "Yes, indices 0 and 1",
           "No, values must differ",
-          "Only index 2"
+          "Only index 2",
+          "Yes, reuse index 0 twice"
         ],
         "correct_index": 0,
         "hints": [
+          "The two indices must be different even when the values match.",
           "Check positions, not value uniqueness."
         ],
         "explanation": "Two occurrences of 2 form 4 without reusing a position."
@@ -497,12 +505,14 @@
         "id": "kinetic.batch09.dsa.003.v1.practice",
         "question": "[2,2,5], target 4: can distinct positions form the pair?",
         "options": [
+          "Yes, reuse index 0 twice",
           "Yes, indices 0 and 1",
           "No, values must differ",
           "Only index 2"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "The two indices must be different even when the values match.",
           "Check positions, not value uniqueness."
         ],
         "explanation": "Two occurrences of 2 form 4 without reusing a position."
@@ -513,12 +523,14 @@
         "id": "kinetic.batch09.dsa.003.v1.check",
         "question": "[1,3,5,8], target 10, endpoints 1 and 8: which marker moves?",
         "options": [
+          "Left",
+          "Stop and declare no pair",
           "Right",
-          "Both",
-          "Left"
+          "Both"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "A larger sum is required before discarding an endpoint.",
           "Compare 9 with 10."
         ],
         "explanation": "Increasing the left value can raise the sum; decreasing the right value cannot."
@@ -679,10 +691,12 @@
         "options": [
           "11",
           "3",
-          "7"
+          "7",
+          "9"
         ],
         "correct_index": 2,
         "hints": [
+          "The next window contains the previous second element and the incoming element.",
           "Remove 4 before adding 6."
         ],
         "explanation": "5-4+6=7."
@@ -691,14 +705,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.dsa.004.v1.check",
-        "question": "[5,-3,2], width 2: next sum after 2?",
+        "question": "[5,-3,2], width 2, current window [5,-3]: next window sum?",
         "options": [
+          "4",
+          "5",
           "7",
-          "−1",
-          "4"
+          "−1"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Write the old and new windows side by side.",
           "The departing element is 5."
         ],
         "explanation": "2-5+2=-1."
@@ -855,14 +871,16 @@
     "interactive_practice": [
       {
         "id": "kinetic.batch09.dsa.005.v1.practice",
-        "question": "[5,-3,2], width 2: next sum after 2?",
+        "question": "[5,-3,2], width 2, current window [5,-3]: next window sum?",
         "options": [
-          "7",
           "−1",
-          "4"
+          "4",
+          "5",
+          "7"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Write the old and new windows side by side.",
           "The departing element is 5."
         ],
         "explanation": "2-5+2=-1."
@@ -873,12 +891,14 @@
         "id": "kinetic.batch09.dsa.005.v1.check",
         "question": "[2,9,1,7], width 2: maximum sum?",
         "options": [
+          "18",
           "11",
           "10",
           "8"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "A valid window cannot skip an intervening element.",
           "Compare each contiguous pair."
         ],
         "explanation": "The sums are 11,10,8."
@@ -1037,12 +1057,14 @@
         "id": "kinetic.batch09.dsa.006.v1.practice",
         "question": "[2,9,1,7], width 2: maximum sum?",
         "options": [
+          "8",
+          "18",
           "11",
-          "10",
-          "8"
+          "10"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A valid window cannot skip an intervening element.",
           "Compare each contiguous pair."
         ],
         "explanation": "The sums are 11,10,8."
@@ -1053,12 +1075,14 @@
         "id": "kinetic.batch09.dsa.006.v1.check",
         "question": "[4,1,6,2], width 2, current sum 5: next sum?",
         "options": [
-          "11",
           "3",
-          "7"
+          "7",
+          "9",
+          "11"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "The next window contains the previous second element and the incoming element.",
           "Remove 4 before adding 6."
         ],
         "explanation": "5-4+6=7."
@@ -1217,12 +1241,14 @@
         "id": "kinetic.batch09.dsa.007.v1.practice",
         "question": "a=[3,1,4,2], sum [1,3)?",
         "options": [
+          "8",
           "7",
           "4",
           "5"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "The right boundary is excluded.",
           "Include indices 1 and 2 only."
         ],
         "explanation": "1+4=5."
@@ -1233,12 +1259,14 @@
         "id": "kinetic.batch09.dsa.007.v1.check",
         "question": "a=[6,8], sum [1,1)?",
         "options": [
-          "6",
           "0",
-          "8"
+          "8",
+          "14",
+          "6"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Draw the two boundaries before selecting values.",
           "Equal boundaries select nothing."
         ],
         "explanation": "P[1]-P[1]=0."
@@ -1399,10 +1427,12 @@
         "options": [
           "6",
           "0",
-          "8"
+          "8",
+          "14"
         ],
         "correct_index": 1,
         "hints": [
+          "Draw the two boundaries before selecting values.",
           "Equal boundaries select nothing."
         ],
         "explanation": "P[1]-P[1]=0."
@@ -1413,12 +1443,14 @@
         "id": "kinetic.batch09.dsa.008.v1.check",
         "question": "a=[4,-7,2], sum [0,3)?",
         "options": [
+          "3",
+          "9",
           "−1",
-          "13",
-          "3"
+          "13"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Add signed values, not their magnitudes.",
           "Preserve the negative sign."
         ],
         "explanation": "4-7+2=-1."
@@ -1577,12 +1609,14 @@
         "id": "kinetic.batch09.dsa.009.v1.practice",
         "question": "a=[4,-7,2], sum [0,3)?",
         "options": [
-          "−1",
           "13",
-          "3"
+          "3",
+          "9",
+          "−1"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Add signed values, not their magnitudes.",
           "Preserve the negative sign."
         ],
         "explanation": "4-7+2=-1."
@@ -1595,10 +1629,12 @@
         "options": [
           "7",
           "4",
-          "5"
+          "5",
+          "8"
         ],
         "correct_index": 2,
         "hints": [
+          "The right boundary is excluded.",
           "Include indices 1 and 2 only."
         ],
         "explanation": "1+4=5."
@@ -1757,12 +1793,14 @@
         "id": "kinetic.batch09.dsa.010.v1.practice",
         "question": "Stream 4,1,4,4: count of 4?",
         "options": [
+          "3",
+          "1",
           "2",
-          "4",
-          "3"
+          "4"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Count only occurrences equal to the queried key.",
           "Increment on every occurrence."
         ],
         "explanation": "4 appears three times."
@@ -1775,10 +1813,12 @@
         "options": [
           "No",
           "Yes, 8",
-          "Yes, 2"
+          "Yes, 2",
+          "Yes, 3"
         ],
         "correct_index": 1,
         "hints": [
+          "The required pair must sum to the target.",
           "Subtract current from target."
         ],
         "explanation": "11-3=8 is already present."
@@ -1937,12 +1977,14 @@
         "id": "kinetic.batch09.dsa.011.v1.practice",
         "question": "Seen values {2,8}; target 11 and current 3: complement present?",
         "options": [
+          "Yes, 3",
           "No",
           "Yes, 8",
           "Yes, 2"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The required pair must sum to the target.",
           "Subtract current from target."
         ],
         "explanation": "11-3=8 is already present."
@@ -1953,12 +1995,14 @@
         "id": "kinetic.batch09.dsa.011.v1.check",
         "question": "Counts {a:2,b:1}; count of c under default-zero lookup?",
         "options": [
-          "0",
           "1",
-          "2"
+          "2",
+          "Undefined by this contract",
+          "0"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "The question specifies a default for an absent key.",
           "Missing keys are treated as zero."
         ],
         "explanation": "No c has been observed."
@@ -2119,10 +2163,12 @@
         "options": [
           "0",
           "1",
-          "2"
+          "2",
+          "Undefined by this contract"
         ],
         "correct_index": 0,
         "hints": [
+          "The question specifies a default for an absent key.",
           "Missing keys are treated as zero."
         ],
         "explanation": "No c has been observed."
@@ -2133,12 +2179,14 @@
         "id": "kinetic.batch09.dsa.012.v1.check",
         "question": "Stream 4,1,4,4: count of 4?",
         "options": [
+          "1",
           "2",
           "4",
           "3"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Count only occurrences equal to the queried key.",
           "Increment on every occurrence."
         ],
         "explanation": "4 appears three times."
@@ -2297,12 +2345,14 @@
         "id": "kinetic.batch09.dsa.013.v1.practice",
         "question": "Predicate [F,F,T,T], first true index?",
         "options": [
-          "1",
           "3",
-          "2"
+          "2",
+          "4",
+          "1"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Use zero-based positions.",
           "Find the false-to-true transition."
         ],
         "explanation": "Zero-based index 2 is the first true."
@@ -2313,12 +2363,14 @@
         "id": "kinetic.batch09.dsa.013.v1.check",
         "question": "Predicate [F,F,F], first true with sentinel n?",
         "options": [
+          "1",
           "2",
           "3",
           "0"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The sentinel is outside the valid index range.",
           "No valid index exists."
         ],
         "explanation": "Return n=3 under this contract."
@@ -2477,12 +2529,14 @@
         "id": "kinetic.batch09.dsa.014.v1.practice",
         "question": "Predicate [F,F,F], first true with sentinel n?",
         "options": [
+          "0",
+          "1",
           "2",
-          "3",
-          "0"
+          "3"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The sentinel is outside the valid index range.",
           "No valid index exists."
         ],
         "explanation": "Return n=3 under this contract."
@@ -2495,10 +2549,12 @@
         "options": [
           "7",
           "6",
-          "8"
+          "8",
+          "5"
         ],
         "correct_index": 0,
         "hints": [
+          "Measure the width of the search interval.",
           "Use lo+(hi-lo)/2 with floor."
         ],
         "explanation": "4+3=7."
@@ -2657,12 +2713,14 @@
         "id": "kinetic.batch09.dsa.015.v1.practice",
         "question": "lo=4, hi=10, floor midpoint?",
         "options": [
+          "5",
           "7",
           "6",
           "8"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Measure the width of the search interval.",
           "Use lo+(hi-lo)/2 with floor."
         ],
         "explanation": "4+3=7."
@@ -2673,12 +2731,14 @@
         "id": "kinetic.batch09.dsa.015.v1.check",
         "question": "Predicate [F,F,T,T], first true index?",
         "options": [
+          "2",
+          "4",
           "1",
-          "3",
-          "2"
+          "3"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Use zero-based positions.",
           "Find the false-to-true transition."
         ],
         "explanation": "Zero-based index 2 is the first true."
@@ -2839,10 +2899,12 @@
         "options": [
           "7 only",
           "Both",
-          "3 only"
+          "3 only",
+          "Neither"
         ],
         "correct_index": 2,
         "hints": [
+          "Only unresolved elements smaller than the new value can be resolved.",
           "Compare 5 against top first."
         ],
         "explanation": "5>3 but 5<7."
@@ -2853,12 +2915,14 @@
         "id": "kinetic.batch09.dsa.016.v1.check",
         "question": "Stack top 4, arriving 4: pop for strict next greater?",
         "options": [
+          "Yes",
+          "Pop only if the stack has two entries",
           "Empty the stack",
-          "No",
-          "Yes"
+          "No"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The number of stack entries does not change the comparison rule.",
           "Strictly greater excludes equality."
         ],
         "explanation": "An equal value does not satisfy >."
@@ -3017,12 +3081,14 @@
         "id": "kinetic.batch09.dsa.017.v1.practice",
         "question": "Stack top 4, arriving 4: pop for strict next greater?",
         "options": [
-          "Empty the stack",
           "No",
-          "Yes"
+          "Yes",
+          "Pop only if the stack has two entries",
+          "Empty the stack"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "The number of stack entries does not change the comparison rule.",
           "Strictly greater excludes equality."
         ],
         "explanation": "An equal value does not satisfy >."
@@ -3033,12 +3099,14 @@
         "id": "kinetic.batch09.dsa.017.v1.check",
         "question": "[9,6,2]: next greater to the right for 6?",
         "options": [
+          "6 itself",
           "None",
           "9",
           "2"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "A valid next element must be strictly to the right.",
           "Only examine positions to the right."
         ],
         "explanation": "2 is smaller; 9 is on the left."
@@ -3197,12 +3265,14 @@
         "id": "kinetic.batch09.dsa.018.v1.practice",
         "question": "[9,6,2]: next greater to the right for 6?",
         "options": [
+          "2",
+          "6 itself",
           "None",
-          "9",
-          "2"
+          "9"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A valid next element must be strictly to the right.",
           "Only examine positions to the right."
         ],
         "explanation": "2 is smaller; 9 is on the left."
@@ -3213,12 +3283,14 @@
         "id": "kinetic.batch09.dsa.018.v1.check",
         "question": "Stack values [7,3], next value 5: which resolves?",
         "options": [
-          "7 only",
           "Both",
-          "3 only"
+          "3 only",
+          "Neither",
+          "7 only"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Only unresolved elements smaller than the new value can be resolved.",
           "Compare 5 against top first."
         ],
         "explanation": "5>3 but 5<7."
@@ -3377,12 +3449,14 @@
         "id": "kinetic.batch09.dsa.019.v1.practice",
         "question": "A→B→C, remove B while preserving C: set which link?",
         "options": [
+          "A.next=null",
           "B.next=A",
           "C.next=B",
           "A.next=C"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "The remaining chain must still reach C.",
           "Bypass the removed node."
         ],
         "explanation": "A then reaches C directly."
@@ -3393,12 +3467,14 @@
         "id": "kinetic.batch09.dsa.019.v1.check",
         "question": "Before setting B.next=A, which pointer should be saved from B?",
         "options": [
-          "B's value",
           "Old B.next",
-          "A.next after overwrite"
+          "A.next after overwrite",
+          "B.next after overwrite",
+          "B's value"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "The next traversal position must come from the original chain.",
           "Retain the unprocessed suffix."
         ],
         "explanation": "The old successor is needed for the next iteration."
@@ -3559,10 +3635,12 @@
         "options": [
           "B's value",
           "Old B.next",
-          "A.next after overwrite"
+          "A.next after overwrite",
+          "B.next after overwrite"
         ],
         "correct_index": 1,
         "hints": [
+          "The next traversal position must come from the original chain.",
           "Retain the unprocessed suffix."
         ],
         "explanation": "The old successor is needed for the next iteration."
@@ -3573,12 +3651,14 @@
         "id": "kinetic.batch09.dsa.020.v1.check",
         "question": "After reversing A→B, what should A.next be?",
         "options": [
+          "A",
+          "B.next",
           "null",
-          "B",
-          "A"
+          "B"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Identify which node becomes last after reversal.",
           "A becomes the tail."
         ],
         "explanation": "A null next prevents an accidental cycle."
@@ -3737,12 +3817,14 @@
         "id": "kinetic.batch09.dsa.021.v1.practice",
         "question": "After reversing A→B, what should A.next be?",
         "options": [
-          "null",
           "B",
-          "A"
+          "A",
+          "B.next",
+          "null"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Identify which node becomes last after reversal.",
           "A becomes the tail."
         ],
         "explanation": "A null next prevents an accidental cycle."
@@ -3755,10 +3837,12 @@
         "options": [
           "B.next=A",
           "C.next=B",
-          "A.next=C"
+          "A.next=C",
+          "A.next=null"
         ],
         "correct_index": 2,
         "hints": [
+          "The remaining chain must still reach C.",
           "Bypass the removed node."
         ],
         "explanation": "A then reaches C directly."
@@ -3917,12 +4001,14 @@
         "id": "kinetic.batch09.dsa.022.v1.practice",
         "question": "Retained {4,9,7}, k=3, incoming 6: evict?",
         "options": [
+          "4",
+          "6",
           "9",
-          "7",
-          "4"
+          "7"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Only an already retained element can be evicted.",
           "Remove the weakest retained value."
         ],
         "explanation": "6 replaces the minimum 4."
@@ -3935,10 +4021,12 @@
         "options": [
           "Grow to size 3",
           "Discard 2",
-          "Discard 8"
+          "Discard 8",
+          "Discard 5 and insert 2"
         ],
         "correct_index": 1,
         "hints": [
+          "The heap is already at its required capacity.",
           "Compare against root 5."
         ],
         "explanation": "2 cannot improve the top two."
@@ -4097,12 +4185,14 @@
         "id": "kinetic.batch09.dsa.023.v1.practice",
         "question": "Retained {5,8}, incoming 2: action?",
         "options": [
+          "Discard 5 and insert 2",
           "Grow to size 3",
           "Discard 2",
           "Discard 8"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The heap is already at its required capacity.",
           "Compare against root 5."
         ],
         "explanation": "2 cannot improve the top two."
@@ -4113,12 +4203,14 @@
         "id": "kinetic.batch09.dsa.023.v1.check",
         "question": "Top 3 from [1,8,4,9,2]: smallest retained?",
         "options": [
-          "4",
           "2",
-          "8"
+          "8",
+          "9",
+          "4"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Rank values in descending order.",
           "Keep 9,8,4."
         ],
         "explanation": "The third-largest value is 4."
@@ -4279,10 +4371,12 @@
         "options": [
           "4",
           "2",
-          "8"
+          "8",
+          "9"
         ],
         "correct_index": 0,
         "hints": [
+          "Rank values in descending order.",
           "Keep 9,8,4."
         ],
         "explanation": "The third-largest value is 4."
@@ -4293,12 +4387,14 @@
         "id": "kinetic.batch09.dsa.024.v1.check",
         "question": "Retained {4,9,7}, k=3, incoming 6: evict?",
         "options": [
+          "6",
           "9",
           "7",
           "4"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Only an already retained element can be evicted.",
           "Remove the weakest retained value."
         ],
         "explanation": "6 replaces the minimum 4."
@@ -4457,12 +4553,14 @@
         "id": "kinetic.batch09.dsa.025.v1.practice",
         "question": "Edges A-B,B-C,A-D; start A: distance to C?",
         "options": [
-          "1",
           "3",
-          "2"
+          "2",
+          "4",
+          "1"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Count hops, not visited vertices.",
           "Count edges along A-B-C."
         ],
         "explanation": "Two unit edges reach C."
@@ -4473,12 +4571,14 @@
         "id": "kinetic.batch09.dsa.025.v1.check",
         "question": "B and C both reach D before D is dequeued: when mark D visited?",
         "options": [
+          "After processing all of D's neighbors",
           "Never",
           "At first enqueue",
           "After every dequeue"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Two different parents must not enqueue the same node again.",
           "Prevent the second enqueue."
         ],
         "explanation": "Marking early gives one discovery per vertex."
@@ -4637,12 +4737,14 @@
         "id": "kinetic.batch09.dsa.026.v1.practice",
         "question": "B and C both reach D before D is dequeued: when mark D visited?",
         "options": [
+          "After every dequeue",
+          "After processing all of D's neighbors",
           "Never",
-          "At first enqueue",
-          "After every dequeue"
+          "At first enqueue"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Two different parents must not enqueue the same node again.",
           "Prevent the second enqueue."
         ],
         "explanation": "Marking early gives one discovery per vertex."
@@ -4655,10 +4757,12 @@
         "options": [
           "Unreachable",
           "0",
-          "1"
+          "1",
+          "2"
         ],
         "correct_index": 0,
         "hints": [
+          "An isolated node has no connecting edge.",
           "Can any path reach C?"
         ],
         "explanation": "No edge connects C to A's component."
@@ -4817,12 +4921,14 @@
         "id": "kinetic.batch09.dsa.027.v1.practice",
         "question": "Edges A-B only; start A; C isolated: distance to C?",
         "options": [
+          "2",
           "Unreachable",
           "0",
           "1"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "An isolated node has no connecting edge.",
           "Can any path reach C?"
         ],
         "explanation": "No edge connects C to A's component."
@@ -4833,12 +4939,14 @@
         "id": "kinetic.batch09.dsa.027.v1.check",
         "question": "Edges A-B,B-C,A-D; start A: distance to C?",
         "options": [
+          "2",
+          "4",
           "1",
-          "3",
-          "2"
+          "3"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Count hops, not visited vertices.",
           "Count edges along A-B-C."
         ],
         "explanation": "Two unit edges reach C."
@@ -4999,10 +5107,12 @@
         "options": [
           "Tree leaf",
           "Disconnected component",
-          "Directed cycle"
+          "Directed cycle",
+          "An undirected edge"
         ],
         "correct_index": 2,
         "hints": [
+          "Check whether the target is on the current directed path.",
           "Active means ancestor on current path."
         ],
         "explanation": "The edge closes a path back to A."
@@ -5011,14 +5121,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.dsa.028.v1.check",
-        "question": "C sees a completed vertex D: does that alone prove a directed cycle?",
+        "question": "In directed DFS, C sees a completed vertex D: does that alone prove a directed cycle?",
         "options": [
+          "Yes",
+          "Only if D has outgoing edges",
           "Only if D has no edges",
-          "No",
-          "Yes"
+          "No"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "A DFS edge to a finished node can be a cross edge.",
           "Distinguish active from finished."
         ],
         "explanation": "A completed neighbor need not be an ancestor."
@@ -5175,14 +5287,16 @@
     "interactive_practice": [
       {
         "id": "kinetic.batch09.dsa.029.v1.practice",
-        "question": "C sees a completed vertex D: does that alone prove a directed cycle?",
+        "question": "In directed DFS, C sees a completed vertex D: does that alone prove a directed cycle?",
         "options": [
-          "Only if D has no edges",
           "No",
-          "Yes"
+          "Yes",
+          "Only if D has outgoing edges",
+          "Only if D has no edges"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "A DFS edge to a finished node can be a cross edge.",
           "Distinguish active from finished."
         ],
         "explanation": "A completed neighbor need not be an ancestor."
@@ -5193,12 +5307,14 @@
         "id": "kinetic.batch09.dsa.029.v1.check",
         "question": "DFS from A finishes; unvisited E remains: how visit all vertices?",
         "options": [
+          "Visit only neighbors of A",
           "Start DFS at E",
           "Restart only A",
           "Clear every edge"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "A traversal from one root may miss a separate component.",
           "Use an outer loop over vertices."
         ],
         "explanation": "Each unvisited vertex may start a new traversal."
@@ -5357,12 +5473,14 @@
         "id": "kinetic.batch09.dsa.030.v1.practice",
         "question": "DFS from A finishes; unvisited E remains: how visit all vertices?",
         "options": [
+          "Clear every edge",
+          "Visit only neighbors of A",
           "Start DFS at E",
-          "Restart only A",
-          "Clear every edge"
+          "Restart only A"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A traversal from one root may miss a separate component.",
           "Use an outer loop over vertices."
         ],
         "explanation": "Each unvisited vertex may start a new traversal."
@@ -5373,12 +5491,14 @@
         "id": "kinetic.batch09.dsa.030.v1.check",
         "question": "Directed edges A→B,B→C,C→A; C sees active A: meaning?",
         "options": [
-          "Tree leaf",
           "Disconnected component",
-          "Directed cycle"
+          "Directed cycle",
+          "An undirected edge",
+          "Tree leaf"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Check whether the target is on the current directed path.",
           "Active means ancestor on current path."
         ],
         "explanation": "The edge closes a path back to A."
@@ -5537,12 +5657,14 @@
         "id": "kinetic.batch09.dsa.031.v1.practice",
         "question": "A→C,B→C,C→D: zero-indegree vertices?",
         "options": [
+          "B and D",
           "C and D",
           "C only",
           "A and B"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Only destinations of arrows gain incoming dependencies.",
           "Count incoming arrows."
         ],
         "explanation": "A and B have no prerequisites."
@@ -5553,12 +5675,14 @@
         "id": "kinetic.batch09.dsa.031.v1.check",
         "question": "A→C,B→C; remove A only: indegree of C?",
         "options": [
-          "2",
           "1",
-          "0"
+          "0",
+          "3",
+          "2"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "C originally has two prerequisite edges.",
           "Only one incoming edge was removed."
         ],
         "explanation": "C still depends on B."
@@ -5719,10 +5843,12 @@
         "options": [
           "2",
           "1",
-          "0"
+          "0",
+          "3"
         ],
         "correct_index": 1,
         "hints": [
+          "C originally has two prerequisite edges.",
           "Only one incoming edge was removed."
         ],
         "explanation": "C still depends on B."
@@ -5733,12 +5859,14 @@
         "id": "kinetic.batch09.dsa.032.v1.check",
         "question": "A→B,B→A: initial zero-indegree queue?",
         "options": [
+          "Both",
+          "B only",
           "Empty",
-          "A only",
-          "Both"
+          "A only"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A cycle gives both vertices an incoming edge.",
           "Each node has an incoming edge."
         ],
         "explanation": "Neither node can start Kahn's algorithm."
@@ -5897,12 +6025,14 @@
         "id": "kinetic.batch09.dsa.033.v1.practice",
         "question": "A→B,B→A: initial zero-indegree queue?",
         "options": [
-          "Empty",
           "A only",
-          "Both"
+          "Both",
+          "B only",
+          "Empty"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "A cycle gives both vertices an incoming edge.",
           "Each node has an incoming edge."
         ],
         "explanation": "Neither node can start Kahn's algorithm."
@@ -5915,10 +6045,12 @@
         "options": [
           "C and D",
           "C only",
-          "A and B"
+          "A and B",
+          "B and D"
         ],
         "correct_index": 2,
         "hints": [
+          "Only destinations of arrows gain incoming dependencies.",
           "Count incoming arrows."
         ],
         "explanation": "A and B have no prerequisites."
@@ -6077,12 +6209,14 @@
         "id": "kinetic.batch09.dsa.034.v1.practice",
         "question": "Union(0,1), union(1,2): connected 0 and 2?",
         "options": [
+          "Yes",
+          "Only if 0 is the root",
           "No",
-          "Only after union(0,2)",
-          "Yes"
+          "Only after union(0,2)"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Membership is independent of which node represents a component.",
           "Connectivity is transitive."
         ],
         "explanation": "Both belong to one component."
@@ -6095,10 +6229,12 @@
         "options": [
           "+1",
           "0",
-          "−1"
+          "−1",
+          "−2"
         ],
         "correct_index": 1,
         "hints": [
+          "Count distinct components before and after the operation.",
           "Compare representatives first."
         ],
         "explanation": "No new components are merged."
@@ -6257,12 +6393,14 @@
         "id": "kinetic.batch09.dsa.035.v1.practice",
         "question": "Already connected 3 and 4; union(3,4): component count change?",
         "options": [
+          "−2",
           "+1",
           "0",
           "−1"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Count distinct components before and after the operation.",
           "Compare representatives first."
         ],
         "explanation": "No new components are merged."
@@ -6273,12 +6411,14 @@
         "id": "kinetic.batch09.dsa.035.v1.check",
         "question": "Parent chain 3→2→1, root 1: compressed parent of 3?",
         "options": [
-          "1",
           "2",
-          "3"
+          "3",
+          "0",
+          "1"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "The representative is the endpoint of the parent chain.",
           "Point visited nodes at the root."
         ],
         "explanation": "Compression preserves the representative."
@@ -6439,10 +6579,12 @@
         "options": [
           "1",
           "2",
-          "3"
+          "3",
+          "0"
         ],
         "correct_index": 0,
         "hints": [
+          "The representative is the endpoint of the parent chain.",
           "Point visited nodes at the root."
         ],
         "explanation": "Compression preserves the representative."
@@ -6453,12 +6595,14 @@
         "id": "kinetic.batch09.dsa.036.v1.check",
         "question": "Union(0,1), union(1,2): connected 0 and 2?",
         "options": [
+          "Only if 0 is the root",
           "No",
           "Only after union(0,2)",
           "Yes"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Membership is independent of which node represents a component.",
           "Connectivity is transitive."
         ],
         "explanation": "Both belong to one component."
@@ -6617,12 +6761,14 @@
         "id": "kinetic.batch09.dsa.037.v1.practice",
         "question": "Ways to reach step 3 using steps 1 or 2, f(0)=1?",
         "options": [
-          "2",
           "4",
-          "3"
+          "3",
+          "5",
+          "2"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Separate routes according to their final jump.",
           "Add f(2) and f(1)."
         ],
         "explanation": "f(1)=1,f(2)=2,f(3)=3."
@@ -6633,12 +6779,14 @@
         "id": "kinetic.batch09.dsa.037.v1.check",
         "question": "Number of ways to make sum zero with no selected items?",
         "options": [
+          "3",
           "2",
           "1",
           "0"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Distinguish the number of selections from the number of elements.",
           "The empty selection is one valid choice."
         ],
         "explanation": "The empty construction counts once."
@@ -6797,12 +6945,14 @@
         "id": "kinetic.batch09.dsa.038.v1.practice",
         "question": "Number of ways to make sum zero with no selected items?",
         "options": [
+          "0",
+          "3",
           "2",
-          "1",
-          "0"
+          "1"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Distinguish the number of selections from the number of elements.",
           "The empty selection is one valid choice."
         ],
         "explanation": "The empty construction counts once."
@@ -6815,10 +6965,12 @@
         "options": [
           "Increasing i",
           "Decreasing i from n",
-          "Random order"
+          "Random order",
+          "Only odd indices first"
         ],
         "correct_index": 0,
         "hints": [
+          "Both earlier states must exist before computing the next.",
           "Fill prerequisites first."
         ],
         "explanation": "Both required states have smaller indices."
@@ -6977,12 +7129,14 @@
         "id": "kinetic.batch09.dsa.039.v1.practice",
         "question": "For dp[i]=dp[i-1]+dp[i-2], which direction from base 0,1?",
         "options": [
+          "Only odd indices first",
           "Increasing i",
           "Decreasing i from n",
           "Random order"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Both earlier states must exist before computing the next.",
           "Fill prerequisites first."
         ],
         "explanation": "Both required states have smaller indices."
@@ -6993,12 +7147,14 @@
         "id": "kinetic.batch09.dsa.039.v1.check",
         "question": "Ways to reach step 3 using steps 1 or 2, f(0)=1?",
         "options": [
+          "3",
+          "5",
           "2",
-          "4",
-          "3"
+          "4"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Separate routes according to their final jump.",
           "Add f(2) and f(1)."
         ],
         "explanation": "f(1)=1,f(2)=2,f(3)=3."
@@ -7155,14 +7311,16 @@
     "interactive_practice": [
       {
         "id": "kinetic.batch09.dsa.040.v1.practice",
-        "question": "Intervals [1,7),[2,3),[3,5): choose first?",
+        "question": "For maximum count of non-overlapping half-open intervals [1,7),[2,3),[3,5), which is the greedy first choice?",
         "options": [
           "[1,7)",
           "[3,5)",
-          "[2,3)"
+          "[2,3)",
+          "Reject all intervals"
         ],
         "correct_index": 2,
         "hints": [
+          "For maximum count, preserve room for later intervals.",
           "Select minimum end."
         ],
         "explanation": "3 is the earliest finish."
@@ -7173,12 +7331,14 @@
         "id": "kinetic.batch09.dsa.040.v1.check",
         "question": "Selected [2,4); candidate [4,6): compatible?",
         "options": [
+          "No",
+          "Only if both intervals have equal length",
           "Only if gap exceeds 1",
-          "Yes",
-          "No"
+          "Yes"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Compare the candidate start to the previous end.",
           "Half-open endpoints do not overlap."
         ],
         "explanation": "The next start equals the previous end."
@@ -7337,12 +7497,14 @@
         "id": "kinetic.batch09.dsa.041.v1.practice",
         "question": "Selected [2,4); candidate [4,6): compatible?",
         "options": [
-          "Only if gap exceeds 1",
           "Yes",
-          "No"
+          "No",
+          "Only if both intervals have equal length",
+          "Only if gap exceeds 1"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Compare the candidate start to the previous end.",
           "Half-open endpoints do not overlap."
         ],
         "explanation": "The next start equals the previous end."
@@ -7353,12 +7515,14 @@
         "id": "kinetic.batch09.dsa.041.v1.check",
         "question": "[0,2),[1,3),[2,4): max compatible count?",
         "options": [
+          "0",
           "2",
           "1",
           "3"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Try selecting an interval that leaves a second interval available.",
           "Choose earliest finish then next compatible."
         ],
         "explanation": "[0,2) and [2,4) fit."
@@ -7517,12 +7681,14 @@
         "id": "kinetic.batch09.dsa.042.v1.practice",
         "question": "[0,2),[1,3),[2,4): max compatible count?",
         "options": [
+          "3",
+          "0",
           "2",
-          "1",
-          "3"
+          "1"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Try selecting an interval that leaves a second interval available.",
           "Choose earliest finish then next compatible."
         ],
         "explanation": "[0,2) and [2,4) fit."
@@ -7531,14 +7697,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.dsa.042.v1.check",
-        "question": "Intervals [1,7),[2,3),[3,5): choose first?",
+        "question": "For maximum count of non-overlapping half-open intervals [1,7),[2,3),[3,5), which is the greedy first choice?",
         "options": [
-          "[1,7)",
           "[3,5)",
-          "[2,3)"
+          "[2,3)",
+          "Reject all intervals",
+          "[1,7)"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "For maximum count, preserve room for later intervals.",
           "Select minimum end."
         ],
         "explanation": "3 is the earliest finish."
@@ -7697,12 +7865,14 @@
         "id": "kinetic.batch09.dsa.043.v1.practice",
         "question": "Path [A,B], returning from B branch: restore to?",
         "options": [
+          "[B]",
           "[]",
           "[A,B,B]",
           "[A]"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "The prefix from the parent call must remain unchanged.",
           "Undo the most recent choice."
         ],
         "explanation": "Remove B before exploring a sibling."
@@ -7713,12 +7883,14 @@
         "id": "kinetic.batch09.dsa.043.v1.check",
         "question": "Positive candidates only; partial sum 12, target 10: prune?",
         "options": [
-          "Only at leaf",
           "Yes",
-          "No"
+          "No",
+          "Only after adding one more value",
+          "Only at leaf"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Ask whether any permitted addition can bring the sum down.",
           "Adding positive values cannot reduce 12."
         ],
         "explanation": "No completion can reach 10."
@@ -7879,10 +8051,12 @@
         "options": [
           "Only at leaf",
           "Yes",
-          "No"
+          "No",
+          "Only after adding one more value"
         ],
         "correct_index": 1,
         "hints": [
+          "Ask whether any permitted addition can bring the sum down.",
           "Adding positive values cannot reduce 12."
         ],
         "explanation": "No completion can reach 10."
@@ -7893,12 +8067,14 @@
         "id": "kinetic.batch09.dsa.044.v1.check",
         "question": "Two independent binary choices: complete assignments?",
         "options": [
+          "3",
+          "8",
           "4",
-          "2",
-          "3"
+          "2"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Each choice doubles the current number of partial assignments.",
           "Multiply choices per position."
         ],
         "explanation": "2×2=4."
@@ -8057,12 +8233,14 @@
         "id": "kinetic.batch09.dsa.045.v1.practice",
         "question": "Two independent binary choices: complete assignments?",
         "options": [
-          "4",
           "2",
-          "3"
+          "3",
+          "8",
+          "4"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Each choice doubles the current number of partial assignments.",
           "Multiply choices per position."
         ],
         "explanation": "2×2=4."
@@ -8075,10 +8253,12 @@
         "options": [
           "[]",
           "[A,B,B]",
-          "[A]"
+          "[A]",
+          "[B]"
         ],
         "correct_index": 2,
         "hints": [
+          "The prefix from the parent call must remain unchanged.",
           "Undo the most recent choice."
         ],
         "explanation": "Remove B before exploring a sibling."
@@ -8237,12 +8417,14 @@
         "id": "kinetic.batch09.dsa.046.v1.practice",
         "question": "Root 5, left 2, right 8: preorder?",
         "options": [
+          "5,2,8",
+          "8,5,2",
           "2,5,8",
-          "2,8,5",
-          "5,2,8"
+          "2,8,5"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Locate the root in the output sequence.",
           "Visit root before children."
         ],
         "explanation": "Root then left then right."
@@ -8251,14 +8433,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.dsa.046.v1.check",
-        "question": "Same tree: inorder?",
+        "question": "Root 5, left child 2, right child 8: inorder?",
         "options": [
           "8,2,5",
           "2,5,8",
-          "5,8,2"
+          "5,8,2",
+          "2,8,5"
         ],
         "correct_index": 1,
         "hints": [
+          "The root sits between the left and right visits.",
           "Visit left before root."
         ],
         "explanation": "Left-root-right gives 2,5,8."
@@ -8415,14 +8599,16 @@
     "interactive_practice": [
       {
         "id": "kinetic.batch09.dsa.047.v1.practice",
-        "question": "Same tree: inorder?",
+        "question": "Root 5, left child 2, right child 8: inorder?",
         "options": [
+          "2,8,5",
           "8,2,5",
           "2,5,8",
           "5,8,2"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The root sits between the left and right visits.",
           "Visit left before root."
         ],
         "explanation": "Left-root-right gives 2,5,8."
@@ -8431,14 +8617,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.dsa.047.v1.check",
-        "question": "Same tree: postorder?",
+        "question": "Root 5, left child 2, right child 8: postorder?",
         "options": [
-          "2,8,5",
           "5,2,8",
-          "8,5,2"
+          "8,5,2",
+          "2,5,8",
+          "2,8,5"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Both subtrees must be visited before the root.",
           "Visit root after children."
         ],
         "explanation": "Left-right-root gives 2,8,5."
@@ -8595,14 +8783,16 @@
     "interactive_practice": [
       {
         "id": "kinetic.batch09.dsa.048.v1.practice",
-        "question": "Same tree: postorder?",
+        "question": "Root 5, left child 2, right child 8: postorder?",
         "options": [
           "2,8,5",
           "5,2,8",
-          "8,5,2"
+          "8,5,2",
+          "2,5,8"
         ],
         "correct_index": 0,
         "hints": [
+          "Both subtrees must be visited before the root.",
           "Visit root after children."
         ],
         "explanation": "Left-right-root gives 2,8,5."
@@ -8613,12 +8803,14 @@
         "id": "kinetic.batch09.dsa.048.v1.check",
         "question": "Root 5, left 2, right 8: preorder?",
         "options": [
+          "8,5,2",
           "2,5,8",
           "2,8,5",
           "5,2,8"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Locate the root in the output sequence.",
           "Visit root before children."
         ],
         "explanation": "Root then left then right."
@@ -8777,12 +8969,14 @@
         "id": "kinetic.batch09.dsa.049.v1.practice",
         "question": "Binary 0100 OR 0001?",
         "options": [
-          "0000",
           "1100",
-          "0101"
+          "0101",
+          "0100",
+          "0000"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Each bit is processed independently.",
           "OR preserves existing set bits."
         ],
         "explanation": "Bits 2 and 0 become set."
@@ -8793,12 +8987,14 @@
         "id": "kinetic.batch09.dsa.049.v1.check",
         "question": "Binary 0111 AND 1101 (4-bit mask)?",
         "options": [
+          "1101",
           "0111",
           "0101",
           "0010"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "A mask's zero bit prevents a one from surviving there.",
           "AND clears positions where mask has 0."
         ],
         "explanation": "Bit 1 clears."
@@ -8957,12 +9153,14 @@
         "id": "kinetic.batch09.dsa.050.v1.practice",
         "question": "Binary 0111 AND 1101 (4-bit mask)?",
         "options": [
+          "0010",
+          "1101",
           "0111",
-          "0101",
-          "0010"
+          "0101"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "A mask's zero bit prevents a one from surviving there.",
           "AND clears positions where mask has 0."
         ],
         "explanation": "Bit 1 clears."
@@ -8975,10 +9173,12 @@
         "options": [
           "0100",
           "0101",
-          "0001"
+          "0001",
+          "1101"
         ],
         "correct_index": 0,
         "hints": [
+          "XOR with zero leaves a bit unchanged.",
           "XOR flips the selected bit."
         ],
         "explanation": "Bit 0 changes from 1 to 0."
@@ -9137,12 +9337,14 @@
         "id": "kinetic.batch09.dsa.051.v1.practice",
         "question": "Binary 0101 XOR 0001?",
         "options": [
+          "1101",
           "0100",
           "0101",
           "0001"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "XOR with zero leaves a bit unchanged.",
           "XOR flips the selected bit."
         ],
         "explanation": "Bit 0 changes from 1 to 0."
@@ -9153,12 +9355,14 @@
         "id": "kinetic.batch09.dsa.051.v1.check",
         "question": "Binary 0100 OR 0001?",
         "options": [
+          "0101",
+          "0100",
           "0000",
-          "1100",
-          "0101"
+          "1100"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Each bit is processed independently.",
           "OR preserves existing set bits."
         ],
         "explanation": "Bits 2 and 0 become set."
@@ -9319,10 +9523,12 @@
         "options": [
           "B,C,A",
           "A,C,B",
-          "B,A,C"
+          "B,A,C",
+          "A,B,C"
         ],
         "correct_index": 2,
         "hints": [
+          "A lower key must precede every higher key.",
           "Sort by key, preserve A before C."
         ],
         "explanation": "B has key 1; A precedes C among key 2."
@@ -9333,12 +9539,14 @@
         "id": "kinetic.batch09.dsa.052.v1.check",
         "question": "Sort by score stably after sorting names: equal-score records keep what?",
         "options": [
+          "Reverse names",
+          "Descending score order within the tie",
           "Random order",
-          "Name order",
-          "Reverse names"
+          "Name order"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Within a tie, the score cannot distinguish records.",
           "Stable sorting preserves tie order."
         ],
         "explanation": "The prior name ordering remains within ties."
@@ -9497,12 +9705,14 @@
         "id": "kinetic.batch09.dsa.053.v1.practice",
         "question": "Sort by score stably after sorting names: equal-score records keep what?",
         "options": [
-          "Random order",
           "Name order",
-          "Reverse names"
+          "Reverse names",
+          "Descending score order within the tie",
+          "Random order"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Within a tie, the score cannot distinguish records.",
           "Stable sorting preserves tie order."
         ],
         "explanation": "The prior name ordering remains within ties."
@@ -9513,12 +9723,14 @@
         "id": "kinetic.batch09.dsa.053.v1.check",
         "question": "Input equal keys A then B, output B then A: stable for this input?",
         "options": [
+          "Only when the input is already sorted",
           "No",
           "Yes",
           "Only with numeric keys"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Stability is about equal keys, regardless of their ordering elsewhere.",
           "Check the relative order of tied records."
         ],
         "explanation": "Their order was reversed."
@@ -9677,12 +9889,14 @@
         "id": "kinetic.batch09.dsa.054.v1.practice",
         "question": "Input equal keys A then B, output B then A: stable for this input?",
         "options": [
+          "Only with numeric keys",
+          "Only when the input is already sorted",
           "No",
-          "Yes",
-          "Only with numeric keys"
+          "Yes"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Stability is about equal keys, regardless of their ordering elsewhere.",
           "Check the relative order of tied records."
         ],
         "explanation": "Their order was reversed."
@@ -9693,12 +9907,14 @@
         "id": "kinetic.batch09.dsa.054.v1.check",
         "question": "Input (2,A),(1,B),(2,C): stable ascending order?",
         "options": [
-          "B,C,A",
           "A,C,B",
-          "B,A,C"
+          "B,A,C",
+          "A,B,C",
+          "B,C,A"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "A lower key must precede every higher key.",
           "Sort by key, preserve A before C."
         ],
         "explanation": "B has key 1; A precedes C among key 2."
@@ -9754,12 +9970,14 @@
         "id": "kinetic.batch09.quant.001.v1.practice",
         "question": "100 increases 20%, then decreases 20%: final?",
         "options": [
+          "80",
           "100",
           "104",
           "96"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Track the amount after the first change before applying the second.",
           "Use factors 1.2 and 0.8."
         ],
         "explanation": "100×1.2×0.8=96."
@@ -9770,12 +9988,14 @@
         "id": "kinetic.batch09.quant.001.v1.check",
         "question": "200 rises 10% twice: final?",
         "options": [
-          "220",
           "242",
-          "240"
+          "240",
+          "244",
+          "220"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "The second percentage uses the changed base.",
           "Apply the second rise to 220."
         ],
         "explanation": "220×1.1=242."
@@ -9832,10 +10052,12 @@
         "options": [
           "220",
           "242",
-          "240"
+          "240",
+          "244"
         ],
         "correct_index": 1,
         "hints": [
+          "The second percentage uses the changed base.",
           "Apply the second rise to 220."
         ],
         "explanation": "220×1.1=242."
@@ -9846,12 +10068,14 @@
         "id": "kinetic.batch09.quant.002.v1.check",
         "question": "500 gets 10% then 20% off: final?",
         "options": [
+          "400",
+          "450",
           "360",
-          "350",
-          "400"
+          "350"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A discount reduces the current price, not always the original.",
           "Multiply remaining fractions."
         ],
         "explanation": "500×0.9×0.8=360."
@@ -9906,12 +10130,14 @@
         "id": "kinetic.batch09.quant.003.v1.practice",
         "question": "500 gets 10% then 20% off: final?",
         "options": [
-          "360",
           "350",
-          "400"
+          "400",
+          "450",
+          "360"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "A discount reduces the current price, not always the original.",
           "Multiply remaining fractions."
         ],
         "explanation": "500×0.9×0.8=360."
@@ -9922,12 +10148,14 @@
         "id": "kinetic.batch09.quant.003.v1.check",
         "question": "After a 25% increase price is 250: original?",
         "options": [
+          "312.5",
           "187.5",
           "225",
           "200"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "The final value is greater than the original by one quarter of the original.",
           "Divide by 1.25."
         ],
         "explanation": "250/1.25=200."
@@ -9982,12 +10210,14 @@
         "id": "kinetic.batch09.quant.004.v1.practice",
         "question": "After a 25% increase price is 250: original?",
         "options": [
+          "200",
+          "312.5",
           "187.5",
-          "225",
-          "200"
+          "225"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "The final value is greater than the original by one quarter of the original.",
           "Divide by 1.25."
         ],
         "explanation": "250/1.25=200."
@@ -10000,10 +10230,12 @@
         "options": [
           "25%",
           "100%",
-          "50%"
+          "50%",
+          "200%"
         ],
         "correct_index": 1,
         "hints": [
+          "The missing amount is measured against the reduced base.",
           "The reduced base is half the original."
         ],
         "explanation": "Doubling the reduced value restores the original."
@@ -10058,12 +10290,14 @@
         "id": "kinetic.batch09.quant.005.v1.practice",
         "question": "After a 50% fall, increase required to recover?",
         "options": [
+          "200%",
           "25%",
           "100%",
           "50%"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The missing amount is measured against the reduced base.",
           "The reduced base is half the original."
         ],
         "explanation": "Doubling the reduced value restores the original."
@@ -10076,10 +10310,12 @@
         "options": [
           "96",
           "100",
-          "104"
+          "104",
+          "80"
         ],
         "correct_index": 0,
         "hints": [
+          "Track the amount after the first change before applying the second.",
           "Use factors 1.2 and 0.8."
         ],
         "explanation": "100×1.2×0.8=96."
@@ -10136,10 +10372,12 @@
         "options": [
           "4.5 days",
           "9 days",
-          "2 days"
+          "2 days",
+          "18 days"
         ],
         "correct_index": 2,
         "hints": [
+          "Represent each worker's daily contribution as a fraction.",
           "Add 1/6+1/3."
         ],
         "explanation": "Combined rate 1/2 per day."
@@ -10150,12 +10388,14 @@
         "id": "kinetic.batch09.quant.006.v1.check",
         "question": "Fill in 4 h, drain in 12 h: net fill time?",
         "options": [
+          "8 h",
+          "16 h",
           "3 h",
-          "6 h",
-          "8 h"
+          "6 h"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "A drain reduces net flow, so filling should take longer than the inlet alone.",
           "Subtract drain rate."
         ],
         "explanation": "1/4−1/12=1/6."
@@ -10210,12 +10450,14 @@
         "id": "kinetic.batch09.quant.007.v1.practice",
         "question": "Fill in 4 h, drain in 12 h: net fill time?",
         "options": [
-          "3 h",
           "6 h",
-          "8 h"
+          "8 h",
+          "16 h",
+          "3 h"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "A drain reduces net flow, so filling should take longer than the inlet alone.",
           "Subtract drain rate."
         ],
         "explanation": "1/4−1/12=1/6."
@@ -10226,12 +10468,14 @@
         "id": "kinetic.batch09.quant.007.v1.check",
         "question": "A completes in 8 days; works 2 days: fraction done?",
         "options": [
+          "1/2",
           "1/4",
           "1/6",
           "1/8"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "The total job is normalized to one.",
           "Multiply daily rate by days."
         ],
         "explanation": "2/8=1/4."
@@ -10286,12 +10530,14 @@
         "id": "kinetic.batch09.quant.008.v1.practice",
         "question": "A completes in 8 days; works 2 days: fraction done?",
         "options": [
+          "1/8",
+          "1/2",
           "1/4",
-          "1/6",
-          "1/8"
+          "1/6"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "The total job is normalized to one.",
           "Multiply daily rate by days."
         ],
         "explanation": "2/8=1/4."
@@ -10304,10 +10550,12 @@
         "options": [
           "10",
           "20",
-          "5"
+          "5",
+          "2"
         ],
         "correct_index": 2,
         "hints": [
+          "Only the unfinished half needs to be completed.",
           "Divide remaining fraction by rate."
         ],
         "explanation": "(1/2)/(1/10)=5."
@@ -10362,12 +10610,14 @@
         "id": "kinetic.batch09.quant.009.v1.practice",
         "question": "Half done; combined rate 1/10 per day: days left?",
         "options": [
+          "2",
           "10",
           "20",
           "5"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Only the unfinished half needs to be completed.",
           "Divide remaining fraction by rate."
         ],
         "explanation": "(1/2)/(1/10)=5."
@@ -10378,12 +10628,14 @@
         "id": "kinetic.batch09.quant.009.v1.check",
         "question": "Together 4 days, A alone 12: B alone?",
         "options": [
-          "16 days",
           "6 days",
-          "8 days"
+          "8 days",
+          "3 days",
+          "16 days"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "B's daily output is the part of the joint output not supplied by A.",
           "Subtract A from combined rate."
         ],
         "explanation": "1/4−1/12=1/6."
@@ -10440,10 +10692,12 @@
         "options": [
           "16 days",
           "6 days",
-          "8 days"
+          "8 days",
+          "3 days"
         ],
         "correct_index": 1,
         "hints": [
+          "B's daily output is the part of the joint output not supplied by A.",
           "Subtract A from combined rate."
         ],
         "explanation": "1/4−1/12=1/6."
@@ -10454,12 +10708,14 @@
         "id": "kinetic.batch09.quant.010.v1.check",
         "question": "A completes in 6 days, B in 3: together?",
         "options": [
-          "2 days",
           "4.5 days",
-          "9 days"
+          "9 days",
+          "18 days",
+          "2 days"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Represent each worker's daily contribution as a fraction.",
           "Add 1/6+1/3."
         ],
         "explanation": "Combined rate 1/2 per day."
@@ -10514,12 +10770,14 @@
         "id": "kinetic.batch09.quant.011.v1.practice",
         "question": "Sales Jan 40, Feb 55 units: increase?",
         "options": [
-          "37.5",
           "95",
-          "15"
+          "15",
+          "55",
+          "37.5"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "The question asks for an amount, not a percentage.",
           "Subtract the earlier amount."
         ],
         "explanation": "55−40=15 units."
@@ -10530,12 +10788,14 @@
         "id": "kinetic.batch09.quant.011.v1.check",
         "question": "Sales 40 to 50: percent rise?",
         "options": [
+          "50%",
           "10%",
           "25%",
           "20%"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The increase itself is 10 units.",
           "Divide change by original."
         ],
         "explanation": "10/40=25%."
@@ -10590,12 +10850,14 @@
         "id": "kinetic.batch09.quant.012.v1.practice",
         "question": "Sales 40 to 50: percent rise?",
         "options": [
+          "20%",
+          "50%",
           "10%",
-          "25%",
-          "20%"
+          "25%"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The increase itself is 10 units.",
           "Divide change by original."
         ],
         "explanation": "10/40=25%."
@@ -10608,10 +10870,12 @@
         "options": [
           "30%",
           "43%",
-          "70%"
+          "70%",
+          "100%"
         ],
         "correct_index": 0,
         "hints": [
+          "Compute the whole before finding the share.",
           "Divide by total 100."
         ],
         "explanation": "30/100=30%."
@@ -10666,12 +10930,14 @@
         "id": "kinetic.batch09.quant.013.v1.practice",
         "question": "Category A 30, B 70: A share?",
         "options": [
+          "100%",
           "30%",
           "43%",
           "70%"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Compute the whole before finding the share.",
           "Divide by total 100."
         ],
         "explanation": "30/100=30%."
@@ -10682,12 +10948,14 @@
         "id": "kinetic.batch09.quant.013.v1.check",
         "question": "2 orders at ₹100, 3 at ₹200: mean?",
         "options": [
-          "₹150",
           "₹300",
-          "₹160"
+          "₹160",
+          "₹180",
+          "₹150"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "The two prices have unequal numbers of orders.",
           "Use total revenue / 5."
         ],
         "explanation": "(200+600)/5=160."
@@ -10744,10 +11012,12 @@
         "options": [
           "₹150",
           "₹300",
-          "₹160"
+          "₹160",
+          "₹180"
         ],
         "correct_index": 2,
         "hints": [
+          "The two prices have unequal numbers of orders.",
           "Use total revenue / 5."
         ],
         "explanation": "(200+600)/5=160."
@@ -10758,12 +11028,14 @@
         "id": "kinetic.batch09.quant.014.v1.check",
         "question": "Team A 18/24 correct, B 20/30: higher accuracy?",
         "options": [
+          "B",
+          "B because 20 is larger",
           "Equal",
-          "A",
-          "B"
+          "A"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The number attempted affects the comparison.",
           "Compare fractions, not correct counts."
         ],
         "explanation": "75% exceeds about 66.7%."
@@ -10818,12 +11090,14 @@
         "id": "kinetic.batch09.quant.015.v1.practice",
         "question": "Team A 18/24 correct, B 20/30: higher accuracy?",
         "options": [
-          "Equal",
           "A",
-          "B"
+          "B",
+          "B because 20 is larger",
+          "Equal"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "The number attempted affects the comparison.",
           "Compare fractions, not correct counts."
         ],
         "explanation": "75% exceeds about 66.7%."
@@ -10834,12 +11108,14 @@
         "id": "kinetic.batch09.quant.015.v1.check",
         "question": "Sales Jan 40, Feb 55 units: increase?",
         "options": [
+          "95",
+          "55",
           "15",
-          "37.5",
-          "95"
+          "37.5"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "The question asks for an amount, not a percentage.",
           "Subtract the earlier amount."
         ],
         "explanation": "55−40=15 units."
@@ -10894,12 +11170,14 @@
         "id": "kinetic.batch09.quant.016.v1.practice",
         "question": "Sides 8 cm and 3 cm: area?",
         "options": [
+          "24 cm²",
+          "48 cm²",
           "22 cm²",
-          "11 cm²",
-          "24 cm²"
+          "11 cm²"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Area covers the interior, not the boundary.",
           "Multiply side lengths."
         ],
         "explanation": "8×3=24."
@@ -10912,10 +11190,12 @@
         "options": [
           "8",
           "4",
-          "2"
+          "2",
+          "16"
         ],
         "correct_index": 1,
         "hints": [
+          "Changing both independent side lengths changes the area.",
           "Area has two dimensions."
         ],
         "explanation": "2²=4."
@@ -10970,12 +11250,14 @@
         "id": "kinetic.batch09.quant.017.v1.practice",
         "question": "Double a square's side: area factor?",
         "options": [
+          "16",
           "8",
           "4",
           "2"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Changing both independent side lengths changes the area.",
           "Area has two dimensions."
         ],
         "explanation": "2²=4."
@@ -10986,12 +11268,14 @@
         "id": "kinetic.batch09.quant.017.v1.check",
         "question": "Triple cube side: volume factor?",
         "options": [
-          "27",
           "9",
-          "3"
+          "3",
+          "6",
+          "27"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Three independent dimensions scale by the same factor.",
           "Volume has three dimensions."
         ],
         "explanation": "3³=27."
@@ -11048,10 +11332,12 @@
         "options": [
           "27",
           "9",
-          "3"
+          "3",
+          "6"
         ],
         "correct_index": 0,
         "hints": [
+          "Three independent dimensions scale by the same factor.",
           "Volume has three dimensions."
         ],
         "explanation": "3³=27."
@@ -11062,12 +11348,14 @@
         "id": "kinetic.batch09.quant.018.v1.check",
         "question": "Base 10 cm, perpendicular height 6 cm: area?",
         "options": [
+          "30 cm²",
+          "20 cm²",
           "60 cm²",
-          "16 cm²",
-          "30 cm²"
+          "16 cm²"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Compare a triangle with a rectangle of the same base and height.",
           "Take half base times height."
         ],
         "explanation": "10×6/2=30."
@@ -11122,12 +11410,14 @@
         "id": "kinetic.batch09.quant.019.v1.practice",
         "question": "Base 10 cm, perpendicular height 6 cm: area?",
         "options": [
-          "60 cm²",
           "16 cm²",
-          "30 cm²"
+          "30 cm²",
+          "20 cm²",
+          "60 cm²"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Compare a triangle with a rectangle of the same base and height.",
           "Take half base times height."
         ],
         "explanation": "10×6/2=30."
@@ -11138,12 +11428,14 @@
         "id": "kinetic.batch09.quant.019.v1.check",
         "question": "Rectangle 9 by 4: perimeter?",
         "options": [
+          "18",
           "13",
           "26",
           "36"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Perimeter is a length around the rectangle.",
           "Add all four sides."
         ],
         "explanation": "2(9+4)=26."
@@ -11198,12 +11490,14 @@
         "id": "kinetic.batch09.quant.020.v1.practice",
         "question": "Rectangle 9 by 4: perimeter?",
         "options": [
+          "36",
+          "18",
           "13",
-          "26",
-          "36"
+          "26"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Perimeter is a length around the rectangle.",
           "Add all four sides."
         ],
         "explanation": "2(9+4)=26."
@@ -11214,12 +11508,14 @@
         "id": "kinetic.batch09.quant.020.v1.check",
         "question": "Sides 8 cm and 3 cm: area?",
         "options": [
+          "48 cm²",
           "24 cm²",
           "22 cm²",
           "11 cm²"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Area covers the interior, not the boundary.",
           "Multiply side lengths."
         ],
         "explanation": "8×3=24."
@@ -11274,12 +11570,14 @@
         "id": "kinetic.batch09.quant.021.v1.practice",
         "question": "12=2²×3: positive divisors count?",
         "options": [
+          "8",
           "5",
           "4",
           "6"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Every prime exponent may include zero.",
           "Choose exponents 0..2 and 0..1."
         ],
         "explanation": "3×2=6."
@@ -11290,12 +11588,14 @@
         "id": "kinetic.batch09.quant.021.v1.check",
         "question": "72=2³×3²: smallest positive multiplier to make a square?",
         "options": [
-          "6",
           "2",
-          "3"
+          "3",
+          "1",
+          "6"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "An integer is a perfect square only if each prime's exponent is even.",
           "Make every exponent even."
         ],
         "explanation": "2⁴×3² is a square."
@@ -11352,10 +11652,12 @@
         "options": [
           "6",
           "2",
-          "3"
+          "3",
+          "1"
         ],
         "correct_index": 1,
         "hints": [
+          "An integer is a perfect square only if each prime's exponent is even.",
           "Make every exponent even."
         ],
         "explanation": "2⁴×3² is a square."
@@ -11366,12 +11668,14 @@
         "id": "kinetic.batch09.quant.022.v1.check",
         "question": "GCD of 2³×3 and 2×3²?",
         "options": [
+          "72",
+          "12",
           "6",
-          "24",
-          "72"
+          "24"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A common divisor cannot contain more copies of a prime than either input.",
           "Take minimum shared exponents."
         ],
         "explanation": "2×3=6."
@@ -11426,12 +11730,14 @@
         "id": "kinetic.batch09.quant.023.v1.practice",
         "question": "GCD of 2³×3 and 2×3²?",
         "options": [
-          "6",
           "24",
-          "72"
+          "72",
+          "12",
+          "6"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "A common divisor cannot contain more copies of a prime than either input.",
           "Take minimum shared exponents."
         ],
         "explanation": "2×3=6."
@@ -11442,12 +11748,14 @@
         "id": "kinetic.batch09.quant.023.v1.check",
         "question": "LCM of 12 and 18?",
         "options": [
+          "72",
           "6",
           "216",
           "36"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "A common multiple must include enough copies of each prime for both inputs.",
           "Take maximum prime exponents."
         ],
         "explanation": "2²×3²=36."
@@ -11502,12 +11810,14 @@
         "id": "kinetic.batch09.quant.024.v1.practice",
         "question": "LCM of 12 and 18?",
         "options": [
+          "36",
+          "72",
           "6",
-          "216",
-          "36"
+          "216"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "A common multiple must include enough copies of each prime for both inputs.",
           "Take maximum prime exponents."
         ],
         "explanation": "2²×3²=36."
@@ -11520,10 +11830,12 @@
         "options": [
           "6",
           "2",
-          "4"
+          "4",
+          "3"
         ],
         "correct_index": 1,
         "hints": [
+          "Each trailing zero corresponds to a factor of ten.",
           "Each 10 needs one 2 and one 5."
         ],
         "explanation": "Minimum of 4 and 2 is 2."
@@ -11578,12 +11890,14 @@
         "id": "kinetic.batch09.quant.025.v1.practice",
         "question": "How many trailing decimal zeros in 2⁴×5²×3?",
         "options": [
+          "3",
           "6",
           "2",
           "4"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Each trailing zero corresponds to a factor of ten.",
           "Each 10 needs one 2 and one 5."
         ],
         "explanation": "Minimum of 4 and 2 is 2."
@@ -11596,10 +11910,12 @@
         "options": [
           "6",
           "5",
-          "4"
+          "4",
+          "8"
         ],
         "correct_index": 0,
         "hints": [
+          "Every prime exponent may include zero.",
           "Choose exponents 0..2 and 0..1."
         ],
         "explanation": "3×2=6."
@@ -11656,10 +11972,12 @@
         "options": [
           "8 east",
           "4 west",
-          "0"
+          "0",
+          "4 east"
         ],
         "correct_index": 2,
         "hints": [
+          "Net displacement depends on ending position.",
           "Opposite moves cancel."
         ],
         "explanation": "Final position equals start."
@@ -11670,12 +11988,14 @@
         "id": "kinetic.batch09.reasoning.001.v1.check",
         "question": "3 east and 4 north: straight distance?",
         "options": [
+          "7",
+          "12",
           "1",
-          "5",
-          "7"
+          "5"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The straight line is the hypotenuse, not the sum of the legs.",
           "Use a right triangle."
         ],
         "explanation": "sqrt(9+16)=5."
@@ -11730,12 +12050,14 @@
         "id": "kinetic.batch09.reasoning.002.v1.practice",
         "question": "3 east and 4 north: straight distance?",
         "options": [
-          "1",
           "5",
-          "7"
+          "7",
+          "12",
+          "1"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "The straight line is the hypotenuse, not the sum of the legs.",
           "Use a right triangle."
         ],
         "explanation": "sqrt(9+16)=5."
@@ -11746,12 +12068,14 @@
         "id": "kinetic.batch09.reasoning.002.v1.check",
         "question": "Facing north, turn right twice: face?",
         "options": [
+          "North",
           "South",
           "East",
           "West"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Track the direction after each turn.",
           "Each right turn is 90 degrees."
         ],
         "explanation": "North→east→south."
@@ -11806,12 +12130,14 @@
         "id": "kinetic.batch09.reasoning.003.v1.practice",
         "question": "Facing north, turn right twice: face?",
         "options": [
+          "West",
+          "North",
           "South",
-          "East",
-          "West"
+          "East"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Track the direction after each turn.",
           "Each right turn is 90 degrees."
         ],
         "explanation": "North→east→south."
@@ -11822,12 +12148,14 @@
         "id": "kinetic.batch09.reasoning.003.v1.check",
         "question": "Walk 4 east, 4 west: net displacement?",
         "options": [
-          "8 east",
           "4 west",
-          "0"
+          "0",
+          "4 east",
+          "8 east"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Net displacement depends on ending position.",
           "Opposite moves cancel."
         ],
         "explanation": "Final position equals start."
@@ -11882,12 +12210,14 @@
         "id": "kinetic.batch09.reasoning.004.v1.practice",
         "question": "All coders are learners. Must all learners be coders?",
         "options": [
+          "Only if no learner exists",
           "Yes",
           "Only if some coders exist",
           "No"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "The statement does not constrain every member of the larger set.",
           "A subset need not equal the superset."
         ],
         "explanation": "A learner outside coders is possible."
@@ -11898,12 +12228,14 @@
         "id": "kinetic.batch09.reasoning.004.v1.check",
         "question": "Some A are B; all B are C. Some A are C?",
         "options": [
-          "Cannot infer",
           "Yes",
-          "No"
+          "No",
+          "Only if every A is B",
+          "Cannot infer"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Use the member whose existence is explicitly asserted.",
           "Follow the existing A-B member."
         ],
         "explanation": "It is also C."
@@ -11960,10 +12292,12 @@
         "options": [
           "Cannot infer",
           "Yes",
-          "No"
+          "No",
+          "Only if every A is B"
         ],
         "correct_index": 1,
         "hints": [
+          "Use the member whose existence is explicitly asserted.",
           "Follow the existing A-B member."
         ],
         "explanation": "It is also C."
@@ -11974,12 +12308,14 @@
         "id": "kinetic.batch09.reasoning.005.v1.check",
         "question": "No A are B; all C are A. Any C in B?",
         "options": [
+          "Only one",
+          "Only if C has exactly two members",
           "No",
-          "Yes",
-          "Only one"
+          "Yes"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A member of C would also have to be in A.",
           "C is contained in A."
         ],
         "explanation": "A and B are disjoint."
@@ -12034,12 +12370,14 @@
         "id": "kinetic.batch09.reasoning.006.v1.practice",
         "question": "No A are B; all C are A. Any C in B?",
         "options": [
-          "No",
           "Yes",
-          "Only one"
+          "Only one",
+          "Only if C has exactly two members",
+          "No"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "A member of C would also have to be in A.",
           "C is contained in A."
         ],
         "explanation": "A and B are disjoint."
@@ -12052,10 +12390,12 @@
         "options": [
           "Yes",
           "Only if some coders exist",
-          "No"
+          "No",
+          "Only if no learner exists"
         ],
         "correct_index": 2,
         "hints": [
+          "The statement does not constrain every member of the larger set.",
           "A subset need not equal the superset."
         ],
         "explanation": "A learner outside coders is possible."
@@ -12110,12 +12450,14 @@
         "id": "kinetic.batch09.reasoning.007.v1.practice",
         "question": "P taller than Q; Q taller than R: tallest?",
         "options": [
+          "P",
+          "All are equal",
           "Q",
-          "R",
-          "P"
+          "R"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Combine the two strict comparisons.",
           "Follow the chain."
         ],
         "explanation": "P>Q>R."
@@ -12128,10 +12470,12 @@
         "options": [
           "C",
           "Cannot determine",
-          "A"
+          "A",
+          "They must be tied"
         ],
         "correct_index": 1,
         "hints": [
+          "A and C share a comparison with B but not with one another.",
           "No comparison links A and C."
         ],
         "explanation": "Either relative order is consistent."
@@ -12186,12 +12530,14 @@
         "id": "kinetic.batch09.reasoning.008.v1.practice",
         "question": "A ahead of B; C ahead of B: who is ahead, A or C?",
         "options": [
+          "They must be tied",
           "C",
           "Cannot determine",
           "A"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "A and C share a comparison with B but not with one another.",
           "No comparison links A and C."
         ],
         "explanation": "Either relative order is consistent."
@@ -12202,12 +12548,14 @@
         "id": "kinetic.batch09.reasoning.008.v1.check",
         "question": "7th from front in 20 people: rank from back?",
         "options": [
-          "14th",
           "13th",
-          "7th"
+          "7th",
+          "15th",
+          "14th"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "A person is counted from both ends.",
           "Use total−front+1."
         ],
         "explanation": "20−7+1=14."
@@ -12264,10 +12612,12 @@
         "options": [
           "14th",
           "13th",
-          "7th"
+          "7th",
+          "15th"
         ],
         "correct_index": 0,
         "hints": [
+          "A person is counted from both ends.",
           "Use total−front+1."
         ],
         "explanation": "20−7+1=14."
@@ -12278,12 +12628,14 @@
         "id": "kinetic.batch09.reasoning.009.v1.check",
         "question": "P taller than Q; Q taller than R: tallest?",
         "options": [
+          "All are equal",
           "Q",
           "R",
           "P"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Combine the two strict comparisons.",
           "Follow the chain."
         ],
         "explanation": "P>Q>R."
@@ -12338,12 +12690,14 @@
         "id": "kinetic.batch09.reasoning.010.v1.practice",
         "question": "A before B; slots 1,2 only: A's slot?",
         "options": [
-          "2",
           "Either",
-          "1"
+          "1",
+          "Neither slot",
+          "2"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "A strict ordering cannot put both people in the same slot.",
           "Only one ordering satisfies before."
         ],
         "explanation": "A must precede B."
@@ -12354,12 +12708,14 @@
         "id": "kinetic.batch09.reasoning.010.v1.check",
         "question": "A not Monday, B not Tuesday; each gets one of Mon/Tue: A?",
         "options": [
+          "Wednesday",
           "Either",
           "Tuesday",
           "Monday"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The schedule only contains two allowed days.",
           "Eliminate Monday for A."
         ],
         "explanation": "B then takes Monday."
@@ -12414,12 +12770,14 @@
         "id": "kinetic.batch09.reasoning.011.v1.practice",
         "question": "A not Monday, B not Tuesday; each gets one of Mon/Tue: A?",
         "options": [
+          "Monday",
+          "Wednesday",
           "Either",
-          "Tuesday",
-          "Monday"
+          "Tuesday"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The schedule only contains two allowed days.",
           "Eliminate Monday for A."
         ],
         "explanation": "B then takes Monday."
@@ -12432,10 +12790,12 @@
         "options": [
           "4",
           "1",
-          "3"
+          "3",
+          "2"
         ],
         "correct_index": 0,
         "hints": [
+          "The slot occupied by A is also forbidden.",
           "Remove 1,2,3."
         ],
         "explanation": "Only 4 remains."
@@ -12490,12 +12850,14 @@
         "id": "kinetic.batch09.reasoning.012.v1.practice",
         "question": "A at slot 2 of 1..4, B cannot be adjacent or same: B?",
         "options": [
+          "2",
           "4",
           "1",
           "3"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "The slot occupied by A is also forbidden.",
           "Remove 1,2,3."
         ],
         "explanation": "Only 4 remains."
@@ -12506,12 +12868,14 @@
         "id": "kinetic.batch09.reasoning.012.v1.check",
         "question": "A before B; slots 1,2 only: A's slot?",
         "options": [
+          "1",
+          "Neither slot",
           "2",
-          "Either",
-          "1"
+          "Either"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "A strict ordering cannot put both people in the same slot.",
           "Only one ordering satisfies before."
         ],
         "explanation": "A must precede B."
@@ -12568,10 +12932,12 @@
         "options": [
           "Yes",
           "Only on Friday",
-          "No"
+          "No",
+          "Only if signing happened after approval"
         ],
         "correct_index": 2,
         "hints": [
+          "A sufficient condition does not establish its converse.",
           "The converse is not given."
         ],
         "explanation": "Signing may occur for another reason."
@@ -12582,12 +12948,14 @@
         "id": "kinetic.batch09.reasoning.013.v1.check",
         "question": "If approved then signed. Not signed: approved?",
         "options": [
+          "Yes",
+          "Approval is automatic",
           "Unknown",
-          "No",
-          "Yes"
+          "No"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Assume the rule is true and consider what approval would imply.",
           "Use the contrapositive."
         ],
         "explanation": "Approval would imply signing."
@@ -12642,12 +13010,14 @@
         "id": "kinetic.batch09.reasoning.014.v1.practice",
         "question": "If approved then signed. Not signed: approved?",
         "options": [
-          "Unknown",
           "No",
-          "Yes"
+          "Yes",
+          "Approval is automatic",
+          "Unknown"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Assume the rule is true and consider what approval would imply.",
           "Use the contrapositive."
         ],
         "explanation": "Approval would imply signing."
@@ -12658,12 +13028,14 @@
         "id": "kinetic.batch09.reasoning.014.v1.check",
         "question": "If server fails, alarm rings. Alarm rings: server failed?",
         "options": [
+          "Only if the alarm is loud",
           "Not necessarily",
           "Always",
           "Never"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "The premise gives one possible cause, not all possible causes.",
           "Other alarm triggers may exist."
         ],
         "explanation": "Affirming the consequent is invalid."
@@ -12718,12 +13090,14 @@
         "id": "kinetic.batch09.reasoning.015.v1.practice",
         "question": "If server fails, alarm rings. Alarm rings: server failed?",
         "options": [
+          "Never",
+          "Only if the alarm is loud",
           "Not necessarily",
-          "Always",
-          "Never"
+          "Always"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "The premise gives one possible cause, not all possible causes.",
           "Other alarm triggers may exist."
         ],
         "explanation": "Affirming the consequent is invalid."
@@ -12734,12 +13108,14 @@
         "id": "kinetic.batch09.reasoning.015.v1.check",
         "question": "If approved then signed. Signed: necessarily approved?",
         "options": [
-          "Yes",
           "Only on Friday",
-          "No"
+          "No",
+          "Only if signing happened after approval",
+          "Yes"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "A sufficient condition does not establish its converse.",
           "The converse is not given."
         ],
         "explanation": "Signing may occur for another reason."
@@ -12786,20 +13162,22 @@
     },
     "worked_example": {
       "title": "Singular head",
-      "problem": "Choose: The list of tasks ___ ready.",
+      "problem": "Choose the present-tense form: The list of tasks ___ ready.",
       "explanation": "Singular list takes is."
     },
     "interactive_practice": [
       {
         "id": "kinetic.batch09.verbal.001.v1.practice",
-        "question": "Choose: The list of tasks ___ ready.",
+        "question": "Choose the present-tense form: The list of tasks ___ ready.",
         "options": [
+          "have",
           "are",
           "were",
           "is"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Identify the subject and use the requested present tense.",
           "The head noun is list."
         ],
         "explanation": "Singular list takes is."
@@ -12808,14 +13186,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.verbal.001.v1.check",
-        "question": "Choose: The results of the test ___ available.",
+        "question": "Choose the present-tense form: The results of the test ___ available.",
         "options": [
-          "was",
           "are",
-          "is"
+          "is",
+          "has",
+          "was"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Ignore the intervening prepositional phrase.",
           "The head noun is results."
         ],
         "explanation": "Plural results takes are."
@@ -12862,20 +13242,22 @@
     },
     "worked_example": {
       "title": "Plural head",
-      "problem": "Choose: The results of the test ___ available.",
+      "problem": "Choose the present-tense form: The results of the test ___ available.",
       "explanation": "Plural results takes are."
     },
     "interactive_practice": [
       {
         "id": "kinetic.batch09.verbal.002.v1.practice",
-        "question": "Choose: The results of the test ___ available.",
+        "question": "Choose the present-tense form: The results of the test ___ available.",
         "options": [
           "was",
           "are",
-          "is"
+          "is",
+          "has"
         ],
         "correct_index": 1,
         "hints": [
+          "Ignore the intervening prepositional phrase.",
           "The head noun is results."
         ],
         "explanation": "Plural results takes are."
@@ -12884,14 +13266,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.verbal.002.v1.check",
-        "question": "Choose: The list of tasks ___ ready.",
+        "question": "Choose the present-tense form: The list of tasks ___ ready.",
         "options": [
           "is",
           "are",
-          "were"
+          "were",
+          "have"
         ],
         "correct_index": 0,
         "hints": [
+          "Identify the subject and use the requested present tense.",
           "The head noun is list."
         ],
         "explanation": "Singular list takes is."
@@ -12946,12 +13330,14 @@
         "id": "kinetic.batch09.verbal.003.v1.practice",
         "question": "A: The server failed. B: Consequently, requests timed out. Order?",
         "options": [
-          "B,A",
           "Either",
-          "A,B"
+          "A,B",
+          "Neither sentence is needed",
+          "B,A"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Find the event that the transition refers back to.",
           "Consequently introduces an effect."
         ],
         "explanation": "The failure precedes its consequence."
@@ -12962,12 +13348,14 @@
         "id": "kinetic.batch09.verbal.003.v1.check",
         "question": "A: A new policy was announced. B: This policy applies tomorrow. Order?",
         "options": [
+          "Neither sentence follows the other",
           "Either",
           "A,B",
           "B,A"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Find the noun phrase that introduces the referent.",
           "This policy needs an antecedent."
         ],
         "explanation": "A introduces what B references."
@@ -13022,12 +13410,14 @@
         "id": "kinetic.batch09.verbal.004.v1.practice",
         "question": "A: A new policy was announced. B: This policy applies tomorrow. Order?",
         "options": [
+          "B,A",
+          "Neither sentence follows the other",
           "Either",
-          "A,B",
-          "B,A"
+          "A,B"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Find the noun phrase that introduces the referent.",
           "This policy needs an antecedent."
         ],
         "explanation": "A introduces what B references."
@@ -13038,12 +13428,14 @@
         "id": "kinetic.batch09.verbal.004.v1.check",
         "question": "A: The server failed. B: Consequently, requests timed out. Order?",
         "options": [
+          "Either",
+          "Neither sentence is needed",
           "A,B",
-          "B,A",
-          "Either"
+          "B,A"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Find the event that the transition refers back to.",
           "Consequently introduces an effect."
         ],
         "explanation": "The failure precedes its consequence."
@@ -13098,12 +13490,14 @@
         "id": "kinetic.batch09.verbal.005.v1.practice",
         "question": "Although others were nervous, Mira remained composed. Composed means?",
         "options": [
+          "Confused",
           "Angry",
           "Careless",
           "Calm"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "The conjunction signals a contrast in emotional state.",
           "Contrast with nervous."
         ],
         "explanation": "Composed here means calm."
@@ -13114,12 +13508,14 @@
         "id": "kinetic.batch09.verbal.005.v1.check",
         "question": "The instructions were ambiguous, so teams interpreted them differently. Ambiguous means?",
         "options": [
-          "Unimportant",
           "Open to multiple meanings",
-          "Very precise"
+          "Very precise",
+          "Outdated",
+          "Unimportant"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Look for the consequence that explains the adjective.",
           "Different interpretations are the clue."
         ],
         "explanation": "Ambiguous language permits multiple interpretations."
@@ -13176,10 +13572,12 @@
         "options": [
           "Unimportant",
           "Open to multiple meanings",
-          "Very precise"
+          "Very precise",
+          "Outdated"
         ],
         "correct_index": 1,
         "hints": [
+          "Look for the consequence that explains the adjective.",
           "Different interpretations are the clue."
         ],
         "explanation": "Ambiguous language permits multiple interpretations."
@@ -13192,10 +13590,12 @@
         "options": [
           "Calm",
           "Angry",
-          "Careless"
+          "Careless",
+          "Confused"
         ],
         "correct_index": 0,
         "hints": [
+          "The conjunction signals a contrast in emotional state.",
           "Contrast with nervous."
         ],
         "explanation": "Composed here means calm."
@@ -13250,12 +13650,14 @@
         "id": "kinetic.batch09.verbal.007.v1.practice",
         "question": "Passage: Some interns prefer remote work. Supported claim?",
         "options": [
-          "All interns prefer remote work",
           "No interns prefer office work",
-          "At least one intern prefers remote work"
+          "At least one intern prefers remote work",
+          "Every intern has worked remotely",
+          "All interns prefer remote work"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Do not strengthen an existential statement into a universal one.",
           "Some establishes existence."
         ],
         "explanation": "It does not establish universal preference."
@@ -13266,12 +13668,14 @@
         "id": "kinetic.batch09.verbal.007.v1.check",
         "question": "Passage: Sales rose while advertising increased. Supported claim?",
         "options": [
+          "Neither changed",
           "Sales caused advertising",
           "Both increased",
           "Advertising certainly caused all growth"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Identify exactly what the passage reports about each variable.",
           "While describes co-occurrence."
         ],
         "explanation": "The passage supplies no causal proof."
@@ -13326,12 +13730,14 @@
         "id": "kinetic.batch09.verbal.008.v1.practice",
         "question": "Passage: Sales rose while advertising increased. Supported claim?",
         "options": [
+          "Advertising certainly caused all growth",
+          "Neither changed",
           "Sales caused advertising",
-          "Both increased",
-          "Advertising certainly caused all growth"
+          "Both increased"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Identify exactly what the passage reports about each variable.",
           "While describes co-occurrence."
         ],
         "explanation": "The passage supplies no causal proof."
@@ -13342,12 +13748,14 @@
         "id": "kinetic.batch09.verbal.008.v1.check",
         "question": "Passage: Some interns prefer remote work. Supported claim?",
         "options": [
+          "No interns prefer office work",
+          "Every intern has worked remotely",
           "At least one intern prefers remote work",
-          "All interns prefer remote work",
-          "No interns prefer office work"
+          "All interns prefer remote work"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Do not strengthen an existential statement into a universal one.",
           "Some establishes existence."
         ],
         "explanation": "It does not establish universal preference."
@@ -13402,12 +13810,14 @@
         "id": "kinetic.batch09.verbal.009.v1.practice",
         "question": "Which request is clearest?",
         "options": [
+          "Please send something when possible.",
           "Send it soon.",
           "Do the needful.",
           "Please send the report by Tuesday."
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "A good request identifies both the deliverable and timing.",
           "Identify action and deadline."
         ],
         "explanation": "The first specifies both report and time."
@@ -13418,12 +13828,14 @@
         "id": "kinetic.batch09.verbal.009.v1.check",
         "question": "Which follow-up is most appropriate?",
         "options": [
-          "Reply now or else.",
           "Could you confirm whether the report is ready?",
-          "Why are you ignoring me?"
+          "Why are you ignoring me?",
+          "I assume you finished without telling me.",
+          "Reply now or else."
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "A follow-up should seek information rather than presume intent.",
           "Use neutral wording and clear question."
         ],
         "explanation": "The first requests status without accusation."
@@ -13480,10 +13892,12 @@
         "options": [
           "Reply now or else.",
           "Could you confirm whether the report is ready?",
-          "Why are you ignoring me?"
+          "Why are you ignoring me?",
+          "I assume you finished without telling me."
         ],
         "correct_index": 1,
         "hints": [
+          "A follow-up should seek information rather than presume intent.",
           "Use neutral wording and clear question."
         ],
         "explanation": "The first requests status without accusation."
@@ -13496,10 +13910,12 @@
         "options": [
           "Please send the report by Tuesday.",
           "Send it soon.",
-          "Do the needful."
+          "Do the needful.",
+          "Please send something when possible."
         ],
         "correct_index": 0,
         "hints": [
+          "A good request identifies both the deliverable and timing.",
           "Identify action and deadline."
         ],
         "explanation": "The first specifies both report and time."
@@ -13554,12 +13970,14 @@
         "id": "kinetic.batch09.hr.001.v1.practice",
         "question": "Which is an action statement?",
         "options": [
-          "The deadline was Friday.",
           "The app became more reliable.",
-          "I added input validation and tests."
+          "I added input validation and tests.",
+          "We had to deliver the app.",
+          "The deadline was Friday."
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Separate assigned responsibilities from actions performed.",
           "Action describes what you did."
         ],
         "explanation": "Adding validation and tests is a specific contribution."
@@ -13570,12 +13988,14 @@
         "id": "kinetic.batch09.hr.001.v1.check",
         "question": "Which is a stronger honest result if measured?",
         "options": [
+          "It probably helped a lot.",
           "Everything was perfect.",
           "Failed test cases fell from 8 to 1.",
           "I am the best developer."
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "A measurable observation is stronger than speculation.",
           "Prefer observed outcomes."
         ],
         "explanation": "The measured before/after is concrete."
@@ -13630,12 +14050,14 @@
         "id": "kinetic.batch09.hr.002.v1.practice",
         "question": "Which is a stronger honest result if measured?",
         "options": [
+          "I am the best developer.",
+          "It probably helped a lot.",
           "Everything was perfect.",
-          "Failed test cases fell from 8 to 1.",
-          "I am the best developer."
+          "Failed test cases fell from 8 to 1."
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "A measurable observation is stronger than speculation.",
           "Prefer observed outcomes."
         ],
         "explanation": "The measured before/after is concrete."
@@ -13646,12 +14068,14 @@
         "id": "kinetic.batch09.hr.002.v1.check",
         "question": "Which is an action statement?",
         "options": [
+          "The app became more reliable.",
+          "We had to deliver the app.",
           "I added input validation and tests.",
-          "The deadline was Friday.",
-          "The app became more reliable."
+          "The deadline was Friday."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Separate assigned responsibilities from actions performed.",
           "Action describes what you did."
         ],
         "explanation": "Adding validation and tests is a specific contribution."
@@ -13706,12 +14130,14 @@
         "id": "kinetic.batch09.hr.003.v1.practice",
         "question": "A teammate prefers a different design. Best first response?",
         "options": [
+          "Ask them to withdraw their design immediately.",
           "Insist on my design.",
           "Ignore their input.",
           "Compare requirements and trade-offs together."
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Begin with the shared objective rather than personal preference.",
           "Seek shared criteria."
         ],
         "explanation": "Joint evaluation addresses the disagreement."
@@ -13722,12 +14148,14 @@
         "id": "kinetic.batch09.hr.003.v1.check",
         "question": "Team cannot agree after discussion. Next constructive step?",
         "options": [
-          "Hide the issue.",
           "Escalate with options and evidence to the decision owner.",
-          "Attack the teammate."
+          "Attack the teammate.",
+          "Let the loudest person decide.",
+          "Hide the issue."
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "A decision owner should receive the competing options.",
           "Use an agreed decision process."
         ],
         "explanation": "Escalation with evidence supports resolution."
@@ -13784,10 +14212,12 @@
         "options": [
           "Hide the issue.",
           "Escalate with options and evidence to the decision owner.",
-          "Attack the teammate."
+          "Attack the teammate.",
+          "Let the loudest person decide."
         ],
         "correct_index": 1,
         "hints": [
+          "A decision owner should receive the competing options.",
           "Use an agreed decision process."
         ],
         "explanation": "Escalation with evidence supports resolution."
@@ -13800,10 +14230,12 @@
         "options": [
           "Compare requirements and trade-offs together.",
           "Insist on my design.",
-          "Ignore their input."
+          "Ignore their input.",
+          "Ask them to withdraw their design immediately."
         ],
         "correct_index": 0,
         "hints": [
+          "Begin with the shared objective rather than personal preference.",
           "Seek shared criteria."
         ],
         "explanation": "Joint evaluation addresses the disagreement."
@@ -13858,12 +14290,14 @@
         "id": "kinetic.batch09.hr.005.v1.practice",
         "question": "Which response demonstrates ownership?",
         "options": [
-          "The team was useless.",
           "I never fail.",
-          "I underestimated testing and revised my estimates."
+          "I underestimated testing and revised my estimates.",
+          "I left the problem for someone else.",
+          "The team was useless."
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "Look for a personal responsibility and a concrete change.",
           "Name your role and adjustment."
         ],
         "explanation": "It acknowledges the error and improvement."
@@ -13874,12 +14308,14 @@
         "id": "kinetic.batch09.hr.005.v1.check",
         "question": "Which learning is most concrete?",
         "options": [
+          "I deleted the failing input.",
           "I removed all tests.",
           "I added a regression test for the failing input.",
           "I will try harder."
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The improvement should prevent the same failure from returning.",
           "Choose a prevention mechanism."
         ],
         "explanation": "A regression test guards against recurrence."
@@ -13934,12 +14370,14 @@
         "id": "kinetic.batch09.hr.006.v1.practice",
         "question": "Which learning is most concrete?",
         "options": [
+          "I will try harder.",
+          "I deleted the failing input.",
           "I removed all tests.",
-          "I added a regression test for the failing input.",
-          "I will try harder."
+          "I added a regression test for the failing input."
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The improvement should prevent the same failure from returning.",
           "Choose a prevention mechanism."
         ],
         "explanation": "A regression test guards against recurrence."
@@ -13950,12 +14388,14 @@
         "id": "kinetic.batch09.hr.006.v1.check",
         "question": "Which response demonstrates ownership?",
         "options": [
+          "I never fail.",
+          "I left the problem for someone else.",
           "I underestimated testing and revised my estimates.",
-          "The team was useless.",
-          "I never fail."
+          "The team was useless."
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "Look for a personal responsibility and a concrete change.",
           "Name your role and adjustment."
         ],
         "explanation": "It acknowledges the error and improvement."
@@ -14002,20 +14442,22 @@
     },
     "worked_example": {
       "title": "Count filter",
-      "problem": "Groups A has 3 rows, B has 1; HAVING COUNT(*)>=2 keeps?",
+      "problem": "Groups A and B are the only groups; A has 3 rows, B has 1. HAVING COUNT(*)>=2 keeps?",
       "explanation": "Only A meets the threshold."
     },
     "interactive_practice": [
       {
         "id": "kinetic.batch09.sql.001.v1.practice",
-        "question": "Groups A has 3 rows, B has 1; HAVING COUNT(*)>=2 keeps?",
+        "question": "Groups A and B are the only groups; A has 3 rows, B has 1. HAVING COUNT(*)>=2 keeps?",
         "options": [
+          "Neither group",
           "B",
           "Both",
           "A"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "Compare each group's count against the same threshold.",
           "Evaluate each group count."
         ],
         "explanation": "Only A meets the threshold."
@@ -14026,12 +14468,14 @@
         "id": "kinetic.batch09.sql.001.v1.check",
         "question": "Which clause removes individual rows with salary below 100?",
         "options": [
-          "ORDER BY",
           "WHERE",
-          "HAVING"
+          "HAVING",
+          "GROUP BY",
+          "ORDER BY"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Individual salary values are available before aggregate calculation.",
           "Filter before grouping."
         ],
         "explanation": "WHERE salary>=100 filters input rows."
@@ -14088,10 +14532,12 @@
         "options": [
           "ORDER BY",
           "WHERE",
-          "HAVING"
+          "HAVING",
+          "GROUP BY"
         ],
         "correct_index": 1,
         "hints": [
+          "Individual salary values are available before aggregate calculation.",
           "Filter before grouping."
         ],
         "explanation": "WHERE salary>=100 filters input rows."
@@ -14102,12 +14548,14 @@
         "id": "kinetic.batch09.sql.002.v1.check",
         "question": "Which clause tests AVG(score)>70 per class?",
         "options": [
+          "DISTINCT",
+          "ORDER BY",
           "HAVING",
-          "WHERE directly with AVG",
-          "DISTINCT"
+          "WHERE directly with AVG"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A group-level aggregate is not an individual row value.",
           "The average is computed per group."
         ],
         "explanation": "HAVING filters aggregated groups."
@@ -14162,12 +14610,14 @@
         "id": "kinetic.batch09.sql.003.v1.practice",
         "question": "Which clause tests AVG(score)>70 per class?",
         "options": [
-          "HAVING",
           "WHERE directly with AVG",
-          "DISTINCT"
+          "DISTINCT",
+          "ORDER BY",
+          "HAVING"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "A group-level aggregate is not an individual row value.",
           "The average is computed per group."
         ],
         "explanation": "HAVING filters aggregated groups."
@@ -14176,14 +14626,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.sql.003.v1.check",
-        "question": "Groups A has 3 rows, B has 1; HAVING COUNT(*)>=2 keeps?",
+        "question": "Groups A and B are the only groups; A has 3 rows, B has 1. HAVING COUNT(*)>=2 keeps?",
         "options": [
           "B",
           "Both",
-          "A"
+          "A",
+          "Neither group"
         ],
         "correct_index": 2,
         "hints": [
+          "Compare each group's count against the same threshold.",
           "Evaluate each group count."
         ],
         "explanation": "Only A meets the threshold."
@@ -14238,12 +14690,14 @@
         "id": "kinetic.batch09.sql.004.v1.practice",
         "question": "One customer has three orders; WHERE EXISTS matching order returns customer how many times from one outer row?",
         "options": [
+          "1",
+          "2",
           "3",
-          "0",
-          "1"
+          "0"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "A correlated existence predicate does not produce a join row per match.",
           "EXISTS is boolean."
         ],
         "explanation": "One qualifying outer row remains one."
@@ -14256,10 +14710,12 @@
         "options": [
           "Only if order count is NULL",
           "Yes",
-          "No"
+          "No",
+          "Only if the customer's name is unique"
         ],
         "correct_index": 1,
         "hints": [
+          "Focus on the presence or absence of matching order rows.",
           "Negate the existence test."
         ],
         "explanation": "No matching row makes NOT EXISTS true."
@@ -14314,12 +14770,14 @@
         "id": "kinetic.batch09.sql.005.v1.practice",
         "question": "Customer has no orders; WHERE NOT EXISTS matching order includes them?",
         "options": [
+          "Only if the customer's name is unique",
           "Only if order count is NULL",
           "Yes",
           "No"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Focus on the presence or absence of matching order rows.",
           "Negate the existence test."
         ],
         "explanation": "No matching row makes NOT EXISTS true."
@@ -14330,12 +14788,14 @@
         "id": "kinetic.batch09.sql.005.v1.check",
         "question": "For EXISTS(SELECT 1 FROM orders WHERE ...), what matters?",
         "options": [
-          "Whether a row exists",
           "Whether 1 is the order ID",
-          "Total order amount"
+          "Total order amount",
+          "The column name returned by the subquery",
+          "Whether a row exists"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "EXISTS does not consume the subquery's selected value.",
           "EXISTS checks row presence."
         ],
         "explanation": "The selected literal does not determine the match."
@@ -14392,10 +14852,12 @@
         "options": [
           "Whether a row exists",
           "Whether 1 is the order ID",
-          "Total order amount"
+          "Total order amount",
+          "The column name returned by the subquery"
         ],
         "correct_index": 0,
         "hints": [
+          "EXISTS does not consume the subquery's selected value.",
           "EXISTS checks row presence."
         ],
         "explanation": "The selected literal does not determine the match."
@@ -14406,12 +14868,14 @@
         "id": "kinetic.batch09.sql.006.v1.check",
         "question": "One customer has three orders; WHERE EXISTS matching order returns customer how many times from one outer row?",
         "options": [
+          "2",
           "3",
           "0",
           "1"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "A correlated existence predicate does not produce a join row per match.",
           "EXISTS is boolean."
         ],
         "explanation": "One qualifying outer row remains one."
@@ -14466,12 +14930,14 @@
         "id": "kinetic.batch09.sql.007.v1.practice",
         "question": "Query A returns [1,2], B [2,3]: UNION result distinct values?",
         "options": [
-          "1,2,2,3",
           "2",
-          "1,2,3"
+          "1,2,3",
+          "1,3",
+          "1,2,2,3"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "The repeated value should occur once, not disappear completely.",
           "Remove repeated rows."
         ],
         "explanation": "The union contains three distinct values."
@@ -14480,14 +14946,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.sql.007.v1.check",
-        "question": "Same inputs: UNION ALL row count?",
+        "question": "Query A returns two rows [1,2], query B returns two rows [2,3]: UNION ALL row count?",
         "options": [
+          "5",
           "2",
           "4",
           "3"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Count every returned row from both queries.",
           "Keep both occurrences of 2."
         ],
         "explanation": "2+2=4."
@@ -14534,20 +15002,22 @@
     },
     "worked_example": {
       "title": "Union all",
-      "problem": "Same inputs: UNION ALL row count?",
+      "problem": "Query A returns two rows [1,2], query B returns two rows [2,3]: UNION ALL row count?",
       "explanation": "2+2=4."
     },
     "interactive_practice": [
       {
         "id": "kinetic.batch09.sql.008.v1.practice",
-        "question": "Same inputs: UNION ALL row count?",
+        "question": "Query A returns two rows [1,2], query B returns two rows [2,3]: UNION ALL row count?",
         "options": [
+          "3",
+          "5",
           "2",
-          "4",
-          "3"
+          "4"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Count every returned row from both queries.",
           "Keep both occurrences of 2."
         ],
         "explanation": "2+2=4."
@@ -14560,10 +15030,12 @@
         "options": [
           "No",
           "Yes",
-          "Only if values are unique"
+          "Only if values are unique",
+          "Only if the query uses DISTINCT"
         ],
         "correct_index": 0,
         "hints": [
+          "The shape of the two outputs must align before combining them.",
           "Set operations align column positions."
         ],
         "explanation": "Both inputs need the same column count."
@@ -14618,12 +15090,14 @@
         "id": "kinetic.batch09.sql.009.v1.practice",
         "question": "First query returns two columns, second one: valid UNION directly?",
         "options": [
+          "Only if the query uses DISTINCT",
           "No",
           "Yes",
           "Only if values are unique"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "The shape of the two outputs must align before combining them.",
           "Set operations align column positions."
         ],
         "explanation": "Both inputs need the same column count."
@@ -14634,12 +15108,14 @@
         "id": "kinetic.batch09.sql.009.v1.check",
         "question": "Query A returns [1,2], B [2,3]: UNION result distinct values?",
         "options": [
+          "1,2,3",
+          "1,3",
           "1,2,2,3",
-          "2",
-          "1,2,3"
+          "2"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "The repeated value should occur once, not disappear completely.",
           "Remove repeated rows."
         ],
         "explanation": "The union contains three distinct values."
@@ -14696,10 +15172,12 @@
         "options": [
           "Only inserting unrelated columns",
           "Always returning every row",
-          "Frequent selective customer_id lookups"
+          "Frequent selective customer_id lookups",
+          "Frequent selective lookups by an unrelated column"
         ],
         "correct_index": 2,
         "hints": [
+          "The indexed key should help locate the desired rows.",
           "Index usefulness depends on selectivity."
         ],
         "explanation": "Selective lookup may avoid scanning most rows."
@@ -14710,12 +15188,14 @@
         "id": "kinetic.batch09.dbms.001.v1.check",
         "question": "Adding many indexes generally adds what?",
         "options": [
+          "Guaranteed zero storage",
+          "Guaranteed faster writes",
           "Automatic normalization",
-          "Write maintenance cost",
-          "Guaranteed zero storage"
+          "Write maintenance cost"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "An index is an additional maintained data structure.",
           "Indexes must stay consistent with changes."
         ],
         "explanation": "Inserts and updates may maintain index entries."
@@ -14770,12 +15250,14 @@
         "id": "kinetic.batch09.dbms.002.v1.practice",
         "question": "Adding many indexes generally adds what?",
         "options": [
-          "Automatic normalization",
           "Write maintenance cost",
-          "Guaranteed zero storage"
+          "Guaranteed zero storage",
+          "Guaranteed faster writes",
+          "Automatic normalization"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "An index is an additional maintained data structure.",
           "Indexes must stay consistent with changes."
         ],
         "explanation": "Inserts and updates may maintain index entries."
@@ -14786,12 +15268,14 @@
         "id": "kinetic.batch09.dbms.002.v1.check",
         "question": "Does an ordinary nonunique index enforce uniqueness?",
         "options": [
+          "Only when there are two records",
           "No",
           "Yes",
           "Only for integers"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "A uniqueness rule must be enforced explicitly.",
           "Distinguish index type from constraint."
         ],
         "explanation": "A nonunique index permits duplicate keys."
@@ -14846,12 +15330,14 @@
         "id": "kinetic.batch09.dbms.003.v1.practice",
         "question": "Does an ordinary nonunique index enforce uniqueness?",
         "options": [
+          "Only for integers",
+          "Only when there are two records",
           "No",
-          "Yes",
-          "Only for integers"
+          "Yes"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "A uniqueness rule must be enforced explicitly.",
           "Distinguish index type from constraint."
         ],
         "explanation": "A nonunique index permits duplicate keys."
@@ -14862,12 +15348,14 @@
         "id": "kinetic.batch09.dbms.003.v1.check",
         "question": "Which workload often benefits from an index on customer_id?",
         "options": [
-          "Only inserting unrelated columns",
           "Always returning every row",
-          "Frequent selective customer_id lookups"
+          "Frequent selective customer_id lookups",
+          "Frequent selective lookups by an unrelated column",
+          "Only inserting unrelated columns"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "hints": [
+          "The indexed key should help locate the desired rows.",
           "Index usefulness depends on selectivity."
         ],
         "explanation": "Selective lookup may avoid scanning most rows."
@@ -14922,12 +15410,14 @@
         "id": "kinetic.batch09.dbms.004.v1.practice",
         "question": "Debit 100 then error before credit; both in one transaction and rollback succeeds: debit persists?",
         "options": [
+          "Only the credit persists",
           "Yes",
           "Half persists",
           "No"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "hints": [
+          "All changes are in the same successfully rolled-back transaction.",
           "Rollback cancels uncommitted work."
         ],
         "explanation": "Neither transfer change is committed."
@@ -14938,12 +15428,14 @@
         "id": "kinetic.batch09.dbms.004.v1.check",
         "question": "Reading another transaction's uncommitted update is called?",
         "options": [
-          "Index scan",
           "Dirty read",
-          "Lost file"
+          "Lost file",
+          "Phantom read",
+          "Index scan"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Check whether the observed change was committed.",
           "Identify the commit boundary."
         ],
         "explanation": "A dirty read sees uncommitted data."
@@ -15000,10 +15492,12 @@
         "options": [
           "Index scan",
           "Dirty read",
-          "Lost file"
+          "Lost file",
+          "Phantom read"
         ],
         "correct_index": 1,
         "hints": [
+          "Check whether the observed change was committed.",
           "Identify the commit boundary."
         ],
         "explanation": "A dirty read sees uncommitted data."
@@ -15014,12 +15508,14 @@
         "id": "kinetic.batch09.dbms.005.v1.check",
         "question": "Both debit and credit in one atomic transaction: success commits what?",
         "options": [
+          "Only credit",
+          "Neither change",
           "Both changes",
-          "Only debit",
-          "Only credit"
+          "Only debit"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
+          "The scenario states that the transaction commits successfully.",
           "Atomicity treats the unit as all-or-nothing."
         ],
         "explanation": "Successful commit includes both."
@@ -15074,12 +15570,14 @@
         "id": "kinetic.batch09.dbms.006.v1.practice",
         "question": "Both debit and credit in one atomic transaction: success commits what?",
         "options": [
-          "Both changes",
           "Only debit",
-          "Only credit"
+          "Only credit",
+          "Neither change",
+          "Both changes"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "The scenario states that the transaction commits successfully.",
           "Atomicity treats the unit as all-or-nothing."
         ],
         "explanation": "Successful commit includes both."
@@ -15092,10 +15590,12 @@
         "options": [
           "Yes",
           "Half persists",
-          "No"
+          "No",
+          "Only the credit persists"
         ],
         "correct_index": 2,
         "hints": [
+          "All changes are in the same successfully rolled-back transaction.",
           "Rollback cancels uncommitted work."
         ],
         "explanation": "Neither transfer change is committed."
@@ -15150,12 +15650,14 @@
         "id": "kinetic.batch09.os.001.v1.practice",
         "question": "P waits for Q, Q waits for P: cycle?",
         "options": [
+          "Yes",
+          "Only if P and Q are the same process",
           "No",
-          "Only after restart",
-          "Yes"
+          "Only after restart"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "A cycle follows directed wait dependencies back to its starting task.",
           "Follow arrows back to P."
         ],
         "explanation": "P→Q→P is a cycle."
@@ -15168,10 +15670,12 @@
         "options": [
           "All waiting",
           "Circular wait",
-          "Mutual exclusion"
+          "Mutual exclusion",
+          "Hold and wait"
         ],
         "correct_index": 1,
         "hints": [
+          "Think about which deadlock condition depends on acquisition order.",
           "A cycle would require decreasing order somewhere."
         ],
         "explanation": "Global ordering rules out circular acquisition."
@@ -15226,12 +15730,14 @@
         "id": "kinetic.batch09.os.002.v1.practice",
         "question": "If everyone acquires locks in one global increasing order, which condition is prevented?",
         "options": [
+          "Hold and wait",
           "All waiting",
           "Circular wait",
           "Mutual exclusion"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Think about which deadlock condition depends on acquisition order.",
           "A cycle would require decreasing order somewhere."
         ],
         "explanation": "Global ordering rules out circular acquisition."
@@ -15242,12 +15748,14 @@
         "id": "kinetic.batch09.os.002.v1.check",
         "question": "P waits for Q, Q waits for P: cycle?",
         "options": [
+          "Only if P and Q are the same process",
           "Yes",
           "No",
           "Only after restart"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "A cycle follows directed wait dependencies back to its starting task.",
           "Follow arrows back to P."
         ],
         "explanation": "P→Q→P is a cycle."
@@ -15294,20 +15802,22 @@
     },
     "worked_example": {
       "title": "Page offset",
-      "problem": "Page size 1024 bytes, address 2050: offset?",
+      "problem": "Page size 1024 bytes, virtual byte address 2050: offset within its page?",
       "explanation": "2050=2×1024+2."
     },
     "interactive_practice": [
       {
         "id": "kinetic.batch09.os.003.v1.practice",
-        "question": "Page size 1024 bytes, address 2050: offset?",
+        "question": "Page size 1024 bytes, virtual byte address 2050: offset within its page?",
         "options": [
           "2,050",
           "1,024",
-          "2"
+          "2",
+          "1,026"
         ],
         "correct_index": 2,
         "hints": [
+          "The offset is the position within one page.",
           "Take remainder modulo 1024."
         ],
         "explanation": "2050=2×1024+2."
@@ -15318,12 +15828,14 @@
         "id": "kinetic.batch09.os.003.v1.check",
         "question": "Virtual page 2 maps to frame 7, offset 3, page size 100: physical address?",
         "options": [
+          "203",
+          "702",
           "700",
-          "703",
-          "203"
+          "703"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Keep the within-page offset unchanged during translation.",
           "Frame base plus offset."
         ],
         "explanation": "7×100+3=703."
@@ -15378,12 +15890,14 @@
         "id": "kinetic.batch09.os.004.v1.practice",
         "question": "Virtual page 2 maps to frame 7, offset 3, page size 100: physical address?",
         "options": [
-          "700",
           "703",
-          "203"
+          "203",
+          "702",
+          "700"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Keep the within-page offset unchanged during translation.",
           "Frame base plus offset."
         ],
         "explanation": "7×100+3=703."
@@ -15392,14 +15906,16 @@
     "assessment": [
       {
         "id": "kinetic.batch09.os.004.v1.check",
-        "question": "Page size 1024 bytes, address 2050: offset?",
+        "question": "Page size 1024 bytes, virtual byte address 2050: offset within its page?",
         "options": [
-          "2",
           "2,050",
-          "1,024"
+          "1,024",
+          "1,026",
+          "2"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "The offset is the position within one page.",
           "Take remainder modulo 1024."
         ],
         "explanation": "2050=2×1024+2."
@@ -15454,12 +15970,14 @@
         "id": "kinetic.batch09.os.005.v1.practice",
         "question": "A holds a mutex; B tries to acquire it normally: what happens?",
         "options": [
+          "B waits or cannot acquire yet",
+          "B receives ownership without acquiring",
           "B enters simultaneously",
-          "A automatically exits",
-          "B waits or cannot acquire yet"
+          "A automatically exits"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "The mutex ownership contract excludes simultaneous entry.",
           "Only one owner at a time."
         ],
         "explanation": "B cannot own the locked mutex simultaneously."
@@ -15472,10 +15990,12 @@
         "options": [
           "5",
           "1",
-          "2"
+          "2",
+          "0"
         ],
         "correct_index": 1,
         "hints": [
+          "An acquire consumes a permit only when it succeeds.",
           "Subtract one per acquire."
         ],
         "explanation": "3−2=1."
@@ -15530,12 +16050,14 @@
         "id": "kinetic.batch09.os.006.v1.practice",
         "question": "Semaphore starts with 3 permits; two successful acquires, no releases: remaining?",
         "options": [
+          "0",
           "5",
           "1",
           "2"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "An acquire consumes a permit only when it succeeds.",
           "Subtract one per acquire."
         ],
         "explanation": "3−2=1."
@@ -15546,12 +16068,14 @@
         "id": "kinetic.batch09.os.006.v1.check",
         "question": "A holds a mutex; B tries to acquire it normally: what happens?",
         "options": [
+          "B receives ownership without acquiring",
           "B waits or cannot acquire yet",
           "B enters simultaneously",
           "A automatically exits"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "The mutex ownership contract excludes simultaneous entry.",
           "Only one owner at a time."
         ],
         "explanation": "B cannot own the locked mutex simultaneously."
@@ -15608,10 +16132,12 @@
         "options": [
           "No",
           "Only after copying",
-          "Yes"
+          "Yes",
+          "Only after creating a symbolic link"
         ],
         "correct_index": 2,
         "hints": [
+          "Removing one directory entry is not the same as removing every reference.",
           "Another directory entry still refers to the inode."
         ],
         "explanation": "The remaining name references the file."
@@ -15622,12 +16148,14 @@
         "id": "kinetic.batch09.os.007.v1.check",
         "question": "Which is normally metadata rather than file content?",
         "options": [
+          "The bytes in a text paragraph",
+          "The audio samples in a file",
           "A stored image pixel",
-          "Modification time",
-          "The bytes in a text paragraph"
+          "Modification time"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Distinguish information about a file from the bytes stored inside it.",
           "Metadata describes the file."
         ],
         "explanation": "Modification time describes an attribute."
@@ -15682,12 +16210,14 @@
         "id": "kinetic.batch09.os.008.v1.practice",
         "question": "Which is normally metadata rather than file content?",
         "options": [
-          "A stored image pixel",
           "Modification time",
-          "The bytes in a text paragraph"
+          "The bytes in a text paragraph",
+          "The audio samples in a file",
+          "A stored image pixel"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Distinguish information about a file from the bytes stored inside it.",
           "Metadata describes the file."
         ],
         "explanation": "Modification time describes an attribute."
@@ -15698,12 +16228,14 @@
         "id": "kinetic.batch09.os.008.v1.check",
         "question": "Two hard links to same inode; one name removed, other remains: data normally accessible?",
         "options": [
-          "Yes",
           "No",
-          "Only after copying"
+          "Only after copying",
+          "Only after creating a symbolic link",
+          "Yes"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Removing one directory entry is not the same as removing every reference.",
           "Another directory entry still refers to the inode."
         ],
         "explanation": "The remaining name references the file."
@@ -15758,12 +16290,14 @@
         "id": "kinetic.batch09.os.009.v1.practice",
         "question": "Two processes update a shared counter: what is needed to prevent lost updates?",
         "options": [
+          "Synchronization or atomic operations",
+          "Separate process names",
           "More filenames",
-          "No coordination",
-          "Synchronization or atomic operations"
+          "No coordination"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Two increments can conflict when both read the same prior value.",
           "Concurrent read-modify-write can race."
         ],
         "explanation": "Protect updates or use suitable atomic operations."
@@ -15776,10 +16310,12 @@
         "options": [
           "Random-access database table",
           "Byte stream between endpoints",
-          "Shared global variables automatically"
+          "Shared global variables automatically",
+          "A filesystem directory tree"
         ],
         "correct_index": 1,
         "hints": [
+          "A pipe connects a writer and a reader.",
           "Read and write endpoints exchange bytes."
         ],
         "explanation": "A pipe transports a byte stream."
@@ -15834,12 +16370,14 @@
         "id": "kinetic.batch09.os.010.v1.practice",
         "question": "A standard anonymous pipe provides what basic abstraction?",
         "options": [
+          "A filesystem directory tree",
           "Random-access database table",
           "Byte stream between endpoints",
           "Shared global variables automatically"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "A pipe connects a writer and a reader.",
           "Read and write endpoints exchange bytes."
         ],
         "explanation": "A pipe transports a byte stream."
@@ -15850,12 +16388,14 @@
         "id": "kinetic.batch09.os.010.v1.check",
         "question": "Two processes update a shared counter: what is needed to prevent lost updates?",
         "options": [
+          "Separate process names",
           "Synchronization or atomic operations",
           "More filenames",
           "No coordination"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Two increments can conflict when both read the same prior value.",
           "Concurrent read-modify-write can race."
         ],
         "explanation": "Protect updates or use suitable atomic operations."
@@ -15912,10 +16452,12 @@
         "options": [
           "No",
           "Only if port 443 is closed",
-          "Yes"
+          "Yes",
+          "Only after expiry"
         ],
         "correct_index": 2,
         "hints": [
+          "A positive remaining TTL indicates the cache entry has not expired.",
           "TTL is not expired."
         ],
         "explanation": "The cache may reuse the valid record."
@@ -15926,12 +16468,14 @@
         "id": "kinetic.batch09.cn.001.v1.check",
         "question": "Which record commonly maps a name to IPv4?",
         "options": [
+          "MX",
+          "TXT",
           "AAAA",
-          "A",
-          "MX"
+          "A"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The record type identifies the kind of data returned.",
           "IPv6 uses AAAA."
         ],
         "explanation": "A stores an IPv4 address."
@@ -15986,12 +16530,14 @@
         "id": "kinetic.batch09.cn.003.v1.practice",
         "question": "Which method is defined as safe for retrieval?",
         "options": [
+          "GET",
+          "PATCH",
           "POST",
-          "DELETE",
-          "GET"
+          "DELETE"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Safety is a property of the method's intended semantics.",
           "Safe means intended read-only semantics."
         ],
         "explanation": "GET requests retrieval without intended state change."
@@ -16004,10 +16550,12 @@
         "options": [
           "Always delete resource",
           "Same final resource state",
-          "Always append new objects"
+          "Always append new objects",
+          "Each request must produce an identical HTTP status"
         ],
         "correct_index": 1,
         "hints": [
+          "Idempotence concerns the effect on resource state, not identical responses.",
           "Idempotence concerns intended effect."
         ],
         "explanation": "A repeated replacement has the same intended state."
@@ -16064,10 +16612,12 @@
         "options": [
           "Compress every image",
           "Make all code bug-free",
-          "Authenticate the server identity"
+          "Authenticate the server identity",
+          "Determine the user's password"
         ],
         "correct_index": 2,
         "hints": [
+          "Encryption alone does not identify the remote endpoint.",
           "Identity is distinct from encryption."
         ],
         "explanation": "Validation helps detect impersonation."
@@ -16078,12 +16628,14 @@
         "id": "kinetic.batch09.cn.005.v1.check",
         "question": "Does valid HTTPS prevent all SQL injection bugs?",
         "options": [
+          "Yes",
+          "Only on private networks",
           "Only on mobile",
-          "No",
-          "Yes"
+          "No"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "A secure connection does not validate application query construction.",
           "Transport security is not input validation."
         ],
         "explanation": "TLS does not fix application vulnerabilities."
@@ -16138,12 +16690,14 @@
         "id": "kinetic.batch09.cn.007.v1.practice",
         "question": "What happens before a typical lease expires if connectivity continues?",
         "options": [
+          "Client attempts renewal",
+          "The server removes all routes",
           "IP is permanent forever",
-          "DNS becomes a MAC address",
-          "Client attempts renewal"
+          "DNS becomes a MAC address"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "The address is leased rather than owned permanently.",
           "A lease has a lifetime."
         ],
         "explanation": "The client normally attempts renewal."
@@ -16156,10 +16710,12 @@
         "options": [
           "TLS private key for every site",
           "Default gateway",
-          "Website HTML"
+          "Website HTML",
+          "Application source code"
         ],
         "correct_index": 1,
         "hints": [
+          "Network configuration is separate from website content.",
           "DHCP configures network parameters."
         ],
         "explanation": "Gateway information is a common option."
@@ -16216,10 +16772,12 @@
         "options": [
           "Allowed",
           "Converted to 443",
-          "Denied"
+          "Denied",
+          "Allowed because it is TCP"
         ],
         "correct_index": 2,
         "hints": [
+          "Both the port and protocol must match a permitting rule.",
           "Match protocol and port."
         ],
         "explanation": "Port 22 does not match the permit rule."
@@ -16230,12 +16788,14 @@
         "id": "kinetic.batch09.cn.009.v1.check",
         "question": "Firewall permits HTTPS: does that authenticate each app user?",
         "options": [
+          "Yes",
+          "Only when the port is 443",
           "Only if DNS exists",
-          "No",
-          "Yes"
+          "No"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Passing the network rule does not establish an individual identity.",
           "Network access differs from user identity."
         ],
         "explanation": "The application still needs authentication."
@@ -16290,12 +16850,14 @@
         "id": "kinetic.batch09.oop.001.v1.practice",
         "question": "Account invariant balance>=0: withdrawal 70 from 50 should?",
         "options": [
+          "Reject without changing balance",
+          "Withdraw 50 instead without asking",
           "Set balance to −20",
-          "Ignore invariant",
-          "Reject without changing balance"
+          "Ignore invariant"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "The request must be rejected or handled according to an explicit policy, without silent changes.",
           "Check before mutation."
         ],
         "explanation": "Withdrawal violates the invariant."
@@ -16308,10 +16870,12 @@
         "options": [
           "Always subtract blindly",
           "Validated remove(quantity)",
-          "Public unrestricted count assignment"
+          "Public unrestricted count assignment",
+          "Allow count to wrap around on underflow"
         ],
         "correct_index": 1,
         "hints": [
+          "The API must enforce the invariant on every mutation.",
           "Control state changes."
         ],
         "explanation": "Validation can reject invalid removals."
@@ -16366,12 +16930,14 @@
         "id": "kinetic.batch09.oop.002.v1.practice",
         "question": "Inventory count must be nonnegative; which API better protects it?",
         "options": [
+          "Allow count to wrap around on underflow",
           "Always subtract blindly",
           "Validated remove(quantity)",
           "Public unrestricted count assignment"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "The API must enforce the invariant on every mutation.",
           "Control state changes."
         ],
         "explanation": "Validation can reject invalid removals."
@@ -16382,12 +16948,14 @@
         "id": "kinetic.batch09.oop.002.v1.check",
         "question": "Account invariant balance>=0: withdrawal 70 from 50 should?",
         "options": [
+          "Withdraw 50 instead without asking",
           "Reject without changing balance",
           "Set balance to −20",
           "Ignore invariant"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "The request must be rejected or handled according to an explicit policy, without silent changes.",
           "Check before mutation."
         ],
         "explanation": "Withdrawal violates the invariant."
@@ -16444,10 +17012,12 @@
         "options": [
           "Animal.speak always",
           "Both in sequence",
-          "Dog.speak"
+          "Dog.speak",
+          "No method is called"
         ],
         "correct_index": 2,
         "hints": [
+          "An overridden instance method can differ from the declared reference type.",
           "Use runtime receiver type."
         ],
         "explanation": "An overridden instance method dispatches to Dog."
@@ -16458,12 +17028,14 @@
         "id": "kinetic.batch09.oop.003.v1.check",
         "question": "Which C technique can model interface-style dynamic dispatch?",
         "options": [
+          "Java extends keyword",
+          "A preprocessor macro alone",
           "C++ virtual keyword in C",
-          "Struct containing function pointers",
-          "Java extends keyword"
+          "Struct containing function pointers"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "The mechanism needs a runtime-selectable callable.",
           "C has no built-in class dispatch."
         ],
         "explanation": "Explicit function pointers model dispatch."
@@ -16518,12 +17090,14 @@
         "id": "kinetic.batch09.oop.004.v1.practice",
         "question": "Which C technique can model interface-style dynamic dispatch?",
         "options": [
-          "C++ virtual keyword in C",
           "Struct containing function pointers",
-          "Java extends keyword"
+          "Java extends keyword",
+          "A preprocessor macro alone",
+          "C++ virtual keyword in C"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "The mechanism needs a runtime-selectable callable.",
           "C has no built-in class dispatch."
         ],
         "explanation": "Explicit function pointers model dispatch."
@@ -16534,12 +17108,14 @@
         "id": "kinetic.batch09.oop.004.v1.check",
         "question": "Java Animal reference points to Dog overriding speak(): which implementation?",
         "options": [
-          "Dog.speak",
           "Animal.speak always",
-          "Both in sequence"
+          "Both in sequence",
+          "No method is called",
+          "Dog.speak"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "An overridden instance method can differ from the declared reference type.",
           "Use runtime receiver type."
         ],
         "explanation": "An overridden instance method dispatches to Dog."
@@ -16594,12 +17170,14 @@
         "id": "kinetic.batch09.oop.005.v1.practice",
         "question": "Car uses an Engine object: relationship?",
         "options": [
+          "Composition or aggregation depending on ownership",
+          "Multiple inheritance",
           "Car is an Engine",
-          "Method overriding only",
-          "Composition or aggregation depending on ownership"
+          "Method overriding only"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Using another object does not make one object a subtype of the other.",
           "Car has an engine."
         ],
         "explanation": "The exact ownership determines composition versus aggregation."
@@ -16612,10 +17190,12 @@
         "options": [
           "No testing possible",
           "Swap formatter implementations",
-          "Every formatter must subclass ReportService"
+          "Every formatter must subclass ReportService",
+          "Every formatter must share a global mutable variable"
         ],
         "correct_index": 1,
         "hints": [
+          "A caller can use the interface without knowing the concrete implementation.",
           "Depend on a collaborator contract."
         ],
         "explanation": "Different formatters can be injected."
@@ -16670,12 +17250,14 @@
         "id": "kinetic.batch09.oop.006.v1.practice",
         "question": "ReportService receives a formatter interface: benefit?",
         "options": [
+          "Every formatter must share a global mutable variable",
           "No testing possible",
           "Swap formatter implementations",
           "Every formatter must subclass ReportService"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "A caller can use the interface without knowing the concrete implementation.",
           "Depend on a collaborator contract."
         ],
         "explanation": "Different formatters can be injected."
@@ -16686,12 +17268,14 @@
         "id": "kinetic.batch09.oop.006.v1.check",
         "question": "Car uses an Engine object: relationship?",
         "options": [
+          "Multiple inheritance",
           "Composition or aggregation depending on ownership",
           "Car is an Engine",
           "Method overriding only"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Using another object does not make one object a subtype of the other.",
           "Car has an engine."
         ],
         "explanation": "The exact ownership determines composition versus aggregation."
@@ -16748,10 +17332,12 @@
         "options": [
           "Always",
           "Only if names match",
-          "Not generally"
+          "Not generally",
+          "Only if the subtype is faster"
         ],
         "correct_index": 2,
         "hints": [
+          "Clients relying on the base must retain access to all base-valid inputs.",
           "Subtype strengthens required input."
         ],
         "explanation": "A base-valid amount may fail in the subtype."
@@ -16762,12 +17348,14 @@
         "id": "kinetic.batch09.oop.007.v1.check",
         "question": "Base promises non-null result; subtype sometimes returns null. Compatible?",
         "options": [
+          "Yes",
+          "Only if the base is abstract",
           "Only if result is fast",
-          "No",
-          "Yes"
+          "No"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
+          "Compare the observable return guarantee.",
           "Subtype must preserve promised results."
         ],
         "explanation": "Returning null breaks the contract."
@@ -16822,12 +17410,14 @@
         "id": "kinetic.batch09.oop.008.v1.practice",
         "question": "Base promises non-null result; subtype sometimes returns null. Compatible?",
         "options": [
-          "Only if result is fast",
           "No",
-          "Yes"
+          "Yes",
+          "Only if the base is abstract",
+          "Only if result is fast"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "hints": [
+          "Compare the observable return guarantee.",
           "Subtype must preserve promised results."
         ],
         "explanation": "Returning null breaks the contract."
@@ -16838,12 +17428,14 @@
         "id": "kinetic.batch09.oop.008.v1.check",
         "question": "Base accepts any positive amount; subtype accepts only amounts over 100. Compatible?",
         "options": [
-          "Not generally",
           "Always",
-          "Only if names match"
+          "Only if names match",
+          "Only if the subtype is faster",
+          "Not generally"
         ],
-        "correct_index": 0,
+        "correct_index": 3,
         "hints": [
+          "Clients relying on the base must retain access to all base-valid inputs.",
           "Subtype strengthens required input."
         ],
         "explanation": "A base-valid amount may fail in the subtype."
@@ -16898,12 +17490,14 @@
         "id": "kinetic.batch09.oop.009.v1.practice",
         "question": "Rectangle requires positive sides; new Rectangle(0,5) should?",
         "options": [
+          "Reject invalid input",
+          "Accept because only one side is zero",
           "Silently create invalid rectangle",
-          "Return negative area",
-          "Reject invalid input"
+          "Return negative area"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
+          "Both dimensions must satisfy the declared validity rule.",
           "Enforce the invariant during construction."
         ],
         "explanation": "Zero violates the stated contract."
@@ -16916,10 +17510,12 @@
         "options": [
           "Set reference to null only",
           "try-with-resources",
-          "Wait for garbage collection"
+          "Wait for garbage collection",
+          "A finalizer with no explicit close"
         ],
         "correct_index": 1,
         "hints": [
+          "Choose the language construct that closes a resource when control exits the block.",
           "Use explicit deterministic cleanup."
         ],
         "explanation": "try-with-resources invokes close."
@@ -16974,12 +17570,14 @@
         "id": "kinetic.batch09.oop.010.v1.practice",
         "question": "In Java, which pattern reliably closes an AutoCloseable resource at scope exit?",
         "options": [
+          "A finalizer with no explicit close",
           "Set reference to null only",
           "try-with-resources",
           "Wait for garbage collection"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "hints": [
+          "Choose the language construct that closes a resource when control exits the block.",
           "Use explicit deterministic cleanup."
         ],
         "explanation": "try-with-resources invokes close."
@@ -16990,12 +17588,14 @@
         "id": "kinetic.batch09.oop.010.v1.check",
         "question": "Rectangle requires positive sides; new Rectangle(0,5) should?",
         "options": [
+          "Accept because only one side is zero",
           "Reject invalid input",
           "Silently create invalid rectangle",
           "Return negative area"
         ],
-        "correct_index": 0,
+        "correct_index": 1,
         "hints": [
+          "Both dimensions must satisfy the declared validity rule.",
           "Enforce the invariant during construction."
         ],
         "explanation": "Zero violates the stated contract."

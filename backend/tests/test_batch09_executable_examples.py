@@ -20,6 +20,11 @@ def test_batch09_drafts_remain_unpublished():
     assert len(READY) == 54 and len(CASES) == 432
     assert len({r["lesson_id"] for r in ROWS}) == len(ROWS)
     assert all(not lesson_available(r, r["lesson_id"], preview=False) for r in ROWS)
+    for r in ROWS:
+        for q in r["interactive_practice"] + r["assessment"]:
+            assert len(q["options"]) == len(set(q["options"])) == 4
+            assert len(q["hints"]) >= 2 and all(h.strip() for h in q["hints"])
+            assert 0 <= q["correct_index"] < 4
     for r in READY:
         public = public_lesson_content(adapt_for_lesson_player(r, r["lesson_id"]))
         assert public["mode"] == "formative"
