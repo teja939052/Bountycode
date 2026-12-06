@@ -14,6 +14,9 @@ def test_draft_curriculum_identity_and_release_boundary():
     expected = {row["planning_id"]: row for row in audit}
     assert len(expected) == len(audit) == 604
     expansion = json.loads((INTAKE / "kinetic_curriculum_v2_plan.json").read_text(encoding="utf-8"))
+    assert expansion["status"] == "TARGET_LOCKED"
+    assert expansion["lock"]["target_learning_units"] == 2050
+    assert expansion["lock"]["pattern_families"] == 22
     assert len(expansion["patterns"]) == 22
     assert sum(expansion["targets"].values()) == 2050
     for group in expansion["foundations"]:
@@ -21,7 +24,13 @@ def test_draft_curriculum_identity_and_release_boundary():
             assert unit["planning_id"] not in expected
             expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "shared_programming"}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 58
+    assert len(lessons) >= 72
+    authored = {r["planning_id"]: r["lesson_id"] for r in lessons.values()}
+    for group in expansion["foundations"]:
+        for unit in group["units"]:
+            if unit["status"] == "DRAFT_AUTHORED":
+                assert authored[unit["planning_id"]] == unit["draft_lesson_id"]
+    assert expansion["progress"]["combined_intake_drafts"] == len(lessons)
     assert len({r["planning_id"] for r in lessons.values()}) == len(lessons)
     assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit} | {"shared_programming"}
     for slug, row in lessons.items():
