@@ -361,37 +361,8 @@ class DailyPlanner:
         *, role: str = "", company: str = "",
     ) -> Dict[str, float]:
         """Distribute company readiness weight across matching skill domains."""
-        # Advisory role relevance; not verified hiring thresholds or readiness.
-        groups = {
-            "quantitative_aptitude": {"aptitude"},
-            "numerical_ability": {"aptitude"},
-            "logical_reasoning": {"reasoning", "pseudocode"},
-            "verbal_ability": {"verbal", "communication"},
-            "reasoning_ability": {"reasoning", "pseudocode"},
-            "analytical_reasoning": {"reasoning", "computational_thinking"},
-            "problem_solving": {"dsa", "computational_thinking", "pseudocode"},
-            "programming_fundamentals": {"coding", "c", "cpp", "python", "java"},
-            "coding": {"coding", "dsa", "c", "cpp", "python", "java"},
-            "technical_fundamentals": {"sql", "cs_fundamentals", "os", "networking", "software_engineering"},
-        }
-        domains = set()
-        for comp in blueprint.get("competencies", []):
-            domains.update(groups.get(comp, set()))
-        coding = groups["coding"]
-        foundation = {"aptitude", "verbal", "communication", "reasoning", "pseudocode", "computational_thinking"}
-        weights = {d: 1.0 for d in domains}
-        # These modifiers are transparent product heuristics based on the
-        # checked-in blueprint's band logic, not claims about employers.
-        if company == "tcs_nqt" and role in {"ninja", "digital", "prime"}:
-            for d in domains:
-                weights[d] = (1.0 if d in foundation else .55) if role == "ninja" else (
-                    1.0 if d in coding else .8 if role == "digital" else .65)
-        elif company == "infosys" and role in {"infytq", "specialist_program"}:
-            for d in domains:
-                weights[d] = (1.0 if d in coding else .6) if role == "specialist_program" else (
-                    1.0 if d in foundation or d == "coding" else .8)
-        return {sid: weights[sid.split(".", 1)[0]] for sid in all_canonical_ids()
-                if sid.split(".", 1)[0] in weights}
+        from app.services.company_lens import role_weights
+        return role_weights(blueprint, role, company)
 
     def _build_catalog_records(
         self,
