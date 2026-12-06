@@ -65,5 +65,6 @@ const bySlug:Readonly<Record<string,string>>={
  "kinetic.quant.016.v1":"weighted-mean","kinetic.os.005.v1":"fcfs","kinetic.os.022.v1":"fifo-pages",
  "kinetic.cn.008.v1":"cidr-subnet","kinetic.sql.004.v1":"sql-null","kinetic.sql.008.v1":"sql-having",
  "kinetic.git_se.002.v1":"git-staging","kinetic.verbal.001.v1":"subject-agreement","kinetic.dsa.007.v1":"difference-array",
+ "kinetic.dsa.prereq.31.v2":"stack-queue",
 };
 export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
