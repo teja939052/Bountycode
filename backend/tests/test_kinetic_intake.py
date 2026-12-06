@@ -46,10 +46,11 @@ def test_draft_curriculum_identity_and_release_boundary():
         else:
             expected[pid] = {"topic": unit["title"], "domain": "pseudocode"}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 289
+    assert len(lessons) >= 349
     pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
-    assert len(pseudo_authored) >= 30
+    assert len(pseudo_authored) == 90
+    assert pseudo["status"] == "DRAFT_AUTHORED"
     for unit in pseudo_authored:
         row = lessons[unit["draft_lesson_id"]]
         assert row["planning_id"] == unit["planning_id"]
