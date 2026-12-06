@@ -70,6 +70,7 @@ DRAFT_FILES = (
     INTAKE / "kinetic_verbal_v2_extension.json",
     INTAKE / "kinetic_quant_v2_extension.json",
     INTAKE / "kinetic_interview_v2_extension.json",
+    INTAKE / "kinetic_batch09_cross_subject_drafts.json",
 )
 
 def load_kinetic_intake():

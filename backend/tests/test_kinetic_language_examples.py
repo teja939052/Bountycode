@@ -10,7 +10,9 @@ import pytest
 from app.content.curriculum.kinetic_intake import INTAKE, load_kinetic_intake
 
 PLAN = json.loads((INTAKE / "kinetic_curriculum_v2_plan.json").read_text(encoding="utf-8"))
-LESSONS = load_kinetic_intake()
+ALL_LESSONS = load_kinetic_intake()
+SUPPLEMENTAL_IDS = {slug for batch in PLAN.get("supplemental_batches", []) for slug in batch["lesson_ids"]}
+LESSONS = {slug: row for slug, row in ALL_LESSONS.items() if slug not in SUPPLEMENTAL_IDS}
 BATCH_IDS = [slug for batch in PLAN["production_batches"] for slug in batch["lesson_ids"]]
 EXAMPLES = [
     (slug, index, case["code"], case["illustrative_output"])

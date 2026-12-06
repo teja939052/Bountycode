@@ -1,7 +1,7 @@
 """Compile all completed Batch 09 teaching examples; no publication."""
 import json
 import pytest
-from app.content.curriculum.kinetic_intake import INTAKE
+from app.content.curriculum.kinetic_intake import INTAKE, load_kinetic_intake
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content
 from app.content.lesson_access import lesson_available
@@ -17,6 +17,8 @@ CASES = [(r["lesson_id"], lang, lens["compile_standard"], i, c["code"], c["illus
 
 def test_batch09_drafts_remain_unpublished():
     assert len(ROWS) == 150 and len(DSA) == 54
+    registry = load_kinetic_intake()
+    assert all(registry[r['lesson_id']] == r for r in ROWS)
     assert len(READY) == 54 and len(CASES) == 432
     assert len({r["lesson_id"] for r in ROWS}) == len(ROWS)
     assert all(not lesson_available(r, r["lesson_id"], preview=False) for r in ROWS)

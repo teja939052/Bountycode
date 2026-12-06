@@ -86,6 +86,17 @@ def test_draft_curriculum_identity_and_release_boundary():
                 assert subject["domain"] == "oop"
                 expected[pid] = {"topic": u["title"], "domain": "oop"}
     lessons = load_kinetic_intake()
+    supplemental = expansion["supplemental_batches"]
+    assert len(supplemental) == 1 and supplemental[0]["batch_id"] == "batch09"
+    extra_ids = supplemental[0]["lesson_ids"]
+    assert len(extra_ids) == len(set(extra_ids)) == supplemental[0]["new_units"] == 150
+    assert not (set(extra_ids) & {s for b in expansion["production_batches"] for s in b["lesson_ids"]})
+    assert Counter(lessons[s]["domain"] for s in extra_ids) == supplemental[0]["by_domain"]
+    for slug in extra_ids:
+        row = lessons[slug]
+        pid = row["planning_id"]
+        assert pid.startswith("batch09.") and pid not in expected
+        expected[pid] = {"topic": row["title"], "domain": row["domain"]}
     authored_patterns = [u for u in pattern_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 276
     assert len(pattern_units) == expansion["progress"]["pattern_subskills_planned"] == 276
