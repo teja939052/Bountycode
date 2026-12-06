@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "kinetic.cn.001.v2",
+    "lesson_id": "kinetic.cn.001.v2",
+    "planning_id": "plan.cn.001",
+    "version": "1.0.0",
+    "skill_id": "networking.osi_model",
+    "srs_concept_tag": "networking.osi_model",
+    "title": "OSI model",
+    "domain": "cn",
+    "description": "The OSI reference model separates communication functions into seven layers. It is a conceptual model, not a claim every real protocol maps perfectly onto one layer.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain OSI model and apply it to a new case.",
+      "Map a web request to conceptual layers and note imperfect real-world mappings."
+    ],
+    "concept_explanation": {
+      "title": "OSI model",
+      "text": "The OSI reference model separates communication functions into seven layers. It is a conceptual model, not a claim every real protocol maps perfectly onto one layer."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Which layer handles logical routing across networks in the OSI model?",
+      "explanation": "The network layer handles logical routing."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.001.v2.practice",
+        "question": "Which layer handles logical routing across networks in the OSI model?",
+        "options": [
+          "Physical",
+          "Network",
+          "Presentation",
+          "Session"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Routing uses logical addresses.",
+          "Distinguish forwarding between networks from local frames."
+        ],
+        "explanation": "The network layer handles logical routing."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.001.v2.check",
+        "question": "Which layer handles transmitting bits on the medium?",
+        "options": [
+          "Transport",
+          "Application",
+          "Physical",
+          "Network"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Consider signals and transmission medium.",
+          "This is the lowest layer."
+        ],
+        "explanation": "Physical layer represents bit transmission."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Map a web request to conceptual layers and note imperfect real-world mappings."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.002.v2",
+    "lesson_id": "kinetic.cn.002.v2",
+    "planning_id": "plan.cn.002",
+    "version": "1.0.0",
+    "skill_id": "networking.tcp_ip_stack",
+    "srs_concept_tag": "networking.tcp_ip_stack",
+    "title": "TCP IP model",
+    "domain": "cn",
+    "description": "The Internet protocol stack is commonly described using link, internet, transport and application layers. IP supports packet delivery; TCP and UDP provide transport services; HTTP operates at application level.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain TCP IP model and apply it to a new case.",
+      "Trace encapsulation of application data into transport segments and IP packets."
+    ],
+    "concept_explanation": {
+      "title": "TCP IP model",
+      "text": "The Internet protocol stack is commonly described using link, internet, transport and application layers. IP supports packet delivery; TCP and UDP provide transport services; HTTP operates at application level."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Where does TCP fit?",
+      "explanation": "TCP is a transport protocol."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.002.v2.practice",
+        "question": "Where does TCP fit?",
+        "options": [
+          "Link",
+          "Internet",
+          "Transport",
+          "Application"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "TCP offers end-to-end transport.",
+          "IP handles internetwork packets."
+        ],
+        "explanation": "TCP is a transport protocol."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.002.v2.check",
+        "question": "Which layer includes IP?",
+        "options": [
+          "Application",
+          "Transport",
+          "Presentation only",
+          "Internet"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "IP handles addressing and routing.",
+          "It is below TCP."
+        ],
+        "explanation": "IP belongs to the internet layer."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace encapsulation of application data into transport segments and IP packets."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.003.v2",
+    "lesson_id": "kinetic.cn.003.v2",
+    "planning_id": "plan.cn.003",
+    "version": "1.0.0",
+    "skill_id": "networking.switching",
+    "srs_concept_tag": "networking.switching",
+    "title": "Ethernet",
+    "domain": "cn",
+    "description": "Ethernet is a family of link-layer technologies using frames and MAC addresses. A switched Ethernet network forwards frames within a local broadcast domain; routing between networks is a separate function.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Ethernet and apply it to a new case.",
+      "Sketch a frame through two switches and a router."
+    ],
+    "concept_explanation": {
+      "title": "Ethernet",
+      "text": "Ethernet is a family of link-layer technologies using frames and MAC addresses. A switched Ethernet network forwards frames within a local broadcast domain; routing between networks is a separate function."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Which address does an ordinary Ethernet switch learn for forwarding?",
+      "explanation": "The switch learns source MAC-to-port associations."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.003.v2.practice",
+        "question": "Which address does an ordinary Ethernet switch learn for forwarding?",
+        "options": [
+          "HTTP URL",
+          "TCP sequence number",
+          "DNS name",
+          "Source MAC address"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Switches learn which link port a source frame arrived on.",
+          "The link-layer address is MAC."
+        ],
+        "explanation": "The switch learns source MAC-to-port associations."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.003.v2.check",
+        "question": "Which unit is carried at Ethernet link layer?",
+        "options": [
+          "Frame",
+          "Database tuple",
+          "HTTP cookie only",
+          "CPU instruction"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Link protocols encapsulate payload and headers.",
+          "Ethernet's data unit is a frame."
+        ],
+        "explanation": "Ethernet transmits frames."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sketch a frame through two switches and a router."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.004.v2",
+    "lesson_id": "kinetic.cn.004.v2",
+    "planning_id": "plan.cn.004",
+    "version": "1.0.0",
+    "skill_id": "networking.switching",
+    "srs_concept_tag": "networking.switching",
+    "title": "MAC addresses",
+    "domain": "cn",
+    "description": "A MAC address identifies a link-layer interface within the relevant network context. It is not a reliable global identity or a replacement for IP routing; addresses can be changed or randomized.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain MAC addresses and apply it to a new case.",
+      "Compare source and destination MAC across a routed path."
+    ],
+    "concept_explanation": {
+      "title": "MAC addresses",
+      "text": "A MAC address identifies a link-layer interface within the relevant network context. It is not a reliable global identity or a replacement for IP routing; addresses can be changed or randomized."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A local Ethernet switch forwards using which destination field?",
+      "explanation": "The destination MAC guides forwarding."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.004.v2.practice",
+        "question": "A local Ethernet switch forwards using which destination field?",
+        "options": [
+          "Destination MAC",
+          "Destination domain name",
+          "Application username",
+          "SQL primary key"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The switch handles link frames.",
+          "Inspect the link header."
+        ],
+        "explanation": "The destination MAC guides forwarding."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.004.v2.check",
+        "question": "Does a MAC address necessarily identify one person permanently?",
+        "options": [
+          "Yes, always",
+          "No",
+          "Only when TCP is used",
+          "Only when DNS is disabled"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Interfaces can change addresses.",
+          "People and interfaces differ."
+        ],
+        "explanation": "MAC values can be randomized or reassigned."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare source and destination MAC across a routed path."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.005.v2",
+    "lesson_id": "kinetic.cn.005.v2",
+    "planning_id": "plan.cn.005",
+    "version": "1.0.0",
+    "skill_id": "networking.ip_addressing",
+    "srs_concept_tag": "networking.ip_addressing",
+    "title": "ARP",
+    "domain": "cn",
+    "description": "ARP resolves an IPv4 address to a link-layer address on a local network. For a remote destination, a host typically resolves its next-hop router, not the remote host's MAC.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain ARP and apply it to a new case.",
+      "Trace an ARP exchange for a local peer."
+    ],
+    "concept_explanation": {
+      "title": "ARP",
+      "text": "ARP resolves an IPv4 address to a link-layer address on a local network. For a remote destination, a host typically resolves its next-hop router, not the remote host's MAC."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A host sends to an IPv4 address outside its subnet. Whose MAC does it normally resolve?",
+      "explanation": "The local next-hop interface receives the Ethernet frame."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.005.v2.practice",
+        "question": "A host sends to an IPv4 address outside its subnet. Whose MAC does it normally resolve?",
+        "options": [
+          "Remote server's MAC directly",
+          "Default gateway or selected next hop",
+          "DNS server always",
+          "Its own MAC"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "IP routing chooses a local next hop.",
+          "ARP operates on the local link."
+        ],
+        "explanation": "The local next-hop interface receives the Ethernet frame."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.005.v2.check",
+        "question": "What does ARP commonly resolve?",
+        "options": [
+          "Domain to public IP",
+          "MAC to TCP port",
+          "IPv4 address to local link-layer address",
+          "URL to HTML"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "It connects network and link addresses.",
+          "It is not DNS."
+        ],
+        "explanation": "ARP maps IPv4 to link-layer addressing."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace an ARP exchange for a local peer."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.006.v2",
+    "lesson_id": "kinetic.cn.006.v2",
+    "planning_id": "plan.cn.006",
+    "version": "1.0.0",
+    "skill_id": "networking.ip_addressing",
+    "srs_concept_tag": "networking.ip_addressing",
+    "title": "IPv4",
+    "domain": "cn",
+    "description": "IPv4 addresses are 32-bit values typically written as four decimal octets. A prefix determines the network portion. Host and network interpretation depends on the prefix, not just dotted notation.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain IPv4 and apply it to a new case.",
+      "Convert 192.168.1.5 into binary octets."
+    ],
+    "concept_explanation": {
+      "title": "IPv4",
+      "text": "IPv4 addresses are 32-bit values typically written as four decimal octets. A prefix determines the network portion. Host and network interpretation depends on the prefix, not just dotted notation."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "How many bits in an IPv4 address?",
+      "explanation": "4×8=32 bits."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.006.v2.practice",
+        "question": "How many bits in an IPv4 address?",
+        "options": [
+          "16",
+          "48",
+          "32",
+          "128"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Four octets.",
+          "Each octet contains eight bits."
+        ],
+        "explanation": "4×8=32 bits."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.006.v2.check",
+        "question": "Which decimal octet is invalid?",
+        "options": [
+          "0",
+          "128",
+          "255",
+          "256"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "An octet has 8 bits.",
+          "Maximum unsigned value is 255."
+        ],
+        "explanation": "256 exceeds one octet."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Convert 192.168.1.5 into binary octets."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.007.v2",
+    "lesson_id": "kinetic.cn.007.v2",
+    "planning_id": "plan.cn.007",
+    "version": "1.0.0",
+    "skill_id": "networking.subnetting",
+    "srs_concept_tag": "networking.subnetting",
+    "title": "Subnetting",
+    "domain": "cn",
+    "description": "A prefix /p fixes the first p IPv4 bits, leaving 32−p host bits. A conventional /26 subnet has 64 total addresses and usually 62 usable host addresses (special prefix policies differ).",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Subnetting and apply it to a new case.",
+      "Split a /24 into four equal /26 networks."
+    ],
+    "concept_explanation": {
+      "title": "Subnetting",
+      "text": "A prefix /p fixes the first p IPv4 bits, leaving 32−p host bits. A conventional /26 subnet has 64 total addresses and usually 62 usable host addresses (special prefix policies differ)."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "How many total IPv4 addresses in /26?",
+      "explanation": "There are 64 addresses."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.007.v2.practice",
+        "question": "How many total IPv4 addresses in /26?",
+        "options": [
+          "32",
+          "62",
+          "256",
+          "64"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Host bits=32−26.",
+          "Compute 2^6."
+        ],
+        "explanation": "There are 64 addresses."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.007.v2.check",
+        "question": "For a conventional /27 subnet, how many usable host addresses?",
+        "options": [
+          "30",
+          "32",
+          "31",
+          "16"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Five host bits yield 32 total.",
+          "Exclude network and broadcast addresses under the stated convention."
+        ],
+        "explanation": "32−2=30."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Split a /24 into four equal /26 networks."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.009.v2",
+    "lesson_id": "kinetic.cn.009.v2",
+    "planning_id": "plan.cn.009",
+    "version": "1.0.0",
+    "skill_id": "networking.ip_addressing",
+    "srs_concept_tag": "networking.ip_addressing",
+    "title": "IPv6",
+    "domain": "cn",
+    "description": "IPv6 addresses contain 128 bits, written as hexadecimal groups. Leading zeros in a group may be omitted; a single :: may compress a consecutive sequence of zero groups.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain IPv6 and apply it to a new case.",
+      "Expand 2001:db8::1 into eight groups."
+    ],
+    "concept_explanation": {
+      "title": "IPv6",
+      "text": "IPv6 addresses contain 128 bits, written as hexadecimal groups. Leading zeros in a group may be omitted; a single :: may compress a consecutive sequence of zero groups."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "How many bits in IPv6?",
+      "explanation": "8×16=128 bits."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.009.v2.practice",
+        "question": "How many bits in IPv6?",
+        "options": [
+          "32",
+          "128",
+          "64",
+          "256"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Eight groups of sixteen bits.",
+          "Multiply."
+        ],
+        "explanation": "8×16=128 bits."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.009.v2.check",
+        "question": "How many :: compressions may appear in one IPv6 address?",
+        "options": [
+          "Any number",
+          "Exactly two",
+          "At most one",
+          "None ever"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Multiple gaps would make expansion ambiguous.",
+          "One gap can be reconstructed from total group count."
+        ],
+        "explanation": "At most one compression is allowed."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Expand 2001:db8::1 into eight groups."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.010.v2",
+    "lesson_id": "kinetic.cn.010.v2",
+    "planning_id": "plan.cn.010",
+    "version": "1.0.0",
+    "skill_id": "networking.routing",
+    "srs_concept_tag": "networking.routing",
+    "title": "Routing",
+    "domain": "cn",
+    "description": "A router selects a next hop based on a routing table. IP forwarding normally uses longest-prefix match: the most specific matching destination prefix wins.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Routing and apply it to a new case.",
+      "Construct a routing table and resolve three destinations."
+    ],
+    "concept_explanation": {
+      "title": "Routing",
+      "text": "A router selects a next hop based on a routing table. IP forwarding normally uses longest-prefix match: the most specific matching destination prefix wins."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Both 10.0.0.0/8 and 10.1.0.0/16 match 10.1.2.3. Which prefix is more specific?",
+      "explanation": "/16 is the longer matching prefix."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.010.v2.practice",
+        "question": "Both 10.0.0.0/8 and 10.1.0.0/16 match 10.1.2.3. Which prefix is more specific?",
+        "options": [
+          "10.0.0.0/8",
+          "Both equally",
+          "10.1.0.0/16",
+          "Default route"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "More fixed bits mean narrower range.",
+          "Compare prefix lengths."
+        ],
+        "explanation": "/16 is the longer matching prefix."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.010.v2.check",
+        "question": "What does a default IPv4 route /0 match?",
+        "options": [
+          "Only address 0.0.0.0",
+          "Only local subnet",
+          "Only multicast",
+          "Every IPv4 destination if no more specific route wins"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Zero fixed destination bits.",
+          "It is least specific."
+        ],
+        "explanation": "All addresses match /0."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct a routing table and resolve three destinations."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cn.011.v2",
+    "lesson_id": "kinetic.cn.011.v2",
+    "planning_id": "plan.cn.011",
+    "version": "1.0.0",
+    "skill_id": "networking.switching",
+    "srs_concept_tag": "networking.switching",
+    "title": "Switching",
+    "domain": "cn",
+    "description": "A layer-2 switch learns source MAC-to-port mappings, forwards known unicasts toward the recorded port and may flood unknown unicasts within the VLAN. It does not need to broadcast every known unicast.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Switching and apply it to a new case.",
+      "Trace learning and forwarding when two hosts first communicate."
+    ],
+    "concept_explanation": {
+      "title": "Switching",
+      "text": "A layer-2 switch learns source MAC-to-port mappings, forwards known unicasts toward the recorded port and may flood unknown unicasts within the VLAN. It does not need to broadcast every known unicast."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A known destination MAC is on port 3. Where does an ordinary switch forward the unicast frame?",
+      "explanation": "Forward toward port 3 unless filtering applies."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.011.v2.practice",
+        "question": "A known destination MAC is on port 3. Where does an ordinary switch forward the unicast frame?",
+        "options": [
+          "Every port always",
+          "Only ingress port",
+          "No port",
+          "Port 3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Use the learned forwarding table.",
+          "Known unicast has a specific destination port."
+        ],
+        "explanation": "Forward toward port 3 unless filtering applies."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.011.v2.check",
+        "question": "What helps populate a switch's MAC table?",
+        "options": [
+          "Source addresses of received frames",
+          "DNS query names",
+          "Destination IP TTL only",
+          "HTTP response bodies"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Learn where a sender is reachable.",
+          "Observe source MAC and incoming port."
+        ],
+        "explanation": "Source learning associates address and port."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace learning and forwarding when two hosts first communicate."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  }
+]
