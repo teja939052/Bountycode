@@ -8,7 +8,7 @@ from uuid import UUID
 from fastapi import HTTPException
 from sqlalchemy import select
 from app.models.identity import User
-from app.models.learning import LearningSession, QuestionEncounter, Skill
+from app.models.learning import LearningSession, QuestionEncounter, Skill, RepairMission
 from app.services.question_store import reserved_assessment_items, get_grading_question
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
@@ -54,24 +54,39 @@ async def catalog(session, uid, skill_id=None):
 def _valid(q, skill):
     return bool(q and q.get("assessment_only") is True and q.get("format") == "single" and q.get("skill_id") == skill)
 
+def _repair_context(row):
+    mission_id = row.simulation_states.get("repair_mission_id")
+    return {"repair_mission_id": mission_id, "repair_resolution_verified": False} if mission_id else {}
+
+
 def _view(row, q):
     return {"session_id":str(row.id), "question":{
         "id":q["id"],"version":q["version"],"encounter_id":row.simulation_states["encounter_id"],
         "prompt":q["question"],"format":"single",
         "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]},
-        "completed":row.completed,"result":(row.step_results or {}).get("result")}
+        "completed":row.completed,"result":(row.step_results or {}).get("result"),
+        **_repair_context(row)}
 
-async def start(session, uid, skill):
+async def start(session, uid, skill, *, repair_mission_id=None):
     if not is_canonical(skill):
         raise HTTPException(422, "Unknown skill")
     await _lock_user(session, uid)
     installed = (await session.execute(select(Skill.id).where(Skill.name == skill, Skill.is_active.is_(True)))).scalar_one_or_none()
     if installed is None:
         raise HTTPException(409, "Skill is not installed")
+    if repair_mission_id is not None:
+        mission = (await session.execute(select(RepairMission).where(
+            RepairMission.id == repair_mission_id, RepairMission.user_id == uid,
+            RepairMission.skill_id == installed, RepairMission.status.in_(["open", "in_progress"])
+        ).with_for_update())).scalar_one_or_none()
+        if mission is None:
+            raise HTTPException(404, "Open repair mission not found for this skill")
     rows = await _sessions(session, uid)
     for row in rows:
         if row.completed or row.simulation_states.get("skill_id") != skill:
             continue
+        if repair_mission_id is not None and row.simulation_states.get("repair_mission_id") != str(repair_mission_id):
+            raise HTTPException(409, "Finish the active independent check before starting a repair follow-up")
         q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True, allow_reserved=True)
         if _valid(q, skill):
             return _view(row,q)
@@ -93,7 +108,8 @@ async def start(session, uid, skill):
         encounter = QuestionEncounter(user_id=uid,assessment_session_id=row.id,question_id=q["id"])
         session.add(encounter)
         await session.flush()
-        row.simulation_states = {"skill_id":skill,"encounter_id":str(encounter.id)}
+        row.simulation_states = {"skill_id":skill,"encounter_id":str(encounter.id),
+                                 **({"repair_mission_id":str(repair_mission_id)} if repair_mission_id is not None else {})}
         await session.flush()
         return _view(row,q)
     raise HTTPException(409, "No unused released assessment question for this skill")
@@ -105,7 +121,7 @@ async def view(session, uid, session_id):
     if row is None:
         raise HTTPException(404, "Assessment not found")
     if row.completed:
-        return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"]}
+        return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"], **_repair_context(row)}
     q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=row.content_version,allow_reserved=True)
     if not _valid(q,row.simulation_states["skill_id"]):
         raise HTTPException(409, "Assessment release no longer available")
@@ -144,4 +160,4 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     row.completed = True
     row.completed_at = datetime.now(timezone.utc)
     await session.flush()
-    return {"session_id":str(row.id),"completed":True,"result":outcome}
+    return {"session_id":str(row.id),"completed":True,"result":outcome, **_repair_context(row)}
