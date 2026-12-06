@@ -42,6 +42,20 @@ DRAFT_FILES = (
     INTAKE / "kinetic_dsa_v3_stack.json",
     INTAKE / "kinetic_dsa_v3_queue.json",
     INTAKE / "kinetic_dsa_v3_heap_core.json",
+    INTAKE / "kinetic_dsa_v4_heap_transfer.json",
+    INTAKE / "kinetic_dsa_v4_intervals.json",
+    INTAKE / "kinetic_dsa_v4_recursion.json",
+    INTAKE / "kinetic_dsa_v4_backtracking.json",
+    INTAKE / "kinetic_dsa_v4_tree.json",
+    INTAKE / "kinetic_dsa_v4_bst.json",
+    INTAKE / "kinetic_dsa_v4_trie.json",
+    INTAKE / "kinetic_dsa_v4_graph.json",
+    INTAKE / "kinetic_dsa_v4_graph_order.json",
+    INTAKE / "kinetic_dsa_v4_dsu.json",
+    INTAKE / "kinetic_dsa_v4_greedy.json",
+    INTAKE / "kinetic_dsa_v4_dp.json",
+    INTAKE / "kinetic_dsa_v4_matrix_bits.json",
+    INTAKE / "kinetic_dsa_v4_range_search_sort.json",
 )
 
 def load_kinetic_intake():
