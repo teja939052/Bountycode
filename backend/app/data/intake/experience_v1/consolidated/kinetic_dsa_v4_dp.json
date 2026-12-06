@@ -1,0 +1,3403 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.dp.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.01.v3",
+    "planning_id": "expand.pattern.dp.01",
+    "title": "State definition",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A DP state is a sufficient description of a subproblem. For climbing stairs using steps of one or two, dp[i] counts ordered ways to reach exactly step i. Future transitions depend on i, not the full previous path.",
+    "concept_explanation": {
+      "title": "State definition",
+      "text": "A DP state is a sufficient description of a subproblem. For climbing stairs using steps of one or two, dp[i] counts ordered ways to reach exactly step i. Future transitions depend on i, not the full previous path."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "State definition",
+      "Define a state for steps of one, three or five."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+      "expected_stdout": "5\n",
+      "explanation": "A DP state is a sufficient description of a subproblem. For climbing stairs using steps of one or two, dp[i] counts ordered ways to reach exactly step i. Future transitions depend on i, not the full previous path.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Four steps",
+          "code": "a=[4]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Ways by the last step: three plus two."
+        },
+        {
+          "label": "Zero steps",
+          "code": "a=[0]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The empty sequence is one way."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) states/time and O(n) table, bounded small counts.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Four steps",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={4};int n=1;\nint dp[32]={0};dp[0]=1;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];printf(\"%lld\\n\",(long long)(dp[a[0]]));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Ways by the last step: three plus two."
+            },
+            {
+              "label": "Zero steps",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=1;\nint dp[32]={0};dp[0]=1;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];printf(\"%lld\\n\",(long long)(dp[a[0]]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The empty sequence is one way."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) states/time and O(n) table, bounded small counts.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Four steps",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4};int n=(int)a.size();\nint dp[32]={0};dp[0]=1;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];std::cout<<(dp[a[0]])<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Ways by the last step: three plus two."
+            },
+            {
+              "label": "Zero steps",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0};int n=(int)a.size();\nint dp[32]={0};dp[0]=1;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];std::cout<<(dp[a[0]])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The empty sequence is one way."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) states/time and O(n) table, bounded small counts.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Four steps",
+              "code": "a=[4]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Ways by the last step: three plus two."
+            },
+            {
+              "label": "Zero steps",
+              "code": "a=[0]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The empty sequence is one way."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) states/time and O(n) table, bounded small counts.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Four steps",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4};int n=a.length;\nint[] dp=new int[32];dp[0]=1;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];System.out.println(dp[a[0]]);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Ways by the last step: three plus two."
+            },
+            {
+              "label": "Zero steps",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0};int n=a.length;\nint[] dp=new int[32];dp[0]=1;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];System.out.println(dp[a[0]]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The empty sequence is one way."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.01.v3.practice",
+        "question": "Predict the exact output of \"Zero steps\".",
+        "options": [
+          "5",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the exact meaning of dp[i].",
+          "The future depends on the remaining/reached step."
+        ],
+        "explanation": "The empty sequence is one way."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.01.v3.check",
+        "question": "What must a state contain?",
+        "options": [
+          "Every previous choice even if irrelevant",
+          "Only the final answer always",
+          "Enough information to determine its subproblem and transitions",
+          "A random index"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the exact meaning of dp[i].",
+          "The future depends on the remaining/reached step."
+        ],
+        "explanation": "A DP state is a sufficient description of a subproblem. For climbing stairs using steps of one or two, dp[i] counts ordered ways to reach exactly step i. Future transitions depend on i, not the full previous path."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Define a state for steps of one, three or five."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.02.v3",
+    "planning_id": "expand.pattern.dp.02",
+    "title": "Transition",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A transition combines smaller solved states. Fibonacci F(i)=F(i-1)+F(i-2) uses two earlier states, with F(0)=0 and F(1)=1. The formula is evaluated only after dependencies exist.",
+    "concept_explanation": {
+      "title": "Transition",
+      "text": "A transition combines smaller solved states. Fibonacci F(i)=F(i-1)+F(i-2) uses two earlier states, with F(0)=0 and F(1)=1. The formula is evaluated only after dependencies exist."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Transition",
+      "Derive transition for tribonacci with specified base cases."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[6]\nn=len(a)\ndp=[0,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+      "expected_stdout": "8\n",
+      "explanation": "A transition combines smaller solved states. Fibonacci F(i)=F(i-1)+F(i-2) uses two earlier states, with F(0)=0 and F(1)=1. The formula is evaluated only after dependencies exist.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Six",
+          "code": "a=[6]\nn=len(a)\ndp=[0,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+          "illustrative_output": "8\n",
+          "reasoning": "F(5)+F(4)=5+3."
+        },
+        {
+          "label": "Three",
+          "code": "a=[3]\nn=len(a)\ndp=[0,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "F(2)+F(1)=1+1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) time, O(n) table.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Six",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={6};int n=1;\nint dp[32]={0};dp[0]=0;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];printf(\"%lld\\n\",(long long)(dp[a[0]]));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "F(5)+F(4)=5+3."
+            },
+            {
+              "label": "Three",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={3};int n=1;\nint dp[32]={0};dp[0]=0;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];printf(\"%lld\\n\",(long long)(dp[a[0]]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "F(2)+F(1)=1+1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) time, O(n) table.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Six",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={6};int n=(int)a.size();\nint dp[32]={0};dp[0]=0;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];std::cout<<(dp[a[0]])<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "F(5)+F(4)=5+3."
+            },
+            {
+              "label": "Three",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3};int n=(int)a.size();\nint dp[32]={0};dp[0]=0;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];std::cout<<(dp[a[0]])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "F(2)+F(1)=1+1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) time, O(n) table.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Six",
+              "code": "a=[6]\nn=len(a)\ndp=[0,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+              "illustrative_output": "8\n",
+              "reasoning": "F(5)+F(4)=5+3."
+            },
+            {
+              "label": "Three",
+              "code": "a=[3]\nn=len(a)\ndp=[0,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "F(2)+F(1)=1+1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) time, O(n) table.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Six",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={6};int n=a.length;\nint[] dp=new int[32];dp[0]=0;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];System.out.println(dp[a[0]]);\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "F(5)+F(4)=5+3."
+            },
+            {
+              "label": "Three",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3};int n=a.length;\nint[] dp=new int[32];dp[0]=0;dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];System.out.println(dp[a[0]]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "F(2)+F(1)=1+1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.02.v3.practice",
+        "question": "Predict the exact output of \"Three\".",
+        "options": [
+          "8",
+          "No output",
+          "2",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Read dependencies in the recurrence.",
+          "Evaluate earlier indices first."
+        ],
+        "explanation": "F(2)+F(1)=1+1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.02.v3.check",
+        "question": "Which states determine F(i) for i>=2?",
+        "options": [
+          "F(i+1) only",
+          "F(0) only",
+          "Every future value",
+          "F(i-1) and F(i-2)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Read dependencies in the recurrence.",
+          "Evaluate earlier indices first."
+        ],
+        "explanation": "A transition combines smaller solved states. Fibonacci F(i)=F(i-1)+F(i-2) uses two earlier states, with F(0)=0 and F(1)=1. The formula is evaluated only after dependencies exist."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Derive transition for tribonacci with specified base cases."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.03.v3",
+    "planning_id": "expand.pattern.dp.03",
+    "title": "Base case",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Base cases encode the smallest subproblems. For ordered stair-count ways, dp[0]=1 represents choosing no steps, and dp[1]=1. Starting dp[0]=0 would incorrectly suppress paths beginning at zero.",
+    "concept_explanation": {
+      "title": "Base case",
+      "text": "Base cases encode the smallest subproblems. For ordered stair-count ways, dp[0]=1 represents choosing no steps, and dp[1]=1. Starting dp[0]=0 would incorrectly suppress paths beginning at zero."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Base case",
+      "Compare base cases for counting ways and minimizing cost."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+      "expected_stdout": "2\n",
+      "explanation": "Base cases encode the smallest subproblems. For ordered stair-count ways, dp[0]=1 represents choosing no steps, and dp[1]=1. Starting dp[0]=0 would incorrectly suppress paths beginning at zero.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two steps",
+          "code": "a=[2]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "[1,1] and [2]."
+        },
+        {
+          "label": "One step",
+          "code": "a=[1]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "One single-step way."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) time and O(n) table.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two steps",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={2};int n=1;\nint dp[32]={0};dp[0]=dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];printf(\"%lld\\n\",(long long)(dp[a[0]]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[1,1] and [2]."
+            },
+            {
+              "label": "One step",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={1};int n=1;\nint dp[32]={0};dp[0]=dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];printf(\"%lld\\n\",(long long)(dp[a[0]]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One single-step way."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) time and O(n) table.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two steps",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2};int n=(int)a.size();\nint dp[32]={0};dp[0]=dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];std::cout<<(dp[a[0]])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[1,1] and [2]."
+            },
+            {
+              "label": "One step",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1};int n=(int)a.size();\nint dp[32]={0};dp[0]=dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];std::cout<<(dp[a[0]])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One single-step way."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) time and O(n) table.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two steps",
+              "code": "a=[2]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[1,1] and [2]."
+            },
+            {
+              "label": "One step",
+              "code": "a=[1]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One single-step way."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) time and O(n) table.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two steps",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2};int n=a.length;\nint[] dp=new int[32];dp[0]=dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];System.out.println(dp[a[0]]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[1,1] and [2]."
+            },
+            {
+              "label": "One step",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1};int n=a.length;\nint[] dp=new int[32];dp[0]=dp[1]=1;for(int i=2;i<=a[0];i++)dp[i]=dp[i-1]+dp[i-2];System.out.println(dp[a[0]]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One single-step way."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.03.v3.practice",
+        "question": "Predict the exact output of \"One step\".",
+        "options": [
+          "2",
+          "No output",
+          "An error occurs",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "An empty sequence can be valid.",
+          "The identity for counting one completed empty way is one."
+        ],
+        "explanation": "One single-step way."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.03.v3.check",
+        "question": "Why is dp[0]=1 for counting ways?",
+        "options": [
+          "There is one empty construction",
+          "Zero steps is impossible",
+          "All transitions must start at zero count",
+          "The answer is always one"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "An empty sequence can be valid.",
+          "The identity for counting one completed empty way is one."
+        ],
+        "explanation": "Base cases encode the smallest subproblems. For ordered stair-count ways, dp[0]=1 represents choosing no steps, and dp[1]=1. Starting dp[0]=0 would incorrectly suppress paths beginning at zero."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare base cases for counting ways and minimizing cost."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.04.v3",
+    "planning_id": "expand.pattern.dp.04",
+    "title": "Memoization",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Memoization is top-down recursion with a cache keyed by state. Return a cached value instead of recomputing it. Fibonacci has O(n) distinct states even though naive recursive calls grow exponentially.",
+    "concept_explanation": {
+      "title": "Memoization",
+      "text": "Memoization is top-down recursion with a cache keyed by state. Return a cached value instead of recomputing it. Fibonacci has O(n) distinct states even though naive recursive calls grow exponentially."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Memoization",
+      "Count cache misses versus naive calls."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[6]\nn=len(a)\nfrom functools import lru_cache\n@lru_cache(None)\ndef f(i):return i if i<2 else f(i-1)+f(i-2)\nprint(f(a[0]))\n",
+      "expected_stdout": "8\n",
+      "explanation": "Memoization is top-down recursion with a cache keyed by state. Return a cached value instead of recomputing it. Fibonacci has O(n) distinct states even though naive recursive calls grow exponentially.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Six",
+          "code": "a=[6]\nn=len(a)\nfrom functools import lru_cache\n@lru_cache(None)\ndef f(i):return i if i<2 else f(i-1)+f(i-2)\nprint(f(a[0]))\n",
+          "illustrative_output": "8\n",
+          "reasoning": "The cached result is F(6)=8."
+        },
+        {
+          "label": "Zero",
+          "code": "a=[0]\nn=len(a)\nfrom functools import lru_cache\n@lru_cache(None)\ndef f(i):return i if i<2 else f(i-1)+f(i-2)\nprint(f(a[0]))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Base case returns directly."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) distinct states, O(n) cache and logical depth.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Six",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int i,int*m){if(i<2)return i;if(m[i]>=0)return m[i];return m[i]=f(i-1,m)+f(i-2,m);}\nint main(void){int a[1]={6};int n=1;\nint m[32]={0};for(int i=0;i<32;i++)m[i]=-1;printf(\"%lld\\n\",(long long)(f(a[0],m)));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The cached result is F(6)=8."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int i,int*m){if(i<2)return i;if(m[i]>=0)return m[i];return m[i]=f(i-1,m)+f(i-2,m);}\nint main(void){int a[1]={0};int n=1;\nint m[32]={0};for(int i=0;i<32;i++)m[i]=-1;printf(\"%lld\\n\",(long long)(f(a[0],m)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Base case returns directly."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) distinct states, O(n) cache and logical depth.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Six",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int i,int*m){if(i<2)return i;if(m[i]>=0)return m[i];return m[i]=f(i-1,m)+f(i-2,m);}\nint main(){std::vector<int> a={6};int n=(int)a.size();\nint m[32]={0};for(int i=0;i<32;i++)m[i]=-1;std::cout<<(f(a[0],m))<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The cached result is F(6)=8."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int i,int*m){if(i<2)return i;if(m[i]>=0)return m[i];return m[i]=f(i-1,m)+f(i-2,m);}\nint main(){std::vector<int> a={0};int n=(int)a.size();\nint m[32]={0};for(int i=0;i<32;i++)m[i]=-1;std::cout<<(f(a[0],m))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Base case returns directly."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) distinct states, O(n) cache and logical depth.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Six",
+              "code": "a=[6]\nn=len(a)\nfrom functools import lru_cache\n@lru_cache(None)\ndef f(i):return i if i<2 else f(i-1)+f(i-2)\nprint(f(a[0]))\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The cached result is F(6)=8."
+            },
+            {
+              "label": "Zero",
+              "code": "a=[0]\nn=len(a)\nfrom functools import lru_cache\n@lru_cache(None)\ndef f(i):return i if i<2 else f(i-1)+f(i-2)\nprint(f(a[0]))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Base case returns directly."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) distinct states, O(n) cache and logical depth.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Six",
+              "code": "import java.util.*;\npublic class Main{static int f(int i,int[]m){if(i<2)return i;if(m[i]>=0)return m[i];return m[i]=f(i-1,m)+f(i-2,m);}\npublic static void main(String[] args){int[] a={6};int n=a.length;\nint[] m=new int[32];for(int i=0;i<32;i++)m[i]=-1;System.out.println(f(a[0],m));\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The cached result is F(6)=8."
+            },
+            {
+              "label": "Zero",
+              "code": "import java.util.*;\npublic class Main{static int f(int i,int[]m){if(i<2)return i;if(m[i]>=0)return m[i];return m[i]=f(i-1,m)+f(i-2,m);}\npublic static void main(String[] args){int[] a={0};int n=a.length;\nint[] m=new int[32];for(int i=0;i<32;i++)m[i]=-1;System.out.println(f(a[0],m));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Base case returns directly."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.04.v3.practice",
+        "question": "Predict the exact output of \"Zero\".",
+        "options": [
+          "0",
+          "8",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Equal i describes identical subproblem.",
+          "Cache only complete state results."
+        ],
+        "explanation": "Base case returns directly."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.04.v3.check",
+        "question": "What is the memoization key in this recurrence?",
+        "options": [
+          "The current call's memory address",
+          "The argument i",
+          "The final output only",
+          "Every caller's full path"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Equal i describes identical subproblem.",
+          "Cache only complete state results."
+        ],
+        "explanation": "Memoization is top-down recursion with a cache keyed by state. Return a cached value instead of recomputing it. Fibonacci has O(n) distinct states even though naive recursive calls grow exponentially."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count cache misses versus naive calls."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.05.v3",
+    "planning_id": "expand.pattern.dp.05",
+    "title": "Tabulation",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Tabulation evaluates states bottom-up in dependency order. For minimum cost to reach index i by moving one or two steps, cost[i] plus the smaller reachable prior cost gives dp[i]; start at index zero and include both endpoints.",
+    "concept_explanation": {
+      "title": "Tabulation",
+      "text": "Tabulation evaluates states bottom-up in dependency order. For minimum cost to reach index i by moving one or two steps, cost[i] plus the smaller reachable prior cost gives dp[i]; start at index zero and include both endpoints."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Tabulation",
+      "Reconstruct the selected path with a predecessor array."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,100,2,3]\nn=len(a)\ndp=[0]*n;dp[0]=a[0]\nif n>1:dp[1]=a[0]+a[1]\nfor i in range(2,n):dp[i]=a[i]+min(dp[i-1],dp[i-2])\nprint(dp[-1])\n",
+      "expected_stdout": "6\n",
+      "explanation": "Tabulation evaluates states bottom-up in dependency order. For minimum cost to reach index i by moving one or two steps, cost[i] plus the smaller reachable prior cost gives dp[i]; start at index zero and include both endpoints.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Jump saves cost",
+          "code": "a=[1,100,2,3]\nn=len(a)\ndp=[0]*n;dp[0]=a[0]\nif n>1:dp[1]=a[0]+a[1]\nfor i in range(2,n):dp[i]=a[i]+min(dp[i-1],dp[i-2])\nprint(dp[-1])\n",
+          "illustrative_output": "6\n",
+          "reasoning": "0→2→3 costs 1+2+3."
+        },
+        {
+          "label": "Two nodes",
+          "code": "a=[5,7]\nn=len(a)\ndp=[0]*n;dp[0]=a[0]\nif n>1:dp[1]=a[0]+a[1]\nfor i in range(2,n):dp[i]=a[i]+min(dp[i-1],dp[i-2])\nprint(dp[-1])\n",
+          "illustrative_output": "12\n",
+          "reasoning": "Both endpoints are included."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) time and O(n) space.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Jump saves cost",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,100,2,3};int n=4;\nint dp[32]={0};dp[0]=a[0];if(n>1)dp[1]=a[0]+a[1];for(int i=2;i<n;i++)dp[i]=a[i]+(dp[i-1]<dp[i-2]?dp[i-1]:dp[i-2]);printf(\"%lld\\n\",(long long)(dp[n-1]));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "0→2→3 costs 1+2+3."
+            },
+            {
+              "label": "Two nodes",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={5,7};int n=2;\nint dp[32]={0};dp[0]=a[0];if(n>1)dp[1]=a[0]+a[1];for(int i=2;i<n;i++)dp[i]=a[i]+(dp[i-1]<dp[i-2]?dp[i-1]:dp[i-2]);printf(\"%lld\\n\",(long long)(dp[n-1]));\nreturn 0;}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Both endpoints are included."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) time and O(n) space.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Jump saves cost",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,100,2,3};int n=(int)a.size();\nint dp[32]={0};dp[0]=a[0];if(n>1)dp[1]=a[0]+a[1];for(int i=2;i<n;i++)dp[i]=a[i]+(dp[i-1]<dp[i-2]?dp[i-1]:dp[i-2]);std::cout<<(dp[n-1])<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "0→2→3 costs 1+2+3."
+            },
+            {
+              "label": "Two nodes",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,7};int n=(int)a.size();\nint dp[32]={0};dp[0]=a[0];if(n>1)dp[1]=a[0]+a[1];for(int i=2;i<n;i++)dp[i]=a[i]+(dp[i-1]<dp[i-2]?dp[i-1]:dp[i-2]);std::cout<<(dp[n-1])<<\"\\n\";\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Both endpoints are included."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) time and O(n) space.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Jump saves cost",
+              "code": "a=[1,100,2,3]\nn=len(a)\ndp=[0]*n;dp[0]=a[0]\nif n>1:dp[1]=a[0]+a[1]\nfor i in range(2,n):dp[i]=a[i]+min(dp[i-1],dp[i-2])\nprint(dp[-1])\n",
+              "illustrative_output": "6\n",
+              "reasoning": "0→2→3 costs 1+2+3."
+            },
+            {
+              "label": "Two nodes",
+              "code": "a=[5,7]\nn=len(a)\ndp=[0]*n;dp[0]=a[0]\nif n>1:dp[1]=a[0]+a[1]\nfor i in range(2,n):dp[i]=a[i]+min(dp[i-1],dp[i-2])\nprint(dp[-1])\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Both endpoints are included."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) time and O(n) space.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Jump saves cost",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,100,2,3};int n=a.length;\nint[] dp=new int[32];dp[0]=a[0];if(n>1)dp[1]=a[0]+a[1];for(int i=2;i<n;i++)dp[i]=a[i]+(dp[i-1]<dp[i-2]?dp[i-1]:dp[i-2]);System.out.println(dp[n-1]);\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "0→2→3 costs 1+2+3."
+            },
+            {
+              "label": "Two nodes",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,7};int n=a.length;\nint[] dp=new int[32];dp[0]=a[0];if(n>1)dp[1]=a[0]+a[1];for(int i=2;i<n;i++)dp[i]=a[i]+(dp[i-1]<dp[i-2]?dp[i-1]:dp[i-2]);System.out.println(dp[n-1]);\n}}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Both endpoints are included."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.05.v3.practice",
+        "question": "Predict the exact output of \"Two nodes\".",
+        "options": [
+          "6",
+          "12",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the indices in the recurrence.",
+          "Dependencies precede their consumer."
+        ],
+        "explanation": "Both endpoints are included."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.05.v3.check",
+        "question": "Why fill i in increasing order?",
+        "options": [
+          "Every cost is sorted",
+          "The next state has already been computed in reverse",
+          "Both predecessor costs are already available",
+          "The array must be positive"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the indices in the recurrence.",
+          "Dependencies precede their consumer."
+        ],
+        "explanation": "Tabulation evaluates states bottom-up in dependency order. For minimum cost to reach index i by moving one or two steps, cost[i] plus the smaller reachable prior cost gives dp[i]; start at index zero and include both endpoints."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Reconstruct the selected path with a predecessor array."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.06.v3",
+    "planning_id": "expand.pattern.dp.06",
+    "title": "Evaluation order",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Evaluation order matters when using one-dimensional in-place DP. For 0/1 item weights, traverse capacity downward so dp[c-w] still refers to the previous item layer. Ascending order would reuse the same item.",
+    "concept_explanation": {
+      "title": "Evaluation order",
+      "text": "Evaluation order matters when using one-dimensional in-place DP. For 0/1 item weights, traverse capacity downward so dp[c-w] still refers to the previous item layer. Ascending order would reuse the same item."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Evaluation order",
+      "Trace one weight 2 at capacities 0..6 and compare both directions."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2]\nn=len(a)\nx=[1]+[0]*4;y=x[:];w=a[0]\nfor c in range(4,w-1,-1):x[c]|=x[c-w]\nfor c in range(w,4+1):y[c]|=y[c-w]\nprint(x[4],y[4])\n",
+      "expected_stdout": "0 1\n",
+      "explanation": "Evaluation order matters when using one-dimensional in-place DP. For 0/1 item weights, traverse capacity downward so dp[c-w] still refers to the previous item layer. Ascending order would reuse the same item.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "One item",
+          "code": "a=[2]\nn=len(a)\nx=[1]+[0]*4;y=x[:];w=a[0]\nfor c in range(4,w-1,-1):x[c]|=x[c-w]\nfor c in range(w,4+1):y[c]|=y[c-w]\nprint(x[4],y[4])\n",
+          "illustrative_output": "0 1\n",
+          "reasoning": "Descending cannot use weight 2 twice; ascending can."
+        },
+        {
+          "label": "Target two",
+          "code": "a=[2]\nn=len(a)\nx=[1]+[0]*2;y=x[:];w=a[0]\nfor c in range(2,w-1,-1):x[c]|=x[c-w]\nfor c in range(w,2+1):y[c]|=y[c-w]\nprint(x[2],y[2])\n",
+          "illustrative_output": "1 1\n",
+          "reasoning": "Both orders can choose the item once."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(T) updates, O(T) table for this one-item trace.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "One item",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={2};int n=1;\nint x[32]={0};int y[32]={0};x[0]=y[0]=1;int w=a[0];for(int c=4;c>=w;c--)if(x[c-w])x[c]=1;for(int c=w;c<=4;c++)if(y[c-w])y[c]=1;printf(\"%lld %lld\\n\",(long long)(x[4]),(long long)(y[4]));\nreturn 0;}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "Descending cannot use weight 2 twice; ascending can."
+            },
+            {
+              "label": "Target two",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={2};int n=1;\nint x[32]={0};int y[32]={0};x[0]=y[0]=1;int w=a[0];for(int c=2;c>=w;c--)if(x[c-w])x[c]=1;for(int c=w;c<=2;c++)if(y[c-w])y[c]=1;printf(\"%lld %lld\\n\",(long long)(x[2]),(long long)(y[2]));\nreturn 0;}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both orders can choose the item once."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(T) updates, O(T) table for this one-item trace.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "One item",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2};int n=(int)a.size();\nint x[32]={0};int y[32]={0};x[0]=y[0]=1;int w=a[0];for(int c=4;c>=w;c--)if(x[c-w])x[c]=1;for(int c=w;c<=4;c++)if(y[c-w])y[c]=1;std::cout<<(x[4])<<\" \"<<(y[4])<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "Descending cannot use weight 2 twice; ascending can."
+            },
+            {
+              "label": "Target two",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2};int n=(int)a.size();\nint x[32]={0};int y[32]={0};x[0]=y[0]=1;int w=a[0];for(int c=2;c>=w;c--)if(x[c-w])x[c]=1;for(int c=w;c<=2;c++)if(y[c-w])y[c]=1;std::cout<<(x[2])<<\" \"<<(y[2])<<\"\\n\";\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both orders can choose the item once."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(T) updates, O(T) table for this one-item trace.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "One item",
+              "code": "a=[2]\nn=len(a)\nx=[1]+[0]*4;y=x[:];w=a[0]\nfor c in range(4,w-1,-1):x[c]|=x[c-w]\nfor c in range(w,4+1):y[c]|=y[c-w]\nprint(x[4],y[4])\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "Descending cannot use weight 2 twice; ascending can."
+            },
+            {
+              "label": "Target two",
+              "code": "a=[2]\nn=len(a)\nx=[1]+[0]*2;y=x[:];w=a[0]\nfor c in range(2,w-1,-1):x[c]|=x[c-w]\nfor c in range(w,2+1):y[c]|=y[c-w]\nprint(x[2],y[2])\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both orders can choose the item once."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(T) updates, O(T) table for this one-item trace.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "One item",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2};int n=a.length;\nint[] x=new int[32];int[] y=new int[32];x[0]=y[0]=1;int w=a[0];for(int c=4;c>=w;c--)if(x[c-w]!=0)x[c]=1;for(int c=w;c<=4;c++)if(y[c-w]!=0)y[c]=1;System.out.println((x[4])+\" \"+(y[4]));\n}}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "Descending cannot use weight 2 twice; ascending can."
+            },
+            {
+              "label": "Target two",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2};int n=a.length;\nint[] x=new int[32];int[] y=new int[32];x[0]=y[0]=1;int w=a[0];for(int c=2;c>=w;c--)if(x[c-w]!=0)x[c]=1;for(int c=w;c<=2;c++)if(y[c-w]!=0)y[c]=1;System.out.println((x[2])+\" \"+(y[2]));\n}}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both orders can choose the item once."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.06.v3.practice",
+        "question": "Predict the exact output of \"Target two\".",
+        "options": [
+          "0 1",
+          "No output",
+          "1 1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The source state must come from previous item layer.",
+          "A forward update can use a just-updated state."
+        ],
+        "explanation": "Both orders can choose the item once."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.06.v3.check",
+        "question": "Which direction preserves 0/1 item usage in one row?",
+        "options": [
+          "Ascending capacity always",
+          "Random order",
+          "Only even capacities",
+          "Descending capacity"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The source state must come from previous item layer.",
+          "A forward update can use a just-updated state."
+        ],
+        "explanation": "Evaluation order matters when using one-dimensional in-place DP. For 0/1 item weights, traverse capacity downward so dp[c-w] still refers to the previous item layer. Ascending order would reuse the same item."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace one weight 2 at capacities 0..6 and compare both directions."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.07.v3",
+    "planning_id": "expand.pattern.dp.07",
+    "title": "Space optimization",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Space optimization discards states no future transition needs. Fibonacci uses only the previous two values. Update both together without overwriting a needed operand, keeping constant scalar state.",
+    "concept_explanation": {
+      "title": "Space optimization",
+      "text": "Space optimization discards states no future transition needs. Fibonacci uses only the previous two values. Update both together without overwriting a needed operand, keeping constant scalar state."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Space optimization",
+      "Optimize climbing stairs and explain why reconstructing an entire DP path may need more state."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[7]\nn=len(a)\nx,y=0,1\nfor _ in range(a[0]):x,y=y,x+y\nprint(x)\n",
+      "expected_stdout": "13\n",
+      "explanation": "Space optimization discards states no future transition needs. Fibonacci uses only the previous two values. Update both together without overwriting a needed operand, keeping constant scalar state.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Seven",
+          "code": "a=[7]\nn=len(a)\nx,y=0,1\nfor _ in range(a[0]):x,y=y,x+y\nprint(x)\n",
+          "illustrative_output": "13\n",
+          "reasoning": "F(7)=13."
+        },
+        {
+          "label": "Zero",
+          "code": "a=[0]\nn=len(a)\nx,y=0,1\nfor _ in range(a[0]):x,y=y,x+y\nprint(x)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No loop iterations are necessary."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) time, O(1) fixed-width scalar space; integer bit width affects cost.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Seven",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={7};int n=1;\nint x=0,y=1;for(int i=0;i<a[0];i++){int z=x+y;x=y;y=z;}printf(\"%lld\\n\",(long long)(x));\nreturn 0;}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "F(7)=13."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=1;\nint x=0,y=1;for(int i=0;i<a[0];i++){int z=x+y;x=y;y=z;}printf(\"%lld\\n\",(long long)(x));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No loop iterations are necessary."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) time, O(1) fixed-width scalar space; integer bit width affects cost.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Seven",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={7};int n=(int)a.size();\nint x=0,y=1;for(int i=0;i<a[0];i++){int z=x+y;x=y;y=z;}std::cout<<(x)<<\"\\n\";\n}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "F(7)=13."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0};int n=(int)a.size();\nint x=0,y=1;for(int i=0;i<a[0];i++){int z=x+y;x=y;y=z;}std::cout<<(x)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No loop iterations are necessary."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) time, O(1) fixed-width scalar space; integer bit width affects cost.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Seven",
+              "code": "a=[7]\nn=len(a)\nx,y=0,1\nfor _ in range(a[0]):x,y=y,x+y\nprint(x)\n",
+              "illustrative_output": "13\n",
+              "reasoning": "F(7)=13."
+            },
+            {
+              "label": "Zero",
+              "code": "a=[0]\nn=len(a)\nx,y=0,1\nfor _ in range(a[0]):x,y=y,x+y\nprint(x)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No loop iterations are necessary."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) time, O(1) fixed-width scalar space; integer bit width affects cost.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Seven",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={7};int n=a.length;\nint x=0,y=1;for(int i=0;i<a[0];i++){int z=x+y;x=y;y=z;}System.out.println(x);\n}}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "F(7)=13."
+            },
+            {
+              "label": "Zero",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0};int n=a.length;\nint x=0,y=1;for(int i=0;i<a[0];i++){int z=x+y;x=y;y=z;}System.out.println(x);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No loop iterations are necessary."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.07.v3.practice",
+        "question": "Predict the exact output of \"Zero\".",
+        "options": [
+          "13",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Look at recurrence dependencies.",
+          "Preserve old x and y until the new pair is calculated."
+        ],
+        "explanation": "No loop iterations are necessary."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.07.v3.check",
+        "question": "How many previous Fibonacci values are needed?",
+        "options": [
+          "Two",
+          "Every previous value",
+          "One always",
+          "None"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Look at recurrence dependencies.",
+          "Preserve old x and y until the new pair is calculated."
+        ],
+        "explanation": "Space optimization discards states no future transition needs. Fibonacci uses only the previous two values. Update both together without overwriting a needed operand, keeping constant scalar state."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Optimize climbing stairs and explain why reconstructing an entire DP path may need more state."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.08.v3",
+    "planning_id": "expand.pattern.dp.08",
+    "title": "One-dimensional DP",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For maximum nonadjacent sum with nonnegative values, dp[i] is the best total from the first i elements. Either skip current value (dp[i-1]) or include it (dp[i-2]+current). Empty selection is allowed.",
+    "concept_explanation": {
+      "title": "One-dimensional DP",
+      "text": "For maximum nonadjacent sum with nonnegative values, dp[i] is the best total from the first i elements. Either skip current value (dp[i-1]) or include it (dp[i-2]+current). Empty selection is allowed."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "One-dimensional DP",
+      "Recover selected indices and test empty and all-zero arrays."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,7,9,3,1]\nn=len(a)\np2=p=0\nfor x in a:p2,p=p,max(p,p2+x)\nprint(p)\n",
+      "expected_stdout": "12\n",
+      "explanation": "For maximum nonadjacent sum with nonnegative values, dp[i] is the best total from the first i elements. Either skip current value (dp[i-1]) or include it (dp[i-2]+current). Empty selection is allowed.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[2,7,9,3,1]\nn=len(a)\np2=p=0\nfor x in a:p2,p=p,max(p,p2+x)\nprint(p)\n",
+          "illustrative_output": "12\n",
+          "reasoning": "2+9+1=12."
+        },
+        {
+          "label": "Middle conflict",
+          "code": "a=[6,10,6]\nn=len(a)\np2=p=0\nfor x in a:p2,p=p,max(p,p2+x)\nprint(p)\n",
+          "illustrative_output": "12\n",
+          "reasoning": "Take the two ends."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) time, O(1) scalar state without reconstruction.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={2,7,9,3,1};int n=5;\nint prev2=0,prev=0;for(int i=0;i<n;i++){int take=prev2+a[i],cur=prev>take?prev:take;prev2=prev;prev=cur;}printf(\"%lld\\n\",(long long)(prev));\nreturn 0;}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "2+9+1=12."
+            },
+            {
+              "label": "Middle conflict",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={6,10,6};int n=3;\nint prev2=0,prev=0;for(int i=0;i<n;i++){int take=prev2+a[i],cur=prev>take?prev:take;prev2=prev;prev=cur;}printf(\"%lld\\n\",(long long)(prev));\nreturn 0;}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Take the two ends."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) time, O(1) scalar state without reconstruction.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,7,9,3,1};int n=(int)a.size();\nint prev2=0,prev=0;for(int i=0;i<n;i++){int take=prev2+a[i],cur=prev>take?prev:take;prev2=prev;prev=cur;}std::cout<<(prev)<<\"\\n\";\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "2+9+1=12."
+            },
+            {
+              "label": "Middle conflict",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={6,10,6};int n=(int)a.size();\nint prev2=0,prev=0;for(int i=0;i<n;i++){int take=prev2+a[i],cur=prev>take?prev:take;prev2=prev;prev=cur;}std::cout<<(prev)<<\"\\n\";\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Take the two ends."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) time, O(1) scalar state without reconstruction.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[2,7,9,3,1]\nn=len(a)\np2=p=0\nfor x in a:p2,p=p,max(p,p2+x)\nprint(p)\n",
+              "illustrative_output": "12\n",
+              "reasoning": "2+9+1=12."
+            },
+            {
+              "label": "Middle conflict",
+              "code": "a=[6,10,6]\nn=len(a)\np2=p=0\nfor x in a:p2,p=p,max(p,p2+x)\nprint(p)\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Take the two ends."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) time, O(1) scalar state without reconstruction.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,7,9,3,1};int n=a.length;\nint prev2=0,prev=0;for(int i=0;i<n;i++){int take=prev2+a[i],cur=prev>take?prev:take;prev2=prev;prev=cur;}System.out.println(prev);\n}}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "2+9+1=12."
+            },
+            {
+              "label": "Middle conflict",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={6,10,6};int n=a.length;\nint prev2=0,prev=0;for(int i=0;i<n;i++){int take=prev2+a[i],cur=prev>take?prev:take;prev2=prev;prev=cur;}System.out.println(prev);\n}}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Take the two ends."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.08.v3.practice",
+        "question": "Predict the exact output of \"Middle conflict\".",
+        "options": [
+          "12",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Adjacent items conflict.",
+          "Compare include and exclude."
+        ],
+        "explanation": "Take the two ends."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.08.v3.check",
+        "question": "Which earlier prefix can be combined with taking current item?",
+        "options": [
+          "The entire prefix including its neighbor",
+          "The prefix ending before its immediate neighbor",
+          "Only the first item",
+          "No earlier prefix"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Adjacent items conflict.",
+          "Compare include and exclude."
+        ],
+        "explanation": "For maximum nonadjacent sum with nonnegative values, dp[i] is the best total from the first i elements. Either skip current value (dp[i-1]) or include it (dp[i-2]+current). Empty selection is allowed."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Recover selected indices and test empty and all-zero arrays."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.09.v3",
+    "planning_id": "expand.pattern.dp.09",
+    "title": "Grid DP",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Grid DP counts right/down paths through a 2x3 obstacle grid. A blocked cell has zero ways; an open cell receives ways from top and left, with source initialized to one if open.",
+    "concept_explanation": {
+      "title": "Grid DP",
+      "text": "Grid DP counts right/down paths through a 2x3 obstacle grid. A blocked cell has zero ways; an open cell receives ways from top and left, with source initialized to one if open."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Grid DP",
+      "Extend to arbitrary R×C grid and blocked source/destination."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,0,0,0,0,0]\nn=len(a)\ndp=[0]*6\nfor i,x in enumerate(a):\n    if x:continue\n    dp[i]=1 if i==0 else (dp[i-3] if i>=3 else 0)+(dp[i-1] if i%3 else 0)\nprint(dp[-1])\n",
+      "expected_stdout": "3\n",
+      "explanation": "Grid DP counts right/down paths through a 2x3 obstacle grid. A blocked cell has zero ways; an open cell receives ways from top and left, with source initialized to one if open.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "No obstacles",
+          "code": "a=[0,0,0,0,0,0]\nn=len(a)\ndp=[0]*6\nfor i,x in enumerate(a):\n    if x:continue\n    dp[i]=1 if i==0 else (dp[i-3] if i>=3 else 0)+(dp[i-1] if i%3 else 0)\nprint(dp[-1])\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Three ways to place the one down move."
+        },
+        {
+          "label": "Blocked center",
+          "code": "a=[0,1,0,0,0,0]\nn=len(a)\ndp=[0]*6\nfor i,x in enumerate(a):\n    if x:continue\n    dp[i]=1 if i==0 else (dp[i-3] if i>=3 else 0)+(dp[i-1] if i%3 else 0)\nprint(dp[-1])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Only the bottom-row route remains."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(R*C) time, O(R*C) table; rolling rows can reduce space.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "No obstacles",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,0,0,0,0,0};int n=6;\nint dp[6]={0};for(int i=0;i<6;i++){if(a[i])dp[i]=0;else if(i==0)dp[i]=1;else dp[i]=(i>=3?dp[i-3]:0)+(i%3?dp[i-1]:0);}printf(\"%lld\\n\",(long long)(dp[5]));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three ways to place the one down move."
+            },
+            {
+              "label": "Blocked center",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,1,0,0,0,0};int n=6;\nint dp[6]={0};for(int i=0;i<6;i++){if(a[i])dp[i]=0;else if(i==0)dp[i]=1;else dp[i]=(i>=3?dp[i-3]:0)+(i%3?dp[i-1]:0);}printf(\"%lld\\n\",(long long)(dp[5]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only the bottom-row route remains."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(R*C) time, O(R*C) table; rolling rows can reduce space.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "No obstacles",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,0,0,0,0,0};int n=(int)a.size();\nint dp[6]={0};for(int i=0;i<6;i++){if(a[i])dp[i]=0;else if(i==0)dp[i]=1;else dp[i]=(i>=3?dp[i-3]:0)+(i%3?dp[i-1]:0);}std::cout<<(dp[5])<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three ways to place the one down move."
+            },
+            {
+              "label": "Blocked center",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,0,0,0,0};int n=(int)a.size();\nint dp[6]={0};for(int i=0;i<6;i++){if(a[i])dp[i]=0;else if(i==0)dp[i]=1;else dp[i]=(i>=3?dp[i-3]:0)+(i%3?dp[i-1]:0);}std::cout<<(dp[5])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only the bottom-row route remains."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(R*C) time, O(R*C) table; rolling rows can reduce space.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "No obstacles",
+              "code": "a=[0,0,0,0,0,0]\nn=len(a)\ndp=[0]*6\nfor i,x in enumerate(a):\n    if x:continue\n    dp[i]=1 if i==0 else (dp[i-3] if i>=3 else 0)+(dp[i-1] if i%3 else 0)\nprint(dp[-1])\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three ways to place the one down move."
+            },
+            {
+              "label": "Blocked center",
+              "code": "a=[0,1,0,0,0,0]\nn=len(a)\ndp=[0]*6\nfor i,x in enumerate(a):\n    if x:continue\n    dp[i]=1 if i==0 else (dp[i-3] if i>=3 else 0)+(dp[i-1] if i%3 else 0)\nprint(dp[-1])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only the bottom-row route remains."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(R*C) time, O(R*C) table; rolling rows can reduce space.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "No obstacles",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,0,0,0,0,0};int n=a.length;\nint[] dp=new int[6];for(int i=0;i<6;i++){if(a[i]!=0)dp[i]=0;else if(i==0)dp[i]=1;else dp[i]=(i>=3?dp[i-3]:0)+(i%3!=0?dp[i-1]:0);}System.out.println(dp[5]);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three ways to place the one down move."
+            },
+            {
+              "label": "Blocked center",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,0,0,0,0};int n=a.length;\nint[] dp=new int[6];for(int i=0;i<6;i++){if(a[i]!=0)dp[i]=0;else if(i==0)dp[i]=1;else dp[i]=(i>=3?dp[i-3]:0)+(i%3!=0?dp[i-1]:0);}System.out.println(dp[5]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only the bottom-row route remains."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.09.v3.practice",
+        "question": "Predict the exact output of \"Blocked center\".",
+        "options": [
+          "3",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "No legal route may enter a blocked cell.",
+          "Only top and left are allowed predecessors."
+        ],
+        "explanation": "Only the bottom-row route remains."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.09.v3.check",
+        "question": "What is the value of a blocked cell's path state?",
+        "options": [
+          "One",
+          "Number of columns",
+          "Zero",
+          "Previous diagonal count"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "No legal route may enter a blocked cell.",
+          "Only top and left are allowed predecessors."
+        ],
+        "explanation": "Grid DP counts right/down paths through a 2x3 obstacle grid. A blocked cell has zero ways; an open cell receives ways from top and left, with source initialized to one if open."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Extend to arbitrary R×C grid and blocked source/destination."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.10.v3",
+    "planning_id": "expand.pattern.dp.10",
+    "title": "0/1 knapsack",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "0/1 knapsack chooses each item at most once to maximize value within capacity. Store dp[c] as best achievable value at capacity c. Iterate c downward for each positive-weight item. Input uses weight/value pairs.",
+    "concept_explanation": {
+      "title": "0/1 knapsack",
+      "text": "0/1 knapsack chooses each item at most once to maximize value within capacity. Store dp[c] as best achievable value at capacity c. Iterate c downward for each positive-weight item. Input uses weight/value pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "0/1 knapsack",
+      "Compare against exhaustive subsets; include zero capacity."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,5,3,8,4,9]\nn=len(a)\ndp=[0]*(4+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(4,w-1,-1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[4])\n",
+      "expected_stdout": "9\n",
+      "explanation": "0/1 knapsack chooses each item at most once to maximize value within capacity. Store dp[c] as best achievable value at capacity c. Iterate c downward for each positive-weight item. Input uses weight/value pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Capacity four",
+          "code": "a=[2,5,3,8,4,9]\nn=len(a)\ndp=[0]*(4+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(4,w-1,-1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[4])\n",
+          "illustrative_output": "9\n",
+          "reasoning": "Weight-four item gives value nine."
+        },
+        {
+          "label": "Capacity five",
+          "code": "a=[2,5,3,8,4,9]\nn=len(a)\ndp=[0]*(5+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(5,w-1,-1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[5])\n",
+          "illustrative_output": "13\n",
+          "reasoning": "Choose weights two and three."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(nT) time, O(T) storage for capacity T.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Capacity four",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={2,5,3,8,4,9};int n=6;\nint dp[32]={0};for(int i=0;i<n;i+=2)for(int c=4;c>=a[i];c--){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}printf(\"%lld\\n\",(long long)(dp[4]));\nreturn 0;}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Weight-four item gives value nine."
+            },
+            {
+              "label": "Capacity five",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={2,5,3,8,4,9};int n=6;\nint dp[32]={0};for(int i=0;i<n;i+=2)for(int c=5;c>=a[i];c--){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}printf(\"%lld\\n\",(long long)(dp[5]));\nreturn 0;}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "Choose weights two and three."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(nT) time, O(T) storage for capacity T.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Capacity four",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,5,3,8,4,9};int n=(int)a.size();\nint dp[32]={0};for(int i=0;i<n;i+=2)for(int c=4;c>=a[i];c--){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}std::cout<<(dp[4])<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Weight-four item gives value nine."
+            },
+            {
+              "label": "Capacity five",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,5,3,8,4,9};int n=(int)a.size();\nint dp[32]={0};for(int i=0;i<n;i+=2)for(int c=5;c>=a[i];c--){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}std::cout<<(dp[5])<<\"\\n\";\n}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "Choose weights two and three."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(nT) time, O(T) storage for capacity T.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Capacity four",
+              "code": "a=[2,5,3,8,4,9]\nn=len(a)\ndp=[0]*(4+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(4,w-1,-1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[4])\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Weight-four item gives value nine."
+            },
+            {
+              "label": "Capacity five",
+              "code": "a=[2,5,3,8,4,9]\nn=len(a)\ndp=[0]*(5+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(5,w-1,-1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[5])\n",
+              "illustrative_output": "13\n",
+              "reasoning": "Choose weights two and three."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(nT) time, O(T) storage for capacity T.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Capacity four",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,5,3,8,4,9};int n=a.length;\nint[] dp=new int[32];for(int i=0;i<n;i+=2)for(int c=4;c>=a[i];c--){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}System.out.println(dp[4]);\n}}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Weight-four item gives value nine."
+            },
+            {
+              "label": "Capacity five",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,5,3,8,4,9};int n=a.length;\nint[] dp=new int[32];for(int i=0;i<n;i+=2)for(int c=5;c>=a[i];c--){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}System.out.println(dp[5]);\n}}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "Choose weights two and three."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.10.v3.practice",
+        "question": "Predict the exact output of \"Capacity five\".",
+        "options": [
+          "9",
+          "No output",
+          "13",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The source state must not include current item.",
+          "Each item is indivisible and available once."
+        ],
+        "explanation": "Choose weights two and three."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.10.v3.check",
+        "question": "Why traverse capacities downward?",
+        "options": [
+          "It always sorts items by value",
+          "It enforces a smaller final capacity",
+          "It avoids every array lookup",
+          "Avoid using the same item twice in its layer"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The source state must not include current item.",
+          "Each item is indivisible and available once."
+        ],
+        "explanation": "0/1 knapsack chooses each item at most once to maximize value within capacity. Store dp[c] as best achievable value at capacity c. Iterate c downward for each positive-weight item. Input uses weight/value pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare against exhaustive subsets; include zero capacity."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.11.v3",
+    "planning_id": "expand.pattern.dp.11",
+    "title": "Unbounded knapsack",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Unbounded knapsack permits unlimited copies of each positive-weight item. Iterate capacities upward within an item layer so the current item may be reused. The state meaning remains best value at capacity c.",
+    "concept_explanation": {
+      "title": "Unbounded knapsack",
+      "text": "Unbounded knapsack permits unlimited copies of each positive-weight item. Iterate capacities upward within an item layer so the current item may be reused. The state meaning remains best value at capacity c."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unbounded knapsack",
+      "Compare 0/1 and unbounded results for the same items and reject zero-weight positive-value items."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,5,3,6]\nn=len(a)\ndp=[0]*(4+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(w,4+1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[4])\n",
+      "expected_stdout": "10\n",
+      "explanation": "Unbounded knapsack permits unlimited copies of each positive-weight item. Iterate capacities upward within an item layer so the current item may be reused. The state meaning remains best value at capacity c.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Reuse",
+          "code": "a=[2,5,3,6]\nn=len(a)\ndp=[0]*(4+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(w,4+1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[4])\n",
+          "illustrative_output": "10\n",
+          "reasoning": "Two copies of weight two give ten."
+        },
+        {
+          "label": "Capacity five",
+          "code": "a=[2,5,3,6]\nn=len(a)\ndp=[0]*(5+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(w,5+1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[5])\n",
+          "illustrative_output": "11\n",
+          "reasoning": "One of each yields eleven."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(nT) time and O(T) space.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Reuse",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,5,3,6};int n=4;\nint dp[32]={0};for(int i=0;i<n;i+=2)for(int c=a[i];c<=4;c++){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}printf(\"%lld\\n\",(long long)(dp[4]));\nreturn 0;}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "Two copies of weight two give ten."
+            },
+            {
+              "label": "Capacity five",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,5,3,6};int n=4;\nint dp[32]={0};for(int i=0;i<n;i+=2)for(int c=a[i];c<=5;c++){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}printf(\"%lld\\n\",(long long)(dp[5]));\nreturn 0;}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "One of each yields eleven."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(nT) time and O(T) space.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Reuse",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,5,3,6};int n=(int)a.size();\nint dp[32]={0};for(int i=0;i<n;i+=2)for(int c=a[i];c<=4;c++){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}std::cout<<(dp[4])<<\"\\n\";\n}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "Two copies of weight two give ten."
+            },
+            {
+              "label": "Capacity five",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,5,3,6};int n=(int)a.size();\nint dp[32]={0};for(int i=0;i<n;i+=2)for(int c=a[i];c<=5;c++){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}std::cout<<(dp[5])<<\"\\n\";\n}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "One of each yields eleven."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(nT) time and O(T) space.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Reuse",
+              "code": "a=[2,5,3,6]\nn=len(a)\ndp=[0]*(4+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(w,4+1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[4])\n",
+              "illustrative_output": "10\n",
+              "reasoning": "Two copies of weight two give ten."
+            },
+            {
+              "label": "Capacity five",
+              "code": "a=[2,5,3,6]\nn=len(a)\ndp=[0]*(5+1)\nfor w,v in zip(a[::2],a[1::2]):\n    for c in range(w,5+1):dp[c]=max(dp[c],dp[c-w]+v)\nprint(dp[5])\n",
+              "illustrative_output": "11\n",
+              "reasoning": "One of each yields eleven."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(nT) time and O(T) space.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Reuse",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,5,3,6};int n=a.length;\nint[] dp=new int[32];for(int i=0;i<n;i+=2)for(int c=a[i];c<=4;c++){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}System.out.println(dp[4]);\n}}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "Two copies of weight two give ten."
+            },
+            {
+              "label": "Capacity five",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,5,3,6};int n=a.length;\nint[] dp=new int[32];for(int i=0;i<n;i+=2)for(int c=a[i];c<=5;c++){int v=dp[c-a[i]]+a[i+1];if(v>dp[c])dp[c]=v;}System.out.println(dp[5]);\n}}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "One of each yields eleven."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.11.v3.practice",
+        "question": "Predict the exact output of \"Capacity five\".",
+        "options": [
+          "10",
+          "No output",
+          "An error occurs",
+          "11"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Read smaller capacity after it may have been updated.",
+          "Positive weight ensures progress."
+        ],
+        "explanation": "One of each yields eleven."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.11.v3.check",
+        "question": "Which update direction permits reuse?",
+        "options": [
+          "Ascending capacity",
+          "Descending capacity only",
+          "No iteration",
+          "Randomized capacity"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Read smaller capacity after it may have been updated.",
+          "Positive weight ensures progress."
+        ],
+        "explanation": "Unbounded knapsack permits unlimited copies of each positive-weight item. Iterate capacities upward within an item layer so the current item may be reused. The state meaning remains best value at capacity c."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare 0/1 and unbounded results for the same items and reject zero-weight positive-value items."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.12.v3",
+    "planning_id": "expand.pattern.dp.12",
+    "title": "Coin change counts versus minimum",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Coin change counting and minimum-coin objectives use different transitions. For unordered combinations, iterate coin types outside ascending target loop and add ways. For minimum coins, initialize unreachable high and minimize prior+1. Coins are positive and distinct.",
+    "concept_explanation": {
+      "title": "Coin change counts versus minimum",
+      "text": "Coin change counting and minimum-coin objectives use different transitions. For unordered combinations, iterate coin types outside ascending target loop and add ways. For minimum coins, initialize unreachable high and minimize prior+1. Coins are positive and distinct."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Coin change counts versus minimum",
+      "Compare combinations and ordered sequences; represent unreachable minimum explicitly."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2]\nn=len(a)\nways=[1]+[0]*4;best=[0]+[1000]*4\nfor x in a:\n    for t in range(x,4+1):ways[t]+=ways[t-x];best[t]=min(best[t],best[t-x]+1)\nprint(ways[4],best[4])\n",
+      "expected_stdout": "3 2\n",
+      "explanation": "Coin change counting and minimum-coin objectives use different transitions. For unordered combinations, iterate coin types outside ascending target loop and add ways. For minimum coins, initialize unreachable high and minimize prior+1. Coins are positive and distinct.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two types",
+          "code": "a=[1,2]\nn=len(a)\nways=[1]+[0]*4;best=[0]+[1000]*4\nfor x in a:\n    for t in range(x,4+1):ways[t]+=ways[t-x];best[t]=min(best[t],best[t-x]+1)\nprint(ways[4],best[4])\n",
+          "illustrative_output": "3 2\n",
+          "reasoning": "Combinations: four ones, two ones plus two, two twos; min two coins."
+        },
+        {
+          "label": "One type",
+          "code": "a=[2]\nn=len(a)\nways=[1]+[0]*6;best=[0]+[1000]*6\nfor x in a:\n    for t in range(x,6+1):ways[t]+=ways[t-x];best[t]=min(best[t],best[t-x]+1)\nprint(ways[6],best[6])\n",
+          "illustrative_output": "1 3\n",
+          "reasoning": "Only three twos."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(nT) time and O(T) space; bounded integer counts.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two types",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={1,2};int n=2;\nint ways[32]={0};int best[32]={0};ways[0]=1;for(int t=1;t<=4;t++)best[t]=1000;for(int i=0;i<n;i++)for(int t=a[i];t<=4;t++){ways[t]+=ways[t-a[i]];if(best[t-a[i]]+1<best[t])best[t]=best[t-a[i]]+1;}printf(\"%lld %lld\\n\",(long long)(ways[4]),(long long)(best[4]));\nreturn 0;}\n",
+              "illustrative_output": "3 2\n",
+              "reasoning": "Combinations: four ones, two ones plus two, two twos; min two coins."
+            },
+            {
+              "label": "One type",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={2};int n=1;\nint ways[32]={0};int best[32]={0};ways[0]=1;for(int t=1;t<=6;t++)best[t]=1000;for(int i=0;i<n;i++)for(int t=a[i];t<=6;t++){ways[t]+=ways[t-a[i]];if(best[t-a[i]]+1<best[t])best[t]=best[t-a[i]]+1;}printf(\"%lld %lld\\n\",(long long)(ways[6]),(long long)(best[6]));\nreturn 0;}\n",
+              "illustrative_output": "1 3\n",
+              "reasoning": "Only three twos."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(nT) time and O(T) space; bounded integer counts.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two types",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2};int n=(int)a.size();\nint ways[32]={0};int best[32]={0};ways[0]=1;for(int t=1;t<=4;t++)best[t]=1000;for(int i=0;i<n;i++)for(int t=a[i];t<=4;t++){ways[t]+=ways[t-a[i]];if(best[t-a[i]]+1<best[t])best[t]=best[t-a[i]]+1;}std::cout<<(ways[4])<<\" \"<<(best[4])<<\"\\n\";\n}\n",
+              "illustrative_output": "3 2\n",
+              "reasoning": "Combinations: four ones, two ones plus two, two twos; min two coins."
+            },
+            {
+              "label": "One type",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2};int n=(int)a.size();\nint ways[32]={0};int best[32]={0};ways[0]=1;for(int t=1;t<=6;t++)best[t]=1000;for(int i=0;i<n;i++)for(int t=a[i];t<=6;t++){ways[t]+=ways[t-a[i]];if(best[t-a[i]]+1<best[t])best[t]=best[t-a[i]]+1;}std::cout<<(ways[6])<<\" \"<<(best[6])<<\"\\n\";\n}\n",
+              "illustrative_output": "1 3\n",
+              "reasoning": "Only three twos."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(nT) time and O(T) space; bounded integer counts.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two types",
+              "code": "a=[1,2]\nn=len(a)\nways=[1]+[0]*4;best=[0]+[1000]*4\nfor x in a:\n    for t in range(x,4+1):ways[t]+=ways[t-x];best[t]=min(best[t],best[t-x]+1)\nprint(ways[4],best[4])\n",
+              "illustrative_output": "3 2\n",
+              "reasoning": "Combinations: four ones, two ones plus two, two twos; min two coins."
+            },
+            {
+              "label": "One type",
+              "code": "a=[2]\nn=len(a)\nways=[1]+[0]*6;best=[0]+[1000]*6\nfor x in a:\n    for t in range(x,6+1):ways[t]+=ways[t-x];best[t]=min(best[t],best[t-x]+1)\nprint(ways[6],best[6])\n",
+              "illustrative_output": "1 3\n",
+              "reasoning": "Only three twos."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(nT) time and O(T) space; bounded integer counts.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two types",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2};int n=a.length;\nint[] ways=new int[32];int[] best=new int[32];ways[0]=1;for(int t=1;t<=4;t++)best[t]=1000;for(int i=0;i<n;i++)for(int t=a[i];t<=4;t++){ways[t]+=ways[t-a[i]];if(best[t-a[i]]+1<best[t])best[t]=best[t-a[i]]+1;}System.out.println((ways[4])+\" \"+(best[4]));\n}}\n",
+              "illustrative_output": "3 2\n",
+              "reasoning": "Combinations: four ones, two ones plus two, two twos; min two coins."
+            },
+            {
+              "label": "One type",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2};int n=a.length;\nint[] ways=new int[32];int[] best=new int[32];ways[0]=1;for(int t=1;t<=6;t++)best[t]=1000;for(int i=0;i<n;i++)for(int t=a[i];t<=6;t++){ways[t]+=ways[t-a[i]];if(best[t-a[i]]+1<best[t])best[t]=best[t-a[i]]+1;}System.out.println((ways[6])+\" \"+(best[6]));\n}}\n",
+              "illustrative_output": "1 3\n",
+              "reasoning": "Only three twos."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.12.v3.practice",
+        "question": "Predict the exact output of \"One type\".",
+        "options": [
+          "1 3",
+          "3 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Count adds alternatives.",
+          "Minimum selects the best alternative."
+        ],
+        "explanation": "Only three twos."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.12.v3.check",
+        "question": "Why keep different states for ways and minimum?",
+        "options": [
+          "Both always equal",
+          "They answer different objectives with different combination rules",
+          "Counting cannot use zero base",
+          "Minimum needs permutations always"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count adds alternatives.",
+          "Minimum selects the best alternative."
+        ],
+        "explanation": "Coin change counting and minimum-coin objectives use different transitions. For unordered combinations, iterate coin types outside ascending target loop and add ways. For minimum coins, initialize unreachable high and minimize prior+1. Coins are positive and distinct."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare combinations and ordered sequences; represent unreachable minimum explicitly."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.13.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.13.v3",
+    "planning_id": "expand.pattern.dp.13",
+    "title": "LCS",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Longest common subsequence allows skipping symbols without changing relative order. For prefixes i,j, if last symbols match add one to diagonal; otherwise take max of excluding one last symbol. The two encoded sequences are split at ARG.",
+    "concept_explanation": {
+      "title": "LCS",
+      "text": "Longest common subsequence allows skipping symbols without changing relative order. For prefixes i,j, if last symbols match add one to diagonal; otherwise take max of excluding one last symbol. The two encoded sequences are split at ARG."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "LCS",
+      "Recover one LCS and test repeated symbols and empty prefixes."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,2,4,1,3]\nn=len(a)\nx,y=a[:3],a[3:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=1+dp[i-1][j-1] if v==w else max(dp[i-1][j],dp[i][j-1])\nprint(dp[-1][-1])\n",
+      "expected_stdout": "2\n",
+      "explanation": "Longest common subsequence allows skipping symbols without changing relative order. For prefixes i,j, if last symbols match add one to diagonal; otherwise take max of excluding one last symbol. The two encoded sequences are split at ARG.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Shared subsequence",
+          "code": "a=[1,2,3,2,4,1,3]\nn=len(a)\nx,y=a[:3],a[3:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=1+dp[i-1][j-1] if v==w else max(dp[i-1][j],dp[i][j-1])\nprint(dp[-1][-1])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "[1,3] or [2,3] is shared."
+        },
+        {
+          "label": "No overlap",
+          "code": "a=[1,1,2,2]\nn=len(a)\nx,y=a[:2],a[2:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=1+dp[i-1][j-1] if v==w else max(dp[i-1][j],dp[i][j-1])\nprint(dp[-1][-1])\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The two symbol sets are disjoint."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(mk) time and space; flat fixture stride 8 supports small sequences.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Shared subsequence",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[7]={1,2,3,2,4,1,3};int n=7;\nint dp[64]={0};int m=3,k=n-m;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1];dp[i*8+j]=a[i-1]==a[m+j-1]?1+dp[(i-1)*8+j-1]:x>y?x:y;}printf(\"%lld\\n\",(long long)(dp[m*8+k]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[1,3] or [2,3] is shared."
+            },
+            {
+              "label": "No overlap",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,1,2,2};int n=4;\nint dp[64]={0};int m=2,k=n-m;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1];dp[i*8+j]=a[i-1]==a[m+j-1]?1+dp[(i-1)*8+j-1]:x>y?x:y;}printf(\"%lld\\n\",(long long)(dp[m*8+k]));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The two symbol sets are disjoint."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(mk) time and space; flat fixture stride 8 supports small sequences.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Shared subsequence",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,2,4,1,3};int n=(int)a.size();\nint dp[64]={0};int m=3,k=n-m;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1];dp[i*8+j]=a[i-1]==a[m+j-1]?1+dp[(i-1)*8+j-1]:x>y?x:y;}std::cout<<(dp[m*8+k])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[1,3] or [2,3] is shared."
+            },
+            {
+              "label": "No overlap",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,2,2};int n=(int)a.size();\nint dp[64]={0};int m=2,k=n-m;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1];dp[i*8+j]=a[i-1]==a[m+j-1]?1+dp[(i-1)*8+j-1]:x>y?x:y;}std::cout<<(dp[m*8+k])<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The two symbol sets are disjoint."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(mk) time and space; flat fixture stride 8 supports small sequences.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Shared subsequence",
+              "code": "a=[1,2,3,2,4,1,3]\nn=len(a)\nx,y=a[:3],a[3:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=1+dp[i-1][j-1] if v==w else max(dp[i-1][j],dp[i][j-1])\nprint(dp[-1][-1])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[1,3] or [2,3] is shared."
+            },
+            {
+              "label": "No overlap",
+              "code": "a=[1,1,2,2]\nn=len(a)\nx,y=a[:2],a[2:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=1+dp[i-1][j-1] if v==w else max(dp[i-1][j],dp[i][j-1])\nprint(dp[-1][-1])\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The two symbol sets are disjoint."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(mk) time and space; flat fixture stride 8 supports small sequences.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Shared subsequence",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,2,4,1,3};int n=a.length;\nint[] dp=new int[64];int m=3,k=n-m;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1];dp[i*8+j]=a[i-1]==a[m+j-1]?1+dp[(i-1)*8+j-1]:x>y?x:y;}System.out.println(dp[m*8+k]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[1,3] or [2,3] is shared."
+            },
+            {
+              "label": "No overlap",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,2,2};int n=a.length;\nint[] dp=new int[64];int m=2,k=n-m;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1];dp[i*8+j]=a[i-1]==a[m+j-1]?1+dp[(i-1)*8+j-1]:x>y?x:y;}System.out.println(dp[m*8+k]);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The two symbol sets are disjoint."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.13.v3.practice",
+        "question": "Predict the exact output of \"No overlap\".",
+        "options": [
+          "2",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Match consumes one symbol from each prefix.",
+          "On mismatch, drop one final symbol."
+        ],
+        "explanation": "The two symbol sets are disjoint."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.13.v3.check",
+        "question": "Which state is used when the final symbols match?",
+        "options": [
+          "Current state plus two",
+          "Only left state plus one",
+          "The diagonal smaller-prefix state plus one",
+          "The maximum symbol value"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Match consumes one symbol from each prefix.",
+          "On mismatch, drop one final symbol."
+        ],
+        "explanation": "Longest common subsequence allows skipping symbols without changing relative order. For prefixes i,j, if last symbols match add one to diagonal; otherwise take max of excluding one last symbol. The two encoded sequences are split at ARG."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Recover one LCS and test repeated symbols and empty prefixes."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.14.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.14.v3",
+    "planning_id": "expand.pattern.dp.14",
+    "title": "LIS",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Longest increasing subsequence is not necessarily contiguous. dp[i] is the length of a strictly increasing subsequence ending at i. For j<i with a[j]<a[i], extend dp[j]+1; initialize each nonempty state to one.",
+    "concept_explanation": {
+      "title": "LIS",
+      "text": "Longest increasing subsequence is not necessarily contiguous. dp[i] is the length of a strictly increasing subsequence ending at i. For j<i with a[j]<a[i], extend dp[j]+1; initialize each nonempty state to one."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "LIS",
+      "Compare O(n²) DP with a tails/lower-bound method."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[10,9,2,5,3,7,101,18]\nn=len(a)\ndp=[1]*n\nfor i in range(n):\n    for j in range(i):\n        if a[j]<a[i]:dp[i]=max(dp[i],dp[j]+1)\nprint(max(dp,default=0))\n",
+      "expected_stdout": "4\n",
+      "explanation": "Longest increasing subsequence is not necessarily contiguous. dp[i] is the length of a strictly increasing subsequence ending at i. For j<i with a[j]<a[i], extend dp[j]+1; initialize each nonempty state to one.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[10,9,2,5,3,7,101,18]\nn=len(a)\ndp=[1]*n\nfor i in range(n):\n    for j in range(i):\n        if a[j]<a[i]:dp[i]=max(dp[i],dp[j]+1)\nprint(max(dp,default=0))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "A length-four subsequence is 2,3,7,18."
+        },
+        {
+          "label": "Equal",
+          "code": "a=[4,4,4]\nn=len(a)\ndp=[1]*n\nfor i in range(n):\n    for j in range(i):\n        if a[j]<a[i]:dp[i]=max(dp[i],dp[j]+1)\nprint(max(dp,default=0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Equality is not strictly increasing."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n²) time, O(n) state.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[8]={10,9,2,5,3,7,101,18};int n=8;\nint dp[32]={0};int best=0;for(int i=0;i<n;i++){dp[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&dp[j]+1>dp[i])dp[i]=dp[j]+1;if(dp[i]>best)best=dp[i];}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A length-four subsequence is 2,3,7,18."
+            },
+            {
+              "label": "Equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={4,4,4};int n=3;\nint dp[32]={0};int best=0;for(int i=0;i<n;i++){dp[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&dp[j]+1>dp[i])dp[i]=dp[j]+1;if(dp[i]>best)best=dp[i];}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Equality is not strictly increasing."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n²) time, O(n) state.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={10,9,2,5,3,7,101,18};int n=(int)a.size();\nint dp[32]={0};int best=0;for(int i=0;i<n;i++){dp[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&dp[j]+1>dp[i])dp[i]=dp[j]+1;if(dp[i]>best)best=dp[i];}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A length-four subsequence is 2,3,7,18."
+            },
+            {
+              "label": "Equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,4,4};int n=(int)a.size();\nint dp[32]={0};int best=0;for(int i=0;i<n;i++){dp[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&dp[j]+1>dp[i])dp[i]=dp[j]+1;if(dp[i]>best)best=dp[i];}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Equality is not strictly increasing."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n²) time, O(n) state.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[10,9,2,5,3,7,101,18]\nn=len(a)\ndp=[1]*n\nfor i in range(n):\n    for j in range(i):\n        if a[j]<a[i]:dp[i]=max(dp[i],dp[j]+1)\nprint(max(dp,default=0))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A length-four subsequence is 2,3,7,18."
+            },
+            {
+              "label": "Equal",
+              "code": "a=[4,4,4]\nn=len(a)\ndp=[1]*n\nfor i in range(n):\n    for j in range(i):\n        if a[j]<a[i]:dp[i]=max(dp[i],dp[j]+1)\nprint(max(dp,default=0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Equality is not strictly increasing."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n²) time, O(n) state.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={10,9,2,5,3,7,101,18};int n=a.length;\nint[] dp=new int[32];int best=0;for(int i=0;i<n;i++){dp[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&dp[j]+1>dp[i])dp[i]=dp[j]+1;if(dp[i]>best)best=dp[i];}System.out.println(best);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A length-four subsequence is 2,3,7,18."
+            },
+            {
+              "label": "Equal",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,4,4};int n=a.length;\nint[] dp=new int[32];int best=0;for(int i=0;i<n;i++){dp[i]=1;for(int j=0;j<i;j++)if(a[j]<a[i]&&dp[j]+1>dp[i])dp[i]=dp[j]+1;if(dp[i]>best)best=dp[i];}System.out.println(best);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Equality is not strictly increasing."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.14.v3.practice",
+        "question": "Predict the exact output of \"Equal\".",
+        "options": [
+          "4",
+          "No output",
+          "1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The last item is fixed.",
+          "Extend only from smaller earlier values."
+        ],
+        "explanation": "Equality is not strictly increasing."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.14.v3.check",
+        "question": "What does dp[i] specifically mean?",
+        "options": [
+          "Best contiguous run only",
+          "Best subsequence beginning at zero",
+          "Sorted position of a[i]",
+          "Best increasing subsequence ending exactly at i"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The last item is fixed.",
+          "Extend only from smaller earlier values."
+        ],
+        "explanation": "Longest increasing subsequence is not necessarily contiguous. dp[i] is the length of a strictly increasing subsequence ending at i. For j<i with a[j]<a[i], extend dp[j]+1; initialize each nonempty state to one."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare O(n²) DP with a tails/lower-bound method."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.15.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.15.v3",
+    "planning_id": "expand.pattern.dp.15",
+    "title": "Edit distance",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Edit distance with unit insert, delete and substitute costs compares two prefixes. Empty-prefix costs are lengths. Equal final symbols cost zero diagonal; otherwise take one plus minimum of insertion, deletion and substitution.",
+    "concept_explanation": {
+      "title": "Edit distance",
+      "text": "Edit distance with unit insert, delete and substitute costs compares two prefixes. Empty-prefix costs are lengths. Equal final symbols cost zero diagonal; otherwise take one plus minimum of insertion, deletion and substitution."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Edit distance",
+      "Reconstruct an edit script and test unequal lengths."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,1,4,3]\nn=len(a)\nx,y=a[:3],a[3:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i in range(len(x)+1):dp[i][0]=i\nfor j in range(len(y)+1):dp[0][j]=j\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=dp[i-1][j-1] if v==w else 1+min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1])\nprint(dp[-1][-1])\n",
+      "expected_stdout": "1\n",
+      "explanation": "Edit distance with unit insert, delete and substitute costs compares two prefixes. Empty-prefix costs are lengths. Equal final symbols cost zero diagonal; otherwise take one plus minimum of insertion, deletion and substitution.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "One substitution",
+          "code": "a=[1,2,3,1,4,3]\nn=len(a)\nx,y=a[:3],a[3:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i in range(len(x)+1):dp[i][0]=i\nfor j in range(len(y)+1):dp[0][j]=j\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=dp[i-1][j-1] if v==w else 1+min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1])\nprint(dp[-1][-1])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Replace symbol 2 by 4."
+        },
+        {
+          "label": "Insertion",
+          "code": "a=[1,2,1,2,3]\nn=len(a)\nx,y=a[:2],a[2:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i in range(len(x)+1):dp[i][0]=i\nfor j in range(len(y)+1):dp[0][j]=j\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=dp[i-1][j-1] if v==w else 1+min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1])\nprint(dp[-1][-1])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Append symbol 3."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(mk) time and space; flat fixture stride 8.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "One substitution",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,2,3,1,4,3};int n=6;\nint dp[64]={0};int m=3,k=n-m;for(int i=0;i<=m;i++)dp[i*8]=i;for(int j=0;j<=k;j++)dp[j]=j;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1],z=dp[(i-1)*8+j-1];int b=x<y?x:y;if(z<b)b=z;dp[i*8+j]=a[i-1]==a[m+j-1]?z:1+b;}printf(\"%lld\\n\",(long long)(dp[m*8+k]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Replace symbol 2 by 4."
+            },
+            {
+              "label": "Insertion",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,1,2,3};int n=5;\nint dp[64]={0};int m=2,k=n-m;for(int i=0;i<=m;i++)dp[i*8]=i;for(int j=0;j<=k;j++)dp[j]=j;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1],z=dp[(i-1)*8+j-1];int b=x<y?x:y;if(z<b)b=z;dp[i*8+j]=a[i-1]==a[m+j-1]?z:1+b;}printf(\"%lld\\n\",(long long)(dp[m*8+k]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Append symbol 3."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(mk) time and space; flat fixture stride 8.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "One substitution",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,1,4,3};int n=(int)a.size();\nint dp[64]={0};int m=3,k=n-m;for(int i=0;i<=m;i++)dp[i*8]=i;for(int j=0;j<=k;j++)dp[j]=j;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1],z=dp[(i-1)*8+j-1];int b=x<y?x:y;if(z<b)b=z;dp[i*8+j]=a[i-1]==a[m+j-1]?z:1+b;}std::cout<<(dp[m*8+k])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Replace symbol 2 by 4."
+            },
+            {
+              "label": "Insertion",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,2,3};int n=(int)a.size();\nint dp[64]={0};int m=2,k=n-m;for(int i=0;i<=m;i++)dp[i*8]=i;for(int j=0;j<=k;j++)dp[j]=j;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1],z=dp[(i-1)*8+j-1];int b=x<y?x:y;if(z<b)b=z;dp[i*8+j]=a[i-1]==a[m+j-1]?z:1+b;}std::cout<<(dp[m*8+k])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Append symbol 3."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(mk) time and space; flat fixture stride 8.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "One substitution",
+              "code": "a=[1,2,3,1,4,3]\nn=len(a)\nx,y=a[:3],a[3:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i in range(len(x)+1):dp[i][0]=i\nfor j in range(len(y)+1):dp[0][j]=j\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=dp[i-1][j-1] if v==w else 1+min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1])\nprint(dp[-1][-1])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Replace symbol 2 by 4."
+            },
+            {
+              "label": "Insertion",
+              "code": "a=[1,2,1,2,3]\nn=len(a)\nx,y=a[:2],a[2:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i in range(len(x)+1):dp[i][0]=i\nfor j in range(len(y)+1):dp[0][j]=j\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=dp[i-1][j-1] if v==w else 1+min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1])\nprint(dp[-1][-1])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Append symbol 3."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(mk) time and space; flat fixture stride 8.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "One substitution",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,1,4,3};int n=a.length;\nint[] dp=new int[64];int m=3,k=n-m;for(int i=0;i<=m;i++)dp[i*8]=i;for(int j=0;j<=k;j++)dp[j]=j;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1],z=dp[(i-1)*8+j-1];int b=x<y?x:y;if(z<b)b=z;dp[i*8+j]=a[i-1]==a[m+j-1]?z:1+b;}System.out.println(dp[m*8+k]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Replace symbol 2 by 4."
+            },
+            {
+              "label": "Insertion",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,2,3};int n=a.length;\nint[] dp=new int[64];int m=2,k=n-m;for(int i=0;i<=m;i++)dp[i*8]=i;for(int j=0;j<=k;j++)dp[j]=j;for(int i=1;i<=m;i++)for(int j=1;j<=k;j++){int x=dp[(i-1)*8+j],y=dp[i*8+j-1],z=dp[(i-1)*8+j-1];int b=x<y?x:y;if(z<b)b=z;dp[i*8+j]=a[i-1]==a[m+j-1]?z:1+b;}System.out.println(dp[m*8+k]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Append symbol 3."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.15.v3.practice",
+        "question": "Predict the exact output of \"Insertion\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "0",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Every target symbol must be created.",
+          "Base states encode empty-prefix costs."
+        ],
+        "explanation": "Append symbol 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.15.v3.check",
+        "question": "What is the distance from an empty source to a length-j target?",
+        "options": [
+          "j insertions",
+          "Zero",
+          "One substitution",
+          "j deletions"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Every target symbol must be created.",
+          "Base states encode empty-prefix costs."
+        ],
+        "explanation": "Edit distance with unit insert, delete and substitute costs compares two prefixes. Empty-prefix costs are lengths. Equal final symbols cost zero diagonal; otherwise take one plus minimum of insertion, deletion and substitution."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Reconstruct an edit script and test unequal lengths."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.16.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.16.v3",
+    "planning_id": "expand.pattern.dp.16",
+    "title": "Tree DP",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Tree DP returns alternative states per node. For maximum-weight independent set on a complete-position tree, take[u]=value[u]+skip(children); skip[u]=sum(max(take,skip) of children). Parent and child cannot both be selected.",
+    "concept_explanation": {
+      "title": "Tree DP",
+      "text": "Tree DP returns alternative states per node. For maximum-weight independent set on a complete-position tree, take[u]=value[u]+skip(children); skip[u]=sum(max(take,skip) of children). Parent and child cannot both be selected."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Tree DP",
+      "Generalize to arbitrary adjacency-list rooted trees with postorder traversal."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[10,6,6]\nn=len(a)\ntake=[0]*n;skip=[0]*n\nfor i in range(n-1,-1,-1):\n    take[i]=a[i]\n    for c in (2*i+1,2*i+2):\n        if c<n:take[i]+=skip[c];skip[i]+=max(take[c],skip[c])\nprint(max(take[0],skip[0]))\n",
+      "expected_stdout": "12\n",
+      "explanation": "Tree DP returns alternative states per node. For maximum-weight independent set on a complete-position tree, take[u]=value[u]+skip(children); skip[u]=sum(max(take,skip) of children). Parent and child cannot both be selected.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Root versus children",
+          "code": "a=[10,6,6]\nn=len(a)\ntake=[0]*n;skip=[0]*n\nfor i in range(n-1,-1,-1):\n    take[i]=a[i]\n    for c in (2*i+1,2*i+2):\n        if c<n:take[i]+=skip[c];skip[i]+=max(take[c],skip[c])\nprint(max(take[0],skip[0]))\n",
+          "illustrative_output": "12\n",
+          "reasoning": "Skipping root allows both children."
+        },
+        {
+          "label": "Root wins",
+          "code": "a=[9,2,3]\nn=len(a)\ntake=[0]*n;skip=[0]*n\nfor i in range(n-1,-1,-1):\n    take[i]=a[i]\n    for c in (2*i+1,2*i+2):\n        if c<n:take[i]+=skip[c];skip[i]+=max(take[c],skip[c])\nprint(max(take[0],skip[0]))\n",
+          "illustrative_output": "9\n",
+          "reasoning": "Root outweighs both children."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) time and O(n) state.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Root versus children",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={10,6,6};int n=3;\nint take[32]={0};int skip[32]={0};for(int i=n-1;i>=0;i--){take[i]=a[i];for(int c=2*i+1;c<=2*i+2&&c<n;c++){take[i]+=skip[c];skip[i]+=take[c]>skip[c]?take[c]:skip[c];}}printf(\"%lld\\n\",(long long)(take[0]>skip[0]?take[0]:skip[0]));\nreturn 0;}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Skipping root allows both children."
+            },
+            {
+              "label": "Root wins",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={9,2,3};int n=3;\nint take[32]={0};int skip[32]={0};for(int i=n-1;i>=0;i--){take[i]=a[i];for(int c=2*i+1;c<=2*i+2&&c<n;c++){take[i]+=skip[c];skip[i]+=take[c]>skip[c]?take[c]:skip[c];}}printf(\"%lld\\n\",(long long)(take[0]>skip[0]?take[0]:skip[0]));\nreturn 0;}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Root outweighs both children."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) time and O(n) state.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Root versus children",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={10,6,6};int n=(int)a.size();\nint take[32]={0};int skip[32]={0};for(int i=n-1;i>=0;i--){take[i]=a[i];for(int c=2*i+1;c<=2*i+2&&c<n;c++){take[i]+=skip[c];skip[i]+=take[c]>skip[c]?take[c]:skip[c];}}std::cout<<(take[0]>skip[0]?take[0]:skip[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Skipping root allows both children."
+            },
+            {
+              "label": "Root wins",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={9,2,3};int n=(int)a.size();\nint take[32]={0};int skip[32]={0};for(int i=n-1;i>=0;i--){take[i]=a[i];for(int c=2*i+1;c<=2*i+2&&c<n;c++){take[i]+=skip[c];skip[i]+=take[c]>skip[c]?take[c]:skip[c];}}std::cout<<(take[0]>skip[0]?take[0]:skip[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Root outweighs both children."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) time and O(n) state.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Root versus children",
+              "code": "a=[10,6,6]\nn=len(a)\ntake=[0]*n;skip=[0]*n\nfor i in range(n-1,-1,-1):\n    take[i]=a[i]\n    for c in (2*i+1,2*i+2):\n        if c<n:take[i]+=skip[c];skip[i]+=max(take[c],skip[c])\nprint(max(take[0],skip[0]))\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Skipping root allows both children."
+            },
+            {
+              "label": "Root wins",
+              "code": "a=[9,2,3]\nn=len(a)\ntake=[0]*n;skip=[0]*n\nfor i in range(n-1,-1,-1):\n    take[i]=a[i]\n    for c in (2*i+1,2*i+2):\n        if c<n:take[i]+=skip[c];skip[i]+=max(take[c],skip[c])\nprint(max(take[0],skip[0]))\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Root outweighs both children."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) time and O(n) state.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Root versus children",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={10,6,6};int n=a.length;\nint[] take=new int[32];int[] skip=new int[32];for(int i=n-1;i>=0;i--){take[i]=a[i];for(int c=2*i+1;c<=2*i+2&&c<n;c++){take[i]+=skip[c];skip[i]+=take[c]>skip[c]?take[c]:skip[c];}}System.out.println(take[0]>skip[0]?take[0]:skip[0]);\n}}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Skipping root allows both children."
+            },
+            {
+              "label": "Root wins",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={9,2,3};int n=a.length;\nint[] take=new int[32];int[] skip=new int[32];for(int i=n-1;i>=0;i--){take[i]=a[i];for(int c=2*i+1;c<=2*i+2&&c<n;c++){take[i]+=skip[c];skip[i]+=take[c]>skip[c]?take[c]:skip[c];}}System.out.println(take[0]>skip[0]?take[0]:skip[0]);\n}}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Root outweighs both children."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.16.v3.practice",
+        "question": "Predict the exact output of \"Root wins\".",
+        "options": [
+          "9",
+          "12",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Adjacent tree vertices conflict.",
+          "Retain both choices per subtree."
+        ],
+        "explanation": "Root outweighs both children."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.16.v3.check",
+        "question": "What child state is allowed when parent is selected?",
+        "options": [
+          "Take child always",
+          "Skip child",
+          "Both select and skip at once",
+          "Neither child is evaluated"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Adjacent tree vertices conflict.",
+          "Retain both choices per subtree."
+        ],
+        "explanation": "Tree DP returns alternative states per node. For maximum-weight independent set on a complete-position tree, take[u]=value[u]+skip(children); skip[u]=sum(max(take,skip) of children). Parent and child cannot both be selected."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generalize to arbitrary adjacency-list rooted trees with postorder traversal."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.17.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.17.v3",
+    "planning_id": "expand.pattern.dp.17",
+    "title": "Bitmask DP",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Bitmask DP encodes a chosen subset of small n items as n bits. For counting assignments of distinct items to positions with no restrictions, dp[mask] counts orders yielding the chosen subset. Add an unused item's bit to form the next state.",
+    "concept_explanation": {
+      "title": "Bitmask DP",
+      "text": "Bitmask DP encodes a chosen subset of small n items as n bits. For counting assignments of distinct items to positions with no restrictions, dp[mask] counts orders yielding the chosen subset. Add an unused item's bit to form the next state."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bitmask DP",
+      "Add allowed-position constraints and compare with permutation enumeration."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3]\nn=len(a)\nk=a[0];end=1<<k;dp=[0]*end;dp[0]=1\nfor m in range(end):\n    for i in range(k):\n        if not m>>i&1:dp[m|1<<i]+=dp[m]\nprint(dp[-1])\n",
+      "expected_stdout": "6\n",
+      "explanation": "Bitmask DP encodes a chosen subset of small n items as n bits. For counting assignments of distinct items to positions with no restrictions, dp[mask] counts orders yielding the chosen subset. Add an unused item's bit to form the next state.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three items",
+          "code": "a=[3]\nn=len(a)\nk=a[0];end=1<<k;dp=[0]*end;dp[0]=1\nfor m in range(end):\n    for i in range(k):\n        if not m>>i&1:dp[m|1<<i]+=dp[m]\nprint(dp[-1])\n",
+          "illustrative_output": "6\n",
+          "reasoning": "All six orders reach the full mask."
+        },
+        {
+          "label": "Two items",
+          "code": "a=[2]\nn=len(a)\nk=a[0];end=1<<k;dp=[0]*end;dp[0]=1\nfor m in range(end):\n    for i in range(k):\n        if not m>>i&1:dp[m|1<<i]+=dp[m]\nprint(dp[-1])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Two possible orders."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n*2^n) time, O(2^n) storage; bounded fixture n<=6.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three items",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={3};int n=1;\nint dp[64]={0};int k=a[0],end=1<<k;dp[0]=1;for(int m=0;m<end;m++)for(int i=0;i<k;i++)if((m&(1<<i))==0)dp[m|(1<<i)]+=dp[m];printf(\"%lld\\n\",(long long)(dp[end-1]));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "All six orders reach the full mask."
+            },
+            {
+              "label": "Two items",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={2};int n=1;\nint dp[64]={0};int k=a[0],end=1<<k;dp[0]=1;for(int m=0;m<end;m++)for(int i=0;i<k;i++)if((m&(1<<i))==0)dp[m|(1<<i)]+=dp[m];printf(\"%lld\\n\",(long long)(dp[end-1]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two possible orders."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n*2^n) time, O(2^n) storage; bounded fixture n<=6.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three items",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3};int n=(int)a.size();\nint dp[64]={0};int k=a[0],end=1<<k;dp[0]=1;for(int m=0;m<end;m++)for(int i=0;i<k;i++)if((m&(1<<i))==0)dp[m|(1<<i)]+=dp[m];std::cout<<(dp[end-1])<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "All six orders reach the full mask."
+            },
+            {
+              "label": "Two items",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2};int n=(int)a.size();\nint dp[64]={0};int k=a[0],end=1<<k;dp[0]=1;for(int m=0;m<end;m++)for(int i=0;i<k;i++)if((m&(1<<i))==0)dp[m|(1<<i)]+=dp[m];std::cout<<(dp[end-1])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two possible orders."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n*2^n) time, O(2^n) storage; bounded fixture n<=6.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three items",
+              "code": "a=[3]\nn=len(a)\nk=a[0];end=1<<k;dp=[0]*end;dp[0]=1\nfor m in range(end):\n    for i in range(k):\n        if not m>>i&1:dp[m|1<<i]+=dp[m]\nprint(dp[-1])\n",
+              "illustrative_output": "6\n",
+              "reasoning": "All six orders reach the full mask."
+            },
+            {
+              "label": "Two items",
+              "code": "a=[2]\nn=len(a)\nk=a[0];end=1<<k;dp=[0]*end;dp[0]=1\nfor m in range(end):\n    for i in range(k):\n        if not m>>i&1:dp[m|1<<i]+=dp[m]\nprint(dp[-1])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two possible orders."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n*2^n) time, O(2^n) storage; bounded fixture n<=6.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three items",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3};int n=a.length;\nint[] dp=new int[64];int k=a[0],end=1<<k;dp[0]=1;for(int m=0;m<end;m++)for(int i=0;i<k;i++)if((m&(1<<i))==0)dp[m|(1<<i)]+=dp[m];System.out.println(dp[end-1]);\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "All six orders reach the full mask."
+            },
+            {
+              "label": "Two items",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2};int n=a.length;\nint[] dp=new int[64];int k=a[0],end=1<<k;dp[0]=1;for(int m=0;m<end;m++)for(int i=0;i<k;i++)if((m&(1<<i))==0)dp[m|(1<<i)]+=dp[m];System.out.println(dp[end-1]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two possible orders."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.17.v3.practice",
+        "question": "Predict the exact output of \"Two items\".",
+        "options": [
+          "6",
+          "2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each item has one identity bit.",
+          "Only extend using an unset bit."
+        ],
+        "explanation": "Two possible orders."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.17.v3.check",
+        "question": "What does a set bit in mask represent?",
+        "options": [
+          "The item's value is one",
+          "All later items are forbidden",
+          "The corresponding item has already been chosen",
+          "The number of states is one"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Each item has one identity bit.",
+          "Only extend using an unset bit."
+        ],
+        "explanation": "Bitmask DP encodes a chosen subset of small n items as n bits. For counting assignments of distinct items to positions with no restrictions, dp[mask] counts orders yielding the chosen subset. Add an unused item's bit to form the next state."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add allowed-position constraints and compare with permutation enumeration."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.18.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.18.v3",
+    "planning_id": "expand.pattern.dp.18",
+    "title": "Reconstruct solution",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Reconstructing a DP solution requires knowing which transition achieved the optimum. For nonadjacent selection, build prefix DP then walk backward: if equal to skip state, skip; otherwise select current index and jump back two. Ties deliberately prefer skipping.",
+    "concept_explanation": {
+      "title": "Reconstruct solution",
+      "text": "Reconstructing a DP solution requires knowing which transition achieved the optimum. For nonadjacent selection, build prefix DP then walk backward: if equal to skip state, skip; otherwise select current index and jump back two. Ties deliberately prefer skipping."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reconstruct solution",
+      "Verify reconstructed indices are nonadjacent and their sum equals optimum."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[6,10,6]\nn=len(a)\ndp=[0]*(n+1)\nfor i in range(1,n+1):dp[i]=max(dp[i-1],a[i-1]+(dp[i-2] if i>=2 else 0))\nout=[];i=n\nwhile i>0:\n    if dp[i]==dp[i-1]:i-=1\n    else:out.append(i-1);i-=2\nprint(*out[::-1])\n",
+      "expected_stdout": "0 2\n",
+      "explanation": "Reconstructing a DP solution requires knowing which transition achieved the optimum. For nonadjacent selection, build prefix DP then walk backward: if equal to skip state, skip; otherwise select current index and jump back two. Ties deliberately prefer skipping.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two ends",
+          "code": "a=[6,10,6]\nn=len(a)\ndp=[0]*(n+1)\nfor i in range(1,n+1):dp[i]=max(dp[i-1],a[i-1]+(dp[i-2] if i>=2 else 0))\nout=[];i=n\nwhile i>0:\n    if dp[i]==dp[i-1]:i-=1\n    else:out.append(i-1);i-=2\nprint(*out[::-1])\n",
+          "illustrative_output": "0 2\n",
+          "reasoning": "Select indices 0 and 2."
+        },
+        {
+          "label": "Middle wins",
+          "code": "a=[2,9,3]\nn=len(a)\ndp=[0]*(n+1)\nfor i in range(1,n+1):dp[i]=max(dp[i-1],a[i-1]+(dp[i-2] if i>=2 else 0))\nout=[];i=n\nwhile i>0:\n    if dp[i]==dp[i-1]:i-=1\n    else:out.append(i-1);i-=2\nprint(*out[::-1])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Select index 1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "O(n) build/reconstruction and O(n) table/output.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two ends",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={6,10,6};int n=3;\nint dp[32]={0};int out[32]={0};for(int i=1;i<=n;i++){int v=a[i-1]+(i>=2?dp[i-2]:0);dp[i]=dp[i-1]>v?dp[i-1]:v;}int k=0,i=n;while(i>0){if(dp[i]==dp[i-1])i--;else{out[k++]=i-1;i-=2;}}for(int j=0;j<k/2;j++){int x=out[j];out[j]=out[k-1-j];out[k-1-j]=x;}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 2\n",
+              "reasoning": "Select indices 0 and 2."
+            },
+            {
+              "label": "Middle wins",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,9,3};int n=3;\nint dp[32]={0};int out[32]={0};for(int i=1;i<=n;i++){int v=a[i-1]+(i>=2?dp[i-2]:0);dp[i]=dp[i-1]>v?dp[i-1]:v;}int k=0,i=n;while(i>0){if(dp[i]==dp[i-1])i--;else{out[k++]=i-1;i-=2;}}for(int j=0;j<k/2;j++){int x=out[j];out[j]=out[k-1-j];out[k-1-j]=x;}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Select index 1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "O(n) build/reconstruction and O(n) table/output.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two ends",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={6,10,6};int n=(int)a.size();\nint dp[32]={0};int out[32]={0};for(int i=1;i<=n;i++){int v=a[i-1]+(i>=2?dp[i-2]:0);dp[i]=dp[i-1]>v?dp[i-1]:v;}int k=0,i=n;while(i>0){if(dp[i]==dp[i-1])i--;else{out[k++]=i-1;i-=2;}}for(int j=0;j<k/2;j++){int x=out[j];out[j]=out[k-1-j];out[k-1-j]=x;}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 2\n",
+              "reasoning": "Select indices 0 and 2."
+            },
+            {
+              "label": "Middle wins",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,9,3};int n=(int)a.size();\nint dp[32]={0};int out[32]={0};for(int i=1;i<=n;i++){int v=a[i-1]+(i>=2?dp[i-2]:0);dp[i]=dp[i-1]>v?dp[i-1]:v;}int k=0,i=n;while(i>0){if(dp[i]==dp[i-1])i--;else{out[k++]=i-1;i-=2;}}for(int j=0;j<k/2;j++){int x=out[j];out[j]=out[k-1-j];out[k-1-j]=x;}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Select index 1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "O(n) build/reconstruction and O(n) table/output.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two ends",
+              "code": "a=[6,10,6]\nn=len(a)\ndp=[0]*(n+1)\nfor i in range(1,n+1):dp[i]=max(dp[i-1],a[i-1]+(dp[i-2] if i>=2 else 0))\nout=[];i=n\nwhile i>0:\n    if dp[i]==dp[i-1]:i-=1\n    else:out.append(i-1);i-=2\nprint(*out[::-1])\n",
+              "illustrative_output": "0 2\n",
+              "reasoning": "Select indices 0 and 2."
+            },
+            {
+              "label": "Middle wins",
+              "code": "a=[2,9,3]\nn=len(a)\ndp=[0]*(n+1)\nfor i in range(1,n+1):dp[i]=max(dp[i-1],a[i-1]+(dp[i-2] if i>=2 else 0))\nout=[];i=n\nwhile i>0:\n    if dp[i]==dp[i-1]:i-=1\n    else:out.append(i-1);i-=2\nprint(*out[::-1])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Select index 1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "O(n) build/reconstruction and O(n) table/output.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two ends",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={6,10,6};int n=a.length;\nint[] dp=new int[32];int[] out=new int[32];for(int i=1;i<=n;i++){int v=a[i-1]+(i>=2?dp[i-2]:0);dp[i]=dp[i-1]>v?dp[i-1]:v;}int k=0,i=n;while(i>0){if(dp[i]==dp[i-1])i--;else{out[k++]=i-1;i-=2;}}for(int j=0;j<k/2;j++){int x=out[j];out[j]=out[k-1-j];out[k-1-j]=x;}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 2\n",
+              "reasoning": "Select indices 0 and 2."
+            },
+            {
+              "label": "Middle wins",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,9,3};int n=a.length;\nint[] dp=new int[32];int[] out=new int[32];for(int i=1;i<=n;i++){int v=a[i-1]+(i>=2?dp[i-2]:0);dp[i]=dp[i-1]>v?dp[i-1]:v;}int k=0,i=n;while(i>0){if(dp[i]==dp[i-1])i--;else{out[k++]=i-1;i-=2;}}for(int j=0;j<k/2;j++){int x=out[j];out[j]=out[k-1-j];out[k-1-j]=x;}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Select index 1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.18.v3.practice",
+        "question": "Predict the exact output of \"Middle wins\".",
+        "options": [
+          "0 2",
+          "No output",
+          "1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Follow an attaining transition.",
+          "Apply the declared tie rule."
+        ],
+        "explanation": "Select index 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.18.v3.check",
+        "question": "Why compare dp[i] with dp[i-1] during reconstruction?",
+        "options": [
+          "It determines whether array is sorted",
+          "It proves every item must be selected",
+          "It reveals the maximum item only",
+          "Equality means skipping current item can preserve optimum"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Follow an attaining transition.",
+          "Apply the declared tie rule."
+        ],
+        "explanation": "Reconstructing a DP solution requires knowing which transition achieved the optimum. For nonadjacent selection, build prefix DP then walk backward: if equal to skip state, skip; otherwise select current index and jump back two. Ties deliberately prefer skipping."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Verify reconstructed indices are nonadjacent and their sum equals optimum."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dp.19.v3",
+    "lesson_id": "kinetic.dsa.pattern.dp.19.v3",
+    "planning_id": "expand.pattern.dp.19",
+    "title": "Complexity by state count",
+    "version": "1.0.0",
+    "skill_id": "dsa.dp",
+    "srs_concept_tag": "dsa.dp",
+    "domain": "dsa",
+    "language": "python",
+    "description": "DP complexity is the number of reachable/evaluated states times the cost of each transition. In a dense prefix table of m+1 by k+1, interior states number m*k; a constant-cost transition gives O(mk). This fixture instruments interior evaluation count.",
+    "concept_explanation": {
+      "title": "Complexity by state count",
+      "text": "DP complexity is the number of reachable/evaluated states times the cost of each transition. In a dense prefix table of m+1 by k+1, interior states number m*k; a constant-cost transition gives O(mk). This fixture instruments interior evaluation count."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Complexity by state count",
+      "Estimate time and memory for knapsack, LCS and bitmask DP separately."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3,4]\nn=len(a)\nprint(sum(1 for i in range(1,a[0]+1) for j in range(1,a[1]+1)))\n",
+      "expected_stdout": "12\n",
+      "explanation": "DP complexity is the number of reachable/evaluated states times the cost of each transition. In a dense prefix table of m+1 by k+1, interior states number m*k; a constant-cost transition gives O(mk). This fixture instruments interior evaluation count.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "3 by 4",
+          "code": "a=[3,4]\nn=len(a)\nprint(sum(1 for i in range(1,a[0]+1) for j in range(1,a[1]+1)))\n",
+          "illustrative_output": "12\n",
+          "reasoning": "Twelve interior states."
+        },
+        {
+          "label": "Empty dimension",
+          "code": "a=[0,5]\nn=len(a)\nprint(sum(1 for i in range(1,a[0]+1) for j in range(1,a[1]+1)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No interior transition is needed."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "library": "C17: explicit initialized DP arrays, bounded fixture capacity, long long when counts may grow.",
+          "complexity": "Theta(mk) instrumented visits when both dimensions positive.",
+          "pitfall": "Allocate for all states and distinguish unreachable from valid zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "3 by 4",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={3,4};int n=2;\nint c=0;for(int i=1;i<=a[0];i++)for(int j=1;j<=a[1];j++)c++;printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Twelve interior states."
+            },
+            {
+              "label": "Empty dimension",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={0,5};int n=2;\nint c=0;for(int i=1;i<=a[0];i++)for(int j=1;j<=a[1];j++)c++;printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No interior transition is needed."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "library": "C++17: vector or bounded DP arrays, std::min/max; memoization via indexed storage or map.",
+          "complexity": "Theta(mk) instrumented visits when both dimensions positive.",
+          "pitfall": "Do not confuse current and previous layer during in-place updates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "3 by 4",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,4};int n=(int)a.size();\nint c=0;for(int i=1;i<=a[0];i++)for(int j=1;j<=a[1];j++)c++;std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Twelve interior states."
+            },
+            {
+              "label": "Empty dimension",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,5};int n=(int)a.size();\nint c=0;for(int i=1;i<=a[0];i++)for(int j=1;j<=a[1];j++)c++;std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No interior transition is needed."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "library": "Python: list/table, functools.cache for immutable subproblem keys, arbitrary-precision ints.",
+          "complexity": "Theta(mk) instrumented visits when both dimensions positive.",
+          "pitfall": "Avoid shared-row aliasing in 2D lists.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "3 by 4",
+              "code": "a=[3,4]\nn=len(a)\nprint(sum(1 for i in range(1,a[0]+1) for j in range(1,a[1]+1)))\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Twelve interior states."
+            },
+            {
+              "label": "Empty dimension",
+              "code": "a=[0,5]\nn=len(a)\nprint(sum(1 for i in range(1,a[0]+1) for j in range(1,a[1]+1)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No interior transition is needed."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "library": "Java17: int[]/long[] or nested arrays; Arrays.fill for sentinel initialization; Math.min/max.",
+          "complexity": "Theta(mk) instrumented visits when both dimensions positive.",
+          "pitfall": "Widen counts before arithmetic and choose a sentinel outside valid results.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "3 by 4",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,4};int n=a.length;\nint c=0;for(int i=1;i<=a[0];i++)for(int j=1;j<=a[1];j++)c++;System.out.println(c);\n}}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Twelve interior states."
+            },
+            {
+              "label": "Empty dimension",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,5};int n=a.length;\nint c=0;for(int i=1;i<=a[0];i++)for(int j=1;j<=a[1];j++)c++;System.out.println(c);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No interior transition is needed."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dp.19.v3.practice",
+        "question": "Predict the exact output of \"Empty dimension\".",
+        "options": [
+          "12",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Count both states and work per state.",
+          "Dense and sparse state spaces may differ."
+        ],
+        "explanation": "No interior transition is needed."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dp.19.v3.check",
+        "question": "How do we bound DP time when each state tests up to K alternatives?",
+        "options": [
+          "Number of states times O(K)",
+          "Always O(number of states) regardless of work",
+          "Always O(1)",
+          "Number of states divided by K"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Count both states and work per state.",
+          "Dense and sparse state spaces may differ."
+        ],
+        "explanation": "DP complexity is the number of reachable/evaluated states times the cost of each transition. In a dense prefix table of m+1 by k+1, interior states number m*k; a constant-cost transition gives O(mk). This fixture instruments interior evaluation count."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Estimate time and memory for knapsack, LCS and bitmask DP separately."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
