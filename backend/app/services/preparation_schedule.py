@@ -257,9 +257,9 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
             reason = "language_mismatch"
         elif c.kind in {"lesson", "practice"} and (c.content_id, c.content_version) in context.completed_content:
             reason = "formative_activity_finished"
-        elif not known and c.kind not in {"diagnostic", "lesson", "review", "repair", "retest"}:
-            if not (c.kind in {"practice", "assessment"} and c.skill_id in context.taught_skills):
-                reason = "independent_evidence_missing"
+        elif (not known and c.kind not in {"diagnostic", "lesson", "review", "repair", "retest"}
+              and not (c.kind in {"practice", "assessment"} and c.skill_id in context.taught_skills)):
+            reason = "independent_evidence_missing"
         elif c.estimated_minutes > remaining:
             reason = "exceeds_remaining_budget"
         if reason:
