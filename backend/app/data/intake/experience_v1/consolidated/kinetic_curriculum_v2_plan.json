@@ -2711,7 +2711,7 @@
     "expanded_foundation_units_planned": 127,
     "expanded_foundation_drafts": 127,
     "legacy_cross_subject_drafts": 46,
-    "combined_intake_drafts": 549,
+    "combined_intake_drafts": 649,
     "pattern_subskills_planned": 260,
     "note": "Draft intake counts are not a verified or deduplicated global curriculum completion percentage. Existing lessons and legacy versus expanded planning overlap still require reconciliation.",
     "ct_units_planned": 90,
@@ -2722,9 +2722,12 @@
     "pseudocode_v2_intake_drafts": 88,
     "c_units_planned": 100,
     "c_units_authored": 100,
-    "cpp_units_authored": 108,
-    "cpp_v2_units_authored": 104,
-    "c_v2_intake_drafts": 96
+    "cpp_units_authored": 120,
+    "cpp_v2_units_authored": 116,
+    "c_v2_intake_drafts": 96,
+    "python_units_planned": 110,
+    "python_units_authored": 92,
+    "python_v2_units_authored": 88
   },
   "computational_thinking": {
     "status": "DRAFT_AUTHORED",
@@ -5068,9 +5071,9 @@
     ]
   },
   "cpp_language": {
-    "status": "DRAFT_IN_PROGRESS",
+    "status": "DRAFT_AUTHORED",
     "target_units": 120,
-    "scope": "C++17 plus explicit C++20 concepts; 108 authored identities and 12 planned application outcomes.",
+    "scope": "120 authored outcomes; review and release pending.",
     "groups": [
       {
         "id": "foundations",
@@ -5864,62 +5867,86 @@
           {
             "planning_id": "expand.cpp.transfer.01",
             "title": "Container selection under constraints",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.01.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.02",
             "title": "Iterator categories and algorithm requirements",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.02.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.03",
             "title": "Custom hash and equality consistency",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.03.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.04",
             "title": "Erase loops with map iterators",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.04.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.05",
             "title": "Avoid dangling string_view",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.05.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.06",
             "title": "Safe non-owning spans in C++20",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.06.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.07",
             "title": "Forwarding reference deduction",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.07.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.08",
             "title": "Perfect forwarding in wrappers",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.08.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.09",
             "title": "Exception-safe commit by swap",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.09.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.10",
             "title": "Rule-of-zero resource composition review",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.10.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.11",
             "title": "Implement a bounded top-K solution",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.11.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.cpp.transfer.12",
             "title": "Compile and test a multi-file placement exercise",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.transfer.12.v2",
+            "teaching_mode": "worked_example"
           }
         ]
       }
@@ -6166,6 +6193,923 @@
       "compiler_examples": 200,
       "teaching_cases": 200,
       "verification": "100 identities and canonical skill mappings reconciled; both variants must compile and execute before release."
+    },
+    {
+      "batch_id": "language-batch-03",
+      "target_new_units": 100,
+      "baseline_intake": 549,
+      "new_units": 100,
+      "by_domain": {
+        "cpp": 12,
+        "python": 88
+      },
+      "files": [
+        "kinetic_cpp_v2_batch03.json",
+        "kinetic_python_v2_core.json",
+        "kinetic_python_v2_expansion.json"
+      ],
+      "lesson_ids": [
+        "kinetic.cpp.transfer.01.v2",
+        "kinetic.cpp.transfer.02.v2",
+        "kinetic.cpp.transfer.03.v2",
+        "kinetic.cpp.transfer.04.v2",
+        "kinetic.cpp.transfer.05.v2",
+        "kinetic.cpp.transfer.06.v2",
+        "kinetic.cpp.transfer.07.v2",
+        "kinetic.cpp.transfer.08.v2",
+        "kinetic.cpp.transfer.09.v2",
+        "kinetic.cpp.transfer.10.v2",
+        "kinetic.cpp.transfer.11.v2",
+        "kinetic.cpp.transfer.12.v2",
+        "kinetic.python.002.v2",
+        "kinetic.python.003.v2",
+        "kinetic.python.004.v2",
+        "kinetic.python.005.v2",
+        "kinetic.python.006.v2",
+        "kinetic.python.007.v2",
+        "kinetic.python.008.v2",
+        "kinetic.python.009.v2",
+        "kinetic.python.010.v2",
+        "kinetic.python.011.v2",
+        "kinetic.python.012.v2",
+        "kinetic.python.013.v2",
+        "kinetic.python.014.v2",
+        "kinetic.python.015.v2",
+        "kinetic.python.016.v2",
+        "kinetic.python.017.v2",
+        "kinetic.python.019.v2",
+        "kinetic.python.020.v2",
+        "kinetic.python.022.v2",
+        "kinetic.python.023.v2",
+        "kinetic.python.024.v2",
+        "kinetic.python.025.v2",
+        "kinetic.python.026.v2",
+        "kinetic.python.028.v2",
+        "kinetic.python.029.v2",
+        "kinetic.python.030.v2",
+        "kinetic.python.031.v2",
+        "kinetic.python.032.v2",
+        "kinetic.python.033.v2",
+        "kinetic.python.034.v2",
+        "kinetic.python.035.v2",
+        "kinetic.python.036.v2",
+        "kinetic.python.037.v2",
+        "kinetic.python.038.v2",
+        "kinetic.python.039.v2",
+        "kinetic.python.040.v2",
+        "kinetic.python.041.v2",
+        "kinetic.python.042.v2",
+        "kinetic.python.043.v2",
+        "kinetic.python.044.v2",
+        "kinetic.python.045.v2",
+        "kinetic.python.046.v2",
+        "kinetic.python.047.v2",
+        "kinetic.python.048.v2",
+        "kinetic.python.049.v2",
+        "kinetic.python.050.v2",
+        "kinetic.python.unpacking.v2",
+        "kinetic.python.swap.v2",
+        "kinetic.python.negative-index.v2",
+        "kinetic.python.slice-copy.v2",
+        "kinetic.python.list-remove.v2",
+        "kinetic.python.list-insert.v2",
+        "kinetic.python.nested-list-init.v2",
+        "kinetic.python.dict-membership.v2",
+        "kinetic.python.dict-setdefault.v2",
+        "kinetic.python.dict-items.v2",
+        "kinetic.python.dict-update.v2",
+        "kinetic.python.set-algebra.v2",
+        "kinetic.python.set-discard.v2",
+        "kinetic.python.string-split.v2",
+        "kinetic.python.string-join.v2",
+        "kinetic.python.string-find.v2",
+        "kinetic.python.string-strip.v2",
+        "kinetic.python.format-string.v2",
+        "kinetic.python.input-parsing.v2",
+        "kinetic.python.enumerate.v2",
+        "kinetic.python.zip.v2",
+        "kinetic.python.loop-else.v2",
+        "kinetic.python.any-all.v2",
+        "kinetic.python.dict-comprehension.v2",
+        "kinetic.python.generator-expression.v2",
+        "kinetic.python.iterator-default.v2",
+        "kinetic.python.yield-state.v2",
+        "kinetic.python.args.v2",
+        "kinetic.python.kwargs.v2",
+        "kinetic.python.keyword-only.v2",
+        "kinetic.python.nonlocal.v2",
+        "kinetic.python.late-binding.v2",
+        "kinetic.python.exception-else-finally.v2",
+        "kinetic.python.raise-validation.v2",
+        "kinetic.python.custom-context.v2",
+        "kinetic.python.json-roundtrip.v2",
+        "kinetic.python.dunder-length.v2",
+        "kinetic.python.dunder-repr.v2",
+        "kinetic.python.class-method.v2",
+        "kinetic.python.static-method.v2",
+        "kinetic.python.deque-bfs.v2",
+        "kinetic.python.defaultdict.v2"
+      ],
+      "status": "DRAFT_AUTHORED_PENDING_CI_AND_REVIEW",
+      "compiler_examples": 200,
+      "teaching_cases": 200,
+      "verification": "Identity and canonical mapping checks passed; execution and human review pending."
     }
-  ]
+  ],
+  "python_language": {
+    "status": "DRAFT_IN_PROGRESS",
+    "target_units": 110,
+    "scope": "Python 3.10+ semantics and standard-library placement application; 92 authored outcomes and 18 planned. No employer attribution.",
+    "groups": [
+      {
+        "id": "object_and_values",
+        "units": [
+          {
+            "planning_id": "plan.python.001",
+            "title": "Names and objects",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.001.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.002",
+            "title": "Numbers",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.002.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.003",
+            "title": "Strings",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.003.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.004",
+            "title": "Slicing",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.004.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.005",
+            "title": "Lists",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.005.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.006",
+            "title": "Tuples",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.006.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.007",
+            "title": "Sets",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.007.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.008",
+            "title": "Dictionaries",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.008.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.009",
+            "title": "Mutability",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.009.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.010",
+            "title": "Aliasing",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.010.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.011",
+            "title": "Shallow copy",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.011.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.012",
+            "title": "Deep copy",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.012.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.013",
+            "title": "Truthiness",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.013.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.014",
+            "title": "Operators",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.014.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "control_and_functions",
+        "units": [
+          {
+            "planning_id": "plan.python.015",
+            "title": "Branching",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.015.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.016",
+            "title": "Loops",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.016.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.017",
+            "title": "Range",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.017.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.018",
+            "title": "Comprehensions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.018.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.019",
+            "title": "Functions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.019.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.020",
+            "title": "Arguments",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.020.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.021",
+            "title": "Mutable defaults",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.021.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.022",
+            "title": "Scope",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.022.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.023",
+            "title": "Closures",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.023.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.024",
+            "title": "Lambda",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.024.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.025",
+            "title": "Decorators",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.025.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "iteration_resources_modules",
+        "units": [
+          {
+            "planning_id": "plan.python.026",
+            "title": "Iterators",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.026.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.027",
+            "title": "Generators",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.027.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.028",
+            "title": "Exceptions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.028.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.029",
+            "title": "Context managers",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.029.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.030",
+            "title": "Files",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.030.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.031",
+            "title": "Modules",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.031.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.032",
+            "title": "Packages",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.032.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "object_oriented",
+        "units": [
+          {
+            "planning_id": "plan.python.033",
+            "title": "Classes",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.033.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.034",
+            "title": "Instance attributes",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.034.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.035",
+            "title": "Class attributes",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.035.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.036",
+            "title": "Inheritance",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.036.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.037",
+            "title": "MRO",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.037.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.038",
+            "title": "Properties",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.038.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.039",
+            "title": "Dataclasses",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.039.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.040",
+            "title": "Type hints",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.040.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.041",
+            "title": "Equality and identity",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.041.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.042",
+            "title": "Hashability",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.042.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "placement_tools",
+        "units": [
+          {
+            "planning_id": "plan.python.043",
+            "title": "Sorting",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.043.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.044",
+            "title": "Collections",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.044.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.045",
+            "title": "Heapq",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.045.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.046",
+            "title": "Bisect",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.046.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.047",
+            "title": "Recursion",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.047.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.048",
+            "title": "Testing",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.048.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.049",
+            "title": "Virtual environments",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.049.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.python.050",
+            "title": "Async basics",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.050.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "sequence_and_mapping_application",
+        "units": [
+          {
+            "planning_id": "expand.python.unpacking",
+            "title": "Unpack fixed and variable-length sequences",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.unpacking.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.swap",
+            "title": "Swap bindings through simultaneous assignment",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.swap.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.negative-index",
+            "title": "Use negative sequence indices safely",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.negative-index.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.slice-copy",
+            "title": "Distinguish slice copy from slice assignment",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.slice-copy.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.list-remove",
+            "title": "Remove by value versus position",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.list-remove.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.list-insert",
+            "title": "Insert before a list position",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.list-insert.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.nested-list-init",
+            "title": "Avoid repeated inner-list aliases",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.nested-list-init.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.dict-membership",
+            "title": "Test dictionary keys rather than values",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.dict-membership.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.dict-setdefault",
+            "title": "Distinguish lookup from default insertion",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.dict-setdefault.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.dict-items",
+            "title": "Traverse dictionary keys and mapped values",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.dict-items.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.dict-update",
+            "title": "Merge dictionaries with explicit collision priority",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.dict-update.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.set-algebra",
+            "title": "Choose intersection or union for membership tasks",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.set-algebra.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.set-discard",
+            "title": "Handle absent set elements intentionally",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.set-discard.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "text_and_input",
+        "units": [
+          {
+            "planning_id": "expand.python.string-split",
+            "title": "Split text using whitespace or explicit delimiters",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.string-split.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.string-join",
+            "title": "Join string elements with a separator",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.string-join.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.string-find",
+            "title": "Handle failed substring lookup",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.string-find.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.string-strip",
+            "title": "Distinguish character stripping from prefix removal",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.string-strip.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.format-string",
+            "title": "Format values using f-strings",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.format-string.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.input-parsing",
+            "title": "Parse numeric tokens and detect malformed input",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.input-parsing.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "iteration_application",
+        "units": [
+          {
+            "planning_id": "expand.python.enumerate",
+            "title": "Track indices and values with enumerate",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.enumerate.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.zip",
+            "title": "Combine sequences with zip and handle unequal lengths",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.zip.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.loop-else",
+            "title": "Use loop else for absence detection",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.loop-else.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.any-all",
+            "title": "Distinguish existential and universal checks",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.any-all.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.dict-comprehension",
+            "title": "Build key-value mappings with comprehensions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.dict-comprehension.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.generator-expression",
+            "title": "Defer work with generator expressions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.generator-expression.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.iterator-default",
+            "title": "Supply a default at iterator exhaustion",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.iterator-default.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "function_and_error_application",
+        "units": [
+          {
+            "planning_id": "expand.python.yield-state",
+            "title": "Resume local state after yield",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.yield-state.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.args",
+            "title": "Collect additional positional arguments",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.args.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.kwargs",
+            "title": "Collect and unpack keyword arguments",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.kwargs.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.keyword-only",
+            "title": "Make parameter intent explicit with keyword-only arguments",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.keyword-only.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.nonlocal",
+            "title": "Rebind an enclosing function variable",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.nonlocal.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.late-binding",
+            "title": "Avoid late binding in loop-created closures",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.late-binding.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.exception-else-finally",
+            "title": "Separate success handling and unconditional cleanup",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.exception-else-finally.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.raise-validation",
+            "title": "Raise a specific exception for invalid arguments",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.raise-validation.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "object_and_library_application",
+        "units": [
+          {
+            "planning_id": "expand.python.custom-context",
+            "title": "Implement explicit context-manager entry and exit",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.custom-context.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.json-roundtrip",
+            "title": "Convert between JSON text and Python values",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.json-roundtrip.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.dunder-length",
+            "title": "Implement length protocol for a container wrapper",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.dunder-length.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.dunder-repr",
+            "title": "Expose a useful developer representation",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.dunder-repr.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.class-method",
+            "title": "Construct objects using class methods",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.class-method.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.static-method",
+            "title": "Use static methods for related stateless behavior",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.static-method.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.deque-bfs",
+            "title": "Choose deque for FIFO traversal",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.deque-bfs.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.python.defaultdict",
+            "title": "Group values using a missing-key factory",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.defaultdict.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "placement_transfer",
+        "units": [
+          {
+            "planning_id": "expand.python.transfer.01",
+            "title": "Stable multi-key sorting",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.02",
+            "title": "Key functions versus comparators",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.03",
+            "title": "Heap pushpop versus heapreplace",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.04",
+            "title": "Bounded top-K with heapq",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.05",
+            "title": "Bisect insertion and shifting",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.06",
+            "title": "Prefix sums with itertools.accumulate",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.07",
+            "title": "Group consecutive values with itertools.groupby",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.08",
+            "title": "Lazy chained iterables",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.09",
+            "title": "Custom iterator protocol",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.10",
+            "title": "Generator send and close contract",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.11",
+            "title": "Dataclass default factory",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.12",
+            "title": "Custom equality and hash consistency",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.13",
+            "title": "Cooperative super in a diamond hierarchy",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.14",
+            "title": "Safe text file append and read",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.15",
+            "title": "Local package and relative imports",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.16",
+            "title": "Unit tests with unittest",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.17",
+            "title": "Async gather result ordering",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.python.transfer.18",
+            "title": "Cancellation and resource cleanup",
+            "status": "PLANNED"
+          }
+        ]
+      }
+    ]
+  }
 }
