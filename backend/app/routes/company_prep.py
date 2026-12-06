@@ -34,7 +34,7 @@ async def company_directory(user=Depends(get_current_user)):
 
 @router.get("/lens/{company}")
 async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:int=Query(1,ge=1),
-                       limit:int=Query(24,ge=1,le=100),user=Depends(get_current_user)):
+                       limit:int=Query(24,ge=1,le=100),skill:str=Query(""),user=Depends(get_current_user)):
     key=company_id(company)
     bp=BLUEPRINTS.get(key)
     if key!="unified" and not bp and key not in PLANNED:
@@ -47,6 +47,8 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
         if role:
             raise HTTPException(422,"Role blueprint is not configured")
         weights={s:1.0 for s in all_canonical_ids() if s.split(".",1)[0] in GENERAL}
+    if skill and skill not in weights:
+        raise HTTPException(422,"Skill is not in this preparation lens")
     snapshot=await daily_planner.load_snapshot(str(UUID(str(user["id"]))))
     prefs=snapshot["preferences"]
     language=prefs.get("language") or "python"
@@ -102,7 +104,7 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
         sections.setdefault(domain_key,{"domain":domain_key,"skills":set(),"released_lessons":0,
             "released_practice":0,"available_checks":0,"eligible_activities":0})
     summaries=[{**v,"skills":len(v["skills"])} for _,v in sorted(sections.items())]
-    filtered=[a for a in activities if not domain or a["domain"]==domain]
+    filtered=[a for a in activities if (not domain or a["domain"]==domain) and (not skill or a["skill_id"]==skill)]
     filtered.sort(key=lambda a:(not a["launchable"],levels.get(a["skill_id"],0),
                                a["relevance"]!="source_company_tag",-weights[a["skill_id"]],a["id"]))
     n=len(filtered)
@@ -144,12 +146,12 @@ async def start_company_assessment(company:str,ai_mode:str=Query("prohibited"),u
 async def revision_catalog(company:str=Query("unified"),domain:str=Query(""),topic:str=Query(""),
                            difficulty:str=Query(""),language:str=Query(""),search:str=Query("",max_length=200),
                            page:int=Query(1,ge=1),limit:int=Query(24,ge=1,le=100),
-                           tagged_only:bool=Query(False),user=Depends(get_current_user)):
+                           tagged_only:bool=Query(False),pattern:str=Query("",max_length=300),user=Depends(get_current_user)):
     from app.services.curated_revision import browse
     key=company_id(company)
     if key!="unified" and key not in BLUEPRINTS and key not in PLANNED:
         raise HTTPException(404,"Unknown company")
-    return browse(key,domain,topic,difficulty,language,search,page,limit,tagged_only)
+    return browse(key,domain,topic,difficulty,language,search,page,limit,tagged_only,pattern)
 
 @router.get("/revision/hybrid")
 async def revision_hybrid(user=Depends(get_current_user)):
