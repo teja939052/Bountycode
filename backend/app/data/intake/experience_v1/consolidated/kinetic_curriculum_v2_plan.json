@@ -2711,7 +2711,7 @@
     "expanded_foundation_units_planned": 127,
     "expanded_foundation_drafts": 127,
     "legacy_cross_subject_drafts": 46,
-    "combined_intake_drafts": 649,
+    "combined_intake_drafts": 667,
     "pattern_subskills_planned": 260,
     "note": "Draft intake counts are not a verified or deduplicated global curriculum completion percentage. Existing lessons and legacy versus expanded planning overlap still require reconciliation.",
     "ct_units_planned": 90,
@@ -2726,8 +2726,8 @@
     "cpp_v2_units_authored": 116,
     "c_v2_intake_drafts": 96,
     "python_units_planned": 110,
-    "python_units_authored": 92,
-    "python_v2_units_authored": 88
+    "python_units_authored": 110,
+    "python_v2_units_authored": 106
   },
   "computational_thinking": {
     "status": "DRAFT_AUTHORED",
@@ -6314,12 +6314,48 @@
       "compiler_examples": 200,
       "teaching_cases": 200,
       "verification": "Identity and canonical mapping checks passed; execution and human review pending."
+    },
+    {
+      "batch_id": "language-batch-04",
+      "target_new_units": 100,
+      "baseline_intake": 649,
+      "new_units": 18,
+      "by_domain": {
+        "python": 18
+      },
+      "files": [
+        "kinetic_python_v2_transfer.json"
+      ],
+      "lesson_ids": [
+        "kinetic.python.transfer.01.v2",
+        "kinetic.python.transfer.02.v2",
+        "kinetic.python.transfer.03.v2",
+        "kinetic.python.transfer.04.v2",
+        "kinetic.python.transfer.05.v2",
+        "kinetic.python.transfer.06.v2",
+        "kinetic.python.transfer.07.v2",
+        "kinetic.python.transfer.08.v2",
+        "kinetic.python.transfer.09.v2",
+        "kinetic.python.transfer.10.v2",
+        "kinetic.python.transfer.11.v2",
+        "kinetic.python.transfer.12.v2",
+        "kinetic.python.transfer.13.v2",
+        "kinetic.python.transfer.14.v2",
+        "kinetic.python.transfer.15.v2",
+        "kinetic.python.transfer.16.v2",
+        "kinetic.python.transfer.17.v2",
+        "kinetic.python.transfer.18.v2"
+      ],
+      "status": "PARTIAL_DRAFT_AUTHORED_PENDING_CI_AND_REVIEW",
+      "compiler_examples": 36,
+      "teaching_cases": 36,
+      "verification": "Static row checks only; Python execution, API and PostgreSQL smoke CI pending; 82 additional units remain in this batch."
     }
   ],
   "python_language": {
-    "status": "DRAFT_IN_PROGRESS",
+    "status": "DRAFT_AUTHORED",
     "target_units": 110,
-    "scope": "Python 3.10+ semantics and standard-library placement application; 92 authored outcomes and 18 planned. No employer attribution.",
+    "scope": "110 authored Python outcomes, including four reused drafts; execution and human review are tracked separately.",
     "groups": [
       {
         "id": "object_and_values",
@@ -7021,92 +7057,128 @@
           {
             "planning_id": "expand.python.transfer.01",
             "title": "Stable multi-key sorting",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.01.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.02",
             "title": "Key functions versus comparators",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.02.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.03",
             "title": "Heap pushpop versus heapreplace",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.03.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.04",
             "title": "Bounded top-K with heapq",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.04.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.05",
             "title": "Bisect insertion and shifting",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.05.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.06",
             "title": "Prefix sums with itertools.accumulate",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.06.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.07",
             "title": "Group consecutive values with itertools.groupby",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.07.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.08",
             "title": "Lazy chained iterables",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.08.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.09",
             "title": "Custom iterator protocol",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.09.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.10",
             "title": "Generator send and close contract",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.10.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.11",
             "title": "Dataclass default factory",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.11.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.12",
             "title": "Custom equality and hash consistency",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.12.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.13",
             "title": "Cooperative super in a diamond hierarchy",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.13.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.14",
             "title": "Safe text file append and read",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.14.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.15",
             "title": "Local package and relative imports",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.15.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.16",
             "title": "Unit tests with unittest",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.16.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.17",
             "title": "Async gather result ordering",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.17.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.python.transfer.18",
             "title": "Cancellation and resource cleanup",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.python.transfer.18.v2",
+            "teaching_mode": "worked_example"
           }
         ]
       }
