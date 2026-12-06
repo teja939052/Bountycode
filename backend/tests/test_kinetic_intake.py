@@ -72,6 +72,19 @@ def test_draft_curriculum_identity_and_release_boundary():
         if unit["status"] == "DRAFT_AUTHORED":
             assert unit["planning_id"] not in expected
             expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "dsa"}
+    placement = expansion["placement_subjects"]["subjects"]
+    for subject in placement:
+        assert subject["target_units"] == expansion["targets"][subject["domain"]]
+        assert subject["authored_units"] == len(subject["units"])
+        assert len({u["planning_id"] for u in subject["units"]}) == len(subject["units"])
+        for u in subject["units"]:
+            pid = u["planning_id"]
+            if pid in expected:
+                assert expected[pid]["topic"] == u["title"]
+                assert expected[pid]["domain"] == subject["domain"]
+            else:
+                assert subject["domain"] == "oop"
+                expected[pid] = {"topic": u["title"], "domain": "oop"}
     lessons = load_kinetic_intake()
     authored_patterns = [u for u in pattern_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 276
@@ -200,6 +213,24 @@ def test_draft_curriculum_identity_and_release_boundary():
     assert all(lessons[slug]["planning_id"].startswith("expand.pattern.") for slug in batch7["lesson_ids"])
     assert all(set(lessons[slug]["worked_example"]["language_lenses"]) == {"c", "cpp", "python", "java"} for slug in batch7["lesson_ids"])
     assert sum(len(lens["teaching_cases"]) for slug in batch7["lesson_ids"] for lens in lessons[slug]["worked_example"]["language_lenses"].values()) == 1200
+    batch8 = expansion["production_batches"][7]
+    assert batch8["target_new_units"] == batch8["new_units"] == 150
+    assert len(set(batch8["lesson_ids"])) == len(batch8["lesson_ids"]) == 150
+    assert not ({slug for b in expansion["production_batches"][:7] for slug in b["lesson_ids"]} & set(batch8["lesson_ids"]))
+    assert Counter(lessons[s]["domain"] for s in batch8["lesson_ids"]) == {"quant": 32, "reasoning": 23, "verbal": 18, "interview": 17, "dbms": 10, "os": 10, "cn": 10, "sql": 10, "oop": 10, "git_se": 10}
+    assert sum(len(lessons[s]["interactive_practice"]) + len(lessons[s]["assessment"]) for s in batch8["lesson_ids"]) == 300
+    for subject in placement:
+        for u in subject["units"]:
+            row = lessons[u["draft_lesson_id"]]
+            assert row["planning_id"] == u["planning_id"]
+            assert row["title"] == u["title"]
+            assert row["domain"] == subject["domain"]
+    for slug in batch8["lesson_ids"]:
+        row = lessons[slug]
+        assert not row["worked_example"].get("code")
+        assert row["worked_example"]["explanation"].strip()
+        assert row["interactive_practice"][0]["question"] != row["assessment"][0]["question"]
+        assert public_lesson_content(adapt_for_lesson_player(row, slug))["steps"][0]["step_type"] == "explain"
     pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
     assert len(pseudo_authored) == 90
@@ -230,7 +261,7 @@ def test_draft_curriculum_identity_and_release_boundary():
     assert all(unit["status"] == "DRAFT_AUTHORED" for group in expansion["foundations"] for unit in group["units"])
     assert expansion["progress"]["expanded_foundation_drafts"] == 127
     assert len({r["planning_id"] for r in lessons.values()}) == len(lessons)
-    assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit} | {"shared_programming"}
+    assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit} | {"shared_programming", "oop"}
     for slug, row in lessons.items():
         assert row["title"] == expected[row["planning_id"]]["topic"]
         assert row["domain"] == expected[row["planning_id"]]["domain"]
