@@ -1,11 +1,10 @@
 import {useEffect,useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {motion,useReducedMotion} from "framer-motion";
-import {ArrowRight,Check,Compass,GraduationCap,Clock,Code2,Map,Target,CalendarDays,Flame,BookOpen} from "lucide-react";
+import {ArrowRight,Compass,GraduationCap,Clock,Map,Target,CalendarDays,Flame,BookOpen} from "lucide-react";
 import {requestWithRetry as request} from "../services/api/request";
 import type {StudyProfile} from "../components/learning/experience/contracts";
 import type {DailyPlan} from "../components/learning/PreparationWorkspace";
-import {Button} from "../design-system/Button";
 
 const roadmaps=[
  {title:"Build your foundations",subtitle:"First year · discover how to think like a programmer",steps:["Computational thinking","Choose a programming language","Control flow and functions","Arrays, strings and debugging","First projects and problem solving"]},
