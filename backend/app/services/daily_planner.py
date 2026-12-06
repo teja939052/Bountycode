@@ -15,7 +15,9 @@ dict format are unchanged.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
+from zoneinfo import ZoneInfo
+from collections import Counter
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 import logging
@@ -23,7 +25,6 @@ import logging
 from app.database import get_session_factory, AsyncSession
 from app.repositories.identity import UserRepository, UserProfileRepository
 from app.services.skill_assessment import get_user_skills
-from app.services.adaptive_learning import get_due_reviews, get_open_repairs
 from app.services.candidate_catalog import (
     CatalogRecord,
     plan_from_snapshot,
@@ -31,11 +32,16 @@ from app.services.candidate_catalog import (
 from app.services.preparation_schedule import Target, ExistingMission
 from app.services.adaptive_action_planner import score_action
 from app.data.company_blueprints import get_blueprint
-from app.content.curriculum.registry import LESSON_REGISTRY
+from app.content.curriculum.registry import LESSON_REGISTRY, LESSON_SLUGS, get_lesson_dict
 from app.content.curriculum_quarantine import is_servable
-from app.content.lesson_access import lesson_available
+from app.content.lesson_access import lesson_available, lesson_skill_id
 from app.content.lesson_player_adapter import adapt_for_lesson_player
-from app.services.skill_taxonomy import is_canonical, all_canonical_ids
+from app.services.skill_taxonomy import is_canonical, all_canonical_ids, graph_skill_id
+from app.services.question_store import find as released_questions
+from app.services.released_assessment import catalog as assessment_catalog
+from app.models.learning import Skill, LearningSession
+from app.services.formative_progress import project_history, STATE as FORMATIVE_LESSON_STATE
+from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
 
 logger = logging.getLogger(__name__)
@@ -120,6 +126,7 @@ class DailyTask:
     content_id: str = ""
     content_version: str = ""
     domain: str = ""
+    status: str = "planned"
 
 
 @dataclass
@@ -137,6 +144,7 @@ class DailyPlan:
     accounted_minutes: int = 0
     targets: List[dict] = field(default_factory=list)
     excluded: Dict[str, str] = field(default_factory=dict)
+    eligible_catalog_count: int = 0
 
 
 class _Signal:
@@ -160,45 +168,26 @@ class DailyPlanner:
         user_id: str,
         study_budget_minutes: Optional[int] = None,
         target_date: Optional[date] = None,
+        *, snapshot: Optional[dict] = None,
     ) -> DailyPlan:
         """Generate a personalized daily study plan.
 
         Uses plan_from_snapshot from candidate_catalog which wires
         CatalogRecord → build_candidates → schedule_day with score_action.
         """
-        target_date = target_date or date.today()
+        target_date = target_date or datetime.now(ZoneInfo('Asia/Kolkata')).date()
 
-        # ── Server-owned user context ──────────────────────────────────
-        async with get_session_factory()() as session:
-            user_repo = UserRepository(session)
-            profile_repo = UserProfileRepository(session)
-            user = await user_repo.get_by_id(UUID(user_id))
-            if not user:
-                raise ValueError(f"user_not_found: {user_id}")
-            profile = await profile_repo.get_by_user_id(user.id)
-            preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
-
-        # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
-        skills = await get_user_skills(user_id)
-        # Use the canonical skill name, not its PostgreSQL UUID, for the graph.
-        skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".", 1)[0]}
-                  for s in skills if is_canonical(s.get("name", ""))]
-        signals: List[_Signal] = []
-        for s in skills:
-            mp = s.get("mastery_probability")
-            if s.get("status") == "insufficient_evidence":
-                mp = None  # unknown, not zero
-            signals.append(_Signal(
-                skill_id=s["skill_id"],
-                mastery=mp,
-                independent_count=int(s.get("distinct_questions", 0)),
-            ))
+        snapshot = snapshot if snapshot is not None else await self.load_snapshot(user_id)
+        preferences = snapshot["preferences"]
+        skills = snapshot["skills"]
+        signals = snapshot["signals"]
+        legacy_target = snapshot["legacy_target"]
 
         # Target options come from the stored profile, not from the browser.
         selected = preferences.get("targets")
         if selected is None:
-            selected = ([{"company_id": profile.target_company, "role_id": profile.target_role or "general", "deadline": None}]
-                        if profile and profile.target_company else [])
+            selected = ([{"company_id": legacy_target[0], "role_id": legacy_target[1] or "general", "deadline": None}]
+                        if legacy_target else [])
         targets: List[Target] = []
         display_targets = []
         for item in selected:
@@ -211,28 +200,30 @@ class DailyPlanner:
             display_targets.append({"company": blueprint.get("name", company), "role": role,
                                     "deadline": deadline.isoformat() if deadline else None})
             # Pattern-based relevance is a scheduling heuristic, not verified readiness.
-            skill_weights = self._blueprint_skill_weights(blueprint, skills)
+            skill_weights = self._blueprint_skill_weights(blueprint, skills, role=role, company=company)
             if skill_weights and any(skill_weights.values()):
                 targets.append(Target(company, role, deadline, skill_weights))
 
-        # Skill mastery is not evidence that a particular mission was started or completed.
-        # Until the durable daily mission store is connected, do not invent mission history.
-        existing: List[ExistingMission] = []
+        history = project_history(snapshot.get("history", ()), snapshot["records"], day=target_date)
+        existing = history["existing"]
 
         # ── Budget ─────────────────────────────────────────────────────
         weekly = preferences.get("weekday_minutes")
-        default_budget = weekly[target_date.weekday()] if isinstance(weekly, list) and len(weekly) == 7 else self._default_budget_from_skills(skills)
+        default_budget = weekly[target_date.weekday()] if isinstance(weekly, list) and len(weekly) == 7 and all(type(v) is int and 0 <= v <= 720 for v in weekly) else [30, 30, 30, 30, 30, 0, 0][target_date.weekday()]
         budget = default_budget if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
-        due_reviews = await get_due_reviews(user_id, limit=10)
-        open_repairs = await get_open_repairs(user_id)
+        # These obligations are not scheduled until their launch bindings exist.
+        # Do not run unused database queries seven times per forecast.
 
         # ── Language ───────────────────────────────────────────────────
-        language = preferences.get("language")
+        language = preferences.get("language", "python")
+        if language not in {"c", "cpp", "python", "java"}:
+            language = "python"
 
         # ── Catalog records: real versioned content ────────────────────
-        records = self._build_catalog_records(skills, due_reviews, open_repairs)
+        forecast_excluded = snapshot.get("forecast_excluded", frozenset())
+        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded]
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -248,21 +239,31 @@ class DailyPlanner:
             records=records,
             mastery_levels=mastery_levels,
             score_action=score_action,
+            taught_skills=history["taught_skills"],
+            practiced_skills=history["practiced_skills"],
+            completed_content=history["completed_content"],
         )
 
         # ── Convert Schedule → DailyPlan (backward-compatible format) ──
-        tasks: List[DailyTask] = []
+        by_id = {r.action_id: r for r in snapshot["records"]}
+        tasks: List[DailyTask] = [DailyTask(
+            id=m.action_id, type=m.kind, title=((get_lesson_dict(m.content_id) or {}).get("title", m.content_id)
+                if m.kind == "lesson" else snapshot["question_titles"].get(m.content_id, "Guided practice")),
+            description=m.content_id, reason="Completed formative activity; estimated minutes only",
+            estimated_minutes=m.accounted_minutes, skill_id=m.skill_id, domain=m.domain,
+            content_id=m.content_id, content_version=by_id[m.action_id].version, status="completed")
+            for m in existing]
         for mission in schedule.missions:
             tasks.append(DailyTask(
                 id=mission.action_id,
                 type=mission.kind,
-                title=LESSON_REGISTRY.get(mission.content_id, {}).get("title", mission.content_id),
+                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
                 description=mission.content_id,
                 reason="; ".join(mission.reason),
                 estimated_minutes=mission.estimated_minutes,
                 skill_id=mission.skill_id,
                 priority="high" if mission.action_id == schedule.next_action_id else "medium",
-                to=f"/lessons/{mission.content_id}" if mission.kind == "lesson" else None,
+                to=(f"/lessons/{mission.content_id}" if mission.kind == "lesson" else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "assessment" else f"/prepare/practice/{mission.content_id}" if mission.kind == "practice" else None),
                 content_id=mission.content_id,
                 content_version=mission.content_version,
                 domain=mission.domain,
@@ -288,7 +289,52 @@ class DailyPlanner:
             accounted_minutes=schedule.accounted_minutes,
             targets=display_targets,
             excluded=dict(schedule.excluded),
+            eligible_catalog_count=len(snapshot["records"]),
         )
+
+    async def load_snapshot(self, user_id: str) -> dict:
+        """One database/evidence snapshot for all seven forecast days."""
+        # ── Server-owned user context ──────────────────────────────────
+        async with get_session_factory()() as session:
+            user_repo = UserRepository(session)
+            profile_repo = UserProfileRepository(session)
+            user = await user_repo.get_by_id(UUID(user_id))
+            if not user:
+                raise ValueError(f"user_not_found: {user_id}")
+            profile = await profile_repo.get_by_user_id(user.id)
+            preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
+            legacy_target = (profile.target_company, profile.target_role) if profile and profile.target_company else None
+
+        # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
+        skills = await get_user_skills(user_id)
+        # Use the canonical skill name, not its PostgreSQL UUID, for the graph.
+        skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".", 1)[0]}
+                  for s in skills if is_canonical(s.get("name", ""))]
+        signals: List[_Signal] = []
+        for s in skills:
+            mp = s.get("mastery_probability")
+            if s.get("status") == "insufficient_evidence":
+                mp = None  # unknown, not zero
+            signals.append(_Signal(
+                skill_id=s["skill_id"],
+                mastery=mp,
+                independent_count=int(s.get("distinct_questions", 0)),
+            ))
+
+
+        records = self._build_catalog_records(skills, preferences=preferences)
+        # One release snapshot per request, not per forecast day. Only installed skills can collect evidence.
+        async with get_session_factory()() as session:
+            installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
+            records = [r for r in records if r.skill_id in installed]
+            history_rows = (await session.execute(select(LearningSession).where(
+                LearningSession.user_id == UUID(user_id), LearningSession.completed.is_(True),
+                LearningSession.state.in_([FORMATIVE_LESSON_STATE, "formative_practice"])
+            ))).scalars().all()
+            questions = await released_questions(session=session)
+            checks = await assessment_catalog(session, UUID(user_id))
+        records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
+        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
@@ -312,28 +358,18 @@ class DailyPlanner:
         self,
         blueprint: Dict[str, Any],
         skills: List[dict],
+        *, role: str = "", company: str = "",
     ) -> Dict[str, float]:
         """Distribute company readiness weight across matching skill domains."""
-        # Competency labels are broad pattern relevance, not calibrated role weights.
-        groups = {
-            "quantitative_aptitude": {"aptitude"},
-            "verbal_ability": {"verbal", "communication"},
-            "reasoning_ability": {"reasoning", "pseudocode"},
-            "analytical_reasoning": {"reasoning", "computational_thinking"},
-            "problem_solving": {"dsa", "computational_thinking", "pseudocode"},
-            "coding": {"coding", "dsa", "c", "cpp", "python", "java"},
-            "technical_fundamentals": {"sql", "cs_fundamentals", "os", "networking", "software_engineering"},
-        }
-        domains = set()
-        for comp in blueprint.get("competencies", []):
-            domains.update(groups.get(comp, set()))
-        return {sid: 1.0 for sid in all_canonical_ids() if sid.split(".", 1)[0] in domains}
+        from app.services.company_lens import role_weights
+        return role_weights(blueprint, role, company)
 
     def _build_catalog_records(
         self,
         skills: List[dict],
         due_reviews: List[dict] = None,
         open_repairs: List[dict] = None,
+        *, preferences: Optional[dict] = None,
     ) -> List[CatalogRecord]:
         """Build CatalogRecord objects from real versioned content.
 
@@ -350,7 +386,8 @@ class DailyPlanner:
         # only explicitly released lessons can be scheduled. Reviews and repairs
         # must be resolved to released activities before they become candidates.
         seen = set()
-        for slug, lesson in LESSON_REGISTRY.items():
+        for slug in dict.fromkeys(LESSON_SLUGS):
+            lesson = get_lesson_dict(slug)
             if not isinstance(lesson, dict):
                 continue
             lesson_id = lesson.get("lesson_id", slug)
@@ -360,21 +397,38 @@ class DailyPlanner:
             publication = str(lesson.get("serving_status", lesson.get("publication_status", ""))).upper()
             if trust != "TRUSTED" or publication != "PUBLISHED":
                 continue
-            skill_id = next((key for key in (lesson.get("skill_id"), lesson.get("canonical_skill"),
-                            lesson.get("srs_concept_tag")) if isinstance(key, str) and is_canonical(key)), None)
+            skill_id = lesson_skill_id(lesson)
             if not skill_id:
                 continue
             version = lesson.get("content_version", lesson.get("version"))
             if not version:
                 continue
             prereqs = set(SKILL_PREREQUISITES.get(skill_id, {}).get("prerequisites", []))
-            prereqs.update(lesson.get("prerequisites") or [])
-            if any(not isinstance(p, str) or not is_canonical(p) for p in prereqs):
+            authored = lesson.get("prerequisites") or []
+            if not isinstance(authored, (list, tuple)):
+                continue
+            resolved = []
+            for ref in authored:
+                if not isinstance(ref, str):
+                    resolved.append(None)
+                    continue
+                sid = graph_skill_id(ref)
+                if sid is None:
+                    previous = get_lesson_dict(ref)
+                    if previous and lesson_available(previous, ref):
+                        sid = lesson_skill_id(previous)
+                resolved.append(sid)
+            if None in resolved:
+                continue
+            prereqs.update(resolved)
+            if skill_id in prereqs or any(not is_canonical(p) for p in prereqs):
                 continue
             minutes = lesson.get("estimated_minutes", lesson.get("est_minutes", 15))
-            if type(minutes) is not int or minutes <= 0:
+            if type(minutes) is not int or not 1 <= minutes <= 720:
                 continue
             language = lesson.get("language")
+            if language is None and skill_id.split(".", 1)[0] in {"c", "cpp", "python", "java"}:
+                language = skill_id.split(".", 1)[0]
             if language not in (None, "c", "cpp", "python", "java"):
                 continue
             try:
@@ -386,9 +440,46 @@ class DailyPlanner:
                 action_id=f"lesson_{lesson_id}", content_id=slug, version=str(version),
                 skill_id=skill_id, domain=skill_id.split(".", 1)[0], kind="lesson",
                 minutes=minutes, trust=trust, publication=publication, available=True,
-                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner")),
+                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences, skill_id.split(".", 1)[0]),
                 prerequisites=tuple(sorted(prereqs)), language=language,
             ))
+        return records
+
+    def _build_question_records(self, questions, checks, installed, skills, preferences):
+        """Only schedule formats connected to actual student-facing routes.
+        Independent checks with no measured skill history remain discoverable
+        from the lesson handoff; no compulsory upfront diagnosis.
+        """
+        records = []
+        for q in questions:
+            sid = q.get("skill_id")
+            if sid not in installed or not is_canonical(sid) or q.get("format") != "single":
+                continue
+            lang = q.get("language")
+            if lang not in (None, "c", "cpp", "python", "java"):
+                continue
+            mins = q.get("estimated_minutes")
+            if type(mins) is not int or not 1 <= mins <= 120:
+                continue
+            if not q.get("id") or not q.get("version"):
+                continue
+            prereqs = tuple(SKILL_PREREQUISITES.get(sid, {}).get("prerequisites", []))
+            records.append(CatalogRecord(action_id="practice_" + q["id"], content_id=q["id"],
+                version=q["version"], skill_id=sid, domain=sid.split(".",1)[0], kind="practice",
+                minutes=mins, trust="TRUSTED", publication="PUBLISHED", available=True,
+                quality=.9, difficulty_fit=self._difficulty_fit(q.get("difficulty","beginner"),preferences,sid.split(".",1)[0]),
+                prerequisites=prereqs, language=lang))
+        # A skill-level assessment catalog delegates item selection to the
+        # owned assessment runtime. It does not expose reserved question IDs.
+        for check in checks:
+            sid = check.get("skill_id")
+            if sid not in installed or not is_canonical(sid) or check.get("available", 0) <= 0:
+                continue
+            records.append(CatalogRecord(action_id="assessment_" + sid, content_id="assessment:" + sid,
+                version="assessment-session-v1", skill_id=sid, domain=sid.split(".",1)[0], kind="assessment",
+                minutes=5, trust="TRUSTED", publication="PUBLISHED", available=True,
+                quality=.9, difficulty_fit=.8,
+                prerequisites=tuple(SKILL_PREREQUISITES.get(sid, {}).get("prerequisites", []))))
         return records
 
     def _mastery_levels(self, skills: List[dict]) -> Dict[str, int]:
@@ -398,17 +489,32 @@ class DailyPlanner:
             value = skill.get("mastery_level")
             if isinstance(value, str) and value in {f"level_{n}" for n in range(6)}:
                 value = int(value[-1])
-            levels[skill["skill_id"]] = value if type(value) is int and 0 <= value <= 5 else 0
+            levels[skill["skill_id"]] = value if type(value) is int and 0 <= value <= 5 and int(skill.get("distinct_questions", 0)) >= 6 else 0
         return levels
 
-    def _difficulty_fit(self, difficulty: str) -> float:
+    def _difficulty_fit(self, difficulty: str, preferences: Optional[dict] = None, domain: str = "") -> float:
         """Map lesson difficulty to a 0–1 fit score."""
-        return {
-            "beginner": 0.9,
-            "intermediate": 0.8,
-            "advanced": 0.7,
-            "expert": 0.6,
-        }.get(difficulty, 0.8)
+        prefs = preferences or {}
+        level = prefs.get("experience_level")
+        difficulty = {"easy": "beginner", "medium": "intermediate", "hard": "advanced"}.get(difficulty, difficulty)
+        if level == "beginner":
+            fit = {"beginner": 1., "intermediate": .65, "advanced": .45, "expert": .35}
+        elif level == "intermediate":
+            fit = {"beginner": .9, "intermediate": 1., "advanced": .75, "expert": .6}
+        else:
+            fit = {"beginner": .9, "intermediate": .8, "advanced": .7, "expert": .6}
+        base = fit.get(difficulty, .8)
+        year = prefs.get("academic_year")
+        foundations = {"coding", "computational_thinking", "pseudocode", "c", "cpp", "python", "java"}
+        applications = {"dsa", "sql", "dbms", "cs_fundamentals", "os", "networking"}
+        placement = {"aptitude", "reasoning", "verbal", "interview", "communication"}
+        if type(year) is int and 1 <= year <= 4:
+            favored = foundations if year == 1 else applications if year == 2 else applications | placement
+            # A bounded year preference must never substitute for prerequisite evidence.
+            if domain in favored:
+                base = min(1., base + .05)
+        return base
+
 
 
 # Singleton
@@ -431,11 +537,30 @@ async def get_daily_plan(
     plan = await daily_planner.generate_daily_plan(
         user_id, study_budget_minutes, target_date
     )
+    return serialize_daily_plan(plan)
+
+
+def serialize_daily_plan(plan: DailyPlan) -> dict:
+    """One response contract for Today and Week, with honest empty states."""
+    if plan.study_budget_minutes == 0:
+        status = "rest_day"
+    elif plan.next_action is not None:
+        status = "ready"
+    elif plan.accounted_minutes > 0:
+        status = "completed_available"
+    elif plan.eligible_catalog_count == 0:
+        status = "no_released_content"
+    else:
+        status = "no_eligible_activity"
     return {
+        "status": status,
+        "catalog_count": plan.eligible_catalog_count,
+        "excluded_counts": dict(Counter(plan.excluded.values())),
         "revision": 1,
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
         "accounted_minutes": plan.accounted_minutes,
+        "accounting_mode": "completed_formative_estimates",
         "scheduled_minutes": plan.total_estimated_minutes,
         "unallocated_minutes": max(0, plan.study_budget_minutes - plan.accounted_minutes - plan.total_estimated_minutes),
         "over_budget_minutes": max(0, plan.accounted_minutes - plan.study_budget_minutes),
@@ -448,8 +573,10 @@ async def get_daily_plan(
                 "kind": t.type,
                 "content_id": t.content_id,
                 "version": t.content_version,
+                "skill_id": t.skill_id,
+                "to": t.to,
                 "estimated_minutes": t.estimated_minutes,
-                "status": "planned",
+                "status": t.status,
                 "reason": t.reason.split("; ") if t.reason else [],
             }
             for t in plan.tasks
@@ -459,3 +586,20 @@ async def get_daily_plan(
         "next_action": asdict(plan.next_action) if plan.next_action else None,
         "excluded": plan.excluded,
     }
+
+
+async def get_weekly_plan(user_id: str, start: date) -> list[dict]:
+    snapshot = await daily_planner.load_snapshot(user_id)
+    days = []
+    forecast_excluded = set()
+    for offset in range(7):
+        plan = await daily_planner.generate_daily_plan(user_id, target_date=start + timedelta(days=offset),
+            snapshot={**snapshot, "forecast_excluded": frozenset(forecast_excluded)})
+        view = serialize_daily_plan(plan)
+        view["forecast_only"] = offset > 0
+        if offset > 0 and view["status"] == "no_eligible_activity" and forecast_excluded:
+            view["status"] = "awaiting_progress"
+        days.append(view)
+        # Forecast reservations are NOT completions and cannot unlock prerequisites.
+        forecast_excluded.update(t.id for t in plan.tasks if t.status == "planned")
+    return days

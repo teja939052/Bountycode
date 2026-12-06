@@ -135,6 +135,10 @@ def resolve_release(raw: dict, metadata: dict) -> dict | None:
     minutes = metadata.get("estimated_minutes")
     if not _text(version) or not _text(skill) or type(minutes) is not int or not 1 <= minutes <= 120:
         return None
+    binding = raw.get("candidate_binding")
+    if binding is not None and (not isinstance(binding, dict) or binding != {
+            "version": version, "skill_id": skill, "estimated_minutes": minutes}):
+        return None
     q.update(version=version, skill_id=skill, estimated_minutes=minutes,
              trust_status="TRUSTED", serving_status="PUBLISHED")
     return q

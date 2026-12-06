@@ -12,7 +12,7 @@ from datetime import date
 from math import isfinite
 from typing import Callable, Mapping, Any, Iterable
 
-POLICY_VERSION = "daily-schedule-v1-reference"
+POLICY_VERSION = "daily-schedule-v2-progression"
 KINDS = frozenset({"diagnostic", "lesson", "practice", "review", "repair", "retest", "assessment", "mock_oa", "interview", "transfer"})
 LANGUAGES = frozenset({"c", "cpp", "python", "java"})
 
@@ -127,6 +127,9 @@ class PlanningContext:
     evidence: Mapping[str, SkillEvidence]
     targets: tuple[Target, ...] = ()
     existing: tuple[ExistingMission, ...] = ()
+    taught_skills: frozenset[str] = frozenset()
+    practiced_skills: frozenset[str] = frozenset()
+    completed_content: frozenset[tuple[str, str]] = frozenset()
 
     def __post_init__(self):
         minutes(self.budget_minutes, "budget_minutes", allow_zero=True)
@@ -252,7 +255,10 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
             reason = "prerequisites_not_met"
         elif c.language is not None and c.language != context.language:
             reason = "language_mismatch"
-        elif not known and c.kind not in {"diagnostic", "lesson", "review", "repair", "retest"}:
+        elif c.kind in {"lesson", "practice"} and (c.content_id, c.content_version) in context.completed_content:
+            reason = "formative_activity_finished"
+        elif (not known and c.kind not in {"diagnostic", "lesson", "review", "repair", "retest"}
+              and not (c.kind in {"practice", "assessment"} and c.skill_id in context.taught_skills)):
             reason = "independent_evidence_missing"
         elif c.estimated_minutes > remaining:
             reason = "exceeds_remaining_budget"
@@ -270,18 +276,37 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
             raise ValueError("canonical scorer returned invalid score")
         # Deadline/obligation urgency is explicit policy, not an AI prediction.
         obligation = c.repair_urgency if c.kind in {"repair", "retest"} else c.retention_urgency if c.kind == "review" else 0.0
-        utility = base * (1 + urgency) + 0.10 * obligation / c.estimated_minutes
+        # Floor the effective duration for ranking (not budget accounting):
+        # a flood of tiny activities must not outrank coherent instruction.
+        utility = (base * (1 + urgency) + 0.10 * obligation / c.estimated_minutes) * min(1., c.estimated_minutes / 15)
         if utility <= 0:
             excluded[c.action_id] = "no_positive_utility"
             continue
         pool.append((c, utility, reasons, obligation))
 
+    # First formative practice precedes the first independent check when
+    # a feasible practice release exists. No speculative completion.
+    practice_ready = {c.skill_id for c, *_ in pool if c.kind == "practice"}
+    filtered = []
+    for c, utility, reasons, obligation in pool:
+        ev = context.evidence.get(c.skill_id)
+        known = ev is not None and ev.mastery_probability is not None
+        if c.kind == "assessment" and not known and c.skill_id in practice_ready and c.skill_id not in context.practiced_skills:
+            excluded[c.action_id] = "guided_practice_first"
+            continue
+        filtered.append((c, utility, reasons, obligation))
+    pool = filtered
+
     missions: list[Mission] = []
+    new_teaching_skills = set()
     while pool and remaining > 0:
         eligible = []
         for c, utility, reasons, obligation in pool:
             if c.content_key in used_content or (c.obligation_id and c.obligation_id in used_obligations):
                 excluded[c.action_id] = "duplicate_activity_or_obligation"
+            elif (c.kind == "lesson" and c.skill_id in new_teaching_skills and
+                  (context.evidence.get(c.skill_id) is None or context.evidence[c.skill_id].mastery_probability is None)):
+                excluded[c.action_id] = "await_formative_progress"
             elif c.estimated_minutes > remaining:
                 excluded[c.action_id] = "exceeds_remaining_budget"
             else:
@@ -290,11 +315,21 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
                 eligible.append((c, utility, reasons, obligation, marginal))
         if not eligible:
             break
-        eligible.sort(key=lambda x: (-int(x[3] >= 0.8), -x[4], x[0].estimated_minutes, x[0].action_id))
+        def priority(item):
+            c = item[0]
+            ev = context.evidence.get(c.skill_id)
+            unknown = ev is None or ev.mastery_probability is None
+            followup = unknown and c.skill_id in context.taught_skills and c.kind in {"practice", "assessment"}
+            # A practiced skill is ready for its first independent observation.
+            phase = 2 if followup and c.kind == "assessment" and c.skill_id in context.practiced_skills else 1 if followup else 0
+            return (-int(item[3] >= 0.8), -phase, -round(item[4], 7), -c.estimated_minutes, c.action_id)
+        eligible.sort(key=priority)
         c, utility, reasons, obligation, marginal = eligible[0]
         missions.append(Mission(c.action_id, c.skill_id, c.domain, c.kind, c.content_id,
                                 c.content_version, c.estimated_minutes, c.obligation_id, reasons, round(marginal, 10)))
         remaining -= c.estimated_minutes
+        if c.kind == "lesson":
+            new_teaching_skills.add(c.skill_id)
         domain_counts[c.domain] += 1
         skill_counts[c.skill_id] += 1
         used_content.add(c.content_key)

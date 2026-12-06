@@ -512,7 +512,7 @@ export default function LessonPlayer() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-white/10 bg-surface-base/80 p-6 text-center"
+          className="rounded-2xl border border-slate-200 bg-surface-base/80 p-6 text-center"
         >
           <Trophy className="mx-auto h-12 w-12 text-yellow-400 mb-3" />
           <h1 className="text-2xl font-bold mb-2">Lesson Complete!</h1>
@@ -534,7 +534,7 @@ export default function LessonPlayer() {
           <div className="flex justify-center gap-3">
             <Link
               to="/academy"
-              className="rounded-xl border border-white/10 px-4 py-2 text-sm hover:bg-white/5"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-sm hover:bg-slate-100"
             >
               {trackId ? "Back to company track" : "Back to Learn"}
             </Link>
@@ -601,7 +601,7 @@ export default function LessonPlayer() {
             const result = assessmentResult?.results?.find((item: any) => item.index === index);
             const chosen = assessmentAnswers[String(index)];
             return (
-              <section key={index} className="rounded-2xl border border-white/10 bg-surface-base/80 p-5">
+              <section key={index} className="rounded-2xl border border-slate-200 bg-surface-base/80 p-5">
                 <p className="mb-3 text-[10px] font-mono uppercase tracking-wider text-brand-sky">Question {index + 1}</p>
                 <h2 className="mb-4 text-base font-semibold text-text-primary">{question.prompt || question.question || question.title}</h2>
                 <div className="space-y-2">
@@ -613,10 +613,10 @@ export default function LessonPlayer() {
                         ? "border-green-500/50 bg-green-500/10 text-green-200"
                         : isChosen
                           ? "border-red-500/50 bg-red-500/10 text-red-200"
-                          : "border-white/5 bg-white/5 text-text-secondary"
+                          : "border-slate-200 bg-slate-100 text-text-secondary"
                       : isChosen
                         ? "border-brand-sky/50 bg-brand-sky/10 text-brand-sky"
-                        : "border-white/10 hover:border-white/20 hover:bg-white/5";
+                        : "border-slate-200 hover:border-white/20 hover:bg-slate-100";
                     return (
                       <button
                         key={optionIndex}
@@ -634,7 +634,7 @@ export default function LessonPlayer() {
                   })}
                 </div>
                 {result?.explanation && (
-                  <p className="mt-3 rounded-lg bg-white/5 p-3 text-xs leading-relaxed text-text-secondary">{result.explanation}</p>
+                  <p className="mt-3 rounded-lg bg-slate-100 p-3 text-xs leading-relaxed text-text-secondary">{result.explanation}</p>
                 )}
               </section>
             );
@@ -667,7 +667,7 @@ export default function LessonPlayer() {
         )}
 
         <div className="mt-6 flex items-center justify-between gap-3">
-          <button type="button" onClick={goBack} className="rounded-xl border border-white/10 px-4 py-3 text-sm hover:bg-white/5">
+          <button type="button" onClick={goBack} className="rounded-xl border border-slate-200 px-4 py-3 text-sm hover:bg-slate-100">
             <ArrowLeft size={14} className="mr-1 inline" /> Back to lesson
           </button>
           <button
@@ -737,7 +737,7 @@ export default function LessonPlayer() {
           </div>
         </div>
         <div
-          className="h-2 rounded-full bg-white/5 overflow-hidden"
+          className="h-2 rounded-full bg-slate-100 overflow-hidden"
           role="progressbar"
           aria-label="Lesson progress"
           aria-valuemin={0}
@@ -767,7 +767,7 @@ export default function LessonPlayer() {
           </div>
           {lesson.quest.story && <p className="mt-3 text-sm leading-6 text-text-primary">{lesson.quest.story}</p>}
           {lesson.quest.mission && (
-            <div className="mt-3 rounded-xl border border-white/10 bg-black/10 p-3">
+            <div className="mt-3 rounded-xl border border-slate-200 bg-black/10 p-3">
               <p className="text-[10px] font-bold uppercase tracking-wider text-violet-200">Your mission</p>
               <p className="mt-1 text-sm leading-6 text-text-primary">{lesson.quest.mission}</p>
             </div>
@@ -803,15 +803,15 @@ export default function LessonPlayer() {
       <details className="mb-4" onToggle={event=>setResourcesOpen(event.currentTarget.open)}><summary className="cursor-pointer text-sm">Optional learning resources</summary>{resourcesOpen&&<Suspense fallback={<p role="status">Loading resources…</p>}><LearningResourcesPanel domain={lesson.domain} topic={[lessonSlug, lesson.title, ...(lesson.concepts || [])].join(" ")} /></Suspense>}</details>
 
       {(lesson.worked_examples?.length || lesson.common_misconceptions?.length || lesson.company_applications?.length || lesson.srs_cards?.length) ? (
-        <details  className="mb-4 rounded-2xl border border-white/10 bg-surface-base/70 p-4">
+        <details  className="mb-4 rounded-2xl border border-slate-200 bg-surface-base/70 p-4">
           <summary className="cursor-pointer text-sm font-semibold text-text-primary">Deep dive: worked examples, common mistakes and placement practice</summary>
           <div className="mt-4 space-y-5">
             {lesson.concepts?.length ? (
-              <div><h3 className="text-xs font-bold uppercase tracking-wider text-brand-sky">Key concepts</h3><div className="mt-2 flex flex-wrap gap-2">{lesson.concepts.map((concept) => <span key={concept} className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-text-secondary">{concept}</span>)}</div></div>
+              <div><h3 className="text-xs font-bold uppercase tracking-wider text-brand-sky">Key concepts</h3><div className="mt-2 flex flex-wrap gap-2">{lesson.concepts.map((concept) => <span key={concept} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-text-secondary">{concept}</span>)}</div></div>
             ) : null}
             {lesson.worked_examples?.length ? (
               <div><h3 className="text-xs font-bold uppercase tracking-wider text-brand-sky">Worked examples</h3><div className="mt-2 space-y-3">{lesson.worked_examples.map((example, index) => (
-                <article key={index} className="rounded-xl border border-white/10 p-3">
+                <article key={index} className="rounded-xl border border-slate-200 p-3">
                   <h4 className="text-sm font-semibold text-text-primary">{example.title}</h4>
                   <pre className="mt-2 overflow-x-auto rounded-lg bg-black/20 p-2 text-xs text-text-secondary">{example.input}</pre>
                   <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs text-text-secondary">{example.trace.map((line, lineIndex) => <li key={lineIndex}>{line}</li>)}</ol>
@@ -827,12 +827,12 @@ export default function LessonPlayer() {
             ) : null}
             {lesson.company_applications?.length ? (
               <div><h3 className="text-xs font-bold uppercase tracking-wider text-brand-sky">How this appears in placement preparation</h3><div className="mt-2 grid gap-2 sm:grid-cols-2">{lesson.company_applications.map((item, index) => (
-                <div key={index} className="rounded-xl border border-white/10 p-3"><p className="text-sm font-semibold text-text-primary">{item.company}</p><p className="mt-1 text-xs text-text-secondary">{item.skill}</p><p className="mt-1 text-xs text-text-secondary">Practice: {item.practice}</p></div>
+                <div key={index} className="rounded-xl border border-slate-200 p-3"><p className="text-sm font-semibold text-text-primary">{item.company}</p><p className="mt-1 text-xs text-text-secondary">{item.skill}</p><p className="mt-1 text-xs text-text-secondary">Practice: {item.practice}</p></div>
               ))}</div></div>
             ) : null}
             {lesson.srs_cards?.length ? (
               <div><h3 className="text-xs font-bold uppercase tracking-wider text-brand-sky">Quick revision cards</h3><div className="mt-2 space-y-2">{lesson.srs_cards.map((card, index) => (
-                <details key={index} className="rounded-xl border border-white/10 p-3"><summary className="cursor-pointer text-xs font-semibold text-text-primary">{card.question}</summary><p className="mt-2 text-xs leading-5 text-text-secondary">{card.answer}</p></details>
+                <details key={index} className="rounded-xl border border-slate-200 p-3"><summary className="cursor-pointer text-xs font-semibold text-text-primary">{card.question}</summary><p className="mt-2 text-xs leading-5 text-text-secondary">{card.answer}</p></details>
               ))}</div></div>
             ) : null}
           </div>
@@ -846,7 +846,7 @@ export default function LessonPlayer() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
-          className="rounded-2xl border border-white/10 bg-surface-base/80 p-6"
+          className="rounded-2xl border border-slate-200 bg-surface-base/80 p-6"
         >
           <div className="flex items-start justify-between gap-3 mb-4">
             <div>
@@ -869,13 +869,13 @@ export default function LessonPlayer() {
           {showFoundationLab && <Suspense fallback={<p role="status">Loading learning lab…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
 
           {step.example && (
-            <div className="rounded-xl border border-white/5 bg-white/5 p-4 mb-4">
+            <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
               <p className="text-xs font-mono text-brand-secondary">{step.example}</p>
             </div>
           )}
 
           {step.request_preview && (
-            <div className="mb-4 rounded-xl border border-white/10 bg-[#101820] p-4">
+            <div className="mb-4 rounded-xl border border-slate-200 bg-[#101820] p-4">
               <p className="mb-2 text-[10px] font-mono uppercase tracking-wider text-sky-300">Request / response context</p>
               <pre className="overflow-x-auto whitespace-pre-wrap text-xs leading-5 text-slate-100">{step.request_preview}</pre>
             </div>
@@ -891,7 +891,7 @@ export default function LessonPlayer() {
           {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (
-            <pre className="mb-4 overflow-x-auto rounded-xl border border-white/10 bg-[#101820] p-4 text-sm leading-6 text-slate-100">
+            <pre className="mb-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#101820] p-4 text-sm leading-6 text-slate-100">
               <code>{step.code}</code>
             </pre>
           )}
@@ -930,11 +930,11 @@ export default function LessonPlayer() {
           )}
 
           {step.step_type === "order_steps" && (
-            <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
               {step.prompt && <p className="mb-3 text-sm font-semibold text-text-primary">{step.prompt}</p>}
               <ol className="space-y-2" aria-label="Reorder the steps">
                 {sequenceOrder.map((optionIndex, position) => (
-                  <li key={optionIndex} className="flex items-center gap-2 rounded-lg border border-white/10 bg-surface-base px-3 py-2">
+                  <li key={optionIndex} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-surface-base px-3 py-2">
                     <span className="w-6 shrink-0 text-center font-mono text-xs text-brand-sky">{position + 1}</span>
                     <span className="min-w-0 flex-1 text-sm text-text-primary">{step.options?.[optionIndex]}</span>
                     <button
@@ -946,7 +946,7 @@ export default function LessonPlayer() {
                         [next[position - 1], next[position]] = [next[position], next[position - 1]];
                         return next;
                       })}
-                      className="rounded-md p-1 hover:bg-white/10 disabled:opacity-30"
+                      className="rounded-md p-1 hover:bg-slate-100 disabled:opacity-30"
                     >
                       <ChevronUp size={16} />
                     </button>
@@ -959,7 +959,7 @@ export default function LessonPlayer() {
                         [next[position], next[position + 1]] = [next[position + 1], next[position]];
                         return next;
                       })}
-                      className="rounded-md p-1 hover:bg-white/10 disabled:opacity-30"
+                      className="rounded-md p-1 hover:bg-slate-100 disabled:opacity-30"
                     >
                       <ChevronDown size={16} />
                     </button>
@@ -983,14 +983,14 @@ export default function LessonPlayer() {
           )}
 
           {step.step_type === "code_lab" && (
-            <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
               {step.prompt && <p className="mb-3 text-sm font-semibold text-text-primary">{step.prompt}</p>}
               <div className="mb-2 flex items-center justify-between text-[11px] text-text-secondary">
                 <span>JavaScript · runs in a disposable browser worker</span>
                 <button
                   type="button"
                   onClick={() => { setCodeDraft(step.starter_code || ""); setCodeLabResult(null); setAnswerResult(null); setShowExplanation(false); setStepError(""); }}
-                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-white/10"
+                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-slate-100"
                 >
                   <RotateCcw size={12} /> Reset starter
                 </button>
@@ -1004,7 +1004,7 @@ export default function LessonPlayer() {
                 onChange={(event) => { setCodeDraft(event.target.value); setCodeLabResult(null); setAnswerResult(null); setShowExplanation(false); setStepError(""); }}
                 disabled={saving}
                 rows={9}
-                className="w-full resize-y rounded-lg border border-white/10 bg-[#101820] p-3 font-mono text-xs leading-6 text-slate-100 outline-none focus:border-brand-sky"
+                className="w-full resize-y rounded-lg border border-slate-200 bg-[#101820] p-3 font-mono text-xs leading-6 text-slate-100 outline-none focus:border-brand-sky"
               />
               <div className="mt-3 flex items-center gap-2">
                 <button
@@ -1024,7 +1024,7 @@ export default function LessonPlayer() {
                   </p>
                   <p className="text-[11px] text-text-secondary">Your output</p>
                   <pre className="mt-1 overflow-x-auto whitespace-pre-wrap font-mono text-xs text-text-primary">{codeLabResult.stdout || (codeLabResult.stderr ? "" : "(no output)")}</pre>
-                  {codeLabResult.stderr && <pre className="mt-2 overflow-x-auto whitespace-pre-wrap text-xs text-red-300">{codeLabResult.stderr}</pre>}
+                  {codeLabResult.stderr && <pre className="mt-2 overflow-x-auto whitespace-pre-wrap text-xs text-red-800">{codeLabResult.stderr}</pre>}
                   <p className="mt-2 text-[11px] text-text-secondary">The expected output stays hidden; use the feedback and hints to revise your code.</p>
                 </div>
               )}
@@ -1034,7 +1034,7 @@ export default function LessonPlayer() {
                     type="button"
                     onClick={generateTrace}
                     disabled={isGeneratingTrace}
-                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-brand-sky hover:bg-white/10 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-semibold text-brand-sky hover:bg-slate-100 transition-colors"
                   >
                     {isGeneratingTrace ? (
                       <Loader2 size={12} className="animate-spin" />
@@ -1044,8 +1044,8 @@ export default function LessonPlayer() {
                     Visual Execution Trace
                   </button>
                   {traceResult && (
-                    <div className="mt-3 rounded-xl border border-white/10 bg-[#0d1117] overflow-hidden">
-                      <div className="bg-[#161b22] border-b border-white/5 px-4 py-2 flex items-center justify-between">
+                    <div className="mt-3 rounded-xl border border-slate-200 bg-[#0d1117] text-slate-100 overflow-hidden">
+                      <div className="bg-[#161b22] text-slate-100 border-b border-white/10 px-4 py-2 flex items-center justify-between">
                         <span className="text-xs font-mono text-text-muted">Step-by-step execution</span>
                         <span className="text-[10px] font-mono text-text-muted">{traceResult.steps?.length ?? 0} steps</span>
                       </div>
@@ -1062,7 +1062,7 @@ export default function LessonPlayer() {
           )}
 
           {step.step_type === "sql_lab" && (
-            <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
               {step.prompt && <p className="mb-3 text-sm font-semibold text-text-primary">{step.prompt}</p>}
               {step.schema_preview && (
                 <div className="mb-3">
@@ -1089,7 +1089,7 @@ export default function LessonPlayer() {
                 rows={7}
                 maxLength={8000}
                 placeholder={step.answer_placeholder || "SELECT ..."}
-                className="w-full resize-y rounded-lg border border-white/10 bg-[#101820] p-3 font-mono text-xs leading-6 text-slate-100 outline-none focus:border-brand-sky disabled:opacity-60"
+                className="w-full resize-y rounded-lg border border-slate-200 bg-[#101820] p-3 font-mono text-xs leading-6 text-slate-100 outline-none focus:border-brand-sky disabled:opacity-60"
               />
               <div className="mt-3 flex items-center justify-between gap-2">
                 <span className="text-[11px] text-text-secondary">Fresh in-memory SQLite dataset · no paid compiler call</span>
@@ -1109,7 +1109,7 @@ export default function LessonPlayer() {
           )}
 
           {(step.step_type === "predict_output" || step.step_type === "fill_blank") && (
-            <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
               {step.prompt && <p className="mb-3 text-sm font-semibold text-text-primary">{step.prompt}</p>}
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input
@@ -1125,7 +1125,7 @@ export default function LessonPlayer() {
                   placeholder={step.answer_placeholder || "Type your answer"}
                   disabled={showExplanation || saving}
                   maxLength={1000}
-                  className="min-h-11 min-w-0 flex-1 rounded-lg border border-white/10 bg-surface-base px-3 text-sm text-text-primary outline-none focus:border-brand-sky disabled:opacity-60"
+                  className="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-200 bg-surface-base px-3 text-sm text-text-primary outline-none focus:border-brand-sky disabled:opacity-60"
                 />
                 <button
                   type="button"
@@ -1138,7 +1138,7 @@ export default function LessonPlayer() {
               </div>
               {showExplanation && answerResult?.correctAnswer && !answerResult.correct && (
                 <p className="mt-3 text-xs text-text-secondary">
-                  Expected answer: <code className="rounded bg-white/10 px-1.5 py-0.5 text-brand-sky">{answerResult.correctAnswer}</code>
+                  Expected answer: <code className="rounded bg-slate-100 px-1.5 py-0.5 text-brand-sky">{answerResult.correctAnswer}</code>
                 </p>
               )}
             </div>
@@ -1154,16 +1154,16 @@ export default function LessonPlayer() {
                     "w-full text-left rounded-xl border px-4 py-3 text-sm transition-all ";
                   if (showExplanation) {
                     if (isCorrect) {
-                      cls += "border-green-500/50 bg-green-500/10 text-green-300";
+                      cls += "border-green-500/50 bg-green-500/10 text-green-800";
                     } else if (isSelected && !isCorrect) {
-                      cls += "border-red-500/50 bg-red-500/10 text-red-300";
+                      cls += "border-red-500/50 bg-red-500/10 text-red-800";
                     } else {
-                      cls += "border-white/5 bg-white/5 text-text-secondary";
+                      cls += "border-slate-200 bg-slate-100 text-text-secondary";
                     }
                   } else {
                     cls += isSelected
                       ? "border-brand-sky/50 bg-brand-sky/10 text-brand-sky"
-                      : "border-white/10 hover:border-white/20 hover:bg-white/5";
+                      : "border-slate-200 hover:border-white/20 hover:bg-slate-100";
                   }
 
                   return (
@@ -1205,7 +1205,7 @@ export default function LessonPlayer() {
               >
                 <p
                   className={`mb-1 text-xs font-bold uppercase tracking-wide ${
-                    answerResult.correct ? "text-green-300" : "text-red-300"
+                    answerResult.correct ? "text-green-800" : "text-red-800"
                   }`}
                 >
                   {answerResult.correct ? "Correct — nice work" : "Not quite — learn from the feedback"}
@@ -1220,7 +1220,7 @@ export default function LessonPlayer() {
                   <button
                     type="button"
                     onClick={retryCurrentStep}
-                    className="mt-3 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-text-primary hover:bg-white/5"
+                    className="mt-3 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-text-primary hover:bg-slate-100"
                   >
                     Try again
                   </button>
@@ -1229,7 +1229,7 @@ export default function LessonPlayer() {
             )}
 
             {step.step_type === "ct_interactive" && (
-              <div className="mb-6 rounded-2xl border border-white/10 bg-surface-base/80 p-6">
+              <div className="mb-6 rounded-2xl border border-slate-200 bg-surface-base/80 p-6">
                 {step.component_id === "abstraction_builder" && (
                   <AbstractionBuilder
                     task={step.props?.task ?? "identify_irrelevant"}
@@ -1351,7 +1351,7 @@ export default function LessonPlayer() {
               <button
                 onClick={goBack}
                 disabled={currentStep === 0}
-                className="rounded-xl border border-white/10 px-4 py-2 text-sm disabled:opacity-30 hover:bg-white/5"
+                className="rounded-xl border border-slate-200 px-4 py-2 text-sm disabled:opacity-30 hover:bg-slate-100"
               >
                 <ArrowLeft size={14} className="inline mr-1" />
                 Back

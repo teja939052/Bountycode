@@ -157,6 +157,9 @@ def get_lesson_dict(slug: str) -> Optional[Dict[str, Any]]:
     """Return the lesson content dict for a slug, or None if unknown."""
     lesson = LESSON_REGISTRY.get(slug)
     if lesson is not None:
+        if slug.startswith("kinetic."):
+            from app.content.lesson_release import approved_projection, load_approvals
+            return approved_projection(lesson, slug, load_approvals().get(slug))
         return lesson
     lesson = _world1_for_slug(slug)
     if lesson is not None:

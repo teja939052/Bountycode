@@ -12,7 +12,7 @@ from sqlalchemy import select, func, text
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 from app.models import Base
 from app.models.identity import User
-from app.models.learning import Skill, LearningAttempt, LearningEvidence, LearnerSkillState, BKTObservation, ReviewCard, RepairMission
+from app.models.learning import Skill, LearningAttempt, LearningEvidence, LearnerSkillState, BKTObservation, ReviewCard, RepairMission, LearningSession
 from app.models.content import QuestionMetadata
 from app.services.question_release import digest
 from app.services import question_store, released_assessment as checks, released_practice
@@ -20,12 +20,15 @@ from fastapi import HTTPException, FastAPI
 from httpx import ASGITransport, AsyncClient
 from app.routes import lessons as lesson_routes, repair as repair_routes, questions as question_routes
 from app.services import lesson_service
+from app.content.lesson_access import lesson_skill_id
 from app.content.curriculum.kinetic_intake import load_kinetic_intake
 from app.database import get_session
 from app.middleware.auth import get_current_user
 
 @pytest.mark.asyncio
 async def test_independent_assessment_roundtrip(monkeypatch):
+    from app.content import lesson_release
+    monkeypatch.setattr(lesson_release,"load_approvals",lambda:{})
     url=os.environ.get("SUPABASE_DB_URL","")
     parsed=urlsplit(url)
     if parsed.hostname not in {"localhost","127.0.0.1"} or parsed.path!="/bountycode_test":
@@ -111,7 +114,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                             public = await client.get(base)
                             assert public.status_code == 200, slug
                             dto = public.json()
-                            assert dto["skill_id"] == raw["skill_id"]
+                            assert dto["skill_id"] == lesson_skill_id(raw)
                             assert dto["teaching_mode"] == raw["teaching_mode"]
                             assert dto["mode"] == "formative"
                             cases = raw.get("worked_example", {}).get("teaching_cases")
@@ -153,6 +156,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                             assert result.status_code == 200, slug
                             assert result.json()["passed"] is True
                             assert result.json()["verified_completion"] is False
+                            assert result.json()["formative_progress_saved"] is False
                         monkeypatch.setattr(lesson_service, "preview_enabled", lambda: False)
                         for slug in drafts:
                             base = "/api/v1/lessons/" + slug
@@ -164,6 +168,17 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                                                      json={"lesson_id": lesson_slug, "answers": {"0": 0}})
                         assert feedback.status_code == 200 and feedback.json()["passed"]
                         assert feedback.json()["verified_completion"] is False
+                        assert feedback.json()["formative_progress_saved"] is True
+                        first_pass = (await db.execute(select(LearningSession).where(
+                            LearningSession.state=="formative_lesson_check"))).scalar_one()
+                        completed_at = first_pass.completed_at
+                        assert first_pass.user_id == user.id and first_pass.content_version == "v1"
+                        assert (await client.post("/api/v1/lessons/formative-check",
+                            json={"lesson_id":lesson_slug,"answers":{"0":0}})).json()["formative_progress_saved"] is True
+                        await db.refresh(first_pass)
+                        assert first_pass.completed_at == completed_at
+                        assert (await db.execute(select(func.count()).select_from(LearningSession).where(
+                            LearningSession.state=="formative_lesson_check"))).scalar_one()==1
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
                         assert (await client.get("/api/v1/repair/missions")).json()["missions"] == []
                     first=await checks.start(db,user.id,skill.name)

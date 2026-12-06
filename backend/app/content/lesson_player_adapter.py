@@ -5,6 +5,7 @@ Raw answer keys remain server-only. Call public_lesson_content on the result.
 """
 from copy import deepcopy
 from typing import Any
+from app.content.lesson_access import lesson_skill_id
 
 
 DSA_LANGUAGES = ("c", "cpp", "python", "java")
@@ -112,7 +113,7 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
         steps[-1]["language_lenses"] = lenses
     for item in raw.get("interactive_practice", []):
         steps.append(_choice(item, len(steps)+1, "practice"))
-    if raw.get("planning_id") and raw.get("trust_status") == "UNVERIFIED":
+    if raw.get("planning_id"):
         transfer = raw.get("transfer_task")
         if isinstance(transfer, dict) and isinstance(transfer.get("problem"), str):
             steps.append({"step_id": lesson_id + ":transfer", "step_number": len(steps)+1,
@@ -130,7 +131,7 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
         "domain": raw.get("domain") or "Foundations", "difficulty": raw.get("difficulty") or "beginner",
         "language": raw.get("language"), "description": raw.get("description"),
         "duration_min": raw.get("est_minutes", 10), "xp_reward": 0,
-        "version": raw.get("version"), "skill_id": raw.get("skill_id") or raw.get("srs_concept_tag"),
+        "version": raw.get("content_version", raw.get("version")), "skill_id": lesson_skill_id(raw),
         "teaching_mode": teaching_mode,
         "learning_objectives": deepcopy(raw.get("learning_objectives", [])),
         "prerequisites": deepcopy(raw.get("prerequisites", [])),

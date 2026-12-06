@@ -12,19 +12,19 @@
 @layer base {
   :root {
     /* ── Base (Golden Hour — warm dark canvas) ── */
-    --pp-canvas: #0F172A;
-    --pp-surface: #334155;
-    --pp-surface-hover: #64748B;
-    --pp-border: #64748B;
-    --pp-border-soft: #334155;
+    --pp-canvas: #F7FAF7;
+    --pp-surface: #FFFFFF;
+    --pp-surface-hover: #E6EFE8;
+    --pp-border: #D1DED5;
+    --pp-border-soft: #E4EBE6;
     --pp-border-focus: #F97316;
 
     /* ── Text ── WCAG AA contrast on all surfaces ── */
-    --pp-text: #F8FAFC;
-    --pp-text-secondary: #E2E8F0;
-    --pp-text-muted: #CBD5E1;
-    --pp-text-dim: #94A3B8;
-    --pp-text-inverse: #0F172A;
+    --pp-text: #172A24;
+    --pp-text-secondary: #40564D;
+    --pp-text-muted: #52665D;
+    --pp-text-dim: #52665D;
+    --pp-text-inverse: #FFFFFF;
 
     /* ── Primary brand (vibrant orange — energetic) ── */
     --pp-primary: #F97316;
@@ -136,7 +136,7 @@
     --text-primary: var(--pp-text);
     --text-muted: var(--pp-text-muted);
 
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   * {
@@ -216,8 +216,8 @@
    .text-white is NOT remapped — it's used on primary buttons. */
 .text-gray-300 { color: var(--pp-text-muted) !important; }
 .text-gray-400 { color: var(--pp-text-muted) !important; }
-.text-gray-200 { color: #E2E8F0 !important; }
-.text-gray-100 { color: #F1F5F9 !important; }
+.text-gray-200 { color: var(--pp-text-secondary); }
+.text-gray-100 { color: var(--pp-text); }
 .text-muted { color: var(--pp-text-muted) !important; }
 
 /* ── Utility classes ── */
@@ -241,9 +241,9 @@ input::placeholder, textarea::placeholder {
 }
 
 input:focus, textarea:focus, select:focus {
-  outline: none;
+  outline: 2px solid var(--pp-border-focus);
+  outline-offset: 2px;
   border-color: var(--pp-border-focus);
-  ring-color: var(--pp-border-focus);
 }
 
 /* ══════════════════════════════════════════════════════════════════

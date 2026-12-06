@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Draft candidates for named independent human review; no employer claim or publication authorization.",
+  "questions": [
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-practice-reassign",
+      "title": "Trace variables — guided reassign",
+      "question": "What does this Python 3 program print?\n\nx = 5\nx = x + 4\nprint(x)",
+      "options": [
+        "5",
+        "9",
+        "4",
+        "54"
+      ],
+      "correct_index": 1,
+      "hints": [
+        "Evaluate the right side using the old x.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "5 + 4 is 9; the assignment updates x.",
+      "family": "guided-reassign",
+      "assessment_only": false
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-practice-copy",
+      "title": "Trace variables — guided copy",
+      "question": "What does this Python 3 program print?\n\na = 6\nb = a\na = 12\nprint(b)",
+      "options": [
+        "12",
+        "18",
+        "6",
+        "0"
+      ],
+      "correct_index": 2,
+      "hints": [
+        "Track b separately after the assignment.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "Reassigning a does not reassign b; b still refers to the integer 6.",
+      "family": "guided-copy",
+      "assessment_only": false
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-literal",
+      "title": "Trace variables — literal expression",
+      "question": "What does this Python 3 program print?\n\nn = 11\nprint(3 + n)",
+      "options": [
+        "11",
+        "14",
+        "311",
+        "8"
+      ],
+      "correct_index": 1,
+      "hints": [
+        "Separate the literal 3 from the value of n.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "n refers to 11, so 3 + 11 is 14.",
+      "family": "literal-expression",
+      "assessment_only": true
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-target",
+      "title": "Trace variables — assignment direction",
+      "question": "What does this Python 3 program print?\n\nleft = 2\nright = 8\nright = left\nprint(left, right)",
+      "options": [
+        "8 8",
+        "2 8",
+        "2 2",
+        "8 2"
+      ],
+      "correct_index": 2,
+      "hints": [
+        "Which name is on the left of the assignment operator?",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "Only right is assigned; both names now refer to 2.",
+      "family": "assignment-direction",
+      "assessment_only": true
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-update",
+      "title": "Trace variables — sequential update",
+      "question": "What does this Python 3 program print?\n\nstock = 10\nstock = stock - 3\nstock = stock + 2\nprint(stock)",
+      "options": [
+        "5",
+        "12",
+        "7",
+        "9"
+      ],
+      "correct_index": 3,
+      "hints": [
+        "Write the value after each update.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "The stock changes from 10 to 7 to 9.",
+      "family": "sequential-update",
+      "assessment_only": true
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-dependent",
+      "title": "Trace variables — dependency trace",
+      "question": "What does this Python 3 program print?\n\nx = 3\ny = x + 4\nx = y * 2\nprint(x, y)",
+      "options": [
+        "6 7",
+        "14 7",
+        "14 14",
+        "3 7"
+      ],
+      "correct_index": 1,
+      "hints": [
+        "Compute y before the final assignment.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "y becomes 7 and x becomes 14; y does not change.",
+      "family": "dependency-trace",
+      "assessment_only": true
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-swap",
+      "title": "Trace variables — temporary swap",
+      "question": "What does this Python 3 program print?\n\nred = 4\nblue = 9\nsaved = blue\nblue = red\nred = saved\nprint(red, blue)",
+      "options": [
+        "4 9",
+        "9 9",
+        "9 4",
+        "4 4"
+      ],
+      "correct_index": 2,
+      "hints": [
+        "Keep the saved value separate from red and blue.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "The temporary holds 9; blue receives 4 and red receives 9.",
+      "family": "temporary-swap",
+      "assessment_only": true
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-independent",
+      "title": "Trace variables — independent bindings",
+      "question": "What does this Python 3 program print?\n\na = 7\nb = 7\nc = a\nb = b + 1\nprint(a, b, c)",
+      "options": [
+        "8 8 8",
+        "7 8 7",
+        "7 7 8",
+        "8 7 7"
+      ],
+      "correct_index": 1,
+      "hints": [
+        "Only one name is updated by the fourth statement.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "The update changes b to 8, while a and c stay 7.",
+      "family": "independent-bindings",
+      "assessment_only": true
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-lost-value",
+      "title": "Trace variables — overwritten original",
+      "question": "What does this Python 3 program print?\n\np = 1\nq = 5\np = q\nq = p\nprint(p, q)",
+      "options": [
+        "5 1",
+        "1 5",
+        "1 1",
+        "5 5"
+      ],
+      "correct_index": 3,
+      "hints": [
+        "After p = q, does either name still refer to 1?",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "The original p is lost; both assignments use 5.",
+      "family": "overwritten-original",
+      "assessment_only": true,
+      "misconception_by_option": {
+        "0": "swap_without_temporary"
+      }
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-accumulator",
+      "title": "Trace variables — running total",
+      "question": "What does this Python 3 program print?\n\ntotal = 0\ncount = 2\ntotal = total + count\ncount = 5\ntotal = total + count\nprint(total)",
+      "options": [
+        "5",
+        "2",
+        "7",
+        "0"
+      ],
+      "correct_index": 2,
+      "hints": [
+        "Track total after each addition.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "The first addition gives 2, then adding 5 gives 7.",
+      "family": "running-total",
+      "assessment_only": true
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-retest",
+      "title": "Trace variables — swap application",
+      "question": "What does this Python 3 program print?\n\na = 12\nb = 3\nold = a\na = b\nb = old\nprint(a - b)",
+      "options": [
+        "9",
+        "0",
+        "-9",
+        "15"
+      ],
+      "correct_index": 2,
+      "hints": [
+        "Save the original a before tracing the two assignments.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "a becomes 3 and b becomes 12; 3 - 12 is -9.",
+      "family": "swap-application",
+      "assessment_only": true,
+      "retest_misconceptions": [
+        "swap_without_temporary"
+      ]
+    },
+    {
+      "type": "mcq",
+      "topic": "Programming fundamentals",
+      "sub_topic": "Variables and assignment",
+      "difficulty": "easy",
+      "language": "python",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 2,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode review candidate; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1.0.0",
+        "estimated_minutes": 2
+      },
+      "id": "bc-launch-vars-check-delayed",
+      "title": "Trace variables — updated source",
+      "question": "What does this Python 3 program print?\n\nx = 2\ny = 9\nx = x + y\ny = x - y\nprint(x, y)",
+      "options": [
+        "11 2",
+        "11 9",
+        "2 9",
+        "2 2"
+      ],
+      "correct_index": 0,
+      "hints": [
+        "Use the updated x when computing y.",
+        "Trace each assignment in order in a state table."
+      ],
+      "explanation": "x becomes 11; the next expression uses 11 - 9, giving 2.",
+      "family": "updated-source",
+      "assessment_only": true
+    }
+  ]
+}

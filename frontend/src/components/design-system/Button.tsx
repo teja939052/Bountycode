@@ -24,7 +24,7 @@ const variantStyles: Record<string, string> = {
   danger:
     "bg-red-500 text-white hover:bg-red-600 shadow-red/10 hover:shadow-red/20",
   success:
-    "bg-success text-white hover:bg-success-dark shadow-success hover:shadow-success-lg",
+    "bg-emerald-700 text-white hover:bg-emerald-800 shadow-success hover:shadow-success-lg",
 };
 
 const sizeStyles: Record<string, string> = {
