@@ -10,6 +10,11 @@ export function buildRows(plan,groupId,specs,settings={}){
   let text=(custom[lang]??(lang==="python"?py:body));
   const sub=z=>z.replaceAll("ARG2",String(m??0)).replaceAll("ARG",String(k??0));
   text=sub(text);
+  if(lang!=="python"){
+   text=text.replace(/\b(W?BUF)\((\w+),([^;)]+)\);/g,(_,kind,name,size)=>{let ty=kind==="WBUF"?"WIDE":"int";return lang==="java"?ty+"[] "+name+"=new "+ty+"["+size+"];":ty+" "+name+"["+size+"]={0};"});
+   text=text.replace(/\bSEQ\((\w+),([^;)]+)\);/g,(_,name,size)=>lang==="c"?'for(int z=0;z<'+size+';z++){if(z)putchar(32);printf("%lld",(long long)'+name+'[z]);}putchar(10);':lang==="cpp"?'for(int z=0;z<'+size+';z++){if(z)std::cout<<" ";std::cout<<'+name+'[z];}std::cout<<"\\n";':'for(int z=0;z<'+size+';z++){if(z>0)System.out.print(" ");System.out.print('+name+'[z]);}System.out.println();');
+   text=text.replace(/\bPAIR\(([^,;]+),([^;]+)\);/g,(_,x,y)=>lang==="c"?'printf("%lld %lld\\n",(long long)('+x+'),(long long)('+y+'));':lang==="cpp"?'std::cout<<('+x+')<<" "<<('+y+')<<"\\n";':'System.out.println(('+x+')+" "+('+y+'));');
+  }
   if(lang==="python")return "a=["+a.join(",")+"]\nn=len(a)\n"+text+"\n";
   if(lang==="c"){
    text=text.replaceAll("WIDE","long long").replaceAll("CAST","(long long)").replaceAll("ABS","llabs");
