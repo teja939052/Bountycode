@@ -1,23 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { COMPANY_PRESETS } from "./MockOA";
+import { mapCompanyMockCatalog } from "./companyMockCatalog";
 
-describe("company-wise MockOA presets", () => {
-  it("contains distinct TCS Foundation and Advanced tracks", () => {
-    const foundation = COMPANY_PRESETS.find((preset) => preset.id === "tcs_foundation");
-    const advanced = COMPANY_PRESETS.find((preset) => preset.id === "tcs_advanced");
-
-    expect(foundation).toMatchObject({ backendCompany: "tcs", track: "foundation", duration: 75 });
-    expect(advanced).toMatchObject({ backendCompany: "tcs", track: "advanced", duration: 115 });
-    expect(foundation?.sourceUrl).toContain("tcs.com");
-  });
-
-  it("keeps Wipro and Accenture provenance visible", () => {
-    const wipro = COMPANY_PRESETS.find((preset) => preset.id === "wipro");
-    const accenture = COMPANY_PRESETS.find((preset) => preset.id === "accenture");
-
-    expect(wipro).toMatchObject({ backendCompany: "wipro", duration: 80 });
-    expect(accenture).toMatchObject({ backendCompany: "accenture" });
-    expect(accenture?.sourceLabel).toMatch(/invitation-dependent/i);
-    expect(accenture?.sections).toEqual(expect.arrayContaining(["Technical", "Coding"]));
+describe("server-owned company mock catalog", () => {
+  it("does not invent unavailable companies", () => expect(mapCompanyMockCatalog([])).toEqual([]));
+  it("preserves server identity and timing", () => {
+    expect(mapCompanyMockCatalog([{id:"tcs",name:"TCS",description:"Coding practice",total_time_minutes:40,rounds_count:1,passing_score:60}])).toEqual([expect.objectContaining({id:"tcs",duration:40,passingScore:60,sections:["Coding"]})]);
   });
 });

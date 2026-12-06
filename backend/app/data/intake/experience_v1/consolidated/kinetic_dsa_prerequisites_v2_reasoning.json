@@ -45,7 +45,93 @@
           "illustrative_output": "2\n",
           "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case B yields \"2\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "General tree versus binary tree. A general tree node can have more than two children.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) stored child count, O(V) summation across vertices.",
+          "pitfall": "A general tree node can have more than two children.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint degree[]={3,0,0,0};printf(\"%d\\n\",degree[0]);\nreturn 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case A yields \"3\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint degree[]={2,0,0};int s=0;for(int i=0;i<3;i++)s+=degree[i];printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case B yields \"2\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "General tree versus binary tree. A general tree node can have more than two children.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) stored child count, O(V) summation across vertices.",
+          "pitfall": "A general tree node can have more than two children.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint degree[]={3,0,0,0};printf(\"%d\\n\",degree[0]);\nreturn 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case A yields \"3\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint degree[]={2,0,0};int s=0;for(int i=0;i<3;i++)s+=degree[i];printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case B yields \"2\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "General tree versus binary tree. A general tree node can have more than two children.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) stored child count, O(V) summation across vertices.",
+          "pitfall": "A general tree node can have more than two children.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "g={0:[1,2,3],1:[],2:[],3:[]}\nprint(len(g[0]))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case A yields \"3\"."
+            },
+            {
+              "label": "Case B",
+              "code": "g={0:[1,2],1:[],2:[]}\nprint(sum(map(len,g.values())))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case B yields \"2\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "General tree versus binary tree. A general tree node can have more than two children.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) stored child count, O(V) summation across vertices.",
+          "pitfall": "A general tree node can have more than two children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint degree[]={3,0,0,0};System.out.printf(\"%d\\n\",degree[0]);\n }\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case A yields \"3\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint degree[]={2,0,0};int s=0;for(int i=0;i<3;i++)s+=degree[i];System.out.printf(\"%d\\n\",s);\n }\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case B yields \"2\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -138,7 +224,93 @@
           "illustrative_output": "0\n",
           "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case B yields \"0\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish depth from subtree size. The root depth is zero; depth is not the number of descendants.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(depth) time, O(1) auxiliary space.",
+          "pitfall": "The root depth is zero; depth is not the number of descendants.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint parent[]={-1,0,1,0};int v=2,d=0;while(parent[v]!=-1){v=parent[v];d++;}printf(\"%d\\n\",d);\nreturn 0;\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case A yields \"2\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint parent[]={-1,0,1,0};int v=0,d=0;while(parent[v]!=-1){v=parent[v];d++;}printf(\"%d\\n\",d);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case B yields \"0\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish depth from subtree size. The root depth is zero; depth is not the number of descendants.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(depth) time, O(1) auxiliary space.",
+          "pitfall": "The root depth is zero; depth is not the number of descendants.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint parent[]={-1,0,1,0};int v=2,d=0;while(parent[v]!=-1){v=parent[v];d++;}printf(\"%d\\n\",d);\nreturn 0;\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case A yields \"2\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint parent[]={-1,0,1,0};int v=0,d=0;while(parent[v]!=-1){v=parent[v];d++;}printf(\"%d\\n\",d);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case B yields \"0\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish depth from subtree size. The root depth is zero; depth is not the number of descendants.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(depth) time, O(1) auxiliary space.",
+          "pitfall": "The root depth is zero; depth is not the number of descendants.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "p={1:0,2:1,3:0}\nv=2;d=0\nwhile v in p:v=p[v];d+=1\nprint(d)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case A yields \"2\"."
+            },
+            {
+              "label": "Case B",
+              "code": "p={1:0,2:1,3:0}\nv=0;d=0\nwhile v in p:v=p[v];d+=1\nprint(d)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case B yields \"0\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish depth from subtree size. The root depth is zero; depth is not the number of descendants.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(depth) time, O(1) auxiliary space.",
+          "pitfall": "The root depth is zero; depth is not the number of descendants.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint parent[]={-1,0,1,0};int v=2,d=0;while(parent[v]!=-1){v=parent[v];d++;}System.out.printf(\"%d\\n\",d);\n }\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case A yields \"2\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint parent[]={-1,0,1,0};int v=0,d=0;while(parent[v]!=-1){v=parent[v];d++;}System.out.printf(\"%d\\n\",d);\n }\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case B yields \"0\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -231,7 +403,93 @@
           "illustrative_output": "10000 300\n",
           "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case B yields \"10000 300\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Estimate graph storage from edge density. 2E adjacency entries for undirected edges excludes vertex headers.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(V²) matrix cells versus O(V+E) list storage.",
+          "pitfall": "2E adjacency entries for undirected edges excludes vertex headers.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint v=5,e=2;printf(\"%d %d\\n\",v*v,2*e);\nreturn 0;\n}\n",
+              "illustrative_output": "25 4\n",
+              "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case A yields \"25 4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint v=100,e=150;printf(\"%d %d\\n\",v*v,2*e);\nreturn 0;\n}\n",
+              "illustrative_output": "10000 300\n",
+              "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case B yields \"10000 300\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Estimate graph storage from edge density. 2E adjacency entries for undirected edges excludes vertex headers.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(V²) matrix cells versus O(V+E) list storage.",
+          "pitfall": "2E adjacency entries for undirected edges excludes vertex headers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint v=5,e=2;printf(\"%d %d\\n\",v*v,2*e);\nreturn 0;\n}\n",
+              "illustrative_output": "25 4\n",
+              "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case A yields \"25 4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint v=100,e=150;printf(\"%d %d\\n\",v*v,2*e);\nreturn 0;\n}\n",
+              "illustrative_output": "10000 300\n",
+              "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case B yields \"10000 300\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Estimate graph storage from edge density. 2E adjacency entries for undirected edges excludes vertex headers.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(V²) matrix cells versus O(V+E) list storage.",
+          "pitfall": "2E adjacency entries for undirected edges excludes vertex headers.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "v,e=5,2\nprint(v*v,2*e)\n",
+              "illustrative_output": "25 4\n",
+              "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case A yields \"25 4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "v,e=100,150\nprint(v*v,2*e)\n",
+              "illustrative_output": "10000 300\n",
+              "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case B yields \"10000 300\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Estimate graph storage from edge density. 2E adjacency entries for undirected edges excludes vertex headers.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(V²) matrix cells versus O(V+E) list storage.",
+          "pitfall": "2E adjacency entries for undirected edges excludes vertex headers.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint v=5,e=2;System.out.printf(\"%d %d\\n\",v*v,2*e);\n }\n}\n",
+              "illustrative_output": "25 4\n",
+              "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case A yields \"25 4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint v=100,e=150;System.out.printf(\"%d %d\\n\",v*v,2*e);\n }\n}\n",
+              "illustrative_output": "10000 300\n",
+              "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case B yields \"10000 300\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -503,7 +761,93 @@
           "illustrative_output": "False\n",
           "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case B yields \"False\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish a walk from a simple path. A simple path cannot repeat a vertex; this checks repetition only, not adjacency validity.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) time and O(U) bounded seen storage.",
+          "pitfall": "A simple path cannot repeat a vertex; this checks repetition only, not adjacency validity.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,1,2};int seen[]={0,0,0};int simple=1;for(int i=0;i<3;i++){if(seen[a[i]]!=0)simple=0;seen[a[i]]=1;}printf(\"%s\\n\",(simple!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,1,0,2};int seen[]={0,0,0};int simple=1;for(int i=0;i<4;i++){if(seen[a[i]]!=0)simple=0;seen[a[i]]=1;}printf(\"%s\\n\",(simple!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case B yields \"False\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish a walk from a simple path. A simple path cannot repeat a vertex; this checks repetition only, not adjacency validity.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) time and O(U) bounded seen storage.",
+          "pitfall": "A simple path cannot repeat a vertex; this checks repetition only, not adjacency validity.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,1,2};int seen[]={0,0,0};int simple=1;for(int i=0;i<3;i++){if(seen[a[i]]!=0)simple=0;seen[a[i]]=1;}printf(\"%s\\n\",(simple!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,1,0,2};int seen[]={0,0,0};int simple=1;for(int i=0;i<4;i++){if(seen[a[i]]!=0)simple=0;seen[a[i]]=1;}printf(\"%s\\n\",(simple!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case B yields \"False\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish a walk from a simple path. A simple path cannot repeat a vertex; this checks repetition only, not adjacency validity.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) time and O(U) bounded seen storage.",
+          "pitfall": "A simple path cannot repeat a vertex; this checks repetition only, not adjacency validity.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[0,1,2]\nprint(len(a)==len(set(a)))\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[0,1,0,2]\nprint(len(a)==len(set(a)))\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case B yields \"False\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish a walk from a simple path. A simple path cannot repeat a vertex; this checks repetition only, not adjacency validity.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) time and O(U) bounded seen storage.",
+          "pitfall": "A simple path cannot repeat a vertex; this checks repetition only, not adjacency validity.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,1,2};int seen[]={0,0,0};int simple=1;for(int i=0;i<3;i++){if(seen[a[i]]!=0)simple=0;seen[a[i]]=1;}System.out.printf(\"%s\\n\",(simple!=0)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,1,0,2};int seen[]={0,0,0};int simple=1;for(int i=0;i<4;i++){if(seen[a[i]]!=0)simple=0;seen[a[i]]=1;}System.out.printf(\"%s\\n\",(simple!=0)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case B yields \"False\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -775,7 +1119,93 @@
           "illustrative_output": "2 b\n",
           "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case B yields \"2 b\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Understand hash collisions without equating keys. Equal hashes do not imply key equality; compare actual keys inside a bucket.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) for this two-key collision demonstration; bucket scan O(bucket size).",
+          "pitfall": "Equal hashes do not imply key equality; compare actual keys inside a bucket.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint k1=2,k2=3,h1=k1%1,h2=k2%1;printf(\"%s %s\\n\",h1==h2?\"True\":\"False\",k1==k2?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True False\n",
+              "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case A yields \"True False\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint keys[]={2,3};char values[]={'a','b'};int count=2;for(int i=0;i<count;i++)if(keys[i]==3)printf(\"%d %c\\n\",count,values[i]);\nreturn 0;\n}\n",
+              "illustrative_output": "2 b\n",
+              "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case B yields \"2 b\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Understand hash collisions without equating keys. Equal hashes do not imply key equality; compare actual keys inside a bucket.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) for this two-key collision demonstration; bucket scan O(bucket size).",
+          "pitfall": "Equal hashes do not imply key equality; compare actual keys inside a bucket.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint k1=2,k2=3,h1=k1%1,h2=k2%1;printf(\"%s %s\\n\",h1==h2?\"True\":\"False\",k1==k2?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True False\n",
+              "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case A yields \"True False\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint keys[]={2,3};char values[]={'a','b'};int count=2;for(int i=0;i<count;i++)if(keys[i]==3)printf(\"%d %c\\n\",count,values[i]);\nreturn 0;\n}\n",
+              "illustrative_output": "2 b\n",
+              "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case B yields \"2 b\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Understand hash collisions without equating keys. Equal hashes do not imply key equality; compare actual keys inside a bucket.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) for this two-key collision demonstration; bucket scan O(bucket size).",
+          "pitfall": "Equal hashes do not imply key equality; compare actual keys inside a bucket.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "class K:\n    def __init__(self,x):self.x=x\n    def __hash__(self):return 1\n    def __eq__(self,o):return isinstance(o,K) and self.x==o.x\nprint(hash(K(2))==hash(K(3)),K(2)==K(3))\n",
+              "illustrative_output": "True False\n",
+              "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case A yields \"True False\"."
+            },
+            {
+              "label": "Case B",
+              "code": "class K:\n    def __init__(self,x):self.x=x\n    def __hash__(self):return 1\n    def __eq__(self,o):return isinstance(o,K) and self.x==o.x\nd={K(2):'a',K(3):'b'}\nprint(len(d),d[K(3)])\n",
+              "illustrative_output": "2 b\n",
+              "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case B yields \"2 b\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Understand hash collisions without equating keys. Equal hashes do not imply key equality; compare actual keys inside a bucket.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) for this two-key collision demonstration; bucket scan O(bucket size).",
+          "pitfall": "Equal hashes do not imply key equality; compare actual keys inside a bucket.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint k1=2,k2=3,h1=k1%1,h2=k2%1;System.out.printf(\"%s %s\\n\",h1==h2?\"True\":\"False\",k1==k2?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True False\n",
+              "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case A yields \"True False\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint keys[]={2,3};char values[]={'a','b'};int count=2;for(int i=0;i<count;i++)if(keys[i]==3)System.out.printf(\"%d %c\\n\",count,values[i]);\n }\n}\n",
+              "illustrative_output": "2 b\n",
+              "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case B yields \"2 b\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -868,7 +1298,93 @@
           "illustrative_output": "5\n",
           "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case B yields \"5\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Choose exact lookup or ordered range lookup. Exact key lookup and floor-key lookup answer different questions.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) exact scan here; O(log n) ordered predecessor search.",
+          "pitfall": "Exact key lookup and floor-key lookup answer different questions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint keys[]={2,5,9};char values[]={'a','b','c'};for(int i=0;i<3;i++)if(keys[i]==5){printf(\"%c\\n\",values[i]);break;}\nreturn 0;\n}\n",
+              "illustrative_output": "b\n",
+              "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case A yields \"b\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,5,9};int lo=0,hi=3;while(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]<=7)lo=mid+1;else hi=mid;}printf(\"%d\\n\",a[lo-1]);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case B yields \"5\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Choose exact lookup or ordered range lookup. Exact key lookup and floor-key lookup answer different questions.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) exact scan here; O(log n) ordered predecessor search.",
+          "pitfall": "Exact key lookup and floor-key lookup answer different questions.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint keys[]={2,5,9};char values[]={'a','b','c'};for(int i=0;i<3;i++)if(keys[i]==5){printf(\"%c\\n\",values[i]);break;}\nreturn 0;\n}\n",
+              "illustrative_output": "b\n",
+              "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case A yields \"b\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,5,9};int lo=0,hi=3;while(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]<=7)lo=mid+1;else hi=mid;}printf(\"%d\\n\",a[lo-1]);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case B yields \"5\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Choose exact lookup or ordered range lookup. Exact key lookup and floor-key lookup answer different questions.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) exact scan here; O(log n) ordered predecessor search.",
+          "pitfall": "Exact key lookup and floor-key lookup answer different questions.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "d={2:'a',5:'b',9:'c'}\nprint(d.get(5))\n",
+              "illustrative_output": "b\n",
+              "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case A yields \"b\"."
+            },
+            {
+              "label": "Case B",
+              "code": "from bisect import bisect_right\na=[2,5,9]\nprint(a[bisect_right(a,7)-1])\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case B yields \"5\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Choose exact lookup or ordered range lookup. Exact key lookup and floor-key lookup answer different questions.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) exact scan here; O(log n) ordered predecessor search.",
+          "pitfall": "Exact key lookup and floor-key lookup answer different questions.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint keys[]={2,5,9};char values[]={'a','b','c'};for(int i=0;i<3;i++)if(keys[i]==5){System.out.printf(\"%c\\n\",values[i]);break;}\n }\n}\n",
+              "illustrative_output": "b\n",
+              "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case A yields \"b\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,5,9};int lo=0,hi=3;while(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]<=7)lo=mid+1;else hi=mid;}System.out.printf(\"%d\\n\",a[lo-1]);\n }\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case B yields \"5\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -961,7 +1477,93 @@
           "illustrative_output": "1\n",
           "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case B yields \"1\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Separate interface semantics from implementation cost. FIFO semantics do not imply a specific representation or cost.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) shifting dequeue versus O(1) head-index dequeue.",
+          "pitfall": "FIFO semantics do not imply a specific representation or cost.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3};int res=a[0];for(int i=1;i<3;i++)a[i-1]=a[i];printf(\"%d\\n\",res);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3};int head=0,res=a[head++];printf(\"%d\\n\",res);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case B yields \"1\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Separate interface semantics from implementation cost. FIFO semantics do not imply a specific representation or cost.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) shifting dequeue versus O(1) head-index dequeue.",
+          "pitfall": "FIFO semantics do not imply a specific representation or cost.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3};int res=a[0];for(int i=1;i<3;i++)a[i-1]=a[i];printf(\"%d\\n\",res);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3};int head=0,res=a[head++];printf(\"%d\\n\",res);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case B yields \"1\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Separate interface semantics from implementation cost. FIFO semantics do not imply a specific representation or cost.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) shifting dequeue versus O(1) head-index dequeue.",
+          "pitfall": "FIFO semantics do not imply a specific representation or cost.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[1,2];a.append(3)\nprint(a.pop(0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "from collections import deque\na=deque([1,2]);a.append(3)\nprint(a.popleft())\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case B yields \"1\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Separate interface semantics from implementation cost. FIFO semantics do not imply a specific representation or cost.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) shifting dequeue versus O(1) head-index dequeue.",
+          "pitfall": "FIFO semantics do not imply a specific representation or cost.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3};int res=a[0];for(int i=1;i<3;i++)a[i-1]=a[i];System.out.printf(\"%d\\n\",res);\n }\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3};int head=0,res=a[head++];System.out.printf(\"%d\\n\",res);\n }\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case B yields \"1\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1054,7 +1656,93 @@
           "illustrative_output": "1\n",
           "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case B yields \"1\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Specify the required result before choosing an algorithm. Presence and first matching index are distinct result contracts.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) linear scan, O(1) extra space.",
+          "pitfall": "Presence and first matching index are distinct result contracts.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,7,9};int index=-1;for(int i=0;i<3;i++)if(a[i]==7){index=i;break;}if(0==0){printf(\"%s\\n\",(index>=0)?\"True\":\"False\");}else{printf(\"%d\\n\",index);}\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,7,9};int index=-1;for(int i=0;i<3;i++)if(a[i]==7){index=i;break;}if(1==0){printf(\"%s\\n\",(index>=0)?\"True\":\"False\");}else{printf(\"%d\\n\",index);}\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case B yields \"1\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Specify the required result before choosing an algorithm. Presence and first matching index are distinct result contracts.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) linear scan, O(1) extra space.",
+          "pitfall": "Presence and first matching index are distinct result contracts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={4,7,9};int index=-1;for(int i=0;i<3;i++)if(a[i]==7){index=i;break;}if(0==0){printf(\"%s\\n\",(index>=0)?\"True\":\"False\");}else{printf(\"%d\\n\",index);}\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={4,7,9};int index=-1;for(int i=0;i<3;i++)if(a[i]==7){index=i;break;}if(1==0){printf(\"%s\\n\",(index>=0)?\"True\":\"False\");}else{printf(\"%d\\n\",index);}\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case B yields \"1\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Specify the required result before choosing an algorithm. Presence and first matching index are distinct result contracts.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) linear scan, O(1) extra space.",
+          "pitfall": "Presence and first matching index are distinct result contracts.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[4,7,9]\nprint(7 in a)\n",
+              "illustrative_output": "True\n",
+              "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[4,7,9]\nprint(a.index(7))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case B yields \"1\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Specify the required result before choosing an algorithm. Presence and first matching index are distinct result contracts.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) linear scan, O(1) extra space.",
+          "pitfall": "Presence and first matching index are distinct result contracts.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={4,7,9};int index=-1;for(int i=0;i<3;i++)if(a[i]==7){index=i;break;}if(0==0){System.out.printf(\"%s\\n\",(index>=0)?\"True\":\"False\");}else{System.out.printf(\"%d\\n\",index);}\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={4,7,9};int index=-1;for(int i=0;i<3;i++)if(a[i]==7){index=i;break;}if(1==0){System.out.printf(\"%s\\n\",(index>=0)?\"True\":\"False\");}else{System.out.printf(\"%d\\n\",index);}\n }\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case B yields \"1\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1147,7 +1835,93 @@
           "illustrative_output": "[1, 3]\n",
           "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case B yields \"[1, 3]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish subarray subsequence and subset. Subarray positions are contiguous; subsequence positions preserve relative order.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(k) to materialize k selected values.",
+          "pitfall": "Subarray positions are contiguous; subsequence positions preserve relative order.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3,4};printf(\"[%d, %d]\\n\",a[1],a[2]);\nreturn 0;\n}\n",
+              "illustrative_output": "[2, 3]\n",
+              "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case A yields \"[2, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3,4};printf(\"[%d, %d]\\n\",a[0],a[2]);\nreturn 0;\n}\n",
+              "illustrative_output": "[1, 3]\n",
+              "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case B yields \"[1, 3]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish subarray subsequence and subset. Subarray positions are contiguous; subsequence positions preserve relative order.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(k) to materialize k selected values.",
+          "pitfall": "Subarray positions are contiguous; subsequence positions preserve relative order.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3,4};printf(\"[%d, %d]\\n\",a[1],a[2]);\nreturn 0;\n}\n",
+              "illustrative_output": "[2, 3]\n",
+              "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case A yields \"[2, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3,4};printf(\"[%d, %d]\\n\",a[0],a[2]);\nreturn 0;\n}\n",
+              "illustrative_output": "[1, 3]\n",
+              "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case B yields \"[1, 3]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish subarray subsequence and subset. Subarray positions are contiguous; subsequence positions preserve relative order.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(k) to materialize k selected values.",
+          "pitfall": "Subarray positions are contiguous; subsequence positions preserve relative order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[1,2,3,4]\nprint(a[1:3])\n",
+              "illustrative_output": "[2, 3]\n",
+              "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case A yields \"[2, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[1,2,3,4]\nprint([a[i] for i in [0,2]])\n",
+              "illustrative_output": "[1, 3]\n",
+              "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case B yields \"[1, 3]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish subarray subsequence and subset. Subarray positions are contiguous; subsequence positions preserve relative order.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(k) to materialize k selected values.",
+          "pitfall": "Subarray positions are contiguous; subsequence positions preserve relative order.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3,4};System.out.printf(\"[%d, %d]\\n\",a[1],a[2]);\n }\n}\n",
+              "illustrative_output": "[2, 3]\n",
+              "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case A yields \"[2, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3,4};System.out.printf(\"[%d, %d]\\n\",a[0],a[2]);\n }\n}\n",
+              "illustrative_output": "[1, 3]\n",
+              "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case B yields \"[1, 3]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1240,7 +2014,93 @@
           "illustrative_output": "[]\n",
           "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case B yields \"[]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Convert inclusive and half-open ranges. The upper boundary is excluded; equal boundaries yield an empty sequence.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(k) output work for range length k.",
+          "pitfall": "The upper boundary is excluded; equal boundaries yield an empty sequence.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,1,2,3,4};printf(\"[\");for(int i=1;i<4;i++){if(i>1)printf(\", \");printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[1, 2, 3]\n",
+              "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case A yields \"[1, 2, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,1,2,3,4};printf(\"[\");for(int i=2;i<2;i++){if(i>2)printf(\", \");printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Convert inclusive and half-open ranges. The upper boundary is excluded; equal boundaries yield an empty sequence.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(k) output work for range length k.",
+          "pitfall": "The upper boundary is excluded; equal boundaries yield an empty sequence.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,1,2,3,4};printf(\"[\");for(int i=1;i<4;i++){if(i>1)printf(\", \");printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[1, 2, 3]\n",
+              "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case A yields \"[1, 2, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,1,2,3,4};printf(\"[\");for(int i=2;i<2;i++){if(i>2)printf(\", \");printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Convert inclusive and half-open ranges. The upper boundary is excluded; equal boundaries yield an empty sequence.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(k) output work for range length k.",
+          "pitfall": "The upper boundary is excluded; equal boundaries yield an empty sequence.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=list(range(5))\nprint(a[1:4])\n",
+              "illustrative_output": "[1, 2, 3]\n",
+              "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case A yields \"[1, 2, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=list(range(5))\nprint(a[2:2])\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Convert inclusive and half-open ranges. The upper boundary is excluded; equal boundaries yield an empty sequence.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(k) output work for range length k.",
+          "pitfall": "The upper boundary is excluded; equal boundaries yield an empty sequence.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,1,2,3,4};System.out.printf(\"[\");for(int i=1;i<4;i++){if(i>1)System.out.printf(\", \");System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[1, 2, 3]\n",
+              "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case A yields \"[1, 2, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,1,2,3,4};System.out.printf(\"[\");for(int i=2;i<2;i++){if(i>2)System.out.printf(\", \");System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case B yields \"[]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1333,7 +2193,93 @@
           "illustrative_output": "None\n",
           "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case B yields \"None\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Define empty-input behavior by contract. An empty sum has identity zero; maximum requires an explicit absence policy.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) sum or maximum scan.",
+          "pitfall": "An empty sum has identity zero; maximum requires an explicit absence policy.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint n=0,s=0;for(int i=0;i<n;i++)s+=i;printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case A yields \"0\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint n=0;int a[]={0};if(n==0)printf(\"None\\n\");else{int m=a[0];for(int i=1;i<n;i++)if(a[i]>m)m=a[i];printf(\"%d\\n\",m);}\nreturn 0;\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case B yields \"None\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Define empty-input behavior by contract. An empty sum has identity zero; maximum requires an explicit absence policy.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) sum or maximum scan.",
+          "pitfall": "An empty sum has identity zero; maximum requires an explicit absence policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint n=0,s=0;for(int i=0;i<n;i++)s+=i;printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case A yields \"0\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint n=0;int a[]={0};if(n==0)printf(\"None\\n\");else{int m=a[0];for(int i=1;i<n;i++)if(a[i]>m)m=a[i];printf(\"%d\\n\",m);}\nreturn 0;\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case B yields \"None\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Define empty-input behavior by contract. An empty sum has identity zero; maximum requires an explicit absence policy.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) sum or maximum scan.",
+          "pitfall": "An empty sum has identity zero; maximum requires an explicit absence policy.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "print(sum([]))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case A yields \"0\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[]\nprint(max(a) if a else None)\n",
+              "illustrative_output": "None\n",
+              "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case B yields \"None\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Define empty-input behavior by contract. An empty sum has identity zero; maximum requires an explicit absence policy.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) sum or maximum scan.",
+          "pitfall": "An empty sum has identity zero; maximum requires an explicit absence policy.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=0,s=0;for(int i=0;i<n;i++)s+=i;System.out.printf(\"%d\\n\",s);\n }\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case A yields \"0\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=0;int a[]={0};if(n==0)System.out.printf(\"None\\n\");else{int m=a[0];for(int i=1;i<n;i++)if(a[i]>m)m=a[i];System.out.printf(\"%d\\n\",m);}\n }\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case B yields \"None\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1426,7 +2372,93 @@
           "illustrative_output": "(2, 'a')\n",
           "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case B yields \"(2, 'a')\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Apply explicit tie-breaking rules. Define tie-breaking explicitly; the first maximum differs from lexicographically smallest tie.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) selection, O(1) auxiliary space.",
+          "pitfall": "Define tie-breaking explicitly; the first maximum differs from lexicographically smallest tie.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint scores[]={2,2,1};char names[]={'b','a','z'};int best=0;for(int i=1;i<3;i++)if(scores[i]>scores[best]||(0==1&&scores[i]==scores[best]&&names[i]<names[best]))best=i;printf(\"(%d, '%c')\\n\",scores[best],names[best]);\nreturn 0;\n}\n",
+              "illustrative_output": "(2, 'b')\n",
+              "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case A yields \"(2, 'b')\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint scores[]={2,2,1};char names[]={'b','a','z'};int best=0;for(int i=1;i<3;i++)if(scores[i]>scores[best]||(1==1&&scores[i]==scores[best]&&names[i]<names[best]))best=i;printf(\"(%d, '%c')\\n\",scores[best],names[best]);\nreturn 0;\n}\n",
+              "illustrative_output": "(2, 'a')\n",
+              "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case B yields \"(2, 'a')\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Apply explicit tie-breaking rules. Define tie-breaking explicitly; the first maximum differs from lexicographically smallest tie.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) selection, O(1) auxiliary space.",
+          "pitfall": "Define tie-breaking explicitly; the first maximum differs from lexicographically smallest tie.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint scores[]={2,2,1};char names[]={'b','a','z'};int best=0;for(int i=1;i<3;i++)if(scores[i]>scores[best]||(0==1&&scores[i]==scores[best]&&names[i]<names[best]))best=i;printf(\"(%d, '%c')\\n\",scores[best],names[best]);\nreturn 0;\n}\n",
+              "illustrative_output": "(2, 'b')\n",
+              "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case A yields \"(2, 'b')\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint scores[]={2,2,1};char names[]={'b','a','z'};int best=0;for(int i=1;i<3;i++)if(scores[i]>scores[best]||(1==1&&scores[i]==scores[best]&&names[i]<names[best]))best=i;printf(\"(%d, '%c')\\n\",scores[best],names[best]);\nreturn 0;\n}\n",
+              "illustrative_output": "(2, 'a')\n",
+              "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case B yields \"(2, 'a')\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Apply explicit tie-breaking rules. Define tie-breaking explicitly; the first maximum differs from lexicographically smallest tie.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) selection, O(1) auxiliary space.",
+          "pitfall": "Define tie-breaking explicitly; the first maximum differs from lexicographically smallest tie.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[(2,'b'),(2,'a'),(1,'z')]\nprint(max(a,key=lambda p:p[0]))\n",
+              "illustrative_output": "(2, 'b')\n",
+              "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case A yields \"(2, 'b')\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[(2,'b'),(2,'a'),(1,'z')]\nprint(min(a,key=lambda p:(-p[0],p[1])))\n",
+              "illustrative_output": "(2, 'a')\n",
+              "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case B yields \"(2, 'a')\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Apply explicit tie-breaking rules. Define tie-breaking explicitly; the first maximum differs from lexicographically smallest tie.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) selection, O(1) auxiliary space.",
+          "pitfall": "Define tie-breaking explicitly; the first maximum differs from lexicographically smallest tie.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint scores[]={2,2,1};char names[]={'b','a','z'};int best=0;for(int i=1;i<3;i++)if(scores[i]>scores[best]||(0==1&&scores[i]==scores[best]&&names[i]<names[best]))best=i;System.out.printf(\"(%d, '%c')\\n\",scores[best],names[best]);\n }\n}\n",
+              "illustrative_output": "(2, 'b')\n",
+              "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case A yields \"(2, 'b')\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint scores[]={2,2,1};char names[]={'b','a','z'};int best=0;for(int i=1;i<3;i++)if(scores[i]>scores[best]||(1==1&&scores[i]==scores[best]&&names[i]<names[best]))best=i;System.out.printf(\"(%d, '%c')\\n\",scores[best],names[best]);\n }\n}\n",
+              "illustrative_output": "(2, 'a')\n",
+              "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case B yields \"(2, 'a')\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1698,7 +2730,93 @@
           "illustrative_output": "False\n",
           "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case B yields \"False\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Identify ordering preconditions before searching. Binary search requires the appropriate ordering predicate.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) validation, O(1) extra space.",
+          "pitfall": "Binary search requires the appropriate ordering predicate.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,2,4};int ok=1;for(int i=1;i<4;i++)if(a[i]<a[i-1])ok=0;printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,4,2};int ok=1;for(int i=1;i<3;i++)if(a[i]<a[i-1])ok=0;printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case B yields \"False\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Identify ordering preconditions before searching. Binary search requires the appropriate ordering predicate.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) validation, O(1) extra space.",
+          "pitfall": "Binary search requires the appropriate ordering predicate.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,2,4};int ok=1;for(int i=1;i<4;i++)if(a[i]<a[i-1])ok=0;printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,4,2};int ok=1;for(int i=1;i<3;i++)if(a[i]<a[i-1])ok=0;printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case B yields \"False\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Identify ordering preconditions before searching. Binary search requires the appropriate ordering predicate.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) validation, O(1) extra space.",
+          "pitfall": "Binary search requires the appropriate ordering predicate.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[1,2,2,4]\nprint(all(a[i-1]<=a[i] for i in range(1,len(a))))\n",
+              "illustrative_output": "True\n",
+              "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[1,4,2]\nprint(all(a[i-1]<=a[i] for i in range(1,len(a))))\n",
+              "illustrative_output": "False\n",
+              "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case B yields \"False\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Identify ordering preconditions before searching. Binary search requires the appropriate ordering predicate.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) validation, O(1) extra space.",
+          "pitfall": "Binary search requires the appropriate ordering predicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,2,4};int ok=1;for(int i=1;i<4;i++)if(a[i]<a[i-1])ok=0;System.out.printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,4,2};int ok=1;for(int i=1;i<3;i++)if(a[i]<a[i-1])ok=0;System.out.printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case B yields \"False\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1791,7 +2909,93 @@
           "illustrative_output": "None\n",
           "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case B yields \"None\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Normalize one-based external positions once. Validate one-based position before subtracting one.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) validation and lookup.",
+          "pitfall": "Validate one-based position before subtracting one.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={8,9,10};int p=1;if(p>=1&&p<=3){printf(\"%d\\n\",a[p-1]);}else printf(\"None\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case A yields \"8\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={8,9,10};int p=0;if(p>=1&&p<=3){printf(\"%d\\n\",a[p-1]);}else printf(\"None\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case B yields \"None\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Normalize one-based external positions once. Validate one-based position before subtracting one.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) validation and lookup.",
+          "pitfall": "Validate one-based position before subtracting one.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={8,9,10};int p=1;if(p>=1&&p<=3){printf(\"%d\\n\",a[p-1]);}else printf(\"None\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case A yields \"8\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={8,9,10};int p=0;if(p>=1&&p<=3){printf(\"%d\\n\",a[p-1]);}else printf(\"None\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case B yields \"None\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Normalize one-based external positions once. Validate one-based position before subtracting one.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) validation and lookup.",
+          "pitfall": "Validate one-based position before subtracting one.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[8,9,10];p=1\nprint(a[p-1] if 1<=p<=len(a) else None)\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case A yields \"8\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[8,9,10];p=0\nprint(a[p-1] if 1<=p<=len(a) else None)\n",
+              "illustrative_output": "None\n",
+              "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case B yields \"None\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Normalize one-based external positions once. Validate one-based position before subtracting one.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) validation and lookup.",
+          "pitfall": "Validate one-based position before subtracting one.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={8,9,10};int p=1;if(p>=1&&p<=3){System.out.printf(\"%d\\n\",a[p-1]);}else System.out.printf(\"None\\n\");\n }\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case A yields \"8\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={8,9,10};int p=0;if(p>=1&&p<=3){System.out.printf(\"%d\\n\",a[p-1]);}else System.out.printf(\"None\\n\");\n }\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case B yields \"None\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1884,7 +3088,93 @@
           "illustrative_output": "9\n",
           "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case B yields \"9\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish feasibility from optimality. A feasible answer is not necessarily optimal.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) scan for best feasible candidate.",
+          "pitfall": "A feasible answer is not necessarily optimal.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nprintf(\"%s\\n\",(4<=10)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,9,12};int best=-1;for(int i=0;i<3;i++)if(a[i]<=10&&a[i]>best)best=a[i];printf(\"%d\\n\",best);\nreturn 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case B yields \"9\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish feasibility from optimality. A feasible answer is not necessarily optimal.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) scan for best feasible candidate.",
+          "pitfall": "A feasible answer is not necessarily optimal.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nprintf(\"%s\\n\",(4<=10)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={4,9,12};int best=-1;for(int i=0;i<3;i++)if(a[i]<=10&&a[i]>best)best=a[i];printf(\"%d\\n\",best);\nreturn 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case B yields \"9\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish feasibility from optimality. A feasible answer is not necessarily optimal.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) scan for best feasible candidate.",
+          "pitfall": "A feasible answer is not necessarily optimal.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "print(4<=10)\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "print(max(x for x in [4,9,12] if x<=10))\n",
+              "illustrative_output": "9\n",
+              "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case B yields \"9\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish feasibility from optimality. A feasible answer is not necessarily optimal.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) scan for best feasible candidate.",
+          "pitfall": "A feasible answer is not necessarily optimal.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nSystem.out.printf(\"%s\\n\",(4<=10)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={4,9,12};int best=-1;for(int i=0;i<3;i++)if(a[i]<=10&&a[i]>best)best=a[i];System.out.printf(\"%d\\n\",best);\n }\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case B yields \"9\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1977,7 +3267,93 @@
           "illustrative_output": "[]\n",
           "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case B yields \"[]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Handle absence and multiple solutions. Return all matching positions when required, including the empty result.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) time, O(k) result space for k matches.",
+          "pitfall": "Return all matching positions when required, including the empty result.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,1,2};int count=0;printf(\"[\");for(int i=0;i<3;i++)if(a[i]==2){if(count++)printf(\", \");printf(\"%d\",i);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[0, 2]\n",
+              "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case A yields \"[0, 2]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,1,2};int count=0;printf(\"[\");for(int i=0;i<3;i++)if(a[i]==7){if(count++)printf(\", \");printf(\"%d\",i);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Handle absence and multiple solutions. Return all matching positions when required, including the empty result.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) time, O(k) result space for k matches.",
+          "pitfall": "Return all matching positions when required, including the empty result.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,1,2};int count=0;printf(\"[\");for(int i=0;i<3;i++)if(a[i]==2){if(count++)printf(\", \");printf(\"%d\",i);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[0, 2]\n",
+              "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case A yields \"[0, 2]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,1,2};int count=0;printf(\"[\");for(int i=0;i<3;i++)if(a[i]==7){if(count++)printf(\", \");printf(\"%d\",i);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Handle absence and multiple solutions. Return all matching positions when required, including the empty result.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) time, O(k) result space for k matches.",
+          "pitfall": "Return all matching positions when required, including the empty result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[2,1,2]\nprint([i for i,x in enumerate(a) if x==2])\n",
+              "illustrative_output": "[0, 2]\n",
+              "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case A yields \"[0, 2]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[2,1,2]\nprint([i for i,x in enumerate(a) if x==7])\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Handle absence and multiple solutions. Return all matching positions when required, including the empty result.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) time, O(k) result space for k matches.",
+          "pitfall": "Return all matching positions when required, including the empty result.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,1,2};int count=0;System.out.printf(\"[\");for(int i=0;i<3;i++)if(a[i]==2){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",i);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[0, 2]\n",
+              "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case A yields \"[0, 2]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,1,2};int count=0;System.out.printf(\"[\");for(int i=0;i<3;i++)if(a[i]==7){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",i);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case B yields \"[]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2070,7 +3446,93 @@
           "illustrative_output": "[1]\n",
           "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case B yields \"[1]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Express a loop invariant about processed data. The invariant holds after every processed prefix, including the empty prefix.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) visits, O(n) displayed trace, O(1) accumulator.",
+          "pitfall": "The invariant holds after every processed prefix, including the empty prefix.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,3,4};int p=1;printf(\"[1\");for(int i=0;i<3;i++){p*=a[i];printf(\", %d\",p);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[1, 2, 6, 24]\n",
+              "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case A yields \"[1, 2, 6, 24]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0};int p=1;printf(\"[1\");for(int i=0;i<0;i++){p*=a[i];printf(\", %d\",p);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[1]\n",
+              "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case B yields \"[1]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Express a loop invariant about processed data. The invariant holds after every processed prefix, including the empty prefix.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) visits, O(n) displayed trace, O(1) accumulator.",
+          "pitfall": "The invariant holds after every processed prefix, including the empty prefix.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,3,4};int p=1;printf(\"[1\");for(int i=0;i<3;i++){p*=a[i];printf(\", %d\",p);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[1, 2, 6, 24]\n",
+              "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case A yields \"[1, 2, 6, 24]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0};int p=1;printf(\"[1\");for(int i=0;i<0;i++){p*=a[i];printf(\", %d\",p);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[1]\n",
+              "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case B yields \"[1]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Express a loop invariant about processed data. The invariant holds after every processed prefix, including the empty prefix.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) visits, O(n) displayed trace, O(1) accumulator.",
+          "pitfall": "The invariant holds after every processed prefix, including the empty prefix.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "p=1;r=[p]\nfor x in [2,3,4]:p*=x;r.append(p)\nprint(r)\n",
+              "illustrative_output": "[1, 2, 6, 24]\n",
+              "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case A yields \"[1, 2, 6, 24]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "p=1;r=[p]\nfor x in []:p*=x;r.append(p)\nprint(r)\n",
+              "illustrative_output": "[1]\n",
+              "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case B yields \"[1]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Express a loop invariant about processed data. The invariant holds after every processed prefix, including the empty prefix.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) visits, O(n) displayed trace, O(1) accumulator.",
+          "pitfall": "The invariant holds after every processed prefix, including the empty prefix.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,3,4};int p=1;System.out.printf(\"[1\");for(int i=0;i<3;i++){p*=a[i];System.out.printf(\", %d\",p);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[1, 2, 6, 24]\n",
+              "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case A yields \"[1, 2, 6, 24]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0};int p=1;System.out.printf(\"[1\");for(int i=0;i<0;i++){p*=a[i];System.out.printf(\", %d\",p);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[1]\n",
+              "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case B yields \"[1]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2163,7 +3625,93 @@
           "illustrative_output": "[]\n",
           "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case B yields \"[]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Prove termination using a decreasing measure. A nonnegative measure must strictly decrease on each continuing iteration.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) iterations for a positive n decreasing by two; O(1) loop state.",
+          "pitfall": "A nonnegative measure must strictly decrease on each continuing iteration.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint n=5,count=0;printf(\"[\");while(n>0){if(count++)printf(\", \");printf(\"%d\",n);n=n>2?n-2:0;}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[5, 3, 1]\n",
+              "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case A yields \"[5, 3, 1]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint n=0,count=0;printf(\"[\");while(n>0){if(count++)printf(\", \");printf(\"%d\",n);n=n>2?n-2:0;}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Prove termination using a decreasing measure. A nonnegative measure must strictly decrease on each continuing iteration.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) iterations for a positive n decreasing by two; O(1) loop state.",
+          "pitfall": "A nonnegative measure must strictly decrease on each continuing iteration.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint n=5,count=0;printf(\"[\");while(n>0){if(count++)printf(\", \");printf(\"%d\",n);n=n>2?n-2:0;}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[5, 3, 1]\n",
+              "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case A yields \"[5, 3, 1]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint n=0,count=0;printf(\"[\");while(n>0){if(count++)printf(\", \");printf(\"%d\",n);n=n>2?n-2:0;}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Prove termination using a decreasing measure. A nonnegative measure must strictly decrease on each continuing iteration.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) iterations for a positive n decreasing by two; O(1) loop state.",
+          "pitfall": "A nonnegative measure must strictly decrease on each continuing iteration.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "n=5;a=[]\nwhile n>0:a.append(n);n=max(0,n-2)\nprint(a)\n",
+              "illustrative_output": "[5, 3, 1]\n",
+              "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case A yields \"[5, 3, 1]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "n=0;a=[]\nwhile n>0:a.append(n);n=max(0,n-2)\nprint(a)\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case B yields \"[]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Prove termination using a decreasing measure. A nonnegative measure must strictly decrease on each continuing iteration.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) iterations for a positive n decreasing by two; O(1) loop state.",
+          "pitfall": "A nonnegative measure must strictly decrease on each continuing iteration.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=5,count=0;System.out.printf(\"[\");while(n>0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",n);n=n>2?n-2:0;}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[5, 3, 1]\n",
+              "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case A yields \"[5, 3, 1]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=0,count=0;System.out.printf(\"[\");while(n>0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",n);n=n>2?n-2:0;}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[]\n",
+              "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case B yields \"[]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2256,7 +3804,93 @@
           "illustrative_output": "16\n",
           "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case B yields \"16\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Justify a recurrence with induction. Use the base state before adding the next odd number.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) recurrence evaluation, O(1) iterative storage.",
+          "pitfall": "Use the base state before adding the next odd number.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint f=0;for(int i=1;i<=3;i++)f+=2*i-1;printf(\"%d\\n\",f);\nreturn 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case A yields \"9\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint f=0;for(int i=1;i<=4;i++)f+=2*i-1;printf(\"%d\\n\",f);\nreturn 0;\n}\n",
+              "illustrative_output": "16\n",
+              "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case B yields \"16\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Justify a recurrence with induction. Use the base state before adding the next odd number.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) recurrence evaluation, O(1) iterative storage.",
+          "pitfall": "Use the base state before adding the next odd number.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint f=0;for(int i=1;i<=3;i++)f+=2*i-1;printf(\"%d\\n\",f);\nreturn 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case A yields \"9\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint f=0;for(int i=1;i<=4;i++)f+=2*i-1;printf(\"%d\\n\",f);\nreturn 0;\n}\n",
+              "illustrative_output": "16\n",
+              "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case B yields \"16\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Justify a recurrence with induction. Use the base state before adding the next odd number.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) recurrence evaluation, O(1) iterative storage.",
+          "pitfall": "Use the base state before adding the next odd number.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def f(n):return 0 if n==0 else f(n-1)+2*n-1\nprint(f(3))\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case A yields \"9\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def f(n):return 0 if n==0 else f(n-1)+2*n-1\nprint(f(4))\n",
+              "illustrative_output": "16\n",
+              "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case B yields \"16\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Justify a recurrence with induction. Use the base state before adding the next odd number.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) recurrence evaluation, O(1) iterative storage.",
+          "pitfall": "Use the base state before adding the next odd number.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint f=0;for(int i=1;i<=3;i++)f+=2*i-1;System.out.printf(\"%d\\n\",f);\n }\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case A yields \"9\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint f=0;for(int i=1;i<=4;i++)f+=2*i-1;System.out.printf(\"%d\\n\",f);\n }\n}\n",
+              "illustrative_output": "16\n",
+              "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case B yields \"16\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2349,7 +3983,93 @@
           "illustrative_output": "[2, 4, 6]\n",
           "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case B yields \"[2, 4, 6]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish soundness from completeness. A partial scan may be sound but incomplete.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) scan; O(k) output storage.",
+          "pitfall": "A partial scan may be sound but incomplete.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,4,1,6};int count=0;printf(\"[\");for(int i=0;i<2;i++)if(a[i]%2==0){if(count++)printf(\", \");printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[2, 4]\n",
+              "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case A yields \"[2, 4]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,4,1,6};int count=0;printf(\"[\");for(int i=0;i<4;i++)if(a[i]%2==0){if(count++)printf(\", \");printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[2, 4, 6]\n",
+              "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case B yields \"[2, 4, 6]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish soundness from completeness. A partial scan may be sound but incomplete.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) scan; O(k) output storage.",
+          "pitfall": "A partial scan may be sound but incomplete.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,4,1,6};int count=0;printf(\"[\");for(int i=0;i<2;i++)if(a[i]%2==0){if(count++)printf(\", \");printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[2, 4]\n",
+              "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case A yields \"[2, 4]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,4,1,6};int count=0;printf(\"[\");for(int i=0;i<4;i++)if(a[i]%2==0){if(count++)printf(\", \");printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[2, 4, 6]\n",
+              "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case B yields \"[2, 4, 6]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish soundness from completeness. A partial scan may be sound but incomplete.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) scan; O(k) output storage.",
+          "pitfall": "A partial scan may be sound but incomplete.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[2,4,1,6]\nprint([x for x in a[:2] if x%2==0])\n",
+              "illustrative_output": "[2, 4]\n",
+              "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case A yields \"[2, 4]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[2,4,1,6]\nprint([x for x in a if x%2==0])\n",
+              "illustrative_output": "[2, 4, 6]\n",
+              "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case B yields \"[2, 4, 6]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish soundness from completeness. A partial scan may be sound but incomplete.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) scan; O(k) output storage.",
+          "pitfall": "A partial scan may be sound but incomplete.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,4,1,6};int count=0;System.out.printf(\"[\");for(int i=0;i<2;i++)if(a[i]%2==0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[2, 4]\n",
+              "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case A yields \"[2, 4]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,4,1,6};int count=0;System.out.printf(\"[\");for(int i=0;i<4;i++)if(a[i]%2==0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[2, 4, 6]\n",
+              "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case B yields \"[2, 4, 6]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2442,7 +4162,93 @@
           "illustrative_output": "2 9\n",
           "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case B yields \"2 9\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Construct a counterexample to an invalid shortcut. A single counterexample disproves a universal shortcut.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) oracle scan, O(1) endpoint shortcut.",
+          "pitfall": "A single counterexample disproves a universal shortcut.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={5,2,3};int end=a[0]>a[2]?a[0]:a[2],m=a[0];for(int i=1;i<3;i++)if(a[i]>m)m=a[i];printf(\"%d %d\\n\",end,m);\nreturn 0;\n}\n",
+              "illustrative_output": "5 5\n",
+              "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case A yields \"5 5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,9,2};int end=a[0]>a[2]?a[0]:a[2],m=a[0];for(int i=1;i<3;i++)if(a[i]>m)m=a[i];printf(\"%d %d\\n\",end,m);\nreturn 0;\n}\n",
+              "illustrative_output": "2 9\n",
+              "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case B yields \"2 9\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Construct a counterexample to an invalid shortcut. A single counterexample disproves a universal shortcut.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) oracle scan, O(1) endpoint shortcut.",
+          "pitfall": "A single counterexample disproves a universal shortcut.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={5,2,3};int end=a[0]>a[2]?a[0]:a[2],m=a[0];for(int i=1;i<3;i++)if(a[i]>m)m=a[i];printf(\"%d %d\\n\",end,m);\nreturn 0;\n}\n",
+              "illustrative_output": "5 5\n",
+              "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case A yields \"5 5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,9,2};int end=a[0]>a[2]?a[0]:a[2],m=a[0];for(int i=1;i<3;i++)if(a[i]>m)m=a[i];printf(\"%d %d\\n\",end,m);\nreturn 0;\n}\n",
+              "illustrative_output": "2 9\n",
+              "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case B yields \"2 9\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Construct a counterexample to an invalid shortcut. A single counterexample disproves a universal shortcut.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) oracle scan, O(1) endpoint shortcut.",
+          "pitfall": "A single counterexample disproves a universal shortcut.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[5,2,3]\nprint(max(a[0],a[-1]),max(a))\n",
+              "illustrative_output": "5 5\n",
+              "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case A yields \"5 5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[1,9,2]\nprint(max(a[0],a[-1]),max(a))\n",
+              "illustrative_output": "2 9\n",
+              "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case B yields \"2 9\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Construct a counterexample to an invalid shortcut. A single counterexample disproves a universal shortcut.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) oracle scan, O(1) endpoint shortcut.",
+          "pitfall": "A single counterexample disproves a universal shortcut.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={5,2,3};int end=a[0]>a[2]?a[0]:a[2],m=a[0];for(int i=1;i<3;i++)if(a[i]>m)m=a[i];System.out.printf(\"%d %d\\n\",end,m);\n }\n}\n",
+              "illustrative_output": "5 5\n",
+              "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case A yields \"5 5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,9,2};int end=a[0]>a[2]?a[0]:a[2],m=a[0];for(int i=1;i<3;i++)if(a[i]>m)m=a[i];System.out.printf(\"%d %d\\n\",end,m);\n }\n}\n",
+              "illustrative_output": "2 9\n",
+              "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case B yields \"2 9\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2535,7 +4341,93 @@
           "illustrative_output": "0 0\n",
           "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case B yields \"0 0\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Compare optimized results against a brute-force oracle. Count unordered index pairs; frequency table uses only the declared key range.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n²) pair oracle versus O(n+U) bounded frequency counting.",
+          "pitfall": "Count unordered index pairs; frequency table uses only the declared key range.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,2,3,2};int freq[]={0,0,0,0};int brute=0,fast=0;for(int i=0;i<4;i++){freq[a[i]]++;for(int j=i+1;j<4;j++)if(a[i]==a[j])brute++;}for(int i=0;i<4;i++)fast+=freq[i]*(freq[i]-1)/2;printf(\"%d %d\\n\",brute,fast);\nreturn 0;\n}\n",
+              "illustrative_output": "3 3\n",
+              "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case A yields \"3 3\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0};int freq[]={0,0,0,0};int brute=0,fast=0;for(int i=0;i<0;i++){freq[a[i]]++;for(int j=i+1;j<0;j++)if(a[i]==a[j])brute++;}for(int i=0;i<4;i++)fast+=freq[i]*(freq[i]-1)/2;printf(\"%d %d\\n\",brute,fast);\nreturn 0;\n}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case B yields \"0 0\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Compare optimized results against a brute-force oracle. Count unordered index pairs; frequency table uses only the declared key range.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n²) pair oracle versus O(n+U) bounded frequency counting.",
+          "pitfall": "Count unordered index pairs; frequency table uses only the declared key range.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,2,3,2};int freq[]={0,0,0,0};int brute=0,fast=0;for(int i=0;i<4;i++){freq[a[i]]++;for(int j=i+1;j<4;j++)if(a[i]==a[j])brute++;}for(int i=0;i<4;i++)fast+=freq[i]*(freq[i]-1)/2;printf(\"%d %d\\n\",brute,fast);\nreturn 0;\n}\n",
+              "illustrative_output": "3 3\n",
+              "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case A yields \"3 3\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0};int freq[]={0,0,0,0};int brute=0,fast=0;for(int i=0;i<0;i++){freq[a[i]]++;for(int j=i+1;j<0;j++)if(a[i]==a[j])brute++;}for(int i=0;i<4;i++)fast+=freq[i]*(freq[i]-1)/2;printf(\"%d %d\\n\",brute,fast);\nreturn 0;\n}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case B yields \"0 0\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Compare optimized results against a brute-force oracle. Count unordered index pairs; frequency table uses only the declared key range.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n²) pair oracle versus O(n+U) bounded frequency counting.",
+          "pitfall": "Count unordered index pairs; frequency table uses only the declared key range.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "from collections import Counter\na=[2,2,3,2]\nprint(sum(a[i]==a[j] for i in range(len(a)) for j in range(i+1,len(a))),sum(n*(n-1)//2 for n in Counter(a).values()))\n",
+              "illustrative_output": "3 3\n",
+              "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case A yields \"3 3\"."
+            },
+            {
+              "label": "Case B",
+              "code": "from collections import Counter\na=[]\nprint(sum(a[i]==a[j] for i in range(len(a)) for j in range(i+1,len(a))),sum(n*(n-1)//2 for n in Counter(a).values()))\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case B yields \"0 0\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Compare optimized results against a brute-force oracle. Count unordered index pairs; frequency table uses only the declared key range.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n²) pair oracle versus O(n+U) bounded frequency counting.",
+          "pitfall": "Count unordered index pairs; frequency table uses only the declared key range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,2,3,2};int freq[]={0,0,0,0};int brute=0,fast=0;for(int i=0;i<4;i++){freq[a[i]]++;for(int j=i+1;j<4;j++)if(a[i]==a[j])brute++;}for(int i=0;i<4;i++)fast+=freq[i]*(freq[i]-1)/2;System.out.printf(\"%d %d\\n\",brute,fast);\n }\n}\n",
+              "illustrative_output": "3 3\n",
+              "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case A yields \"3 3\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0};int freq[]={0,0,0,0};int brute=0,fast=0;for(int i=0;i<0;i++){freq[a[i]]++;for(int j=i+1;j<0;j++)if(a[i]==a[j])brute++;}for(int i=0;i<4;i++)fast+=freq[i]*(freq[i]-1)/2;System.out.printf(\"%d %d\\n\",brute,fast);\n }\n}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case B yields \"0 0\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2628,7 +4520,93 @@
           "illustrative_output": "15\n",
           "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case B yields \"15\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Generate exhaustive small-domain test inputs. Include the empty assignment when enumerating lengths starting at zero.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(2^n) binary assignments at length n.",
+          "pitfall": "Include the empty assignment when enumerating lengths starting at zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nprintf(\"[\");int count=0;for(int i=0;i<2;i++)for(int j=0;j<2;j++){if(count++)printf(\", \");printf(\"(%d, %d)\",i,j);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[(0, 0), (0, 1), (1, 0), (1, 1)]\n",
+              "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case A yields \"[(0, 0), (0, 1), (1, 0), (1, 1)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint s=0;for(int n=0;n<4;n++)s+=1<<n;printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case B yields \"15\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Generate exhaustive small-domain test inputs. Include the empty assignment when enumerating lengths starting at zero.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(2^n) binary assignments at length n.",
+          "pitfall": "Include the empty assignment when enumerating lengths starting at zero.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nprintf(\"[\");int count=0;for(int i=0;i<2;i++)for(int j=0;j<2;j++){if(count++)printf(\", \");printf(\"(%d, %d)\",i,j);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[(0, 0), (0, 1), (1, 0), (1, 1)]\n",
+              "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case A yields \"[(0, 0), (0, 1), (1, 0), (1, 1)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint s=0;for(int n=0;n<4;n++)s+=1<<n;printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case B yields \"15\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Generate exhaustive small-domain test inputs. Include the empty assignment when enumerating lengths starting at zero.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(2^n) binary assignments at length n.",
+          "pitfall": "Include the empty assignment when enumerating lengths starting at zero.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "from itertools import product\nprint(list(product([0,1],repeat=2)))\n",
+              "illustrative_output": "[(0, 0), (0, 1), (1, 0), (1, 1)]\n",
+              "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case A yields \"[(0, 0), (0, 1), (1, 0), (1, 1)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "print(sum(2**n for n in range(4)))\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case B yields \"15\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Generate exhaustive small-domain test inputs. Include the empty assignment when enumerating lengths starting at zero.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(2^n) binary assignments at length n.",
+          "pitfall": "Include the empty assignment when enumerating lengths starting at zero.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nSystem.out.printf(\"[\");int count=0;for(int i=0;i<2;i++)for(int j=0;j<2;j++){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",i,j);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[(0, 0), (0, 1), (1, 0), (1, 1)]\n",
+              "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case A yields \"[(0, 0), (0, 1), (1, 0), (1, 1)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint s=0;for(int n=0;n<4;n++)s+=1<<n;System.out.printf(\"%d\\n\",s);\n }\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case B yields \"15\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2721,7 +4699,93 @@
           "illustrative_output": "True\n",
           "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case B yields \"True\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Reduce a failing input without losing failure. Keep only reductions that preserve the actual mismatch against the oracle.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) to evaluate the predicate in this example.",
+          "pitfall": "Keep only reductions that preserve the actual mismatch against the oracle.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,0};int n=2,s=0;for(int i=0;i<n;i++)s+=a[i];printf(\"%s\\n\",((s>0&&n>1)!=(s>0))?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case A yields \"False\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2};int n=1,s=0;for(int i=0;i<n;i++)s+=a[i];printf(\"%s\\n\",((s>0&&n>1)!=(s>0))?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case B yields \"True\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Reduce a failing input without losing failure. Keep only reductions that preserve the actual mismatch against the oracle.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) to evaluate the predicate in this example.",
+          "pitfall": "Keep only reductions that preserve the actual mismatch against the oracle.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,0};int n=2,s=0;for(int i=0;i<n;i++)s+=a[i];printf(\"%s\\n\",((s>0&&n>1)!=(s>0))?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case A yields \"False\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2};int n=1,s=0;for(int i=0;i<n;i++)s+=a[i];printf(\"%s\\n\",((s>0&&n>1)!=(s>0))?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case B yields \"True\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Reduce a failing input without losing failure. Keep only reductions that preserve the actual mismatch against the oracle.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) to evaluate the predicate in this example.",
+          "pitfall": "Keep only reductions that preserve the actual mismatch against the oracle.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[2,0]\nprint((sum(a)>0 and len(a)>1)!=(sum(a)>0))\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case A yields \"False\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[2]\nprint((sum(a)>0 and len(a)>1)!=(sum(a)>0))\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case B yields \"True\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Reduce a failing input without losing failure. Keep only reductions that preserve the actual mismatch against the oracle.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) to evaluate the predicate in this example.",
+          "pitfall": "Keep only reductions that preserve the actual mismatch against the oracle.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,0};int n=2,s=0;for(int i=0;i<n;i++)s+=a[i];System.out.printf(\"%s\\n\",((s>0&&n>1)!=(s>0))?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case A yields \"False\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2};int n=1,s=0;for(int i=0;i<n;i++)s+=a[i];System.out.printf(\"%s\\n\",((s>0&&n>1)!=(s>0))?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case B yields \"True\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2814,7 +4878,93 @@
           "illustrative_output": "False\n",
           "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case B yields \"False\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Test order-independent properties with permutations. A permutation preserves sum but not position-sensitive properties.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) sum check; O(1) endpoint check.",
+          "pitfall": "A permutation preserves sum but not position-sensitive properties.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={3,1,2};int s=0,r=0;for(int i=0;i<3;i++){s+=a[i];r+=a[2-i];}printf(\"%s\\n\",(0==0?s==r:a[0]==a[2])?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={3,1,2};int s=0,r=0;for(int i=0;i<3;i++){s+=a[i];r+=a[2-i];}printf(\"%s\\n\",(1==0?s==r:a[0]==a[2])?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case B yields \"False\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Test order-independent properties with permutations. A permutation preserves sum but not position-sensitive properties.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) sum check; O(1) endpoint check.",
+          "pitfall": "A permutation preserves sum but not position-sensitive properties.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={3,1,2};int s=0,r=0;for(int i=0;i<3;i++){s+=a[i];r+=a[2-i];}printf(\"%s\\n\",(0==0?s==r:a[0]==a[2])?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={3,1,2};int s=0,r=0;for(int i=0;i<3;i++){s+=a[i];r+=a[2-i];}printf(\"%s\\n\",(1==0?s==r:a[0]==a[2])?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case B yields \"False\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Test order-independent properties with permutations. A permutation preserves sum but not position-sensitive properties.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) sum check; O(1) endpoint check.",
+          "pitfall": "A permutation preserves sum but not position-sensitive properties.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[3,1,2]\nprint(sum(a)==sum(a[::-1]))\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[3,1,2]\nprint(a[0]==a[::-1][0])\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case B yields \"False\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Test order-independent properties with permutations. A permutation preserves sum but not position-sensitive properties.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) sum check; O(1) endpoint check.",
+          "pitfall": "A permutation preserves sum but not position-sensitive properties.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={3,1,2};int s=0,r=0;for(int i=0;i<3;i++){s+=a[i];r+=a[2-i];}System.out.printf(\"%s\\n\",(0==0?s==r:a[0]==a[2])?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={3,1,2};int s=0,r=0;for(int i=0;i<3;i++){s+=a[i];r+=a[2-i];}System.out.printf(\"%s\\n\",(1==0?s==r:a[0]==a[2])?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case B yields \"False\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2907,7 +5057,93 @@
           "illustrative_output": "128\n",
           "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case B yields \"128\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Check arithmetic at representable boundaries. Use a wider type or explicit modular arithmetic; do not rely on signed overflow.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) arithmetic for fixed-width model.",
+          "pitfall": "Use a wider type or explicit modular arithmetic; do not rely on signed overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint v=(127+1+128)%256-128;printf(\"%d\\n\",v);\nreturn 0;\n}\n",
+              "illustrative_output": "-128\n",
+              "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case A yields \"-128\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint v=127+1;printf(\"%d\\n\",v);\nreturn 0;\n}\n",
+              "illustrative_output": "128\n",
+              "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case B yields \"128\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Check arithmetic at representable boundaries. Use a wider type or explicit modular arithmetic; do not rely on signed overflow.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) arithmetic for fixed-width model.",
+          "pitfall": "Use a wider type or explicit modular arithmetic; do not rely on signed overflow.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint v=(127+1+128)%256-128;printf(\"%d\\n\",v);\nreturn 0;\n}\n",
+              "illustrative_output": "-128\n",
+              "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case A yields \"-128\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint v=127+1;printf(\"%d\\n\",v);\nreturn 0;\n}\n",
+              "illustrative_output": "128\n",
+              "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case B yields \"128\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Check arithmetic at representable boundaries. Use a wider type or explicit modular arithmetic; do not rely on signed overflow.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) arithmetic for fixed-width model.",
+          "pitfall": "Use a wider type or explicit modular arithmetic; do not rely on signed overflow.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "print(((127+1+128)%256)-128)\n",
+              "illustrative_output": "-128\n",
+              "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case A yields \"-128\"."
+            },
+            {
+              "label": "Case B",
+              "code": "print(127+1)\n",
+              "illustrative_output": "128\n",
+              "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case B yields \"128\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Check arithmetic at representable boundaries. Use a wider type or explicit modular arithmetic; do not rely on signed overflow.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) arithmetic for fixed-width model.",
+          "pitfall": "Use a wider type or explicit modular arithmetic; do not rely on signed overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint v=(127+1+128)%256-128;System.out.printf(\"%d\\n\",v);\n }\n}\n",
+              "illustrative_output": "-128\n",
+              "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case A yields \"-128\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint v=127+1;System.out.printf(\"%d\\n\",v);\n }\n}\n",
+              "illustrative_output": "128\n",
+              "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case B yields \"128\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -3000,7 +5236,93 @@
           "illustrative_output": "3\n",
           "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case B yields \"3\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Stress duplicate-heavy input assumptions. Distinct count can be much smaller than input length.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) time and O(U) bounded membership storage.",
+          "pitfall": "Distinct count can be much smaller than input length.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,4,4};int seen[]={0,0,0,0,0,0,0};int count=0;for(int i=0;i<3;i++)if(seen[a[i]]==0){seen[a[i]]=1;count++;}printf(\"%d\\n\",count);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,5,6};int seen[]={0,0,0,0,0,0,0};int count=0;for(int i=0;i<3;i++)if(seen[a[i]]==0){seen[a[i]]=1;count++;}printf(\"%d\\n\",count);\nreturn 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case B yields \"3\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Stress duplicate-heavy input assumptions. Distinct count can be much smaller than input length.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) time and O(U) bounded membership storage.",
+          "pitfall": "Distinct count can be much smaller than input length.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={4,4,4};int seen[]={0,0,0,0,0,0,0};int count=0;for(int i=0;i<3;i++)if(seen[a[i]]==0){seen[a[i]]=1;count++;}printf(\"%d\\n\",count);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={4,5,6};int seen[]={0,0,0,0,0,0,0};int count=0;for(int i=0;i<3;i++)if(seen[a[i]]==0){seen[a[i]]=1;count++;}printf(\"%d\\n\",count);\nreturn 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case B yields \"3\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Stress duplicate-heavy input assumptions. Distinct count can be much smaller than input length.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) time and O(U) bounded membership storage.",
+          "pitfall": "Distinct count can be much smaller than input length.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "print(len(set([4,4,4])))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "print(len(set([4,5,6])))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case B yields \"3\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Stress duplicate-heavy input assumptions. Distinct count can be much smaller than input length.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) time and O(U) bounded membership storage.",
+          "pitfall": "Distinct count can be much smaller than input length.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={4,4,4};int seen[]={0,0,0,0,0,0,0};int count=0;for(int i=0;i<3;i++)if(seen[a[i]]==0){seen[a[i]]=1;count++;}System.out.printf(\"%d\\n\",count);\n }\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={4,5,6};int seen[]={0,0,0,0,0,0,0};int count=0;for(int i=0;i<3;i++)if(seen[a[i]]==0){seen[a[i]]=1;count++;}System.out.printf(\"%d\\n\",count);\n }\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case B yields \"3\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -3093,7 +5415,93 @@
           "illustrative_output": "False\n",
           "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case B yields \"False\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Verify output structure not just a summary value. Reject duplicates and out-of-range values, not just the wrong sum.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) validation with O(n) bounded membership storage.",
+          "pitfall": "Reject duplicates and out-of-range values, not just the wrong sum.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,0,1};int seen[]={0,0,0};int ok=1;for(int i=0;i<3;i++){int x=a[i];if(x<0||x>=3||seen[x]!=0){ok=0;break;}seen[x]=1;}printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,0,3};int seen[]={0,0,0};int ok=1;for(int i=0;i<3;i++){int x=a[i];if(x<0||x>=3||seen[x]!=0){ok=0;break;}seen[x]=1;}printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case B yields \"False\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Verify output structure not just a summary value. Reject duplicates and out-of-range values, not just the wrong sum.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) validation with O(n) bounded membership storage.",
+          "pitfall": "Reject duplicates and out-of-range values, not just the wrong sum.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,0,1};int seen[]={0,0,0};int ok=1;for(int i=0;i<3;i++){int x=a[i];if(x<0||x>=3||seen[x]!=0){ok=0;break;}seen[x]=1;}printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,0,3};int seen[]={0,0,0};int ok=1;for(int i=0;i<3;i++){int x=a[i];if(x<0||x>=3||seen[x]!=0){ok=0;break;}seen[x]=1;}printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case B yields \"False\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Verify output structure not just a summary value. Reject duplicates and out-of-range values, not just the wrong sum.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) validation with O(n) bounded membership storage.",
+          "pitfall": "Reject duplicates and out-of-range values, not just the wrong sum.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "print(sorted([2,0,1])==list(range(3)))\n",
+              "illustrative_output": "True\n",
+              "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "print(sorted([0,0,3])==list(range(3)))\n",
+              "illustrative_output": "False\n",
+              "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case B yields \"False\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Verify output structure not just a summary value. Reject duplicates and out-of-range values, not just the wrong sum.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) validation with O(n) bounded membership storage.",
+          "pitfall": "Reject duplicates and out-of-range values, not just the wrong sum.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,0,1};int seen[]={0,0,0};int ok=1;for(int i=0;i<3;i++){int x=a[i];if(x<0||x>=3||seen[x]!=0){ok=0;break;}seen[x]=1;}System.out.printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,0,3};int seen[]={0,0,0};int ok=1;for(int i=0;i<3;i++){int x=a[i];if(x<0||x>=3||seen[x]!=0){ok=0;break;}seen[x]=1;}System.out.printf(\"%s\\n\",(ok!=0)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case B yields \"False\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -3186,7 +5594,93 @@
           "illustrative_output": "False\n",
           "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case B yields \"False\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Validate an algorithm's returned witness. Validate bounds before reading values and reject identical indices.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) verification of a pair of indices.",
+          "pitfall": "Validate bounds before reading values and reject identical indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,5,2};int i=0,j=2;printf(\"%s\\n\",(i>=0&&i<3&&j>=0&&j<3&&i!=j&&a[i]+a[j]==4)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,5,2};int i=0,j=0;printf(\"%s\\n\",(i>=0&&i<3&&j>=0&&j<3&&i!=j&&a[i]+a[j]==4)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case B yields \"False\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Validate an algorithm's returned witness. Validate bounds before reading values and reject identical indices.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) verification of a pair of indices.",
+          "pitfall": "Validate bounds before reading values and reject identical indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,5,2};int i=0,j=2;printf(\"%s\\n\",(i>=0&&i<3&&j>=0&&j<3&&i!=j&&a[i]+a[j]==4)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={2,5,2};int i=0,j=0;printf(\"%s\\n\",(i>=0&&i<3&&j>=0&&j<3&&i!=j&&a[i]+a[j]==4)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case B yields \"False\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Validate an algorithm's returned witness. Validate bounds before reading values and reject identical indices.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) verification of a pair of indices.",
+          "pitfall": "Validate bounds before reading values and reject identical indices.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[2,5,2];i,j=0,2\nprint(0<=i<len(a) and 0<=j<len(a) and i!=j and a[i]+a[j]==4)\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[2,5,2];i,j=0,0\nprint(0<=i<len(a) and 0<=j<len(a) and i!=j and a[i]+a[j]==4)\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case B yields \"False\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Validate an algorithm's returned witness. Validate bounds before reading values and reject identical indices.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) verification of a pair of indices.",
+          "pitfall": "Validate bounds before reading values and reject identical indices.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,5,2};int i=0,j=2;System.out.printf(\"%s\\n\",(i>=0&&i<3&&j>=0&&j<3&&i!=j&&a[i]+a[j]==4)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={2,5,2};int i=0,j=0;System.out.printf(\"%s\\n\",(i>=0&&i<3&&j>=0&&j<3&&i!=j&&a[i]+a[j]==4)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case B yields \"False\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -3279,7 +5773,93 @@
           "illustrative_output": "64 4\n",
           "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case B yields \"64 4\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Account for preprocessing and query costs together. Include the number of queries when evaluating total workload.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(nk) preprocessing and O(qk) total query work in the example.",
+          "pitfall": "Include the number of queries when evaluating total workload.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint n=8,q=4,k=3;printf(\"%d %d\\n\",n*k,q*k);\nreturn 0;\n}\n",
+              "illustrative_output": "24 12\n",
+              "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case A yields \"24 12\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint n=16,q=1,k=4;printf(\"%d %d\\n\",n*k,q*k);\nreturn 0;\n}\n",
+              "illustrative_output": "64 4\n",
+              "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case B yields \"64 4\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Account for preprocessing and query costs together. Include the number of queries when evaluating total workload.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(nk) preprocessing and O(qk) total query work in the example.",
+          "pitfall": "Include the number of queries when evaluating total workload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint n=8,q=4,k=3;printf(\"%d %d\\n\",n*k,q*k);\nreturn 0;\n}\n",
+              "illustrative_output": "24 12\n",
+              "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case A yields \"24 12\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint n=16,q=1,k=4;printf(\"%d %d\\n\",n*k,q*k);\nreturn 0;\n}\n",
+              "illustrative_output": "64 4\n",
+              "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case B yields \"64 4\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Account for preprocessing and query costs together. Include the number of queries when evaluating total workload.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(nk) preprocessing and O(qk) total query work in the example.",
+          "pitfall": "Include the number of queries when evaluating total workload.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "n,q,k=8,4,3\nprint(n*k,q*k)\n",
+              "illustrative_output": "24 12\n",
+              "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case A yields \"24 12\"."
+            },
+            {
+              "label": "Case B",
+              "code": "n,q,k=16,1,4\nprint(n*k,q*k)\n",
+              "illustrative_output": "64 4\n",
+              "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case B yields \"64 4\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Account for preprocessing and query costs together. Include the number of queries when evaluating total workload.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(nk) preprocessing and O(qk) total query work in the example.",
+          "pitfall": "Include the number of queries when evaluating total workload.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=8,q=4,k=3;System.out.printf(\"%d %d\\n\",n*k,q*k);\n }\n}\n",
+              "illustrative_output": "24 12\n",
+              "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case A yields \"24 12\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=16,q=1,k=4;System.out.printf(\"%d %d\\n\",n*k,q*k);\n }\n}\n",
+              "illustrative_output": "64 4\n",
+              "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case B yields \"64 4\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {

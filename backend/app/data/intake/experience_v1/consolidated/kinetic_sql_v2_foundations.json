@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "kinetic.sql.001.v2",
+    "lesson_id": "kinetic.sql.001.v2",
+    "planning_id": "plan.sql.001",
+    "version": "1.0.0",
+    "skill_id": "sql.select_projection",
+    "srs_concept_tag": "sql.select_projection",
+    "title": "SELECT",
+    "domain": "sql",
+    "description": "SELECT projects named columns from input rows. It does not remove duplicate projected rows unless DISTINCT is specified. Use explicit columns to make output contracts clear.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain SELECT and apply it to a new case.",
+      "Write queries projecting name, id and both fields."
+    ],
+    "concept_explanation": {
+      "title": "SELECT",
+      "text": "SELECT projects named columns from input rows. It does not remove duplicate projected rows unless DISTINCT is specified. Use explicit columns to make output contracts clear."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Students rows (1,Ana),(2,Ben),(3,Ana). SELECT name FROM Students returns how many rows?",
+      "explanation": "Ana,Ben,Ana are three rows."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.001.v2.practice",
+        "question": "Students rows (1,Ana),(2,Ben),(3,Ana). SELECT name FROM Students returns how many rows?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Projection keeps one result per input row.",
+          "Duplicates remain without DISTINCT."
+        ],
+        "explanation": "Ana,Ben,Ana are three rows."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.001.v2.check",
+        "question": "Which query returns only the id column?",
+        "options": [
+          "SELECT * FROM Students",
+          "DELETE id FROM Students",
+          "SELECT id FROM Students",
+          "SELECT Students FROM id"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Name the projected attribute after SELECT.",
+          "FROM identifies the relation."
+        ],
+        "explanation": "SELECT id projects the id values."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write queries projecting name, id and both fields."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.002.v2",
+    "lesson_id": "kinetic.sql.002.v2",
+    "planning_id": "plan.sql.002",
+    "version": "1.0.0",
+    "skill_id": "sql.where_filtering",
+    "srs_concept_tag": "sql.where_filtering",
+    "title": "WHERE",
+    "domain": "sql",
+    "description": "WHERE retains rows for which its predicate evaluates TRUE. A FALSE or UNKNOWN condition is excluded. Filtering happens logically before grouping.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain WHERE and apply it to a new case.",
+      "Construct predicates and truth tables for score ranges and NULL."
+    ],
+    "concept_explanation": {
+      "title": "WHERE",
+      "text": "WHERE retains rows for which its predicate evaluates TRUE. A FALSE or UNKNOWN condition is excluded. Filtering happens logically before grouping."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Scores are 40,60,80. WHERE score >= 60 retains how many rows?",
+      "explanation": "60 and 80 qualify."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.002.v2.practice",
+        "question": "Scores are 40,60,80. WHERE score >= 60 retains how many rows?",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check every value against the boundary.",
+          "Equality is included."
+        ],
+        "explanation": "60 and 80 qualify."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.002.v2.check",
+        "question": "Which predicate retains only scores between 50 and 70 inclusive?",
+        "options": [
+          "score >= 50 OR score <= 70",
+          "score < 50 AND score > 70",
+          "score = 50",
+          "score >= 50 AND score <= 70"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Both limits must hold.",
+          "AND combines required conditions."
+        ],
+        "explanation": "The conjunction includes both endpoints."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct predicates and truth tables for score ranges and NULL."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.003.v2",
+    "lesson_id": "kinetic.sql.003.v2",
+    "planning_id": "plan.sql.003",
+    "version": "1.0.0",
+    "skill_id": "sql.where_filtering",
+    "srs_concept_tag": "sql.where_filtering",
+    "title": "NULL",
+    "domain": "sql",
+    "description": "NULL represents missing or unknown information, not numeric zero or empty string. Ordinary equality to NULL yields UNKNOWN; IS NULL tests for missingness.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain NULL and apply it to a new case.",
+      "Compare COUNT(*), COUNT(column), AVG(column) and IS NULL."
+    ],
+    "concept_explanation": {
+      "title": "NULL",
+      "text": "NULL represents missing or unknown information, not numeric zero or empty string. Ordinary equality to NULL yields UNKNOWN; IS NULL tests for missingness."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Which predicate finds rows with missing email?",
+      "explanation": "IS NULL tests missingness directly."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.003.v2.practice",
+        "question": "Which predicate finds rows with missing email?",
+        "options": [
+          "email = NULL",
+          "email = ''",
+          "email <> NULL",
+          "email IS NULL"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Use the dedicated NULL predicate.",
+          "Equality with NULL is unknown."
+        ],
+        "explanation": "IS NULL tests missingness directly."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.003.v2.check",
+        "question": "Scores: 10,NULL,20. COUNT(score) returns?",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "30"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "COUNT(column) ignores NULL.",
+          "Count the nonnull entries."
+        ],
+        "explanation": "Two scores are nonnull."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare COUNT(*), COUNT(column), AVG(column) and IS NULL."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.005.v2",
+    "lesson_id": "kinetic.sql.005.v2",
+    "planning_id": "plan.sql.005",
+    "version": "1.0.0",
+    "skill_id": "sql.order_by_sorting",
+    "srs_concept_tag": "sql.order_by_sorting",
+    "title": "ORDER BY",
+    "domain": "sql",
+    "description": "ORDER BY specifies result ordering, with ASC or DESC per expression. If ties need reproducible ordering, add a unique tie-breaker. Without ORDER BY, no presentation order is guaranteed.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain ORDER BY and apply it to a new case.",
+      "Write an ordering for a leaderboard with stable tie behavior."
+    ],
+    "concept_explanation": {
+      "title": "ORDER BY",
+      "text": "ORDER BY specifies result ordering, with ASC or DESC per expression. If ties need reproducible ordering, add a unique tie-breaker. Without ORDER BY, no presentation order is guaranteed."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Scores 20,90,50 ordered by score DESC. First score?",
+      "explanation": "The order is 90,50,20."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.005.v2.practice",
+        "question": "Scores 20,90,50 ordered by score DESC. First score?",
+        "options": [
+          "20",
+          "90",
+          "50",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "DESC means descending.",
+          "Largest appears first."
+        ],
+        "explanation": "The order is 90,50,20."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.005.v2.check",
+        "question": "Which ordering breaks equal scores by ascending id?",
+        "options": [
+          "ORDER BY id ASC, score DESC",
+          "ORDER BY score ASC, id DESC",
+          "ORDER BY score DESC, id ASC",
+          "GROUP BY score,id"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Primary sort is score.",
+          "Only tied scores use id."
+        ],
+        "explanation": "The second key determines ties."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write an ordering for a leaderboard with stable tie behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.006.v2",
+    "lesson_id": "kinetic.sql.006.v2",
+    "planning_id": "plan.sql.006",
+    "version": "1.0.0",
+    "skill_id": "sql.select_projection",
+    "srs_concept_tag": "sql.select_projection",
+    "title": "DISTINCT",
+    "domain": "sql",
+    "description": "DISTINCT removes duplicate result tuples across the entire projected column list. It is not an arbitrary selection of one full row per group.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain DISTINCT and apply it to a new case.",
+      "Compare DISTINCT on one attribute and a combination of attributes."
+    ],
+    "concept_explanation": {
+      "title": "DISTINCT",
+      "text": "DISTINCT removes duplicate result tuples across the entire projected column list. It is not an arbitrary selection of one full row per group."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Name values A,A,B. SELECT DISTINCT name returns how many rows?",
+      "explanation": "A and B survive."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.006.v2.practice",
+        "question": "Name values A,A,B. SELECT DISTINCT name returns how many rows?",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare projected values.",
+          "One row per unique projected tuple."
+        ],
+        "explanation": "A and B survive."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.006.v2.check",
+        "question": "Rows (A,1),(A,2),(A,1). SELECT DISTINCT name,score returns how many?",
+        "options": [
+          "1",
+          "3",
+          "4",
+          "2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare both projected columns.",
+          "Only identical tuples collapse."
+        ],
+        "explanation": "Two distinct pairs exist."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare DISTINCT on one attribute and a combination of attributes."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.007.v2",
+    "lesson_id": "kinetic.sql.007.v2",
+    "planning_id": "plan.sql.007",
+    "version": "1.0.0",
+    "skill_id": "sql.group_by_aggregation",
+    "srs_concept_tag": "sql.group_by_aggregation",
+    "title": "GROUP BY",
+    "domain": "sql",
+    "description": "GROUP BY partitions input rows into groups with matching grouping values. Aggregate functions produce per-group results. An output grouping column identifies each group.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain GROUP BY and apply it to a new case.",
+      "Write a query showing count and average for each department."
+    ],
+    "concept_explanation": {
+      "title": "GROUP BY",
+      "text": "GROUP BY partitions input rows into groups with matching grouping values. Aggregate functions produce per-group results. An output grouping column identifies each group."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Rows (A,10),(A,20),(B,7). GROUP BY dept with SUM(score): sum for A?",
+      "explanation": "10+20=30."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.007.v2.practice",
+        "question": "Rows (A,10),(A,20),(B,7). GROUP BY dept with SUM(score): sum for A?",
+        "options": [
+          "10",
+          "20",
+          "37",
+          "30"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify A's rows.",
+          "Add their scores."
+        ],
+        "explanation": "10+20=30."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.007.v2.check",
+        "question": "Same rows, GROUP BY dept with COUNT(*) returns how many groups?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Group by distinct departments.",
+          "A and B form separate groups."
+        ],
+        "explanation": "There are two groups."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write a query showing count and average for each department."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.009.v2",
+    "lesson_id": "kinetic.sql.009.v2",
+    "planning_id": "plan.sql.009",
+    "version": "1.0.0",
+    "skill_id": "sql.group_by_aggregation",
+    "srs_concept_tag": "sql.group_by_aggregation",
+    "title": "Aggregate functions",
+    "domain": "sql",
+    "description": "COUNT(*) counts rows, COUNT(expr) counts nonnull values, and SUM/AVG ignore NULL inputs. Most aggregates other than COUNT return NULL on empty input.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Aggregate functions and apply it to a new case.",
+      "Compare empty input and all-NULL input for aggregate functions."
+    ],
+    "concept_explanation": {
+      "title": "Aggregate functions",
+      "text": "COUNT(*) counts rows, COUNT(expr) counts nonnull values, and SUM/AVG ignore NULL inputs. Most aggregates other than COUNT return NULL on empty input."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Values 10,NULL,20. AVG(value)?",
+      "explanation": "AVG=15."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.009.v2.practice",
+        "question": "Values 10,NULL,20. AVG(value)?",
+        "options": [
+          "10",
+          "15",
+          "30",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Ignore NULL in sum and count.",
+          "Divide 30 by two."
+        ],
+        "explanation": "AVG=15."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.009.v2.check",
+        "question": "Values 5,NULL,7. COUNT(*)?",
+        "options": [
+          "2",
+          "12",
+          "3",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "COUNT(*) counts rows.",
+          "Missing values do not remove rows."
+        ],
+        "explanation": "All three rows count."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare empty input and all-NULL input for aggregate functions."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.011.v2",
+    "lesson_id": "kinetic.sql.011.v2",
+    "planning_id": "plan.sql.011",
+    "version": "1.0.0",
+    "skill_id": "sql.left_join",
+    "srs_concept_tag": "sql.left_join",
+    "title": "LEFT JOIN",
+    "domain": "sql",
+    "description": "LEFT JOIN retains every left row and matching right rows; unmatched left rows receive NULL-extended right columns. Multiple matches can multiply output rows. A right-side WHERE predicate can remove unmatched rows.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain LEFT JOIN and apply it to a new case.",
+      "Compare an ON filter with a WHERE filter on a left join."
+    ],
+    "concept_explanation": {
+      "title": "LEFT JOIN",
+      "text": "LEFT JOIN retains every left row and matching right rows; unmatched left rows receive NULL-extended right columns. Multiple matches can multiply output rows. A right-side WHERE predicate can remove unmatched rows."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Customers ids 1,2; Orders has customer_id 1 twice. LEFT JOIN by id returns how many rows?",
+      "explanation": "Two matches plus one unmatched row yields three."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.011.v2.practice",
+        "question": "Customers ids 1,2; Orders has customer_id 1 twice. LEFT JOIN by id returns how many rows?",
+        "options": [
+          "2",
+          "1",
+          "4",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Customer 1 matches twice.",
+          "Customer 2 appears once with NULL right columns."
+        ],
+        "explanation": "Two matches plus one unmatched row yields three."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.011.v2.check",
+        "question": "How can a condition on right status preserve unmatched left rows?",
+        "options": [
+          "Put the right-side restriction in the ON condition",
+          "Always put right.status='paid' in WHERE",
+          "Use INNER JOIN",
+          "Remove the join predicate"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "ON controls matching before NULL extension.",
+          "WHERE may discard UNKNOWN."
+        ],
+        "explanation": "ON preserves unmatched left records."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare an ON filter with a WHERE filter on a left join."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.012.v2",
+    "lesson_id": "kinetic.sql.012.v2",
+    "planning_id": "plan.sql.012",
+    "version": "1.0.0",
+    "skill_id": "sql.right_join",
+    "srs_concept_tag": "sql.right_join",
+    "title": "RIGHT JOIN",
+    "domain": "sql",
+    "description": "RIGHT JOIN is the mirror of LEFT JOIN: all right rows survive, including those with no left match. It can often be rewritten by swapping relation order in a LEFT JOIN.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain RIGHT JOIN and apply it to a new case.",
+      "Rewrite a right join as a left join and compare projected column order."
+    ],
+    "concept_explanation": {
+      "title": "RIGHT JOIN",
+      "text": "RIGHT JOIN is the mirror of LEFT JOIN: all right rows survive, including those with no left match. It can often be rewritten by swapping relation order in a LEFT JOIN."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "L has ids 1,2; R has ids 2,3. L RIGHT JOIN R ON L.id=R.id returns which right ids?",
+      "explanation": "R ids 2 and 3 survive."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.012.v2.practice",
+        "question": "L has ids 1,2; R has ids 2,3. L RIGHT JOIN R ON L.id=R.id returns which right ids?",
+        "options": [
+          "2 and 3",
+          "1 and 2",
+          "Only 2",
+          "1,2 and 3"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Preserve all right rows.",
+          "Id 3 has NULL left columns."
+        ],
+        "explanation": "R ids 2 and 3 survive."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.012.v2.check",
+        "question": "Equivalent join to A RIGHT JOIN B ON A.id=B.id?",
+        "options": [
+          "A LEFT JOIN B ON A.id=B.id",
+          "B LEFT JOIN A ON A.id=B.id",
+          "A INNER JOIN B ON A.id=B.id",
+          "B CROSS JOIN A"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Swap relation order.",
+          "Preserve the original right side as left."
+        ],
+        "explanation": "B LEFT JOIN A preserves the same matched/unmatched rows."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Rewrite a right join as a left join and compare projected column order."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.sql.013.v2",
+    "lesson_id": "kinetic.sql.013.v2",
+    "planning_id": "plan.sql.013",
+    "version": "1.0.0",
+    "skill_id": "sql.full_outer_join",
+    "srs_concept_tag": "sql.full_outer_join",
+    "title": "FULL JOIN",
+    "domain": "sql",
+    "description": "FULL OUTER JOIN returns matched rows and unmatched rows from both sides, with NULL extension for the missing side. Support varies by database engine; the concept is standard SQL.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain FULL JOIN and apply it to a new case.",
+      "Identify matches and NULL-extended fields for two small tables."
+    ],
+    "concept_explanation": {
+      "title": "FULL JOIN",
+      "text": "FULL OUTER JOIN returns matched rows and unmatched rows from both sides, with NULL extension for the missing side. Support varies by database engine; the concept is standard SQL."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A ids 1,2; B ids 2,3. FULL OUTER JOIN on equality returns how many rows?",
+      "explanation": "There are three output rows."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.013.v2.practice",
+        "question": "A ids 1,2; B ids 2,3. FULL OUTER JOIN on equality returns how many rows?",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "One match at 2.",
+          "One unmatched row on each side."
+        ],
+        "explanation": "There are three output rows."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.013.v2.check",
+        "question": "Which join preserves both unmatched A and unmatched B rows?",
+        "options": [
+          "INNER JOIN",
+          "LEFT JOIN alone",
+          "FULL OUTER JOIN",
+          "RIGHT JOIN alone"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Both sides need preservation.",
+          "Outer join can extend missing columns."
+        ],
+        "explanation": "FULL OUTER JOIN preserves unmatched rows on both sides."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Identify matches and NULL-extended fields for two small tables."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  }
+]

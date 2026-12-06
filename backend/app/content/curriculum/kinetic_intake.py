@@ -56,13 +56,46 @@ DRAFT_FILES = (
     INTAKE / "kinetic_dsa_v4_dp.json",
     INTAKE / "kinetic_dsa_v4_matrix_bits.json",
     INTAKE / "kinetic_dsa_v4_range_search_sort.json",
+    INTAKE / "kinetic_quant_v2_foundations.json",
+    INTAKE / "kinetic_reasoning_v2_foundations.json",
+    INTAKE / "kinetic_verbal_v2_foundations.json",
+    INTAKE / "kinetic_interview_v2_foundations.json",
+    INTAKE / "kinetic_dbms_v2_foundations.json",
+    INTAKE / "kinetic_os_v2_foundations.json",
+    INTAKE / "kinetic_cn_v2_foundations.json",
+    INTAKE / "kinetic_sql_v2_foundations.json",
+    INTAKE / "kinetic_oop_v2_foundations.json",
+    INTAKE / "kinetic_git_se_v2_foundations.json",
+    INTAKE / "kinetic_reasoning_v2_extension.json",
+    INTAKE / "kinetic_verbal_v2_extension.json",
+    INTAKE / "kinetic_quant_v2_extension.json",
+    INTAKE / "kinetic_interview_v2_extension.json",
+    INTAKE / "kinetic_batch09_cross_subject_drafts.json",
+    INTAKE / "kinetic_dsa_v5_hashing_pointers_dp.json",
+    INTAKE / "kinetic_dsa_v5_matrix_bits_windows_prefix.json",
+    INTAKE / "kinetic_dsa_v5_search_sort_graph.json",
+    INTAKE / "kinetic_quant_v3_batch12.json",
+    INTAKE / "kinetic_reasoning_v3_batch12.json",
+    INTAKE / "kinetic_verbal_v3_batch12.json",
+    INTAKE / "kinetic_quant_v3_closure.json",
+    INTAKE / "kinetic_reasoning_v3_closure.json",
+    INTAKE / "kinetic_verbal_v3_closure.json",
+    INTAKE / "kinetic_sql_v3_closure.json",
+    INTAKE / "kinetic_dbms_v3_closure.json",
+    INTAKE / "kinetic_os_v3_closure.json",
+    INTAKE / "kinetic_cn_v3_closure.json",
+    INTAKE / "kinetic_oop_v3_closure.json",
+    INTAKE / "kinetic_git_se_v3_closure.json",
+    INTAKE / "kinetic_interview_v3_closure.json",
+    INTAKE / "kinetic_beginner_v3_closure.json",
+    INTAKE / "kinetic_shared_programming_v3_closure.json",
 )
 
 def load_kinetic_intake():
     rows = []
     for draft_file in DRAFT_FILES:
-        if not draft_file.exists():
-            continue
+        if not draft_file.is_file():
+            raise FileNotFoundError(f"Registered Kinetic intake is missing: {draft_file.name}")
         batch = json.loads(draft_file.read_text(encoding="utf-8"))
         if not isinstance(batch, list):
             raise ValueError(f"Kinetic intake must be a list: {draft_file.name}")

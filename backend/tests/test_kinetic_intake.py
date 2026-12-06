@@ -72,10 +72,34 @@ def test_draft_curriculum_identity_and_release_boundary():
         if unit["status"] == "DRAFT_AUTHORED":
             assert unit["planning_id"] not in expected
             expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "dsa"}
+    placement = expansion["placement_subjects"]["subjects"]
+    for subject in placement:
+        assert subject["target_units"] == expansion["targets"][subject["domain"]]
+        assert subject["authored_units"] == len(subject["units"])
+        assert len({u["planning_id"] for u in subject["units"]}) == len(subject["units"])
+        for u in subject["units"]:
+            pid = u["planning_id"]
+            if pid in expected:
+                assert expected[pid]["topic"] == u["title"]
+                assert expected[pid]["domain"] == subject["domain"]
+            else:
+                assert subject["domain"] == "oop" or pid.startswith("expand." + subject["domain"] + ".")
+                expected[pid] = {"topic": u["title"], "domain": subject["domain"]}
     lessons = load_kinetic_intake()
+    supplemental = expansion["supplemental_batches"]
+    assert len(supplemental) == 1 and supplemental[0]["batch_id"] == "batch09"
+    extra_ids = supplemental[0]["lesson_ids"]
+    assert len(extra_ids) == len(set(extra_ids)) == supplemental[0]["new_units"] == 150
+    assert not (set(extra_ids) & {s for b in expansion["production_batches"] for s in b["lesson_ids"]})
+    assert Counter(lessons[s]["domain"] for s in extra_ids) == supplemental[0]["by_domain"]
+    for slug in extra_ids:
+        row = lessons[slug]
+        pid = row["planning_id"]
+        assert pid.startswith("batch09.") and pid not in expected
+        expected[pid] = {"topic": row["title"], "domain": row["domain"]}
     authored_patterns = [u for u in pattern_units if u["status"] == "DRAFT_AUTHORED"]
-    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 276
-    assert len(pattern_units) == expansion["progress"]["pattern_subskills_planned"] == 276
+    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 330
+    assert len(pattern_units) == expansion["progress"]["pattern_subskills_planned"] == expansion["targets"]["dsa_patterns"] == 330
     assert expansion["targets"]["dsa_patterns"] == 330
     for unit in authored_patterns:
         row = lessons[unit["draft_lesson_id"]]
@@ -200,6 +224,24 @@ def test_draft_curriculum_identity_and_release_boundary():
     assert all(lessons[slug]["planning_id"].startswith("expand.pattern.") for slug in batch7["lesson_ids"])
     assert all(set(lessons[slug]["worked_example"]["language_lenses"]) == {"c", "cpp", "python", "java"} for slug in batch7["lesson_ids"])
     assert sum(len(lens["teaching_cases"]) for slug in batch7["lesson_ids"] for lens in lessons[slug]["worked_example"]["language_lenses"].values()) == 1200
+    batch8 = expansion["production_batches"][7]
+    assert batch8["target_new_units"] == batch8["new_units"] == 150
+    assert len(set(batch8["lesson_ids"])) == len(batch8["lesson_ids"]) == 150
+    assert not ({slug for b in expansion["production_batches"][:7] for slug in b["lesson_ids"]} & set(batch8["lesson_ids"]))
+    assert Counter(lessons[s]["domain"] for s in batch8["lesson_ids"]) == {"quant": 32, "reasoning": 23, "verbal": 18, "interview": 17, "dbms": 10, "os": 10, "cn": 10, "sql": 10, "oop": 10, "git_se": 10}
+    assert sum(len(lessons[s]["interactive_practice"]) + len(lessons[s]["assessment"]) for s in batch8["lesson_ids"]) == 300
+    for subject in placement:
+        for u in subject["units"]:
+            row = lessons[u["draft_lesson_id"]]
+            assert row["planning_id"] == u["planning_id"]
+            assert row["title"] == u["title"]
+            assert row["domain"] == subject["domain"]
+    for slug in batch8["lesson_ids"]:
+        row = lessons[slug]
+        assert not row["worked_example"].get("code")
+        assert row["worked_example"]["explanation"].strip()
+        assert row["interactive_practice"][0]["question"] != row["assessment"][0]["question"]
+        assert public_lesson_content(adapt_for_lesson_player(row, slug))["steps"][0]["step_type"] == "explain"
     pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
     assert len(pseudo_authored) == 90
@@ -226,11 +268,11 @@ def test_draft_curriculum_identity_and_release_boundary():
                 assert authored[unit["planning_id"]] == unit["draft_lesson_id"]
                 assert unit.get("teaching_mode") == lessons[unit["draft_lesson_id"]]["teaching_mode"]
     assert expansion["progress"]["combined_intake_drafts"] == len(lessons)
-    assert sum(len(group["units"]) for group in expansion["foundations"]) == 127
+    assert sum(len(group["units"]) for group in expansion["foundations"]) == expansion["progress"]["expanded_foundation_units_planned"]
     assert all(unit["status"] == "DRAFT_AUTHORED" for group in expansion["foundations"] for unit in group["units"])
-    assert expansion["progress"]["expanded_foundation_drafts"] == 127
+    assert expansion["progress"]["expanded_foundation_drafts"] == expansion["progress"]["expanded_foundation_units_planned"]
     assert len({r["planning_id"] for r in lessons.values()}) == len(lessons)
-    assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit} | {"shared_programming"}
+    assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit} | {"shared_programming", "oop"}
     for slug, row in lessons.items():
         assert row["title"] == expected[row["planning_id"]]["topic"]
         assert row["domain"] == expected[row["planning_id"]]["domain"]
@@ -264,3 +306,62 @@ def test_draft_option_positions_are_not_constant():
     positions = Counter(q["correct_index"] for row in lessons.values()
                         for q in row["interactive_practice"] + row["assessment"])
     assert set(positions) == {0, 1, 2, 3}
+
+
+def test_placement_expansion_batch12_contract():
+    plan = json.loads((INTAKE / "kinetic_curriculum_v2_plan.json").read_text(encoding="utf-8"))
+    batch = next(b for b in plan["placement_expansion_batches"] if b["batch_id"] == "placement-batch-12")
+    lessons = load_kinetic_intake()
+    ids = batch["lesson_ids"]
+    assert len(ids) == len(set(ids)) == batch["new_units"] == 150
+    assert Counter(lessons[s]["domain"] for s in ids) == {"quant":60,"reasoning":45,"verbal":45}
+    for slug in ids:
+        row = lessons[slug]
+        prompts = [row["worked_example"]["problem"]] + [q["question"] for q in row["interactive_practice"] + row["assessment"]]
+        assert len(prompts) == len(set(prompts)) == 3
+        assert not lesson_available(row, slug, preview=False)
+        for q in row["interactive_practice"] + row["assessment"]:
+            assert len(q["options"]) == len(set(q["options"])) == 4
+            assert len(q["hints"]) >= 2
+            assert q["explanation"].strip()
+
+
+def test_locked_2050_objective_mapping():
+    plan = json.loads((INTAKE / "kinetic_curriculum_v2_plan.json").read_text(encoding="utf-8"))
+    lessons = load_kinetic_intake()
+    units = [u for g in plan["foundations"] for u in g["units"]]
+    foundation_counts = Counter(g["allocation"] for g in plan["foundations"] for u in g["units"])
+    assert foundation_counts == {"absolute_beginner": 40, "shared_programming": 150}
+    for key in ("computational_thinking", "pseudocode", "c_language", "cpp_language", "python_language", "java_language", "dsa_prerequisites"):
+        group_units = [u for g in plan[key]["groups"] for u in g["units"]]
+        assert len(group_units) == plan[key]["target_units"]
+        units.extend(group_units)
+    units.extend(u for g in plan["patterns"] for u in g["units"])
+    for subject in plan["placement_subjects"]["subjects"]:
+        assert len(subject["units"]) == subject["target_units"]
+        units.extend(subject["units"])
+    assert len(units) == len({u["planning_id"] for u in units}) == len({u["draft_lesson_id"] for u in units}) == 2050
+    for u in units:
+        assert u["status"] == "DRAFT_AUTHORED"
+        row = lessons[u["draft_lesson_id"]]
+        assert row["planning_id"] == u["planning_id"]
+        assert row["trust_status"] == "UNVERIFIED" and row["publication_status"] == "UNPUBLISHED"
+
+
+def test_shared_programming_closure_executable_examples():
+    import subprocess
+    import sys
+    rows = json.loads((INTAKE / "kinetic_shared_programming_v3_closure.json").read_text(encoding="utf-8"))
+    assert len(rows) == 31
+    prefix = "Predict the exact stdout of this Python 3 program (ignore final newline):\n"
+    for row in rows:
+        example = row["worked_example"]
+        cases = [(example["code"], example["expected_stdout"].rstrip("\n"))]
+        for question in row["interactive_practice"] + row["assessment"]:
+            assert question["question"].startswith(prefix)
+            source = question["question"][len(prefix):]
+            assert source.strip() != example["code"].strip()
+            cases.append((source, question["options"][question["correct_index"]]))
+        for code, expected in cases:
+            result = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=5, check=True)
+            assert result.stdout.rstrip("\n") == expected, row["lesson_id"]

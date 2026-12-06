@@ -24,6 +24,14 @@ export async function enhanceSpatial(host, dimensions, isCurrent) {
  }catch(e){dispose();if(isCurrent()&&host.isConnected)host.replaceChildren(...fallback);return ()=>{};}
 }
 export async function animateLesson(host,isCurrent){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
- try{const {animate,stagger}=await import('animejs');if(!isCurrent())return ()=>{};const nodes=host.querySelectorAll('.domain-table tr, .concept-card');if(!nodes.length)return ()=>{};const animation=animate(nodes,{opacity:[0,1],translateY:[8,0],duration:280,delay:stagger(24),ease:'outQuad'});return ()=>animation.cancel();}catch(e){return ()=>{};}
+ if(!isCurrent()||!host.isConnected||typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
+ const nodes=[...host.querySelectorAll('.domain-table tr, .concept-card')];
+ const animations=[];
+ try{
+  for(const [index,node] of nodes.entries()){
+   if(typeof node.animate!=='function')continue;
+   animations.push(node.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,delay:Math.min(index,12)*24,easing:'ease-out',fill:'backwards'}));
+  }
+ }catch(e){for(const animation of animations)animation.cancel();return ()=>{};}
+ return ()=>{for(const animation of animations)animation.cancel();};
 }

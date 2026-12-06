@@ -1,0 +1,3270 @@
+[
+  {
+    "slug": "kinetic.git_se.extension.013.v3",
+    "lesson_id": "kinetic.git_se.extension.013.v3",
+    "planning_id": "expand.git_se.013",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Inspect uncommitted changes",
+    "domain": "git_se",
+    "description": "Without arguments git diff compares working tree to index; staged differences require --cached.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inspect uncommitted changes",
+      "Use a disposable local project to demonstrate inspect uncommitted changes and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Inspect uncommitted changes",
+      "text": "Without arguments git diff compares working tree to index; staged differences require --cached."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Edit a tracked file without staging it and inspect git diff.",
+      "explanation": "Without arguments git diff compares working tree to index; staged differences require --cached."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.013.v3.practice",
+        "question": "Which command shows unstaged tracked edits?",
+        "options": [
+          "git log",
+          "git show",
+          "git diff",
+          "git diff --cached"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Without arguments git diff compares working tree to index; staged differences require --cached."
+        ],
+        "explanation": "Without arguments git diff compares working tree to index; staged differences require --cached. Example: Edit a tracked file without staging it and inspect git diff."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.013.v3.check",
+        "question": "How inspect worktree changes relative to index?",
+        "options": [
+          "git show",
+          "git diff",
+          "git diff --cached",
+          "git log"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Without arguments git diff compares working tree to index; staged differences require --cached."
+        ],
+        "explanation": "Without arguments git diff compares working tree to index; staged differences require --cached. Example: Edit a tracked file without staging it and inspect git diff."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate inspect uncommitted changes and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.014.v3",
+    "lesson_id": "kinetic.git_se.extension.014.v3",
+    "planning_id": "expand.git_se.014",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Inspect staged changes",
+    "domain": "git_se",
+    "description": "Git diff --cached compares staged index state against HEAD by default.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inspect staged changes",
+      "Use a disposable local project to demonstrate inspect staged changes and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Inspect staged changes",
+      "text": "Git diff --cached compares staged index state against HEAD by default."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Stage one file and inspect exactly what the next commit would change.",
+      "explanation": "Git diff --cached compares staged index state against HEAD by default."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.014.v3.practice",
+        "question": "Which command shows staged changes relative to HEAD?",
+        "options": [
+          "git show",
+          "git diff --cached",
+          "git diff",
+          "git log"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git diff --cached compares staged index state against HEAD by default."
+        ],
+        "explanation": "Git diff --cached compares staged index state against HEAD by default. Example: Stage one file and inspect exactly what the next commit would change."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.014.v3.check",
+        "question": "How review staged patch without including unstaged edits?",
+        "options": [
+          "git diff --cached",
+          "git diff",
+          "git log",
+          "git show"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git diff --cached compares staged index state against HEAD by default."
+        ],
+        "explanation": "Git diff --cached compares staged index state against HEAD by default. Example: Stage one file and inspect exactly what the next commit would change."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate inspect staged changes and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.015.v3",
+    "lesson_id": "kinetic.git_se.extension.015.v3",
+    "planning_id": "expand.git_se.015",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Inspect history of commits",
+    "domain": "git_se",
+    "description": "Git log traverses commit history from selected references according to options.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inspect history of commits",
+      "Use a disposable local project to demonstrate inspect history of commits and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Inspect history of commits",
+      "text": "Git log traverses commit history from selected references according to options."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "A developer reads recent commit subjects and hashes.",
+      "explanation": "Git log traverses commit history from selected references according to options."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.015.v3.practice",
+        "question": "Which command displays commit history?",
+        "options": [
+          "git log",
+          "git diff",
+          "git diff --cached",
+          "git show"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git log traverses commit history from selected references according to options."
+        ],
+        "explanation": "Git log traverses commit history from selected references according to options. Example: A developer reads recent commit subjects and hashes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.015.v3.check",
+        "question": "Which command can show an abbreviated graph of commits?",
+        "options": [
+          "git diff",
+          "git diff --cached",
+          "git show",
+          "git log"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git log traverses commit history from selected references according to options."
+        ],
+        "explanation": "Git log traverses commit history from selected references according to options. Example: A developer reads recent commit subjects and hashes."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate inspect history of commits and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.016.v3",
+    "lesson_id": "kinetic.git_se.extension.016.v3",
+    "planning_id": "expand.git_se.016",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Inspect one historical object",
+    "domain": "git_se",
+    "description": "Git show displays a selected object, commonly commit metadata and patch.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inspect one historical object",
+      "Use a disposable local project to demonstrate inspect one historical object and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Inspect one historical object",
+      "text": "Git show displays a selected object, commonly commit metadata and patch."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "git show abc123 displays that commit's change.",
+      "explanation": "Git show displays a selected object, commonly commit metadata and patch."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.016.v3.practice",
+        "question": "Which command inspects a specific commit and its patch?",
+        "options": [
+          "git diff",
+          "git diff --cached",
+          "git log",
+          "git show"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git show displays a selected object, commonly commit metadata and patch."
+        ],
+        "explanation": "Git show displays a selected object, commonly commit metadata and patch. Example: git show abc123 displays that commit's change."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.016.v3.check",
+        "question": "How see contents and metadata of one named commit?",
+        "options": [
+          "git diff --cached",
+          "git log",
+          "git show",
+          "git diff"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git show displays a selected object, commonly commit metadata and patch."
+        ],
+        "explanation": "Git show displays a selected object, commonly commit metadata and patch. Example: git show abc123 displays that commit's change."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate inspect one historical object and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.017.v3",
+    "lesson_id": "kinetic.git_se.extension.017.v3",
+    "planning_id": "expand.git_se.017",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Find changes by commit attribution",
+    "domain": "git_se",
+    "description": "Git blame reports the commits associated with lines in a file's current or specified revision; it is not a judgment of responsibility.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Find changes by commit attribution",
+      "Use a disposable local project to demonstrate find changes by commit attribution and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Find changes by commit attribution",
+      "text": "Git blame reports the commits associated with lines in a file's current or specified revision; it is not a judgment of responsibility."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "A developer traces when a validation line changed.",
+      "explanation": "Git blame reports the commits associated with lines in a file's current or specified revision; it is not a judgment of responsibility."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.017.v3.practice",
+        "question": "Which command identifies historical commit for a line?",
+        "options": [
+          "git stash",
+          "git tag",
+          "git blame",
+          "git bisect"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git blame reports the commits associated with lines in a file's current or specified revision; it is not a judgment of responsibility."
+        ],
+        "explanation": "Git blame reports the commits associated with lines in a file's current or specified revision; it is not a judgment of responsibility. Example: A developer traces when a validation line changed."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.017.v3.check",
+        "question": "Which tool provides line-level commit attribution?",
+        "options": [
+          "git tag",
+          "git blame",
+          "git bisect",
+          "git stash"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git blame reports the commits associated with lines in a file's current or specified revision; it is not a judgment of responsibility."
+        ],
+        "explanation": "Git blame reports the commits associated with lines in a file's current or specified revision; it is not a judgment of responsibility. Example: A developer traces when a validation line changed."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate find changes by commit attribution and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.018.v3",
+    "lesson_id": "kinetic.git_se.extension.018.v3",
+    "planning_id": "expand.git_se.018",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Locate regression via binary search",
+    "domain": "git_se",
+    "description": "Git bisect narrows a regression by testing commits between known good and bad revisions; assumes useful test signal.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Locate regression via binary search",
+      "Use a disposable local project to demonstrate locate regression via binary search and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Locate regression via binary search",
+      "text": "Git bisect narrows a regression by testing commits between known good and bad revisions; assumes useful test signal."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Repeatedly mark tested revisions good or bad.",
+      "explanation": "Git bisect narrows a regression by testing commits between known good and bad revisions; assumes useful test signal."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.018.v3.practice",
+        "question": "Which command helps locate first bad commit?",
+        "options": [
+          "git tag",
+          "git bisect",
+          "git blame",
+          "git stash"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git bisect narrows a regression by testing commits between known good and bad revisions; assumes useful test signal."
+        ],
+        "explanation": "Git bisect narrows a regression by testing commits between known good and bad revisions; assumes useful test signal. Example: Repeatedly mark tested revisions good or bad."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.018.v3.check",
+        "question": "What Git tool uses binary-search-style testing across history?",
+        "options": [
+          "git bisect",
+          "git blame",
+          "git stash",
+          "git tag"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git bisect narrows a regression by testing commits between known good and bad revisions; assumes useful test signal."
+        ],
+        "explanation": "Git bisect narrows a regression by testing commits between known good and bad revisions; assumes useful test signal. Example: Repeatedly mark tested revisions good or bad."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate locate regression via binary search and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.019.v3",
+    "lesson_id": "kinetic.git_se.extension.019.v3",
+    "planning_id": "expand.git_se.019",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Save uncommitted changes temporarily",
+    "domain": "git_se",
+    "description": "Git stash saves selected local modifications for later restoration; untracked files need appropriate options.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Save uncommitted changes temporarily",
+      "Use a disposable local project to demonstrate save uncommitted changes temporarily and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Save uncommitted changes temporarily",
+      "text": "Git stash saves selected local modifications for later restoration; untracked files need appropriate options."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Save unfinished tracked edits before switching tasks.",
+      "explanation": "Git stash saves selected local modifications for later restoration; untracked files need appropriate options."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.019.v3.practice",
+        "question": "Which command temporarily shelves local changes?",
+        "options": [
+          "git stash",
+          "git blame",
+          "git bisect",
+          "git tag"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git stash saves selected local modifications for later restoration; untracked files need appropriate options."
+        ],
+        "explanation": "Git stash saves selected local modifications for later restoration; untracked files need appropriate options. Example: Save unfinished tracked edits before switching tasks."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.019.v3.check",
+        "question": "Which operation saves a worktree patch without an ordinary branch commit?",
+        "options": [
+          "git blame",
+          "git bisect",
+          "git tag",
+          "git stash"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Git stash saves selected local modifications for later restoration; untracked files need appropriate options."
+        ],
+        "explanation": "Git stash saves selected local modifications for later restoration; untracked files need appropriate options. Example: Save unfinished tracked edits before switching tasks."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate save uncommitted changes temporarily and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.020.v3",
+    "lesson_id": "kinetic.git_se.extension.020.v3",
+    "planning_id": "expand.git_se.020",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Label a release commit",
+    "domain": "git_se",
+    "description": "Tags name specific Git objects, usually release commits; annotated tags include metadata.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Label a release commit",
+      "Use a disposable local project to demonstrate label a release commit and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Label a release commit",
+      "text": "Tags name specific Git objects, usually release commits; annotated tags include metadata."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Tag release v1.0.0 at tested commit.",
+      "explanation": "Tags name specific Git objects, usually release commits; annotated tags include metadata."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.020.v3.practice",
+        "question": "Which operation creates a named release reference?",
+        "options": [
+          "git blame",
+          "git bisect",
+          "git stash",
+          "git tag"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Tags name specific Git objects, usually release commits; annotated tags include metadata."
+        ],
+        "explanation": "Tags name specific Git objects, usually release commits; annotated tags include metadata. Example: Tag release v1.0.0 at tested commit."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.020.v3.check",
+        "question": "Which reference normally stays fixed instead of moving with branch commits?",
+        "options": [
+          "git bisect",
+          "git stash",
+          "git tag",
+          "git blame"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Tags name specific Git objects, usually release commits; annotated tags include metadata."
+        ],
+        "explanation": "Tags name specific Git objects, usually release commits; annotated tags include metadata. Example: Tag release v1.0.0 at tested commit."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate label a release commit and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.021.v3",
+    "lesson_id": "kinetic.git_se.extension.021.v3",
+    "planning_id": "expand.git_se.021",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.branching_strategies",
+    "srs_concept_tag": "software_engineering.branching_strategies",
+    "title": "Short-lived feature branches",
+    "domain": "git_se",
+    "description": "A short-lived branch isolates a focused change until review and merge.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Short-lived feature branches",
+      "Use a disposable local project to demonstrate short-lived feature branches and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Short-lived feature branches",
+      "text": "A short-lived branch isolates a focused change until review and merge."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Develop one bug fix on a branch, review, merge, delete.",
+      "explanation": "A short-lived branch isolates a focused change until review and merge."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.021.v3.practice",
+        "question": "Which branching approach isolates a specific change?",
+        "options": [
+          "trunk-based development",
+          "feature flag",
+          "feature branch",
+          "release branch"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A short-lived branch isolates a focused change until review and merge."
+        ],
+        "explanation": "A short-lived branch isolates a focused change until review and merge. Example: Develop one bug fix on a branch, review, merge, delete."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.021.v3.check",
+        "question": "Which branch type should normally be removed after its small feature merges?",
+        "options": [
+          "feature flag",
+          "feature branch",
+          "release branch",
+          "trunk-based development"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A short-lived branch isolates a focused change until review and merge."
+        ],
+        "explanation": "A short-lived branch isolates a focused change until review and merge. Example: Develop one bug fix on a branch, review, merge, delete."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate short-lived feature branches and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.022.v3",
+    "lesson_id": "kinetic.git_se.extension.022.v3",
+    "planning_id": "expand.git_se.022",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.branching_strategies",
+    "srs_concept_tag": "software_engineering.branching_strategies",
+    "title": "Maintenance branch for releases",
+    "domain": "git_se",
+    "description": "A release branch can stabilize a version while new work continues elsewhere, depending on team workflow.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Maintenance branch for releases",
+      "Use a disposable local project to demonstrate maintenance branch for releases and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Maintenance branch for releases",
+      "text": "A release branch can stabilize a version while new work continues elsewhere, depending on team workflow."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Apply only approved fixes to version 1.0 branch.",
+      "explanation": "A release branch can stabilize a version while new work continues elsewhere, depending on team workflow."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.022.v3.practice",
+        "question": "Which branch separates release stabilization from ongoing feature work?",
+        "options": [
+          "feature flag",
+          "release branch",
+          "feature branch",
+          "trunk-based development"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A release branch can stabilize a version while new work continues elsewhere, depending on team workflow."
+        ],
+        "explanation": "A release branch can stabilize a version while new work continues elsewhere, depending on team workflow. Example: Apply only approved fixes to version 1.0 branch."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.022.v3.check",
+        "question": "Which branch can carry maintenance fixes for an already released version?",
+        "options": [
+          "release branch",
+          "feature branch",
+          "trunk-based development",
+          "feature flag"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A release branch can stabilize a version while new work continues elsewhere, depending on team workflow."
+        ],
+        "explanation": "A release branch can stabilize a version while new work continues elsewhere, depending on team workflow. Example: Apply only approved fixes to version 1.0 branch."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate maintenance branch for releases and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.023.v3",
+    "lesson_id": "kinetic.git_se.extension.023.v3",
+    "planning_id": "expand.git_se.023",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.branching_strategies",
+    "srs_concept_tag": "software_engineering.branching_strategies",
+    "title": "Trunk-based integration",
+    "domain": "git_se",
+    "description": "Integrate small changes frequently into the mainline with automated checks and feature controls.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trunk-based integration",
+      "Use a disposable local project to demonstrate trunk-based integration and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Trunk-based integration",
+      "text": "Integrate small changes frequently into the mainline with automated checks and feature controls."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Developers merge small reviewed changes daily.",
+      "explanation": "Integrate small changes frequently into the mainline with automated checks and feature controls."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.023.v3.practice",
+        "question": "Which workflow favors frequent small integrations to a shared mainline?",
+        "options": [
+          "trunk-based development",
+          "feature branch",
+          "release branch",
+          "feature flag"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Integrate small changes frequently into the mainline with automated checks and feature controls."
+        ],
+        "explanation": "Integrate small changes frequently into the mainline with automated checks and feature controls. Example: Developers merge small reviewed changes daily."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.023.v3.check",
+        "question": "Which model avoids long-lived divergent feature branches?",
+        "options": [
+          "feature branch",
+          "release branch",
+          "feature flag",
+          "trunk-based development"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Integrate small changes frequently into the mainline with automated checks and feature controls."
+        ],
+        "explanation": "Integrate small changes frequently into the mainline with automated checks and feature controls. Example: Developers merge small reviewed changes daily."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate trunk-based integration and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.024.v3",
+    "lesson_id": "kinetic.git_se.extension.024.v3",
+    "planning_id": "expand.git_se.024",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.branching_strategies",
+    "srs_concept_tag": "software_engineering.branching_strategies",
+    "title": "Decouple rollout from deployment",
+    "domain": "git_se",
+    "description": "A feature flag controls runtime availability of behavior separately from deploying its code.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Decouple rollout from deployment",
+      "Use a disposable local project to demonstrate decouple rollout from deployment and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Decouple rollout from deployment",
+      "text": "A feature flag controls runtime availability of behavior separately from deploying its code."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Deploy feature disabled, then enable for selected users.",
+      "explanation": "A feature flag controls runtime availability of behavior separately from deploying its code."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.024.v3.practice",
+        "question": "What mechanism enables gradual activation without redeploying?",
+        "options": [
+          "feature branch",
+          "release branch",
+          "trunk-based development",
+          "feature flag"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A feature flag controls runtime availability of behavior separately from deploying its code."
+        ],
+        "explanation": "A feature flag controls runtime availability of behavior separately from deploying its code. Example: Deploy feature disabled, then enable for selected users."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.024.v3.check",
+        "question": "Which control separates release exposure from code deployment?",
+        "options": [
+          "release branch",
+          "trunk-based development",
+          "feature flag",
+          "feature branch"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A feature flag controls runtime availability of behavior separately from deploying its code."
+        ],
+        "explanation": "A feature flag controls runtime availability of behavior separately from deploying its code. Example: Deploy feature disabled, then enable for selected users."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate decouple rollout from deployment and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.025.v3",
+    "lesson_id": "kinetic.git_se.extension.025.v3",
+    "planning_id": "expand.git_se.025",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.merge_rebase",
+    "srs_concept_tag": "software_engineering.merge_rebase",
+    "title": "Fast-forward integration",
+    "domain": "git_se",
+    "description": "When target is ancestor of source, Git can advance target reference without creating merge commit.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fast-forward integration",
+      "Use a disposable local project to demonstrate fast-forward integration and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Fast-forward integration",
+      "text": "When target is ancestor of source, Git can advance target reference without creating merge commit."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Main has no new commits after feature branches.",
+      "explanation": "When target is ancestor of source, Git can advance target reference without creating merge commit."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.025.v3.practice",
+        "question": "Which merge mode advances a branch pointer along existing history?",
+        "options": [
+          "cherry-pick",
+          "git merge --abort",
+          "fast-forward merge",
+          "merge commit"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "When target is ancestor of source, Git can advance target reference without creating merge commit."
+        ],
+        "explanation": "When target is ancestor of source, Git can advance target reference without creating merge commit. Example: Main has no new commits after feature branches."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.025.v3.check",
+        "question": "Which integration needs no new merge commit when ancestry permits?",
+        "options": [
+          "git merge --abort",
+          "fast-forward merge",
+          "merge commit",
+          "cherry-pick"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "When target is ancestor of source, Git can advance target reference without creating merge commit."
+        ],
+        "explanation": "When target is ancestor of source, Git can advance target reference without creating merge commit. Example: Main has no new commits after feature branches."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate fast-forward integration and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.026.v3",
+    "lesson_id": "kinetic.git_se.extension.026.v3",
+    "planning_id": "expand.git_se.026",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.merge_rebase",
+    "srs_concept_tag": "software_engineering.merge_rebase",
+    "title": "Explicit merge commit history",
+    "domain": "git_se",
+    "description": "A normal non-fast-forward merge creates a commit with multiple parents representing combined histories.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explicit merge commit history",
+      "Use a disposable local project to demonstrate explicit merge commit history and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Explicit merge commit history",
+      "text": "A normal non-fast-forward merge creates a commit with multiple parents representing combined histories."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Main and feature diverged before successful merge.",
+      "explanation": "A normal non-fast-forward merge creates a commit with multiple parents representing combined histories."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.026.v3.practice",
+        "question": "Which commit records both integration parents?",
+        "options": [
+          "git merge --abort",
+          "merge commit",
+          "fast-forward merge",
+          "cherry-pick"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A normal non-fast-forward merge creates a commit with multiple parents representing combined histories."
+        ],
+        "explanation": "A normal non-fast-forward merge creates a commit with multiple parents representing combined histories. Example: Main and feature diverged before successful merge."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.026.v3.check",
+        "question": "Which history object represents a non-fast-forward branch merge?",
+        "options": [
+          "merge commit",
+          "fast-forward merge",
+          "cherry-pick",
+          "git merge --abort"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A normal non-fast-forward merge creates a commit with multiple parents representing combined histories."
+        ],
+        "explanation": "A normal non-fast-forward merge creates a commit with multiple parents representing combined histories. Example: Main and feature diverged before successful merge."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate explicit merge commit history and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.027.v3",
+    "lesson_id": "kinetic.git_se.extension.027.v3",
+    "planning_id": "expand.git_se.027",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.merge_rebase",
+    "srs_concept_tag": "software_engineering.merge_rebase",
+    "title": "Apply selected commit changes",
+    "domain": "git_se",
+    "description": "Cherry-pick applies the changes introduced by selected commits onto current branch, normally creating new commits.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Apply selected commit changes",
+      "Use a disposable local project to demonstrate apply selected commit changes and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Apply selected commit changes",
+      "text": "Cherry-pick applies the changes introduced by selected commits onto current branch, normally creating new commits."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Port one reviewed hotfix to maintenance branch.",
+      "explanation": "Cherry-pick applies the changes introduced by selected commits onto current branch, normally creating new commits."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.027.v3.practice",
+        "question": "Which command applies one selected commit's change to another branch?",
+        "options": [
+          "cherry-pick",
+          "fast-forward merge",
+          "merge commit",
+          "git merge --abort"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Cherry-pick applies the changes introduced by selected commits onto current branch, normally creating new commits."
+        ],
+        "explanation": "Cherry-pick applies the changes introduced by selected commits onto current branch, normally creating new commits. Example: Port one reviewed hotfix to maintenance branch."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.027.v3.check",
+        "question": "How bring only a chosen fix rather than merge whole branch?",
+        "options": [
+          "fast-forward merge",
+          "merge commit",
+          "git merge --abort",
+          "cherry-pick"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Cherry-pick applies the changes introduced by selected commits onto current branch, normally creating new commits."
+        ],
+        "explanation": "Cherry-pick applies the changes introduced by selected commits onto current branch, normally creating new commits. Example: Port one reviewed hotfix to maintenance branch."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate apply selected commit changes and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.028.v3",
+    "lesson_id": "kinetic.git_se.extension.028.v3",
+    "planning_id": "expand.git_se.028",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.merge_rebase",
+    "srs_concept_tag": "software_engineering.merge_rebase",
+    "title": "Abort an in-progress merge",
+    "domain": "git_se",
+    "description": "Abort attempts to restore pre-merge state when a merge is in progress; unrelated local changes may complicate restoration.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Abort an in-progress merge",
+      "Use a disposable local project to demonstrate abort an in-progress merge and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Abort an in-progress merge",
+      "text": "Abort attempts to restore pre-merge state when a merge is in progress; unrelated local changes may complicate restoration."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Conflicts found before merge commit; cancel merge.",
+      "explanation": "Abort attempts to restore pre-merge state when a merge is in progress; unrelated local changes may complicate restoration."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.028.v3.practice",
+        "question": "Which command cancels an uncommitted in-progress merge?",
+        "options": [
+          "fast-forward merge",
+          "merge commit",
+          "cherry-pick",
+          "git merge --abort"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Abort attempts to restore pre-merge state when a merge is in progress; unrelated local changes may complicate restoration."
+        ],
+        "explanation": "Abort attempts to restore pre-merge state when a merge is in progress; unrelated local changes may complicate restoration. Example: Conflicts found before merge commit; cancel merge."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.028.v3.check",
+        "question": "How leave a conflicted merge without resolving it?",
+        "options": [
+          "merge commit",
+          "cherry-pick",
+          "git merge --abort",
+          "fast-forward merge"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Abort attempts to restore pre-merge state when a merge is in progress; unrelated local changes may complicate restoration."
+        ],
+        "explanation": "Abort attempts to restore pre-merge state when a merge is in progress; unrelated local changes may complicate restoration. Example: Conflicts found before merge commit; cancel merge."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate abort an in-progress merge and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.029.v3",
+    "lesson_id": "kinetic.git_se.extension.029.v3",
+    "planning_id": "expand.git_se.029",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_unit",
+    "srs_concept_tag": "software_engineering.testing_unit",
+    "title": "Boundary-value unit tests",
+    "domain": "git_se",
+    "description": "Test input values at and around contract boundaries where comparison errors often occur.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boundary-value unit tests",
+      "Use a disposable local project to demonstrate boundary-value unit tests and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Boundary-value unit tests",
+      "text": "Test input values at and around contract boundaries where comparison errors often occur."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "For minimum age 18 test 17,18,19.",
+      "explanation": "Test input values at and around contract boundaries where comparison errors often occur."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.029.v3.practice",
+        "question": "Which technique targets off-by-one conditions?",
+        "options": [
+          "stub",
+          "fake",
+          "boundary testing",
+          "equivalence partitioning"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Test input values at and around contract boundaries where comparison errors often occur."
+        ],
+        "explanation": "Test input values at and around contract boundaries where comparison errors often occur. Example: For minimum age 18 test 17,18,19."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.029.v3.check",
+        "question": "Which test design checks immediately below and above a limit?",
+        "options": [
+          "fake",
+          "boundary testing",
+          "equivalence partitioning",
+          "stub"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Test input values at and around contract boundaries where comparison errors often occur."
+        ],
+        "explanation": "Test input values at and around contract boundaries where comparison errors often occur. Example: For minimum age 18 test 17,18,19."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate boundary-value unit tests and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.030.v3",
+    "lesson_id": "kinetic.git_se.extension.030.v3",
+    "planning_id": "expand.git_se.030",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_unit",
+    "srs_concept_tag": "software_engineering.testing_unit",
+    "title": "Partition input cases",
+    "domain": "git_se",
+    "description": "Group inputs expected to behave alike and choose representative cases while preserving important boundaries.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Partition input cases",
+      "Use a disposable local project to demonstrate partition input cases and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Partition input cases",
+      "text": "Group inputs expected to behave alike and choose representative cases while preserving important boundaries."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Password policy partitions empty, too short and valid lengths.",
+      "explanation": "Group inputs expected to behave alike and choose representative cases while preserving important boundaries."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.030.v3.practice",
+        "question": "Which technique groups inputs by expected behavior?",
+        "options": [
+          "fake",
+          "equivalence partitioning",
+          "boundary testing",
+          "stub"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Group inputs expected to behave alike and choose representative cases while preserving important boundaries."
+        ],
+        "explanation": "Group inputs expected to behave alike and choose representative cases while preserving important boundaries. Example: Password policy partitions empty, too short and valid lengths."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.030.v3.check",
+        "question": "Which method selects a representative from each behavioral input class?",
+        "options": [
+          "equivalence partitioning",
+          "boundary testing",
+          "stub",
+          "fake"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Group inputs expected to behave alike and choose representative cases while preserving important boundaries."
+        ],
+        "explanation": "Group inputs expected to behave alike and choose representative cases while preserving important boundaries. Example: Password policy partitions empty, too short and valid lengths."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate partition input cases and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.031.v3",
+    "lesson_id": "kinetic.git_se.extension.031.v3",
+    "planning_id": "expand.git_se.031",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_unit",
+    "srs_concept_tag": "software_engineering.testing_unit",
+    "title": "Test doubles supplying known responses",
+    "domain": "git_se",
+    "description": "A stub supplies predetermined collaborator responses without necessarily verifying interactions.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test doubles supplying known responses",
+      "Use a disposable local project to demonstrate test doubles supplying known responses and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Test doubles supplying known responses",
+      "text": "A stub supplies predetermined collaborator responses without necessarily verifying interactions."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Repository stub returns a fixed customer.",
+      "explanation": "A stub supplies predetermined collaborator responses without necessarily verifying interactions."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.031.v3.practice",
+        "question": "Which double returns controlled responses to isolate a unit?",
+        "options": [
+          "stub",
+          "boundary testing",
+          "equivalence partitioning",
+          "fake"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A stub supplies predetermined collaborator responses without necessarily verifying interactions."
+        ],
+        "explanation": "A stub supplies predetermined collaborator responses without necessarily verifying interactions. Example: Repository stub returns a fixed customer."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.031.v3.check",
+        "question": "What double simulates a dependency's response for a test?",
+        "options": [
+          "boundary testing",
+          "equivalence partitioning",
+          "fake",
+          "stub"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A stub supplies predetermined collaborator responses without necessarily verifying interactions."
+        ],
+        "explanation": "A stub supplies predetermined collaborator responses without necessarily verifying interactions. Example: Repository stub returns a fixed customer."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate test doubles supplying known responses and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.032.v3",
+    "lesson_id": "kinetic.git_se.extension.032.v3",
+    "planning_id": "expand.git_se.032",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_unit",
+    "srs_concept_tag": "software_engineering.testing_unit",
+    "title": "Stateful lightweight dependency replacement",
+    "domain": "git_se",
+    "description": "A fake provides a working simplified implementation, often in memory, without production infrastructure.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stateful lightweight dependency replacement",
+      "Use a disposable local project to demonstrate stateful lightweight dependency replacement and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Stateful lightweight dependency replacement",
+      "text": "A fake provides a working simplified implementation, often in memory, without production infrastructure."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "An in-memory repository implements save and find.",
+      "explanation": "A fake provides a working simplified implementation, often in memory, without production infrastructure."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.032.v3.practice",
+        "question": "Which double is a functional simplified implementation?",
+        "options": [
+          "boundary testing",
+          "equivalence partitioning",
+          "stub",
+          "fake"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A fake provides a working simplified implementation, often in memory, without production infrastructure."
+        ],
+        "explanation": "A fake provides a working simplified implementation, often in memory, without production infrastructure. Example: An in-memory repository implements save and find."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.032.v3.check",
+        "question": "Which replacement can store test data without a real database?",
+        "options": [
+          "equivalence partitioning",
+          "stub",
+          "fake",
+          "boundary testing"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A fake provides a working simplified implementation, often in memory, without production infrastructure."
+        ],
+        "explanation": "A fake provides a working simplified implementation, often in memory, without production infrastructure. Example: An in-memory repository implements save and find."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate stateful lightweight dependency replacement and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.033.v3",
+    "lesson_id": "kinetic.git_se.extension.033.v3",
+    "planning_id": "expand.git_se.033",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_integration",
+    "srs_concept_tag": "software_engineering.testing_integration",
+    "title": "Real component interaction check",
+    "domain": "git_se",
+    "description": "Integration tests exercise collaboration between components, including serialization and resource boundaries.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Real component interaction check",
+      "Use a disposable local project to demonstrate real component interaction check and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Real component interaction check",
+      "text": "Integration tests exercise collaboration between components, including serialization and resource boundaries."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "HTTP handler writes to test PostgreSQL and reads persisted row.",
+      "explanation": "Integration tests exercise collaboration between components, including serialization and resource boundaries."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.033.v3.practice",
+        "question": "Which test checks real API-to-database collaboration?",
+        "options": [
+          "migration test",
+          "transaction integration test",
+          "integration test",
+          "contract test"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Integration tests exercise collaboration between components, including serialization and resource boundaries."
+        ],
+        "explanation": "Integration tests exercise collaboration between components, including serialization and resource boundaries. Example: HTTP handler writes to test PostgreSQL and reads persisted row."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.033.v3.check",
+        "question": "Which test validates interaction between service and repository?",
+        "options": [
+          "transaction integration test",
+          "integration test",
+          "contract test",
+          "migration test"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Integration tests exercise collaboration between components, including serialization and resource boundaries."
+        ],
+        "explanation": "Integration tests exercise collaboration between components, including serialization and resource boundaries. Example: HTTP handler writes to test PostgreSQL and reads persisted row."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate real component interaction check and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.034.v3",
+    "lesson_id": "kinetic.git_se.extension.034.v3",
+    "planning_id": "expand.git_se.034",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_integration",
+    "srs_concept_tag": "software_engineering.testing_integration",
+    "title": "Consumer provider interface agreement",
+    "domain": "git_se",
+    "description": "Contract tests check agreed request/response or message expectations between collaborating components.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Consumer provider interface agreement",
+      "Use a disposable local project to demonstrate consumer provider interface agreement and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Consumer provider interface agreement",
+      "text": "Contract tests check agreed request/response or message expectations between collaborating components."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Provider verifies required response fields used by consumer.",
+      "explanation": "Contract tests check agreed request/response or message expectations between collaborating components."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.034.v3.practice",
+        "question": "Which test detects incompatible API shape changes?",
+        "options": [
+          "transaction integration test",
+          "contract test",
+          "integration test",
+          "migration test"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Contract tests check agreed request/response or message expectations between collaborating components."
+        ],
+        "explanation": "Contract tests check agreed request/response or message expectations between collaborating components. Example: Provider verifies required response fields used by consumer."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.034.v3.check",
+        "question": "Which test verifies assumptions shared between consumer and provider?",
+        "options": [
+          "contract test",
+          "integration test",
+          "migration test",
+          "transaction integration test"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Contract tests check agreed request/response or message expectations between collaborating components."
+        ],
+        "explanation": "Contract tests check agreed request/response or message expectations between collaborating components. Example: Provider verifies required response fields used by consumer."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate consumer provider interface agreement and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.035.v3",
+    "lesson_id": "kinetic.git_se.extension.035.v3",
+    "planning_id": "expand.git_se.035",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_integration",
+    "srs_concept_tag": "software_engineering.testing_integration",
+    "title": "Backward-compatible database change",
+    "domain": "git_se",
+    "description": "Test schema upgrades and data preservation on representative prior state before deployment.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Backward-compatible database change",
+      "Use a disposable local project to demonstrate backward-compatible database change and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Backward-compatible database change",
+      "text": "Test schema upgrades and data preservation on representative prior state before deployment."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Apply migration to a fixture database and verify old rows remain readable.",
+      "explanation": "Test schema upgrades and data preservation on representative prior state before deployment."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.035.v3.practice",
+        "question": "Which test validates schema transition from old version?",
+        "options": [
+          "migration test",
+          "integration test",
+          "contract test",
+          "transaction integration test"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Test schema upgrades and data preservation on representative prior state before deployment."
+        ],
+        "explanation": "Test schema upgrades and data preservation on representative prior state before deployment. Example: Apply migration to a fixture database and verify old rows remain readable."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.035.v3.check",
+        "question": "Which test checks data preservation during a schema upgrade?",
+        "options": [
+          "integration test",
+          "contract test",
+          "transaction integration test",
+          "migration test"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Test schema upgrades and data preservation on representative prior state before deployment."
+        ],
+        "explanation": "Test schema upgrades and data preservation on representative prior state before deployment. Example: Apply migration to a fixture database and verify old rows remain readable."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate backward-compatible database change and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.036.v3",
+    "lesson_id": "kinetic.git_se.extension.036.v3",
+    "planning_id": "expand.git_se.036",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_integration",
+    "srs_concept_tag": "software_engineering.testing_integration",
+    "title": "Transaction rollback verification",
+    "domain": "git_se",
+    "description": "Use actual database transactions to verify partial failures undo intended writes and preserve constraints.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Transaction rollback verification",
+      "Use a disposable local project to demonstrate transaction rollback verification and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Transaction rollback verification",
+      "text": "Use actual database transactions to verify partial failures undo intended writes and preserve constraints."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Force second transfer update to fail; assert first was undone.",
+      "explanation": "Use actual database transactions to verify partial failures undo intended writes and preserve constraints."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.036.v3.practice",
+        "question": "Which test verifies real rollback across related writes?",
+        "options": [
+          "integration test",
+          "contract test",
+          "migration test",
+          "transaction integration test"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Use actual database transactions to verify partial failures undo intended writes and preserve constraints."
+        ],
+        "explanation": "Use actual database transactions to verify partial failures undo intended writes and preserve constraints. Example: Force second transfer update to fail; assert first was undone."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.036.v3.check",
+        "question": "Which test checks transactional atomicity beyond a mocked repository?",
+        "options": [
+          "contract test",
+          "migration test",
+          "transaction integration test",
+          "integration test"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Use actual database transactions to verify partial failures undo intended writes and preserve constraints."
+        ],
+        "explanation": "Use actual database transactions to verify partial failures undo intended writes and preserve constraints. Example: Force second transfer update to fail; assert first was undone."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate transaction rollback verification and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.037.v3",
+    "lesson_id": "kinetic.git_se.extension.037.v3",
+    "planning_id": "expand.git_se.037",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_e2e",
+    "srs_concept_tag": "software_engineering.testing_e2e",
+    "title": "Full user journey check",
+    "domain": "git_se",
+    "description": "Exercise the deployed or realistic system through the user's interface across relevant components.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Full user journey check",
+      "Use a disposable local project to demonstrate full user journey check and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Full user journey check",
+      "text": "Exercise the deployed or realistic system through the user's interface across relevant components."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Sign in, complete a lesson and reload to confirm progress.",
+      "explanation": "Exercise the deployed or realistic system through the user's interface across relevant components."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.037.v3.practice",
+        "question": "Which test covers the full student journey across UI and backend?",
+        "options": [
+          "regression test",
+          "flaky test",
+          "end-to-end test",
+          "smoke test"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Exercise the deployed or realistic system through the user's interface across relevant components."
+        ],
+        "explanation": "Exercise the deployed or realistic system through the user's interface across relevant components. Example: Sign in, complete a lesson and reload to confirm progress."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.037.v3.check",
+        "question": "Which test validates user-visible completion rather than one isolated function?",
+        "options": [
+          "flaky test",
+          "end-to-end test",
+          "smoke test",
+          "regression test"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Exercise the deployed or realistic system through the user's interface across relevant components."
+        ],
+        "explanation": "Exercise the deployed or realistic system through the user's interface across relevant components. Example: Sign in, complete a lesson and reload to confirm progress."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate full user journey check and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.038.v3",
+    "lesson_id": "kinetic.git_se.extension.038.v3",
+    "planning_id": "expand.git_se.038",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_e2e",
+    "srs_concept_tag": "software_engineering.testing_e2e",
+    "title": "Minimal critical-path verification",
+    "domain": "git_se",
+    "description": "A smoke test quickly checks essential functions after a build or deployment.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Minimal critical-path verification",
+      "Use a disposable local project to demonstrate minimal critical-path verification and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Minimal critical-path verification",
+      "text": "A smoke test quickly checks essential functions after a build or deployment."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Check health endpoint, login and one key route.",
+      "explanation": "A smoke test quickly checks essential functions after a build or deployment."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.038.v3.practice",
+        "question": "Which quick test confirms a build is basically usable?",
+        "options": [
+          "flaky test",
+          "smoke test",
+          "end-to-end test",
+          "regression test"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A smoke test quickly checks essential functions after a build or deployment."
+        ],
+        "explanation": "A smoke test quickly checks essential functions after a build or deployment. Example: Check health endpoint, login and one key route."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.038.v3.check",
+        "question": "Which post-deploy test checks a few critical paths before deeper testing?",
+        "options": [
+          "smoke test",
+          "end-to-end test",
+          "regression test",
+          "flaky test"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A smoke test quickly checks essential functions after a build or deployment."
+        ],
+        "explanation": "A smoke test quickly checks essential functions after a build or deployment. Example: Check health endpoint, login and one key route."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate minimal critical-path verification and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.039.v3",
+    "lesson_id": "kinetic.git_se.extension.039.v3",
+    "planning_id": "expand.git_se.039",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_e2e",
+    "srs_concept_tag": "software_engineering.testing_e2e",
+    "title": "Previously fixed bug guard",
+    "domain": "git_se",
+    "description": "A regression test protects specific behavior from breaking again after changes.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Previously fixed bug guard",
+      "Use a disposable local project to demonstrate previously fixed bug guard and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Previously fixed bug guard",
+      "text": "A regression test protects specific behavior from breaking again after changes."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Reproduce previous duplicate payment bug and assert one payment record.",
+      "explanation": "A regression test protects specific behavior from breaking again after changes."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.039.v3.practice",
+        "question": "Which test guards against a known fixed defect recurring?",
+        "options": [
+          "regression test",
+          "end-to-end test",
+          "smoke test",
+          "flaky test"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A regression test protects specific behavior from breaking again after changes."
+        ],
+        "explanation": "A regression test protects specific behavior from breaking again after changes. Example: Reproduce previous duplicate payment bug and assert one payment record."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.039.v3.check",
+        "question": "Which test preserves prior behavior when unrelated code changes?",
+        "options": [
+          "end-to-end test",
+          "smoke test",
+          "flaky test",
+          "regression test"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A regression test protects specific behavior from breaking again after changes."
+        ],
+        "explanation": "A regression test protects specific behavior from breaking again after changes. Example: Reproduce previous duplicate payment bug and assert one payment record."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate previously fixed bug guard and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.040.v3",
+    "lesson_id": "kinetic.git_se.extension.040.v3",
+    "planning_id": "expand.git_se.040",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_e2e",
+    "srs_concept_tag": "software_engineering.testing_e2e",
+    "title": "Unreliable test diagnosis",
+    "domain": "git_se",
+    "description": "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unreliable test diagnosis",
+      "Use a disposable local project to demonstrate unreliable test diagnosis and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Unreliable test diagnosis",
+      "text": "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "A fixed sleep occasionally expires before server responds.",
+      "explanation": "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.040.v3.practice",
+        "question": "What is a test with inconsistent outcomes on same code called?",
+        "options": [
+          "end-to-end test",
+          "smoke test",
+          "regression test",
+          "flaky test"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment."
+        ],
+        "explanation": "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment. Example: A fixed sleep occasionally expires before server responds."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.040.v3.check",
+        "question": "Which test problem indicates nondeterminism rather than reliable defect evidence?",
+        "options": [
+          "smoke test",
+          "regression test",
+          "flaky test",
+          "end-to-end test"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment."
+        ],
+        "explanation": "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment. Example: A fixed sleep occasionally expires before server responds."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate unreliable test diagnosis and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.041.v3",
+    "lesson_id": "kinetic.git_se.extension.041.v3",
+    "planning_id": "expand.git_se.041",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.test_driven_development",
+    "srs_concept_tag": "software_engineering.test_driven_development",
+    "title": "Red phase",
+    "domain": "git_se",
+    "description": "In TDD, first write a focused test that fails for the missing behavior for the intended reason.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Red phase",
+      "Use a disposable local project to demonstrate red phase and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Red phase",
+      "text": "In TDD, first write a focused test that fails for the missing behavior for the intended reason."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "A new validation test fails because validation does not exist.",
+      "explanation": "In TDD, first write a focused test that fails for the missing behavior for the intended reason."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.041.v3.practice",
+        "question": "Which TDD phase demonstrates missing behavior?",
+        "options": [
+          "refactor",
+          "Arrange-Act-Assert",
+          "red",
+          "green"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "In TDD, first write a focused test that fails for the missing behavior for the intended reason."
+        ],
+        "explanation": "In TDD, first write a focused test that fails for the missing behavior for the intended reason. Example: A new validation test fails because validation does not exist."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.041.v3.check",
+        "question": "Which phase comes before implementing the minimal fix?",
+        "options": [
+          "Arrange-Act-Assert",
+          "red",
+          "green",
+          "refactor"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "In TDD, first write a focused test that fails for the missing behavior for the intended reason."
+        ],
+        "explanation": "In TDD, first write a focused test that fails for the missing behavior for the intended reason. Example: A new validation test fails because validation does not exist."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate red phase and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.042.v3",
+    "lesson_id": "kinetic.git_se.extension.042.v3",
+    "planning_id": "expand.git_se.042",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.test_driven_development",
+    "srs_concept_tag": "software_engineering.test_driven_development",
+    "title": "Green phase",
+    "domain": "git_se",
+    "description": "Implement enough behavior to pass the focused tests without adding unrelated features.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Green phase",
+      "Use a disposable local project to demonstrate green phase and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Green phase",
+      "text": "Implement enough behavior to pass the focused tests without adding unrelated features."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Add minimum validation needed to satisfy contract test.",
+      "explanation": "Implement enough behavior to pass the focused tests without adding unrelated features."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.042.v3.practice",
+        "question": "Which TDD phase makes failing tests pass?",
+        "options": [
+          "Arrange-Act-Assert",
+          "green",
+          "red",
+          "refactor"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Implement enough behavior to pass the focused tests without adding unrelated features."
+        ],
+        "explanation": "Implement enough behavior to pass the focused tests without adding unrelated features. Example: Add minimum validation needed to satisfy contract test."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.042.v3.check",
+        "question": "Which phase implements behavior after confirming failure?",
+        "options": [
+          "green",
+          "red",
+          "refactor",
+          "Arrange-Act-Assert"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Implement enough behavior to pass the focused tests without adding unrelated features."
+        ],
+        "explanation": "Implement enough behavior to pass the focused tests without adding unrelated features. Example: Add minimum validation needed to satisfy contract test."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate green phase and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.043.v3",
+    "lesson_id": "kinetic.git_se.extension.043.v3",
+    "planning_id": "expand.git_se.043",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.test_driven_development",
+    "srs_concept_tag": "software_engineering.test_driven_development",
+    "title": "Refactor phase",
+    "domain": "git_se",
+    "description": "Improve internal structure while preserving observable behavior, supported by passing tests.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Refactor phase",
+      "Use a disposable local project to demonstrate refactor phase and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Refactor phase",
+      "text": "Improve internal structure while preserving observable behavior, supported by passing tests."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Extract repeated validation while keeping test outcomes unchanged.",
+      "explanation": "Improve internal structure while preserving observable behavior, supported by passing tests."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.043.v3.practice",
+        "question": "Which TDD phase improves design without changing behavior?",
+        "options": [
+          "refactor",
+          "red",
+          "green",
+          "Arrange-Act-Assert"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Improve internal structure while preserving observable behavior, supported by passing tests."
+        ],
+        "explanation": "Improve internal structure while preserving observable behavior, supported by passing tests. Example: Extract repeated validation while keeping test outcomes unchanged."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.043.v3.check",
+        "question": "Which step follows passing tests and cleans implementation?",
+        "options": [
+          "red",
+          "green",
+          "Arrange-Act-Assert",
+          "refactor"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Improve internal structure while preserving observable behavior, supported by passing tests."
+        ],
+        "explanation": "Improve internal structure while preserving observable behavior, supported by passing tests. Example: Extract repeated validation while keeping test outcomes unchanged."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate refactor phase and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.044.v3",
+    "lesson_id": "kinetic.git_se.extension.044.v3",
+    "planning_id": "expand.git_se.044",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.test_driven_development",
+    "srs_concept_tag": "software_engineering.test_driven_development",
+    "title": "Arrange act assert structure",
+    "domain": "git_se",
+    "description": "Organize a unit test into fixture setup, one behavior execution and outcome verification.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Arrange act assert structure",
+      "Use a disposable local project to demonstrate arrange act assert structure and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Arrange act assert structure",
+      "text": "Organize a unit test into fixture setup, one behavior execution and outcome verification."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Create account, deposit, assert new balance.",
+      "explanation": "Organize a unit test into fixture setup, one behavior execution and outcome verification."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.044.v3.practice",
+        "question": "Which test structure separates setup, execution and verification?",
+        "options": [
+          "red",
+          "green",
+          "refactor",
+          "Arrange-Act-Assert"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Organize a unit test into fixture setup, one behavior execution and outcome verification."
+        ],
+        "explanation": "Organize a unit test into fixture setup, one behavior execution and outcome verification. Example: Create account, deposit, assert new balance."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.044.v3.check",
+        "question": "What pattern names the three common test sections?",
+        "options": [
+          "green",
+          "refactor",
+          "Arrange-Act-Assert",
+          "red"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Organize a unit test into fixture setup, one behavior execution and outcome verification."
+        ],
+        "explanation": "Organize a unit test into fixture setup, one behavior execution and outcome verification. Example: Create account, deposit, assert new balance."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate arrange act assert structure and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.045.v3",
+    "lesson_id": "kinetic.git_se.extension.045.v3",
+    "planning_id": "expand.git_se.045",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.ci_cd_pipelines",
+    "srs_concept_tag": "software_engineering.ci_cd_pipelines",
+    "title": "Automated build checks on integration",
+    "domain": "git_se",
+    "description": "CI integrates changes frequently and automatically checks build, tests and other defined gates.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Automated build checks on integration",
+      "Use a disposable local project to demonstrate automated build checks on integration and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Automated build checks on integration",
+      "text": "CI integrates changes frequently and automatically checks build, tests and other defined gates."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "A pull request triggers typecheck and tests.",
+      "explanation": "CI integrates changes frequently and automatically checks build, tests and other defined gates."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.045.v3.practice",
+        "question": "Which practice automatically validates incoming code changes?",
+        "options": [
+          "continuous deployment",
+          "immutable artifact",
+          "continuous integration",
+          "continuous delivery"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "CI integrates changes frequently and automatically checks build, tests and other defined gates."
+        ],
+        "explanation": "CI integrates changes frequently and automatically checks build, tests and other defined gates. Example: A pull request triggers typecheck and tests."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.045.v3.check",
+        "question": "Which practice aims to detect integration problems early?",
+        "options": [
+          "immutable artifact",
+          "continuous integration",
+          "continuous delivery",
+          "continuous deployment"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "CI integrates changes frequently and automatically checks build, tests and other defined gates."
+        ],
+        "explanation": "CI integrates changes frequently and automatically checks build, tests and other defined gates. Example: A pull request triggers typecheck and tests."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate automated build checks on integration and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.046.v3",
+    "lesson_id": "kinetic.git_se.extension.046.v3",
+    "planning_id": "expand.git_se.046",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.ci_cd_pipelines",
+    "srs_concept_tag": "software_engineering.ci_cd_pipelines",
+    "title": "Deployable state with approval",
+    "domain": "git_se",
+    "description": "Continuous delivery keeps verified changes deployable; production deployment can require approval.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Deployable state with approval",
+      "Use a disposable local project to demonstrate deployable state with approval and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Deployable state with approval",
+      "text": "Continuous delivery keeps verified changes deployable; production deployment can require approval."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Pipeline prepares release artifact and waits for a manual production gate.",
+      "explanation": "Continuous delivery keeps verified changes deployable; production deployment can require approval."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.046.v3.practice",
+        "question": "Which practice keeps code deployable while allowing a manual release decision?",
+        "options": [
+          "immutable artifact",
+          "continuous delivery",
+          "continuous integration",
+          "continuous deployment"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Continuous delivery keeps verified changes deployable; production deployment can require approval."
+        ],
+        "explanation": "Continuous delivery keeps verified changes deployable; production deployment can require approval. Example: Pipeline prepares release artifact and waits for a manual production gate."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.046.v3.check",
+        "question": "Which approach differs from automatic production deployment?",
+        "options": [
+          "continuous delivery",
+          "continuous integration",
+          "continuous deployment",
+          "immutable artifact"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Continuous delivery keeps verified changes deployable; production deployment can require approval."
+        ],
+        "explanation": "Continuous delivery keeps verified changes deployable; production deployment can require approval. Example: Pipeline prepares release artifact and waits for a manual production gate."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate deployable state with approval and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.047.v3",
+    "lesson_id": "kinetic.git_se.extension.047.v3",
+    "planning_id": "expand.git_se.047",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.ci_cd_pipelines",
+    "srs_concept_tag": "software_engineering.ci_cd_pipelines",
+    "title": "Automatic production rollout",
+    "domain": "git_se",
+    "description": "Continuous deployment automatically releases changes passing defined production gates under its policy.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Automatic production rollout",
+      "Use a disposable local project to demonstrate automatic production rollout and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Automatic production rollout",
+      "text": "Continuous deployment automatically releases changes passing defined production gates under its policy."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Every accepted mainline change passes tests and deploys automatically.",
+      "explanation": "Continuous deployment automatically releases changes passing defined production gates under its policy."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.047.v3.practice",
+        "question": "Which practice deploys qualifying changes without a manual release step?",
+        "options": [
+          "continuous deployment",
+          "continuous integration",
+          "continuous delivery",
+          "immutable artifact"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Continuous deployment automatically releases changes passing defined production gates under its policy."
+        ],
+        "explanation": "Continuous deployment automatically releases changes passing defined production gates under its policy. Example: Every accepted mainline change passes tests and deploys automatically."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.047.v3.check",
+        "question": "Which delivery approach automatically releases successful pipeline changes?",
+        "options": [
+          "continuous integration",
+          "continuous delivery",
+          "immutable artifact",
+          "continuous deployment"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Continuous deployment automatically releases changes passing defined production gates under its policy."
+        ],
+        "explanation": "Continuous deployment automatically releases changes passing defined production gates under its policy. Example: Every accepted mainline change passes tests and deploys automatically."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate automatic production rollout and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.048.v3",
+    "lesson_id": "kinetic.git_se.extension.048.v3",
+    "planning_id": "expand.git_se.048",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.ci_cd_pipelines",
+    "srs_concept_tag": "software_engineering.ci_cd_pipelines",
+    "title": "Build output reuse",
+    "domain": "git_se",
+    "description": "Promote the same identified build artifact across environments to avoid rebuilding different content for production.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Build output reuse",
+      "Use a disposable local project to demonstrate build output reuse and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Build output reuse",
+      "text": "Promote the same identified build artifact across environments to avoid rebuilding different content for production."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Test image digest X, deploy image digest X.",
+      "explanation": "Promote the same identified build artifact across environments to avoid rebuilding different content for production."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.048.v3.practice",
+        "question": "Which strategy preserves tested binary identity across stages?",
+        "options": [
+          "continuous integration",
+          "continuous delivery",
+          "continuous deployment",
+          "immutable artifact"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Promote the same identified build artifact across environments to avoid rebuilding different content for production."
+        ],
+        "explanation": "Promote the same identified build artifact across environments to avoid rebuilding different content for production. Example: Test image digest X, deploy image digest X."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.048.v3.check",
+        "question": "Which artifact property avoids untracked rebuild differences?",
+        "options": [
+          "continuous delivery",
+          "continuous deployment",
+          "immutable artifact",
+          "continuous integration"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Promote the same identified build artifact across environments to avoid rebuilding different content for production."
+        ],
+        "explanation": "Promote the same identified build artifact across environments to avoid rebuilding different content for production. Example: Test image digest X, deploy image digest X."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate build output reuse and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.049.v3",
+    "lesson_id": "kinetic.git_se.extension.049.v3",
+    "planning_id": "expand.git_se.049",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.docker_basics",
+    "srs_concept_tag": "software_engineering.docker_basics",
+    "title": "Container image versus instance",
+    "domain": "git_se",
+    "description": "An image is a packaged filesystem and metadata template; a container is a running or stopped instance derived from it.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Container image versus instance",
+      "Use a disposable local project to demonstrate container image versus instance and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Container image versus instance",
+      "text": "An image is a packaged filesystem and metadata template; a container is a running or stopped instance derived from it."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Build one image and start two containers from it.",
+      "explanation": "An image is a packaged filesystem and metadata template; a container is a running or stopped instance derived from it."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.049.v3.practice",
+        "question": "Which object is the reusable template rather than running instance?",
+        "options": [
+          "multi-stage build",
+          "environment variable",
+          "image",
+          "volume"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "An image is a packaged filesystem and metadata template; a container is a running or stopped instance derived from it."
+        ],
+        "explanation": "An image is a packaged filesystem and metadata template; a container is a running or stopped instance derived from it. Example: Build one image and start two containers from it."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.049.v3.check",
+        "question": "What does docker build produce?",
+        "options": [
+          "environment variable",
+          "image",
+          "volume",
+          "multi-stage build"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "An image is a packaged filesystem and metadata template; a container is a running or stopped instance derived from it."
+        ],
+        "explanation": "An image is a packaged filesystem and metadata template; a container is a running or stopped instance derived from it. Example: Build one image and start two containers from it."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate container image versus instance and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.050.v3",
+    "lesson_id": "kinetic.git_se.extension.050.v3",
+    "planning_id": "expand.git_se.050",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.docker_basics",
+    "srs_concept_tag": "software_engineering.docker_basics",
+    "title": "Preserve data beyond container lifetime",
+    "domain": "git_se",
+    "description": "A volume provides storage outside a container's disposable writable layer under engine semantics.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Preserve data beyond container lifetime",
+      "Use a disposable local project to demonstrate preserve data beyond container lifetime and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Preserve data beyond container lifetime",
+      "text": "A volume provides storage outside a container's disposable writable layer under engine semantics."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Database data is kept in a named volume.",
+      "explanation": "A volume provides storage outside a container's disposable writable layer under engine semantics."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.050.v3.practice",
+        "question": "Which mechanism persists data across container replacement?",
+        "options": [
+          "environment variable",
+          "volume",
+          "image",
+          "multi-stage build"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A volume provides storage outside a container's disposable writable layer under engine semantics."
+        ],
+        "explanation": "A volume provides storage outside a container's disposable writable layer under engine semantics. Example: Database data is kept in a named volume."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.050.v3.check",
+        "question": "Which storage resource avoids tying database state to writable container layer?",
+        "options": [
+          "volume",
+          "image",
+          "multi-stage build",
+          "environment variable"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "A volume provides storage outside a container's disposable writable layer under engine semantics."
+        ],
+        "explanation": "A volume provides storage outside a container's disposable writable layer under engine semantics. Example: Database data is kept in a named volume."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate preserve data beyond container lifetime and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.051.v3",
+    "lesson_id": "kinetic.git_se.extension.051.v3",
+    "planning_id": "expand.git_se.051",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.docker_basics",
+    "srs_concept_tag": "software_engineering.docker_basics",
+    "title": "Container build stages",
+    "domain": "git_se",
+    "description": "Use separate build and final stages to copy necessary artifacts into a smaller runtime image.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Container build stages",
+      "Use a disposable local project to demonstrate container build stages and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Container build stages",
+      "text": "Use separate build and final stages to copy necessary artifacts into a smaller runtime image."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Compile in SDK image then copy output into runtime image.",
+      "explanation": "Use separate build and final stages to copy necessary artifacts into a smaller runtime image."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.051.v3.practice",
+        "question": "Which Dockerfile technique separates compiler tools from runtime?",
+        "options": [
+          "multi-stage build",
+          "image",
+          "volume",
+          "environment variable"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Use separate build and final stages to copy necessary artifacts into a smaller runtime image."
+        ],
+        "explanation": "Use separate build and final stages to copy necessary artifacts into a smaller runtime image. Example: Compile in SDK image then copy output into runtime image."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.051.v3.check",
+        "question": "Which build technique reduces final image dependencies?",
+        "options": [
+          "image",
+          "volume",
+          "environment variable",
+          "multi-stage build"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Use separate build and final stages to copy necessary artifacts into a smaller runtime image."
+        ],
+        "explanation": "Use separate build and final stages to copy necessary artifacts into a smaller runtime image. Example: Compile in SDK image then copy output into runtime image."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate container build stages and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.052.v3",
+    "lesson_id": "kinetic.git_se.extension.052.v3",
+    "planning_id": "expand.git_se.052",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.docker_basics",
+    "srs_concept_tag": "software_engineering.docker_basics",
+    "title": "Runtime configuration injection",
+    "domain": "git_se",
+    "description": "Environment variables can supply runtime configuration; secrets need appropriate secure handling and must not be baked into images.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Runtime configuration injection",
+      "Use a disposable local project to demonstrate runtime configuration injection and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Runtime configuration injection",
+      "text": "Environment variables can supply runtime configuration; secrets need appropriate secure handling and must not be baked into images."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Set DATABASE_URL at deployment rather than embedding credentials in Dockerfile.",
+      "explanation": "Environment variables can supply runtime configuration; secrets need appropriate secure handling and must not be baked into images."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.052.v3.practice",
+        "question": "Which runtime mechanism supplies configuration outside source code?",
+        "options": [
+          "image",
+          "volume",
+          "multi-stage build",
+          "environment variable"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Environment variables can supply runtime configuration; secrets need appropriate secure handling and must not be baked into images."
+        ],
+        "explanation": "Environment variables can supply runtime configuration; secrets need appropriate secure handling and must not be baked into images. Example: Set DATABASE_URL at deployment rather than embedding credentials in Dockerfile."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.052.v3.check",
+        "question": "Which setting can configure endpoint per environment without rebuilding image?",
+        "options": [
+          "volume",
+          "multi-stage build",
+          "environment variable",
+          "image"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Environment variables can supply runtime configuration; secrets need appropriate secure handling and must not be baked into images."
+        ],
+        "explanation": "Environment variables can supply runtime configuration; secrets need appropriate secure handling and must not be baked into images. Example: Set DATABASE_URL at deployment rather than embedding credentials in Dockerfile."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate runtime configuration injection and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.053.v3",
+    "lesson_id": "kinetic.git_se.extension.053.v3",
+    "planning_id": "expand.git_se.053",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.deployment_strategies",
+    "srs_concept_tag": "software_engineering.deployment_strategies",
+    "title": "Two parallel environments switch",
+    "domain": "git_se",
+    "description": "Maintain old and new environments, verify new, then switch traffic; rollback and data compatibility need care.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Two parallel environments switch",
+      "Use a disposable local project to demonstrate two parallel environments switch and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Two parallel environments switch",
+      "text": "Maintain old and new environments, verify new, then switch traffic; rollback and data compatibility need care."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Route users from version A to validated version B.",
+      "explanation": "Maintain old and new environments, verify new, then switch traffic; rollback and data compatibility need care."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.053.v3.practice",
+        "question": "Which strategy switches between two parallel environments?",
+        "options": [
+          "rolling deployment",
+          "recreate deployment",
+          "blue-green deployment",
+          "canary deployment"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Maintain old and new environments, verify new, then switch traffic; rollback and data compatibility need care."
+        ],
+        "explanation": "Maintain old and new environments, verify new, then switch traffic; rollback and data compatibility need care. Example: Route users from version A to validated version B."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.053.v3.check",
+        "question": "Which rollout permits traffic switch back to retained old environment?",
+        "options": [
+          "recreate deployment",
+          "blue-green deployment",
+          "canary deployment",
+          "rolling deployment"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Maintain old and new environments, verify new, then switch traffic; rollback and data compatibility need care."
+        ],
+        "explanation": "Maintain old and new environments, verify new, then switch traffic; rollback and data compatibility need care. Example: Route users from version A to validated version B."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate two parallel environments switch and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.054.v3",
+    "lesson_id": "kinetic.git_se.extension.054.v3",
+    "planning_id": "expand.git_se.054",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.deployment_strategies",
+    "srs_concept_tag": "software_engineering.deployment_strategies",
+    "title": "Gradual traffic exposure",
+    "domain": "git_se",
+    "description": "Release to a small share first, observe metrics, then increase exposure if healthy.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Gradual traffic exposure",
+      "Use a disposable local project to demonstrate gradual traffic exposure and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Gradual traffic exposure",
+      "text": "Release to a small share first, observe metrics, then increase exposure if healthy."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Route 5 percent of requests to new version.",
+      "explanation": "Release to a small share first, observe metrics, then increase exposure if healthy."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.054.v3.practice",
+        "question": "Which strategy starts with a small share of production traffic?",
+        "options": [
+          "recreate deployment",
+          "canary deployment",
+          "blue-green deployment",
+          "rolling deployment"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Release to a small share first, observe metrics, then increase exposure if healthy."
+        ],
+        "explanation": "Release to a small share first, observe metrics, then increase exposure if healthy. Example: Route 5 percent of requests to new version."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.054.v3.check",
+        "question": "Which deployment progressively increases exposure based on health?",
+        "options": [
+          "canary deployment",
+          "blue-green deployment",
+          "rolling deployment",
+          "recreate deployment"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Release to a small share first, observe metrics, then increase exposure if healthy."
+        ],
+        "explanation": "Release to a small share first, observe metrics, then increase exposure if healthy. Example: Route 5 percent of requests to new version."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate gradual traffic exposure and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.extension.055.v3",
+    "lesson_id": "kinetic.git_se.extension.055.v3",
+    "planning_id": "expand.git_se.055",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.deployment_strategies",
+    "srs_concept_tag": "software_engineering.deployment_strategies",
+    "title": "Replace instances progressively",
+    "domain": "git_se",
+    "description": "Replace service instances in batches while maintaining enough healthy capacity.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Replace instances progressively",
+      "Use a disposable local project to demonstrate replace instances progressively and describe the evidence that confirms the expected behavior."
+    ],
+    "concept_explanation": {
+      "title": "Replace instances progressively",
+      "text": "Replace service instances in batches while maintaining enough healthy capacity."
+    },
+    "worked_example": {
+      "title": "Trace the engineering workflow",
+      "problem": "Update two of ten instances at a time.",
+      "explanation": "Replace service instances in batches while maintaining enough healthy capacity."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.extension.055.v3.practice",
+        "question": "Which strategy replaces instances incrementally?",
+        "options": [
+          "rolling deployment",
+          "blue-green deployment",
+          "canary deployment",
+          "recreate deployment"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Replace service instances in batches while maintaining enough healthy capacity."
+        ],
+        "explanation": "Replace service instances in batches while maintaining enough healthy capacity. Example: Update two of ten instances at a time."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.extension.055.v3.check",
+        "question": "Which rollout avoids stopping every replica simultaneously?",
+        "options": [
+          "blue-green deployment",
+          "canary deployment",
+          "recreate deployment",
+          "rolling deployment"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the workflow stage, artifact, or failure the scenario concerns.",
+          "Replace service instances in batches while maintaining enough healthy capacity."
+        ],
+        "explanation": "Replace service instances in batches while maintaining enough healthy capacity. Example: Update two of ten instances at a time."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a disposable local project to demonstrate replace instances progressively and describe the evidence that confirms the expected behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned engineering instruction",
+      "note": "Use disposable repositories for experiments; no employer attribution."
+    },
+    "review_state": "unverified"
+  }
+]

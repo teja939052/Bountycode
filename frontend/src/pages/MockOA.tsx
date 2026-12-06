@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import api, { companyMocksApi } from "../services/api";
+import { mapCompanyMockCatalog } from "./companyMockCatalog";
 import Spinner from "../components/ui/Spinner";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import {
@@ -24,85 +25,7 @@ import {
   EyeOff,
 } from "lucide-react";
 
-const COMPANIES = [
-  {
-    id: "general",
-    name: "General OA",
-    logo: "📋",
-    duration: 45,
-    questionCount: 20,
-    difficulty: "medium",
-    sections: ["Quant", "Logical", "Verbal", "Technical"],
-    description: "Mixed placement OA covering all sections",
-    color: "cyber-blue",
-  },
-  {
-    id: "tcs",
-    name: "TCS",
-    logo: "🔷",
-    duration: 60,
-    questionCount: 20,
-    difficulty: "medium",
-    sections: ["Quant", "Logical", "Verbal"],
-    description: "TCS National Qualifier Test pattern",
-    color: "cyber-blue",
-  },
-  {
-    id: "infosys",
-    name: "Infosys",
-    logo: "🔹",
-    duration: 45,
-    questionCount: 15,
-    difficulty: "medium",
-    sections: ["Quant", "Logical", "Verbal"],
-    description: "Infosys SPRT / Mysore training pattern",
-    color: "cyber-purple",
-  },
-  {
-    id: "wipro",
-    name: "Wipro",
-    logo: "💎",
-    duration: 45,
-    questionCount: 20,
-    difficulty: "medium",
-    sections: ["Quant", "Logical", "Verbal", "Technical"],
-    description: "Wipro TopGear assessment pattern",
-    color: "cyber-green",
-  },
-  {
-    id: "cognizant",
-    name: "Cognizant",
-    logo: "🔶",
-    duration: 30,
-    questionCount: 15,
-    difficulty: "medium",
-    sections: ["Quant", "Logical", "Verbal"],
-    description: "Cognizant GenC Next assessment",
-    color: "cyber-amber",
-  },
-  {
-    id: "hcl",
-    name: "HCL Tech",
-    logo: "🟢",
-    duration: 30,
-    questionCount: 15,
-    difficulty: "easy",
-    sections: ["Quant", "Logical", "Verbal"],
-    description: "HCL TalentConnect pattern",
-    color: "cyber-green",
-  },
-  {
-    id: "tech_mahindra",
-    name: "Tech Mahindra",
-    logo: "⚡",
-    duration: 45,
-    questionCount: 20,
-    difficulty: "medium",
-    sections: ["Quant", "Logical", "Verbal", "Technical"],
-    description: "Tech Mahindra SMART assessment",
-    color: "cyber-purple",
-  },
-];
+
 
 const SECTION_CATEGORIES = { Coding: "coding" };
 
@@ -410,7 +333,7 @@ export default function MockOA() {
   }, [resumableSessionId]);
 
   const company = useMemo(
-    () => availableCompanies.find((c) => c.id === selectedCompany) || availableCompanies[0] || COMPANIES[0],
+    () => availableCompanies.find((c) => c.id === selectedCompany) || availableCompanies[0] || { name: 'Company assessment', sections: [], duration: 0, questionCount: 0, description: '', color: 'cyber-blue' },
     [selectedCompany, availableCompanies]
   );
 
@@ -419,18 +342,7 @@ export default function MockOA() {
     companyMocksApi.getCompanies()
       .then((data) => {
         if (!active) return;
-        const mapped = (data.companies || []).map((item) => ({
-          id: item.id,
-          name: item.name,
-          logo: "🏢",
-          duration: item.total_time_minutes,
-          questionCount: item.rounds_count,
-          difficulty: "medium",
-          sections: ["Coding"],
-          description: item.description,
-          color: "cyber-blue",
-          passingScore: item.passing_score,
-        }));
+        const mapped = mapCompanyMockCatalog(data.companies || []);
         setAvailableCompanies(mapped);
       })
       .catch((err) => {

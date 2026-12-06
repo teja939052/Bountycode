@@ -1,0 +1,34 @@
+from app.scripts.audit_learning_release import inspect_lesson, private_paths, digest
+
+
+def test_private_paths_recurses_without_exporting_values():
+    assert list(private_paths({"steps": [{"correct_index": 0}]})) == ["$.steps[0].correct_index"]
+
+
+def test_digest_changes_on_content_edit_but_not_key_order():
+    assert digest({"a": 1, "b": 2}) == digest({"b": 2, "a": 1})
+    assert digest({"a": 1}) != digest({"a": 2})
+
+
+def test_draft_cannot_be_certified_and_missing_cases_are_flagged():
+    row = {
+        "slug": "kinetic.test", "lesson_id": "kinetic.test",
+        "domain": "dsa", "skill_id": "dsa.arrays",
+        "version": "1", "trust_status": "UNVERIFIED",
+        "publication_status": "UNPUBLISHED", "review_state": "unverified",
+        "concept_explanation": {"text": "A finite indexed sequence."},
+        "worked_example": {"problem": "What is index zero?", "explanation": "First position.",
+                           "language_lenses": {x: {} for x in ("c", "cpp", "python", "java")}},
+        "interactive_practice": [{"question": "What is index zero?", "options": ["first", "last"],
+                                  "correct_index": 0, "hints": ["Count from zero."]}],
+        "assessment": [{"question": "What is index zero?", "options": ["first", "last"],
+                        "correct_index": 0, "hints": ["Count from zero."]}],
+        "activity_design": {"status": "SPEC_ONLY"},
+    }
+    result = inspect_lesson("kinetic.test", row, registered=False, source="fixture")
+    assert not result["release_candidate"]
+    assert {"not_registered", "production_gate_closed", "runtime_adapter_rejected",
+            "independent_review_not_recorded", "executable_language_cases_missing",
+            "interactive_activity_spec_only", "practice_assessment_exact_reuse",
+            "worked_example_reused_as_assessment"} <= set(result["blockers"])
+    assert "worked_example_reused_as_practice" in result["findings"]

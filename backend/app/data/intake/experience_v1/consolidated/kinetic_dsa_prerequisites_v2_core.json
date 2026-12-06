@@ -45,7 +45,93 @@
           "illustrative_output": "4\n",
           "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case B yields \"4\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Count comparisons instead of judging runtime by eye. Stop at the first match; count each comparison including the matching one.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) worst-case time; O(1) auxiliary space.",
+          "pitfall": "Stop at the first match; count each comparison including the matching one.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={8,2,9,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]==8)break;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={8,2,9,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]==4)break;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case B yields \"4\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Count comparisons instead of judging runtime by eye. Stop at the first match; count each comparison including the matching one.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) worst-case time; O(1) auxiliary space.",
+          "pitfall": "Stop at the first match; count each comparison including the matching one.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={8,2,9,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]==8)break;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={8,2,9,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]==4)break;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case B yields \"4\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Count comparisons instead of judging runtime by eye. Stop at the first match; count each comparison including the matching one.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) worst-case time; O(1) auxiliary space.",
+          "pitfall": "Stop at the first match; count each comparison including the matching one.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def count(a,x):\n    c=0\n    for v in a:\n        c+=1\n        if v==x: break\n    return c\nprint(count([8,2,9,4],8))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def count(a,x):\n    c=0\n    for v in a:\n        c+=1\n        if v==x: break\n    return c\nprint(count([8,2,9,4],4))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case B yields \"4\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Count comparisons instead of judging runtime by eye. Stop at the first match; count each comparison including the matching one.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) worst-case time; O(1) auxiliary space.",
+          "pitfall": "Stop at the first match; count each comparison including the matching one.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={8,2,9,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]==8)break;}System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={8,2,9,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]==4)break;}System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "To compare algorithms independently of hardware, count a relevant primitive operation. A full scan compares every element once; early exit can reduce work. Case B yields \"4\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -138,7 +224,93 @@
           "illustrative_output": "9\n",
           "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case B yields \"9\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Separate input length from input value. Bit length is different from the numeric value; use nonnegative inputs.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(log x) iterations for positive integer x.",
+          "pitfall": "Bit length is different from the numeric value; use nonnegative inputs.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint x=8,c=0;while(x>0){x/=2;c++;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case A yields \"4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint x=256,c=0;while(x>0){x/=2;c++;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case B yields \"9\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Separate input length from input value. Bit length is different from the numeric value; use nonnegative inputs.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(log x) iterations for positive integer x.",
+          "pitfall": "Bit length is different from the numeric value; use nonnegative inputs.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint x=8,c=0;while(x>0){x/=2;c++;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case A yields \"4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint x=256,c=0;while(x>0){x/=2;c++;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case B yields \"9\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Separate input length from input value. Bit length is different from the numeric value; use nonnegative inputs.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(log x) iterations for positive integer x.",
+          "pitfall": "Bit length is different from the numeric value; use nonnegative inputs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def steps(x):\n    c=0\n    while x:\n        x//=2;c+=1\n    return c\nprint(steps(8))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case A yields \"4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def steps(x):\n    c=0\n    while x:\n        x//=2;c+=1\n    return c\nprint(steps(256))\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case B yields \"9\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Separate input length from input value. Bit length is different from the numeric value; use nonnegative inputs.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(log x) iterations for positive integer x.",
+          "pitfall": "Bit length is different from the numeric value; use nonnegative inputs.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint x=8,c=0;while(x>0){x/=2;c++;}System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case A yields \"4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint x=256,c=0;while(x>0){x/=2;c++;}System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Complexity must specify its size parameter. A loop that counts to numeric x is O(x), but x encoded in binary needs only about log2(x) bits; numeric value and encoded length differ. Case B yields \"9\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -231,7 +403,93 @@
           "illustrative_output": "12\n",
           "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case B yields \"12\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Compare additive and multiplicative loop costs. Only multiply iteration counts when the inner loop runs for each outer iteration.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n+m) separate visits versus O(nm) nested visits.",
+          "pitfall": "Only multiply iteration counts when the inner loop runs for each outer iteration.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint c=0;for(int i=0;i<3;i++)c++;for(int j=0;j<4;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case A yields \"7\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint c=0;for(int i=0;i<3;i++)for(int j=0;j<4;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case B yields \"12\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Compare additive and multiplicative loop costs. Only multiply iteration counts when the inner loop runs for each outer iteration.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n+m) separate visits versus O(nm) nested visits.",
+          "pitfall": "Only multiply iteration counts when the inner loop runs for each outer iteration.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint c=0;for(int i=0;i<3;i++)c++;for(int j=0;j<4;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case A yields \"7\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint c=0;for(int i=0;i<3;i++)for(int j=0;j<4;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case B yields \"12\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Compare additive and multiplicative loop costs. Only multiply iteration counts when the inner loop runs for each outer iteration.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n+m) separate visits versus O(nm) nested visits.",
+          "pitfall": "Only multiply iteration counts when the inner loop runs for each outer iteration.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def separate(n,m):\n    return sum(1 for _ in range(n))+sum(1 for _ in range(m))\ndef nested(n,m):\n    return sum(1 for i in range(n) for j in range(m))\nprint(separate(3,4))\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case A yields \"7\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def separate(n,m):\n    return sum(1 for _ in range(n))+sum(1 for _ in range(m))\ndef nested(n,m):\n    return sum(1 for i in range(n) for j in range(m))\nprint(nested(3,4))\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case B yields \"12\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Compare additive and multiplicative loop costs. Only multiply iteration counts when the inner loop runs for each outer iteration.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n+m) separate visits versus O(nm) nested visits.",
+          "pitfall": "Only multiply iteration counts when the inner loop runs for each outer iteration.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint c=0;for(int i=0;i<3;i++)c++;for(int j=0;j<4;j++)c++;System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case A yields \"7\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint c=0;for(int i=0;i<3;i++)for(int j=0;j<4;j++)c++;System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Sequential loops add their costs. Nested independent loops multiply their iteration counts. With dimensions n and m, distinguish n+m from n*m. Case B yields \"12\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -324,7 +582,93 @@
           "illustrative_output": "15\n",
           "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case B yields \"15\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Count triangular iteration spaces. j must begin at i+1 to avoid self-pairs and duplicates.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n²) enumerated pairs; O(1) auxiliary space.",
+          "pitfall": "j must begin at i+1 to avoid self-pairs and duplicates.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint c=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint c=0;for(int i=0;i<6;i++)for(int j=i+1;j<6;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case B yields \"15\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Count triangular iteration spaces. j must begin at i+1 to avoid self-pairs and duplicates.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n²) enumerated pairs; O(1) auxiliary space.",
+          "pitfall": "j must begin at i+1 to avoid self-pairs and duplicates.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint c=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint c=0;for(int i=0;i<6;i++)for(int j=i+1;j<6;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case B yields \"15\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Count triangular iteration spaces. j must begin at i+1 to avoid self-pairs and duplicates.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n²) enumerated pairs; O(1) auxiliary space.",
+          "pitfall": "j must begin at i+1 to avoid self-pairs and duplicates.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def pairs(n):\n    return sum(1 for i in range(n) for j in range(i+1,n))\nprint(pairs(4))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def pairs(n):\n    return sum(1 for i in range(n) for j in range(i+1,n))\nprint(pairs(6))\n",
+              "illustrative_output": "15\n",
+              "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case B yields \"15\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Count triangular iteration spaces. j must begin at i+1 to avoid self-pairs and duplicates.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n²) enumerated pairs; O(1) auxiliary space.",
+          "pitfall": "j must begin at i+1 to avoid self-pairs and duplicates.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint c=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)c++;System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint c=0;for(int i=0;i<6;i++)for(int j=i+1;j<6;j++)c++;System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "A loop visiting j>i visits each unordered index pair once: n(n-1)/2. Despite the triangular shape, the dominant growth is quadratic. Case B yields \"15\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -417,7 +761,93 @@
           "illustrative_output": "6\n",
           "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case B yields \"6\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Understand logarithmic growth through repeated halving. Use integer division and stop at zero.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(log n) visits for n>0; O(1) space.",
+          "pitfall": "Use integer division and stop at zero.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint n=16,c=0;while(n>0){n/=2;c++;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint n=32,c=0;while(n>0){n/=2;c++;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case B yields \"6\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Understand logarithmic growth through repeated halving. Use integer division and stop at zero.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(log n) visits for n>0; O(1) space.",
+          "pitfall": "Use integer division and stop at zero.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint n=16,c=0;while(n>0){n/=2;c++;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint n=32,c=0;while(n>0){n/=2;c++;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case B yields \"6\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Understand logarithmic growth through repeated halving. Use integer division and stop at zero.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(log n) visits for n>0; O(1) space.",
+          "pitfall": "Use integer division and stop at zero.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def halves(n):\n    c=0\n    while n>0:n//=2;c+=1\n    return c\nprint(halves(16))\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def halves(n):\n    c=0\n    while n>0:n//=2;c+=1\n    return c\nprint(halves(32))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case B yields \"6\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Understand logarithmic growth through repeated halving. Use integer division and stop at zero.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(log n) visits for n>0; O(1) space.",
+          "pitfall": "Use integer division and stop at zero.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=16,c=0;while(n>0){n/=2;c++;}System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=32,c=0;while(n>0){n/=2;c++;}System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Repeatedly halving a positive integer until zero requires floor(log2(n))+1 divisions. Doubling n adds one step rather than doubling the total. Case B yields \"6\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -510,7 +940,93 @@
           "illustrative_output": "4\n",
           "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case B yields \"4\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish best, worst and average cases. Do not infer an average case without a probability distribution.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) best case; O(n) worst case.",
+          "pitfall": "Do not infer an average case without a probability distribution.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={-1,2,3,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]<0)break;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]<0)break;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case B yields \"4\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish best, worst and average cases. Do not infer an average case without a probability distribution.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) best case; O(n) worst case.",
+          "pitfall": "Do not infer an average case without a probability distribution.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={-1,2,3,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]<0)break;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]<0)break;}printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case B yields \"4\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish best, worst and average cases. Do not infer an average case without a probability distribution.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) best case; O(n) worst case.",
+          "pitfall": "Do not infer an average case without a probability distribution.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def checks(a):\n    for i,x in enumerate(a):\n        if x<0:return i+1\n    return len(a)\nprint(checks([-1,2,3,4]))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def checks(a):\n    for i,x in enumerate(a):\n        if x<0:return i+1\n    return len(a)\nprint(checks([1,2,3,4]))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case B yields \"4\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish best, worst and average cases. Do not infer an average case without a probability distribution.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) best case; O(n) worst case.",
+          "pitfall": "Do not infer an average case without a probability distribution.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={-1,2,3,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]<0)break;}System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case A yields \"1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3,4};int c=0;for(int i=0;i<4;i++){c++;if(a[i]<0)break;}System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Different inputs of equal size can require different work. Worst-case bounds hold for all valid inputs. An average requires a probability distribution, not simply the mean of extremes. Case B yields \"4\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -603,7 +1119,93 @@
           "illustrative_output": "3\n",
           "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case B yields \"3\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish auxiliary memory from result memory. Distinguish returned storage from temporary workspace.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) traversal; scalar sum needs O(1) auxiliary storage; copied result needs O(n) storage.",
+          "pitfall": "Distinguish returned storage from temporary workspace.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3};int s=0;for(int i=0;i<3;i++)s+=a[i];printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3};int b[3];int n=0;for(int i=0;i<3;i++)b[n++]=a[i];printf(\"%d\\n\",n);\nreturn 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case B yields \"3\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish auxiliary memory from result memory. Distinguish returned storage from temporary workspace.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) traversal; scalar sum needs O(1) auxiliary storage; copied result needs O(n) storage.",
+          "pitfall": "Distinguish returned storage from temporary workspace.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3};int s=0;for(int i=0;i<3;i++)s+=a[i];printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3};int b[3];int n=0;for(int i=0;i<3;i++)b[n++]=a[i];printf(\"%d\\n\",n);\nreturn 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case B yields \"3\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish auxiliary memory from result memory. Distinguish returned storage from temporary workspace.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) traversal; scalar sum needs O(1) auxiliary storage; copied result needs O(n) storage.",
+          "pitfall": "Distinguish returned storage from temporary workspace.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def summarize(a):\n    return sum(a)\ndef copy(a):\n    return [x for x in a]\nprint(summarize([1,2,3]))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def summarize(a):\n    return sum(a)\ndef copy(a):\n    return [x for x in a]\nprint(len(copy([1,2,3])))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case B yields \"3\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish auxiliary memory from result memory. Distinguish returned storage from temporary workspace.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) traversal; scalar sum needs O(1) auxiliary storage; copied result needs O(n) storage.",
+          "pitfall": "Distinguish returned storage from temporary workspace.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3};int s=0;for(int i=0;i<3;i++)s+=a[i];System.out.printf(\"%d\\n\",s);\n }\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3};int[] b=new int[3];int n=0;for(int i=0;i<3;i++)b[n++]=a[i];System.out.printf(\"%d\\n\",n);\n }\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Auxiliary space is additional workspace excluding input and usually output. A streaming sum holds a constant number of scalar variables; producing n copied values needs n output slots. Case B yields \"3\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -696,7 +1298,93 @@
           "illustrative_output": "3\n",
           "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case B yields \"3\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Account for hidden costs of slicing. A copied slice of scalar values is independent; a view or nested-reference copy is different.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(k) copy time and result space for k copied elements.",
+          "pitfall": "A copied slice of scalar values is independent; a view or nested-reference copy is different.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3,4};int b[]={0,0};for(int i=0;i<2;i++)b[i]=a[i+1];b[0]=9;printf(\"[%d, %d, %d, %d] [%d, %d]\\n\",a[0],a[1],a[2],a[3],b[0],b[1]);\nreturn 0;\n}\n",
+              "illustrative_output": "[1, 2, 3, 4] [9, 3]\n",
+              "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case A yields \"[1, 2, 3, 4] [9, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,3,4};int b[]={0,0,0};int n=0;for(int i=1;i<4;i++)b[n++]=a[i];printf(\"%d\\n\",n);\nreturn 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case B yields \"3\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Account for hidden costs of slicing. A copied slice of scalar values is independent; a view or nested-reference copy is different.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(k) copy time and result space for k copied elements.",
+          "pitfall": "A copied slice of scalar values is independent; a view or nested-reference copy is different.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3,4};int b[]={0,0};for(int i=0;i<2;i++)b[i]=a[i+1];b[0]=9;printf(\"[%d, %d, %d, %d] [%d, %d]\\n\",a[0],a[1],a[2],a[3],b[0],b[1]);\nreturn 0;\n}\n",
+              "illustrative_output": "[1, 2, 3, 4] [9, 3]\n",
+              "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case A yields \"[1, 2, 3, 4] [9, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2,3,4};int b[]={0,0,0};int n=0;for(int i=1;i<4;i++)b[n++]=a[i];printf(\"%d\\n\",n);\nreturn 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case B yields \"3\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Account for hidden costs of slicing. A copied slice of scalar values is independent; a view or nested-reference copy is different.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(k) copy time and result space for k copied elements.",
+          "pitfall": "A copied slice of scalar values is independent; a view or nested-reference copy is different.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[1,2,3,4]\nb=a[1:3];b[0]=9;print(a,b)\n",
+              "illustrative_output": "[1, 2, 3, 4] [9, 3]\n",
+              "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case A yields \"[1, 2, 3, 4] [9, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[1,2,3,4]\nb=a[1:];print(len(b))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case B yields \"3\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Account for hidden costs of slicing. A copied slice of scalar values is independent; a view or nested-reference copy is different.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(k) copy time and result space for k copied elements.",
+          "pitfall": "A copied slice of scalar values is independent; a view or nested-reference copy is different.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3,4};int b[]={0,0};for(int i=0;i<2;i++)b[i]=a[i+1];b[0]=9;System.out.printf(\"[%d, %d, %d, %d] [%d, %d]\\n\",a[0],a[1],a[2],a[3],b[0],b[1]);\n }\n}\n",
+              "illustrative_output": "[1, 2, 3, 4] [9, 3]\n",
+              "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case A yields \"[1, 2, 3, 4] [9, 3]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2,3,4};int b[]={0,0,0};int n=0;for(int i=1;i<4;i++)b[n++]=a[i];System.out.printf(\"%d\\n\",n);\n }\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Python list slicing creates a shallow new list, with time and storage proportional to slice length. Passing bounds can avoid repeated copying in divide-and-conquer routines. Case B yields \"3\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -789,7 +1477,93 @@
           "illustrative_output": "28\n",
           "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case B yields \"28\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Recognize allocation costs from repeated concatenation. Count old elements copied, not just appended items.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n²) element-copy work for repeated exact-size append.",
+          "pitfall": "Count old elements copied, not just appended items.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint c=0;for(int size=0;size<4;size++)for(int j=0;j<size;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint c=0;for(int size=0;size<8;size++)for(int j=0;j<size;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "28\n",
+              "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case B yields \"28\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Recognize allocation costs from repeated concatenation. Count old elements copied, not just appended items.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n²) element-copy work for repeated exact-size append.",
+          "pitfall": "Count old elements copied, not just appended items.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint c=0;for(int size=0;size<4;size++)for(int j=0;j<size;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint c=0;for(int size=0;size<8;size++)for(int j=0;j<size;j++)c++;printf(\"%d\\n\",c);\nreturn 0;\n}\n",
+              "illustrative_output": "28\n",
+              "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case B yields \"28\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Recognize allocation costs from repeated concatenation. Count old elements copied, not just appended items.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n²) element-copy work for repeated exact-size append.",
+          "pitfall": "Count old elements copied, not just appended items.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def copied(n):\n    a=[];c=0\n    for i in range(n):\n        c+=len(a);a=a+[i]\n    return c\nprint(copied(4))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def copied(n):\n    a=[];c=0\n    for i in range(n):\n        c+=len(a);a=a+[i]\n    return c\nprint(copied(8))\n",
+              "illustrative_output": "28\n",
+              "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case B yields \"28\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Recognize allocation costs from repeated concatenation. Count old elements copied, not just appended items.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n²) element-copy work for repeated exact-size append.",
+          "pitfall": "Count old elements copied, not just appended items.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint c=0;for(int size=0;size<4;size++)for(int j=0;j<size;j++)c++;System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case A yields \"6\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint c=0;for(int size=0;size<8;size++)for(int j=0;j<size;j++)c++;System.out.printf(\"%d\\n\",c);\n }\n}\n",
+              "illustrative_output": "28\n",
+              "reasoning": "Building a fresh list by concatenation on each append copies the earlier elements repeatedly. For n inserts the copied prefix lengths sum to a quadratic quantity; append avoids this repeated full copy. Case B yields \"28\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1061,7 +1835,93 @@
           "illustrative_output": "(100000, 4999950000)\n",
           "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case B yields \"(100000, 4999950000)\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Estimate algorithm work from constraints. Widen before multiplication; 100000×99999 exceeds a signed 32-bit integer.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) arithmetic estimate; enumerating pairs would be O(n²).",
+          "pitfall": "Widen before multiplication; 100000×99999 exceeds a signed 32-bit integer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nlong long n=100;printf(\"(%lld, %lld)\\n\",n,n*(n-1)/2);\nreturn 0;\n}\n",
+              "illustrative_output": "(100, 4950)\n",
+              "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case A yields \"(100, 4950)\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nlong long n=100000;printf(\"(%lld, %lld)\\n\",n,n*(n-1)/2);\nreturn 0;\n}\n",
+              "illustrative_output": "(100000, 4999950000)\n",
+              "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case B yields \"(100000, 4999950000)\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Estimate algorithm work from constraints. Widen before multiplication; 100000×99999 exceeds a signed 32-bit integer.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) arithmetic estimate; enumerating pairs would be O(n²).",
+          "pitfall": "Widen before multiplication; 100000×99999 exceeds a signed 32-bit integer.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nlong long n=100;printf(\"(%lld, %lld)\\n\",n,n*(n-1)/2);\nreturn 0;\n}\n",
+              "illustrative_output": "(100, 4950)\n",
+              "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case A yields \"(100, 4950)\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nlong long n=100000;printf(\"(%lld, %lld)\\n\",n,n*(n-1)/2);\nreturn 0;\n}\n",
+              "illustrative_output": "(100000, 4999950000)\n",
+              "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case B yields \"(100000, 4999950000)\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Estimate algorithm work from constraints. Widen before multiplication; 100000×99999 exceeds a signed 32-bit integer.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) arithmetic estimate; enumerating pairs would be O(n²).",
+          "pitfall": "Widen before multiplication; 100000×99999 exceeds a signed 32-bit integer.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def costs(n):return n,n*(n-1)//2\nprint(costs(100))\n",
+              "illustrative_output": "(100, 4950)\n",
+              "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case A yields \"(100, 4950)\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def costs(n):return n,n*(n-1)//2\nprint(costs(100000))\n",
+              "illustrative_output": "(100000, 4999950000)\n",
+              "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case B yields \"(100000, 4999950000)\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Estimate algorithm work from constraints. Widen before multiplication; 100000×99999 exceeds a signed 32-bit integer.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) arithmetic estimate; enumerating pairs would be O(n²).",
+          "pitfall": "Widen before multiplication; 100000×99999 exceeds a signed 32-bit integer.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nlong n=100;System.out.printf(\"(%d, %d)\\n\",n,n*(n-1)/2);\n }\n}\n",
+              "illustrative_output": "(100, 4950)\n",
+              "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case A yields \"(100, 4950)\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nlong n=100000;System.out.printf(\"(%d, %d)\\n\",n,n*(n-1)/2);\n }\n}\n",
+              "illustrative_output": "(100000, 4999950000)\n",
+              "reasoning": "Input limits suggest plausible operation counts, not universal time guarantees. At n=100000, all pairs number nearly five billion; one scan has only 100000 visits. Case B yields \"(100000, 4999950000)\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1154,7 +2014,93 @@
           "illustrative_output": "4\n",
           "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case B yields \"4\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Measure complexity against multiple input dimensions. Ragged rows may have different lengths.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(r) length lookups for r already materialized rows; O(total cells) if visiting each cell.",
+          "pitfall": "Ragged rows may have different lengths.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint lengths[]={2,2};int s=0;for(int i=0;i<2;i++)s+=lengths[i];printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case A yields \"4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint lengths[]={1,0,3};int s=0;for(int i=0;i<3;i++)s+=lengths[i];printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case B yields \"4\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Measure complexity against multiple input dimensions. Ragged rows may have different lengths.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(r) length lookups for r already materialized rows; O(total cells) if visiting each cell.",
+          "pitfall": "Ragged rows may have different lengths.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint lengths[]={2,2};int s=0;for(int i=0;i<2;i++)s+=lengths[i];printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case A yields \"4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint lengths[]={1,0,3};int s=0;for(int i=0;i<3;i++)s+=lengths[i];printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case B yields \"4\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Measure complexity against multiple input dimensions. Ragged rows may have different lengths.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(r) length lookups for r already materialized rows; O(total cells) if visiting each cell.",
+          "pitfall": "Ragged rows may have different lengths.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def count(a):return sum(len(row) for row in a)\nprint(count([[1,2],[3,4]]))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case A yields \"4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def count(a):return sum(len(row) for row in a)\nprint(count([[1],[],[2,3,4]]))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case B yields \"4\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Measure complexity against multiple input dimensions. Ragged rows may have different lengths.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(r) length lookups for r already materialized rows; O(total cells) if visiting each cell.",
+          "pitfall": "Ragged rows may have different lengths.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint lengths[]={2,2};int s=0;for(int i=0;i<2;i++)s+=lengths[i];System.out.printf(\"%d\\n\",s);\n }\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case A yields \"4\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint lengths[]={1,0,3};int s=0;for(int i=0;i<3;i++)s+=lengths[i];System.out.printf(\"%d\\n\",s);\n }\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A rectangular matrix of r rows and c columns has r*c entries. If rows are ragged, the relevant total is the sum of row lengths, not r times the first row length. Case B yields \"4\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1247,7 +2193,93 @@
           "illustrative_output": "(100, 1024)\n",
           "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case B yields \"(100, 1024)\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish polynomial from exponential enumeration. Do not shift by a count outside the integer width.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) fixed-width count estimate for bounded n; enumeration is O(n²) versus O(2^n).",
+          "pitfall": "Do not shift by a count outside the integer width.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint n=4;printf(\"(%d, %d)\\n\",n*n,1<<n);\nreturn 0;\n}\n",
+              "illustrative_output": "(16, 16)\n",
+              "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case A yields \"(16, 16)\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint n=10;printf(\"(%d, %d)\\n\",n*n,1<<n);\nreturn 0;\n}\n",
+              "illustrative_output": "(100, 1024)\n",
+              "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case B yields \"(100, 1024)\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish polynomial from exponential enumeration. Do not shift by a count outside the integer width.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) fixed-width count estimate for bounded n; enumeration is O(n²) versus O(2^n).",
+          "pitfall": "Do not shift by a count outside the integer width.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint n=4;printf(\"(%d, %d)\\n\",n*n,1<<n);\nreturn 0;\n}\n",
+              "illustrative_output": "(16, 16)\n",
+              "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case A yields \"(16, 16)\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint n=10;printf(\"(%d, %d)\\n\",n*n,1<<n);\nreturn 0;\n}\n",
+              "illustrative_output": "(100, 1024)\n",
+              "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case B yields \"(100, 1024)\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish polynomial from exponential enumeration. Do not shift by a count outside the integer width.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) fixed-width count estimate for bounded n; enumeration is O(n²) versus O(2^n).",
+          "pitfall": "Do not shift by a count outside the integer width.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def sizes(n):return n*n,2**n\nprint(sizes(4))\n",
+              "illustrative_output": "(16, 16)\n",
+              "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case A yields \"(16, 16)\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def sizes(n):return n*n,2**n\nprint(sizes(10))\n",
+              "illustrative_output": "(100, 1024)\n",
+              "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case B yields \"(100, 1024)\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish polynomial from exponential enumeration. Do not shift by a count outside the integer width.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) fixed-width count estimate for bounded n; enumeration is O(n²) versus O(2^n).",
+          "pitfall": "Do not shift by a count outside the integer width.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=4;System.out.printf(\"(%d, %d)\\n\",n*n,1<<n);\n }\n}\n",
+              "illustrative_output": "(16, 16)\n",
+              "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case A yields \"(16, 16)\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=10;System.out.printf(\"(%d, %d)\\n\",n*n,1<<n);\n }\n}\n",
+              "illustrative_output": "(100, 1024)\n",
+              "reasoning": "Each of n independent include/exclude choices gives 2^n subsets. Enumerating every subset has exponential output size even before processing each result. Case B yields \"(100, 1024)\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1340,7 +2372,93 @@
           "illustrative_output": "1024\n",
           "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case B yields \"1024\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Map logical array indices to storage offsets. Use a logical address model, not actual pointer arithmetic outside an allocated object.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) arithmetic.",
+          "pitfall": "Use a logical address model, not actual pointer arithmetic outside an allocated object.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint base=1000,i=3,width=4;printf(\"%d\\n\",base+i*width);\nreturn 0;\n}\n",
+              "illustrative_output": "1012\n",
+              "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case A yields \"1012\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint base=1000,i=3,width=8;printf(\"%d\\n\",base+i*width);\nreturn 0;\n}\n",
+              "illustrative_output": "1024\n",
+              "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case B yields \"1024\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Map logical array indices to storage offsets. Use a logical address model, not actual pointer arithmetic outside an allocated object.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) arithmetic.",
+          "pitfall": "Use a logical address model, not actual pointer arithmetic outside an allocated object.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint base=1000,i=3,width=4;printf(\"%d\\n\",base+i*width);\nreturn 0;\n}\n",
+              "illustrative_output": "1012\n",
+              "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case A yields \"1012\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint base=1000,i=3,width=8;printf(\"%d\\n\",base+i*width);\nreturn 0;\n}\n",
+              "illustrative_output": "1024\n",
+              "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case B yields \"1024\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Map logical array indices to storage offsets. Use a logical address model, not actual pointer arithmetic outside an allocated object.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) arithmetic.",
+          "pitfall": "Use a logical address model, not actual pointer arithmetic outside an allocated object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def addr(base,i,width):return base+i*width\nprint(addr(1000,3,4))\n",
+              "illustrative_output": "1012\n",
+              "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case A yields \"1012\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def addr(base,i,width):return base+i*width\nprint(addr(1000,3,8))\n",
+              "illustrative_output": "1024\n",
+              "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case B yields \"1024\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Map logical array indices to storage offsets. Use a logical address model, not actual pointer arithmetic outside an allocated object.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) arithmetic.",
+          "pitfall": "Use a logical address model, not actual pointer arithmetic outside an allocated object.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint base=1000,i=3,width=4;System.out.printf(\"%d\\n\",base+i*width);\n }\n}\n",
+              "illustrative_output": "1012\n",
+              "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case A yields \"1012\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint base=1000,i=3,width=8;System.out.printf(\"%d\\n\",base+i*width);\n }\n}\n",
+              "illustrative_output": "1024\n",
+              "reasoning": "A contiguous fixed-width array maps index i to base+i*width. This arithmetic explains constant-time indexed access in typical low-level arrays. Python list elements are references, not inline integers. Case B yields \"1024\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1433,7 +2551,93 @@
           "illustrative_output": "-128\n",
           "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case B yields \"-128\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Choose signed or unsigned range for a fixed width. Decode a modeled 8-bit two's complement value; do not rely on overflowing a signed type.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) fixed-width operations.",
+          "pitfall": "Decode a modeled 8-bit two's complement value; do not rely on overflowing a signed type.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint x=255&255;int s=(x&128)!=0?x-256:x;printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case A yields \"-1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint x=128&255;int s=(x&128)!=0?x-256:x;printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "-128\n",
+              "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case B yields \"-128\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Choose signed or unsigned range for a fixed width. Decode a modeled 8-bit two's complement value; do not rely on overflowing a signed type.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) fixed-width operations.",
+          "pitfall": "Decode a modeled 8-bit two's complement value; do not rely on overflowing a signed type.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint x=255&255;int s=(x&128)!=0?x-256:x;printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case A yields \"-1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint x=128&255;int s=(x&128)!=0?x-256:x;printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+              "illustrative_output": "-128\n",
+              "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case B yields \"-128\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Choose signed or unsigned range for a fixed width. Decode a modeled 8-bit two's complement value; do not rely on overflowing a signed type.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) fixed-width operations.",
+          "pitfall": "Decode a modeled 8-bit two's complement value; do not rely on overflowing a signed type.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def signed(x,w):\n    x&=(1<<w)-1\n    return x-(1<<w) if x&(1<<(w-1)) else x\nprint(signed(255,8))\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case A yields \"-1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def signed(x,w):\n    x&=(1<<w)-1\n    return x-(1<<w) if x&(1<<(w-1)) else x\nprint(signed(128,8))\n",
+              "illustrative_output": "-128\n",
+              "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case B yields \"-128\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Choose signed or unsigned range for a fixed width. Decode a modeled 8-bit two's complement value; do not rely on overflowing a signed type.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) fixed-width operations.",
+          "pitfall": "Decode a modeled 8-bit two's complement value; do not rely on overflowing a signed type.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint x=255&255;int s=(x&128)!=0?x-256:x;System.out.printf(\"%d\\n\",s);\n }\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case A yields \"-1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint x=128&255;int s=(x&128)!=0?x-256:x;System.out.printf(\"%d\\n\",s);\n }\n}\n",
+              "illustrative_output": "-128\n",
+              "reasoning": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1. Python integers do not automatically wrap at these widths. Case B yields \"-128\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1526,7 +2730,93 @@
           "illustrative_output": "(2, 1)\n",
           "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case B yields \"(2, 1)\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Translate row-column positions into flat indices. For row-major storage, multiply row by column count, not row count.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) arithmetic.",
+          "pitfall": "For row-major storage, multiply row by column count, not row count.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint r=2,c=1,width=4;printf(\"%d\\n\",r*width+c);\nreturn 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case A yields \"9\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint index=9,width=4;printf(\"(%d, %d)\\n\",index/width,index%width);\nreturn 0;\n}\n",
+              "illustrative_output": "(2, 1)\n",
+              "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case B yields \"(2, 1)\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Translate row-column positions into flat indices. For row-major storage, multiply row by column count, not row count.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) arithmetic.",
+          "pitfall": "For row-major storage, multiply row by column count, not row count.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint r=2,c=1,width=4;printf(\"%d\\n\",r*width+c);\nreturn 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case A yields \"9\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint index=9,width=4;printf(\"(%d, %d)\\n\",index/width,index%width);\nreturn 0;\n}\n",
+              "illustrative_output": "(2, 1)\n",
+              "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case B yields \"(2, 1)\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Translate row-column positions into flat indices. For row-major storage, multiply row by column count, not row count.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) arithmetic.",
+          "pitfall": "For row-major storage, multiply row by column count, not row count.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def flat(r,j,c):return r*c+j\nprint(flat(2,1,4))\n",
+              "illustrative_output": "9\n",
+              "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case A yields \"9\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def flat(r,j,c):return r*c+j\nprint(divmod(9,4))\n",
+              "illustrative_output": "(2, 1)\n",
+              "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case B yields \"(2, 1)\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Translate row-column positions into flat indices. For row-major storage, multiply row by column count, not row count.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) arithmetic.",
+          "pitfall": "For row-major storage, multiply row by column count, not row count.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint r=2,c=1,width=4;System.out.printf(\"%d\\n\",r*width+c);\n }\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case A yields \"9\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint index=9,width=4;System.out.printf(\"(%d, %d)\\n\",index/width,index%width);\n }\n}\n",
+              "illustrative_output": "(2, 1)\n",
+              "reasoning": "For a rectangular row-major matrix with c columns, offset r*c+j identifies row r and column j. divmod(offset,c) reverses this mapping when c>0. Case B yields \"(2, 1)\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1619,7 +2909,93 @@
           "illustrative_output": "[(0, 1), (1, 2), (1, 0)]\n",
           "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case B yields \"[(0, 1), (1, 2), (1, 0)]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Treat matrix neighbors as bounded coordinates. Bounds-check before indexing; preserve the specified neighbor iteration order.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) per cell with four candidate neighbors.",
+          "pitfall": "Bounds-check before indexing; preserve the specified neighbor iteration order.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=0,c=0,count=0;printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++)printf(\", \");printf(\"(%d, %d)\",x,y);}}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[(1, 0), (0, 1)]\n",
+              "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case A yields \"[(1, 0), (0, 1)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=1,c=1,count=0;printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++)printf(\", \");printf(\"(%d, %d)\",x,y);}}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[(0, 1), (1, 2), (1, 0)]\n",
+              "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case B yields \"[(0, 1), (1, 2), (1, 0)]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Treat matrix neighbors as bounded coordinates. Bounds-check before indexing; preserve the specified neighbor iteration order.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) per cell with four candidate neighbors.",
+          "pitfall": "Bounds-check before indexing; preserve the specified neighbor iteration order.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=0,c=0,count=0;printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++)printf(\", \");printf(\"(%d, %d)\",x,y);}}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[(1, 0), (0, 1)]\n",
+              "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case A yields \"[(1, 0), (0, 1)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=1,c=1,count=0;printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++)printf(\", \");printf(\"(%d, %d)\",x,y);}}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[(0, 1), (1, 2), (1, 0)]\n",
+              "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case B yields \"[(0, 1), (1, 2), (1, 0)]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Treat matrix neighbors as bounded coordinates. Bounds-check before indexing; preserve the specified neighbor iteration order.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) per cell with four candidate neighbors.",
+          "pitfall": "Bounds-check before indexing; preserve the specified neighbor iteration order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def near(r,c,h,w):\n    return [(r+dr,c+dc) for dr,dc in [(1,0),(-1,0),(0,1),(0,-1)] if 0<=r+dr<h and 0<=c+dc<w]\nprint(near(0,0,2,3))\n",
+              "illustrative_output": "[(1, 0), (0, 1)]\n",
+              "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case A yields \"[(1, 0), (0, 1)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def near(r,c,h,w):\n    return [(r+dr,c+dc) for dr,dc in [(1,0),(-1,0),(0,1),(0,-1)] if 0<=r+dr<h and 0<=c+dc<w]\nprint(near(1,1,2,3))\n",
+              "illustrative_output": "[(0, 1), (1, 2), (1, 0)]\n",
+              "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case B yields \"[(0, 1), (1, 2), (1, 0)]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Treat matrix neighbors as bounded coordinates. Bounds-check before indexing; preserve the specified neighbor iteration order.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) per cell with four candidate neighbors.",
+          "pitfall": "Bounds-check before indexing; preserve the specified neighbor iteration order.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=0,c=0,count=0;System.out.printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",x,y);}}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[(1, 0), (0, 1)]\n",
+              "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case A yields \"[(1, 0), (0, 1)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint dr[]={1,-1,0,0};int dc[]={0,0,1,-1};int r=1,c=1,count=0;System.out.printf(\"[\");for(int i=0;i<4;i++){int x=r+dr[i],y=c+dc[i];if(x>=0&&x<2&&y>=0&&y<3){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"(%d, %d)\",x,y);}}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[(0, 1), (1, 2), (1, 0)]\n",
+              "reasoning": "A grid neighbor is a candidate coordinate formed by adding a direction vector. Check both row and column bounds before indexing; negative Python indices otherwise refer to the opposite end. Case B yields \"[(0, 1), (1, 2), (1, 0)]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1712,7 +3088,93 @@
           "illustrative_output": "0\n",
           "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case B yields \"0\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish dense from sparse matrix storage. Absent sparse entries represent zero in this contract.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(rows×cols) dense-to-sparse scan; O(nonzeros) sparse representation.",
+          "pitfall": "Absent sparse entries represent zero in this contract.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,5,0,0};printf(\"{\");int count=0;for(int i=0;i<4;i++)if(a[i]!=0){if(count++)printf(\", \");printf(\"(%d, %d): %d\",i/2,i%2,a[i]);}printf(\"}\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "{(0, 1): 5}\n",
+              "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case A yields \"{(0, 1): 5}\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,0,0,0};int value=0;for(int i=0;i<4;i++)if(a[i]!=0&&i==3)value=a[i];printf(\"%d\\n\",value);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case B yields \"0\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish dense from sparse matrix storage. Absent sparse entries represent zero in this contract.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(rows×cols) dense-to-sparse scan; O(nonzeros) sparse representation.",
+          "pitfall": "Absent sparse entries represent zero in this contract.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,5,0,0};printf(\"{\");int count=0;for(int i=0;i<4;i++)if(a[i]!=0){if(count++)printf(\", \");printf(\"(%d, %d): %d\",i/2,i%2,a[i]);}printf(\"}\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "{(0, 1): 5}\n",
+              "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case A yields \"{(0, 1): 5}\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,0,0,0};int value=0;for(int i=0;i<4;i++)if(a[i]!=0&&i==3)value=a[i];printf(\"%d\\n\",value);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case B yields \"0\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish dense from sparse matrix storage. Absent sparse entries represent zero in this contract.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(rows×cols) dense-to-sparse scan; O(nonzeros) sparse representation.",
+          "pitfall": "Absent sparse entries represent zero in this contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def sparse(a):return {(i,j):v for i,row in enumerate(a) for j,v in enumerate(row) if v!=0}\nprint(sparse([[0,5],[0,0]]))\n",
+              "illustrative_output": "{(0, 1): 5}\n",
+              "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case A yields \"{(0, 1): 5}\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def sparse(a):return {(i,j):v for i,row in enumerate(a) for j,v in enumerate(row) if v!=0}\nprint(sparse([[0,0],[0,0]]).get((1,1),0))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case B yields \"0\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish dense from sparse matrix storage. Absent sparse entries represent zero in this contract.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(rows×cols) dense-to-sparse scan; O(nonzeros) sparse representation.",
+          "pitfall": "Absent sparse entries represent zero in this contract.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,5,0,0};System.out.printf(\"{\");int count=0;for(int i=0;i<4;i++)if(a[i]!=0){if(count++ != 0)System.out.printf(\", \");System.out.printf(\"(%d, %d): %d\",i/2,i%2,a[i]);}System.out.printf(\"}\\n\");\n }\n}\n",
+              "illustrative_output": "{(0, 1): 5}\n",
+              "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case A yields \"{(0, 1): 5}\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,0,0,0};int value=0;for(int i=0;i<4;i++)if(a[i]!=0&&i==3)value=a[i];System.out.printf(\"%d\\n\",value);\n }\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Dense matrices allocate every cell. A sparse mapping stores only selected nonzero cells with coordinate keys. It saves space for sparse data at the cost of hashing and representation overhead. Case B yields \"0\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1805,7 +3267,93 @@
           "illustrative_output": "code codr\n",
           "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case B yields \"code codr\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Choose a sequence representation for editable text. Do not modify immutable string literals; copy to writable storage.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) copy into editable storage, O(1) indexed update for these ASCII characters.",
+          "pitfall": "Do not modify immutable string literals; copy to writable storage.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nchar a[]={'c','o','d','e', '\\0'};a[0]='m';printf(\"%c%c%c%c\\n\",a[0],a[1],a[2],a[3]);\nreturn 0;\n}\n",
+              "illustrative_output": "mode\n",
+              "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case A yields \"mode\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nchar a[]={'c','o','d','e', '\\0'};char b[]={'c','o','d','e', '\\0'};b[3]='r';printf(\"%c%c%c%c %c%c%c%c\\n\",a[0],a[1],a[2],a[3],b[0],b[1],b[2],b[3]);\nreturn 0;\n}\n",
+              "illustrative_output": "code codr\n",
+              "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case B yields \"code codr\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Choose a sequence representation for editable text. Do not modify immutable string literals; copy to writable storage.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) copy into editable storage, O(1) indexed update for these ASCII characters.",
+          "pitfall": "Do not modify immutable string literals; copy to writable storage.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nchar a[]={'c','o','d','e', '\\0'};a[0]='m';printf(\"%c%c%c%c\\n\",a[0],a[1],a[2],a[3]);\nreturn 0;\n}\n",
+              "illustrative_output": "mode\n",
+              "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case A yields \"mode\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nchar a[]={'c','o','d','e', '\\0'};char b[]={'c','o','d','e', '\\0'};b[3]='r';printf(\"%c%c%c%c %c%c%c%c\\n\",a[0],a[1],a[2],a[3],b[0],b[1],b[2],b[3]);\nreturn 0;\n}\n",
+              "illustrative_output": "code codr\n",
+              "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case B yields \"code codr\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Choose a sequence representation for editable text. Do not modify immutable string literals; copy to writable storage.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) copy into editable storage, O(1) indexed update for these ASCII characters.",
+          "pitfall": "Do not modify immutable string literals; copy to writable storage.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "s='code'\na=list(s);a[0]='m';print(''.join(a))\n",
+              "illustrative_output": "mode\n",
+              "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case A yields \"mode\"."
+            },
+            {
+              "label": "Case B",
+              "code": "s='code'\na=list(s);a[-1]='r';print(s,''.join(a))\n",
+              "illustrative_output": "code codr\n",
+              "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case B yields \"code codr\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Choose a sequence representation for editable text. Do not modify immutable string literals; copy to writable storage.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) copy into editable storage, O(1) indexed update for these ASCII characters.",
+          "pitfall": "Do not modify immutable string literals; copy to writable storage.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nchar a[]={'c','o','d','e', '\\0'};a[0]='m';System.out.printf(\"%c%c%c%c\\n\",a[0],a[1],a[2],a[3]);\n }\n}\n",
+              "illustrative_output": "mode\n",
+              "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case A yields \"mode\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nchar a[]={'c','o','d','e', '\\0'};char b[]={'c','o','d','e', '\\0'};b[3]='r';System.out.printf(\"%c%c%c%c %c%c%c%c\\n\",a[0],a[1],a[2],a[3],b[0],b[1],b[2],b[3]);\n }\n}\n",
+              "illustrative_output": "code codr\n",
+              "reasoning": "Python strings are immutable. For repeated character edits, use a list of characters and join once. Unicode code points are not necessarily user-perceived characters. Case B yields \"code codr\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1898,7 +3446,93 @@
           "illustrative_output": "1 2\n",
           "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case B yields \"1 2\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish text encoding bytes from characters. Count leading bytes only in valid UTF-8; grapheme clusters are a different concept.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n) to count code points in a valid UTF-8 byte sequence; byte length is stored or measured separately.",
+          "pitfall": "Count leading bytes only in valid UTF-8; grapheme clusters are a different concept.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint bytes[]={65};int count=0;for(int i=0;i<1;i++)if((bytes[i]&192)!=128)count++;printf(\"%d %d\\n\",count,1);\nreturn 0;\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case A yields \"1 1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint bytes[]={195,169};int count=0;for(int i=0;i<2;i++)if((bytes[i]&192)!=128)count++;printf(\"%d %d\\n\",count,2);\nreturn 0;\n}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case B yields \"1 2\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish text encoding bytes from characters. Count leading bytes only in valid UTF-8; grapheme clusters are a different concept.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n) to count code points in a valid UTF-8 byte sequence; byte length is stored or measured separately.",
+          "pitfall": "Count leading bytes only in valid UTF-8; grapheme clusters are a different concept.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint bytes[]={65};int count=0;for(int i=0;i<1;i++)if((bytes[i]&192)!=128)count++;printf(\"%d %d\\n\",count,1);\nreturn 0;\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case A yields \"1 1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint bytes[]={195,169};int count=0;for(int i=0;i<2;i++)if((bytes[i]&192)!=128)count++;printf(\"%d %d\\n\",count,2);\nreturn 0;\n}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case B yields \"1 2\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish text encoding bytes from characters. Count leading bytes only in valid UTF-8; grapheme clusters are a different concept.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n) to count code points in a valid UTF-8 byte sequence; byte length is stored or measured separately.",
+          "pitfall": "Count leading bytes only in valid UTF-8; grapheme clusters are a different concept.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "s='A';print(len(s),len(s.encode('utf-8')))\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case A yields \"1 1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "s='é';print(len(s),len(s.encode('utf-8')))\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case B yields \"1 2\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish text encoding bytes from characters. Count leading bytes only in valid UTF-8; grapheme clusters are a different concept.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n) to count code points in a valid UTF-8 byte sequence; byte length is stored or measured separately.",
+          "pitfall": "Count leading bytes only in valid UTF-8; grapheme clusters are a different concept.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint bytes[]={65};int count=0;for(int i=0;i<1;i++)if((bytes[i]&192)!=128)count++;System.out.printf(\"%d %d\\n\",count,1);\n }\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case A yields \"1 1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint bytes[]={195,169};int count=0;for(int i=0;i<2;i++)if((bytes[i]&192)!=128)count++;System.out.printf(\"%d %d\\n\",count,2);\n }\n}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "UTF-8 encodes Unicode code points into one to four bytes. Byte length can differ from Python str length. A byte offset may not land on a complete encoded character. Case B yields \"1 2\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -1991,7 +3625,93 @@
           "illustrative_output": "False\n",
           "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case B yields \"False\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Represent boolean membership with a bitset. Check bit index range before shifting.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(k) to build a bounded membership mask; O(1) query.",
+          "pitfall": "Check bit index range before shifting.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,2,2};int m=0;for(int i=0;i<3;i++)m|=1<<a[i];printf(\"%d\\n\",m);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,2};int m=0;for(int i=0;i<2;i++)m|=1<<a[i];printf(\"%s\\n\",((m&(1<<1))!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case B yields \"False\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Represent boolean membership with a bitset. Check bit index range before shifting.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(k) to build a bounded membership mask; O(1) query.",
+          "pitfall": "Check bit index range before shifting.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,2,2};int m=0;for(int i=0;i<3;i++)m|=1<<a[i];printf(\"%d\\n\",m);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={0,2};int m=0;for(int i=0;i<2;i++)m|=1<<a[i];printf(\"%s\\n\",((m&(1<<1))!=0)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case B yields \"False\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Represent boolean membership with a bitset. Check bit index range before shifting.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(k) to build a bounded membership mask; O(1) query.",
+          "pitfall": "Check bit index range before shifting.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def make(xs):\n    m=0\n    for x in xs:m|=1<<x\n    return m\nprint(make([0,2,2]))\n",
+              "illustrative_output": "5\n",
+              "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def make(xs):\n    m=0\n    for x in xs:m|=1<<x\n    return m\nprint(bool(make([0,2])&(1<<1)))\n",
+              "illustrative_output": "False\n",
+              "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case B yields \"False\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Represent boolean membership with a bitset. Check bit index range before shifting.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(k) to build a bounded membership mask; O(1) query.",
+          "pitfall": "Check bit index range before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,2,2};int m=0;for(int i=0;i<3;i++)m|=1<<a[i];System.out.printf(\"%d\\n\",m);\n }\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={0,2};int m=0;for(int i=0;i<2;i++)m|=1<<a[i];System.out.printf(\"%s\\n\",((m&(1<<1))!=0)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "For a small nonnegative bounded universe, integer bit k can encode membership of k. This compact model needs a known domain; arbitrary large or negative values require a different representation. Case B yields \"False\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2263,7 +3983,93 @@
           "illustrative_output": "[[1], [2]]\n",
           "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case B yields \"[[1], [2]]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish shallow copying from independent nested data. Shallow copies share row identity; copy each row for independent nested values.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(rows) reference copy; O(total cells) independent nested copy.",
+          "pitfall": "Shallow copies share row identity; copy each row for independent nested values.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2};int links[]={0,1};links[0]=0;a[links[0]]=9;printf(\"[[%d], [%d]]\\n\",a[0],a[1]);\nreturn 0;\n}\n",
+              "illustrative_output": "[[9], [2]]\n",
+              "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case A yields \"[[9], [2]]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2};int b[]={0,0};for(int i=0;i<2;i++)b[i]=a[i];b[0]=9;printf(\"[[%d], [%d]]\\n\",a[0],a[1]);\nreturn 0;\n}\n",
+              "illustrative_output": "[[1], [2]]\n",
+              "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case B yields \"[[1], [2]]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish shallow copying from independent nested data. Shallow copies share row identity; copy each row for independent nested values.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(rows) reference copy; O(total cells) independent nested copy.",
+          "pitfall": "Shallow copies share row identity; copy each row for independent nested values.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2};int links[]={0,1};links[0]=0;a[links[0]]=9;printf(\"[[%d], [%d]]\\n\",a[0],a[1]);\nreturn 0;\n}\n",
+              "illustrative_output": "[[9], [2]]\n",
+              "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case A yields \"[[9], [2]]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={1,2};int b[]={0,0};for(int i=0;i<2;i++)b[i]=a[i];b[0]=9;printf(\"[[%d], [%d]]\\n\",a[0],a[1]);\nreturn 0;\n}\n",
+              "illustrative_output": "[[1], [2]]\n",
+              "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case B yields \"[[1], [2]]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish shallow copying from independent nested data. Shallow copies share row identity; copy each row for independent nested values.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(rows) reference copy; O(total cells) independent nested copy.",
+          "pitfall": "Shallow copies share row identity; copy each row for independent nested values.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[[1],[2]]\nb=a[:];b[0][0]=9;print(a)\n",
+              "illustrative_output": "[[9], [2]]\n",
+              "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case A yields \"[[9], [2]]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[[1],[2]]\nb=[r[:] for r in a];b[0][0]=9;print(a)\n",
+              "illustrative_output": "[[1], [2]]\n",
+              "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case B yields \"[[1], [2]]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish shallow copying from independent nested data. Shallow copies share row identity; copy each row for independent nested values.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(rows) reference copy; O(total cells) independent nested copy.",
+          "pitfall": "Shallow copies share row identity; copy each row for independent nested values.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2};int links[]={0,1};links[0]=0;a[links[0]]=9;System.out.printf(\"[[%d], [%d]]\\n\",a[0],a[1]);\n }\n}\n",
+              "illustrative_output": "[[9], [2]]\n",
+              "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case A yields \"[[9], [2]]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={1,2};int b[]={0,0};for(int i=0;i<2;i++)b[i]=a[i];b[0]=9;System.out.printf(\"[[%d], [%d]]\\n\",a[0],a[1]);\n }\n}\n",
+              "illustrative_output": "[[1], [2]]\n",
+              "reasoning": "A shallow copy duplicates the outer container but keeps references to inner objects. To modify nested rows independently, copy each row when rows contain immutable values. Case B yields \"[[1], [2]]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2356,7 +4162,93 @@
           "illustrative_output": "None\n",
           "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case B yields \"None\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Choose a null sentinel without losing valid values. Use explicit presence rather than reserving a valid value such as -1.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) indexed lookup.",
+          "pitfall": "Use explicit presence rather than reserving a valid value such as -1.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={-1};int n=1;if(n>0){printf(\"%d\\n\",a[0]);}else printf(\"None\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case A yields \"-1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={-1};int n=0;if(n>0){printf(\"%d\\n\",a[0]);}else printf(\"None\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case B yields \"None\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Choose a null sentinel without losing valid values. Use explicit presence rather than reserving a valid value such as -1.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) indexed lookup.",
+          "pitfall": "Use explicit presence rather than reserving a valid value such as -1.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={-1};int n=1;if(n>0){printf(\"%d\\n\",a[0]);}else printf(\"None\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case A yields \"-1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={-1};int n=0;if(n>0){printf(\"%d\\n\",a[0]);}else printf(\"None\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case B yields \"None\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Choose a null sentinel without losing valid values. Use explicit presence rather than reserving a valid value such as -1.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) indexed lookup.",
+          "pitfall": "Use explicit presence rather than reserving a valid value such as -1.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def first(a):return a[0] if a else None\nprint(first([-1]))\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case A yields \"-1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def first(a):return a[0] if a else None\nprint(first([]))\n",
+              "illustrative_output": "None\n",
+              "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case B yields \"None\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Choose a null sentinel without losing valid values. Use explicit presence rather than reserving a valid value such as -1.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) indexed lookup.",
+          "pitfall": "Use explicit presence rather than reserving a valid value such as -1.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={-1};int n=1;if(n>0){System.out.printf(\"%d\\n\",a[0]);}else System.out.printf(\"None\\n\");\n }\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case A yields \"-1\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={-1};int n=0;if(n>0){System.out.printf(\"%d\\n\",a[0]);}else System.out.printf(\"None\\n\");\n }\n}\n",
+              "illustrative_output": "None\n",
+              "reasoning": "A missing-result marker must be distinguishable from every valid result. If negative values are valid, -1 may be ambiguous as a value; None or a tagged result can be explicit. Case B yields \"None\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2449,7 +4341,93 @@
           "illustrative_output": "[10, 20, 30]\n",
           "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case B yields \"[10, 20, 30]\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Separate indices and values in records. Keep original indices attached to values when the result requires positions.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n²) small stable insertion sort in this example.",
+          "pitfall": "Keep original indices attached to values when the result requires positions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}printf(\"[\");for(int i=0;i<3;i++){if(i)printf(\", \");if(1==1)printf(\"(%d, %d)\",ids[i],a[i]);else printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[(1, 10), (2, 20), (0, 30)]\n",
+              "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case A yields \"[(1, 10), (2, 20), (0, 30)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}printf(\"[\");for(int i=0;i<3;i++){if(i)printf(\", \");if(0==1)printf(\"(%d, %d)\",ids[i],a[i]);else printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[10, 20, 30]\n",
+              "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case B yields \"[10, 20, 30]\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Separate indices and values in records. Keep original indices attached to values when the result requires positions.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n²) small stable insertion sort in this example.",
+          "pitfall": "Keep original indices attached to values when the result requires positions.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}printf(\"[\");for(int i=0;i<3;i++){if(i)printf(\", \");if(1==1)printf(\"(%d, %d)\",ids[i],a[i]);else printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[(1, 10), (2, 20), (0, 30)]\n",
+              "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case A yields \"[(1, 10), (2, 20), (0, 30)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}printf(\"[\");for(int i=0;i<3;i++){if(i)printf(\", \");if(0==1)printf(\"(%d, %d)\",ids[i],a[i]);else printf(\"%d\",a[i]);}printf(\"]\\n\");\nreturn 0;\n}\n",
+              "illustrative_output": "[10, 20, 30]\n",
+              "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case B yields \"[10, 20, 30]\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Separate indices and values in records. Keep original indices attached to values when the result requires positions.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n²) small stable insertion sort in this example.",
+          "pitfall": "Keep original indices attached to values when the result requires positions.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "a=[30,10,20]\nprint(sorted(enumerate(a),key=lambda p:p[1]))\n",
+              "illustrative_output": "[(1, 10), (2, 20), (0, 30)]\n",
+              "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case A yields \"[(1, 10), (2, 20), (0, 30)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "a=[30,10,20]\nprint(sorted(a))\n",
+              "illustrative_output": "[10, 20, 30]\n",
+              "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case B yields \"[10, 20, 30]\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Separate indices and values in records. Keep original indices attached to values when the result requires positions.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n²) small stable insertion sort in this example.",
+          "pitfall": "Keep original indices attached to values when the result requires positions.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}System.out.printf(\"[\");for(int i=0;i<3;i++){if(i!=0)System.out.printf(\", \");if(1==1)System.out.printf(\"(%d, %d)\",ids[i],a[i]);else System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[(1, 10), (2, 20), (0, 30)]\n",
+              "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case A yields \"[(1, 10), (2, 20), (0, 30)]\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={30,10,20};int ids[]={0,1,2};for(int i=1;i<3;i++){int v=a[i],id=ids[i],j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];ids[j+1]=ids[j];j--;}a[j+1]=v;ids[j+1]=id;}System.out.printf(\"[\");for(int i=0;i<3;i++){if(i!=0)System.out.printf(\", \");if(0==1)System.out.printf(\"(%d, %d)\",ids[i],a[i]);else System.out.printf(\"%d\",a[i]);}System.out.printf(\"]\\n\");\n }\n}\n",
+              "illustrative_output": "[10, 20, 30]\n",
+              "reasoning": "When an algorithm must return original positions after rearranging values, retain index-value records. Sorting values alone loses the association with original indices. Case B yields \"[10, 20, 30]\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2542,7 +4520,93 @@
           "illustrative_output": "False\n",
           "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case B yields \"False\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Distinguish positional identity from duplicate values. Equal values are permitted when the positions differ.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(1) time and space.",
+          "pitfall": "Equal values are permitted when the positions differ.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={3,3};int i=0,j=1;printf(\"%s\\n\",(i!=j&&a[i]+a[j]==6)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={3,3};int i=0,j=0;printf(\"%s\\n\",(i!=j&&a[i]+a[j]==6)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case B yields \"False\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Distinguish positional identity from duplicate values. Equal values are permitted when the positions differ.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(1) time and space.",
+          "pitfall": "Equal values are permitted when the positions differ.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint a[]={3,3};int i=0,j=1;printf(\"%s\\n\",(i!=j&&a[i]+a[j]==6)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint a[]={3,3};int i=0,j=0;printf(\"%s\\n\",(i!=j&&a[i]+a[j]==6)?\"True\":\"False\");\nreturn 0;\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case B yields \"False\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Distinguish positional identity from duplicate values. Equal values are permitted when the positions differ.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(1) time and space.",
+          "pitfall": "Equal values are permitted when the positions differ.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def valid(a,i,j,t):return i!=j and a[i]+a[j]==t\nprint(valid([3,3],0,1,6))\n",
+              "illustrative_output": "True\n",
+              "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def valid(a,i,j,t):return i!=j and a[i]+a[j]==t\nprint(valid([3,3],0,0,6))\n",
+              "illustrative_output": "False\n",
+              "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case B yields \"False\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Distinguish positional identity from duplicate values. Equal values are permitted when the positions differ.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(1) time and space.",
+          "pitfall": "Equal values are permitted when the positions differ.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={3,3};int i=0,j=1;System.out.printf(\"%s\\n\",(i!=j&&a[i]+a[j]==6)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "True\n",
+              "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case A yields \"True\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint a[]={3,3};int i=0,j=0;System.out.printf(\"%s\\n\",(i!=j&&a[i]+a[j]==6)?\"True\":\"False\");\n }\n}\n",
+              "illustrative_output": "False\n",
+              "reasoning": "Two equal values at different positions can be distinct candidates. A valid pair of different indices may contain equal values. Store or compare indices when distinct occurrences matter. Case B yields \"False\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2635,7 +4699,93 @@
           "illustrative_output": "0\n",
           "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case B yields \"0\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Compare array insertion with pointer relinking cost. An array insertion at the end moves zero existing elements, excluding capacity growth.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(n-i) moved elements for insertion at i.",
+          "pitfall": "An array insertion at the end moves zero existing elements, excluding capacity growth.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint n=5,i=0,moves=0;for(int j=n;j>i;j--)moves++;printf(\"%d\\n\",moves);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint n=5,i=5,moves=0;for(int j=n;j>i;j--)moves++;printf(\"%d\\n\",moves);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case B yields \"0\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Compare array insertion with pointer relinking cost. An array insertion at the end moves zero existing elements, excluding capacity growth.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(n-i) moved elements for insertion at i.",
+          "pitfall": "An array insertion at the end moves zero existing elements, excluding capacity growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint n=5,i=0,moves=0;for(int j=n;j>i;j--)moves++;printf(\"%d\\n\",moves);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint n=5,i=5,moves=0;for(int j=n;j>i;j--)moves++;printf(\"%d\\n\",moves);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case B yields \"0\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Compare array insertion with pointer relinking cost. An array insertion at the end moves zero existing elements, excluding capacity growth.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(n-i) moved elements for insertion at i.",
+          "pitfall": "An array insertion at the end moves zero existing elements, excluding capacity growth.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def moves(n,i):return n-i\nprint(moves(5,0))\n",
+              "illustrative_output": "5\n",
+              "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def moves(n,i):return n-i\nprint(moves(5,5))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case B yields \"0\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Compare array insertion with pointer relinking cost. An array insertion at the end moves zero existing elements, excluding capacity growth.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(n-i) moved elements for insertion at i.",
+          "pitfall": "An array insertion at the end moves zero existing elements, excluding capacity growth.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=5,i=0,moves=0;for(int j=n;j>i;j--)moves++;System.out.printf(\"%d\\n\",moves);\n }\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case A yields \"5\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint n=5,i=5,moves=0;for(int j=n;j>i;j--)moves++;System.out.printf(\"%d\\n\",moves);\n }\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "In an array-backed sequence, insertion before existing elements may move a suffix. In a linked list, insertion after a known node changes a constant number of links, but finding that node may take linear time. Case B yields \"0\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
@@ -2728,7 +4878,93 @@
           "illustrative_output": "5\n",
           "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case B yields \"5\"."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Recognize random access versus sequential access. Count links followed rather than nodes stored.",
+          "library": "C17 fixed-size arrays, integer operations, explicit bounds and <stdio.h> output",
+          "complexity": "O(i) linked traversal to index i; O(1) array indexing.",
+          "pitfall": "Count links followed rather than nodes stored.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <stdio.h>\nint main(void){\nint next[]={1,2,3,4,5,-1};int v=0,hops=0;while(hops<0){v=next[v];hops++;}printf(\"%d\\n\",hops);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case A yields \"0\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <stdio.h>\nint main(void){\nint next[]={1,2,3,4,5,-1};int v=0,hops=0;while(hops<5){v=next[v];hops++;}printf(\"%d\\n\",hops);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case B yields \"5\"."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Recognize random access versus sequential access. Count links followed rather than nodes stored.",
+          "library": "C++17 arrays for a direct trace; std::vector and standard algorithms are alternatives for dynamic data",
+          "complexity": "O(i) linked traversal to index i; O(1) array indexing.",
+          "pitfall": "Count links followed rather than nodes stored.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "#include <cstdio>\nint main(){\nint next[]={1,2,3,4,5,-1};int v=0,hops=0;while(hops<0){v=next[v];hops++;}printf(\"%d\\n\",hops);\nreturn 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case A yields \"0\"."
+            },
+            {
+              "label": "Case B",
+              "code": "#include <cstdio>\nint main(){\nint next[]={1,2,3,4,5,-1};int v=0,hops=0;while(hops<5){v=next[v];hops++;}printf(\"%d\\n\",hops);\nreturn 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case B yields \"5\"."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Recognize random access versus sequential access. Count links followed rather than nodes stored.",
+          "library": "Python 3 original reference implementation; built-in sequences and integers",
+          "complexity": "O(i) linked traversal to index i; O(1) array indexing.",
+          "pitfall": "Count links followed rather than nodes stored.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "def hops(i):return i\nprint(hops(0))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case A yields \"0\"."
+            },
+            {
+              "label": "Case B",
+              "code": "def hops(i):return i\nprint(hops(5))\n",
+              "illustrative_output": "5\n",
+              "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case B yields \"5\"."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Recognize random access versus sequential access. Count links followed rather than nodes stored.",
+          "library": "Java 17 primitive arrays and explicit bounds; System.out.printf for the common trace format",
+          "complexity": "O(i) linked traversal to index i; O(1) array indexing.",
+          "pitfall": "Count links followed rather than nodes stored.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Case A",
+              "code": "public class Main {\n public static void main(String[] args) {\nint next[]={1,2,3,4,5,-1};int v=0,hops=0;while(hops<0){v=next[v];hops++;}System.out.printf(\"%d\\n\",hops);\n }\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case A yields \"0\"."
+            },
+            {
+              "label": "Case B",
+              "code": "public class Main {\n public static void main(String[] args) {\nint next[]={1,2,3,4,5,-1};int v=0,hops=0;while(hops<5){v=next[v];hops++;}System.out.printf(\"%d\\n\",hops);\n }\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "An array supports direct position access. A singly linked list needs to follow links from its head to reach position i unless a suitable node reference is already available. Case B yields \"5\"."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {

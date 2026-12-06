@@ -49,6 +49,10 @@ export const questionsApi = {
     return request(`/api/v1/questions/browse?${qs.toString()}`);
   },
 
+  getTopics(): Promise<{ topics: { topic: string; total: number; easy: number; medium: number; hard: number }[] }> {
+    return request("/api/v1/questions/topics");
+  },
+
   getFilters(): Promise<QuestionFilters> {
     return request("/api/v1/questions/filters");
   },

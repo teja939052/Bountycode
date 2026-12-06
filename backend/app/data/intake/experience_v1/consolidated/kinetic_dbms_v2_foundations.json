@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "kinetic.dbms.001.v2",
+    "lesson_id": "kinetic.dbms.001.v2",
+    "planning_id": "plan.dbms.001",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.databases",
+    "srs_concept_tag": "cs_fundamentals.databases",
+    "title": "Relational model",
+    "domain": "dbms",
+    "description": "A relation has named attributes and tuples over their domains. Degree counts attributes; cardinality counts tuples. Mathematical relations are sets, whereas SQL can retain duplicate rows.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Relational model and apply it to a new case.",
+      "Design an enrollment relation with domains and a candidate key."
+    ],
+    "concept_explanation": {
+      "title": "Relational model",
+      "text": "A relation has named attributes and tuples over their domains. Degree counts attributes; cardinality counts tuples. Mathematical relations are sets, whereas SQL can retain duplicate rows."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Student(ID,Name) contains three tuples. Degree?",
+      "explanation": "Two attributes give degree two."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.001.v2.practice",
+        "question": "Student(ID,Name) contains three tuples. Degree?",
+        "options": [
+          "3",
+          "2",
+          "5",
+          "6"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count attributes.",
+          "Do not count tuples."
+        ],
+        "explanation": "Two attributes give degree two."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.001.v2.check",
+        "question": "A relation has four attributes and seven tuples. Cardinality?",
+        "options": [
+          "4",
+          "11",
+          "7",
+          "28"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Cardinality counts tuples.",
+          "Ignore attribute count."
+        ],
+        "explanation": "There are seven tuples."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design an enrollment relation with domains and a candidate key."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.003.v2",
+    "lesson_id": "kinetic.dbms.003.v2",
+    "planning_id": "plan.dbms.003",
+    "version": "1.0.0",
+    "skill_id": "sql.constraints",
+    "srs_concept_tag": "sql.constraints",
+    "title": "Foreign keys",
+    "domain": "dbms",
+    "description": "A foreign key requires a referencing nonnull value to match a referenced candidate key, subject to constraint timing and NULL rules. It does not make the referencing column unique.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Foreign keys and apply it to a new case.",
+      "Design student/course/enrollment keys; explain CASCADE versus RESTRICT."
+    ],
+    "concept_explanation": {
+      "title": "Foreign keys",
+      "text": "A foreign key requires a referencing nonnull value to match a referenced candidate key, subject to constraint timing and NULL rules. It does not make the referencing column unique."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Orders.customer_id references Customers.id. Can two orders reference customer 7?",
+      "explanation": "Many orders can reference the same customer."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.003.v2.practice",
+        "question": "Orders.customer_id references Customers.id. Can two orders reference customer 7?",
+        "options": [
+          "No, foreign keys are unique",
+          "Only if their order IDs match",
+          "Only if customers has no key",
+          "Yes, absent a separate uniqueness restriction"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "One customer may have many orders.",
+          "Existence differs from uniqueness."
+        ],
+        "explanation": "Many orders can reference the same customer."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.003.v2.check",
+        "question": "A nonnull reference has no matching parent at constraint checking. What happens?",
+        "options": [
+          "The constraint rejects it",
+          "Creates a parent automatically",
+          "Ignores it always",
+          "Changes every parent key"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The parent key must exist.",
+          "Referential integrity is enforced."
+        ],
+        "explanation": "The unmatched value violates the FK."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design student/course/enrollment keys; explain CASCADE versus RESTRICT."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.005.v2",
+    "lesson_id": "kinetic.dbms.005.v2",
+    "planning_id": "plan.dbms.005",
+    "version": "1.0.0",
+    "skill_id": "sql.normalization",
+    "srs_concept_tag": "sql.normalization",
+    "title": "Normalization 1NF",
+    "domain": "dbms",
+    "description": "1NF represents one value per attribute per tuple under the chosen domain, instead of repeating groups. Model variable-length associations as separate rows.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Normalization 1NF and apply it to a new case.",
+      "Normalize a product table containing repeating tags."
+    ],
+    "concept_explanation": {
+      "title": "Normalization 1NF",
+      "text": "1NF represents one value per attribute per tuple under the chosen domain, instead of repeating groups. Model variable-length associations as separate rows."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Student(id,phone1,phone2,phone3) has repeating phone slots. Which model avoids them?",
+      "explanation": "The child relation removes repeating slots."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.005.v2.practice",
+        "question": "Student(id,phone1,phone2,phone3) has repeating phone slots. Which model avoids them?",
+        "options": [
+          "Add phone4",
+          "StudentPhone(student_id,phone)",
+          "Store all phones as comma-separated text for relational queries",
+          "Duplicate each character"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Phones have variable multiplicity.",
+          "Use one row per phone."
+        ],
+        "explanation": "The child relation removes repeating slots."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.005.v2.check",
+        "question": "Students take many courses. Which relation represents one enrollment per tuple?",
+        "options": [
+          "Student(all_courses_csv)",
+          "Course(student1,student2)",
+          "Enrollment(student_id,course_id)",
+          "Student(course1,course2)"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Represent the relationship itself.",
+          "One tuple represents one pair."
+        ],
+        "explanation": "Enrollment represents individual associations."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Normalize a product table containing repeating tags."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.006.v2",
+    "lesson_id": "kinetic.dbms.006.v2",
+    "planning_id": "plan.dbms.006",
+    "version": "1.0.0",
+    "skill_id": "sql.normalization",
+    "srs_concept_tag": "sql.normalization",
+    "title": "Normalization 2NF",
+    "domain": "dbms",
+    "description": "2NF requires 1NF and no nonprime attribute partially dependent on a proper subset of any candidate key. Composite keys are where partial dependencies can arise.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Normalization 2NF and apply it to a new case.",
+      "Decompose a composite-key relation and list its FDs."
+    ],
+    "concept_explanation": {
+      "title": "Normalization 2NF",
+      "text": "2NF requires 1NF and no nonprime attribute partially dependent on a proper subset of any candidate key. Composite keys are where partial dependencies can arise."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Enrollment(S,C,StudentName,Grade), sole key (S,C), S→StudentName. Which attribute violates 2NF?",
+      "explanation": "The nonprime name depends on part of the key."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.006.v2.practice",
+        "question": "Enrollment(S,C,StudentName,Grade), sole key (S,C), S→StudentName. Which attribute violates 2NF?",
+        "options": [
+          "Grade",
+          "S",
+          "StudentName",
+          "C"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify nonprime attributes.",
+          "StudentName depends only on S."
+        ],
+        "explanation": "The nonprime name depends on part of the key."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.006.v2.check",
+        "question": "OrderLine(O,P,ProductName,Qty), sole key (O,P), P→ProductName. Where should ProductName live?",
+        "options": [
+          "Only OrderLine",
+          "An unrelated log",
+          "Order(O,ProductName)",
+          "Product(P,ProductName)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "ProductName describes P.",
+          "Remove the partial dependency."
+        ],
+        "explanation": "A Product relation isolates the dependency."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Decompose a composite-key relation and list its FDs."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.007.v2",
+    "lesson_id": "kinetic.dbms.007.v2",
+    "planning_id": "plan.dbms.007",
+    "version": "1.0.0",
+    "skill_id": "sql.normalization",
+    "srs_concept_tag": "sql.normalization",
+    "title": "Normalization 3NF",
+    "domain": "dbms",
+    "description": "For each nontrivial FD X→A, 3NF requires X to be a superkey or A to be prime. A common violation is a nonkey determinant of a nonprime attribute.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Normalization 3NF and apply it to a new case.",
+      "Explain update and insertion anomalies before and after normalization."
+    ],
+    "concept_explanation": {
+      "title": "Normalization 3NF",
+      "text": "For each nontrivial FD X→A, 3NF requires X to be a superkey or A to be prime. A common violation is a nonkey determinant of a nonprime attribute."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Employee(E,D,DeptName), E sole key, E→D and D→DeptName. Which violates 3NF?",
+      "explanation": "The department name depends transitively on E."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.007.v2.practice",
+        "question": "Employee(E,D,DeptName), E sole key, E→D and D→DeptName. Which violates 3NF?",
+        "options": [
+          "E→D",
+          "E→E",
+          "E→DeptName",
+          "D→DeptName"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check the determinant.",
+          "D is not a superkey and DeptName is nonprime."
+        ],
+        "explanation": "The department name depends transitively on E."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.007.v2.check",
+        "question": "Student(ID,Zip,City), ID sole key, Zip→City. Which decomposition addresses the violation?",
+        "options": [
+          "Student(ID,Zip) and ZipCity(Zip,City)",
+          "Student(ID,City) only",
+          "Duplicate City in all tables",
+          "Remove ID"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Keep the student's Zip.",
+          "Move Zip's dependent attribute."
+        ],
+        "explanation": "The ZipCity table isolates the nonkey dependency."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Explain update and insertion anomalies before and after normalization."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.008.v2",
+    "lesson_id": "kinetic.dbms.008.v2",
+    "planning_id": "plan.dbms.008",
+    "version": "1.0.0",
+    "skill_id": "sql.normalization",
+    "srs_concept_tag": "sql.normalization",
+    "title": "BCNF",
+    "domain": "dbms",
+    "description": "BCNF requires every determinant in a nontrivial FD to be a superkey. Unlike 3NF it has no exception for a prime dependent attribute.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain BCNF and apply it to a new case.",
+      "Construct a 3NF but not BCNF example and prove its candidate keys."
+    ],
+    "concept_explanation": {
+      "title": "BCNF",
+      "text": "BCNF requires every determinant in a nontrivial FD to be a superkey. Unlike 3NF it has no exception for a prime dependent attribute."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "R(A,B,C), candidate keys AB and AC, C→B. Does this FD satisfy BCNF?",
+      "explanation": "Prime B can satisfy 3NF but not BCNF here."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.008.v2.practice",
+        "question": "R(A,B,C), candidate keys AB and AC, C→B. Does this FD satisfy BCNF?",
+        "options": [
+          "No, C is not a superkey",
+          "Yes, B is prime",
+          "Yes, all attributes named",
+          "No, AB is composite"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "BCNF tests determinant.",
+          "C cannot determine A."
+        ],
+        "explanation": "Prime B can satisfy 3NF but not BCNF here."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.008.v2.check",
+        "question": "R(X,Y), X candidate key, X→Y. Does this FD violate BCNF?",
+        "options": [
+          "Yes, Y is nonprime",
+          "No",
+          "Yes, X is unique",
+          "The dependency is invalid"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A key is a superkey.",
+          "That meets BCNF's rule."
+        ],
+        "explanation": "X→Y meets the determinant criterion."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct a 3NF but not BCNF example and prove its candidate keys."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.009.v2",
+    "lesson_id": "kinetic.dbms.009.v2",
+    "planning_id": "plan.dbms.009",
+    "version": "1.0.0",
+    "skill_id": "sql.normalization",
+    "srs_concept_tag": "sql.normalization",
+    "title": "Lossless decomposition",
+    "domain": "dbms",
+    "description": "For a binary decomposition, a common attribute set that functionally determines all of one component guarantees lossless join. Otherwise joining projections can produce spurious tuples.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Lossless decomposition and apply it to a new case.",
+      "Build a two-row relation that produces spurious join tuples."
+    ],
+    "concept_explanation": {
+      "title": "Lossless decomposition",
+      "text": "For a binary decomposition, a common attribute set that functionally determines all of one component guarantees lossless join. Otherwise joining projections can produce spurious tuples."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "R(A,B,C), B→C, split AB and BC. Lossless?",
+      "explanation": "The intersection determines one component."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.009.v2.practice",
+        "question": "R(A,B,C), B→C, split AB and BC. Lossless?",
+        "options": [
+          "No, two tables",
+          "Yes, B determines BC",
+          "No, A differs from C",
+          "Only if all values distinct"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Intersection is B.",
+          "B→C gives B→BC."
+        ],
+        "explanation": "The intersection determines one component."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.009.v2.check",
+        "question": "R(A,B,C) has no nontrivial FDs and splits AB,BC. Guaranteed lossless?",
+        "options": [
+          "Yes, all decompositions are lossless",
+          "Yes, B is shared",
+          "No",
+          "Yes, schema is small"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "B does not determine either component.",
+          "Join can recombine unrelated tuples."
+        ],
+        "explanation": "No given dependency ensures losslessness."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Build a two-row relation that produces spurious join tuples."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.010.v2",
+    "lesson_id": "kinetic.dbms.010.v2",
+    "planning_id": "plan.dbms.010",
+    "version": "1.0.0",
+    "skill_id": "sql.normalization",
+    "srs_concept_tag": "sql.normalization",
+    "title": "Dependency preservation",
+    "domain": "dbms",
+    "description": "Dependency preservation means the projected constraints suffice to enforce original FDs without joining components. This property is separate from losslessness.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Dependency preservation and apply it to a new case.",
+      "Find a lossless decomposition that is not dependency preserving."
+    ],
+    "concept_explanation": {
+      "title": "Dependency preservation",
+      "text": "Dependency preservation means the projected constraints suffice to enforce original FDs without joining components. This property is separate from losslessness."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A→B and B→C, split AB and BC. Are both stated dependencies locally enforceable?",
+      "explanation": "Both FDs are contained in components."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.010.v2.practice",
+        "question": "A→B and B→C, split AB and BC. Are both stated dependencies locally enforceable?",
+        "options": [
+          "No, both need joins",
+          "Only A→C",
+          "Yes",
+          "No, B repeats"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check where each attribute pair lives.",
+          "AB and BC each contain one FD."
+        ],
+        "explanation": "Both FDs are contained in components."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.010.v2.check",
+        "question": "Why prefer dependency preservation?",
+        "options": [
+          "Every query faster",
+          "Foreign keys vanish",
+          "BCNF always guaranteed",
+          "Constraints can be checked locally"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Consider validation without a join.",
+          "Separate performance from logical correctness."
+        ],
+        "explanation": "Local constraints can enforce the dependencies."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find a lossless decomposition that is not dependency preserving."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.011.v2",
+    "lesson_id": "kinetic.dbms.011.v2",
+    "planning_id": "plan.dbms.011",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.database_design",
+    "srs_concept_tag": "software_engineering.database_design",
+    "title": "ER modeling",
+    "domain": "dbms",
+    "description": "ER modeling identifies entities, attributes and relationship cardinalities. A many-to-many relationship becomes an associative relation with foreign keys and an appropriate key.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain ER modeling and apply it to a new case.",
+      "Draw ER cardinalities for a library's copies, borrowers and loans."
+    ],
+    "concept_explanation": {
+      "title": "ER modeling",
+      "text": "ER modeling identifies entities, attributes and relationship cardinalities. A many-to-many relationship becomes an associative relation with foreign keys and an appropriate key."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Students and courses have a many-to-many relation. Which schema?",
+      "explanation": "Enrollment stores the two foreign keys."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.011.v2.practice",
+        "question": "Students and courses have a many-to-many relation. Which schema?",
+        "options": [
+          "Student with single course field",
+          "Course with single student field",
+          "One field with all pairs",
+          "Student, Course, Enrollment"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Both sides have many associations.",
+          "Create a relationship relation."
+        ],
+        "explanation": "Enrollment stores the two foreign keys."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.011.v2.check",
+        "question": "Each order has one customer; a customer may have many orders. Where normally is customer_id?",
+        "options": [
+          "Orders",
+          "Customers with one order column",
+          "Every product",
+          "No relation"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Orders are on the many side.",
+          "Reference the one-side key."
+        ],
+        "explanation": "Orders.customer_id references Customers.id."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw ER cardinalities for a library's copies, borrowers and loans."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dbms.012.v2",
+    "lesson_id": "kinetic.dbms.012.v2",
+    "planning_id": "plan.dbms.012",
+    "version": "1.0.0",
+    "skill_id": "sql.acid_transactions",
+    "srs_concept_tag": "sql.acid_transactions",
+    "title": "ACID",
+    "domain": "dbms",
+    "description": "Atomicity provides all-or-nothing effects; consistency preserves declared invariants for valid transactions; isolation controls interference; durability preserves committed changes under the stated guarantees.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain ACID and apply it to a new case.",
+      "Design transfer tests for rollback, concurrency and restart."
+    ],
+    "concept_explanation": {
+      "title": "ACID",
+      "text": "Atomicity provides all-or-nothing effects; consistency preserves declared invariants for valid transactions; isolation controls interference; durability preserves committed changes under the stated guarantees."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Transfer debits A then crashes before crediting B. Which property prevents partial completion?",
+      "explanation": "Atomicity prevents half a transfer."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.012.v2.practice",
+        "question": "Transfer debits A then crashes before crediting B. Which property prevents partial completion?",
+        "options": [
+          "Atomicity",
+          "Isolation",
+          "Durability",
+          "Index selectivity"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Both steps form a transaction.",
+          "Partial effects must roll back."
+        ],
+        "explanation": "Atomicity prevents half a transfer."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.012.v2.check",
+        "question": "Committed data survives database restart. Which property?",
+        "options": [
+          "Atomicity",
+          "Durability",
+          "Normalization",
+          "Cardinality"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The transaction already committed.",
+          "Consider persistence after failure."
+        ],
+        "explanation": "Durability concerns committed effects surviving failures."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design transfer tests for rollback, concurrency and restart."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  }
+]

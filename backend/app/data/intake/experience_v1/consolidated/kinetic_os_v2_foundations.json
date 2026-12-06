@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "kinetic.os.001.v2",
+    "lesson_id": "kinetic.os.001.v2",
+    "planning_id": "plan.os.001",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Processes",
+    "domain": "os",
+    "description": "A process is a running program instance with execution state, address space and resources. A program file is passive; several processes may execute the same file.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Processes and apply it to a new case.",
+      "Draw process state transitions between ready, running and blocked."
+    ],
+    "concept_explanation": {
+      "title": "Processes",
+      "text": "A process is a running program instance with execution state, address space and resources. A program file is passive; several processes may execute the same file."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Two independent executions of the same executable create what?",
+      "explanation": "Separate executions are separate processes."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.001.v2.practice",
+        "question": "Two independent executions of the same executable create what?",
+        "options": [
+          "One variable",
+          "Two processes",
+          "One physical CPU",
+          "One shared stack always"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Distinguish file from execution.",
+          "Each instance has its own identity."
+        ],
+        "explanation": "Separate executions are separate processes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.001.v2.check",
+        "question": "What helps resume a suspended process?",
+        "options": [
+          "Only filename",
+          "Only screen resolution",
+          "Saved execution context",
+          "Only comments"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Execution must resume at an instruction.",
+          "Registers and scheduling state matter."
+        ],
+        "explanation": "Saved context includes the program counter and registers."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw process state transitions between ready, running and blocked."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.002.v2",
+    "lesson_id": "kinetic.os.002.v2",
+    "planning_id": "plan.os.002",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Threads",
+    "domain": "os",
+    "description": "Threads in a process generally share address space and resources, but each has independent execution state and stack. Shared writable data can require synchronization.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Threads and apply it to a new case.",
+      "Compare isolation and communication of processes and threads."
+    ],
+    "concept_explanation": {
+      "title": "Threads",
+      "text": "Threads in a process generally share address space and resources, but each has independent execution state and stack. Shared writable data can require synchronization."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Two threads in one process access a global variable. Is it generally shared?",
+      "explanation": "Both threads can access a shared global."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.002.v2.practice",
+        "question": "Two threads in one process access a global variable. Is it generally shared?",
+        "options": [
+          "No, always separate address spaces",
+          "Only when both are blocked",
+          "Yes",
+          "Only if stored on both stacks"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Threads share process memory.",
+          "Globals are not thread-local by default."
+        ],
+        "explanation": "Both threads can access a shared global."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.002.v2.check",
+        "question": "Which is generally private to a thread?",
+        "options": [
+          "Process heap",
+          "Executable file",
+          "Every file descriptor",
+          "Call stack"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Different calls need different frames.",
+          "Thread execution contexts are independent."
+        ],
+        "explanation": "Each thread has its own stack."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare isolation and communication of processes and threads."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.003.v2",
+    "lesson_id": "kinetic.os.003.v2",
+    "planning_id": "plan.os.003",
+    "version": "1.0.0",
+    "skill_id": "os.process_scheduling",
+    "srs_concept_tag": "os.process_scheduling",
+    "title": "Context switching",
+    "domain": "os",
+    "description": "A context switch saves one schedulable entity's state and restores another's. It consumes resources and can disturb caches. A kernel-mode transition alone is not necessarily a context switch.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Context switching and apply it to a new case.",
+      "Explain time-quantum trade-offs."
+    ],
+    "concept_explanation": {
+      "title": "Context switching",
+      "text": "A context switch saves one schedulable entity's state and restores another's. It consumes resources and can disturb caches. A kernel-mode transition alone is not necessarily a context switch."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Scheduler stops A and resumes B. What must it preserve?",
+      "explanation": "Context is required for correct resumption."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.003.v2.practice",
+        "question": "Scheduler stops A and resumes B. What must it preserve?",
+        "options": [
+          "Only source code",
+          "Only file name",
+          "Entire disk",
+          "A's execution context"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A must resume correctly.",
+          "Save instruction position and registers."
+        ],
+        "explanation": "Context is required for correct resumption."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.003.v2.check",
+        "question": "Why may very frequent switches lower throughput?",
+        "options": [
+          "Switch overhead and cache disruption",
+          "CPU stops forever",
+          "Memory becomes infinite",
+          "All races disappear"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Switching itself consumes time.",
+          "Cache working sets may be displaced."
+        ],
+        "explanation": "Less time remains for useful computation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Explain time-quantum trade-offs."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.004.v2",
+    "lesson_id": "kinetic.os.004.v2",
+    "planning_id": "plan.os.004",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.operating_systems",
+    "srs_concept_tag": "cs_fundamentals.operating_systems",
+    "title": "System calls",
+    "domain": "os",
+    "description": "A system call is a controlled request to the kernel for protected services. A library API may wrap a syscall or operate entirely in user mode.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain System calls and apply it to a new case.",
+      "Trace a file read from user API to kernel and back."
+    ],
+    "concept_explanation": {
+      "title": "System calls",
+      "text": "A system call is a controlled request to the kernel for protected services. A library API may wrap a syscall or operate entirely in user mode."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A program requests OS-managed file access. Which mechanism crosses the kernel service boundary?",
+      "explanation": "File access services are requested via system calls."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.004.v2.practice",
+        "question": "A program requests OS-managed file access. Which mechanism crosses the kernel service boundary?",
+        "options": [
+          "System call",
+          "Integer addition",
+          "Compiler comment",
+          "Cache hit alone"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Files are OS-managed resources.",
+          "User code requests kernel service."
+        ],
+        "explanation": "File access services are requested via system calls."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.004.v2.check",
+        "question": "Does every library function necessarily issue a syscall?",
+        "options": [
+          "Yes, always",
+          "No",
+          "Only functions with no parameters",
+          "Only recursive calls"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Many functions operate on user memory.",
+          "Library functions and syscalls differ."
+        ],
+        "explanation": "A library function need not invoke the kernel."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a file read from user API to kernel and back."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.006.v2",
+    "lesson_id": "kinetic.os.006.v2",
+    "planning_id": "plan.os.006",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Scheduling SJF",
+    "domain": "os",
+    "description": "Nonpreemptive shortest-job-first selects the ready job with the shortest known CPU burst. When all jobs arrive simultaneously, it minimizes average waiting time; unknown bursts and starvation complicate real use.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Scheduling SJF and apply it to a new case.",
+      "Compare FCFS and SJF for four simultaneous jobs."
+    ],
+    "concept_explanation": {
+      "title": "Scheduling SJF",
+      "text": "Nonpreemptive shortest-job-first selects the ready job with the shortest known CPU burst. When all jobs arrive simultaneously, it minimizes average waiting time; unknown bursts and starvation complicate real use."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "All arrive at 0; A=6,B=2,C=4. SJF order?",
+      "explanation": "Bursts 2,4,6 give B,C,A."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.006.v2.practice",
+        "question": "All arrive at 0; A=6,B=2,C=4. SJF order?",
+        "options": [
+          "A B C",
+          "C A B",
+          "B C A",
+          "B A C"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare burst lengths.",
+          "Choose shortest ready job."
+        ],
+        "explanation": "Bursts 2,4,6 give B,C,A."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.006.v2.check",
+        "question": "All arrive at zero; bursts 2,4,6 in SJF order. Average wait?",
+        "options": [
+          "4",
+          "6",
+          "12",
+          "8/3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Waiting times 0,2,6.",
+          "Divide total by three."
+        ],
+        "explanation": "(0+2+6)/3=8/3."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare FCFS and SJF for four simultaneous jobs."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.007.v2",
+    "lesson_id": "kinetic.os.007.v2",
+    "planning_id": "plan.os.007",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Round robin",
+    "domain": "os",
+    "description": "Round robin assigns a time quantum and returns unfinished ready jobs to the back of the queue. It improves sharing but tiny quanta can increase switching costs.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Round robin and apply it to a new case.",
+      "Draw a Gantt chart and calculate turnaround for the fixture."
+    ],
+    "concept_explanation": {
+      "title": "Round robin",
+      "text": "Round robin assigns a time quantum and returns unfinished ready jobs to the back of the queue. It improves sharing but tiny quanta can increase switching costs."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A=5,B=3, arrive at 0, quantum 2, A first. First three slices?",
+      "explanation": "A(2),B(2),A(2)."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.007.v2.practice",
+        "question": "A=5,B=3, arrive at 0, quantum 2, A first. First three slices?",
+        "options": [
+          "A A B",
+          "B A B",
+          "A B B",
+          "A B A"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A runs two then goes to rear.",
+          "B receives its turn next."
+        ],
+        "explanation": "A(2),B(2),A(2)."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.007.v2.check",
+        "question": "What happens when an unfinished job's quantum expires?",
+        "options": [
+          "It becomes ready and waits for another turn",
+          "Always terminated",
+          "Permanently owns CPU",
+          "Remaining burst becomes zero"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Round robin preempts unfinished jobs.",
+          "They rejoin the ready queue."
+        ],
+        "explanation": "The unfinished job rotates behind others."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw a Gantt chart and calculate turnaround for the fixture."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.008.v2",
+    "lesson_id": "kinetic.os.008.v2",
+    "planning_id": "plan.os.008",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Priority scheduling",
+    "domain": "os",
+    "description": "Priority scheduling chooses a ready task by a defined priority order. Preemption policy is separate. Aging gradually boosts waiting tasks to mitigate starvation.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Priority scheduling and apply it to a new case.",
+      "Compare preemptive and nonpreemptive priority scheduling."
+    ],
+    "concept_explanation": {
+      "title": "Priority scheduling",
+      "text": "Priority scheduling chooses a ready task by a defined priority order. Preemption policy is separate. Aging gradually boosts waiting tasks to mitigate starvation."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Smaller number means higher priority. A=3,B=1,C=2. Who runs first?",
+      "explanation": "B has priority one."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.008.v2.practice",
+        "question": "Smaller number means higher priority. A=3,B=1,C=2. Who runs first?",
+        "options": [
+          "B",
+          "A",
+          "C",
+          "All simultaneously on one core"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Use the specified convention.",
+          "Smallest number wins."
+        ],
+        "explanation": "B has priority one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.008.v2.check",
+        "question": "Which method mitigates starvation of low-priority tasks?",
+        "options": [
+          "Lower their priority forever",
+          "Aging",
+          "Delete tasks",
+          "Ignore waiting time"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Boost waiting tasks gradually.",
+          "Increase opportunity to be selected."
+        ],
+        "explanation": "Aging improves scheduling opportunity."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare preemptive and nonpreemptive priority scheduling."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.009.v2",
+    "lesson_id": "kinetic.os.009.v2",
+    "planning_id": "plan.os.009",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Waiting time",
+    "domain": "os",
+    "description": "Waiting time is time in the ready queue. For a CPU-only job with no I/O, waiting=completion−arrival−burst. For blocking jobs, also subtract blocked time.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Waiting time and apply it to a new case.",
+      "Compute waiting times from a preemptive schedule."
+    ],
+    "concept_explanation": {
+      "title": "Waiting time",
+      "text": "Waiting time is time in the ready queue. For a CPU-only job with no I/O, waiting=completion−arrival−burst. For blocking jobs, also subtract blocked time."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Arrive 2, complete 11, CPU burst 5. Wait?",
+      "explanation": "11−2−5=4."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.009.v2.practice",
+        "question": "Arrive 2, complete 11, CPU burst 5. Wait?",
+        "options": [
+          "9",
+          "4",
+          "5",
+          "7"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Turnaround=11−2.",
+          "Subtract CPU time."
+        ],
+        "explanation": "11−2−5=4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.009.v2.check",
+        "question": "Arrive 0, complete 8, burst 3. Wait?",
+        "options": [
+          "3",
+          "8",
+          "5",
+          "11"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Elapsed time is eight.",
+          "Remove execution time."
+        ],
+        "explanation": "8−3=5."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compute waiting times from a preemptive schedule."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.010.v2",
+    "lesson_id": "kinetic.os.010.v2",
+    "planning_id": "plan.os.010",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Turnaround time",
+    "domain": "os",
+    "description": "Turnaround is the time from arrival to completion, including waiting, running and blocking. It differs from response time, which ends when service first begins.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Turnaround time and apply it to a new case.",
+      "Compare waiting, response and turnaround for a round-robin trace."
+    ],
+    "concept_explanation": {
+      "title": "Turnaround time",
+      "text": "Turnaround is the time from arrival to completion, including waiting, running and blocking. It differs from response time, which ends when service first begins."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Arrival 3, completion 15. Turnaround?",
+      "explanation": "15−3=12."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.010.v2.practice",
+        "question": "Arrival 3, completion 15. Turnaround?",
+        "options": [
+          "15",
+          "3",
+          "12",
+          "18"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Use completion minus arrival.",
+          "Do not subtract burst."
+        ],
+        "explanation": "15−3=12."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.010.v2.check",
+        "question": "Arrival 2, first run 5, finish 12. Response time?",
+        "options": [
+          "10",
+          "7",
+          "12",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Response ends at first execution.",
+          "Subtract arrival from first-run time."
+        ],
+        "explanation": "5−2=3."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare waiting, response and turnaround for a round-robin trace."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.011.v2",
+    "lesson_id": "kinetic.os.011.v2",
+    "planning_id": "plan.os.011",
+    "version": "1.0.0",
+    "skill_id": "os.concurrency_synchronization",
+    "srs_concept_tag": "os.concurrency_synchronization",
+    "title": "Synchronization",
+    "domain": "os",
+    "description": "Synchronization coordinates concurrent operations to preserve invariants and ordering. A shared counter increment is a read-modify-write sequence unless the language or primitive guarantees atomicity.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Synchronization and apply it to a new case.",
+      "Trace two interleavings and verify a synchronized counter."
+    ],
+    "concept_explanation": {
+      "title": "Synchronization",
+      "text": "Synchronization coordinates concurrent operations to preserve invariants and ordering. A shared counter increment is a read-modify-write sequence unless the language or primitive guarantees atomicity."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Two threads read counter 0, both compute 1, both write 1. Expected two increments but observed? ",
+      "explanation": "A lost update leaves 1."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.011.v2.practice",
+        "question": "Two threads read counter 0, both compute 1, both write 1. Expected two increments but observed? ",
+        "options": [
+          "0",
+          "2",
+          "3",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Both read the same old value.",
+          "The later write overwrites the first."
+        ],
+        "explanation": "A lost update leaves 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.011.v2.check",
+        "question": "Which approach protects a non-atomic read-modify-write?",
+        "options": [
+          "Guard the operation with a shared lock",
+          "Use two unrelated locks",
+          "Add comments",
+          "Assume a fast CPU prevents races"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Both threads must coordinate on the same protection.",
+          "Guard the whole operation."
+        ],
+        "explanation": "A shared lock serializes the critical section."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace two interleavings and verify a synchronized counter."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  }
+]
