@@ -231,7 +231,9 @@ async def logout(
 @router.get("/me")
 async def get_me(user=Depends(get_current_user)):
     user = await check_and_reset_monthly_usage(user)
-    usage = get_usage_stats(user)
+    if user is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    usage = {k: v for k, v in user.items() if k == "plan" or k.endswith(("_used", "_limit"))}
     plan = user.get("plan", "free")
     # is_admin/role are now server-authoritative (owner emails only) via _finalize_user
     uid = user.get("id")
@@ -485,7 +487,7 @@ async def onboarding_complete(
         "skill_self_assessment": req.skill_self_assessment,
         "career_goals": req.career_goals,
         "tech_interests": req.tech_interests,
-        "completed_at": datetime.now(timezone.utc),
+        "completed_at": datetime.now(timezone.utc).isoformat(),
     }
     await auth_service.update_onboarding(UUID(user["id"]), onboarding)
 

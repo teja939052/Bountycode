@@ -1,4 +1,5 @@
 import React from 'react';
+import {motion} from 'framer-motion';
 
 const TYPE_STYLES = {
   diamonds: { color: '#a78bfa', icon: '⚡' },

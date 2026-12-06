@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LayoutList, Code2, MemoryChip } from "lucide-react";
+import { LayoutList, Code2, Cpu } from "lucide-react";
 import { Card } from "@/components/design-system/Card";
 
 interface VariableInspectorProps {

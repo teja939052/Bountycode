@@ -32,6 +32,8 @@ export interface MissionStep {
   config: StepConfig;
   xp: number;
   required?: string[];
+  /** Authored teaching targets; local scores are not mastery evidence. */
+  skillsTaught?: string[];
 }
 
 export interface StepConfig {

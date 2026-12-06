@@ -1,0 +1,2150 @@
+[
+  {
+    "slug": "kinetic.dsa.prereq.79.v2",
+    "lesson_id": "kinetic.dsa.prereq.79.v2",
+    "planning_id": "expand.dsa.prereq.79",
+    "title": "Compare streaming input and materialized input",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.complexity",
+    "srs_concept_tag": "cs_fundamentals.complexity",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient.",
+    "concept_explanation": {
+      "title": "Compare streaming input and materialized input",
+      "text": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compare streaming input and materialized input",
+      "Design a one-pass average using sum and count and handle empty input."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare a sum of three values with an empty stream.",
+      "code": "print(sum(v for v in [3,5,7]))\n",
+      "expected_stdout": "15\n",
+      "explanation": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three values",
+          "code": "print(sum(v for v in [3,5,7]))\n",
+          "illustrative_output": "15\n",
+          "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 15."
+        },
+        {
+          "label": "Empty stream",
+          "code": "print(sum(v for v in []))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: consume a stream using scanf and a checked accumulator; this example uses a bounded input fixture.",
+          "library": "C: consume a stream using scanf and a checked accumulator; this example uses a bounded input fixture.",
+          "complexity": "O(n) visits and O(1) accumulator space; a materialized input uses O(n) storage.",
+          "pitfall": "Do not add beyond the accumulator's representable range.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={0,3,5,7};long long sum=0;for(size_t i=1;i<sizeof a/sizeof a[0];i++)sum+=a[i];printf(\"%lld\\n\",sum);return 0;}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 15."
+            },
+            {
+              "label": "Empty stream",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={0};long long sum=0;for(size_t i=1;i<sizeof a/sizeof a[0];i++)sum+=a[i];printf(\"%lld\\n\",sum);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: read from an input iterator or stream; the loop holds a running total.",
+          "library": "C++: read from an input iterator or stream; the loop holds a running total.",
+          "complexity": "O(n) visits and O(1) accumulator space; a materialized input uses O(n) storage.",
+          "pitfall": "A vector materializes the input; use a stream if memory is the goal.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int a[]={0,3,5,7};long long sum=0;for(size_t i=1;i<sizeof a/sizeof a[0];++i)sum+=a[i];std::cout<<sum<<\"\\n\";}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 15."
+            },
+            {
+              "label": "Empty stream",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int a[]={0};long long sum=0;for(size_t i=1;i<sizeof a/sizeof a[0];++i)sum+=a[i];std::cout<<sum<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sum accepts an iterable; a generator need not materialize its values.",
+          "library": "Python: sum accepts an iterable; a generator need not materialize its values.",
+          "complexity": "O(n) visits and O(1) accumulator space; a materialized input uses O(n) storage.",
+          "pitfall": "list(generator) materializes its contents.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three values",
+              "code": "print(sum(v for v in [3,5,7]))\n",
+              "illustrative_output": "15\n",
+              "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 15."
+            },
+            {
+              "label": "Empty stream",
+              "code": "print(sum(v for v in []))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: BufferedReader or primitive stream can feed a running total.",
+          "library": "Java: BufferedReader or primitive stream can feed a running total.",
+          "complexity": "O(n) visits and O(1) accumulator space; a materialized input uses O(n) storage.",
+          "pitfall": "Avoid collecting a stream merely to reduce it.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){long s=0;for(int v:new int[]{3,5,7})s+=v;System.out.println(s);}}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 15."
+            },
+            {
+              "label": "Empty stream",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){long s=0;for(int v:new int[]{})s+=v;System.out.println(s);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.79.v2.practice",
+        "question": "Predict the output of \"Empty stream\".",
+        "options": [
+          "15",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Retain only information required by the result.",
+          "Start the accumulator at its additive identity."
+        ],
+        "explanation": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient. This case yields 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.79.v2.check",
+        "question": "Which task can be performed with a single running sum?",
+        "options": [
+          "Compute total of a stream",
+          "Return all input values in reverse order",
+          "Sort arbitrary input without storage",
+          "Return the original sequence after it ends"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Retain only information required by the result.",
+          "Start the accumulator at its additive identity."
+        ],
+        "explanation": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design a one-pass average using sum and count and handle empty input."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.80.v2",
+    "lesson_id": "kinetic.dsa.prereq.80.v2",
+    "planning_id": "expand.dsa.prereq.80",
+    "title": "Choose coordinate compression for sparse numeric labels",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label.",
+    "concept_explanation": {
+      "title": "Choose coordinate compression for sparse numeric labels",
+      "text": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose coordinate compression for sparse numeric labels",
+      "Compress [-50,1000,-50,9000] and reconstruct original values using the dictionary."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Rank labels in a small sorted dictionary.",
+      "code": "from bisect import bisect_left\nprint(bisect_left([-50,1000,9000],1000))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Middle label",
+          "code": "from bisect import bisect_left\nprint(bisect_left([-50,1000,9000],1000))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 1."
+        },
+        {
+          "label": "Largest label",
+          "code": "from bisect import bisect_left\nprint(bisect_left([-50,1000,9000],9000))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: sorted distinct array plus binary search or bsearch.",
+          "library": "C: sorted distinct array plus binary search or bsearch.",
+          "complexity": "Sorting distinct labels costs O(d log d) comparisons; binary search O(log d); the shown C scan O(d).",
+          "pitfall": "Check that the search actually found the requested key.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Middle label",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={-50,1000,9000},i=0;while(i<3&&a[i]!=1000)i++;printf(\"%d\\n\",i);return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 1."
+            },
+            {
+              "label": "Largest label",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={-50,1000,9000},i=0;while(i<3&&a[i]!=9000)i++;printf(\"%d\\n\",i);return 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sorted vector, sort/unique and lower_bound.",
+          "library": "C++: sorted vector, sort/unique and lower_bound.",
+          "complexity": "Sorting distinct labels costs O(d log d) comparisons; binary search O(log d); the shown C scan O(d).",
+          "pitfall": "lower_bound can point at end when the key is absent.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Middle label",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::vector<int> a={-50,1000,9000};std::cout<<std::lower_bound(a.begin(),a.end(),1000)-a.begin()<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 1."
+            },
+            {
+              "label": "Largest label",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::vector<int> a={-50,1000,9000};std::cout<<std::lower_bound(a.begin(),a.end(),9000)-a.begin()<<\"\\n\";}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted(set(values)) and bisect_left or a rank dictionary.",
+          "library": "Python: sorted(set(values)) and bisect_left or a rank dictionary.",
+          "complexity": "Sorting distinct labels costs O(d log d) comparisons; binary search O(log d); the shown C scan O(d).",
+          "pitfall": "Rank difference does not equal value difference.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Middle label",
+              "code": "from bisect import bisect_left\nprint(bisect_left([-50,1000,9000],1000))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 1."
+            },
+            {
+              "label": "Largest label",
+              "code": "from bisect import bisect_left\nprint(bisect_left([-50,1000,9000],9000))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: sorted array or TreeSet, then map labels to ranks.",
+          "library": "Java: sorted array or TreeSet, then map labels to ranks.",
+          "complexity": "Sorting distinct labels costs O(d log d) comparisons; binary search O(log d); the shown C scan O(d).",
+          "pitfall": "An absent key's insertion point is not its existing rank.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Middle label",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){System.out.println(Arrays.binarySearch(new int[]{-50,1000,9000},1000));}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 1."
+            },
+            {
+              "label": "Largest label",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){System.out.println(Arrays.binarySearch(new int[]{-50,1000,9000},9000));}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.80.v2.practice",
+        "question": "Predict the output of \"Largest label\".",
+        "options": [
+          "2",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Sort distinct labels before assigning ranks.",
+          "Rank measures how many distinct smaller labels exist."
+        ],
+        "explanation": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label. This case yields 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.80.v2.check",
+        "question": "What does coordinate compression preserve?",
+        "options": [
+          "Original numeric differences",
+          "Relative order and equality",
+          "Original array position automatically",
+          "The original numeric values as ranks"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Sort distinct labels before assigning ranks.",
+          "Rank measures how many distinct smaller labels exist."
+        ],
+        "explanation": "Coordinate compression sorts distinct labels and replaces each with its zero-based rank. It preserves order and equality but not numeric distances. Storage can scale with distinct labels instead of the maximum numeric label."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compress [-50,1000,-50,9000] and reconstruct original values using the dictionary."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.81.v2",
+    "lesson_id": "kinetic.dsa.prereq.81.v2",
+    "planning_id": "expand.dsa.prereq.81",
+    "title": "Map nonconsecutive vertex labels to compact IDs",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order.",
+    "concept_explanation": {
+      "title": "Map nonconsecutive vertex labels to compact IDs",
+      "text": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Map nonconsecutive vertex labels to compact IDs",
+      "Build a bidirectional mapping for labels [9000,7,9000,55] before constructing adjacency storage."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Look up compact IDs for labels in first-seen order.",
+      "code": "print({9000:0,7:1,55:2}.get(9000,-1))\n",
+      "expected_stdout": "0\n",
+      "explanation": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Existing label",
+          "code": "print({9000:0,7:1,55:2}.get(9000,-1))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields 0."
+        },
+        {
+          "label": "Missing label",
+          "code": "print({9000:0,7:1,55:2}.get(42,-1))\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields -1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit label array and lookup function, or custom hash map for large input.",
+          "library": "C: explicit label array and lookup function, or custom hash map for large input.",
+          "complexity": "Expected O(1) hash lookup under ordinary hashing; the C scan is O(V). Reverse mapping uses O(V) storage.",
+          "pitfall": "A missing label must not be used as an array index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Existing label",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int labels[]={9000,7,55},id=-1;for(int i=0;i<3;i++)if(labels[i]==9000)id=i;printf(\"%d\\n\",id);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields 0."
+            },
+            {
+              "label": "Missing label",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int labels[]={9000,7,55},id=-1;for(int i=0;i<3;i++)if(labels[i]==42)id=i;printf(\"%d\\n\",id);return 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields -1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: unordered_map<label,id> plus vector<label>.",
+          "library": "C++: unordered_map<label,id> plus vector<label>.",
+          "complexity": "Expected O(1) hash lookup under ordinary hashing; the C scan is O(V). Reverse mapping uses O(V) storage.",
+          "pitfall": "operator[] would insert an absent key.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Existing label",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::unordered_map<int,int> ids={{9000,0},{7,1},{55,2}};auto it=ids.find(9000);std::cout<<(it==ids.end()?-1:it->second)<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields 0."
+            },
+            {
+              "label": "Missing label",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::unordered_map<int,int> ids={{9000,0},{7,1},{55,2}};auto it=ids.find(42);std::cout<<(it==ids.end()?-1:it->second)<<\"\\n\";}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields -1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict label-to-id plus list id-to-label.",
+          "library": "Python: dict label-to-id plus list id-to-label.",
+          "complexity": "Expected O(1) hash lookup under ordinary hashing; the C scan is O(V). Reverse mapping uses O(V) storage.",
+          "pitfall": "Use get with a distinct absence marker.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Existing label",
+              "code": "print({9000:0,7:1,55:2}.get(9000,-1))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields 0."
+            },
+            {
+              "label": "Missing label",
+              "code": "print({9000:0,7:1,55:2}.get(42,-1))\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields -1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: HashMap<Integer,Integer> plus ArrayList<Integer>.",
+          "library": "Java: HashMap<Integer,Integer> plus ArrayList<Integer>.",
+          "complexity": "Expected O(1) hash lookup under ordinary hashing; the C scan is O(V). Reverse mapping uses O(V) storage.",
+          "pitfall": "getOrDefault avoids null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Existing label",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){System.out.println(Map.of(9000,0,7,1,55,2).getOrDefault(9000,-1));}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields 0."
+            },
+            {
+              "label": "Missing label",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){System.out.println(Map.of(9000,0,7,1,55,2).getOrDefault(42,-1));}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields -1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.81.v2.practice",
+        "question": "Predict the output of \"Missing label\".",
+        "options": [
+          "0",
+          "-1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Algorithms operate on compact IDs.",
+          "The caller may require original labels."
+        ],
+        "explanation": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order. This case yields -1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.81.v2.check",
+        "question": "Why maintain the reverse mapping from compact ID to label?",
+        "options": [
+          "To force all edges to be undirected",
+          "To sort every graph",
+          "To recover original labels in outputs",
+          "To eliminate the need for visited state"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Algorithms operate on compact IDs.",
+          "The caller may require original labels."
+        ],
+        "explanation": "Graph labels may be sparse or nonconsecutive. Assign each distinct label a compact vertex ID from 0 to V-1, retaining the reverse mapping. Unlike order-preserving compression, graph IDs may follow input order."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Build a bidirectional mapping for labels [9000,7,9000,55] before constructing adjacency storage."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.82.v2",
+    "lesson_id": "kinetic.dsa.prereq.82.v2",
+    "planning_id": "expand.dsa.prereq.82",
+    "title": "Represent directed edge multiplicity and self-loops",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract.",
+    "concept_explanation": {
+      "title": "Represent directed edge multiplicity and self-loops",
+      "text": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Represent directed edge multiplicity and self-loops",
+      "Represent two self-loops and three parallel edges from vertex zero."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Count outgoing entries and self-loops.",
+      "code": "a=[0,1,1]\nprint(len(a),a.count(0))\n",
+      "expected_stdout": "3 1\n",
+      "explanation": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Parallel edges",
+          "code": "a=[0,1,1]\nprint(len(a),a.count(0))\n",
+          "illustrative_output": "3 1\n",
+          "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 3 1."
+        },
+        {
+          "label": "No self-loop",
+          "code": "a=[1,1]\nprint(len(a),a.count(0))\n",
+          "illustrative_output": "2 0\n",
+          "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 2 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: edge arrays or adjacency records preserve repeated destinations.",
+          "library": "C: edge arrays or adjacency records preserve repeated destinations.",
+          "complexity": "O(outdegree) scan and O(outdegree) adjacency entries.",
+          "pitfall": "A boolean matrix also loses multiplicity unless counts are stored.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Parallel edges",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={0,1,1},loops=0;for(size_t i=0;i<sizeof a/sizeof a[0];i++)loops+=a[i]==0;printf(\"%zu %d\\n\",sizeof a/sizeof a[0],loops);return 0;}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 3 1."
+            },
+            {
+              "label": "No self-loop",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={1,1},loops=0;for(size_t i=0;i<sizeof a/sizeof a[0];i++)loops+=a[i]==0;printf(\"%zu %d\\n\",sizeof a/sizeof a[0],loops);return 0;}\n",
+              "illustrative_output": "2 0\n",
+              "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 2 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> stores repeated destination IDs.",
+          "library": "C++: vector<int> stores repeated destination IDs.",
+          "complexity": "O(outdegree) scan and O(outdegree) adjacency entries.",
+          "pitfall": "unordered_set collapses repeated destinations.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Parallel edges",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::vector<int> a={0,1,1};std::cout<<a.size()<<\" \"<<std::count(a.begin(),a.end(),0)<<\"\\n\";}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 3 1."
+            },
+            {
+              "label": "No self-loop",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::vector<int> a={1,1};std::cout<<a.size()<<\" \"<<std::count(a.begin(),a.end(),0)<<\"\\n\";}\n",
+              "illustrative_output": "2 0\n",
+              "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 2 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list stores duplicate entries.",
+          "library": "Python: list stores duplicate entries.",
+          "complexity": "O(outdegree) scan and O(outdegree) adjacency entries.",
+          "pitfall": "set is unsuitable when each edge matters.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Parallel edges",
+              "code": "a=[0,1,1]\nprint(len(a),a.count(0))\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 3 1."
+            },
+            {
+              "label": "No self-loop",
+              "code": "a=[1,1]\nprint(len(a),a.count(0))\n",
+              "illustrative_output": "2 0\n",
+              "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 2 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: List<Integer> stores repeated destination IDs.",
+          "library": "Java: List<Integer> stores repeated destination IDs.",
+          "complexity": "O(outdegree) scan and O(outdegree) adjacency entries.",
+          "pitfall": "HashSet removes duplicates.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Parallel edges",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1};int n=0;for(int v:a)if(v==0)n++;System.out.println(a.length+\" \"+n);}}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 3 1."
+            },
+            {
+              "label": "No self-loop",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1};int n=0;for(int v:a)if(v==0)n++;System.out.println(a.length+\" \"+n);}}\n",
+              "illustrative_output": "2 0\n",
+              "reasoning": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 2 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.82.v2.practice",
+        "question": "Predict the output of \"No self-loop\".",
+        "options": [
+          "3 1",
+          "No output",
+          "2 0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A set stores each distinct value once.",
+          "Parallel edges are separate records even when endpoints match."
+        ],
+        "explanation": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract. This case yields 2 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.82.v2.check",
+        "question": "What does a set-based adjacency representation lose in a directed multigraph?",
+        "options": [
+          "Every vertex label",
+          "Direction automatically",
+          "All reachability information",
+          "Parallel edge multiplicity"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A set stores each distinct value once.",
+          "Parallel edges are separate records even when endpoints match."
+        ],
+        "explanation": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Represent two self-loops and three parallel edges from vertex zero."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.83.v2",
+    "lesson_id": "kinetic.dsa.prereq.83.v2",
+    "planning_id": "expand.dsa.prereq.83",
+    "title": "Distinguish structural equality from serialization equality",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract.",
+    "concept_explanation": {
+      "title": "Distinguish structural equality from serialization equality",
+      "text": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish structural equality from serialization equality",
+      "Construct two trees with identical preorder values but different shape and encode them with null markers."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare a left child with a right child using explicit presence flags.",
+      "code": "print(int((7,1,0)==(7,1,0)))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Same left child",
+          "code": "print(int((7,1,0)==(7,1,0)))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 1."
+        },
+        {
+          "label": "Child moved right",
+          "code": "print(int((7,0,1)==(7,1,0)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: struct nodes and explicit child-pointer checks; use a presence encoding here.",
+          "library": "C: struct nodes and explicit child-pointer checks; use a presence encoding here.",
+          "complexity": "A full structural comparison visits O(n) nodes and needs O(height) recursive frames; the fixed presence encoding here has three fields.",
+          "pitfall": "Comparing struct padding with memcmp is not structural equality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Same left child",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={7,1,0},b[]={7,1,0};int eq=1;for(int i=0;i<3;i++)eq&=a[i]==b[i];printf(\"%d\\n\",eq);return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 1."
+            },
+            {
+              "label": "Child moved right",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={7,1,0},b[]={7,0,1};int eq=1;for(int i=0;i<3;i++)eq&=a[i]==b[i];printf(\"%d\\n\",eq);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: node members or structured encoding; compare shape separately.",
+          "library": "C++: node members or structured encoding; compare shape separately.",
+          "complexity": "A full structural comparison visits O(n) nodes and needs O(height) recursive frames; the fixed presence encoding here has three fields.",
+          "pitfall": "Pointer equality tests identity, not shape.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Same left child",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::array<int,3> a={7,1,0},b={7,1,0};std::cout<<(a==b)<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 1."
+            },
+            {
+              "label": "Child moved right",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::array<int,3> a={7,1,0},b={7,0,1};std::cout<<(a==b)<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: recursively compare child shape or an unambiguous tuple encoding.",
+          "library": "Python: recursively compare child shape or an unambiguous tuple encoding.",
+          "complexity": "A full structural comparison visits O(n) nodes and needs O(height) recursive frames; the fixed presence encoding here has three fields.",
+          "pitfall": "Object equality can be customized; define the contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Same left child",
+              "code": "print(int((7,1,0)==(7,1,0)))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 1."
+            },
+            {
+              "label": "Child moved right",
+              "code": "print(int((7,0,1)==(7,1,0)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: compare child references/values recursively or use an explicit structural encoding.",
+          "library": "Java: compare child references/values recursively or use an explicit structural encoding.",
+          "complexity": "A full structural comparison visits O(n) nodes and needs O(height) recursive frames; the fixed presence encoding here has three fields.",
+          "pitfall": "Default Object.equals may compare identity, not structure.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Same left child",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){System.out.println(Arrays.equals(new int[]{7,1,0},new int[]{7,1,0})?1:0);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 1."
+            },
+            {
+              "label": "Child moved right",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){System.out.println(Arrays.equals(new int[]{7,1,0},new int[]{7,0,1})?1:0);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.83.v2.practice",
+        "question": "Predict the output of \"Child moved right\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Imagine a root with a single left or right child.",
+          "Include null markers or equivalent shape information."
+        ],
+        "explanation": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract. This case yields 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.83.v2.check",
+        "question": "Why is preorder values alone insufficient to reconstruct an arbitrary binary tree?",
+        "options": [
+          "Different shapes can yield the same values in preorder",
+          "Preorder never visits leaves",
+          "Values cannot repeat in trees",
+          "Preorder always sorts nodes"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Imagine a root with a single left or right child.",
+          "Include null markers or equivalent shape information."
+        ],
+        "explanation": "Structural equality compares the shape and values of a data structure. A serialization that omits null markers can make different binary-tree shapes look identical. A correct representation must retain the structure relevant to the equality contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct two trees with identical preorder values but different shape and encode them with null markers."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.84.v2",
+    "lesson_id": "kinetic.dsa.prereq.84.v2",
+    "planning_id": "expand.dsa.prereq.84",
+    "title": "Recognize shared substructures versus cycles in reference graphs",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems.",
+    "concept_explanation": {
+      "title": "Recognize shared substructures versus cycles in reference graphs",
+      "text": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize shared substructures versus cycles in reference graphs",
+      "Draw a diamond DAG and then add one edge creating a cycle."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Inspect a small shared-child graph versus a back edge.",
+      "code": "g=[[1,2],[3],[3],[0] if 0 else []]\nc=[0]*4\ndef dfs(u):\n    if c[u]==1:return True\n    if c[u]==2:return False\n    c[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    c[u]=2\n    return False\nprint(int(dfs(0)))\n",
+      "expected_stdout": "0\n",
+      "explanation": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Shared child",
+          "code": "g=[[1,2],[3],[3],[0] if 0 else []]\nc=[0]*4\ndef dfs(u):\n    if c[u]==1:return True\n    if c[u]==2:return False\n    c[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    c[u]=2\n    return False\nprint(int(dfs(0)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 0."
+        },
+        {
+          "label": "Back edge",
+          "code": "g=[[1,2],[3],[3],[0] if 1 else []]\nc=[0]*4\ndef dfs(u):\n    if c[u]==1:return True\n    if c[u]==2:return False\n    c[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    c[u]=2\n    return False\nprint(int(dfs(0)))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: node IDs and an explicit color array, 0 unseen, 1 active, 2 finished.",
+          "library": "C: node IDs and an explicit color array, 0 unseen, 1 active, 2 finished.",
+          "complexity": "O(V+E) DFS with O(V) color and stack storage; this fixture uses a fixed graph.",
+          "pitfall": "Reset active status on return; global visited alone is insufficient.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Shared child",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\nstatic int dfs(int u,int back,int *c){if(c[u]==1)return 1;if(c[u]==2)return 0;c[u]=1;int g[4][2]={{1,2},{3,-1},{3,-1},{back?0:-1,-1}};for(int i=0;i<2;i++){int v=g[u][i];if(v>=0&&dfs(v,back,c))return 1;}c[u]=2;return 0;}\nint main(void){int color[4]={0};printf(\"%d\\n\",dfs(0,0,color));return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 0."
+            },
+            {
+              "label": "Back edge",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\nstatic int dfs(int u,int back,int *c){if(c[u]==1)return 1;if(c[u]==2)return 0;c[u]=1;int g[4][2]={{1,2},{3,-1},{3,-1},{back?0:-1,-1}};for(int i=0;i<2;i++){int v=g[u][i];if(v>=0&&dfs(v,back,c))return 1;}c[u]=2;return 0;}\nint main(void){int color[4]={0};printf(\"%d\\n\",dfs(0,1,color));return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: adjacency vectors and a DFS color vector.",
+          "library": "C++: adjacency vectors and a DFS color vector.",
+          "complexity": "O(V+E) DFS with O(V) color and stack storage; this fixture uses a fixed graph.",
+          "pitfall": "Avoid dereferencing an invalid node reference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Shared child",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\nint dfs(int u,int back,int *c){if(c[u]==1)return 1;if(c[u]==2)return 0;c[u]=1;int g[4][2]={{1,2},{3,-1},{3,-1},{back?0:-1,-1}};for(int v:g[u])if(v>=0&&dfs(v,back,c))return 1;c[u]=2;return 0;}\nint main(){int color[4]={};std::cout<<dfs(0,0,color)<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 0."
+            },
+            {
+              "label": "Back edge",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\nint dfs(int u,int back,int *c){if(c[u]==1)return 1;if(c[u]==2)return 0;c[u]=1;int g[4][2]={{1,2},{3,-1},{3,-1},{back?0:-1,-1}};for(int v:g[u])if(v>=0&&dfs(v,back,c))return 1;c[u]=2;return 0;}\nint main(){int color[4]={};std::cout<<dfs(0,1,color)<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists of neighbors and DFS color list.",
+          "library": "Python: lists of neighbors and DFS color list.",
+          "complexity": "O(V+E) DFS with O(V) color and stack storage; this fixture uses a fixed graph.",
+          "pitfall": "Do not use one shared mutable visited array across unrelated graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Shared child",
+              "code": "g=[[1,2],[3],[3],[0] if 0 else []]\nc=[0]*4\ndef dfs(u):\n    if c[u]==1:return True\n    if c[u]==2:return False\n    c[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    c[u]=2\n    return False\nprint(int(dfs(0)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 0."
+            },
+            {
+              "label": "Back edge",
+              "code": "g=[[1,2],[3],[3],[0] if 1 else []]\nc=[0]*4\ndef dfs(u):\n    if c[u]==1:return True\n    if c[u]==2:return False\n    c[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    c[u]=2\n    return False\nprint(int(dfs(0)))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: adjacency arrays or lists and a color array.",
+          "library": "Java: adjacency arrays or lists and a color array.",
+          "complexity": "O(V+E) DFS with O(V) color and stack storage; this fixture uses a fixed graph.",
+          "pitfall": "DFS recursion depth can be large; use an explicit stack for huge graphs.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Shared child",
+              "code": "import java.util.*;\npublic class Main{static boolean dfs(int u,int back,int[] c){if(c[u]==1)return true;if(c[u]==2)return false;c[u]=1;int[][] g={{1,2},{3},{3},back==1?new int[]{0}:new int[]{}};for(int v:g[u])if(dfs(v,back,c))return true;c[u]=2;return false;}\npublic static void main(String[] args){System.out.println(dfs(0,0,new int[4])?1:0);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 0."
+            },
+            {
+              "label": "Back edge",
+              "code": "import java.util.*;\npublic class Main{static boolean dfs(int u,int back,int[] c){if(c[u]==1)return true;if(c[u]==2)return false;c[u]=1;int[][] g={{1,2},{3},{3},back==1?new int[]{0}:new int[]{}};for(int v:g[u])if(dfs(v,back,c))return true;c[u]=2;return false;}\npublic static void main(String[] args){System.out.println(dfs(0,1,new int[4])?1:0);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.84.v2.practice",
+        "question": "Predict the output of \"Back edge\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Consider two parents pointing to one child.",
+          "A cycle must return to an active ancestor."
+        ],
+        "explanation": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems. This case yields 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.84.v2.check",
+        "question": "Why is visiting an already seen node insufficient to prove a directed cycle?",
+        "options": [
+          "Every graph is a tree",
+          "It may be shared by two acyclic paths",
+          "Visited nodes have no outgoing edges",
+          "All repeated vertices are self-loops"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Consider two parents pointing to one child.",
+          "A cycle must return to an active ancestor."
+        ],
+        "explanation": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw a diamond DAG and then add one edge creating a cycle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.85.v2",
+    "lesson_id": "kinetic.dsa.prereq.85.v2",
+    "planning_id": "expand.dsa.prereq.85",
+    "title": "Choose deterministic traversal order for reproducible results",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work.",
+    "concept_explanation": {
+      "title": "Choose deterministic traversal order for reproducible results",
+      "text": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose deterministic traversal order for reproducible results",
+      "Compare BFS orders on a graph whose starting vertex has neighbors [3,1,2]."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare insertion order against ascending neighbor order.",
+      "code": "a=[3,1,2]\nif 0:a.sort()\nprint(*a)\n",
+      "expected_stdout": "3 1 2\n",
+      "explanation": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Insertion order",
+          "code": "a=[3,1,2]\nif 0:a.sort()\nprint(*a)\n",
+          "illustrative_output": "3 1 2\n",
+          "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 3 1 2."
+        },
+        {
+          "label": "Sorted order",
+          "code": "a=[3,1,2]\nif 1:a.sort()\nprint(*a)\n",
+          "illustrative_output": "1 2 3\n",
+          "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 1 2 3."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: store neighbor arrays and sort with qsort if needed.",
+          "library": "C: store neighbor arrays and sort with qsort if needed.",
+          "complexity": "Sorting d neighbors adds O(d log d) comparison work for standard comparison sorting; C qsort bound is implementation-dependent.",
+          "pitfall": "A comparator using subtraction can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Insertion order",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\nstatic int cmp(const void *p,const void *q){int a=*(const int*)p,b=*(const int*)q;return(a>b)-(a<b);}\nint main(void){int a[]={3,1,2};if(0)qsort(a,3,sizeof a[0],cmp);printf(\"%d %d %d\\n\",a[0],a[1],a[2]);return 0;}\n",
+              "illustrative_output": "3 1 2\n",
+              "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 3 1 2."
+            },
+            {
+              "label": "Sorted order",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\nstatic int cmp(const void *p,const void *q){int a=*(const int*)p,b=*(const int*)q;return(a>b)-(a<b);}\nint main(void){int a[]={3,1,2};if(1)qsort(a,3,sizeof a[0],cmp);printf(\"%d %d %d\\n\",a[0],a[1],a[2]);return 0;}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 1 2 3."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector and std::sort.",
+          "library": "C++: vector and std::sort.",
+          "complexity": "Sorting d neighbors adds O(d log d) comparison work for standard comparison sorting; C qsort bound is implementation-dependent.",
+          "pitfall": "Do not infer ordering from unordered_map iteration.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Insertion order",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::vector<int> a={3,1,2};if(0)std::sort(a.begin(),a.end());std::cout<<a[0]<<\" \"<<a[1]<<\" \"<<a[2]<<\"\\n\";}\n",
+              "illustrative_output": "3 1 2\n",
+              "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 3 1 2."
+            },
+            {
+              "label": "Sorted order",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){std::vector<int> a={3,1,2};if(1)std::sort(a.begin(),a.end());std::cout<<a[0]<<\" \"<<a[1]<<\" \"<<a[2]<<\"\\n\";}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 1 2 3."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted(neighbors) or list.sort.",
+          "library": "Python: sorted(neighbors) or list.sort.",
+          "complexity": "Sorting d neighbors adds O(d log d) comparison work for standard comparison sorting; C qsort bound is implementation-dependent.",
+          "pitfall": "Do not rely on set iteration for sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Insertion order",
+              "code": "a=[3,1,2]\nif 0:a.sort()\nprint(*a)\n",
+              "illustrative_output": "3 1 2\n",
+              "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 3 1 2."
+            },
+            {
+              "label": "Sorted order",
+              "code": "a=[3,1,2]\nif 1:a.sort()\nprint(*a)\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 1 2 3."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or Collections.sort.",
+          "library": "Java: Arrays.sort or Collections.sort.",
+          "complexity": "Sorting d neighbors adds O(d log d) comparison work for standard comparison sorting; C qsort bound is implementation-dependent.",
+          "pitfall": "HashSet iteration is not a sorting contract.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Insertion order",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,1,2};if(0==1)Arrays.sort(a);System.out.println(a[0]+\" \"+a[1]+\" \"+a[2]);}}\n",
+              "illustrative_output": "3 1 2\n",
+              "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 3 1 2."
+            },
+            {
+              "label": "Sorted order",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,1,2};if(1==1)Arrays.sort(a);System.out.println(a[0]+\" \"+a[1]+\" \"+a[2]);}}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 1 2 3."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.85.v2.practice",
+        "question": "Predict the output of \"Sorted order\".",
+        "options": [
+          "3 1 2",
+          "1 2 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Multiple orders may be mathematically valid.",
+          "The output contract can impose a tie rule."
+        ],
+        "explanation": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work. This case yields 1 2 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.85.v2.check",
+        "question": "What must be specified when several valid traversal orders exist but the judge expects one?",
+        "options": [
+          "A random seed only",
+          "A larger visited array",
+          "A deterministic neighbor ordering rule",
+          "The processor model"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Multiple orders may be mathematically valid.",
+          "The output contract can impose a tie rule."
+        ],
+        "explanation": "A traversal may have several valid visit orders because neighbor ordering is not always specified. If an output contract requires reproducibility, define a deterministic neighbor order and apply it consistently. Sorting adjacency lists adds preprocessing work."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare BFS orders on a graph whose starting vertex has neighbors [3,1,2]."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.86.v2",
+    "lesson_id": "kinetic.dsa.prereq.86.v2",
+    "planning_id": "expand.dsa.prereq.86",
+    "title": "Test a disconnected component or unreachable destination",
+    "version": "1.0.0",
+    "skill_id": "dsa.bfs",
+    "srs_concept_tag": "dsa.bfs",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path.",
+    "concept_explanation": {
+      "title": "Test a disconnected component or unreachable destination",
+      "text": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test a disconnected component or unreachable destination",
+      "Test a source equal to destination, an isolated vertex, and two disconnected pairs."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Query reachability in a four-vertex graph with one disconnected pair.",
+      "code": "from collections import deque\ng=[1,0,3,2];seen={0};q=deque([0])\nwhile q:\n    v=g[q.popleft()]\n    if v not in seen:seen.add(v);q.append(v)\nprint(int(1 in seen))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Reachable target",
+          "code": "from collections import deque\ng=[1,0,3,2];seen={0};q=deque([0])\nwhile q:\n    v=g[q.popleft()]\n    if v not in seen:seen.add(v);q.append(v)\nprint(int(1 in seen))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 1."
+        },
+        {
+          "label": "Unreachable target",
+          "code": "from collections import deque\ng=[1,0,3,2];seen={0};q=deque([0])\nwhile q:\n    v=g[q.popleft()]\n    if v not in seen:seen.add(v);q.append(v)\nprint(int(3 in seen))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: bounded array queue with head/tail and visited array.",
+          "library": "C: bounded array queue with head/tail and visited array.",
+          "complexity": "O(V+E) BFS and O(V) queue/visited space.",
+          "pitfall": "Mark when enqueuing to avoid queue overflow from duplicates.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Reachable target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int g[4]={1,0,3,2},seen[4]={1,0,0,0},q[4]={0},h=0,t=1;while(h<t){int v=g[q[h++]];if(!seen[v]){seen[v]=1;q[t++]=v;}}printf(\"%d\\n\",seen[1]);return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 1."
+            },
+            {
+              "label": "Unreachable target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int g[4]={1,0,3,2},seen[4]={1,0,0,0},q[4]={0},h=0,t=1;while(h<t){int v=g[q[h++]];if(!seen[v]){seen[v]=1;q[t++]=v;}}printf(\"%d\\n\",seen[3]);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue<int> and vector of visited flags.",
+          "library": "C++: queue<int> and vector of visited flags.",
+          "complexity": "O(V+E) BFS and O(V) queue/visited space.",
+          "pitfall": "Avoid repeated enqueues by marking first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Reachable target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int g[]={1,0,3,2};bool seen[4]={true,false,false,false};std::queue<int> q;q.push(0);while(!q.empty()){int v=g[q.front()];q.pop();if(!seen[v]){seen[v]=true;q.push(v);}}std::cout<<seen[1]<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 1."
+            },
+            {
+              "label": "Unreachable target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int g[]={1,0,3,2};bool seen[4]={true,false,false,false};std::queue<int> q;q.push(0);while(!q.empty()){int v=g[q.front()];q.pop();if(!seen[v]){seen[v]=true;q.push(v);}}std::cout<<seen[3]<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque and list of visited flags.",
+          "library": "Python: collections.deque and list of visited flags.",
+          "complexity": "O(V+E) BFS and O(V) queue/visited space.",
+          "pitfall": "Use deque.popleft rather than list.pop(0).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Reachable target",
+              "code": "from collections import deque\ng=[1,0,3,2];seen={0};q=deque([0])\nwhile q:\n    v=g[q.popleft()]\n    if v not in seen:seen.add(v);q.append(v)\nprint(int(1 in seen))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 1."
+            },
+            {
+              "label": "Unreachable target",
+              "code": "from collections import deque\ng=[1,0,3,2];seen={0};q=deque([0])\nwhile q:\n    v=g[q.popleft()]\n    if v not in seen:seen.add(v);q.append(v)\nprint(int(3 in seen))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque<Integer> and boolean[] visited.",
+          "library": "Java: ArrayDeque<Integer> and boolean[] visited.",
+          "complexity": "O(V+E) BFS and O(V) queue/visited space.",
+          "pitfall": "Do not unbox an empty poll result.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Reachable target",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] g={1,0,3,2};boolean[] seen=new boolean[4];seen[0]=true;Queue<Integer> q=new ArrayDeque<>();q.add(0);while(!q.isEmpty()){int v=g[q.remove()];if(!seen[v]){seen[v]=true;q.add(v);}}System.out.println(seen[1]?1:0);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 1."
+            },
+            {
+              "label": "Unreachable target",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] g={1,0,3,2};boolean[] seen=new boolean[4];seen[0]=true;Queue<Integer> q=new ArrayDeque<>();q.add(0);while(!q.isEmpty()){int v=g[q.remove()];if(!seen[v]){seen[v]=true;q.add(v);}}System.out.println(seen[3]?1:0);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.86.v2.practice",
+        "question": "Predict the output of \"Unreachable target\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "BFS explores all vertices reachable from its start.",
+          "Unvisited can mean part of another component."
+        ],
+        "explanation": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path. This case yields 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.86.v2.check",
+        "question": "What does a vertex still unvisited after complete BFS from s indicate?",
+        "options": [
+          "It has no incident edges",
+          "It is necessarily the source",
+          "It must belong to a cycle",
+          "It is not reachable from s"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "BFS explores all vertices reachable from its start.",
+          "Unvisited can mean part of another component."
+        ],
+        "explanation": "Reachability asks whether a destination can be reached by following edges from a source. A BFS or DFS marks vertices reachable from that source; disconnected vertices remain unseen. A vertex is reachable from itself by a zero-edge path."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test a source equal to destination, an isolated vertex, and two disconnected pairs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.87.v2",
+    "lesson_id": "kinetic.dsa.prereq.87.v2",
+    "planning_id": "expand.dsa.prereq.87",
+    "title": "Create stress tests for worst-case input shapes",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow.",
+    "concept_explanation": {
+      "title": "Create stress tests for worst-case input shapes",
+      "text": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Create stress tests for worst-case input shapes",
+      "Design worst-case tests for a duplicate detector that compares every pair."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare comparison counts for an early hit and an absent target.",
+      "code": "count=0\nfor v in [1,2,3,4,5]:\n    count+=1\n    if v==1:break\nprint(count)\n",
+      "expected_stdout": "1\n",
+      "explanation": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "First match",
+          "code": "count=0\nfor v in [1,2,3,4,5]:\n    count+=1\n    if v==1:break\nprint(count)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 1."
+        },
+        {
+          "label": "Absent target",
+          "code": "count=0\nfor v in [1,2,3,4,5]:\n    count+=1\n    if v==9:break\nprint(count)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit loop and comparison counter.",
+          "library": "C: explicit loop and comparison counter.",
+          "complexity": "O(n) worst-case scan, O(1) extra scalar state.",
+          "pitfall": "Instrumentation must not change exit conditions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "First match",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={1,2,3,4,5},count=0;for(int i=0;i<5;i++){count++;if(a[i]==1)break;}printf(\"%d\\n\",count);return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 1."
+            },
+            {
+              "label": "Absent target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={1,2,3,4,5},count=0;for(int i=0;i<5;i++){count++;if(a[i]==9)break;}printf(\"%d\\n\",count);return 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: explicit loop; std::find implements linear search.",
+          "library": "C++: explicit loop; std::find implements linear search.",
+          "complexity": "O(n) worst-case scan, O(1) extra scalar state.",
+          "pitfall": "Do not confuse worst-case complexity with average timing.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "First match",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int a[]={1,2,3,4,5},count=0;for(int v:a){++count;if(v==1)break;}std::cout<<count<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 1."
+            },
+            {
+              "label": "Absent target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int a[]={1,2,3,4,5},count=0;for(int v:a){++count;if(v==9)break;}std::cout<<count<<\"\\n\";}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: explicit loop and counter for instrumentation.",
+          "library": "Python: explicit loop and counter for instrumentation.",
+          "complexity": "O(n) worst-case scan, O(1) extra scalar state.",
+          "pitfall": "Membership on a set has a different cost model.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "First match",
+              "code": "count=0\nfor v in [1,2,3,4,5]:\n    count+=1\n    if v==1:break\nprint(count)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 1."
+            },
+            {
+              "label": "Absent target",
+              "code": "count=0\nfor v in [1,2,3,4,5]:\n    count+=1\n    if v==9:break\nprint(count)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: explicit loop and counter.",
+          "library": "Java: explicit loop and counter.",
+          "complexity": "O(n) worst-case scan, O(1) extra scalar state.",
+          "pitfall": "Measure comparisons rather than assuming wall-clock time.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "First match",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int count=0;for(int v:new int[]{1,2,3,4,5}){count++;if(v==1)break;}System.out.println(count);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 1."
+            },
+            {
+              "label": "Absent target",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int count=0;for(int v:new int[]{1,2,3,4,5}){count++;if(v==9)break;}System.out.println(count);}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.87.v2.practice",
+        "question": "Predict the output of \"Absent target\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A match terminates the loop.",
+          "Choose values that never satisfy the exit condition."
+        ],
+        "explanation": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow. This case yields 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.87.v2.check",
+        "question": "Which input forces a complete scan when searching for x with early exit?",
+        "options": [
+          "An array containing no x",
+          "An array beginning with x",
+          "An empty array always",
+          "A singleton containing x"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A match terminates the loop.",
+          "Choose values that never satisfy the exit condition."
+        ],
+        "explanation": "A stress case intentionally exercises a costly input shape. For sequential search with early exit, the first match is cheap and an absent target forces all comparisons. A worst-case construction should follow the algorithm's actual control flow."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design worst-case tests for a duplicate detector that compares every pair."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.88.v2",
+    "lesson_id": "kinetic.dsa.prereq.88.v2",
+    "planning_id": "expand.dsa.prereq.88",
+    "title": "Measure actual operation counts rather than inferring complexity from one timing",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.complexity",
+    "srs_concept_tag": "cs_fundamentals.complexity",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded.",
+    "concept_explanation": {
+      "title": "Measure actual operation counts rather than inferring complexity from one timing",
+      "text": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Measure actual operation counts rather than inferring complexity from one timing",
+      "Measure comparisons for n=4,8,16 and derive the growth rate."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Count all index-pair comparisons at two input lengths.",
+      "code": "print(sum(1 for i in range(4) for j in range(i+1,4)))\n",
+      "expected_stdout": "6\n",
+      "explanation": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Four positions",
+          "code": "print(sum(1 for i in range(4) for j in range(i+1,4)))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 6."
+        },
+        {
+          "label": "Eight positions",
+          "code": "print(sum(1 for i in range(8) for j in range(i+1,8)))\n",
+          "illustrative_output": "28\n",
+          "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 28."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: integer counter inside the relevant loop.",
+          "library": "C: integer counter inside the relevant loop.",
+          "complexity": "Theta(n²) pair comparisons and O(1) scalar state.",
+          "pitfall": "Use a wide counter for large workloads.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Four positions",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int n=4,c=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)c++;printf(\"%d\\n\",c);return 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 6."
+            },
+            {
+              "label": "Eight positions",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int n=8,c=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)c++;printf(\"%d\\n\",c);return 0;}\n",
+              "illustrative_output": "28\n",
+              "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 28."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: counter separate from wall-clock profiling.",
+          "library": "C++: counter separate from wall-clock profiling.",
+          "complexity": "Theta(n²) pair comparisons and O(1) scalar state.",
+          "pitfall": "Optimizer and hardware can change timing independently.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Four positions",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int n=4,c=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)++c;std::cout<<c<<\"\\n\";}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 6."
+            },
+            {
+              "label": "Eight positions",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int n=8,c=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)++c;std::cout<<c<<\"\\n\";}\n",
+              "illustrative_output": "28\n",
+              "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 28."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: explicit counter or generator count.",
+          "library": "Python: explicit counter or generator count.",
+          "complexity": "Theta(n²) pair comparisons and O(1) scalar state.",
+          "pitfall": "Interpreter overhead does not change the abstract pair count.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Four positions",
+              "code": "print(sum(1 for i in range(4) for j in range(i+1,4)))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 6."
+            },
+            {
+              "label": "Eight positions",
+              "code": "print(sum(1 for i in range(8) for j in range(i+1,8)))\n",
+              "illustrative_output": "28\n",
+              "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 28."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: counter; timing can be affected by JVM warmup.",
+          "library": "Java: counter; timing can be affected by JVM warmup.",
+          "complexity": "Theta(n²) pair comparisons and O(1) scalar state.",
+          "pitfall": "Do not infer asymptotic growth from one timed run.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Four positions",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int n=4,c=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)c++;System.out.println(c);}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 6."
+            },
+            {
+              "label": "Eight positions",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int n=8,c=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)c++;System.out.println(c);}}\n",
+              "illustrative_output": "28\n",
+              "reasoning": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 28."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.88.v2.practice",
+        "question": "Predict the output of \"Eight positions\".",
+        "options": [
+          "28",
+          "6",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Define exactly when to increment the counter.",
+          "A triangular nested loop counts n(n-1)/2 comparisons."
+        ],
+        "explanation": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded. This case yields 28."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.88.v2.check",
+        "question": "What does a comparison counter measure?",
+        "options": [
+          "Universal elapsed time in seconds",
+          "The number of selected comparisons executed",
+          "Every machine instruction",
+          "Memory usage automatically"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Define exactly when to increment the counter.",
+          "A triangular nested loop counts n(n-1)/2 comparisons."
+        ],
+        "explanation": "Wall-clock timing varies with machines, warmup and workload. Counting selected primitive operations makes an algorithmic comparison more reproducible. Choose a cost metric matching the algorithm, and state which operations are excluded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Measure comparisons for n=4,8,16 and derive the growth rate."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.89.v2",
+    "lesson_id": "kinetic.dsa.prereq.89.v2",
+    "planning_id": "expand.dsa.prereq.89",
+    "title": "Construct a small exhaustive solver from a problem statement",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle.",
+    "concept_explanation": {
+      "title": "Construct a small exhaustive solver from a problem statement",
+      "text": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Construct a small exhaustive solver from a problem statement",
+      "Compare this oracle with a frequency-map solution for all arrays of length at most four over [0,1,2]."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Count valid distinct-index pairs, including duplicate values.",
+      "code": "a=[2,2,2,5]\nprint(sum(a[i]+a[j]==4 for i in range(len(a)) for j in range(i+1,len(a))))\n",
+      "expected_stdout": "3\n",
+      "explanation": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Duplicate pair target",
+          "code": "a=[2,2,2,5]\nprint(sum(a[i]+a[j]==4 for i in range(len(a)) for j in range(i+1,len(a))))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 3."
+        },
+        {
+          "label": "No solution",
+          "code": "a=[2,2,2,5]\nprint(sum(a[i]+a[j]==9 for i in range(len(a)) for j in range(i+1,len(a))))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: nested loops on array indices.",
+          "library": "C: nested loops on array indices.",
+          "complexity": "Theta(n²) pair enumeration and O(1) auxiliary scalar state.",
+          "pitfall": "Widen additions if element bounds require it.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Duplicate pair target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={2,2,2,5},c=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)if(a[i]+a[j]==4)c++;printf(\"%d\\n\",c);return 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 3."
+            },
+            {
+              "label": "No solution",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={2,2,2,5},c=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)if(a[i]+a[j]==9)c++;printf(\"%d\\n\",c);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: nested loops with explicit index ordering.",
+          "library": "C++: nested loops with explicit index ordering.",
+          "complexity": "Theta(n²) pair enumeration and O(1) auxiliary scalar state.",
+          "pitfall": "Do not deduplicate values before counting index pairs.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Duplicate pair target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int a[]={2,2,2,5},c=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)c+=a[i]+a[j]==4;std::cout<<c<<\"\\n\";}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 3."
+            },
+            {
+              "label": "No solution",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int a[]={2,2,2,5},c=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)c+=a[i]+a[j]==9;std::cout<<c<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: nested range loops or itertools.combinations on indices.",
+          "library": "Python: nested range loops or itertools.combinations on indices.",
+          "complexity": "Theta(n²) pair enumeration and O(1) auxiliary scalar state.",
+          "pitfall": "A set of value pairs loses multiplicity.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Duplicate pair target",
+              "code": "a=[2,2,2,5]\nprint(sum(a[i]+a[j]==4 for i in range(len(a)) for j in range(i+1,len(a))))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 3."
+            },
+            {
+              "label": "No solution",
+              "code": "a=[2,2,2,5]\nprint(sum(a[i]+a[j]==9 for i in range(len(a)) for j in range(i+1,len(a))))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: nested indexed loops.",
+          "library": "Java: nested indexed loops.",
+          "complexity": "Theta(n²) pair enumeration and O(1) auxiliary scalar state.",
+          "pitfall": "Use long for large sums and pair counts.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Duplicate pair target",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,2,5};int c=0;for(int i=0;i<a.length;i++)for(int j=i+1;j<a.length;j++)if(a[i]+a[j]==4)c++;System.out.println(c);}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 3."
+            },
+            {
+              "label": "No solution",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,2,5};int c=0;for(int i=0;i<a.length;i++)for(int j=i+1;j<a.length;j++)if(a[i]+a[j]==9)c++;System.out.println(c);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.89.v2.practice",
+        "question": "Predict the output of \"No solution\".",
+        "options": [
+          "3",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Avoid self-pairs and mirrored pairs.",
+          "Equal values at different indices can still form distinct pairs."
+        ],
+        "explanation": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle. This case yields 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.89.v2.check",
+        "question": "Why enumerate only i<j for unordered distinct-index pairs?",
+        "options": [
+          "All array values are distinct",
+          "It guarantees linear running time",
+          "Each valid pair is examined exactly once",
+          "It removes duplicate values"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Avoid self-pairs and mirrored pairs.",
+          "Equal values at different indices can still form distinct pairs."
+        ],
+        "explanation": "An exhaustive reference solver directly enumerates candidates and validates the specified constraints. For distinct-index pair sum, enumerate i<j and count exactly those with a[i]+a[j]=target. It is slow but can serve as an independent small-input oracle."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare this oracle with a frequency-map solution for all arrays of length at most four over [0,1,2]."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.90.v2",
+    "lesson_id": "kinetic.dsa.prereq.90.v2",
+    "planning_id": "expand.dsa.prereq.90",
+    "title": "Explain a complete solution through contract invariant termination and cost",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state.",
+    "concept_explanation": {
+      "title": "Explain a complete solution through contract invariant termination and cost",
+      "text": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain a complete solution through contract invariant termination and cost",
+      "Explain the same four proof obligations for counting even numbers, then test empty and singleton inputs."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Trace the positive-count invariant on mixed and all-nonpositive data.",
+      "code": "c=0\nfor v in [-2,0,3,4]:c+=v>0\nprint(c)\n",
+      "expected_stdout": "2\n",
+      "explanation": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed values",
+          "code": "c=0\nfor v in [-2,0,3,4]:c+=v>0\nprint(c)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 2."
+        },
+        {
+          "label": "No positives",
+          "code": "c=0\nfor v in [-2,0,-3]:c+=v>0\nprint(c)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array length and explicit loop counter.",
+          "library": "C: array length and explicit loop counter.",
+          "complexity": "Theta(n) visits and O(1) auxiliary scalar state.",
+          "pitfall": "Do not treat zero as positive.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={-2,0,3,4},c=0;for(size_t i=0;i<sizeof a/sizeof a[0];i++)c+=a[i]>0;printf(\"%d\\n\",c);return 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 2."
+            },
+            {
+              "label": "No positives",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){int a[]={-2,0,-3},c=0;for(size_t i=0;i<sizeof a/sizeof a[0];i++)c+=a[i]>0;printf(\"%d\\n\",c);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: range-based loop and integer accumulator.",
+          "library": "C++: range-based loop and integer accumulator.",
+          "complexity": "Theta(n) visits and O(1) auxiliary scalar state.",
+          "pitfall": "State whether input storage is excluded from auxiliary space.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int a[]={-2,0,3,4},c=0;for(int v:a)c+=v>0;std::cout<<c<<\"\\n\";}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 2."
+            },
+            {
+              "label": "No positives",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <array>\n#include <unordered_map>\n#include <queue>\n\nint main(){int a[]={-2,0,-3},c=0;for(int v:a)c+=v>0;std::cout<<c<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: loop over iterable and count predicate matches.",
+          "library": "Python: loop over iterable and count predicate matches.",
+          "complexity": "Theta(n) visits and O(1) auxiliary scalar state.",
+          "pitfall": "Do not confuse sum of positive values with their count.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed values",
+              "code": "c=0\nfor v in [-2,0,3,4]:c+=v>0\nprint(c)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 2."
+            },
+            {
+              "label": "No positives",
+              "code": "c=0\nfor v in [-2,0,-3]:c+=v>0\nprint(c)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: enhanced for loop with integer count.",
+          "library": "Java: enhanced for loop with integer count.",
+          "complexity": "Theta(n) visits and O(1) auxiliary scalar state.",
+          "pitfall": "Avoid claiming an example is a general proof.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int c=0;for(int v:new int[]{-2,0,3,4})if(v>0)c++;System.out.println(c);}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 2."
+            },
+            {
+              "label": "No positives",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int c=0;for(int v:new int[]{-2,0,-3})if(v>0)c++;System.out.println(c);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.90.v2.practice",
+        "question": "Predict the output of \"No positives\".",
+        "options": [
+          "2",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Describe only the already processed prefix.",
+          "Initially the prefix is empty and the count is zero."
+        ],
+        "explanation": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state. This case yields 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.90.v2.check",
+        "question": "What is the invariant before processing index i?",
+        "options": [
+          "Count is the sum of all values",
+          "Count equals the number of remaining values",
+          "Count is the maximum seen value",
+          "Count equals the number of positive elements in a[0:i]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Describe only the already processed prefix.",
+          "Initially the prefix is empty and the count is zero."
+        ],
+        "explanation": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Explain the same four proof obligations for counting even numbers, then test empty and singleton inputs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

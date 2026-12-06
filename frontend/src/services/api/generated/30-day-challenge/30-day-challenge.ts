@@ -124,14 +124,13 @@ export const getCompleteDayApiV1DailyChallengeCompleteDayPostUrl = () => {
 
 export const completeDayApiV1DailyChallengeCompleteDayPost = async (bodyCompleteDayApiV1DailyChallengeCompleteDayPost: BodyCompleteDayApiV1DailyChallengeCompleteDayPost, options?: RequestInit): Promise<completeDayApiV1DailyChallengeCompleteDayPostResponse> => {
   const formData = new FormData();
-bodyCompleteDayApiV1DailyChallengeCompleteDayPost.quest_ids_completed.forEach(value => formData.append('quest_ids_completed', value));
+bodyCompleteDayApiV1DailyChallengeCompleteDayPost.quest_ids_completed.forEach(value => formData.append('quest_ids_completed', String(value)));
 
   const res = await fetch(getCompleteDayApiV1DailyChallengeCompleteDayPostUrl(),
   {      
     ...options,
     method: 'POST',
-    body: JSON.stringify(
-      formData,)
+    body: formData
   }
 
   )

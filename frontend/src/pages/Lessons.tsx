@@ -1,160 +1,26 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import {useEffect,useMemo,useState} from "react";
+import {Link,useSearchParams} from "react-router-dom";
 import api from "../services/api";
-import { Card } from "../design-system/Card";
-import { Button } from "../design-system/Button";
-import { PageShell } from "../design-system/PageShell";
-
-const TRACKS = [
-  { id: "python", label: "Python", color: "from-blue-500 to-cyan-500" },
-  { id: "javascript", label: "JavaScript", color: "from-yellow-500 to-orange-500" },
-  { id: "java", label: "Java", color: "from-red-500 to-orange-500" },
-  { id: "cpp", label: "C++", color: "from-purple-500 to-blue-500" },
-];
-
-export default function LessonsPage() {
-  const [lessons, setLessons] = useState<any[]>([]);
-  const [progress, setProgress] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [selectedTrack, setSelectedTrack] = useState("python");
-  const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    loadLessons();
-    loadProgress();
-  }, [selectedTrack, searchQuery]);
-
-  const loadLessons = async () => {
-    try {
-      if (searchQuery.trim()) {
-        const data = await api.lessons.search(searchQuery, selectedTrack);
-        setLessons(data.lessons || []);
-      } else {
-        const data = await api.lessons.list(selectedTrack);
-        setLessons(data.lessons || []);
-      }
-    } catch {}
-    setLoading(false);
-  };
-
-  const loadProgress = async () => {
-    try {
-      const data = await api.lessons.progress();
-      setProgress(data);
-    } catch {}
-  };
-
-  const trackLessons = lessons.filter((l) => l.track === selectedTrack);
-
-  const lessonProgress = (lessonId: string) => {
-    if (!progress) return 0;
-    const lesson = trackLessons.find((l) => l.id === lessonId);
-    if (!lesson) return 0;
-    const done = lesson.steps.filter((s: any) =>
-      progress.completed?.[`${lessonId}:${s.id}`]
-    ).length;
-    return Math.round((done / lesson.steps.length) * 100);
-  };
-
-  if (loading) {
-    return (
-      <PageShell theme="focus" className="max-w-4xl mx-auto py-20">
-        <div className="flex items-center justify-center gap-2">
-          <div className="w-6 h-6 animate-spin rounded-full border-2 border-brand-primary border-t-transparent" />
-          <span className="text-text-muted">Loading lessons…</span>
-        </div>
-      </PageShell>
-    );
-  }
-
-  return (
-    <PageShell theme="adventure" className="max-w-5xl mx-auto">
-      <div className="mb-8">
-        <h2 className="font-bold text-text text-2xl">Coding Academy</h2>
-        <p className="text-text-muted mt-1">
-          Step-by-step coding lessons with instant feedback. Write code, see output, level up.
-        </p>
-      </div>
-
-      {/* Search */}
-      <div className="mb-6">
-        <input
-          placeholder="Search lessons (e.g., loops, variables, functions)..."
-          value={searchQuery}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-            setSearchQuery(e.target.value)
-          }
-          className="w-full rounded-lg border border-[#2a2a2a] bg-[#0a0a0a] px-3 py-2 text-sm text-[#e9e9e9] focus:border-[#ffa116] outline-none"
-        />
-      </div>
-
-      {/* Track selector */}
-      <div className="mb-6 flex gap-2">
-        {TRACKS.map((t) => (
-          <Button
-            key={t.id}
-            variant={selectedTrack === t.id ? "primary" : "outline"}
-            size="sm"
-            onClick={() => setSelectedTrack(t.id)}
-            className="flex items-center gap-2"
-          >
-            <div
-              className="w-3 h-3 rounded-full"
-              style={t.color.includes("gradient")
-                ? { background: t.color }
-                : {}}
-            ></div>
-            <span>{t.label}</span>
-          </Button>
-        ))}
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-3">
-        {trackLessons.length === 0 ? (
-          <div className="col-span-full text-center py-12 text-text-muted">
-            No lessons available for this track yet.
-          </div>
-        ) : (
-          trackLessons.map((lesson) => {
-            const pct = lessonProgress(lesson.id);
-            const isComplete = pct === 100;
-            return (
-              <Card
-                key={lesson.id}
-                pad="md"
-                tone={isComplete ? "sand" : "default"}
-                interactive
-                onClick={() => navigate(`/lessons/${lesson.id}`)}
-                className="cursor-pointer group hover:border-brand-primary/50"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center mb-2" style={{ background: "#6366f1" }}>
-                    <span className="text-xs font-bold text-[#0a0a0a]">{lesson.track.charAt(0).toUpperCase()}</span>
-                  </div>
-                  <span className="text-xs font-mono text-brand-muted">
-                    {lesson.difficulty}
-                  </span>
-                </div>
-                <h3 className="font-bold text-text mb-2">{lesson.title}</h3>
-                <p className="text-sm text-brand-muted mb-3 line-clamp-2">
-                  {lesson.description}
-                </p>
-                <div className="w-full bg-[#1a1a1a] rounded-full h-1.5 mb-3">
-                  <div
-                    className="bg-amber-500 h-1.5 rounded-full transition-all duration-500"
-                    style={{ width: `${pct}%` }}
-                  ></div>
-                </div>
-                <div className="flex items-center justify-between text-xs text-brand-muted">
-                  <span>{pct}% complete</span>
-                  <span>{lesson.xpReward} XP</span>
-                </div>
-              </Card>
-            );
-          })
-        )}
-      </div>
-    </PageShell>
-  );
+type Summary={id:string;slug:string;title:string;description?:string;domain?:string;difficulty?:string;duration_min?:number;language?:string;skill_id?:string};
+const languages=[["","All languages"],["c","C"],["cpp","C++"],["python","Python"],["java","Java"]] as const;
+function normalizedLanguage(raw?:string){const name=raw?.trim().toLowerCase();return name==="c++"?"cpp":name;}
+export default function LessonsPage(){
+ const [params,setParams]=useSearchParams();
+ const language=languages.some(([id])=>id===params.get("language"))?params.get("language")!:"";
+ const [items,setItems]=useState<Summary[]>([]),[query,setQuery]=useState(""),[domain,setDomain]=useState(""),[loading,setLoading]=useState(true),[error,setError]=useState(""),[reload,setReload]=useState(0),[page,setPage]=useState(1);
+ useEffect(()=>{let active=true;setLoading(true);setError("");api.lessons.list().then(data=>{if(!Array.isArray(data?.lessons))throw Error("Invalid lesson catalog");if(active)setItems(data.lessons)}).catch(()=>{if(active){setItems([]);setError("Could not load the lesson catalog.")}}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[reload]);
+ const domains=useMemo(()=>Array.from(new Set(items.map(l=>l.domain).filter((d):d is string=>!!d))).sort(),[items]);
+ const filtered=useMemo(()=>items.filter(l=>(!language||!normalizedLanguage(l.language)||normalizedLanguage(l.language)===language)&&(!domain||l.domain===domain)&&[l.title,l.description,l.domain,l.skill_id].some(v=>typeof v==="string"&&v.toLowerCase().includes(query.trim().toLowerCase()))),[items,query,domain,language]);
+ const pageSize=24,pages=Math.max(1,Math.ceil(filtered.length/pageSize)),current=Math.min(page,pages);
+ function chooseLanguage(value:string){const p=new URLSearchParams(params);if(value)p.set("language",value);else p.delete("language");setParams(p,{replace:true});setPage(1);}
+ return <main className="min-h-screen bg-[#e5eaf8] p-4 text-[#20263d] sm:p-7"><div className="mx-auto max-w-5xl space-y-5">
+ <Link to="/prepare?area=journey" className="text-sm underline">Back to your journey</Link>
+ <header className="border-b border-[#aeb8ce] pb-4"><p className="font-mono text-xs uppercase text-[#2846c7]">BountyCode / Learning library</p><h1 className="mt-2 text-3xl font-bold">Build your foundations.</h1><p className="mt-2 max-w-xl text-sm leading-relaxed">Understand why a concept matters, learn through examples, manipulate its behavior and demonstrate your understanding. Mastery is recorded through separate independent evidence.</p></header>
+ <div className="space-y-3 rounded-lg border border-[#aeb8ce] bg-[#fffdf5] p-4">
+ <div className="flex flex-wrap gap-2" aria-label="Programming language lens">{languages.map(([id,label])=><button type="button" key={id} aria-pressed={language===id} onClick={()=>chooseLanguage(id)} className={`rounded border px-4 py-2 text-sm ${language===id?"border-[#20263d] bg-[#ffc83d] font-semibold":"border-[#aeb8ce]"}`}>{label}</button>)}</div>
+ <p className="text-xs">Shared lessons and lessons without explicit language metadata remain visible.</p>
+ <div className="grid gap-3 sm:grid-cols-[2fr_1fr]"><label className="text-sm">Find a concept<input value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} className="mt-1 block w-full rounded border border-[#aeb8ce] bg-white p-3" placeholder="Variables, arrays, percentages…"/></label><label className="text-sm">Subject<select className="mt-1 block w-full rounded border border-[#aeb8ce] bg-white p-3" value={domain} onChange={e=>{setDomain(e.target.value);setPage(1)}}><option value="">All subjects</option>{domains.map(d=><option key={d}>{d}</option>)}</select></label></div>
+ </div>
+ {loading?<p role="status">Loading concepts…</p>:error?<div role="alert">{error} <button onClick={()=>setReload(n=>n+1)} className="underline">Retry</button></div>:<><p className="font-mono text-xs" role="status">{filtered.length} available lessons · page {current} of {pages}</p><div className="grid gap-3 sm:grid-cols-2">{filtered.slice((current-1)*pageSize,current*pageSize).map(l=><Link key={l.slug} to={"/lessons/"+encodeURIComponent(l.slug)} className="rounded-lg border border-[#aeb8ce] bg-[#fffdf5] p-4 hover:border-[#2846c7]"><p className="text-xs text-[#53618b]">{l.domain||"Foundations"} · {l.difficulty||"Guided"}{l.duration_min?" · "+l.duration_min+" min":""}</p><h2 className="mt-2 font-semibold">{l.title}</h2><p className="mt-1 text-sm">{l.description}</p><span className="mt-3 block text-xs font-semibold text-[#2846c7]">Learn this concept →</span></Link>)}</div>{!filtered.length&&<p>No available lessons match these filters. Try all languages or subjects.</p>}{pages>1&&<div className="flex items-center justify-between"><button disabled={current===1} onClick={()=>setPage(current-1)} className="rounded border bg-[#fffdf5] px-4 py-2 disabled:opacity-40">Previous</button><button disabled={current===pages} onClick={()=>setPage(current+1)} className="rounded border bg-[#fffdf5] px-4 py-2 disabled:opacity-40">Next</button></div>}</>}
+ </div></main>
 }

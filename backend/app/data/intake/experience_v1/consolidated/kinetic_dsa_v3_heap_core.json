@@ -1,0 +1,1434 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.heap.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.01.v3",
+    "planning_id": "expand.pattern.heap.01",
+    "title": "Min heap",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A min-heap maintains parent<=child, which implies the root is minimum. To build one from arbitrary values, sift down every internal node from the last parent toward root. Heap order is not full sorted order.",
+    "concept_explanation": {
+      "title": "Min heap",
+      "text": "A min-heap maintains parent<=child, which implies the root is minimum. To build one from arbitrary values, sift down every internal node from the last parent toward root. Heap order is not full sorted order."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Min heap",
+      "Build and validate a min-heap with duplicate and negative priorities."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[7,2,4,1]\nn=len(a)\nimport heapq\nheapq.heapify(a)\nprint(a[0])\n",
+      "expected_stdout": "1\n",
+      "explanation": "A min-heap maintains parent<=child, which implies the root is minimum. To build one from arbitrary values, sift down every internal node from the last parent toward root. Heap order is not full sorted order.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[7,2,4,1]\nn=len(a)\nimport heapq\nheapq.heapify(a)\nprint(a[0])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The smallest value is at the root."
+        },
+        {
+          "label": "Negative values",
+          "code": "a=[3,-4,-1]\nn=len(a)\nimport heapq\nheapq.heapify(a)\nprint(a[0])\n",
+          "illustrative_output": "-4\n",
+          "reasoning": "Negative priorities are valid."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "library": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "complexity": "O(n) bottom-up construction and O(1) peek.",
+          "pitfall": "Check empty and capacity before reading or inserting; validate child indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={7,2,4,1};int n=4;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}printf(\"%lld\\n\",(long long)(a[0]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The smallest value is at the root."
+            },
+            {
+              "label": "Negative values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={3,-4,-1};int n=3;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}printf(\"%lld\\n\",(long long)(a[0]));\nreturn 0;}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "Negative priorities are valid."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "library": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "complexity": "O(n) bottom-up construction and O(1) peek.",
+          "pitfall": "pop returns void; top requires nonempty heap.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={7,2,4,1};int n=(int)a.size();\nstd::priority_queue<int,std::vector<int>,std::greater<int>> q(a.begin(),a.end());std::cout<<(q.top())<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The smallest value is at the root."
+            },
+            {
+              "label": "Negative values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,-4,-1};int n=(int)a.size();\nstd::priority_queue<int,std::vector<int>,std::greater<int>> q(a.begin(),a.end());std::cout<<(q.top())<<\"\\n\";\n}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "Negative priorities are valid."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "library": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "complexity": "O(n) bottom-up construction and O(1) peek.",
+          "pitfall": "Do not assume iterating the heap produces sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[7,2,4,1]\nn=len(a)\nimport heapq\nheapq.heapify(a)\nprint(a[0])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The smallest value is at the root."
+            },
+            {
+              "label": "Negative values",
+              "code": "a=[3,-4,-1]\nn=len(a)\nimport heapq\nheapq.heapify(a)\nprint(a[0])\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "Negative priorities are valid."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "library": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "complexity": "O(n) bottom-up construction and O(1) peek.",
+          "pitfall": "Iteration of PriorityQueue is not sorted; poll repeatedly if ordered removal is required.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={7,2,4,1};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>();for(int x:a)q.add(x);System.out.println(q.peek());\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The smallest value is at the root."
+            },
+            {
+              "label": "Negative values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,-4,-1};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>();for(int x:a)q.add(x);System.out.println(q.peek());\n}}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "Negative priorities are valid."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.01.v3.practice",
+        "question": "Predict the exact output of \"Negative values\".",
+        "options": [
+          "1",
+          "-4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Follow parent chains toward root.",
+          "Every ancestor is no greater than its descendants."
+        ],
+        "explanation": "Negative priorities are valid."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.01.v3.check",
+        "question": "What does a nonempty min-heap guarantee about its root?",
+        "options": [
+          "Every sibling pair is sorted",
+          "The last leaf is maximum",
+          "It is a global minimum",
+          "Every array index is sorted"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Follow parent chains toward root.",
+          "Every ancestor is no greater than its descendants."
+        ],
+        "explanation": "A min-heap maintains parent<=child, which implies the root is minimum. To build one from arbitrary values, sift down every internal node from the last parent toward root. Heap order is not full sorted order."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Build and validate a min-heap with duplicate and negative priorities."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.02.v3",
+    "planning_id": "expand.pattern.heap.02",
+    "title": "Max heap",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A max-heap reverses the ordering invariant: parent>=child. The root is a global maximum. Python 3 versions without public max-heap APIs can store negated integer priorities, then negate the returned root.",
+    "concept_explanation": {
+      "title": "Max heap",
+      "text": "A max-heap reverses the ordering invariant: parent>=child. The root is a global maximum. Python 3 versions without public max-heap APIs can store negated integer priorities, then negate the returned root."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Max heap",
+      "Implement maximum-first task retrieval and test negative and duplicate priorities."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[7,2,4,1]\nn=len(a)\nimport heapq\nq=[-x for x in a];heapq.heapify(q)\nprint(-q[0])\n",
+      "expected_stdout": "7\n",
+      "explanation": "A max-heap reverses the ordering invariant: parent>=child. The root is a global maximum. Python 3 versions without public max-heap APIs can store negated integer priorities, then negate the returned root.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[7,2,4,1]\nn=len(a)\nimport heapq\nq=[-x for x in a];heapq.heapify(q)\nprint(-q[0])\n",
+          "illustrative_output": "7\n",
+          "reasoning": "7 is the largest priority."
+        },
+        {
+          "label": "All negative",
+          "code": "a=[-5,-2,-8]\nn=len(a)\nimport heapq\nq=[-x for x in a];heapq.heapify(q)\nprint(-q[0])\n",
+          "illustrative_output": "-2\n",
+          "reasoning": "-2 is the greatest value."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "library": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "complexity": "O(n) bottom-up heap construction, O(1) peek; repeated insertion O(n log n) worst case.",
+          "pitfall": "Check empty and capacity before reading or inserting; validate child indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={7,2,4,1};int n=4;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]>a[b])b=l;if(r<n&&a[r]>a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}printf(\"%lld\\n\",(long long)(a[0]));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "7 is the largest priority."
+            },
+            {
+              "label": "All negative",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={-5,-2,-8};int n=3;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]>a[b])b=l;if(r<n&&a[r]>a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}printf(\"%lld\\n\",(long long)(a[0]));\nreturn 0;}\n",
+              "illustrative_output": "-2\n",
+              "reasoning": "-2 is the greatest value."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "library": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "complexity": "O(n) bottom-up heap construction, O(1) peek; repeated insertion O(n log n) worst case.",
+          "pitfall": "pop returns void; top requires nonempty heap.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={7,2,4,1};int n=(int)a.size();\nstd::priority_queue<int> q(a.begin(),a.end());std::cout<<(q.top())<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "7 is the largest priority."
+            },
+            {
+              "label": "All negative",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={-5,-2,-8};int n=(int)a.size();\nstd::priority_queue<int> q(a.begin(),a.end());std::cout<<(q.top())<<\"\\n\";\n}\n",
+              "illustrative_output": "-2\n",
+              "reasoning": "-2 is the greatest value."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "library": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "complexity": "O(n) bottom-up heap construction, O(1) peek; repeated insertion O(n log n) worst case.",
+          "pitfall": "Do not assume iterating the heap produces sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[7,2,4,1]\nn=len(a)\nimport heapq\nq=[-x for x in a];heapq.heapify(q)\nprint(-q[0])\n",
+              "illustrative_output": "7\n",
+              "reasoning": "7 is the largest priority."
+            },
+            {
+              "label": "All negative",
+              "code": "a=[-5,-2,-8]\nn=len(a)\nimport heapq\nq=[-x for x in a];heapq.heapify(q)\nprint(-q[0])\n",
+              "illustrative_output": "-2\n",
+              "reasoning": "-2 is the greatest value."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "library": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "complexity": "O(n) bottom-up heap construction, O(1) peek; repeated insertion O(n log n) worst case.",
+          "pitfall": "Iteration of PriorityQueue is not sorted; poll repeatedly if ordered removal is required.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={7,2,4,1};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>(Comparator.reverseOrder());for(int x:a)q.add(x);System.out.println(q.peek());\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "7 is the largest priority."
+            },
+            {
+              "label": "All negative",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={-5,-2,-8};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>(Comparator.reverseOrder());for(int x:a)q.add(x);System.out.println(q.peek());\n}}\n",
+              "illustrative_output": "-2\n",
+              "reasoning": "-2 is the greatest value."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.02.v3.practice",
+        "question": "Predict the exact output of \"All negative\".",
+        "options": [
+          "7",
+          "No output",
+          "-2",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Default ordering is maximum-first in C++.",
+          "A max-heap has parent >= child."
+        ],
+        "explanation": "-2 is the greatest value."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.02.v3.check",
+        "question": "What does C++ priority_queue<int> return by default at top?",
+        "options": [
+          "The minimum element",
+          "The first inserted element",
+          "An arbitrary element",
+          "The maximum element"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Default ordering is maximum-first in C++.",
+          "A max-heap has parent >= child."
+        ],
+        "explanation": "A max-heap reverses the ordering invariant: parent>=child. The root is a global maximum. Python 3 versions without public max-heap APIs can store negated integer priorities, then negate the returned root."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement maximum-first task retrieval and test negative and duplicate priorities."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.03.v3",
+    "planning_id": "expand.pattern.heap.03",
+    "title": "Parent child indices",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A zero-based complete binary heap maps nonroot index i to parent (i-1)/2 using integer floor; children are 2*i+1 and 2*i+2 if within the active size. These formulas do not imply that a child exists.",
+    "concept_explanation": {
+      "title": "Parent child indices",
+      "text": "A zero-based complete binary heap maps nonroot index i to parent (i-1)/2 using integer floor; children are 2*i+1 and 2*i+2 if within the active size. These formulas do not imply that a child exists."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Parent child indices",
+      "Draw heap array positions for n=10 and derive all existing parent-child links."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,2,3,4,5,6]\nn=len(a)\ni=1;l,r=2*i+1,2*i+2\nprint((i-1)//2 if i>0 else -1,l if l<n else -1,r if r<n else -1)\n",
+      "expected_stdout": "0 3 4\n",
+      "explanation": "A zero-based complete binary heap maps nonroot index i to parent (i-1)/2 using integer floor; children are 2*i+1 and 2*i+2 if within the active size. These formulas do not imply that a child exists.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Internal node",
+          "code": "a=[0,1,2,3,4,5,6]\nn=len(a)\ni=1;l,r=2*i+1,2*i+2\nprint((i-1)//2 if i>0 else -1,l if l<n else -1,r if r<n else -1)\n",
+          "illustrative_output": "0 3 4\n",
+          "reasoning": "Index 1 has parent 0 and children 3 and 4."
+        },
+        {
+          "label": "Leaf",
+          "code": "a=[0,1,2,3,4,5,6]\nn=len(a)\ni=5;l,r=2*i+1,2*i+2\nprint((i-1)//2 if i>0 else -1,l if l<n else -1,r if r<n else -1)\n",
+          "illustrative_output": "2 -1 -1\n",
+          "reasoning": "Index 5 has parent 2 and no children."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "library": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "complexity": "O(1) index arithmetic under valid bounded indices.",
+          "pitfall": "Check empty and capacity before reading or inserting; validate child indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Internal node",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[7]={0,1,2,3,4,5,6};int n=7;\nint i=1,l=2*i+1,r=l+1;int out[3]={0};out[0]=i>0?(i-1)/2:-1;out[1]=l<n?l:-1;out[2]=r<n?r:-1;for(int z=0;z<3;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 3 4\n",
+              "reasoning": "Index 1 has parent 0 and children 3 and 4."
+            },
+            {
+              "label": "Leaf",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[7]={0,1,2,3,4,5,6};int n=7;\nint i=5,l=2*i+1,r=l+1;int out[3]={0};out[0]=i>0?(i-1)/2:-1;out[1]=l<n?l:-1;out[2]=r<n?r:-1;for(int z=0;z<3;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 -1 -1\n",
+              "reasoning": "Index 5 has parent 2 and no children."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "library": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "complexity": "O(1) index arithmetic under valid bounded indices.",
+          "pitfall": "pop returns void; top requires nonempty heap.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Internal node",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2,3,4,5,6};int n=(int)a.size();\nint i=1,l=2*i+1,r=l+1;int out[3]={0};out[0]=i>0?(i-1)/2:-1;out[1]=l<n?l:-1;out[2]=r<n?r:-1;for(int z=0;z<3;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 3 4\n",
+              "reasoning": "Index 1 has parent 0 and children 3 and 4."
+            },
+            {
+              "label": "Leaf",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2,3,4,5,6};int n=(int)a.size();\nint i=5,l=2*i+1,r=l+1;int out[3]={0};out[0]=i>0?(i-1)/2:-1;out[1]=l<n?l:-1;out[2]=r<n?r:-1;for(int z=0;z<3;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 -1 -1\n",
+              "reasoning": "Index 5 has parent 2 and no children."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "library": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "complexity": "O(1) index arithmetic under valid bounded indices.",
+          "pitfall": "Do not assume iterating the heap produces sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Internal node",
+              "code": "a=[0,1,2,3,4,5,6]\nn=len(a)\ni=1;l,r=2*i+1,2*i+2\nprint((i-1)//2 if i>0 else -1,l if l<n else -1,r if r<n else -1)\n",
+              "illustrative_output": "0 3 4\n",
+              "reasoning": "Index 1 has parent 0 and children 3 and 4."
+            },
+            {
+              "label": "Leaf",
+              "code": "a=[0,1,2,3,4,5,6]\nn=len(a)\ni=5;l,r=2*i+1,2*i+2\nprint((i-1)//2 if i>0 else -1,l if l<n else -1,r if r<n else -1)\n",
+              "illustrative_output": "2 -1 -1\n",
+              "reasoning": "Index 5 has parent 2 and no children."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "library": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "complexity": "O(1) index arithmetic under valid bounded indices.",
+          "pitfall": "Iteration of PriorityQueue is not sorted; poll repeatedly if ordered removal is required.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Internal node",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2,3,4,5,6};int n=a.length;\nint i=1,l=2*i+1,r=l+1;int[] out=new int[3];out[0]=i>0?(i-1)/2:-1;out[1]=l<n?l:-1;out[2]=r<n?r:-1;for(int z=0;z<3;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 3 4\n",
+              "reasoning": "Index 1 has parent 0 and children 3 and 4."
+            },
+            {
+              "label": "Leaf",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2,3,4,5,6};int n=a.length;\nint i=5,l=2*i+1,r=l+1;int[] out=new int[3];out[0]=i>0?(i-1)/2:-1;out[1]=l<n?l:-1;out[2]=r<n?r:-1;for(int z=0;z<3;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 -1 -1\n",
+              "reasoning": "Index 5 has parent 2 and no children."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.03.v3.practice",
+        "question": "Predict the exact output of \"Leaf\".",
+        "options": [
+          "0 3 4",
+          "No output",
+          "An error occurs",
+          "2 -1 -1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Indices begin at zero.",
+          "A computed child must be checked against size."
+        ],
+        "explanation": "Index 5 has parent 2 and no children."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.03.v3.check",
+        "question": "Which expression gives the left-child index of i?",
+        "options": [
+          "2*i+1",
+          "2*i",
+          "(i-1)/2",
+          "i+1 always"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Indices begin at zero.",
+          "A computed child must be checked against size."
+        ],
+        "explanation": "A zero-based complete binary heap maps nonroot index i to parent (i-1)/2 using integer floor; children are 2*i+1 and 2*i+2 if within the active size. These formulas do not imply that a child exists."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw heap array positions for n=10 and derive all existing parent-child links."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.04.v3",
+    "planning_id": "expand.pattern.heap.04",
+    "title": "Sift up",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Sift up repairs a heap after appending a value at its next leaf. Compare the new value with its parent and swap while smaller in a min-heap. Other parent-child relationships remain valid.",
+    "concept_explanation": {
+      "title": "Sift up",
+      "text": "Sift up repairs a heap after appending a value at its next leaf. Compare the new value with its parent and swap while smaller in a min-heap. Other parent-child relationships remain valid."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sift up",
+      "Trace inserting 0 into [1,4,2,7,8,3] and validate each affected edge."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,5,4,1]\nn=len(a)\ni=n-1\nwhile i>0:\n    p=(i-1)//2\n    if a[p]<=a[i]:break\n    a[i],a[p]=a[p],a[i];i=p\nprint(*a)\n",
+      "expected_stdout": "1 2 4 5\n",
+      "explanation": "Sift up repairs a heap after appending a value at its next leaf. Compare the new value with its parent and swap while smaller in a min-heap. Other parent-child relationships remain valid.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Small new value",
+          "code": "a=[2,5,4,1]\nn=len(a)\ni=n-1\nwhile i>0:\n    p=(i-1)//2\n    if a[p]<=a[i]:break\n    a[i],a[p]=a[p],a[i];i=p\nprint(*a)\n",
+          "illustrative_output": "1 2 4 5\n",
+          "reasoning": "1 rises through 5 then 2."
+        },
+        {
+          "label": "No movement",
+          "code": "a=[1,3,2,7]\nn=len(a)\ni=n-1\nwhile i>0:\n    p=(i-1)//2\n    if a[p]<=a[i]:break\n    a[i],a[p]=a[p],a[i];i=p\nprint(*a)\n",
+          "illustrative_output": "1 3 2 7\n",
+          "reasoning": "The appended 7 already satisfies heap order."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "library": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "complexity": "O(log n) swaps in worst case, O(1) auxiliary scalar state.",
+          "pitfall": "Check empty and capacity before reading or inserting; validate child indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Small new value",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,5,4,1};int n=4;\nint i=n-1;while(i>0){int p=(i-1)/2;if(a[p]<=a[i])break;int t=a[i];a[i]=a[p];a[p]=t;i=p;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "1 rises through 5 then 2."
+            },
+            {
+              "label": "No movement",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,2,7};int n=4;\nint i=n-1;while(i>0){int p=(i-1)/2;if(a[p]<=a[i])break;int t=a[i];a[i]=a[p];a[p]=t;i=p;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 3 2 7\n",
+              "reasoning": "The appended 7 already satisfies heap order."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "library": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "complexity": "O(log n) swaps in worst case, O(1) auxiliary scalar state.",
+          "pitfall": "pop returns void; top requires nonempty heap.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Small new value",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,5,4,1};int n=(int)a.size();\nint i=n-1;while(i>0){int p=(i-1)/2;if(a[p]<=a[i])break;int t=a[i];a[i]=a[p];a[p]=t;i=p;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "1 rises through 5 then 2."
+            },
+            {
+              "label": "No movement",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,2,7};int n=(int)a.size();\nint i=n-1;while(i>0){int p=(i-1)/2;if(a[p]<=a[i])break;int t=a[i];a[i]=a[p];a[p]=t;i=p;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 3 2 7\n",
+              "reasoning": "The appended 7 already satisfies heap order."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "library": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "complexity": "O(log n) swaps in worst case, O(1) auxiliary scalar state.",
+          "pitfall": "Do not assume iterating the heap produces sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Small new value",
+              "code": "a=[2,5,4,1]\nn=len(a)\ni=n-1\nwhile i>0:\n    p=(i-1)//2\n    if a[p]<=a[i]:break\n    a[i],a[p]=a[p],a[i];i=p\nprint(*a)\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "1 rises through 5 then 2."
+            },
+            {
+              "label": "No movement",
+              "code": "a=[1,3,2,7]\nn=len(a)\ni=n-1\nwhile i>0:\n    p=(i-1)//2\n    if a[p]<=a[i]:break\n    a[i],a[p]=a[p],a[i];i=p\nprint(*a)\n",
+              "illustrative_output": "1 3 2 7\n",
+              "reasoning": "The appended 7 already satisfies heap order."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "library": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "complexity": "O(log n) swaps in worst case, O(1) auxiliary scalar state.",
+          "pitfall": "Iteration of PriorityQueue is not sorted; poll repeatedly if ordered removal is required.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Small new value",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,5,4,1};int n=a.length;\nint i=n-1;while(i>0){int p=(i-1)/2;if(a[p]<=a[i])break;int t=a[i];a[i]=a[p];a[p]=t;i=p;}for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(\" \");System.out.print(a[outputIndex]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "1 rises through 5 then 2."
+            },
+            {
+              "label": "No movement",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,2,7};int n=a.length;\nint i=n-1;while(i>0){int p=(i-1)/2;if(a[p]<=a[i])break;int t=a[i];a[i]=a[p];a[p]=t;i=p;}for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(\" \");System.out.print(a[outputIndex]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 3 2 7\n",
+              "reasoning": "The appended 7 already satisfies heap order."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.04.v3.practice",
+        "question": "Predict the exact output of \"No movement\".",
+        "options": [
+          "1 3 2 7",
+          "1 2 4 5",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The existing heap was valid.",
+          "Only one newly added parent-child relation may violate order."
+        ],
+        "explanation": "The appended 7 already satisfies heap order."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.04.v3.check",
+        "question": "Where can a violation arise immediately after a valid heap receives a leaf?",
+        "options": [
+          "Every unrelated subtree",
+          "Along the path from the new leaf to its ancestors",
+          "Only the oldest element",
+          "The array's last two elements regardless of parent"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The existing heap was valid.",
+          "Only one newly added parent-child relation may violate order."
+        ],
+        "explanation": "Sift up repairs a heap after appending a value at its next leaf. Compare the new value with its parent and swap while smaller in a min-heap. Other parent-child relationships remain valid."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace inserting 0 into [1,4,2,7,8,3] and validate each affected edge."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.05.v3",
+    "planning_id": "expand.pattern.heap.05",
+    "title": "Sift down",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Sift down repairs a min-heap when a node may be too large but its child subtrees are valid. Compare with both existing children, swap with the smaller child if necessary, and repeat.",
+    "concept_explanation": {
+      "title": "Sift down",
+      "text": "Sift down repairs a min-heap when a node may be too large but its child subtrees are valid. Compare with both existing children, swap with the smaller child if necessary, and repeat."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sift down",
+      "Replace the root with the last item after minimum extraction and trace restoration."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[9,2,4,5,6]\nn=len(a)\ni=0\nwhile True:\n    b=i;l=2*i+1;r=l+1\n    if l<n and a[l]<a[b]:b=l\n    if r<n and a[r]<a[b]:b=r\n    if b==i:break\n    a[i],a[b]=a[b],a[i];i=b\nprint(*a)\n",
+      "expected_stdout": "2 5 4 9 6\n",
+      "explanation": "Sift down repairs a min-heap when a node may be too large but its child subtrees are valid. Compare with both existing children, swap with the smaller child if necessary, and repeat.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Large root",
+          "code": "a=[9,2,4,5,6]\nn=len(a)\ni=0\nwhile True:\n    b=i;l=2*i+1;r=l+1\n    if l<n and a[l]<a[b]:b=l\n    if r<n and a[r]<a[b]:b=r\n    if b==i:break\n    a[i],a[b]=a[b],a[i];i=b\nprint(*a)\n",
+          "illustrative_output": "2 5 4 9 6\n",
+          "reasoning": "9 descends through the smaller child path."
+        },
+        {
+          "label": "Already valid",
+          "code": "a=[1,3,2]\nn=len(a)\ni=0\nwhile True:\n    b=i;l=2*i+1;r=l+1\n    if l<n and a[l]<a[b]:b=l\n    if r<n and a[r]<a[b]:b=r\n    if b==i:break\n    a[i],a[b]=a[b],a[i];i=b\nprint(*a)\n",
+          "illustrative_output": "1 3 2\n",
+          "reasoning": "No child is smaller than root."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "library": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "complexity": "O(log n) swaps worst case and O(1) auxiliary state.",
+          "pitfall": "Check empty and capacity before reading or inserting; validate child indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Large root",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={9,2,4,5,6};int n=5;\nint i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 5 4 9 6\n",
+              "reasoning": "9 descends through the smaller child path."
+            },
+            {
+              "label": "Already valid",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,3,2};int n=3;\nint i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 3 2\n",
+              "reasoning": "No child is smaller than root."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "library": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "complexity": "O(log n) swaps worst case and O(1) auxiliary state.",
+          "pitfall": "pop returns void; top requires nonempty heap.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Large root",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={9,2,4,5,6};int n=(int)a.size();\nint i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 5 4 9 6\n",
+              "reasoning": "9 descends through the smaller child path."
+            },
+            {
+              "label": "Already valid",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,2};int n=(int)a.size();\nint i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 3 2\n",
+              "reasoning": "No child is smaller than root."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "library": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "complexity": "O(log n) swaps worst case and O(1) auxiliary state.",
+          "pitfall": "Do not assume iterating the heap produces sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Large root",
+              "code": "a=[9,2,4,5,6]\nn=len(a)\ni=0\nwhile True:\n    b=i;l=2*i+1;r=l+1\n    if l<n and a[l]<a[b]:b=l\n    if r<n and a[r]<a[b]:b=r\n    if b==i:break\n    a[i],a[b]=a[b],a[i];i=b\nprint(*a)\n",
+              "illustrative_output": "2 5 4 9 6\n",
+              "reasoning": "9 descends through the smaller child path."
+            },
+            {
+              "label": "Already valid",
+              "code": "a=[1,3,2]\nn=len(a)\ni=0\nwhile True:\n    b=i;l=2*i+1;r=l+1\n    if l<n and a[l]<a[b]:b=l\n    if r<n and a[r]<a[b]:b=r\n    if b==i:break\n    a[i],a[b]=a[b],a[i];i=b\nprint(*a)\n",
+              "illustrative_output": "1 3 2\n",
+              "reasoning": "No child is smaller than root."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "library": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "complexity": "O(log n) swaps worst case and O(1) auxiliary state.",
+          "pitfall": "Iteration of PriorityQueue is not sorted; poll repeatedly if ordered removal is required.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Large root",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={9,2,4,5,6};int n=a.length;\nint i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(\" \");System.out.print(a[outputIndex]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 5 4 9 6\n",
+              "reasoning": "9 descends through the smaller child path."
+            },
+            {
+              "label": "Already valid",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,2};int n=a.length;\nint i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(\" \");System.out.print(a[outputIndex]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 3 2\n",
+              "reasoning": "No child is smaller than root."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.05.v3.practice",
+        "question": "Predict the exact output of \"Already valid\".",
+        "options": [
+          "2 5 4 9 6",
+          "1 3 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The new parent must be no greater than either child.",
+          "Check child bounds before comparing."
+        ],
+        "explanation": "No child is smaller than root."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.05.v3.check",
+        "question": "Which child should be selected in min-heap sift down?",
+        "options": [
+          "The left child always",
+          "The larger child always",
+          "The smaller existing child if it is smaller than the parent",
+          "Both children simultaneously"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The new parent must be no greater than either child.",
+          "Check child bounds before comparing."
+        ],
+        "explanation": "Sift down repairs a min-heap when a node may be too large but its child subtrees are valid. Compare with both existing children, swap with the smaller child if necessary, and repeat."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Replace the root with the last item after minimum extraction and trace restoration."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.06.v3",
+    "planning_id": "expand.pattern.heap.06",
+    "title": "Heapify",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Bottom-up heapify processes internal nodes from floor(n/2)-1 down to zero. Leaves are already valid heaps. Each sift-down sees valid child subtrees; the sum of node heights is O(n), not O(n log n).",
+    "concept_explanation": {
+      "title": "Heapify",
+      "text": "Bottom-up heapify processes internal nodes from floor(n/2)-1 down to zero. Leaves are already valid heaps. Each sift-down sees valid child subtrees; the sum of node heights is O(n), not O(n log n)."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Heapify",
+      "Compare measured swaps for bottom-up heapify and sequential heap insertion."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,4,3,2,1]\nn=len(a)\ndef down(i):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<n and a[l]<a[b]:b=l\n        if r<n and a[r]<a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i)\nprint(a[0])\n",
+      "expected_stdout": "1\n",
+      "explanation": "Bottom-up heapify processes internal nodes from floor(n/2)-1 down to zero. Leaves are already valid heaps. Each sift-down sees valid child subtrees; the sum of node heights is O(n), not O(n log n).",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Reverse order",
+          "code": "a=[5,4,3,2,1]\nn=len(a)\ndef down(i):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<n and a[l]<a[b]:b=l\n        if r<n and a[r]<a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i)\nprint(a[0])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The root becomes 1."
+        },
+        {
+          "label": "Duplicate minima",
+          "code": "a=[4,1,3,1]\nn=len(a)\ndef down(i):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<n and a[l]<a[b]:b=l\n        if r<n and a[r]<a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i)\nprint(a[0])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Both minimum copies remain; root is 1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "library": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "complexity": "O(n) bottom-up build time, O(1) auxiliary scalar state for in-place construction.",
+          "pitfall": "Check empty and capacity before reading or inserting; validate child indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Reverse order",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={5,4,3,2,1};int n=5;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}printf(\"%lld\\n\",(long long)(a[0]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The root becomes 1."
+            },
+            {
+              "label": "Duplicate minima",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,1,3,1};int n=4;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}printf(\"%lld\\n\",(long long)(a[0]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Both minimum copies remain; root is 1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "library": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "complexity": "O(n) bottom-up build time, O(1) auxiliary scalar state for in-place construction.",
+          "pitfall": "pop returns void; top requires nonempty heap.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Reverse order",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,4,3,2,1};int n=(int)a.size();\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}std::cout<<(a[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The root becomes 1."
+            },
+            {
+              "label": "Duplicate minima",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,1,3,1};int n=(int)a.size();\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}std::cout<<(a[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Both minimum copies remain; root is 1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "library": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "complexity": "O(n) bottom-up build time, O(1) auxiliary scalar state for in-place construction.",
+          "pitfall": "Do not assume iterating the heap produces sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Reverse order",
+              "code": "a=[5,4,3,2,1]\nn=len(a)\ndef down(i):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<n and a[l]<a[b]:b=l\n        if r<n and a[r]<a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i)\nprint(a[0])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The root becomes 1."
+            },
+            {
+              "label": "Duplicate minima",
+              "code": "a=[4,1,3,1]\nn=len(a)\ndef down(i):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<n and a[l]<a[b]:b=l\n        if r<n and a[r]<a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i)\nprint(a[0])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Both minimum copies remain; root is 1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "library": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "complexity": "O(n) bottom-up build time, O(1) auxiliary scalar state for in-place construction.",
+          "pitfall": "Iteration of PriorityQueue is not sorted; poll repeatedly if ordered removal is required.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Reverse order",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,4,3,2,1};int n=a.length;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}System.out.println(a[0]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The root becomes 1."
+            },
+            {
+              "label": "Duplicate minima",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,1,3,1};int n=a.length;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]<a[b])b=l;if(r<n&&a[r]<a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}System.out.println(a[0]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Both minimum copies remain; root is 1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.06.v3.practice",
+        "question": "Predict the exact output of \"Duplicate minima\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "1",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Count work by subtree height.",
+          "Many leaves need no sift at all."
+        ],
+        "explanation": "Both minimum copies remain; root is 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.06.v3.check",
+        "question": "Why can bottom-up heapify run in O(n)?",
+        "options": [
+          "Every node takes exactly log n swaps",
+          "It fully sorts the input",
+          "No comparisons occur",
+          "Most nodes are near leaves and have short sift paths"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Count work by subtree height.",
+          "Many leaves need no sift at all."
+        ],
+        "explanation": "Bottom-up heapify processes internal nodes from floor(n/2)-1 down to zero. Leaves are already valid heaps. Each sift-down sees valid child subtrees; the sum of node heights is O(n), not O(n log n)."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare measured swaps for bottom-up heapify and sequential heap insertion."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.07.v3",
+    "planning_id": "expand.pattern.heap.07",
+    "title": "Kth largest",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "To find the kth largest value counting duplicates, retain a min-heap of at most k largest processed values. If size exceeds k, remove the smallest retained value. After processing all n>=k values, the root is the kth largest.",
+    "concept_explanation": {
+      "title": "Kth largest",
+      "text": "To find the kth largest value counting duplicates, retain a min-heap of at most k largest processed values. If size exceeds k, remove the smallest retained value. After processing all n>=k values, the root is the kth largest."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Kth largest",
+      "Compare against sorted(a)[-k] for k=1, k=n and duplicate values; reject invalid k."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,1,7,5]\nn=len(a)\nimport heapq\nh=[]\nfor x in a:\n    if len(h)<2:heapq.heappush(h,x)\n    elif x>h[0]:heapq.heapreplace(h,x)\nprint(h[0])\n",
+      "expected_stdout": "5\n",
+      "explanation": "To find the kth largest value counting duplicates, retain a min-heap of at most k largest processed values. If size exceeds k, remove the smallest retained value. After processing all n>=k values, the root is the kth largest.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Second largest",
+          "code": "a=[4,1,7,5]\nn=len(a)\nimport heapq\nh=[]\nfor x in a:\n    if len(h)<2:heapq.heappush(h,x)\n    elif x>h[0]:heapq.heapreplace(h,x)\nprint(h[0])\n",
+          "illustrative_output": "5\n",
+          "reasoning": "The retained values are 5 and 7."
+        },
+        {
+          "label": "Duplicate maximum",
+          "code": "a=[9,9,2]\nn=len(a)\nimport heapq\nh=[]\nfor x in a:\n    if len(h)<2:heapq.heappush(h,x)\n    elif x>h[0]:heapq.heapreplace(h,x)\nprint(h[0])\n",
+          "illustrative_output": "9\n",
+          "reasoning": "Both 9 occurrences count separately."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "library": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "complexity": "O(n log k) time and O(k) active heap space for valid k>=1.",
+          "pitfall": "Check empty and capacity before reading or inserting; validate child indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Second largest",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,1,7,5};int n=4;\nint h[32]={0};int size=0;for(int i=0;i<n;i++){int x=a[i];if(size<2){int j=size++;h[j]=x;while(j>0){int p=(j-1)/2;if(h[p]<=h[j])break;int t=h[p];h[p]=h[j];h[j]=t;j=p;}}else if(x>h[0]){h[0]=x;int j=0;for(;;){int b=j,l=2*j+1,r=l+1;if(l<size&&h[l]<h[b])b=l;if(r<size&&h[r]<h[b])b=r;if(b==j)break;int t=h[j];h[j]=h[b];h[b]=t;j=b;}}}printf(\"%lld\\n\",(long long)(h[0]));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The retained values are 5 and 7."
+            },
+            {
+              "label": "Duplicate maximum",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={9,9,2};int n=3;\nint h[32]={0};int size=0;for(int i=0;i<n;i++){int x=a[i];if(size<2){int j=size++;h[j]=x;while(j>0){int p=(j-1)/2;if(h[p]<=h[j])break;int t=h[p];h[p]=h[j];h[j]=t;j=p;}}else if(x>h[0]){h[0]=x;int j=0;for(;;){int b=j,l=2*j+1,r=l+1;if(l<size&&h[l]<h[b])b=l;if(r<size&&h[r]<h[b])b=r;if(b==j)break;int t=h[j];h[j]=h[b];h[b]=t;j=b;}}}printf(\"%lld\\n\",(long long)(h[0]));\nreturn 0;}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Both 9 occurrences count separately."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "library": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "complexity": "O(n log k) time and O(k) active heap space for valid k>=1.",
+          "pitfall": "pop returns void; top requires nonempty heap.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Second largest",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,1,7,5};int n=(int)a.size();\nstd::priority_queue<int,std::vector<int>,std::greater<int>> q;for(int x:a){q.push(x);if((int)q.size()>2)q.pop();}std::cout<<(q.top())<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The retained values are 5 and 7."
+            },
+            {
+              "label": "Duplicate maximum",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={9,9,2};int n=(int)a.size();\nstd::priority_queue<int,std::vector<int>,std::greater<int>> q;for(int x:a){q.push(x);if((int)q.size()>2)q.pop();}std::cout<<(q.top())<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Both 9 occurrences count separately."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "library": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "complexity": "O(n log k) time and O(k) active heap space for valid k>=1.",
+          "pitfall": "Do not assume iterating the heap produces sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Second largest",
+              "code": "a=[4,1,7,5]\nn=len(a)\nimport heapq\nh=[]\nfor x in a:\n    if len(h)<2:heapq.heappush(h,x)\n    elif x>h[0]:heapq.heapreplace(h,x)\nprint(h[0])\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The retained values are 5 and 7."
+            },
+            {
+              "label": "Duplicate maximum",
+              "code": "a=[9,9,2]\nn=len(a)\nimport heapq\nh=[]\nfor x in a:\n    if len(h)<2:heapq.heappush(h,x)\n    elif x>h[0]:heapq.heapreplace(h,x)\nprint(h[0])\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Both 9 occurrences count separately."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "library": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "complexity": "O(n log k) time and O(k) active heap space for valid k>=1.",
+          "pitfall": "Iteration of PriorityQueue is not sorted; poll repeatedly if ordered removal is required.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Second largest",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,1,7,5};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>();for(int x:a){q.add(x);if(q.size()>2)q.poll();}System.out.println(q.peek());\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The retained values are 5 and 7."
+            },
+            {
+              "label": "Duplicate maximum",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={9,9,2};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>();for(int x:a){q.add(x);if(q.size()>2)q.poll();}System.out.println(q.peek());\n}}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Both 9 occurrences count separately."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.07.v3.practice",
+        "question": "Predict the exact output of \"Duplicate maximum\".",
+        "options": [
+          "5",
+          "No output",
+          "An error occurs",
+          "9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Maintain only the k best values seen.",
+          "The root is the weakest retained candidate."
+        ],
+        "explanation": "Both 9 occurrences count separately."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.07.v3.check",
+        "question": "Which retained element must a min-heap evict when a larger candidate arrives?",
+        "options": [
+          "Its smallest retained element",
+          "Its largest retained element",
+          "The newest input regardless of value",
+          "The original first item"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Maintain only the k best values seen.",
+          "The root is the weakest retained candidate."
+        ],
+        "explanation": "To find the kth largest value counting duplicates, retain a min-heap of at most k largest processed values. If size exceeds k, remove the smallest retained value. After processing all n>=k values, the root is the kth largest."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare against sorted(a)[-k] for k=1, k=n and duplicate values; reject invalid k."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.08.v3",
+    "planning_id": "expand.pattern.heap.08",
+    "title": "Top K frequencies",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Top-k frequent keys first require a frequency table. Then keep a bounded heap of the best k keys under a total ordering: higher frequency is better, and smaller key wins ties. The heap root is the weakest retained key. Here outputs are the weakest retained key, not the whole top-k list; the C fixture restricts keys to 0..9.",
+    "concept_explanation": {
+      "title": "Top K frequencies",
+      "text": "Top-k frequent keys first require a frequency table. Then keep a bounded heap of the best k keys under a total ordering: higher frequency is better, and smaller key wins ties. The heap root is the weakest retained key. Here outputs are the weakest retained key, not the whole top-k list; the C fixture restricts keys to 0..9."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Top K frequencies",
+      "Return all retained keys ordered by frequency descending and key ascending; test tied counts against a sorting oracle."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,1,1,2,2,3]\nn=len(a)\nfrom collections import Counter\nimport heapq\nh=[]\nfor v,c in Counter(a).items():\n    heapq.heappush(h,(c,-v))\n    if len(h)>2:heapq.heappop(h)\nprint(-h[0][1])\n",
+      "expected_stdout": "2\n",
+      "explanation": "Top-k frequent keys first require a frequency table. Then keep a bounded heap of the best k keys under a total ordering: higher frequency is better, and smaller key wins ties. The heap root is the weakest retained key. Here outputs are the weakest retained key, not the whole top-k list; the C fixture restricts keys to 0..9.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Different counts",
+          "code": "a=[1,1,1,2,2,3]\nn=len(a)\nfrom collections import Counter\nimport heapq\nh=[]\nfor v,c in Counter(a).items():\n    heapq.heappush(h,(c,-v))\n    if len(h)>2:heapq.heappop(h)\nprint(-h[0][1])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Keys 1 and 2 survive; 2 is weaker."
+        },
+        {
+          "label": "Frequency tie",
+          "code": "a=[4,4,3,3,2]\nn=len(a)\nfrom collections import Counter\nimport heapq\nh=[]\nfor v,c in Counter(a).items():\n    heapq.heappush(h,(c,-v))\n    if len(h)>1:heapq.heappop(h)\nprint(-h[0][1])\n",
+          "illustrative_output": "3\n",
+          "reasoning": "3 wins the equal-frequency tie with 4."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "library": "C: explicit binary heap in bounded array, size and parent/child index arithmetic; no standard priority queue.",
+          "complexity": "Expected O(n+d log k) with a hash frequency table, O(d+k) storage for d distinct keys. Bounded C table uses U=10.",
+          "pitfall": "Check empty and capacity before reading or inserting; validate child indices.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Different counts",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,1,1,2,2,3};int n=6;\nint f[10]={0};for(int i=0;i<n;i++)f[a[i]]++;int h[10]={0};int size=0;for(int v=0;v<10;v++){if(f[v]==0)continue;if(size<2){int j=size++;h[j]=v;while(j>0){int p=(j-1)/2;if(f[h[p]]<f[h[j]]||(f[h[p]]==f[h[j]]&&h[p]>h[j]))break;int t=h[p];h[p]=h[j];h[j]=t;j=p;}}else if(f[v]>f[h[0]]||(f[v]==f[h[0]]&&v<h[0])){h[0]=v;int j=0;for(;;){int b=j,l=2*j+1,r=l+1;if(l<size&&(f[h[l]]<f[h[b]]||(f[h[l]]==f[h[b]]&&h[l]>h[b])))b=l;if(r<size&&(f[h[r]]<f[h[b]]||(f[h[r]]==f[h[b]]&&h[r]>h[b])))b=r;if(b==j)break;int t=h[j];h[j]=h[b];h[b]=t;j=b;}}}printf(\"%lld\\n\",(long long)(h[0]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Keys 1 and 2 survive; 2 is weaker."
+            },
+            {
+              "label": "Frequency tie",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={4,4,3,3,2};int n=5;\nint f[10]={0};for(int i=0;i<n;i++)f[a[i]]++;int h[10]={0};int size=0;for(int v=0;v<10;v++){if(f[v]==0)continue;if(size<1){int j=size++;h[j]=v;while(j>0){int p=(j-1)/2;if(f[h[p]]<f[h[j]]||(f[h[p]]==f[h[j]]&&h[p]>h[j]))break;int t=h[p];h[p]=h[j];h[j]=t;j=p;}}else if(f[v]>f[h[0]]||(f[v]==f[h[0]]&&v<h[0])){h[0]=v;int j=0;for(;;){int b=j,l=2*j+1,r=l+1;if(l<size&&(f[h[l]]<f[h[b]]||(f[h[l]]==f[h[b]]&&h[l]>h[b])))b=l;if(r<size&&(f[h[r]]<f[h[b]]||(f[h[r]]==f[h[b]]&&h[r]>h[b])))b=r;if(b==j)break;int t=h[j];h[j]=h[b];h[b]=t;j=b;}}}printf(\"%lld\\n\",(long long)(h[0]));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3 wins the equal-frequency tie with 4."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "library": "C++: priority_queue defaults to maximum first; greater<T> makes a min-heap; make_heap for raw ranges.",
+          "complexity": "Expected O(n+d log k) with a hash frequency table, O(d+k) storage for d distinct keys. Bounded C table uses U=10.",
+          "pitfall": "pop returns void; top requires nonempty heap.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Different counts",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,1,2,2,3};int n=(int)a.size();\nstd::unordered_map<int,int> f;for(int x:a)++f[x];std::priority_queue<std::pair<int,int>,std::vector<std::pair<int,int>>,std::greater<std::pair<int,int>>> q;for(auto e:f){q.push({e.second,-e.first});if((int)q.size()>2)q.pop();}std::cout<<(-q.top().second)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Keys 1 and 2 survive; 2 is weaker."
+            },
+            {
+              "label": "Frequency tie",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,4,3,3,2};int n=(int)a.size();\nstd::unordered_map<int,int> f;for(int x:a)++f[x];std::priority_queue<std::pair<int,int>,std::vector<std::pair<int,int>>,std::greater<std::pair<int,int>>> q;for(auto e:f){q.push({e.second,-e.first});if((int)q.size()>1)q.pop();}std::cout<<(-q.top().second)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3 wins the equal-frequency tie with 4."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "library": "Python: heapq on lists implements min-heap operations; use negation for max-heap on compatible numeric domains.",
+          "complexity": "Expected O(n+d log k) with a hash frequency table, O(d+k) storage for d distinct keys. Bounded C table uses U=10.",
+          "pitfall": "Do not assume iterating the heap produces sorted order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Different counts",
+              "code": "a=[1,1,1,2,2,3]\nn=len(a)\nfrom collections import Counter\nimport heapq\nh=[]\nfor v,c in Counter(a).items():\n    heapq.heappush(h,(c,-v))\n    if len(h)>2:heapq.heappop(h)\nprint(-h[0][1])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Keys 1 and 2 survive; 2 is weaker."
+            },
+            {
+              "label": "Frequency tie",
+              "code": "a=[4,4,3,3,2]\nn=len(a)\nfrom collections import Counter\nimport heapq\nh=[]\nfor v,c in Counter(a).items():\n    heapq.heappush(h,(c,-v))\n    if len(h)>1:heapq.heappop(h)\nprint(-h[0][1])\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3 wins the equal-frequency tie with 4."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "library": "Java: PriorityQueue uses natural ordering by default; Comparator.reverseOrder gives a max-heap.",
+          "complexity": "Expected O(n+d log k) with a hash frequency table, O(d+k) storage for d distinct keys. Bounded C table uses U=10.",
+          "pitfall": "Iteration of PriorityQueue is not sorted; poll repeatedly if ordered removal is required.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Different counts",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,1,2,2,3};int n=a.length;\nMap<Integer,Integer> f=new HashMap<>();for(int x:a)f.merge(x,1,Integer::sum);PriorityQueue<Integer> q=new PriorityQueue<>((x,y)->{int c=Integer.compare(f.get(x),f.get(y));return c!=0?c:Integer.compare(y,x);});for(int v:f.keySet()){q.add(v);if(q.size()>2)q.poll();}System.out.println(q.peek());\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Keys 1 and 2 survive; 2 is weaker."
+            },
+            {
+              "label": "Frequency tie",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,4,3,3,2};int n=a.length;\nMap<Integer,Integer> f=new HashMap<>();for(int x:a)f.merge(x,1,Integer::sum);PriorityQueue<Integer> q=new PriorityQueue<>((x,y)->{int c=Integer.compare(f.get(x),f.get(y));return c!=0?c:Integer.compare(y,x);});for(int v:f.keySet()){q.add(v);if(q.size()>1)q.poll();}System.out.println(q.peek());\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3 wins the equal-frequency tie with 4."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.08.v3.practice",
+        "question": "Predict the exact output of \"Frequency tie\".",
+        "options": [
+          "3",
+          "2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Order by count, then by key.",
+          "The heap should expose the weakest retained key."
+        ],
+        "explanation": "3 wins the equal-frequency tie with 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.08.v3.check",
+        "question": "What tie policy is used when two keys have the same frequency?",
+        "options": [
+          "The larger key is preferred",
+          "The smaller key is preferred",
+          "Always discard both",
+          "Tie is determined by arbitrary hash iteration"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Order by count, then by key.",
+          "The heap should expose the weakest retained key."
+        ],
+        "explanation": "Top-k frequent keys first require a frequency table. Then keep a bounded heap of the best k keys under a total ordering: higher frequency is better, and smaller key wins ties. The heap root is the weakest retained key. Here outputs are the weakest retained key, not the whole top-k list; the C fixture restricts keys to 0..9."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return all retained keys ordered by frequency descending and key ascending; test tied counts against a sorting oracle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

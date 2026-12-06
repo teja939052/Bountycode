@@ -1,0 +1,2150 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.stack.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.01.v3",
+    "planning_id": "expand.pattern.stack.01",
+    "title": "LIFO",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A stack removes the most recent item first (LIFO). Push appends a value and pop removes the top. Observing top does not remove it; an empty stack needs a defined failure policy.",
+    "concept_explanation": {
+      "title": "LIFO",
+      "text": "A stack removes the most recent item first (LIFO). Push appends a value and pop removes the top. Observing top does not remove it; an empty stack needs a defined failure policy."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "LIFO",
+      "Simulate push, peek and pop including empty-state handling."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3]\nn=len(a)\nst=[]\nfor x in a:st.append(x)\nout=[]\nwhile st:out.append(st.pop())\nprint(*out)\n",
+      "expected_stdout": "3 2 1\n",
+      "explanation": "A stack removes the most recent item first (LIFO). Push appends a value and pop removes the top. Observing top does not remove it; an empty stack needs a defined failure policy.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three pushes",
+          "code": "a=[1,2,3]\nn=len(a)\nst=[]\nfor x in a:st.append(x)\nout=[]\nwhile st:out.append(st.pop())\nprint(*out)\n",
+          "illustrative_output": "3 2 1\n",
+          "reasoning": "Pop reverses the insertion order."
+        },
+        {
+          "label": "Repeated values",
+          "code": "a=[8,8,4]\nn=len(a)\nst=[]\nfor x in a:st.append(x)\nout=[]\nwhile st:out.append(st.pop())\nprint(*out)\n",
+          "illustrative_output": "4 8 8\n",
+          "reasoning": "Equal items still represent distinct pushes."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) push/pop operations, O(n) stack storage.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three pushes",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,3};int n=3;\nint st[32]={0};int t=0;for(int i=0;i<n;i++)st[t++]=a[i];int k=0;while(t>0)a[k++]=st[--t];for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "Pop reverses the insertion order."
+            },
+            {
+              "label": "Repeated values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={8,8,4};int n=3;\nint st[32]={0};int t=0;for(int i=0;i<n;i++)st[t++]=a[i];int k=0;while(t>0)a[k++]=st[--t];for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "4 8 8\n",
+              "reasoning": "Equal items still represent distinct pushes."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) push/pop operations, O(n) stack storage.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three pushes",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nstd::stack<int> st;for(int x:a)st.push(x);int k=0;while(!st.empty()){a[k++]=st.top();st.pop();}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "Pop reverses the insertion order."
+            },
+            {
+              "label": "Repeated values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={8,8,4};int n=(int)a.size();\nstd::stack<int> st;for(int x:a)st.push(x);int k=0;while(!st.empty()){a[k++]=st.top();st.pop();}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "4 8 8\n",
+              "reasoning": "Equal items still represent distinct pushes."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) push/pop operations, O(n) stack storage.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three pushes",
+              "code": "a=[1,2,3]\nn=len(a)\nst=[]\nfor x in a:st.append(x)\nout=[]\nwhile st:out.append(st.pop())\nprint(*out)\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "Pop reverses the insertion order."
+            },
+            {
+              "label": "Repeated values",
+              "code": "a=[8,8,4]\nn=len(a)\nst=[]\nfor x in a:st.append(x)\nout=[]\nwhile st:out.append(st.pop())\nprint(*out)\n",
+              "illustrative_output": "4 8 8\n",
+              "reasoning": "Equal items still represent distinct pushes."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) push/pop operations, O(n) stack storage.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three pushes",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nDeque<Integer> st=new ArrayDeque<>();for(int x:a)st.push(x);int k=0;while(!st.isEmpty())a[k++]=st.pop();for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "Pop reverses the insertion order."
+            },
+            {
+              "label": "Repeated values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8,8,4};int n=a.length;\nDeque<Integer> st=new ArrayDeque<>();for(int x:a)st.push(x);int k=0;while(!st.isEmpty())a[k++]=st.pop();for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "4 8 8\n",
+              "reasoning": "Equal items still represent distinct pushes."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.01.v3.practice",
+        "question": "Predict the exact output of \"Repeated values\".",
+        "options": [
+          "3 2 1",
+          "4 8 8",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Think of plates stacked from bottom to top.",
+          "The logical top is the last inserted item."
+        ],
+        "explanation": "Equal items still represent distinct pushes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.01.v3.check",
+        "question": "Which item is removed first?",
+        "options": [
+          "Oldest item",
+          "Numerically smallest item",
+          "Most recently pushed item",
+          "A random item"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Think of plates stacked from bottom to top.",
+          "The logical top is the last inserted item."
+        ],
+        "explanation": "A stack removes the most recent item first (LIFO). Push appends a value and pop removes the top. Observing top does not remove it; an empty stack needs a defined failure policy."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Simulate push, peek and pop including empty-state handling."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.02.v3",
+    "planning_id": "expand.pattern.stack.02",
+    "title": "Balanced delimiters",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Balanced delimiters require matching the most recent unmatched opener. Encode '(' as 1, '[' as 2 and their closers as -1 and -2. A closer must match the top; leftover openers make the sequence invalid.",
+    "concept_explanation": {
+      "title": "Balanced delimiters",
+      "text": "Balanced delimiters require matching the most recent unmatched opener. Encode '(' as 1, '[' as 2 and their closers as -1 and -2. A closer must match the top; leftover openers make the sequence invalid."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Balanced delimiters",
+      "Implement an ASCII bracket validator for (), [] and {}; test early closing and leftover opening."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,-2,-1]\nn=len(a)\nst=[];ok=1\nfor x in a:\n    if x>0:st.append(x)\n    elif not st or st.pop()!=-x:ok=0;break\nprint(int(ok and not st))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Balanced delimiters require matching the most recent unmatched opener. Encode '(' as 1, '[' as 2 and their closers as -1 and -2. A closer must match the top; leftover openers make the sequence invalid.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Nested valid",
+          "code": "a=[1,2,-2,-1]\nn=len(a)\nst=[];ok=1\nfor x in a:\n    if x>0:st.append(x)\n    elif not st or st.pop()!=-x:ok=0;break\nprint(int(ok and not st))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The inner bracket closes before the outer bracket."
+        },
+        {
+          "label": "Crossed invalid",
+          "code": "a=[1,2,-1,-2]\nn=len(a)\nst=[];ok=1\nfor x in a:\n    if x>0:st.append(x)\n    elif not st or st.pop()!=-x:ok=0;break\nprint(int(ok and not st))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The first closer expects 1 but the top is 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) time, O(n) stack space.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Nested valid",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,-2,-1};int n=4;\nint st[32]={0};int t=0,ok=1;for(int i=0;i<n;i++){int x=a[i];if(x>0)st[t++]=x;else if(t==0||st[--t]!=-x){ok=0;break;}}printf(\"%lld\\n\",(long long)(ok&&t==0?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The inner bracket closes before the outer bracket."
+            },
+            {
+              "label": "Crossed invalid",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,-1,-2};int n=4;\nint st[32]={0};int t=0,ok=1;for(int i=0;i<n;i++){int x=a[i];if(x>0)st[t++]=x;else if(t==0||st[--t]!=-x){ok=0;break;}}printf(\"%lld\\n\",(long long)(ok&&t==0?1:0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The first closer expects 1 but the top is 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) time, O(n) stack space.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Nested valid",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,-2,-1};int n=(int)a.size();\nstd::stack<int> st;int ok=1;for(int x:a){if(x>0)st.push(x);else{if(st.empty()||st.top()!=-x){ok=0;break;}st.pop();}}std::cout<<(ok&&st.empty()?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The inner bracket closes before the outer bracket."
+            },
+            {
+              "label": "Crossed invalid",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,-1,-2};int n=(int)a.size();\nstd::stack<int> st;int ok=1;for(int x:a){if(x>0)st.push(x);else{if(st.empty()||st.top()!=-x){ok=0;break;}st.pop();}}std::cout<<(ok&&st.empty()?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The first closer expects 1 but the top is 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) time, O(n) stack space.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Nested valid",
+              "code": "a=[1,2,-2,-1]\nn=len(a)\nst=[];ok=1\nfor x in a:\n    if x>0:st.append(x)\n    elif not st or st.pop()!=-x:ok=0;break\nprint(int(ok and not st))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The inner bracket closes before the outer bracket."
+            },
+            {
+              "label": "Crossed invalid",
+              "code": "a=[1,2,-1,-2]\nn=len(a)\nst=[];ok=1\nfor x in a:\n    if x>0:st.append(x)\n    elif not st or st.pop()!=-x:ok=0;break\nprint(int(ok and not st))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The first closer expects 1 but the top is 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) time, O(n) stack space.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Nested valid",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,-2,-1};int n=a.length;\nDeque<Integer> st=new ArrayDeque<>();int ok=1;for(int x:a){if(x>0)st.push(x);else if(st.isEmpty()||st.pop()!=-x){ok=0;break;}}System.out.println(ok==1&&st.isEmpty()?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The inner bracket closes before the outer bracket."
+            },
+            {
+              "label": "Crossed invalid",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,-1,-2};int n=a.length;\nDeque<Integer> st=new ArrayDeque<>();int ok=1;for(int x:a){if(x>0)st.push(x);else if(st.isEmpty()||st.pop()!=-x){ok=0;break;}}System.out.println(ok==1&&st.isEmpty()?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The first closer expects 1 but the top is 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.02.v3.practice",
+        "question": "Predict the exact output of \"Crossed invalid\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A closer must match the latest unmatched opener.",
+          "A crossed sequence can have equal counts but be invalid."
+        ],
+        "explanation": "The first closer expects 1 but the top is 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.02.v3.check",
+        "question": "Why is counting openers and closers alone insufficient?",
+        "options": [
+          "Every valid sequence has one pair only",
+          "All closing types are identical",
+          "Counts always overflow",
+          "Their nesting order must also match"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A closer must match the latest unmatched opener.",
+          "A crossed sequence can have equal counts but be invalid."
+        ],
+        "explanation": "Balanced delimiters require matching the most recent unmatched opener. Encode '(' as 1, '[' as 2 and their closers as -1 and -2. A closer must match the top; leftover openers make the sequence invalid."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement an ASCII bracket validator for (), [] and {}; test early closing and leftover opening."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.03.v3",
+    "planning_id": "expand.pattern.stack.03",
+    "title": "Expression evaluation",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Postfix expressions place operators after their operands. Scan tokens; push each operand, and for an operator pop right then left, evaluate left op right, and push the result. Here -1 encodes addition, -2 subtraction and operands are nonnegative integers; fixtures are well formed.",
+    "concept_explanation": {
+      "title": "Expression evaluation",
+      "text": "Postfix expressions place operators after their operands. Scan tokens; push each operand, and for an operator pop right then left, evaluate left op right, and push the result. Here -1 encodes addition, -2 subtraction and operands are nonnegative integers; fixtures are well formed."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Expression evaluation",
+      "Extend to multiplication and division, validating token arity and division by zero."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[8,3,-2,2,-1]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    else:\n        r=st.pop();l=st.pop();st.append(l+r if x==-1 else l-r)\nprint(st[0])\n",
+      "expected_stdout": "7\n",
+      "explanation": "Postfix expressions place operators after their operands. Scan tokens; push each operand, and for an operator pop right then left, evaluate left op right, and push the result. Here -1 encodes addition, -2 subtraction and operands are nonnegative integers; fixtures are well formed.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Subtract then add",
+          "code": "a=[8,3,-2,2,-1]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    else:\n        r=st.pop();l=st.pop();st.append(l+r if x==-1 else l-r)\nprint(st[0])\n",
+          "illustrative_output": "7\n",
+          "reasoning": "8-3=5, then 5+2=7."
+        },
+        {
+          "label": "Nested subtraction",
+          "code": "a=[9,4,2,-2,-2]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    else:\n        r=st.pop();l=st.pop();st.append(l+r if x==-1 else l-r)\nprint(st[0])\n",
+          "illustrative_output": "7\n",
+          "reasoning": "4-2=2, then 9-2=7."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) time and O(n) stack storage; integer overflow must be checked for general inputs.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Subtract then add",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={8,3,-2,2,-1};int n=5;\nint st[32]={0};int t=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)st[t++]=x;else{int r=st[--t],l=st[--t];st[t++]=x==-1?l+r:l-r;}}printf(\"%lld\\n\",(long long)(st[0]));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "8-3=5, then 5+2=7."
+            },
+            {
+              "label": "Nested subtraction",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={9,4,2,-2,-2};int n=5;\nint st[32]={0};int t=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)st[t++]=x;else{int r=st[--t],l=st[--t];st[t++]=x==-1?l+r:l-r;}}printf(\"%lld\\n\",(long long)(st[0]));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "4-2=2, then 9-2=7."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) time and O(n) stack storage; integer overflow must be checked for general inputs.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Subtract then add",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={8,3,-2,2,-1};int n=(int)a.size();\nstd::stack<int> st;for(int x:a){if(x>=0)st.push(x);else{int r=st.top();st.pop();int l=st.top();st.pop();st.push(x==-1?l+r:l-r);}}std::cout<<(st.top())<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "8-3=5, then 5+2=7."
+            },
+            {
+              "label": "Nested subtraction",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={9,4,2,-2,-2};int n=(int)a.size();\nstd::stack<int> st;for(int x:a){if(x>=0)st.push(x);else{int r=st.top();st.pop();int l=st.top();st.pop();st.push(x==-1?l+r:l-r);}}std::cout<<(st.top())<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "4-2=2, then 9-2=7."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) time and O(n) stack storage; integer overflow must be checked for general inputs.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Subtract then add",
+              "code": "a=[8,3,-2,2,-1]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    else:\n        r=st.pop();l=st.pop();st.append(l+r if x==-1 else l-r)\nprint(st[0])\n",
+              "illustrative_output": "7\n",
+              "reasoning": "8-3=5, then 5+2=7."
+            },
+            {
+              "label": "Nested subtraction",
+              "code": "a=[9,4,2,-2,-2]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    else:\n        r=st.pop();l=st.pop();st.append(l+r if x==-1 else l-r)\nprint(st[0])\n",
+              "illustrative_output": "7\n",
+              "reasoning": "4-2=2, then 9-2=7."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) time and O(n) stack storage; integer overflow must be checked for general inputs.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Subtract then add",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8,3,-2,2,-1};int n=a.length;\nDeque<Integer> st=new ArrayDeque<>();for(int x:a){if(x>=0)st.push(x);else{int r=st.pop(),l=st.pop();st.push(x==-1?l+r:l-r);}}System.out.println(st.peek());\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "8-3=5, then 5+2=7."
+            },
+            {
+              "label": "Nested subtraction",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={9,4,2,-2,-2};int n=a.length;\nDeque<Integer> st=new ArrayDeque<>();for(int x:a){if(x>=0)st.push(x);else{int r=st.pop(),l=st.pop();st.push(x==-1?l+r:l-r);}}System.out.println(st.peek());\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "4-2=2, then 9-2=7."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.03.v3.practice",
+        "question": "Predict the exact output of \"Nested subtraction\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "0",
+          "7"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Postfix pushes left then right.",
+          "Subtraction is not commutative."
+        ],
+        "explanation": "4-2=2, then 9-2=7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.03.v3.check",
+        "question": "Which operand is popped first for subtraction?",
+        "options": [
+          "The right operand",
+          "The left operand",
+          "The larger operand",
+          "The first input token"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Postfix pushes left then right.",
+          "Subtraction is not commutative."
+        ],
+        "explanation": "Postfix expressions place operators after their operands. Scan tokens; push each operand, and for an operator pop right then left, evaluate left op right, and push the result. Here -1 encodes addition, -2 subtraction and operands are nonnegative integers; fixtures are well formed."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Extend to multiplication and division, validating token arity and division by zero."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.04.v3",
+    "planning_id": "expand.pattern.stack.04",
+    "title": "Undo",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Undo maintains a history of prior edits. In this simplified editor, nonnegative values represent inserted symbols and -1 means undo the latest surviving insertion. An undo on empty history is a no-op by contract.",
+    "concept_explanation": {
+      "title": "Undo",
+      "text": "Undo maintains a history of prior edits. In this simplified editor, nonnegative values represent inserted symbols and -1 means undo the latest surviving insertion. An undo on empty history is a no-op by contract."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Undo",
+      "Design a redo stack and explain why a new edit invalidates redo history."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,4,-1,7]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    elif st:st.pop()\nprint(*st)\n",
+      "expected_stdout": "2 7\n",
+      "explanation": "Undo maintains a history of prior edits. In this simplified editor, nonnegative values represent inserted symbols and -1 means undo the latest surviving insertion. An undo on empty history is a no-op by contract.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Interleaved undo",
+          "code": "a=[2,4,-1,7]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    elif st:st.pop()\nprint(*st)\n",
+          "illustrative_output": "2 7\n",
+          "reasoning": "Undo removes 4, then 7 is inserted."
+        },
+        {
+          "label": "Repeated undo",
+          "code": "a=[5,-1,-1,9]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    elif st:st.pop()\nprint(*st)\n",
+          "illustrative_output": "9\n",
+          "reasoning": "The extra empty undo has no effect."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Interleaved undo",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,4,-1,7};int n=4;\nint st[32]={0};int t=0;for(int i=0;i<n;i++){if(a[i]>=0)st[t++]=a[i];else if(t>0)t--;}for(int z=0;z<t;z++){if(z)putchar(32);printf(\"%lld\",(long long)st[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 7\n",
+              "reasoning": "Undo removes 4, then 7 is inserted."
+            },
+            {
+              "label": "Repeated undo",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,-1,-1,9};int n=4;\nint st[32]={0};int t=0;for(int i=0;i<n;i++){if(a[i]>=0)st[t++]=a[i];else if(t>0)t--;}for(int z=0;z<t;z++){if(z)putchar(32);printf(\"%lld\",(long long)st[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "The extra empty undo has no effect."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Interleaved undo",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,-1,7};int n=(int)a.size();\nint st[32]={0};int t=0;for(int i=0;i<n;i++){if(a[i]>=0)st[t++]=a[i];else if(t>0)t--;}for(int z=0;z<t;z++){if(z)std::cout<<\" \";std::cout<<st[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 7\n",
+              "reasoning": "Undo removes 4, then 7 is inserted."
+            },
+            {
+              "label": "Repeated undo",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,-1,-1,9};int n=(int)a.size();\nint st[32]={0};int t=0;for(int i=0;i<n;i++){if(a[i]>=0)st[t++]=a[i];else if(t>0)t--;}for(int z=0;z<t;z++){if(z)std::cout<<\" \";std::cout<<st[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "The extra empty undo has no effect."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Interleaved undo",
+              "code": "a=[2,4,-1,7]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    elif st:st.pop()\nprint(*st)\n",
+              "illustrative_output": "2 7\n",
+              "reasoning": "Undo removes 4, then 7 is inserted."
+            },
+            {
+              "label": "Repeated undo",
+              "code": "a=[5,-1,-1,9]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    elif st:st.pop()\nprint(*st)\n",
+              "illustrative_output": "9\n",
+              "reasoning": "The extra empty undo has no effect."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Interleaved undo",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,-1,7};int n=a.length;\nint[] st=new int[32];int t=0;for(int i=0;i<n;i++){if(a[i]>=0)st[t++]=a[i];else if(t>0)t--;}for(int z=0;z<t;z++){if(z>0)System.out.print(\" \");System.out.print(st[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 7\n",
+              "reasoning": "Undo removes 4, then 7 is inserted."
+            },
+            {
+              "label": "Repeated undo",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,-1,-1,9};int n=a.length;\nint[] st=new int[32];int t=0;for(int i=0;i<n;i++){if(a[i]>=0)st[t++]=a[i];else if(t>0)t--;}for(int z=0;z<t;z++){if(z>0)System.out.print(\" \");System.out.print(st[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "The extra empty undo has no effect."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.04.v3.practice",
+        "question": "Predict the exact output of \"Repeated undo\".",
+        "options": [
+          "9",
+          "2 7",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "History order determines which operation to reverse.",
+          "The empty-history policy must be explicit."
+        ],
+        "explanation": "The extra empty undo has no effect."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.04.v3.check",
+        "question": "Why is a stack appropriate for undo?",
+        "options": [
+          "Edits are always sorted",
+          "The latest surviving edit must be undone first",
+          "The oldest edit is removed first",
+          "All edits commute"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "History order determines which operation to reverse.",
+          "The empty-history policy must be explicit."
+        ],
+        "explanation": "Undo maintains a history of prior edits. In this simplified editor, nonnegative values represent inserted symbols and -1 means undo the latest surviving insertion. An undo on empty history is a no-op by contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design a redo stack and explain why a new edit invalidates redo history."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.05.v3",
+    "planning_id": "expand.pattern.stack.05",
+    "title": "Next greater",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "To find next strictly greater value for every index, scan from right to left. Pop candidate indices whose values are <= current; the remaining top, if any, is the nearest greater value to the right. Push the current index.",
+    "concept_explanation": {
+      "title": "Next greater",
+      "text": "To find next strictly greater value for every index, scan from right to left. Pop candidate indices whose values are <= current; the remaining top, if any, is the nearest greater value to the right. Push the current index."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Next greater",
+      "Return next greater indices and compare with a nested-loop oracle; use explicit absence rather than -1 values."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,1,4,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]<=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+      "expected_stdout": "4 4 -1 -1\n",
+      "explanation": "To find next strictly greater value for every index, scan from right to left. Pop candidate indices whose values are <= current; the remaining top, if any, is the nearest greater value to the right. Push the current index.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[2,1,4,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]<=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+          "illustrative_output": "4 4 -1 -1\n",
+          "reasoning": "Both 2 and 1 find 4."
+        },
+        {
+          "label": "Equal values",
+          "code": "a=[2,2,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]<=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+          "illustrative_output": "3 3 -1\n",
+          "reasoning": "Equal values are not strictly greater."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) amortized time, O(n) stack and output storage.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,1,4,3};int n=4;\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "4 4 -1 -1\n",
+              "reasoning": "Both 2 and 1 find 4."
+            },
+            {
+              "label": "Equal values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,3};int n=3;\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 3 -1\n",
+              "reasoning": "Equal values are not strictly greater."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) amortized time, O(n) stack and output storage.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,1,4,3};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "4 4 -1 -1\n",
+              "reasoning": "Both 2 and 1 find 4."
+            },
+            {
+              "label": "Equal values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,3};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 3 -1\n",
+              "reasoning": "Equal values are not strictly greater."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) amortized time, O(n) stack and output storage.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[2,1,4,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]<=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+              "illustrative_output": "4 4 -1 -1\n",
+              "reasoning": "Both 2 and 1 find 4."
+            },
+            {
+              "label": "Equal values",
+              "code": "a=[2,2,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]<=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+              "illustrative_output": "3 3 -1\n",
+              "reasoning": "Equal values are not strictly greater."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) amortized time, O(n) stack and output storage.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,1,4,3};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "4 4 -1 -1\n",
+              "reasoning": "Both 2 and 1 find 4."
+            },
+            {
+              "label": "Equal values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,3};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 3 -1\n",
+              "reasoning": "Equal values are not strictly greater."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.05.v3.practice",
+        "question": "Predict the exact output of \"Equal values\".",
+        "options": [
+          "4 4 -1 -1",
+          "3 3 -1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The current position is nearer to future left positions.",
+          "A dominated candidate cannot become the nearest valid greater value."
+        ],
+        "explanation": "Equal values are not strictly greater."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.05.v3.check",
+        "question": "Why pop a candidate with value <= current?",
+        "options": [
+          "Every smaller value is globally useless",
+          "The array must be sorted",
+          "It cannot be strictly greater than current or a future left value for which current is a better candidate",
+          "It always forms a duplicate"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The current position is nearer to future left positions.",
+          "A dominated candidate cannot become the nearest valid greater value."
+        ],
+        "explanation": "To find next strictly greater value for every index, scan from right to left. Pop candidate indices whose values are <= current; the remaining top, if any, is the nearest greater value to the right. Push the current index."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return next greater indices and compare with a nested-loop oracle; use explicit absence rather than -1 values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.06.v3",
+    "planning_id": "expand.pattern.stack.06",
+    "title": "Next smaller",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For next strictly smaller value, reverse the inequality: remove right-side candidates >= current. The top then holds the nearest smaller value. This fixture uses nonnegative data and -1 as an unambiguous absence marker.",
+    "concept_explanation": {
+      "title": "Next smaller",
+      "text": "For next strictly smaller value, reverse the inequality: remove right-side candidates >= current. The top then holds the nearest smaller value. This fixture uses nonnegative data and -1 as an unambiguous absence marker."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Next smaller",
+      "Find the distance to next smaller rather than its value; handle missing results."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,5,1]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]>=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+      "expected_stdout": "2 1 1 -1\n",
+      "explanation": "For next strictly smaller value, reverse the inequality: remove right-side candidates >= current. The top then holds the nearest smaller value. This fixture uses nonnegative data and -1 as an unambiguous absence marker.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[4,2,5,1]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]>=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+          "illustrative_output": "2 1 1 -1\n",
+          "reasoning": "Each output is the first strictly smaller value to its right."
+        },
+        {
+          "label": "Nondecreasing",
+          "code": "a=[1,2,2]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]>=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+          "illustrative_output": "-1 -1 -1\n",
+          "reasoning": "No strictly smaller value occurs to the right."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,2,5,1};int n=4;\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]>=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 1 1 -1\n",
+              "reasoning": "Each output is the first strictly smaller value to its right."
+            },
+            {
+              "label": "Nondecreasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,2};int n=3;\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]>=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "-1 -1 -1\n",
+              "reasoning": "No strictly smaller value occurs to the right."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,2,5,1};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]>=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 1 1 -1\n",
+              "reasoning": "Each output is the first strictly smaller value to its right."
+            },
+            {
+              "label": "Nondecreasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,2};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]>=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "-1 -1 -1\n",
+              "reasoning": "No strictly smaller value occurs to the right."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[4,2,5,1]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]>=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+              "illustrative_output": "2 1 1 -1\n",
+              "reasoning": "Each output is the first strictly smaller value to its right."
+            },
+            {
+              "label": "Nondecreasing",
+              "code": "a=[1,2,2]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]>=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+              "illustrative_output": "-1 -1 -1\n",
+              "reasoning": "No strictly smaller value occurs to the right."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,2,5,1};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]>=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 1 1 -1\n",
+              "reasoning": "Each output is the first strictly smaller value to its right."
+            },
+            {
+              "label": "Nondecreasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,2};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=n-1;i>=0;i--){while(t>0&&a[st[t-1]]>=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "-1 -1 -1\n",
+              "reasoning": "No strictly smaller value occurs to the right."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.06.v3.practice",
+        "question": "Predict the exact output of \"Nondecreasing\".",
+        "options": [
+          "2 1 1 -1",
+          "No output",
+          "-1 -1 -1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Equal is not strictly smaller.",
+          "Use the mirror inequality of next greater."
+        ],
+        "explanation": "No strictly smaller value occurs to the right."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.06.v3.check",
+        "question": "Which candidates are popped for next strictly smaller?",
+        "options": [
+          "Only smaller values",
+          "Every earlier index",
+          "Only values equal to zero",
+          "Values greater than or equal to current"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Equal is not strictly smaller.",
+          "Use the mirror inequality of next greater."
+        ],
+        "explanation": "For next strictly smaller value, reverse the inequality: remove right-side candidates >= current. The top then holds the nearest smaller value. This fixture uses nonnegative data and -1 as an unambiguous absence marker."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find the distance to next smaller rather than its value; handle missing results."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.07.v3",
+    "planning_id": "expand.pattern.stack.07",
+    "title": "Previous greater",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Previous strictly greater uses a left-to-right scan. Pop indices whose values are <= current; the remaining top is the nearest greater index on the left. Push current for future positions.",
+    "concept_explanation": {
+      "title": "Previous greater",
+      "text": "Previous strictly greater uses a left-to-right scan. Pop indices whose values are <= current; the remaining top is the nearest greater index on the left. Push current for future positions."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Previous greater",
+      "Implement previous smaller and test duplicate values."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,5,1]\nn=len(a)\nst=[];out=[-1]*n\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+      "expected_stdout": "-1 4 -1 5\n",
+      "explanation": "Previous strictly greater uses a left-to-right scan. Pop indices whose values are <= current; the remaining top is the nearest greater index on the left. Push current for future positions.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[4,2,5,1]\nn=len(a)\nst=[];out=[-1]*n\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+          "illustrative_output": "-1 4 -1 5\n",
+          "reasoning": "2 sees 4, and 1 sees 5."
+        },
+        {
+          "label": "Decreasing",
+          "code": "a=[5,4,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+          "illustrative_output": "-1 5 4\n",
+          "reasoning": "Each item sees its immediate predecessor."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,2,5,1};int n=4;\nint st[32]={0};int out[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "-1 4 -1 5\n",
+              "reasoning": "2 sees 4, and 1 sees 5."
+            },
+            {
+              "label": "Decreasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={5,4,3};int n=3;\nint st[32]={0};int out[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "-1 5 4\n",
+              "reasoning": "Each item sees its immediate predecessor."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,2,5,1};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "-1 4 -1 5\n",
+              "reasoning": "2 sees 4, and 1 sees 5."
+            },
+            {
+              "label": "Decreasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,4,3};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "-1 5 4\n",
+              "reasoning": "Each item sees its immediate predecessor."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[4,2,5,1]\nn=len(a)\nst=[];out=[-1]*n\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+              "illustrative_output": "-1 4 -1 5\n",
+              "reasoning": "2 sees 4, and 1 sees 5."
+            },
+            {
+              "label": "Decreasing",
+              "code": "a=[5,4,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+              "illustrative_output": "-1 5 4\n",
+              "reasoning": "Each item sees its immediate predecessor."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,2,5,1};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "-1 4 -1 5\n",
+              "reasoning": "2 sees 4, and 1 sees 5."
+            },
+            {
+              "label": "Decreasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,4,3};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "-1 5 4\n",
+              "reasoning": "Each item sees its immediate predecessor."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.07.v3.practice",
+        "question": "Predict the exact output of \"Decreasing\".",
+        "options": [
+          "-1 4 -1 5",
+          "No output",
+          "An error occurs",
+          "-1 5 4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The stack contains already seen positions.",
+          "The closest valid left position is on top after removing dominated ones."
+        ],
+        "explanation": "Each item sees its immediate predecessor."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.07.v3.check",
+        "question": "Which scan direction exposes previous candidates?",
+        "options": [
+          "Left to right",
+          "Right to left only",
+          "Random order",
+          "Sort then scan"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The stack contains already seen positions.",
+          "The closest valid left position is on top after removing dominated ones."
+        ],
+        "explanation": "Previous strictly greater uses a left-to-right scan. Pop indices whose values are <= current; the remaining top is the nearest greater index on the left. Push current for future positions."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement previous smaller and test duplicate values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.08.v3",
+    "planning_id": "expand.pattern.stack.08",
+    "title": "Duplicate tie policy",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Duplicate tie policy determines whether equality satisfies the query. For next greater-or-equal, pop only strictly smaller candidates. For next strictly greater, pop smaller or equal. The two algorithms differ on duplicate runs.",
+    "concept_explanation": {
+      "title": "Duplicate tie policy",
+      "text": "Duplicate tie policy determines whether equality satisfies the query. For next greater-or-equal, pop only strictly smaller candidates. For next strictly greater, pop smaller or equal. The two algorithms differ on duplicate runs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Duplicate tie policy",
+      "Compare four boundary variants (strict/non-strict greater/smaller) on all-equal data."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,2,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and (a[st[-1]]<a[i] or (0==1 and a[st[-1]]==a[i])):st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+      "expected_stdout": "2 3 -1\n",
+      "explanation": "Duplicate tie policy determines whether equality satisfies the query. For next greater-or-equal, pop only strictly smaller candidates. For next strictly greater, pop smaller or equal. The two algorithms differ on duplicate runs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Greater or equal",
+          "code": "a=[2,2,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and (a[st[-1]]<a[i] or (0==1 and a[st[-1]]==a[i])):st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+          "illustrative_output": "2 3 -1\n",
+          "reasoning": "The equal neighbor satisfies the non-strict condition."
+        },
+        {
+          "label": "Strictly greater",
+          "code": "a=[2,2,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and (a[st[-1]]<a[i] or (1==1 and a[st[-1]]==a[i])):st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+          "illustrative_output": "3 3 -1\n",
+          "reasoning": "The first equal neighbor is discarded."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Greater or equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,3};int n=3;\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&(a[st[t-1]]<a[i]||(0==1&&a[st[t-1]]==a[i])))t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 3 -1\n",
+              "reasoning": "The equal neighbor satisfies the non-strict condition."
+            },
+            {
+              "label": "Strictly greater",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,3};int n=3;\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&(a[st[t-1]]<a[i]||(1==1&&a[st[t-1]]==a[i])))t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 3 -1\n",
+              "reasoning": "The first equal neighbor is discarded."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Greater or equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,3};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&(a[st[t-1]]<a[i]||(0==1&&a[st[t-1]]==a[i])))t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 3 -1\n",
+              "reasoning": "The equal neighbor satisfies the non-strict condition."
+            },
+            {
+              "label": "Strictly greater",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,3};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=n-1;i>=0;i--){while(t>0&&(a[st[t-1]]<a[i]||(1==1&&a[st[t-1]]==a[i])))t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 3 -1\n",
+              "reasoning": "The first equal neighbor is discarded."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Greater or equal",
+              "code": "a=[2,2,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and (a[st[-1]]<a[i] or (0==1 and a[st[-1]]==a[i])):st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+              "illustrative_output": "2 3 -1\n",
+              "reasoning": "The equal neighbor satisfies the non-strict condition."
+            },
+            {
+              "label": "Strictly greater",
+              "code": "a=[2,2,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and (a[st[-1]]<a[i] or (1==1 and a[st[-1]]==a[i])):st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n",
+              "illustrative_output": "3 3 -1\n",
+              "reasoning": "The first equal neighbor is discarded."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Greater or equal",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,3};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=n-1;i>=0;i--){while(t>0&&(a[st[t-1]]<a[i]||(0==1&&a[st[t-1]]==a[i])))t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 3 -1\n",
+              "reasoning": "The equal neighbor satisfies the non-strict condition."
+            },
+            {
+              "label": "Strictly greater",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,3};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=n-1;i>=0;i--){while(t>0&&(a[st[t-1]]<a[i]||(1==1&&a[st[t-1]]==a[i])))t--;out[i]=t>0?a[st[t-1]]:-1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 3 -1\n",
+              "reasoning": "The first equal neighbor is discarded."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.08.v3.practice",
+        "question": "Predict the exact output of \"Strictly greater\".",
+        "options": [
+          "3 3 -1",
+          "2 3 -1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check the exact inequality requested.",
+          "The nearest equal neighbor is a valid answer."
+        ],
+        "explanation": "The first equal neighbor is discarded."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.08.v3.check",
+        "question": "For next greater-or-equal, should equal candidates be popped?",
+        "options": [
+          "Yes, always",
+          "No, equality satisfies the contract",
+          "Only on the first index",
+          "Only if the array is sorted"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Check the exact inequality requested.",
+          "The nearest equal neighbor is a valid answer."
+        ],
+        "explanation": "Duplicate tie policy determines whether equality satisfies the query. For next greater-or-equal, pop only strictly smaller candidates. For next strictly greater, pop smaller or equal. The two algorithms differ on duplicate runs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare four boundary variants (strict/non-strict greater/smaller) on all-equal data."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.09.v3",
+    "planning_id": "expand.pattern.stack.09",
+    "title": "Stock span",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Stock span is the number of consecutive days ending today whose price is <= today's price. A stack of prior strictly greater prices supplies the blocking index; span is i-blocker, or i+1 if none remains.",
+    "concept_explanation": {
+      "title": "Stock span",
+      "text": "Stock span is the number of consecutive days ending today whose price is <= today's price. A stack of prior strictly greater prices supplies the blocking index; span is i-blocker, or i+1 if none remains."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stock span",
+      "Compare with a backward scan for each day and trace increasing prices."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[100,80,60,70,60,75,85]\nn=len(a)\nst=[];out=[]\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    out.append(i-st[-1] if st else i+1);st.append(i)\nprint(*out)\n",
+      "expected_stdout": "1 1 1 2 1 4 6\n",
+      "explanation": "Stock span is the number of consecutive days ending today whose price is <= today's price. A stack of prior strictly greater prices supplies the blocking index; span is i-blocker, or i+1 if none remains.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Classic prices",
+          "code": "a=[100,80,60,70,60,75,85]\nn=len(a)\nst=[];out=[]\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    out.append(i-st[-1] if st else i+1);st.append(i)\nprint(*out)\n",
+          "illustrative_output": "1 1 1 2 1 4 6\n",
+          "reasoning": "The blocking prior greater day determines each span."
+        },
+        {
+          "label": "Equal prices",
+          "code": "a=[5,5,5]\nn=len(a)\nst=[];out=[]\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    out.append(i-st[-1] if st else i+1);st.append(i)\nprint(*out)\n",
+          "illustrative_output": "1 2 3\n",
+          "reasoning": "Equality extends the span."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Classic prices",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[7]={100,80,60,70,60,75,85};int n=7;\nint st[32]={0};int out[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?i-st[t-1]:i+1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 1 1 2 1 4 6\n",
+              "reasoning": "The blocking prior greater day determines each span."
+            },
+            {
+              "label": "Equal prices",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={5,5,5};int n=3;\nint st[32]={0};int out[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?i-st[t-1]:i+1;st[t++]=i;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Equality extends the span."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Classic prices",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={100,80,60,70,60,75,85};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?i-st[t-1]:i+1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 1 1 2 1 4 6\n",
+              "reasoning": "The blocking prior greater day determines each span."
+            },
+            {
+              "label": "Equal prices",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,5,5};int n=(int)a.size();\nint st[32]={0};int out[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?i-st[t-1]:i+1;st[t++]=i;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Equality extends the span."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Classic prices",
+              "code": "a=[100,80,60,70,60,75,85]\nn=len(a)\nst=[];out=[]\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    out.append(i-st[-1] if st else i+1);st.append(i)\nprint(*out)\n",
+              "illustrative_output": "1 1 1 2 1 4 6\n",
+              "reasoning": "The blocking prior greater day determines each span."
+            },
+            {
+              "label": "Equal prices",
+              "code": "a=[5,5,5]\nn=len(a)\nst=[];out=[]\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    out.append(i-st[-1] if st else i+1);st.append(i)\nprint(*out)\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Equality extends the span."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Classic prices",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={100,80,60,70,60,75,85};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?i-st[t-1]:i+1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 1 1 2 1 4 6\n",
+              "reasoning": "The blocking prior greater day determines each span."
+            },
+            {
+              "label": "Equal prices",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,5,5};int n=a.length;\nint[] st=new int[32];int[] out=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&a[st[t-1]]<=a[i])t--;out[i]=t>0?i-st[t-1]:i+1;st[t++]=i;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Equality extends the span."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.09.v3.practice",
+        "question": "Predict the exact output of \"Equal prices\".",
+        "options": [
+          "1 1 1 2 1 4 6",
+          "1 2 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Span includes consecutive prices no greater than today.",
+          "Use distance from the closest blocking day."
+        ],
+        "explanation": "Equality extends the span."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.09.v3.check",
+        "question": "What is the blocking previous price for span?",
+        "options": [
+          "An equal price",
+          "A smaller price",
+          "A strictly greater price",
+          "The overall minimum"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Span includes consecutive prices no greater than today.",
+          "Use distance from the closest blocking day."
+        ],
+        "explanation": "Stock span is the number of consecutive days ending today whose price is <= today's price. A stack of prior strictly greater prices supplies the blocking index; span is i-blocker, or i+1 if none remains."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare with a backward scan for each day and trace increasing prices."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.10.v3",
+    "planning_id": "expand.pattern.stack.10",
+    "title": "Histogram area",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Largest histogram rectangle: maintain indices of increasing bar heights. When a shorter bar appears, pop taller bars; the popped bar's rectangle extends from one after the new stack top to one before the current index. A zero sentinel flushes remaining bars.",
+    "concept_explanation": {
+      "title": "Histogram area",
+      "text": "Largest histogram rectangle: maintain indices of increasing bar heights. When a shorter bar appears, pop taller bars; the popped bar's rectangle extends from one after the new stack top to one before the current index. A zero sentinel flushes remaining bars."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Histogram area",
+      "Compare with exhaustive rectangle minimum heights on short nonnegative arrays."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,1,5,6,2,3]\nn=len(a)\nst=[];best=0\nfor i in range(n+1):\n    h=0 if i==n else a[i]\n    while st and a[st[-1]]>h:\n        j=st.pop();l=st[-1] if st else -1;best=max(best,a[j]*(i-l-1))\n    if i<n:st.append(i)\nprint(best)\n",
+      "expected_stdout": "10\n",
+      "explanation": "Largest histogram rectangle: maintain indices of increasing bar heights. When a shorter bar appears, pop taller bars; the popped bar's rectangle extends from one after the new stack top to one before the current index. A zero sentinel flushes remaining bars.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed heights",
+          "code": "a=[2,1,5,6,2,3]\nn=len(a)\nst=[];best=0\nfor i in range(n+1):\n    h=0 if i==n else a[i]\n    while st and a[st[-1]]>h:\n        j=st.pop();l=st[-1] if st else -1;best=max(best,a[j]*(i-l-1))\n    if i<n:st.append(i)\nprint(best)\n",
+          "illustrative_output": "10\n",
+          "reasoning": "Height 5 spans the two central tall bars."
+        },
+        {
+          "label": "Equal bars",
+          "code": "a=[2,2,2]\nn=len(a)\nst=[];best=0\nfor i in range(n+1):\n    h=0 if i==n else a[i]\n    while st and a[st[-1]]>h:\n        j=st.pop();l=st[-1] if st else -1;best=max(best,a[j]*(i-l-1))\n    if i<n:st.append(i)\nprint(best)\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Height 2 spans all three bars."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) amortized time, O(n) stack space; widen area multiplication.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed heights",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={2,1,5,6,2,3};int n=6;\nint st[32]={0};int t=0;long long best=0;for(int i=0;i<=n;i++){int h=i==n?0:a[i];while(t>0&&a[st[t-1]]>h){int j=st[--t],l=t>0?st[t-1]:-1;long long area=(long long)a[j]*(i-l-1);if(area>best)best=area;}if(i<n)st[t++]=i;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "Height 5 spans the two central tall bars."
+            },
+            {
+              "label": "Equal bars",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,2};int n=3;\nint st[32]={0};int t=0;long long best=0;for(int i=0;i<=n;i++){int h=i==n?0:a[i];while(t>0&&a[st[t-1]]>h){int j=st[--t],l=t>0?st[t-1]:-1;long long area=(long long)a[j]*(i-l-1);if(area>best)best=area;}if(i<n)st[t++]=i;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Height 2 spans all three bars."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) amortized time, O(n) stack space; widen area multiplication.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed heights",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,1,5,6,2,3};int n=(int)a.size();\nint st[32]={0};int t=0;long long best=0;for(int i=0;i<=n;i++){int h=i==n?0:a[i];while(t>0&&a[st[t-1]]>h){int j=st[--t],l=t>0?st[t-1]:-1;long long area=(long long)a[j]*(i-l-1);if(area>best)best=area;}if(i<n)st[t++]=i;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "Height 5 spans the two central tall bars."
+            },
+            {
+              "label": "Equal bars",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,2};int n=(int)a.size();\nint st[32]={0};int t=0;long long best=0;for(int i=0;i<=n;i++){int h=i==n?0:a[i];while(t>0&&a[st[t-1]]>h){int j=st[--t],l=t>0?st[t-1]:-1;long long area=(long long)a[j]*(i-l-1);if(area>best)best=area;}if(i<n)st[t++]=i;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Height 2 spans all three bars."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) amortized time, O(n) stack space; widen area multiplication.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed heights",
+              "code": "a=[2,1,5,6,2,3]\nn=len(a)\nst=[];best=0\nfor i in range(n+1):\n    h=0 if i==n else a[i]\n    while st and a[st[-1]]>h:\n        j=st.pop();l=st[-1] if st else -1;best=max(best,a[j]*(i-l-1))\n    if i<n:st.append(i)\nprint(best)\n",
+              "illustrative_output": "10\n",
+              "reasoning": "Height 5 spans the two central tall bars."
+            },
+            {
+              "label": "Equal bars",
+              "code": "a=[2,2,2]\nn=len(a)\nst=[];best=0\nfor i in range(n+1):\n    h=0 if i==n else a[i]\n    while st and a[st[-1]]>h:\n        j=st.pop();l=st[-1] if st else -1;best=max(best,a[j]*(i-l-1))\n    if i<n:st.append(i)\nprint(best)\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Height 2 spans all three bars."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) amortized time, O(n) stack space; widen area multiplication.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed heights",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,1,5,6,2,3};int n=a.length;\nint[] st=new int[32];int t=0;long best=0;for(int i=0;i<=n;i++){int h=i==n?0:a[i];while(t>0&&a[st[t-1]]>h){int j=st[--t],l=t>0?st[t-1]:-1;long area=(long)a[j]*(i-l-1);if(area>best)best=area;}if(i<n)st[t++]=i;}System.out.println(best);\n}}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "Height 5 spans the two central tall bars."
+            },
+            {
+              "label": "Equal bars",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,2};int n=a.length;\nint[] st=new int[32];int t=0;long best=0;for(int i=0;i<=n;i++){int h=i==n?0:a[i];while(t>0&&a[st[t-1]]>h){int j=st[--t],l=t>0?st[t-1]:-1;long area=(long)a[j]*(i-l-1);if(area>best)best=area;}if(i<n)st[t++]=i;}System.out.println(best);\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Height 2 spans all three bars."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.10.v3.practice",
+        "question": "Predict the exact output of \"Equal bars\".",
+        "options": [
+          "10",
+          "No output",
+          "6",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Both blocking positions are excluded.",
+          "Use -1 if there is no left blocker."
+        ],
+        "explanation": "Height 2 spans all three bars."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.10.v3.check",
+        "question": "Which width is available when a bar is popped at i and new top is l?",
+        "options": [
+          "i-l",
+          "i+1",
+          "l-i",
+          "i-l-1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Both blocking positions are excluded.",
+          "Use -1 if there is no left blocker."
+        ],
+        "explanation": "Largest histogram rectangle: maintain indices of increasing bar heights. When a shorter bar appears, pop taller bars; the popped bar's rectangle extends from one after the new stack top to one before the current index. A zero sentinel flushes remaining bars."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare with exhaustive rectangle minimum heights on short nonnegative arrays."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.11.v3",
+    "planning_id": "expand.pattern.stack.11",
+    "title": "Monotonic invariant",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A monotonic stack preserves an ordering invariant on candidate values, not on every input element. For a strictly decreasing stack, pop smaller or equal values before pushing the new index. Read the surviving values after processing all elements.",
+    "concept_explanation": {
+      "title": "Monotonic invariant",
+      "text": "A monotonic stack preserves an ordering invariant on candidate values, not on every input element. For a strictly decreasing stack, pop smaller or equal values before pushing the new index. Read the surviving values after processing all elements."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Monotonic invariant",
+      "Show how storing indices adds location information and verify the invariant after every step."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,4,1]\nn=len(a)\nst=[]\nfor x in a:\n    while st and st[-1]<=x:st.pop()\n    st.append(x)\nprint(*st)\n",
+      "expected_stdout": "5 4 1\n",
+      "explanation": "A monotonic stack preserves an ordering invariant on candidate values, not on every input element. For a strictly decreasing stack, pop smaller or equal values before pushing the new index. Read the surviving values after processing all elements.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[5,2,4,1]\nn=len(a)\nst=[]\nfor x in a:\n    while st and st[-1]<=x:st.pop()\n    st.append(x)\nprint(*st)\n",
+          "illustrative_output": "5 4 1\n",
+          "reasoning": "2 is dominated by the newer 4."
+        },
+        {
+          "label": "Increasing",
+          "code": "a=[1,2,3]\nn=len(a)\nst=[]\nfor x in a:\n    while st and st[-1]<=x:st.pop()\n    st.append(x)\nprint(*st)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Only the latest largest remains."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,2,4,1};int n=4;\nint st[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i])t--;st[t++]=a[i];}for(int z=0;z<t;z++){if(z)putchar(32);printf(\"%lld\",(long long)st[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "2 is dominated by the newer 4."
+            },
+            {
+              "label": "Increasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,3};int n=3;\nint st[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i])t--;st[t++]=a[i];}for(int z=0;z<t;z++){if(z)putchar(32);printf(\"%lld\",(long long)st[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only the latest largest remains."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,2,4,1};int n=(int)a.size();\nint st[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i])t--;st[t++]=a[i];}for(int z=0;z<t;z++){if(z)std::cout<<\" \";std::cout<<st[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "2 is dominated by the newer 4."
+            },
+            {
+              "label": "Increasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nint st[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i])t--;st[t++]=a[i];}for(int z=0;z<t;z++){if(z)std::cout<<\" \";std::cout<<st[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only the latest largest remains."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[5,2,4,1]\nn=len(a)\nst=[]\nfor x in a:\n    while st and st[-1]<=x:st.pop()\n    st.append(x)\nprint(*st)\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "2 is dominated by the newer 4."
+            },
+            {
+              "label": "Increasing",
+              "code": "a=[1,2,3]\nn=len(a)\nst=[]\nfor x in a:\n    while st and st[-1]<=x:st.pop()\n    st.append(x)\nprint(*st)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only the latest largest remains."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) time and O(n) worst-case stack storage; C/array fixtures reserve 32 slots.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,2,4,1};int n=a.length;\nint[] st=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i])t--;st[t++]=a[i];}for(int z=0;z<t;z++){if(z>0)System.out.print(\" \");System.out.print(st[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "2 is dominated by the newer 4."
+            },
+            {
+              "label": "Increasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nint[] st=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i])t--;st[t++]=a[i];}for(int z=0;z<t;z++){if(z>0)System.out.print(\" \");System.out.print(st[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only the latest largest remains."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.11.v3.practice",
+        "question": "Predict the exact output of \"Increasing\".",
+        "options": [
+          "5 4 1",
+          "No output",
+          "An error occurs",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Remove any tail that violates the desired ordering.",
+          "Equal values are popped in the strict policy."
+        ],
+        "explanation": "Only the latest largest remains."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.11.v3.check",
+        "question": "Which property holds after each push?",
+        "options": [
+          "The stack values are strictly decreasing from bottom to top",
+          "The input is fully sorted",
+          "Every input value remains",
+          "The top is the largest element globally"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Remove any tail that violates the desired ordering.",
+          "Equal values are popped in the strict policy."
+        ],
+        "explanation": "A monotonic stack preserves an ordering invariant on candidate values, not on every input element. For a strictly decreasing stack, pop smaller or equal values before pushing the new index. Read the surviving values after processing all elements."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Show how storing indices adds location information and verify the invariant after every step."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.stack.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.stack.12.v3",
+    "planning_id": "expand.pattern.stack.12",
+    "title": "Amortized analysis",
+    "version": "1.0.0",
+    "skill_id": "dsa.stack",
+    "srs_concept_tag": "dsa.stack",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Nested while loops in a monotonic stack do not necessarily imply quadratic work. Each index is pushed once and can be popped at most once, so total stack modifications are at most 2n. Instrument the count rather than multiplying loop bounds.",
+    "concept_explanation": {
+      "title": "Amortized analysis",
+      "text": "Nested while loops in a monotonic stack do not necessarily imply quadratic work. Each index is pushed once and can be popped at most once, so total stack modifications are at most 2n. Instrument the count rather than multiplying loop bounds."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Amortized analysis",
+      "Prove the aggregate bound and measure operations for random arrays."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4]\nn=len(a)\nst=[];push=pop=0\nfor x in a:\n    while st and st[-1]<=x:st.pop();pop+=1\n    st.append(x);push+=1\nprint(push,pop)\n",
+      "expected_stdout": "4 3\n",
+      "explanation": "Nested while loops in a monotonic stack do not necessarily imply quadratic work. Each index is pushed once and can be popped at most once, so total stack modifications are at most 2n. Instrument the count rather than multiplying loop bounds.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Increasing",
+          "code": "a=[1,2,3,4]\nn=len(a)\nst=[];push=pop=0\nfor x in a:\n    while st and st[-1]<=x:st.pop();pop+=1\n    st.append(x);push+=1\nprint(push,pop)\n",
+          "illustrative_output": "4 3\n",
+          "reasoning": "Four pushes and three pops."
+        },
+        {
+          "label": "Decreasing",
+          "code": "a=[4,3,2,1]\nn=len(a)\nst=[];push=pop=0\nfor x in a:\n    while st and st[-1]<=x:st.pop();pop+=1\n    st.append(x);push+=1\nprint(push,pop)\n",
+          "illustrative_output": "4 0\n",
+          "reasoning": "Four pushes and no pops."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "library": "C17: explicit bounded stack array and logical size. C has no standard generic stack; check full/empty before access.",
+          "complexity": "O(n) total stack modifications, O(n) storage.",
+          "pitfall": "Check size>0 before reading top; allocate sufficient capacity in general code.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Increasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,3,4};int n=4;\nint st[32]={0};int t=0,push=0,pop=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i]){t--;pop++;}st[t++]=a[i];push++;}printf(\"%lld %lld\\n\",(long long)(push),(long long)(pop));\nreturn 0;}\n",
+              "illustrative_output": "4 3\n",
+              "reasoning": "Four pushes and three pops."
+            },
+            {
+              "label": "Decreasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,3,2,1};int n=4;\nint st[32]={0};int t=0,push=0,pop=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i]){t--;pop++;}st[t++]=a[i];push++;}printf(\"%lld %lld\\n\",(long long)(push),(long long)(pop));\nreturn 0;}\n",
+              "illustrative_output": "4 0\n",
+              "reasoning": "Four pushes and no pops."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "library": "C++17: std::stack exposes push/top/pop; vector is useful when an algorithm needs explicit index-based stack state.",
+          "complexity": "O(n) total stack modifications, O(n) storage.",
+          "pitfall": "std::stack.pop returns void; read top first.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Increasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nint st[32]={0};int t=0,push=0,pop=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i]){t--;pop++;}st[t++]=a[i];push++;}std::cout<<(push)<<\" \"<<(pop)<<\"\\n\";\n}\n",
+              "illustrative_output": "4 3\n",
+              "reasoning": "Four pushes and three pops."
+            },
+            {
+              "label": "Decreasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,3,2,1};int n=(int)a.size();\nint st[32]={0};int t=0,push=0,pop=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i]){t--;pop++;}st[t++]=a[i];push++;}std::cout<<(push)<<\" \"<<(pop)<<\"\\n\";\n}\n",
+              "illustrative_output": "4 0\n",
+              "reasoning": "Four pushes and no pops."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "library": "Python: list.append/pop at the right end; index stacks store positions rather than just values.",
+          "complexity": "O(n) total stack modifications, O(n) storage.",
+          "pitfall": "pop on empty raises IndexError; don't confuse indices with stored data.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Increasing",
+              "code": "a=[1,2,3,4]\nn=len(a)\nst=[];push=pop=0\nfor x in a:\n    while st and st[-1]<=x:st.pop();pop+=1\n    st.append(x);push+=1\nprint(push,pop)\n",
+              "illustrative_output": "4 3\n",
+              "reasoning": "Four pushes and three pops."
+            },
+            {
+              "label": "Decreasing",
+              "code": "a=[4,3,2,1]\nn=len(a)\nst=[];push=pop=0\nfor x in a:\n    while st and st[-1]<=x:st.pop();pop+=1\n    st.append(x);push+=1\nprint(push,pop)\n",
+              "illustrative_output": "4 0\n",
+              "reasoning": "Four pushes and no pops."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "library": "Java17: Deque<Integer> implemented by ArrayDeque; int[] with size is also efficient for bounded index-stack traces.",
+          "complexity": "O(n) total stack modifications, O(n) storage.",
+          "pitfall": "ArrayDeque disallows null; peek can return null when empty.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Increasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nint[] st=new int[32];int t=0,push=0,pop=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i]){t--;pop++;}st[t++]=a[i];push++;}System.out.println((push)+\" \"+(pop));\n}}\n",
+              "illustrative_output": "4 3\n",
+              "reasoning": "Four pushes and three pops."
+            },
+            {
+              "label": "Decreasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,3,2,1};int n=a.length;\nint[] st=new int[32];int t=0,push=0,pop=0;for(int i=0;i<n;i++){while(t>0&&st[t-1]<=a[i]){t--;pop++;}st[t++]=a[i];push++;}System.out.println((push)+\" \"+(pop));\n}}\n",
+              "illustrative_output": "4 0\n",
+              "reasoning": "Four pushes and no pops."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.stack.12.v3.practice",
+        "question": "Predict the exact output of \"Decreasing\".",
+        "options": [
+          "4 0",
+          "4 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Charge each pop to its unique earlier push.",
+          "A popped index is never reinserted in this algorithm."
+        ],
+        "explanation": "Four pushes and no pops."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.stack.12.v3.check",
+        "question": "Why are total pops bounded by n?",
+        "options": [
+          "Each outer iteration can pop only one item",
+          "Each pop permanently removes one previously pushed item",
+          "The stack is always empty",
+          "The input must be increasing"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Charge each pop to its unique earlier push.",
+          "A popped index is never reinserted in this algorithm."
+        ],
+        "explanation": "Nested while loops in a monotonic stack do not necessarily imply quadratic work. Each index is pushed once and can be popped at most once, so total stack modifications are at most 2n. Instrument the count rather than multiplying loop bounds."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Prove the aggregate bound and measure operations for random arrays."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

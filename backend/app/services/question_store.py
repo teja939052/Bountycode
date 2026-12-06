@@ -102,24 +102,24 @@ def _release_query():
     )
 
 
-async def get_grading_question(question_id: str, *, session=None, version=None, lock=False):
+async def get_grading_question(question_id: str, *, session=None, version=None, lock=False, allow_reserved=False):
     """Server-only private payload; optional lock serializes grading with revocation."""
     if session is None:
         if lock:
             raise ValueError("lock requires caller-owned transaction")
         async with get_session_factory()() as owned:
-            return await get_grading_question(question_id, session=owned, version=version)
+            return await get_grading_question(question_id, session=owned, version=version, allow_reserved=allow_reserved)
     stmt = _release_query().where(QuestionMetadata.question_id == question_id)
     if lock:
         stmt = stmt.with_for_update(read=True)
     row = (await session.execute(stmt)).scalar_one_or_none()
     q = _resolve(row) if row is not None else None
-    return q if q is not None and (version is None or q["version"] == version) else None
+    return q if q is not None and (allow_reserved or q.get("assessment_only") is not True) and (version is None or q["version"] == version) else None
 
 
 async def get_student_question(question_id: str, *, session=None, version=None):
     q = await get_grading_question(question_id, session=session, version=version)
-    return public_question(q) if q is not None else None
+    return public_question(q) if q is not None and q.get("assessment_only") is not True else None
 
 
 def _matches(q, query):
@@ -158,9 +158,23 @@ async def find(query=None, *, session=None):
     result = []
     for row in rows:
         q = _resolve(row)
-        if q is not None and _matches(q, query):
+        if q is not None and q.get("assessment_only") is not True and _matches(q, query):
             result.append(public_question(q))
     return result
+
+
+async def reserved_assessment_items(session, skill_id=None):
+    """Internal inventory of deliberately reserved and released MCQs."""
+    stmt = _release_query().order_by(QuestionMetadata.question_id)
+    if skill_id is not None:
+        stmt = stmt.where(QuestionMetadata.canonical_skill_id == skill_id)
+    rows = (await session.execute(stmt)).scalars().all()
+    items = []
+    for row in rows:
+        q = _resolve(row)
+        if q and q.get("assessment_only") is True and q.get("format") == "single":
+            items.append(q)
+    return items
 
 
 async def find_one(query, allow_unverified=False):

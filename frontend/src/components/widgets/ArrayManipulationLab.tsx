@@ -159,7 +159,7 @@ const ArrayManipulationLab = ({
                 Operation
               </label>
               <div className="grid grid-cols-3 gap-2">
-                {["traverse", "insert", "delete", "search", "update"].map((op) => (
+                {(["traverse", "insert", "delete", "search", "update"] as const).map((op) => (
                   <Button
                     key={op}
                     variant={operation === op ? "primary" : "outline"}

@@ -68,12 +68,14 @@ export default function ExecutionStepper({
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [studentId, setStudentId] = useState<string | null>(null);
 
   useEffect(() => {
     const init = async () => {
       try {
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
+        setStudentId(started.student_id);
         const view = await api.lessonRuntime.getSimulationView(
           started.session_id,
           started.student_id,
@@ -82,10 +84,10 @@ export default function ExecutionStepper({
         if (view.view.variables) {
           setVariables(view.view.variables);
         }
-        if (view.view.output) {
+        if (Array.isArray(view.view.output) && view.view.output.every(v => typeof v === "string")) {
           setOutput(view.view.output);
         }
-        if (view.view.current_line !== undefined) {
+        if (typeof view.view.current_line === "number" && Number.isInteger(view.view.current_line)) {
           setCurrentLine(view.view.current_line);
         }
       } catch {
@@ -98,49 +100,46 @@ export default function ExecutionStepper({
   }, [skillId]);
 
   const handleExecute = useCallback(async () => {
-    if (!sessionId) return;
+    if (!sessionId || !studentId) { setError("An authorized lesson session is required."); return; }
     setError(null);
 
     try {
       const result = await api.lessonRuntime.submitInteraction(
         sessionId,
-        "student",
+        studentId,
         "execute_line",
         { submission_id: `es_${Date.now()}` }
       );
 
       const view = await api.lessonRuntime.getSimulationView(
         sessionId,
-        "student",
+        studentId,
         `${skillId}_step_0`
       );
 
       if (view.view.variables) {
         setVariables(view.view.variables);
       }
-      if (view.view.output) {
+      if (Array.isArray(view.view.output) && view.view.output.every(v => typeof v === "string")) {
         setOutput(view.view.output);
       }
-      if (view.view.current_line !== undefined) {
+      if (typeof view.view.current_line === "number" && Number.isInteger(view.view.current_line)) {
         setCurrentLine(view.view.current_line);
       }
-      if (view.view.completed) {
-        setCompleted(true);
-        onComplete?.(true);
-      }
+      if (view.view.completed === true) setCompleted(true);
     } catch (err: any) {
       setError(err?.message || "Execution failed");
     }
-  }, [sessionId, skillId, completed]);
+  }, [sessionId, studentId, skillId, completed, onComplete]);
 
   const handlePredict = useCallback(
     async (predicted: Record<string, any>) => {
-      if (!sessionId) return;
+      if (!sessionId || !studentId) { setError("An authorized lesson session is required."); return; }
 
       try {
         const result = await api.lessonRuntime.submitInteraction(
           sessionId,
-          "student",
+          studentId,
           "predict_variable",
           {
             submission_id: `es_pred_${Date.now()}`,
@@ -156,7 +155,7 @@ export default function ExecutionStepper({
         setError(err?.message || "Prediction failed");
       }
     },
-    [sessionId, skillId]
+    [sessionId, studentId, skillId, onComplete]
   );
 
   const isDone = currentLine >= program.length;

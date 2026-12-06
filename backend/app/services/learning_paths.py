@@ -19,12 +19,11 @@ async def get_all_company_tracks() -> List[dict]:
 
 async def record_track_topic_mastery(user_id: str, track_id: str, topic_id: str, score: float) -> dict:
     """Record topic mastery for a user."""
-    return {"user_id": user_id, "track_id": track_id, "topic_id": topic_id, "score": score}
+    raise ValueError("Track mastery requires a verified server-owned encounter")
 
 
 async def get_learning_path(user_id: str, skill_id: str) -> List[dict]:
     """Get the learning path for a user and skill."""
-    async with get_session() as session:
-        from app.repositories.learning import UserLearningProgressRepository
-        repo = UserLearningProgressRepository(session)
-        return [{"skill_id": skill_id, "status": "not_started"}]
+    # No validated skill-to-lesson path projection is connected here yet.
+    # Do not represent unknown learner state as not_started.
+    return []

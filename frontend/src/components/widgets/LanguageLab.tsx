@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 
@@ -139,7 +139,7 @@ const LanguageLab = ({
 
   const handleBlankChange = useCallback((id: string, value: string) => {
     setBlankAnswers((prev) => ({ ...prev, [id]: value }));
-    setResponse(JSON.stringify(blankAnswers));
+    setResponse(JSON.stringify({...blankAnswers,[id]:value}));
     setError(null);
   }, [blankAnswers]);
 
@@ -151,7 +151,10 @@ const LanguageLab = ({
         next.splice(toIndex, 0, removed);
         return next;
       });
-      setResponse(orderedParts.join(" "));
+      const nextResponse = [...orderedParts];
+      const [moved] = nextResponse.splice(fromIndex,1);
+      if (moved !== undefined) nextResponse.splice(toIndex,0,moved);
+      setResponse(nextResponse.join(" "));
       setError(null);
     },
     [orderedParts],
@@ -176,31 +179,11 @@ const LanguageLab = ({
     setError(null);
     setSubmitted(true);
 
-    // Build rubric self-assessment (student-facing only; server is authoritative)
-    const scores: Record<string, number> = {};
-    let totalEarned = 0;
-    let totalMax = 0;
-    (config.rubric || []).forEach((criterion) => {
-      // Student self-rates 0..maxPoints; this is NOT the authoritative grade.
-      const selfScore = criterion.maxPoints; // placeholder — student would rate themselves
-      scores[criterion.id] = selfScore;
-      totalEarned += selfScore;
-      totalMax += criterion.maxPoints;
-    });
-    setRubricScores(scores);
-
+    // Only the server may grade a response. Do not fabricate a rubric score.
+    setRubricScores({});
     const payload: Record<string, unknown> = {
-      mode,
-      response,
-      selectedOption,
-      blankAnswers,
-      orderedParts,
-      rubricScores,
-      totalEarned,
-      totalMax,
-      rubric: config.rubric,
+      mode, response, selectedOption, blankAnswers, orderedParts,
     };
-
     onAction?.("submit_response", payload);
   }, [mode, response, selectedOption, blankAnswers, orderedParts, config.rubric, onAction]);
 
@@ -259,7 +242,7 @@ const LanguageLab = ({
                   className="w-full text-left justify-start"
                   onClick={() => handleOptionSelect(opt)}
                   disabled={submitted}
-                  active={selectedOption === opt}
+                  aria-pressed={selectedOption === opt}
                 >
                   {selectedOption === opt ? (
                     <>
@@ -370,7 +353,7 @@ const LanguageLab = ({
               variant="primary"
               size="sm"
               onClick={handleSubmit}
-              disabled={!selectedOption || submitted || actionInProgress}
+              disabled={!selectedOption || submitted}
             >
               Submit Answer
             </Button>
@@ -379,7 +362,7 @@ const LanguageLab = ({
               variant="primary"
               size="sm"
               onClick={handleSubmit}
-              disabled={!response.trim() || submitted || actionInProgress}
+              disabled={!response.trim() || submitted}
             >
               Submit Response
             </Button>

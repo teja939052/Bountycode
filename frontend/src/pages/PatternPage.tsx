@@ -43,7 +43,7 @@ type PatternPageData = {
   pattern: string;
   verified_only: boolean;
   total: number;
-  mastered: number;
+  mastered?: number;
   solved: number;
   attempted: number;
   remaining: number;
@@ -85,14 +85,16 @@ const PATTERN_META: Record<string, PatternMeta> = {
       "Explained the time and space complexity trade-off aloud",
     ],
     overview:
-      "Sliding Window is the technique of processing consecutive segments of an array or string by moving two boundaries (left and right) so that each element enters the window once and leaves it once. Instead of re-computing every sub-array from scratch — which costs O(n²) — you maintain a summary of the current window (a running sum, a frequency table, a satisfaction counter) and update it by only O(1) work when the right edge adds an element or the left edge removes one. The deciding question is whether you need a fixed-size window or a variable-size one. Fixed-window problems (maximum average of size k, maximum of every window) ask for something about every window of an exact width. Variable-window problems (shortest subarray with sum ≥ target, longest substring without repeats) grow the window until a constraint is satisfied and shrink it to keep the window optimal. The pattern dissolves whenever the content of old sub-arrays can be cheaply removed — which is almost every contiguous-subarray and substring question. Mastering both the fixed and variable variants unlocks a large family of interview problems from service companies to product companies.",
+      "Sliding Window is the technique of processing consecutive segments of an array or string by moving two boundaries (left and right) so that each element enters the window once and leaves it once. Instead of re-computing every sub-array from scratch — which costs O(n²) — you maintain a summary of the current window (a running sum, a frequency table, a satisfaction counter) and update it by only O(1) work when the right edge adds an element or the left edge removes one. The deciding question is whether you need a fixed-size window or a variable-size one. Fixed-window problems (maximum average of size k, maximum of every window) ask for something about every window of an exact width. Variable-window problems (shortest subarray with sum ≥ target, longest substring without repeats) grow the window until a constraint is satisfied and shrink it to keep the window optimal. Use this pattern when the window summary supports efficient updates and, for variable windows, the feasibility rule supports one-directional boundary movement. Not every contiguous-subarray problem meets these conditions. Mastering both the fixed and variable variants unlocks a large family of interview problems from service companies to product companies.",
     intuition: [
       "A window is just two pointers left and right over an 'in / out' stream — every element is added once, removed once, so every pointer moves at most n times and the total work stays O(n).",
       "Fixed windows: the constraint is the width. Advance right every step, advance left every step, and read the window summary before advancing left.",
-      "Variable windows: the constraint is a property (sum, distinct count, zero count). Grow right until the property is violated, then shrink left until it is satisfied again, tracking the best answer along the way.",
+      "Variable windows: choose the invariant for the objective. For longest valid windows, shrink while invalid; for shortest feasible positive-sum windows, record and shrink while feasible. Negative values can invalidate monotone sum reasoning.",
     ],
     templates: {
       python_fixed: `def fixed_window(arr, k: int):
+    if not 1 <= k <= len(arr):
+        return []
     # summary holds the answer-relevant aggregate of the current window
     summary = 0
     result = []
@@ -100,7 +102,7 @@ const PATTERN_META: Record<string, PatternMeta> = {
         summary += arr[right]                      # grow into the window
         if right >= k - 1:                         # window is full
             result.append(summary)                 # record window answer
-            summary -= arr[left_of_window]         # evict the leftmost element
+            summary -= arr[right - k + 1]         # evict the leftmost element
     return result`,
       python_variable: `def variable_window(arr, k_lim=None):
     left = 0
@@ -126,10 +128,11 @@ const PATTERN_META: Record<string, PatternMeta> = {
     return res;
 }`,
       java_variable: `public int variableWindow(int[] arr, int target) {
+    // Requires positive array elements and target > 0.
     int left = 0, sum = 0, best = Integer.MAX_VALUE;
     for (int r = 0; r < arr.length; r++) {
         sum += arr[r];                        // grow
-        while (sum >= target) {               // constraint satisfied: shrink
+        while (left <= r && sum >= target) {               // constraint satisfied: shrink
             best = Math.min(best, r - left + 1);
             sum -= arr[left];
             left++;
@@ -611,7 +614,7 @@ export default function PatternPage() {
   const [tab, setTab] = useState<"python" | "java">("python");
   const [template, setTemplate] = useState<"fixed" | "variable">("fixed");
 
-  const mastered = data ? data.mastered : 0;
+
   const checklistDone = checked.filter(Boolean).length;
   const hasEditorial = meta.focus;
 
@@ -695,7 +698,7 @@ export default function PatternPage() {
                 <div className="text-xs text-gray-500">Solved</div>
               </div>
               <div className="card p-4">
-                <div className="text-2xl font-bold text-indigo-500">{data.mastered}</div>
+                <div className="text-2xl font-bold text-indigo-500">{data.mastered ?? "Not measured"}</div>
                 <div className="text-xs text-gray-500">Mastered (8.0+)</div>
               </div>
               <div className="card p-4">

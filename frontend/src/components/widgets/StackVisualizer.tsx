@@ -28,8 +28,8 @@ export default function StackVisualizer({
               className="w-24 h-12 border border-border rounded-t-lg flex items-center justify-center text-xs font-mono text-text-primary transition-all duration-500"
               style={{
                 borderColor:
-                  idx === items.length - 1 ? "emerald-500" : "border",
-                bg: idx === items.length - 1 ? "emerald-500/10" : "transparent",
+                  idx === 0 ? "#10b981" : "currentColor",
+                backgroundColor: idx === 0 ? "rgba(16,185,129,0.1)" : "transparent",
               }}
             >
               {item.value}

@@ -111,7 +111,7 @@ export default function InterviewBooking() {
         api.booking.getBookingHistory(1, 20),
         api.booking.getBookingStats(),
       ]);
-      setBookings(upcomingRes.bookings || []);
+      setBookings(Array.isArray(upcomingRes) ? upcomingRes : []);
       setHistory(historyRes.bookings || []);
       setStats(statsRes);
     } catch (err) {
@@ -128,7 +128,7 @@ export default function InterviewBooking() {
     setSlotsLoading(true);
     try {
       const res = await api.booking.getAvailableSlots(date, type || formData.type);
-      setAvailableSlots(res.available_slots || []);
+      setAvailableSlots(Array.isArray(res) ? res : []);
     } catch (err) {
       console.error("Failed to fetch slots:", err);
     } finally {

@@ -97,11 +97,6 @@ export const WIDGET_REGISTRY: Record<string, WidgetRegistryEntry> = {
   },
 
   // DSA widgets
-  array_manipulation: {
-    component: BinarySearchLab,
-    description: "Array manipulation for DSA algorithms",
-    category: "dsa",
-  },
   binary_search: {
     component: BinarySearchLab,
     description: "Binary search laboratory",

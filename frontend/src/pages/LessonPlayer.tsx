@@ -1,4 +1,7 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
+import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
+import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -20,14 +23,22 @@ import {
 } from "lucide-react";
 import { compilerApi } from "../services/api/coding";
 import api from "../services/api";
+import {requestWithRetry} from "../services/api/request";
+import type {StudyProfile} from "../components/learning/experience/contracts";
 import LessonExplanation from "../components/learning/LessonExplanation";
+import CaptainConcept from "../components/learning/CaptainConcept";
+
+
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
 import CodeTracer from "../components/learning/CodeTracer";
 import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBuilder, MemoryDiagram, AlgorithmDesigner } from "../components/learning";
-import LearningResourcesPanel from "../components/learning/LearningResourcesPanel";
+
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
+
+const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
+const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
 type Step = {
   step_id?: string;
@@ -40,6 +51,8 @@ type Step = {
   formula?: string;
   tip?: string;
   code?: string;
+  teaching_cases?: TeachingCase[];
+  language_lenses?: LanguageLenses;
   language?: string;
   answer_placeholder?: string;
   prompt?: string;
@@ -61,6 +74,8 @@ type Step = {
 
 
 type LessonContent = {
+  language?: string;
+  teaching_mode?: "concise_explanation" | "worked_example" | "interactive_lab" | null;
   id: string;
   slug: string;
   title: string;
@@ -109,8 +124,8 @@ export default function LessonPlayer() {
   const { slug, lessonId: routeLessonId } = useParams();
   const queryClient = useQueryClient();
   const { data: learnerProfileResult } = useQuery({
-    queryKey: ["academy", "learner-profile"],
-    queryFn: () => api.lessons.progress(),
+    queryKey: ["study", "preferences"],
+    queryFn: () => requestWithRetry<StudyProfile>("/api/v1/study/preferences", {cache:"no-store"}),
     staleTime: 5 * 60_000,
     retry: 1,
   });
@@ -119,7 +134,7 @@ export default function LessonPlayer() {
   const trackId = searchParams.get("track_id") || undefined;
   const moduleId = searchParams.get("module_id") || undefined;
   const topicId = searchParams.get("topic_id") || undefined;
-  const learnerProfile = (learnerProfileResult as any)?.profile;
+  const learnerProfile = {preferred_language: learnerProfileResult?.language, learning_preference:"mixed"};
   const learningPreference = learnerProfile?.learning_preference || "mixed";
   const learningMode = {
     mixed: { label: "Balanced mode", description: "Read the concept, follow a worked example, then practise it." },
@@ -129,6 +144,7 @@ export default function LessonPlayer() {
     reading: { label: "Reading mode", description: "Keep the full concept guide, worked examples and common mistakes open while learning." },
   }[learningPreference] || { label: "Balanced mode", description: "Read the concept, follow a worked example, then practise it." };
 
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [lesson, setLesson] = useState<LessonContent | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(0);
@@ -198,14 +214,11 @@ export default function LessonPlayer() {
     setCodeLabResult(null);
     setHintsRevealed(0);
 
-    Promise.all([
-      api.lessons.get(lessonSlug),
-      api.lessons.progress().catch(() => null),
-    ])
-      .then(([lessonResponse]: [any, any]) => {
+    api.lessons.get(lessonSlug)
+      .then((lessonResponse: any) => {
         if (cancelled) return;
         const payload = lessonResponse?.data ?? lessonResponse;
-        if (!payload || !Array.isArray(payload.steps)) throw new Error("Invalid lesson response");
+        if (!payload || !Array.isArray(payload.steps) || payload.steps.length === 0) throw new Error("Invalid lesson response");
         const steps = payload.steps;
         // Overall progress uses module UUIDs, not lesson slugs. Do not restore an unrelated lesson.
         const savedStep = 0;
@@ -319,7 +332,7 @@ export default function LessonPlayer() {
     try {
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(sequenceOrder)} );
       const result = response?.data ?? response;
-      if (!result) throw new Error("The sequence could not be graded.");
+      if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The sequence could not be graded.");
       setAttemptedCount((count) => count + 1);
       if (result.correct) setCorrectCount((count) => count + 1);
       setAnswerResult({
@@ -431,6 +444,7 @@ export default function LessonPlayer() {
   const goBack = useCallback(() => {
     if (phase === "assessment") {
       setPhase("learn");
+      setAssessmentAnswers({});
       setAssessmentResult(null);
       setAssessmentError("");
       return;
@@ -466,8 +480,8 @@ export default function LessonPlayer() {
     const handleRepairAndRetest = useCallback(async () => {
       if (!lesson) return;
       // Navigate to repair mission for this lesson's skill
-      const skill = lesson.skill_id || lesson.id;
-      window.location.href = `/repair/${encodeURIComponent(skill)}`;
+      const skill = lesson.skill_id;
+      window.location.href = skill ? `/repair/${encodeURIComponent(skill)}` : "/prepare?area=practice";
     }, [lesson]);
 
   if (loading) {
@@ -512,9 +526,9 @@ export default function LessonPlayer() {
                   : "You passed the final assessment. Keep the skill fresh with spaced practice."
               : "Keep practicing. Review the explanation and try again."}
           </p>
-          {completionData && (
+          {completionData && completionData.verified_completion === true && Number(completionData.xp_earned) > 0 && (
             <p className="text-sm text-brand-sky mb-4">
-              XP earned: {completionData.xp_earned ?? 0}
+              XP earned: {completionData.xp_earned}
             </p>
           )}
           <div className="flex justify-center gap-3">
@@ -592,7 +606,7 @@ export default function LessonPlayer() {
                 <h2 className="mb-4 text-base font-semibold text-text-primary">{question.prompt || question.question || question.title}</h2>
                 <div className="space-y-2">
                   {(question.options || []).map((option, optionIndex) => {
-                    const isCorrect = result && result.correct_index === optionIndex;
+                    const isCorrect = result?.correct === true && chosen === optionIndex;
                     const isChosen = chosen === optionIndex;
                     const style = result
                       ? isCorrect
@@ -627,6 +641,7 @@ export default function LessonPlayer() {
           })}
         </div>
 
+        {assessmentResult?.passed && <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug}/>}
         {assessmentResult && !assessmentResult.passed && (
           <div className="flex flex-col gap-2">
             <button
@@ -638,15 +653,15 @@ export default function LessonPlayer() {
               }}
               className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-200"
             >
-              Retry assessment
+              Practise these questions again
             </button>
             <button
               type="button"
-              onClick={handleRepairAndRetest}
+              onClick={() => {setPhase("learn"); setCurrentStep(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
               className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20"
             >
               <Rocket size={14} className="mr-2" />
-              Repair this skill → retest
+              Review this skill
             </button>
           </div>
         )}
@@ -669,11 +684,13 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
+  const showFoundationLab = import.meta.env.VITE_FOUNDATION_LABS_PREVIEW === "true" && currentStep === 0 && step.step_type === "explain" && (lesson.teaching_mode == null || lesson.teaching_mode === "interactive_lab");
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
   const progress = ((currentStep + 1) / (lesson.steps.length + 1)) * 100;
-  const preferredLanguage = String(learnerProfile?.preferred_language || "cpp").toLowerCase();
+  const hasLanguageLenses = lesson.steps.some(item => !!item.language_lenses);
+  const preferredLanguage = hasLanguageLenses ? resolveTeachingLanguage(learnerProfile.preferred_language) : String(lesson.language || learnerProfile?.preferred_language || "cpp").toLowerCase();
   const preferredLanguageLabel = ({
     c: "C",
     cpp: "C++",
@@ -686,7 +703,7 @@ export default function LessonPlayer() {
       .map((item) => String(item.language || "").trim())
       .filter(Boolean),
   ));
-  const languageGuidance = authoredLanguages.length
+  const languageGuidance = hasLanguageLenses ? "Examples follow your study language. Compare other implementations without changing your saved preference." : authoredLanguages.length
     ? `This lesson's runnable examples use ${authoredLanguages.join(", ")}. Use the compiler for independent practice in ${preferredLanguageLabel}.`
     : `Use the compiler for independent solutions in ${preferredLanguageLabel}.`;
 
@@ -716,7 +733,7 @@ export default function LessonPlayer() {
             <p className="text-xs text-text-secondary">
               Step {currentStep + 1}/{lesson.steps.length + 1}
             </p>
-            <p className="text-xs text-brand-sky">+{lesson.xp_reward} XP</p>
+            <p className="text-xs text-text-secondary">Guided learning</p>
           </div>
         </div>
         <div
@@ -783,10 +800,10 @@ export default function LessonPlayer() {
         </section>
       ) : null}
 
-      <LearningResourcesPanel domain={lesson.domain} topic={[lessonSlug, lesson.title, ...(lesson.concepts || [])].join(" ")} />
+      <details className="mb-4" onToggle={event=>setResourcesOpen(event.currentTarget.open)}><summary className="cursor-pointer text-sm">Optional learning resources</summary>{resourcesOpen&&<Suspense fallback={<p role="status">Loading resources…</p>}><LearningResourcesPanel domain={lesson.domain} topic={[lessonSlug, lesson.title, ...(lesson.concepts || [])].join(" ")} /></Suspense>}</details>
 
       {(lesson.worked_examples?.length || lesson.common_misconceptions?.length || lesson.company_applications?.length || lesson.srs_cards?.length) ? (
-        <details open={learningPreference !== "hands_on"} className="mb-4 rounded-2xl border border-white/10 bg-surface-base/70 p-4">
+        <details  className="mb-4 rounded-2xl border border-white/10 bg-surface-base/70 p-4">
           <summary className="cursor-pointer text-sm font-semibold text-text-primary">Deep dive: worked examples, common mistakes and placement practice</summary>
           <div className="mt-4 space-y-5">
             {lesson.concepts?.length ? (
@@ -845,11 +862,11 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {step.content && (
-            <p className="text-sm leading-relaxed text-text-primary mb-4">
-              {step.content}
-            </p>
-          )}
+          {step.content && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
+            ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
+            : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
+
+          {showFoundationLab && <Suspense fallback={<p role="status">Loading learning lab…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
 
           {step.example && (
             <div className="rounded-xl border border-white/5 bg-white/5 p-4 mb-4">
@@ -871,7 +888,9 @@ export default function LessonPlayer() {
             </div>
           )}
 
-          {step.code && (
+          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
+
+          {step.code && !step.language_lenses && !step.teaching_cases?.length && (
             <pre className="mb-4 overflow-x-auto rounded-xl border border-white/10 bg-[#101820] p-4 text-sm leading-6 text-slate-100">
               <code>{step.code}</code>
             </pre>
@@ -1171,7 +1190,7 @@ export default function LessonPlayer() {
             )}
 
             {step.step_id && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string) && step.content && (
-              <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id}/>
+              <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id} content={step.content} example={step.example} reason={step.tip}/>
             )}
 
             {showExplanation && answerResult && (
@@ -1195,7 +1214,7 @@ export default function LessonPlayer() {
                   {answerResult.explanation || "Review the worked example and try the concept again."}
                 </p>
                 {!answerResult.correct && repairTeachingStep?.step_id && (
-                  <LessonExplanation key={lessonSlug + ":repair:" + currentStep} lessonId={lessonSlug} stepId={repairTeachingStep.step_id} intervention />
+                  <LessonExplanation key={lessonSlug + ":repair:" + currentStep} lessonId={lessonSlug} stepId={repairTeachingStep.step_id} content={repairTeachingStep.content} example={repairTeachingStep.example} reason={answerResult.explanation} intervention />
                 )}
                 {!answerResult.correct && step.step_type !== "code_lab" && (
                   <button

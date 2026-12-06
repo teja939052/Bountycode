@@ -7,6 +7,11 @@ Answer keys never leave the server: every response passes through
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, StrictInt
 from typing import Optional, Dict
+from uuid import UUID
+from app.database import get_session
+from app.content.curriculum.registry import get_lesson_dict
+from app.content.lesson_access import lesson_available
+from app.services.lesson_learning_context import read_context
 from app.middleware.auth import get_current_user
 from app.content.curriculum_quarantine import is_servable
 from app.services.lesson_service import (
@@ -24,6 +29,14 @@ from app.services.lesson_service import (
 router = APIRouter(prefix="/api/v1/lessons", tags=["lessons"])
 
 
+async def _catalog_item(raw):
+    """Metadata only. Never send every lesson's private practice payload."""
+    slug = raw.get("slug") or raw.get("id") or raw.get("lesson_id")
+    if not isinstance(slug, str) or not is_servable(slug):
+        return None
+    return {k: raw[k] for k in ("title", "description", "domain", "difficulty", "duration_min", "est_minutes", "language", "skill_id") if k in raw} | {"slug": slug, "id": slug, "mode": "formative"}
+
+
 class LessonStart(BaseModel):
     lesson_id: str
 
@@ -36,16 +49,16 @@ class ExerciseSubmit(BaseModel):
 
 
 @router.get("")
-async def list_all_lessons(track: Optional[str] = None):
+async def list_all_lessons(track: Optional[str] = None, user=Depends(get_current_user)):
     """List all lessons, optionally filtered by track."""
-    return {"lessons": [await sanitize_lesson(l) for l in await list_lessons(track=track) if is_servable(l.get("slug") or l.get("id") or "")]}
+    return {"lessons": [lesson for raw in await list_lessons(track=track) if (lesson := await _catalog_item(raw)) is not None]}
 
 
 @router.get("/search")
-async def search_lessons_route(q: str, track: Optional[str] = None):
+async def search_lessons_route(q: str, track: Optional[str] = None, user=Depends(get_current_user)):
     """Search lessons by title, description, or step content."""
     return {
-        "lessons": [await sanitize_lesson(l) for l in await search_lessons(q, track=track) if is_servable(l.get("slug") or l.get("id") or "")],
+        "lessons": [lesson for raw in await search_lessons(q, track=track) if (lesson := await _catalog_item(raw)) is not None],
         "query": q,
     }
 
@@ -67,8 +80,19 @@ async def get_next_lesson(user=Depends(get_current_user)):
     return {"lesson": await sanitize_lesson(lesson)}
 
 
+@router.get("/{lesson_id}/learning-context")
+async def lesson_learning_context(lesson_id: str, user=Depends(get_current_user), session=Depends(get_session)):
+    """Actual learner state and currently eligible independent checks; no writes."""
+    lesson = await get_public_lesson(lesson_id) if is_servable(lesson_id) else None
+    if not lesson:
+        raise HTTPException(404, "Lesson not available")
+    raw = get_lesson_dict(lesson_id)
+    return await read_context(session, UUID(str(user["id"])), lesson.get("skill_id"),
+                              released=lesson_available(raw, lesson_id, preview=False))
+
+
 @router.get("/{lesson_id}")
-async def get_lesson_route(lesson_id: str):
+async def get_lesson_route(lesson_id: str, user=Depends(get_current_user)):
     """Get a single lesson with its steps (answer keys stripped)."""
     lesson = await get_public_lesson(lesson_id) if is_servable(lesson_id) else None
     if not lesson:
@@ -145,6 +169,7 @@ async def submit_lesson_exercise(req: ExerciseSubmit, user=Depends(get_current_u
             lesson_id=req.lesson_id,
             step_id=req.step_id,
             code=req.code,
+            answer=req.answer,
         )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))

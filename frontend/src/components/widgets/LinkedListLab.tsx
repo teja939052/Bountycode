@@ -124,7 +124,7 @@ const LinkedListLab = ({
                 Operation
               </label>
               <div className="grid grid-cols-2 gap-2">
-                {["traverse", "insert", "delete", "search"].map((op) => (
+                {(["traverse", "insert", "delete", "search"] as const).map((op) => (
                   <Button
                     key={op}
                     variant={operation === op ? "primary" : "outline"}

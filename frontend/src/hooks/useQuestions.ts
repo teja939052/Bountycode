@@ -142,7 +142,7 @@ export function useRandomQuestion() {
   const queryClient = useQueryClient();
 
   return useMutation<QuestionItem | null, Error, Record<string, string>>({
-    mutationFn: (params) => api.questions.getRandom(params),
+    mutationFn: async (params) => (await api.questions.getRandom(params)).question,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUESTIONS_STATS_KEY });
     },
@@ -153,7 +153,7 @@ export function useUpvoteQuestion() {
   const queryClient = useQueryClient();
 
   return useMutation<void, Error, { questionId: string; vote?: number }>({
-    mutationFn: ({ questionId, vote }) => api.questions.upvote(questionId, vote ?? 1),
+    mutationFn: async ({ questionId, vote }) => { await api.questions.upvote(questionId, vote ?? 1); },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["questions", "browse"] });
     },

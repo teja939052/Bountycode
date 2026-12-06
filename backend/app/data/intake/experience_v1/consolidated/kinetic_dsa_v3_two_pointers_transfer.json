@@ -1,0 +1,718 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.09.v3",
+    "planning_id": "expand.pattern.two-pointers.09",
+    "title": "Three sum reduction",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple.",
+    "concept_explanation": {
+      "title": "Three sum reduction",
+      "text": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Three sum reduction",
+      "Extend the existence algorithm to enumerate unique value triples; compare against exhaustive triples."
+    ],
+    "worked_example": {
+      "title": "Trace the pointer invariant",
+      "problem": "Compare the cases and reason before revealing.",
+      "code": "a=[-4,-1,0,1,2]\nfound=0\nfor i in range(len(a)-2):\n    l,r=i+1,len(a)-1\n    while l<r:\n        s=a[i]+a[l]+a[r]\n        if s==0:found=1;break\n        if s<0:l+=1\n        else:r-=1\n    if found:break\nprint(found)\n",
+      "expected_stdout": "1\n",
+      "explanation": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Zero-sum triple",
+          "code": "a=[-4,-1,0,1,2]\nfound=0\nfor i in range(len(a)-2):\n    l,r=i+1,len(a)-1\n    while l<r:\n        s=a[i]+a[l]+a[r]\n        if s==0:found=1;break\n        if s<0:l+=1\n        else:r-=1\n    if found:break\nprint(found)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 1."
+        },
+        {
+          "label": "No zero-sum triple",
+          "code": "a=[1,2,3,4]\nfound=0\nfor i in range(len(a)-2):\n    l,r=i+1,len(a)-1\n    while l<r:\n        s=a[i]+a[l]+a[r]\n        if s==0:found=1;break\n        if s<0:l+=1\n        else:r-=1\n    if found:break\nprint(found)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Sorted array and widened sum",
+          "library": "Sorted array and widened sum",
+          "complexity": "O(n²) time on sorted input, O(1) scalar auxiliary state; sorting and output enumeration are separate.",
+          "pitfall": "Check i+2<n before accessing partners.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Zero-sum triple",
+              "code": "#include <stdio.h>\nint main(void){int a[]={-4,-1,0,1,2},n=5;int found=0;for(int i=0;i+2<n&&!found;i++){int l=i+1,r=n-1;while(l<r){long long s=(long long)a[i]+a[l]+a[r];if(s==0){found=1;break;}if(s<0)l++;else r--;}}printf(\"%lld\\n\",(long long)(found));return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 1."
+            },
+            {
+              "label": "No zero-sum triple",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,3,4},n=4;int found=0;for(int i=0;i+2<n&&!found;i++){int l=i+1,r=n-1;while(l<r){long long s=(long long)a[i]+a[l]+a[r];if(s==0){found=1;break;}if(s<0)l++;else r--;}}printf(\"%lld\\n\",(long long)(found));return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Sorted vector and widened sum",
+          "library": "Sorted vector and widened sum",
+          "complexity": "O(n²) time on sorted input, O(1) scalar auxiliary state; sorting and output enumeration are separate.",
+          "pitfall": "Sorting is not included in the scan bound.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Zero-sum triple",
+              "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int>a={-4,-1,0,1,2};int n=(int)a.size();int found=0;for(int i=0;i+2<n&&!found;i++){int l=i+1,r=n-1;while(l<r){long long s=(long long)a[i]+a[l]+a[r];if(s==0){found=1;break;}if(s<0)l++;else r--;}}std::cout<<(found)<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 1."
+            },
+            {
+              "label": "No zero-sum triple",
+              "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int>a={1,2,3,4};int n=(int)a.size();int found=0;for(int i=0;i+2<n&&!found;i++){int l=i+1,r=n-1;while(l<r){long long s=(long long)a[i]+a[l]+a[r];if(s==0){found=1;break;}if(s<0)l++;else r--;}}std::cout<<(found)<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Sorted list; integer sum",
+          "library": "Sorted list; integer sum",
+          "complexity": "O(n²) time on sorted input, O(1) scalar auxiliary state; sorting and output enumeration are separate.",
+          "pitfall": "Do not confuse existence with unique triple enumeration.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Zero-sum triple",
+              "code": "a=[-4,-1,0,1,2]\nfound=0\nfor i in range(len(a)-2):\n    l,r=i+1,len(a)-1\n    while l<r:\n        s=a[i]+a[l]+a[r]\n        if s==0:found=1;break\n        if s<0:l+=1\n        else:r-=1\n    if found:break\nprint(found)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 1."
+            },
+            {
+              "label": "No zero-sum triple",
+              "code": "a=[1,2,3,4]\nfound=0\nfor i in range(len(a)-2):\n    l,r=i+1,len(a)-1\n    while l<r:\n        s=a[i]+a[l]+a[r]\n        if s==0:found=1;break\n        if s<0:l+=1\n        else:r-=1\n    if found:break\nprint(found)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Sorted int[] and long sum",
+          "library": "Sorted int[] and long sum",
+          "complexity": "O(n²) time on sorted input, O(1) scalar auxiliary state; sorting and output enumeration are separate.",
+          "pitfall": "Cast before adding the three values.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Zero-sum triple",
+              "code": "public class Main{public static void main(String[] args){int[] a={-4,-1,0,1,2};int n=a.length;int found=0;for(int i=0;i+2<n&&found==0;i++){int l=i+1,r=n-1;while(l<r){long s=(long)a[i]+a[l]+a[r];if(s==0){found=1;break;}if(s<0)l++;else r--;}}System.out.println(found);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 1."
+            },
+            {
+              "label": "No zero-sum triple",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,2,3,4};int n=a.length;int found=0;for(int i=0;i+2<n&&found==0;i++){int l=i+1,r=n-1;while(l<r){long s=(long)a[i]+a[l]+a[r];if(s==0){found=1;break;}if(s<0)l++;else r--;}}System.out.println(found);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.09.v3.practice",
+        "question": "Predict the output of \"No zero-sum triple\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Three indices must be distinct.",
+          "Every increasing triple has exactly one smallest index."
+        ],
+        "explanation": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple. This case yields 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.09.v3.check",
+        "question": "Why begin the inner search at i+1?",
+        "options": [
+          "It sorts the remaining values",
+          "It guarantees a solution",
+          "It prevents reusing the fixed index and searches only later positions",
+          "It skips every duplicate value"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Three indices must be distinct.",
+          "Every increasing triple has exactly one smallest index."
+        ],
+        "explanation": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Extend the existence algorithm to enumerate unique value triples; compare against exhaustive triples."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.10.v3",
+    "planning_id": "expand.pattern.two-pointers.10",
+    "title": "Container constraints",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving.",
+    "concept_explanation": {
+      "title": "Container constraints",
+      "text": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Container constraints",
+      "Compare the optimized result with all pairs on short nonnegative height arrays."
+    ],
+    "worked_example": {
+      "title": "Trace the pointer invariant",
+      "problem": "Compare the cases and reason before revealing.",
+      "code": "a=[1,8,6,2,5,4,8,3,7]\nl,r=0,len(a)-1\nbest=0\nwhile l<r:\n    best=max(best,(r-l)*min(a[l],a[r]))\n    if a[l]<=a[r]:l+=1\n    else:r-=1\nprint(best)\n",
+      "expected_stdout": "49\n",
+      "explanation": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Uneven heights",
+          "code": "a=[1,8,6,2,5,4,8,3,7]\nl,r=0,len(a)-1\nbest=0\nwhile l<r:\n    best=max(best,(r-l)*min(a[l],a[r]))\n    if a[l]<=a[r]:l+=1\n    else:r-=1\nprint(best)\n",
+          "illustrative_output": "49\n",
+          "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 49."
+        },
+        {
+          "label": "Two equal heights",
+          "code": "a=[5,5]\nl,r=0,len(a)-1\nbest=0\nwhile l<r:\n    best=max(best,(r-l)*min(a[l],a[r]))\n    if a[l]<=a[r]:l+=1\n    else:r-=1\nprint(best)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, conditional minimum, long long",
+          "library": "Raw array, conditional minimum, long long",
+          "complexity": "O(n) time and O(1) auxiliary state.",
+          "pitfall": "Nonnegative heights are required.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Uneven heights",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,8,6,2,5,4,8,3,7},n=9;int l=0,r=n-1;long long best=0;while(l<r){long long area=(long long)(r-l)*(a[l]<a[r]?a[l]:a[r]);if(area>best)best=area;if(a[l]<=a[r])l++;else r--;}printf(\"%lld\\n\",(long long)(best));return 0;}\n",
+              "illustrative_output": "49\n",
+              "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 49."
+            },
+            {
+              "label": "Two equal heights",
+              "code": "#include <stdio.h>\nint main(void){int a[]={5,5},n=2;int l=0,r=n-1;long long best=0;while(l<r){long long area=(long long)(r-l)*(a[l]<a[r]?a[l]:a[r]);if(area>best)best=area;if(a[l]<=a[r])l++;else r--;}printf(\"%lld\\n\",(long long)(best));return 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector, conditional minimum, long long",
+          "library": "vector, conditional minimum, long long",
+          "complexity": "O(n) time and O(1) auxiliary state.",
+          "pitfall": "Do not choose a move solely by width.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Uneven heights",
+              "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int>a={1,8,6,2,5,4,8,3,7};int n=(int)a.size();int l=0,r=n-1;long long best=0;while(l<r){long long area=(long long)(r-l)*(a[l]<a[r]?a[l]:a[r]);if(area>best)best=area;if(a[l]<=a[r])l++;else r--;}std::cout<<(best)<<\"\\n\";}\n",
+              "illustrative_output": "49\n",
+              "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 49."
+            },
+            {
+              "label": "Two equal heights",
+              "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int>a={5,5};int n=(int)a.size();int l=0,r=n-1;long long best=0;while(l<r){long long area=(long long)(r-l)*(a[l]<a[r]?a[l]:a[r]);if(area>best)best=area;if(a[l]<=a[r])l++;else r--;}std::cout<<(best)<<\"\\n\";}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, min, max",
+          "library": "list, min, max",
+          "complexity": "O(n) time and O(1) auxiliary state.",
+          "pitfall": "Do not confuse container area with trapped rainwater.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Uneven heights",
+              "code": "a=[1,8,6,2,5,4,8,3,7]\nl,r=0,len(a)-1\nbest=0\nwhile l<r:\n    best=max(best,(r-l)*min(a[l],a[r]))\n    if a[l]<=a[r]:l+=1\n    else:r-=1\nprint(best)\n",
+              "illustrative_output": "49\n",
+              "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 49."
+            },
+            {
+              "label": "Two equal heights",
+              "code": "a=[5,5]\nl,r=0,len(a)-1\nbest=0\nwhile l<r:\n    best=max(best,(r-l)*min(a[l],a[r]))\n    if a[l]<=a[r]:l+=1\n    else:r-=1\nprint(best)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], Math.min/Math.max, long",
+          "library": "int[], Math.min/Math.max, long",
+          "complexity": "O(n) time and O(1) auxiliary state.",
+          "pitfall": "Widen before multiplying width by height.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Uneven heights",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,8,6,2,5,4,8,3,7};int n=a.length;int l=0,r=n-1;long best=0;while(l<r){long area=(long)(r-l)*Math.min(a[l],a[r]);best=Math.max(best,area);if(a[l]<=a[r])l++;else r--;}System.out.println(best);}}\n",
+              "illustrative_output": "49\n",
+              "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 49."
+            },
+            {
+              "label": "Two equal heights",
+              "code": "public class Main{public static void main(String[] args){int[] a={5,5};int n=a.length;int l=0,r=n-1;long best=0;while(l<r){long area=(long)(r-l)*Math.min(a[l],a[r]);best=Math.max(best,area);if(a[l]<=a[r])l++;else r--;}System.out.println(best);}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.10.v3.practice",
+        "question": "Predict the output of \"Two equal heights\".",
+        "options": [
+          "49",
+          "No output",
+          "5",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The shorter endpoint caps the height of its container.",
+          "Every future partner is closer to that endpoint."
+        ],
+        "explanation": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving. This case yields 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.10.v3.check",
+        "question": "Which endpoint may be discarded after evaluating the current area?",
+        "options": [
+          "Always the taller endpoint",
+          "The endpoint with the larger index",
+          "Both endpoints unconditionally",
+          "An endpoint with the smaller height"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The shorter endpoint caps the height of its container.",
+          "Every future partner is closer to that endpoint."
+        ],
+        "explanation": "Container area is width times the smaller endpoint height. For nonnegative heights, when moving inward from the shorter endpoint, discarding that endpoint is safe: any narrower container with that same endpoint cannot exceed the current area. Keep the best area before moving."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare the optimized result with all pairs on short nonnegative height arrays."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.11.v3",
+    "planning_id": "expand.pattern.two-pointers.11",
+    "title": "Sorted squares",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values.",
+    "concept_explanation": {
+      "title": "Sorted squares",
+      "text": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sorted squares",
+      "Test zeros, equal absolute magnitudes and values whose squares exceed a 32-bit integer."
+    ],
+    "worked_example": {
+      "title": "Trace the pointer invariant",
+      "problem": "Compare the cases and reason before revealing.",
+      "code": "a=[-7,-3,2,4]\nl,r=0,len(a)-1\nout=[0]*len(a)\nfor w in range(len(a)-1,-1,-1):\n    x,y=a[l]*a[l],a[r]*a[r]\n    if x>y:out[w]=x;l+=1\n    else:out[w]=y;r-=1\nprint(*out)\n",
+      "expected_stdout": "4 9 16 49\n",
+      "explanation": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Negative and positive",
+          "code": "a=[-7,-3,2,4]\nl,r=0,len(a)-1\nout=[0]*len(a)\nfor w in range(len(a)-1,-1,-1):\n    x,y=a[l]*a[l],a[r]*a[r]\n    if x>y:out[w]=x;l+=1\n    else:out[w]=y;r-=1\nprint(*out)\n",
+          "illustrative_output": "4 9 16 49\n",
+          "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 4 9 16 49."
+        },
+        {
+          "label": "All negative",
+          "code": "a=[-5,-2,-1]\nl,r=0,len(a)-1\nout=[0]*len(a)\nfor w in range(len(a)-1,-1,-1):\n    x,y=a[l]*a[l],a[r]*a[r]\n    if x>y:out[w]=x;l+=1\n    else:out[w]=y;r-=1\nprint(*out)\n",
+          "illustrative_output": "1 4 25\n",
+          "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 1 4 25."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Bounded output array in the fixture; allocate for general n",
+          "library": "Bounded output array in the fixture; allocate for general n",
+          "complexity": "O(n) time, O(n) result storage, O(1) extra scalar state excluding the result.",
+          "pitfall": "The demo buffer supports at most 16 elements; general implementation must size-check or allocate.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Negative and positive",
+              "code": "#include <stdio.h>\nint main(void){int a[]={-7,-3,2,4},n=4;long long out[16];int l=0,r=n-1;for(int w=n-1;w>=0;w--){long long x=(long long)a[l]*a[l],y=(long long)a[r]*a[r];if(x>y){out[w]=x;l++;}else{out[w]=y;r--;}}for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%lld\",out[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "4 9 16 49\n",
+              "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 4 9 16 49."
+            },
+            {
+              "label": "All negative",
+              "code": "#include <stdio.h>\nint main(void){int a[]={-5,-2,-1},n=3;long long out[16];int l=0,r=n-1;for(int w=n-1;w>=0;w--){long long x=(long long)a[l]*a[l],y=(long long)a[r]*a[r];if(x>y){out[w]=x;l++;}else{out[w]=y;r--;}}for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%lld\",out[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "1 4 25\n",
+              "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 1 4 25."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<long long> or bounded fixture output",
+          "library": "vector<long long> or bounded fixture output",
+          "complexity": "O(n) time, O(n) result storage, O(1) extra scalar state excluding the result.",
+          "pitfall": "Do not square int values before widening.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Negative and positive",
+              "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int>a={-7,-3,2,4};int n=(int)a.size();std::vector<long long> out(n);int l=0,r=n-1;for(int w=n-1;w>=0;w--){long long x=(long long)a[l]*a[l],y=(long long)a[r]*a[r];if(x>y){out[w]=x;l++;}else{out[w]=y;r--;}}for(int i=0;i<n;i++){if(i)std::cout<<' ';std::cout<<out[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "4 9 16 49\n",
+              "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 4 9 16 49."
+            },
+            {
+              "label": "All negative",
+              "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int>a={-5,-2,-1};int n=(int)a.size();std::vector<long long> out(n);int l=0,r=n-1;for(int w=n-1;w>=0;w--){long long x=(long long)a[l]*a[l],y=(long long)a[r]*a[r];if(x>y){out[w]=x;l++;}else{out[w]=y;r--;}}for(int i=0;i<n;i++){if(i)std::cout<<' ';std::cout<<out[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "1 4 25\n",
+              "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 1 4 25."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list output; arbitrary-precision squares",
+          "library": "list output; arbitrary-precision squares",
+          "complexity": "O(n) time, O(n) result storage, O(1) extra scalar state excluding the result.",
+          "pitfall": "Sorting the squares costs O(n log n).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Negative and positive",
+              "code": "a=[-7,-3,2,4]\nl,r=0,len(a)-1\nout=[0]*len(a)\nfor w in range(len(a)-1,-1,-1):\n    x,y=a[l]*a[l],a[r]*a[r]\n    if x>y:out[w]=x;l+=1\n    else:out[w]=y;r-=1\nprint(*out)\n",
+              "illustrative_output": "4 9 16 49\n",
+              "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 4 9 16 49."
+            },
+            {
+              "label": "All negative",
+              "code": "a=[-5,-2,-1]\nl,r=0,len(a)-1\nout=[0]*len(a)\nfor w in range(len(a)-1,-1,-1):\n    x,y=a[l]*a[l],a[r]*a[r]\n    if x>y:out[w]=x;l+=1\n    else:out[w]=y;r-=1\nprint(*out)\n",
+              "illustrative_output": "1 4 25\n",
+              "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 1 4 25."
+            }
+          ]
+        },
+        "java": {
+          "overview": "long[] output and widened multiplication",
+          "library": "long[] output and widened multiplication",
+          "complexity": "O(n) time, O(n) result storage, O(1) extra scalar state excluding the result.",
+          "pitfall": "Do not use Math.abs(int) on Integer.MIN_VALUE as a safe magnitude.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Negative and positive",
+              "code": "public class Main{public static void main(String[] args){int[] a={-7,-3,2,4};int n=a.length;long[] out=new long[n];int l=0,r=n-1;for(int w=n-1;w>=0;w--){long x=(long)a[l]*a[l],y=(long)a[r]*a[r];if(x>y){out[w]=x;l++;}else{out[w]=y;r--;}}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(out[i]);}System.out.println();}}\n",
+              "illustrative_output": "4 9 16 49\n",
+              "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 4 9 16 49."
+            },
+            {
+              "label": "All negative",
+              "code": "public class Main{public static void main(String[] args){int[] a={-5,-2,-1};int n=a.length;long[] out=new long[n];int l=0,r=n-1;for(int w=n-1;w>=0;w--){long x=(long)a[l]*a[l],y=(long)a[r]*a[r];if(x>y){out[w]=x;l++;}else{out[w]=y;r--;}}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(out[i]);}System.out.println();}}\n",
+              "illustrative_output": "1 4 25\n",
+              "reasoning": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 1 4 25."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.11.v3.practice",
+        "question": "Predict the output of \"All negative\".",
+        "options": [
+          "4 9 16 49",
+          "No output",
+          "An error occurs",
+          "1 4 25"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Absolute magnitudes peak at a remaining endpoint.",
+          "The final unfilled slot is where the next largest square belongs."
+        ],
+        "explanation": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values. This case yields 1 4 25."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.11.v3.check",
+        "question": "Why fill the output from the end?",
+        "options": [
+          "The largest remaining square is selected first",
+          "The array must be descending",
+          "Squares preserve the sign of input",
+          "Every square is equal"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Absolute magnitudes peak at a remaining endpoint.",
+          "The final unfilled slot is where the next largest square belongs."
+        ],
+        "explanation": "In an ascending array of signed integers, the largest square is at one of the remaining endpoints. Compare squared endpoints and place the larger into the last unfilled result position. Move that endpoint inward. This produces sorted squares without sorting all squared values."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test zeros, equal absolute magnitudes and values whose squares exceed a 32-bit integer."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.12.v3",
+    "planning_id": "expand.pattern.two-pointers.12",
+    "title": "Counterexamples on unsorted data",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm.",
+    "concept_explanation": {
+      "title": "Counterexamples on unsorted data",
+      "text": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Counterexamples on unsorted data",
+      "Find another unsorted input where the optimized scan disagrees with exhaustive search; sort a copy or use a hash-based solution."
+    ],
+    "worked_example": {
+      "title": "Trace the pointer invariant",
+      "problem": "Compare the cases and reason before revealing.",
+      "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfast=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:fast=1;break\n    if s<9:l+=1\n    else:r-=1\nslow=int(any(a[i]+a[j]==9 for i in range(len(a)) for j in range(i+1,len(a))))\nprint(fast,slow)\n",
+      "expected_stdout": "1 1\n",
+      "explanation": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Sorted input",
+          "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfast=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:fast=1;break\n    if s<9:l+=1\n    else:r-=1\nslow=int(any(a[i]+a[j]==9 for i in range(len(a)) for j in range(i+1,len(a))))\nprint(fast,slow)\n",
+          "illustrative_output": "1 1\n",
+          "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 1 1."
+        },
+        {
+          "label": "Unsorted counterexample",
+          "code": "a=[2,7,4,1]\nl,r=0,len(a)-1\nfast=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:fast=1;break\n    if s<9:l+=1\n    else:r-=1\nslow=int(any(a[i]+a[j]==9 for i in range(len(a)) for j in range(i+1,len(a))))\nprint(fast,slow)\n",
+          "illustrative_output": "0 1\n",
+          "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 0 1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Array, separate exhaustive oracle",
+          "library": "Array, separate exhaustive oracle",
+          "complexity": "The pointer scan takes O(n); exhaustive enumeration takes O(n²). Only the latter is correct for arbitrary unsorted input in this comparison.",
+          "pitfall": "Avoid sorting away original index identity.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Sorted input",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,4,7},n=4;int l=0,r=n-1,fast=0,slow=0;while(l<r){long long s=(long long)a[l]+a[r];if(s==9){fast=1;break;}if(s<9)l++;else r--;}for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long long)a[i]+a[j]==9)slow=1;printf(\"%d %d\\n\",fast,slow);return 0;}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 1 1."
+            },
+            {
+              "label": "Unsorted counterexample",
+              "code": "#include <stdio.h>\nint main(void){int a[]={2,7,4,1},n=4;int l=0,r=n-1,fast=0,slow=0;while(l<r){long long s=(long long)a[l]+a[r];if(s==9){fast=1;break;}if(s<9)l++;else r--;}for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long long)a[i]+a[j]==9)slow=1;printf(\"%d %d\\n\",fast,slow);return 0;}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 0 1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector; std::sort if allowed",
+          "library": "vector; std::sort if allowed",
+          "complexity": "The pointer scan takes O(n); exhaustive enumeration takes O(n²). Only the latter is correct for arbitrary unsorted input in this comparison.",
+          "pitfall": "The optimized result is intentionally unreliable on unsorted input.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Sorted input",
+              "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int>a={1,2,4,7};int n=(int)a.size();int l=0,r=n-1,fast=0,slow=0;while(l<r){long long s=(long long)a[l]+a[r];if(s==9){fast=1;break;}if(s<9)l++;else r--;}for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long long)a[i]+a[j]==9)slow=1;std::cout<<fast<<\" \"<<slow<<\"\\n\";}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 1 1."
+            },
+            {
+              "label": "Unsorted counterexample",
+              "code": "#include <iostream>\n#include <vector>\nint main(){std::vector<int>a={2,7,4,1};int n=(int)a.size();int l=0,r=n-1,fast=0,slow=0;while(l<r){long long s=(long long)a[l]+a[r];if(s==9){fast=1;break;}if(s<9)l++;else r--;}for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long long)a[i]+a[j]==9)slow=1;std::cout<<fast<<\" \"<<slow<<\"\\n\";}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 0 1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list; sorted or a set-based approach",
+          "library": "list; sorted or a set-based approach",
+          "complexity": "The pointer scan takes O(n); exhaustive enumeration takes O(n²). Only the latter is correct for arbitrary unsorted input in this comparison.",
+          "pitfall": "The exhaustive oracle validates the original ordering independently.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Sorted input",
+              "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfast=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:fast=1;break\n    if s<9:l+=1\n    else:r-=1\nslow=int(any(a[i]+a[j]==9 for i in range(len(a)) for j in range(i+1,len(a))))\nprint(fast,slow)\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 1 1."
+            },
+            {
+              "label": "Unsorted counterexample",
+              "code": "a=[2,7,4,1]\nl,r=0,len(a)-1\nfast=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:fast=1;break\n    if s<9:l+=1\n    else:r-=1\nslow=int(any(a[i]+a[j]==9 for i in range(len(a)) for j in range(i+1,len(a))))\nprint(fast,slow)\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 0 1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[]; Arrays.sort or HashSet",
+          "library": "int[]; Arrays.sort or HashSet",
+          "complexity": "The pointer scan takes O(n); exhaustive enumeration takes O(n²). Only the latter is correct for arbitrary unsorted input in this comparison.",
+          "pitfall": "Do not report invalid algorithm output as a correct solution.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Sorted input",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,2,4,7};int n=a.length;int l=0,r=n-1,fast=0,slow=0;while(l<r){long s=(long)a[l]+a[r];if(s==9){fast=1;break;}if(s<9)l++;else r--;}for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long)a[i]+a[j]==9)slow=1;System.out.println(fast+\" \"+slow);}}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 1 1."
+            },
+            {
+              "label": "Unsorted counterexample",
+              "code": "public class Main{public static void main(String[] args){int[] a={2,7,4,1};int n=a.length;int l=0,r=n-1,fast=0,slow=0;while(l<r){long s=(long)a[l]+a[r];if(s==9){fast=1;break;}if(s<9)l++;else r--;}for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long)a[i]+a[j]==9)slow=1;System.out.println(fast+\" \"+slow);}}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 0 1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.12.v3.practice",
+        "question": "Predict the output of \"Unsorted counterexample\".",
+        "options": [
+          "0 1",
+          "1 1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The discarded endpoint might pair with an interior value.",
+          "Try tracing a too-small sum when the right endpoint is not maximal."
+        ],
+        "explanation": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm. This case yields 0 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.12.v3.check",
+        "question": "Which fact invalidates the sorted two-pointer elimination on arbitrary unsorted data?",
+        "options": [
+          "The pointers use integer indices",
+          "An endpoint need not be the smallest or largest remaining value",
+          "The sum can be calculated in constant time",
+          "There may be only one solution"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The discarded endpoint might pair with an interior value.",
+          "Try tracing a too-small sum when the right endpoint is not maximal."
+        ],
+        "explanation": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find another unsorted input where the optimized scan disagrees with exhaustive search; sort a copy or use a hash-based solution."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

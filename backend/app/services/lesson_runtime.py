@@ -29,6 +29,7 @@ from app.content.curriculum_manifest import (
 )
 from app.content.curriculum.registry import get_lesson_dict
 from app.content.curriculum_quarantine import is_servable
+from app.content.lesson_access import lesson_available, preview_enabled
 from app.content.world_registry import (
     ALL_WORLDS,
     get_world,
@@ -198,6 +199,22 @@ def get_activity_family(family_id: str) -> Optional[ActivityFamily]:
 # ─── Session Manager ─────────────────────────────────────────────────────
 
 
+
+def _available_runtime_lesson(lesson_id: str):
+    # Runtime and direct lesson routes share the same metadata gate.
+    if lesson_id.startswith("released-practice:"):
+        return None
+    lesson = get_lesson_by_id(lesson_id) or EXAMPLE_BY_ID.get(lesson_id) or get_lesson_dict(lesson_id)
+    if lesson is None:
+        return None
+    raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
+    return lesson if lesson_available(raw, lesson_id, preview=preview_enabled()) else None
+
+
+def _runtime_version(lesson, fallback="1.0.0"):
+    raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
+    return str(raw.get("content_version") or raw.get("version") or fallback)
+
 class LessonRuntime:
     """Manages lesson sessions with server-authoritative evaluation.
 
@@ -217,6 +234,10 @@ class LessonRuntime:
         version: str = "1.0.0",
     ) -> dict:
         """Start a new lesson session. Idempotent — returns existing if in progress."""
+        lesson = _available_runtime_lesson(lesson_id)
+        if lesson is None:
+            raise ValueError("Lesson is unavailable")
+        version = _runtime_version(lesson)
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
 
@@ -225,6 +246,8 @@ class LessonRuntime:
                 UUID(student_id), lesson_id
             )
             if existing:
+                if existing.content_version != version:
+                    raise ValueError("Lesson version changed; session migration required")
                 return {
                     "session_id": str(existing.id),
                     "lesson_id": existing.lesson_id,
@@ -238,18 +261,6 @@ class LessonRuntime:
                     "simulation_states": existing.simulation_states,
                     "completed": existing.completed,
                 }
-
-            # Validate lesson is servable (not quarantined)
-            if not is_servable(lesson_id):
-                raise ValueError(f"Lesson {lesson_id} is quarantined and cannot be served")
-
-            lesson = get_lesson_by_id(lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(lesson_id)
-            if lesson is None:
-                lesson = get_lesson_dict(lesson_id)
-            if lesson is None:
-                raise ValueError(f"Lesson {lesson_id} not found")
 
             new_session = await repo.create({
                 "user_id": UUID(student_id),
@@ -314,9 +325,7 @@ class LessonRuntime:
             if db_session is None:
                 return None, None, "session_not_found"
 
-            lesson = get_lesson_by_id(db_session.lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+            lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return {
                     "session_id": str(db_session.id),
@@ -332,8 +341,8 @@ class LessonRuntime:
                     "completed": db_session.completed,
                 }, None, "lesson_not_found"
 
-            steps = lesson.steps
-            if db_session.current_step_index >= len(steps):
+            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
+            if not 0 <= db_session.current_step_index < len(steps):
                 return {
                     "session_id": str(db_session.id),
                     "lesson_id": db_session.lesson_id,
@@ -386,8 +395,11 @@ class LessonRuntime:
             if str(db_session.user_id) != student_id:
                 return None, "session_ownership_mismatch"
 
-            if not is_servable(db_session.lesson_id):
+            lesson = _available_runtime_lesson(db_session.lesson_id)
+            if lesson is None:
                 return None, "lesson_quarantined"
+            if _runtime_version(lesson) != db_session.content_version:
+                return None, "lesson_version_changed"
 
             submission_id = action_payload.get("submission_id")
             if submission_id:
@@ -404,11 +416,7 @@ class LessonRuntime:
             if not is_servable(db_session.lesson_id):
                 return None, "lesson_quarantined"
 
-            lesson = get_lesson_by_id(db_session.lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
-            if lesson is None:
-                lesson = get_lesson_dict(db_session.lesson_id)
+            lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return None, "lesson_not_found"
 
@@ -464,54 +472,9 @@ class LessonRuntime:
             submissions = list(db_session.submissions or [])
             submissions.append({**submission.model_dump(mode="json"), "action": action})
 
-            # Persist scored evidence to PostgreSQL when result is scored
-            if result.correct is not None:
-                try:
-                    skill_id_val = (
-                        step.get("canonical_skill_id")
-                        if isinstance(step, dict)
-                        else getattr(step, "canonical_skill_id", None)
-                    ) or (
-                        (
-                            step.get("canonical_skill_ids", [None])[0]
-                            if isinstance(step, dict)
-                            else getattr(step, "canonical_skill_ids", [None])[0]
-                        )
-                        if (
-                            step.get("canonical_skill_ids")
-                            if isinstance(step, dict)
-                            else getattr(step, "canonical_skill_ids", None)
-                        )
-                        else None
-                    )
-                    skill_id_uuid = None
-                    if skill_id_val:
-                        try:
-                            skill_id_uuid = UUID(skill_id_val)
-                        except (ValueError, AttributeError):
-                            skill_id_uuid = None
-                    await self._persist_scored_evidence(
-                        session=session,
-                        user_id=db_session.user_id,
-                        skill_id=skill_id_uuid,
-                        question_id=step_id,
-                        submission_id=submission.submission_id,
-                        action_payload=action_payload,
-                        content_version="1.0",
-                        grading_version="1.0",
-                        language=(
-                            step.get("language", "python")
-                            if isinstance(step, dict)
-                            else getattr(step, "language", "python")
-                        ),
-                        passed=bool(result.correct),
-                        hints_used=db_session.hints_used.get(step_id, 0),
-                        attempt_number=attempt_number,
-                        score=result.score,
-                    )
-                except Exception:
-                    await session.rollback()
-                    raise
+            # Teaching runtime scores are formative, not independent encounters.
+            # Persist the session result below, not a second evidence or reward event.
+            # Independent assessment must use the canonical graded encounter writer.
 
             # Update session state
             db_session.submissions = submissions
@@ -622,11 +585,11 @@ class LessonRuntime:
             if state is None:
                 return None, "no_simulation_state"
 
-            lesson = get_lesson_by_id(db_session.lesson_id)
-            if lesson is None:
-                lesson = EXAMPLE_BY_ID.get(db_session.lesson_id)
+            lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return None, "lesson_not_found"
+            if _runtime_version(lesson) != db_session.content_version:
+                return None, "lesson_version_changed"
 
             steps = lesson.steps
             try:
@@ -634,7 +597,7 @@ class LessonRuntime:
             except (ValueError, IndexError):
                 return None, "invalid_step_id"
 
-            if step_index >= len(steps):
+            if step_index < 0 or step_index >= len(steps):
                 return None, "step_not_found"
 
             step = steps[step_index]
@@ -650,30 +613,31 @@ class LessonRuntime:
 
     # ── Evaluation ───────────────────────────────────────────────
 
-    def _evaluate_default_step(
-        self,
-        step: Any,
-        action: str,
-        action_payload: Dict[str, Any],
-    ) -> InteractionResult:
-        """Default evaluation for steps without a simulation engine."""
-        step_type = getattr(step, "step_type", "explain")
-
-        if step_type in ("predict_output", "fill_blank", "debug_choice"):
-            return self._evaluate_choice_step(step, action_payload)
-        if step_type in ("code_lab", "sql_lab"):
-            return self._evaluate_code_step(step, action_payload)
-        if step_type == "order_steps":
-            return self._evaluate_order_step(step, action_payload)
-
-        # Teaching interaction — no mastery awarded
-        return InteractionResult(
-            correct=None,
-            score=0.0,
-            max_score=0.0,
-            feedback="Teaching interaction recorded.",
-            next_state=LessonState.TRANSITIONING,
-        )
+    def _evaluate_default_step(self, step: Any, action: str, action_payload: Dict[str, Any]) -> InteractionResult:
+        """Only explicitly supported teaching actions can advance the lesson."""
+        data = step if isinstance(step, dict) else step.model_dump()
+        kind = data.get("step_type")
+        if kind in {"predict_output", "fill_blank", "debug_choice", "practice", "predict", "quiz", "assessment", "retrieve", "transfer"}:
+            if action not in {"submit_answer", "select_option", "predict_variable", "check_answer"}:
+                return InteractionResult(feedback="Submit an answer first.", next_state=LessonState.ACTING)
+            from app.services.lesson_service import _grade_step_answer
+            value = action_payload.get("selected_index", action_payload.get("predicted_value", action_payload.get("submitted_result")))
+            correct, feedback = _grade_step_answer(data, None if value is None else str(value))
+            return InteractionResult(correct=correct, score=1.0 if correct is True else 0.0,
+                feedback=feedback, next_state=LessonState.TRANSITIONING if correct is True else LessonState.FEEDBACK)
+        if kind == "order_steps":
+            order = action_payload.get("order")
+            key = data.get("correct_order")
+            if not isinstance(order, list) or not isinstance(key, list) or not key or not all(type(i) is int for i in order + key):
+                return InteractionResult(feedback="A supported ordering submission is required.", next_state=LessonState.ACTING)
+            correct = order == key
+            return InteractionResult(correct=correct, score=float(correct), feedback="Correct ordering." if correct else "Reconsider the order.",
+                next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK)
+        if kind in {"code_lab", "sql_lab", "build", "code", "debug"}:
+            return InteractionResult(feedback="This step requires a connected server grader. No result recorded.", next_state=LessonState.FEEDBACK)
+        if kind in {"explain", "discover", "intuition", "teach", "demonstrate"} and action in {"continue", "advance", "acknowledge"}:
+            return InteractionResult(max_score=0.0, feedback="Teaching step completed.", next_state=LessonState.TRANSITIONING)
+        return InteractionResult(feedback="This activity or action is not supported.", next_state=LessonState.ERROR)
 
     async def get_hint(
         self, session_id: str, step_id: str, *, student_id: str
@@ -691,9 +655,11 @@ class LessonRuntime:
             index = db_session.current_step_index
             if step_id != f"{db_session.lesson_id}_step_{index}":
                 return None, "invalid_step_id"
-            lesson = get_lesson_by_id(db_session.lesson_id) or EXAMPLE_BY_ID.get(db_session.lesson_id) or get_lesson_dict(db_session.lesson_id)
+            lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return None, "lesson_not_found"
+            if _runtime_version(lesson) != db_session.content_version:
+                return None, "lesson_version_changed"
             steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
             if not 0 <= index < len(steps):
                 return None, "step_not_found"

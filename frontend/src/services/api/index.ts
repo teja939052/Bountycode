@@ -10,7 +10,8 @@ import { captainByteApi } from "./captainByte.ts";
 import { codingApi, compilerApi } from "./coding.ts";
 import { questionsApi } from "./questions.ts";
 import { toolsApi } from "./tools.ts";
-import { companyMocksApi } from "./companyPrep.ts";
+import { companyMocksApi, companyPrepApi } from "./companyPrep.ts";
+import {companyLessonsApi} from "./companyLessons.ts";
 import { gamificationApi } from "./gamification.ts";
 import { enhancedApi, freePracticeApi } from "./enhanced.ts";
 import { studentApi } from "./student.ts";
@@ -51,6 +52,9 @@ import { journeyApi } from "./journey.ts";
 import { flatOverrides } from "./flatOverrides.ts";
 import { blogApi } from "./blog.ts";
 import { experienceApi } from "./experience.ts";
+import {academyApi} from "./academy.ts";
+import {tracksApi} from "./tracks.ts";
+import {examMemoriesApi} from "./examMemories.ts";
 
 const api = {
   auth: authApi,
@@ -67,6 +71,8 @@ const api = {
   questions: questionsApi,
   tools: toolsApi,
   companyMocks: companyMocksApi,
+  companyPrep: companyPrepApi,
+  companyLessons: companyLessonsApi,
   gamification: gamificationApi,
   enhanced: enhancedApi,
   freePractice: freePracticeApi,
@@ -133,9 +139,13 @@ const api = {
   lessonRuntime: lessonRuntimeApi,
   journey: journeyApi,
   experience: experienceApi,
+  academy: academyApi,
+  tracks: tracksApi,
+  examMemories: examMemoriesApi,
 };
 
 export default api;
+export {tracksApi};
 export {
   authApi,
   interviewApi,

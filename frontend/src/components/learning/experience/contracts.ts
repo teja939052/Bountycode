@@ -7,7 +7,7 @@ import type {Guidance} from '../ContextualCoach';
 export type Area='today'|'journey'|'practice'|'companies'|'assessments'|'interview'|'progress'|'profile';
 export type LinkTarget={area:Area;id?:string};
 export type Skill={id:string;title:string;domain:string;mastery:number|null;independent_count:number;status:'available'|'locked'|'mastered';reason:string;activity_id?:string};
-export type ActivityCard={id:string;title:string;domain:string;kind:string;minutes:number;reason:string;difficulty:string;launchable?:boolean};
+export type ActivityCard={id:string;title:string;domain:string;kind:string;minutes:number;reason:string;difficulty:string;launchable?:boolean;destination?:string};
 export type Target={id:string;company:string;role:string;deadline:string|null;readiness:Readiness;activities:ActivityCard[];blueprint_note:string};
 export type LearningBlock={kind:'explain';title:string;paragraphs:string[];example?:string;checklist?:string[]}|{kind:'program';frame:Frame;instructions:string[]}|{kind:'domain';view:LabView}|{kind:'question';question:QuestionView};
 export type Session={id:string;revision:number;title:string;skill:string;objective:string;reason:string;steps:{id:string;title:string;status:'done'|'current'|'upcoming'}[];current_id:string;block:LearningBlock;can_advance:boolean;completed:boolean;mode:'learning'|'repair'|'practice';coach_enabled:boolean};

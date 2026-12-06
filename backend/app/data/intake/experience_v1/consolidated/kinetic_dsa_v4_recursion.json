@@ -1,0 +1,1971 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.recursion.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.01.v3",
+    "planning_id": "expand.pattern.recursion.01",
+    "title": "Base case",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A base case answers a smallest valid problem directly. Factorial uses 0!=1; for n>0 use n times factorial(n-1). Each call must reach the base.",
+    "concept_explanation": {
+      "title": "Base case",
+      "text": "A base case answers a smallest valid problem directly. Factorial uses 0!=1; for n>0 use n times factorial(n-1). Each call must reach the base."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Base case",
+      "Validate nonnegative inputs and use a safe numeric range for factorial."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0]\nn=len(a)\ndef f(x):return 1 if x==0 else x*f(x-1)\nprint(f(a[0]))\n",
+      "expected_stdout": "1\n",
+      "explanation": "A base case answers a smallest valid problem directly. Factorial uses 0!=1; for n>0 use n times factorial(n-1). Each call must reach the base.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Zero",
+          "code": "a=[0]\nn=len(a)\ndef f(x):return 1 if x==0 else x*f(x-1)\nprint(f(a[0]))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The base returns 1."
+        },
+        {
+          "label": "Four",
+          "code": "a=[4]\nn=len(a)\ndef f(x):return 1 if x==0 else x*f(x-1)\nprint(f(a[0]))\n",
+          "illustrative_output": "24\n",
+          "reasoning": "4*3*2*1=24."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "O(n) calls and O(n) logical stack depth.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x==0?1:x*f(x-1);}\nint main(void){int a[1]={0};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The base returns 1."
+            },
+            {
+              "label": "Four",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x==0?1:x*f(x-1);}\nint main(void){int a[1]={4};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "24\n",
+              "reasoning": "4*3*2*1=24."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "O(n) calls and O(n) logical stack depth.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x==0?1:x*f(x-1);}\nint main(){std::vector<int> a={0};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The base returns 1."
+            },
+            {
+              "label": "Four",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x==0?1:x*f(x-1);}\nint main(){std::vector<int> a={4};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "24\n",
+              "reasoning": "4*3*2*1=24."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "O(n) calls and O(n) logical stack depth.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Zero",
+              "code": "a=[0]\nn=len(a)\ndef f(x):return 1 if x==0 else x*f(x-1)\nprint(f(a[0]))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The base returns 1."
+            },
+            {
+              "label": "Four",
+              "code": "a=[4]\nn=len(a)\ndef f(x):return 1 if x==0 else x*f(x-1)\nprint(f(a[0]))\n",
+              "illustrative_output": "24\n",
+              "reasoning": "4*3*2*1=24."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "O(n) calls and O(n) logical stack depth.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Zero",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x==0?1:x*f(x-1);}\npublic static void main(String[] args){int[] a={0};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The base returns 1."
+            },
+            {
+              "label": "Four",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x==0?1:x*f(x-1);}\npublic static void main(String[] args){int[] a={4};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "24\n",
+              "reasoning": "4*3*2*1=24."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.01.v3.practice",
+        "question": "Predict the exact output of \"Four\".",
+        "options": [
+          "1",
+          "24",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Multiplication needs an identity.",
+          "The recurrence stops at zero."
+        ],
+        "explanation": "4*3*2*1=24."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.01.v3.check",
+        "question": "Why is 0! equal to 1 in the recurrence?",
+        "options": [
+          "It is an invalid argument",
+          "It equals zero",
+          "It is the multiplicative identity for an empty product",
+          "It makes every result constant"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Multiplication needs an identity.",
+          "The recurrence stops at zero."
+        ],
+        "explanation": "A base case answers a smallest valid problem directly. Factorial uses 0!=1; for n>0 use n times factorial(n-1). Each call must reach the base."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Validate nonnegative inputs and use a safe numeric range for factorial."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.02.v3",
+    "planning_id": "expand.pattern.recursion.02",
+    "title": "Recursive progress",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Recursive progress is a strictly decreasing nonnegative measure. For repeatedly halving a positive number, x/2 is smaller than x, so the recursion reaches zero even without subtracting one each call.",
+    "concept_explanation": {
+      "title": "Recursive progress",
+      "text": "Recursive progress is a strictly decreasing nonnegative measure. For repeatedly halving a positive number, x/2 is smaller than x, so the recursion reaches zero even without subtracting one each call."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive progress",
+      "Find a nonterminating recursion and repair its progress rule."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[8]\nn=len(a)\ndef f(x):return 0 if x==0 else 1+f(x//2)\nprint(f(a[0]))\n",
+      "expected_stdout": "4\n",
+      "explanation": "Recursive progress is a strictly decreasing nonnegative measure. For repeatedly halving a positive number, x/2 is smaller than x, so the recursion reaches zero even without subtracting one each call.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Eight",
+          "code": "a=[8]\nn=len(a)\ndef f(x):return 0 if x==0 else 1+f(x//2)\nprint(f(a[0]))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "8,4,2,1 are four nonbase calls."
+        },
+        {
+          "label": "Zero",
+          "code": "a=[0]\nn=len(a)\ndef f(x):return 0 if x==0 else 1+f(x//2)\nprint(f(a[0]))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No nonbase call is needed."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "O(log(x+1)) calls and logical frames.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Eight",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x==0?0:1+f(x/2);}\nint main(void){int a[1]={8};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "8,4,2,1 are four nonbase calls."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x==0?0:1+f(x/2);}\nint main(void){int a[1]={0};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nonbase call is needed."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "O(log(x+1)) calls and logical frames.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Eight",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x==0?0:1+f(x/2);}\nint main(){std::vector<int> a={8};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "8,4,2,1 are four nonbase calls."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x==0?0:1+f(x/2);}\nint main(){std::vector<int> a={0};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nonbase call is needed."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "O(log(x+1)) calls and logical frames.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Eight",
+              "code": "a=[8]\nn=len(a)\ndef f(x):return 0 if x==0 else 1+f(x//2)\nprint(f(a[0]))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "8,4,2,1 are four nonbase calls."
+            },
+            {
+              "label": "Zero",
+              "code": "a=[0]\nn=len(a)\ndef f(x):return 0 if x==0 else 1+f(x//2)\nprint(f(a[0]))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nonbase call is needed."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "O(log(x+1)) calls and logical frames.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Eight",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x==0?0:1+f(x/2);}\npublic static void main(String[] args){int[] a={8};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "8,4,2,1 are four nonbase calls."
+            },
+            {
+              "label": "Zero",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x==0?0:1+f(x/2);}\npublic static void main(String[] args){int[] a={0};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nonbase call is needed."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.02.v3.practice",
+        "question": "Predict the exact output of \"Zero\".",
+        "options": [
+          "4",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Look at the next argument.",
+          "Integer halving of a positive value decreases it."
+        ],
+        "explanation": "No nonbase call is needed."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.02.v3.check",
+        "question": "Which measure proves termination?",
+        "options": [
+          "The output gets larger",
+          "The stack has unlimited space",
+          "The input changes type",
+          "The nonnegative current value strictly decreases"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Look at the next argument.",
+          "Integer halving of a positive value decreases it."
+        ],
+        "explanation": "Recursive progress is a strictly decreasing nonnegative measure. For repeatedly halving a positive number, x/2 is smaller than x, so the recursion reaches zero even without subtracting one each call."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find a nonterminating recursion and repair its progress rule."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.03.v3",
+    "planning_id": "expand.pattern.recursion.03",
+    "title": "Call stack",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Each active recursive call has its own parameters and local state. Printing before and after the recursive call reveals descent and unwinding. The same argument value is retained in its own frame.",
+    "concept_explanation": {
+      "title": "Call stack",
+      "text": "Each active recursive call has its own parameters and local state. Printing before and after the recursive call reveals descent and unwinding. The same argument value is retained in its own frame."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Call stack",
+      "Trace the complete call stack for f(3)."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2]\nn=len(a)\ndef f(x):\n    out.append(x)\n    if x:f(x-1)\n    out.append(x)\nout=[];f(a[0]);print(*out)\n",
+      "expected_stdout": "2 1 0 0 1 2\n",
+      "explanation": "Each active recursive call has its own parameters and local state. Printing before and after the recursive call reveals descent and unwinding. The same argument value is retained in its own frame.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two",
+          "code": "a=[2]\nn=len(a)\ndef f(x):\n    out.append(x)\n    if x:f(x-1)\n    out.append(x)\nout=[];f(a[0]);print(*out)\n",
+          "illustrative_output": "2 1 0 0 1 2\n",
+          "reasoning": "The second half prints during unwinding."
+        },
+        {
+          "label": "One",
+          "code": "a=[1]\nn=len(a)\ndef f(x):\n    out.append(x)\n    if x:f(x-1)\n    out.append(x)\nout=[];f(a[0]);print(*out)\n",
+          "illustrative_output": "1 0 0 1\n",
+          "reasoning": "Base prints twice, then caller resumes."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "O(n) calls and logical depth.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic void f(int x,int first){if(!first)putchar(32);printf(\"%d\",x);if(x)f(x-1,0);printf(\" %d\",x);}\nint main(void){int a[1]={2};int n=1;\nf(a[0],1);putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 1 0 0 1 2\n",
+              "reasoning": "The second half prints during unwinding."
+            },
+            {
+              "label": "One",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic void f(int x,int first){if(!first)putchar(32);printf(\"%d\",x);if(x)f(x-1,0);printf(\" %d\",x);}\nint main(void){int a[1]={1};int n=1;\nf(a[0],1);putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 0 0 1\n",
+              "reasoning": "Base prints twice, then caller resumes."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "O(n) calls and logical depth.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nvoid f(int x,bool first){if(!first)std::cout<<' ';std::cout<<x;if(x)f(x-1,false);std::cout<<' '<<x;}\nint main(){std::vector<int> a={2};int n=(int)a.size();\nf(a[0],true);std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 1 0 0 1 2\n",
+              "reasoning": "The second half prints during unwinding."
+            },
+            {
+              "label": "One",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nvoid f(int x,bool first){if(!first)std::cout<<' ';std::cout<<x;if(x)f(x-1,false);std::cout<<' '<<x;}\nint main(){std::vector<int> a={1};int n=(int)a.size();\nf(a[0],true);std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 0 0 1\n",
+              "reasoning": "Base prints twice, then caller resumes."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "O(n) calls and logical depth.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two",
+              "code": "a=[2]\nn=len(a)\ndef f(x):\n    out.append(x)\n    if x:f(x-1)\n    out.append(x)\nout=[];f(a[0]);print(*out)\n",
+              "illustrative_output": "2 1 0 0 1 2\n",
+              "reasoning": "The second half prints during unwinding."
+            },
+            {
+              "label": "One",
+              "code": "a=[1]\nn=len(a)\ndef f(x):\n    out.append(x)\n    if x:f(x-1)\n    out.append(x)\nout=[];f(a[0]);print(*out)\n",
+              "illustrative_output": "1 0 0 1\n",
+              "reasoning": "Base prints twice, then caller resumes."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "O(n) calls and logical depth.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two",
+              "code": "import java.util.*;\npublic class Main{static void f(int x,StringJoiner out){out.add(\"\"+x);if(x>0)f(x-1,out);out.add(\"\"+x);}\npublic static void main(String[] args){int[] a={2};int n=a.length;\nStringJoiner out=new StringJoiner(\" \");f(a[0],out);System.out.println(out);\n}}\n",
+              "illustrative_output": "2 1 0 0 1 2\n",
+              "reasoning": "The second half prints during unwinding."
+            },
+            {
+              "label": "One",
+              "code": "import java.util.*;\npublic class Main{static void f(int x,StringJoiner out){out.add(\"\"+x);if(x>0)f(x-1,out);out.add(\"\"+x);}\npublic static void main(String[] args){int[] a={1};int n=a.length;\nStringJoiner out=new StringJoiner(\" \");f(a[0],out);System.out.println(out);\n}}\n",
+              "illustrative_output": "1 0 0 1\n",
+              "reasoning": "Base prints twice, then caller resumes."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.03.v3.practice",
+        "question": "Predict the exact output of \"One\".",
+        "options": [
+          "2 1 0 0 1 2",
+          "No output",
+          "An error occurs",
+          "1 0 0 1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Distinguish caller and callee.",
+          "Execution resumes after the nested call."
+        ],
+        "explanation": "Base prints twice, then caller resumes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.03.v3.check",
+        "question": "Why does a caller still know its x after a recursive call?",
+        "options": [
+          "Its active frame retains local state",
+          "All calls use one global x",
+          "Recursion automatically sorts x",
+          "The base resets every caller"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Distinguish caller and callee.",
+          "Execution resumes after the nested call."
+        ],
+        "explanation": "Each active recursive call has its own parameters and local state. Printing before and after the recursive call reveals descent and unwinding. The same argument value is retained in its own frame."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace the complete call stack for f(3)."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.04.v3",
+    "planning_id": "expand.pattern.recursion.04",
+    "title": "Return propagation",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A recursive return value flows back into the caller's expression. For sum 1..n, base returns zero and each caller adds its own n to the returned smaller result.",
+    "concept_explanation": {
+      "title": "Return propagation",
+      "text": "A recursive return value flows back into the caller's expression. For sum 1..n, base returns zero and each caller adds its own n to the returned smaller result."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Return propagation",
+      "Trace return values for the sum of the first n odd numbers."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3]\nn=len(a)\ndef f(x):return 0 if x==0 else x+f(x-1)\nprint(f(a[0]))\n",
+      "expected_stdout": "6\n",
+      "explanation": "A recursive return value flows back into the caller's expression. For sum 1..n, base returns zero and each caller adds its own n to the returned smaller result.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three",
+          "code": "a=[3]\nn=len(a)\ndef f(x):return 0 if x==0 else x+f(x-1)\nprint(f(a[0]))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "3+(2+(1+0))=6."
+        },
+        {
+          "label": "Five",
+          "code": "a=[5]\nn=len(a)\ndef f(x):return 0 if x==0 else x+f(x-1)\nprint(f(a[0]))\n",
+          "illustrative_output": "15\n",
+          "reasoning": "Each caller contributes its argument."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "O(n) calls, O(n) logical stack.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x==0?0:x+f(x-1);}\nint main(void){int a[1]={3};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "3+(2+(1+0))=6."
+            },
+            {
+              "label": "Five",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x==0?0:x+f(x-1);}\nint main(void){int a[1]={5};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Each caller contributes its argument."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "O(n) calls, O(n) logical stack.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x==0?0:x+f(x-1);}\nint main(){std::vector<int> a={3};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "3+(2+(1+0))=6."
+            },
+            {
+              "label": "Five",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x==0?0:x+f(x-1);}\nint main(){std::vector<int> a={5};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Each caller contributes its argument."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "O(n) calls, O(n) logical stack.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three",
+              "code": "a=[3]\nn=len(a)\ndef f(x):return 0 if x==0 else x+f(x-1)\nprint(f(a[0]))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "3+(2+(1+0))=6."
+            },
+            {
+              "label": "Five",
+              "code": "a=[5]\nn=len(a)\ndef f(x):return 0 if x==0 else x+f(x-1)\nprint(f(a[0]))\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Each caller contributes its argument."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "O(n) calls, O(n) logical stack.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x==0?0:x+f(x-1);}\npublic static void main(String[] args){int[] a={3};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "3+(2+(1+0))=6."
+            },
+            {
+              "label": "Five",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x==0?0:x+f(x-1);}\npublic static void main(String[] args){int[] a={5};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Each caller contributes its argument."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.04.v3.practice",
+        "question": "Predict the exact output of \"Five\".",
+        "options": [
+          "15",
+          "6",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The caller uses the returned value.",
+          "Start at the base and unwind."
+        ],
+        "explanation": "Each caller contributes its argument."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.04.v3.check",
+        "question": "What does f(x-1) provide to f(x)?",
+        "options": [
+          "Only the next argument",
+          "The complete solution for the smaller subproblem",
+          "An unrelated global count",
+          "A new input array"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The caller uses the returned value.",
+          "Start at the base and unwind."
+        ],
+        "explanation": "A recursive return value flows back into the caller's expression. For sum 1..n, base returns zero and each caller adds its own n to the returned smaller result."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace return values for the sum of the first n odd numbers."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.05.v3",
+    "planning_id": "expand.pattern.recursion.05",
+    "title": "Recursive sum",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Recursive array sum treats [i,n) as the remaining subproblem. The empty suffix returns zero. Add a[i] to the recursive sum of the rest. Pass indices instead of copying slices.",
+    "concept_explanation": {
+      "title": "Recursive sum",
+      "text": "Recursive array sum treats [i,n) as the remaining subproblem. The empty suffix returns zero. Add a[i] to the recursive sum of the rest. Pass indices instead of copying slices."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive sum",
+      "Replace summation with recursive count of positive values."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3,-2,7]\nn=len(a)\ndef f(i):return 0 if i==n else a[i]+f(i+1)\nprint(f(0))\n",
+      "expected_stdout": "8\n",
+      "explanation": "Recursive array sum treats [i,n) as the remaining subproblem. The empty suffix returns zero. Add a[i] to the recursive sum of the rest. Pass indices instead of copying slices.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Signed",
+          "code": "a=[3,-2,7]\nn=len(a)\ndef f(i):return 0 if i==n else a[i]+f(i+1)\nprint(f(0))\n",
+          "illustrative_output": "8\n",
+          "reasoning": "All three values contribute."
+        },
+        {
+          "label": "Empty",
+          "code": "a=[]\nn=len(a)\ndef f(i):return 0 if i==n else a[i]+f(i+1)\nprint(f(0))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The base returns before indexing."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "O(n) visits, O(n) logical frames.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Signed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic long long f(const int*a,int n,int i){return i==n?0:(long long)a[i]+f(a,n,i+1);}\nint main(void){int a[3]={3,-2,7};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0)));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "All three values contribute."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic long long f(const int*a,int n,int i){return i==n?0:(long long)a[i]+f(a,n,i+1);}\nint main(void){int a[1]={0};int n=0;\nprintf(\"%lld\\n\",(long long)(f(a,n,0)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The base returns before indexing."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "O(n) visits, O(n) logical frames.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Signed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nlong long f(const std::vector<int>&a,int n,int i){return i==n?0:(long long)a[i]+f(a,n,i+1);}\nint main(){std::vector<int> a={3,-2,7};int n=(int)a.size();\nstd::cout<<(f(a,n,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "All three values contribute."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nlong long f(const std::vector<int>&a,int n,int i){return i==n?0:(long long)a[i]+f(a,n,i+1);}\nint main(){std::vector<int> a={};int n=(int)a.size();\nstd::cout<<(f(a,n,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The base returns before indexing."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "O(n) visits, O(n) logical frames.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Signed",
+              "code": "a=[3,-2,7]\nn=len(a)\ndef f(i):return 0 if i==n else a[i]+f(i+1)\nprint(f(0))\n",
+              "illustrative_output": "8\n",
+              "reasoning": "All three values contribute."
+            },
+            {
+              "label": "Empty",
+              "code": "a=[]\nn=len(a)\ndef f(i):return 0 if i==n else a[i]+f(i+1)\nprint(f(0))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The base returns before indexing."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "O(n) visits, O(n) logical frames.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Signed",
+              "code": "import java.util.*;\npublic class Main{static long f(int[]a,int n,int i){return i==n?0:(long)a[i]+f(a,n,i+1);}\npublic static void main(String[] args){int[] a={3,-2,7};int n=a.length;\nSystem.out.println(f(a,n,0));\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "All three values contribute."
+            },
+            {
+              "label": "Empty",
+              "code": "import java.util.*;\npublic class Main{static long f(int[]a,int n,int i){return i==n?0:(long)a[i]+f(a,n,i+1);}\npublic static void main(String[] args){int[] a={};int n=a.length;\nSystem.out.println(f(a,n,0));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The base returns before indexing."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.05.v3.practice",
+        "question": "Predict the exact output of \"Empty\".",
+        "options": [
+          "8",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The half-open suffix is empty at n.",
+          "Check the boundary before accessing the element."
+        ],
+        "explanation": "The base returns before indexing."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.05.v3.check",
+        "question": "Which base condition prevents out-of-bounds access?",
+        "options": [
+          "i==0",
+          "a[i]==0",
+          "i==n",
+          "n<0 always"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The half-open suffix is empty at n.",
+          "Check the boundary before accessing the element."
+        ],
+        "explanation": "Recursive array sum treats [i,n) as the remaining subproblem. The empty suffix returns zero. Add a[i] to the recursive sum of the rest. Pass indices instead of copying slices."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Replace summation with recursive count of positive values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.06.v3",
+    "planning_id": "expand.pattern.recursion.06",
+    "title": "Recursive search",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Recursive linear search checks current index, returns it on equality, otherwise asks the remaining suffix. The empty suffix returns -1. This preserves first-occurrence semantics.",
+    "concept_explanation": {
+      "title": "Recursive search",
+      "text": "Recursive linear search checks current index, returns it on equality, otherwise asks the remaining suffix. The empty suffix returns -1. This preserves first-occurrence semantics."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive search",
+      "Compare recursion and iterative search on an empty array and final-element match."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,2]\nn=len(a)\ndef f(i):\n    if i==n:return -1\n    if a[i]==2:return i\n    return f(i+1)\nprint(f(0))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Recursive linear search checks current index, returns it on equality, otherwise asks the remaining suffix. The empty suffix returns -1. This preserves first-occurrence semantics.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated",
+          "code": "a=[5,2,2]\nn=len(a)\ndef f(i):\n    if i==n:return -1\n    if a[i]==2:return i\n    return f(i+1)\nprint(f(0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The first match is index 1."
+        },
+        {
+          "label": "Missing",
+          "code": "a=[1,4,6]\nn=len(a)\ndef f(i):\n    if i==n:return -1\n    if a[i]==3:return i\n    return f(i+1)\nprint(f(0))\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "The suffix eventually becomes empty."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "O(n) worst-case calls, O(n) logical frames.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int i,int x){if(i==n)return -1;return a[i]==x?i:f(a,n,i+1,x);}\nint main(void){int a[3]={5,2,2};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0,2)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The first match is index 1."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int i,int x){if(i==n)return -1;return a[i]==x?i:f(a,n,i+1,x);}\nint main(void){int a[3]={1,4,6};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0,3)));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The suffix eventually becomes empty."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "O(n) worst-case calls, O(n) logical frames.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int i,int x){if(i==n)return -1;return a[i]==x?i:f(a,n,i+1,x);}\nint main(){std::vector<int> a={5,2,2};int n=(int)a.size();\nstd::cout<<(f(a,n,0,2))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The first match is index 1."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int i,int x){if(i==n)return -1;return a[i]==x?i:f(a,n,i+1,x);}\nint main(){std::vector<int> a={1,4,6};int n=(int)a.size();\nstd::cout<<(f(a,n,0,3))<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The suffix eventually becomes empty."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "O(n) worst-case calls, O(n) logical frames.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "a=[5,2,2]\nn=len(a)\ndef f(i):\n    if i==n:return -1\n    if a[i]==2:return i\n    return f(i+1)\nprint(f(0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The first match is index 1."
+            },
+            {
+              "label": "Missing",
+              "code": "a=[1,4,6]\nn=len(a)\ndef f(i):\n    if i==n:return -1\n    if a[i]==3:return i\n    return f(i+1)\nprint(f(0))\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The suffix eventually becomes empty."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "O(n) worst-case calls, O(n) logical frames.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int i,int x){if(i==n)return -1;return a[i]==x?i:f(a,n,i+1,x);}\npublic static void main(String[] args){int[] a={5,2,2};int n=a.length;\nSystem.out.println(f(a,n,0,2));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The first match is index 1."
+            },
+            {
+              "label": "Missing",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int i,int x){if(i==n)return -1;return a[i]==x?i:f(a,n,i+1,x);}\npublic static void main(String[] args){int[] a={1,4,6};int n=a.length;\nSystem.out.println(f(a,n,0,3));\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The suffix eventually becomes empty."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.06.v3.practice",
+        "question": "Predict the exact output of \"Missing\".",
+        "options": [
+          "1",
+          "No output",
+          "-1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The last legal index is n-1.",
+          "Return absence before dereferencing."
+        ],
+        "explanation": "The suffix eventually becomes empty."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.06.v3.check",
+        "question": "Why must the empty suffix check happen before reading a[i]?",
+        "options": [
+          "The target is always zero",
+          "Every array is sorted",
+          "Recursion requires negative indices",
+          "At i=n there is no valid element"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The last legal index is n-1.",
+          "Return absence before dereferencing."
+        ],
+        "explanation": "Recursive linear search checks current index, returns it on equality, otherwise asks the remaining suffix. The empty suffix returns -1. This preserves first-occurrence semantics."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare recursion and iterative search on an empty array and final-element match."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.07.v3",
+    "planning_id": "expand.pattern.recursion.07",
+    "title": "Divide and combine",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Divide-and-combine splits a nonempty range in half, obtains the maximum of each half and combines with max. A singleton is its own maximum. Unlike sequential recursion, balanced splitting has logarithmic depth.",
+    "concept_explanation": {
+      "title": "Divide and combine",
+      "text": "Divide-and-combine splits a nonempty range in half, obtains the maximum of each half and combines with max. A singleton is its own maximum. Unlike sequential recursion, balanced splitting has logarithmic depth."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Divide and combine",
+      "Derive a recursive minimum and discuss the empty-range contract."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3,8,-1,4]\nn=len(a)\ndef f(l,r):\n    if r-l==1:return a[l]\n    m=(l+r)//2;return max(f(l,m),f(m,r))\nprint(f(0,n))\n",
+      "expected_stdout": "8\n",
+      "explanation": "Divide-and-combine splits a nonempty range in half, obtains the maximum of each half and combines with max. A singleton is its own maximum. Unlike sequential recursion, balanced splitting has logarithmic depth.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[3,8,-1,4]\nn=len(a)\ndef f(l,r):\n    if r-l==1:return a[l]\n    m=(l+r)//2;return max(f(l,m),f(m,r))\nprint(f(0,n))\n",
+          "illustrative_output": "8\n",
+          "reasoning": "The left half contributes maximum 8."
+        },
+        {
+          "label": "Negative",
+          "code": "a=[-9,-4,-7]\nn=len(a)\ndef f(l,r):\n    if r-l==1:return a[l]\n    m=(l+r)//2;return max(f(l,m),f(m,r))\nprint(f(0,n))\n",
+          "illustrative_output": "-4\n",
+          "reasoning": "No artificial zero is introduced."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "Theta(n) work, O(log n) logical depth.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int l,int r){if(r-l==1)return a[l];int m=l+(r-l)/2,x=f(a,l,m),y=f(a,m,r);return x>y?x:y;}\nint main(void){int a[4]={3,8,-1,4};int n=4;\nprintf(\"%lld\\n\",(long long)(f(a,0,n)));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The left half contributes maximum 8."
+            },
+            {
+              "label": "Negative",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int l,int r){if(r-l==1)return a[l];int m=l+(r-l)/2,x=f(a,l,m),y=f(a,m,r);return x>y?x:y;}\nint main(void){int a[3]={-9,-4,-7};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,0,n)));\nreturn 0;}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "No artificial zero is introduced."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "Theta(n) work, O(log n) logical depth.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int l,int r){if(r-l==1)return a[l];int m=l+(r-l)/2;return std::max(f(a,l,m),f(a,m,r));}\nint main(){std::vector<int> a={3,8,-1,4};int n=(int)a.size();\nstd::cout<<(f(a,0,n))<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The left half contributes maximum 8."
+            },
+            {
+              "label": "Negative",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int l,int r){if(r-l==1)return a[l];int m=l+(r-l)/2;return std::max(f(a,l,m),f(a,m,r));}\nint main(){std::vector<int> a={-9,-4,-7};int n=(int)a.size();\nstd::cout<<(f(a,0,n))<<\"\\n\";\n}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "No artificial zero is introduced."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "Theta(n) work, O(log n) logical depth.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[3,8,-1,4]\nn=len(a)\ndef f(l,r):\n    if r-l==1:return a[l]\n    m=(l+r)//2;return max(f(l,m),f(m,r))\nprint(f(0,n))\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The left half contributes maximum 8."
+            },
+            {
+              "label": "Negative",
+              "code": "a=[-9,-4,-7]\nn=len(a)\ndef f(l,r):\n    if r-l==1:return a[l]\n    m=(l+r)//2;return max(f(l,m),f(m,r))\nprint(f(0,n))\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "No artificial zero is introduced."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "Theta(n) work, O(log n) logical depth.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int l,int r){if(r-l==1)return a[l];int m=l+(r-l)/2;return Math.max(f(a,l,m),f(a,m,r));}\npublic static void main(String[] args){int[] a={3,8,-1,4};int n=a.length;\nSystem.out.println(f(a,0,n));\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The left half contributes maximum 8."
+            },
+            {
+              "label": "Negative",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int l,int r){if(r-l==1)return a[l];int m=l+(r-l)/2;return Math.max(f(a,l,m),f(a,m,r));}\npublic static void main(String[] args){int[] a={-9,-4,-7};int n=a.length;\nSystem.out.println(f(a,0,n));\n}}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "No artificial zero is introduced."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.07.v3.practice",
+        "question": "Predict the exact output of \"Negative\".",
+        "options": [
+          "8",
+          "No output",
+          "An error occurs",
+          "-4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Each half is solved completely.",
+          "Use the same combine rule at every parent."
+        ],
+        "explanation": "No artificial zero is introduced."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.07.v3.check",
+        "question": "What is combined after solving both halves?",
+        "options": [
+          "The two returned maxima",
+          "The two midpoint indices",
+          "Every array index",
+          "Only the left result always"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Each half is solved completely.",
+          "Use the same combine rule at every parent."
+        ],
+        "explanation": "Divide-and-combine splits a nonempty range in half, obtains the maximum of each half and combines with max. A singleton is its own maximum. Unlike sequential recursion, balanced splitting has logarithmic depth."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Derive a recursive minimum and discuss the empty-range contract."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.08.v3",
+    "planning_id": "expand.pattern.recursion.08",
+    "title": "Recurrence tree",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A recurrence tree counts total calls across all branches. A full binary recursion with depth d has 2^(d+1)-1 calls including leaves. Its maximum active depth is only d+1.",
+    "concept_explanation": {
+      "title": "Recurrence tree",
+      "text": "A recurrence tree counts total calls across all branches. A full binary recursion with depth d has 2^(d+1)-1 calls including leaves. Its maximum active depth is only d+1."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recurrence tree",
+      "Draw recurrence tree for depth four and count leaves."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2]\nn=len(a)\ndef f(d):return 1 if d==0 else 1+f(d-1)+f(d-1)\nprint(f(a[0]))\n",
+      "expected_stdout": "7\n",
+      "explanation": "A recurrence tree counts total calls across all branches. A full binary recursion with depth d has 2^(d+1)-1 calls including leaves. Its maximum active depth is only d+1.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Depth two",
+          "code": "a=[2]\nn=len(a)\ndef f(d):return 1 if d==0 else 1+f(d-1)+f(d-1)\nprint(f(a[0]))\n",
+          "illustrative_output": "7\n",
+          "reasoning": "1+2+4=7 calls."
+        },
+        {
+          "label": "Depth three",
+          "code": "a=[3]\nn=len(a)\ndef f(d):return 1 if d==0 else 1+f(d-1)+f(d-1)\nprint(f(a[0]))\n",
+          "illustrative_output": "15\n",
+          "reasoning": "1+2+4+8=15 calls."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "Theta(2^d) calls, O(d) logical stack.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Depth two",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int d){return d==0?1:1+f(d-1)+f(d-1);}\nint main(void){int a[1]={2};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "1+2+4=7 calls."
+            },
+            {
+              "label": "Depth three",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int d){return d==0?1:1+f(d-1)+f(d-1);}\nint main(void){int a[1]={3};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "1+2+4+8=15 calls."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "Theta(2^d) calls, O(d) logical stack.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Depth two",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int d){return d==0?1:1+f(d-1)+f(d-1);}\nint main(){std::vector<int> a={2};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "1+2+4=7 calls."
+            },
+            {
+              "label": "Depth three",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int d){return d==0?1:1+f(d-1)+f(d-1);}\nint main(){std::vector<int> a={3};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "1+2+4+8=15 calls."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "Theta(2^d) calls, O(d) logical stack.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Depth two",
+              "code": "a=[2]\nn=len(a)\ndef f(d):return 1 if d==0 else 1+f(d-1)+f(d-1)\nprint(f(a[0]))\n",
+              "illustrative_output": "7\n",
+              "reasoning": "1+2+4=7 calls."
+            },
+            {
+              "label": "Depth three",
+              "code": "a=[3]\nn=len(a)\ndef f(d):return 1 if d==0 else 1+f(d-1)+f(d-1)\nprint(f(a[0]))\n",
+              "illustrative_output": "15\n",
+              "reasoning": "1+2+4+8=15 calls."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "Theta(2^d) calls, O(d) logical stack.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Depth two",
+              "code": "import java.util.*;\npublic class Main{static int f(int d){return d==0?1:1+f(d-1)+f(d-1);}\npublic static void main(String[] args){int[] a={2};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "1+2+4=7 calls."
+            },
+            {
+              "label": "Depth three",
+              "code": "import java.util.*;\npublic class Main{static int f(int d){return d==0?1:1+f(d-1)+f(d-1);}\npublic static void main(String[] args){int[] a={3};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "1+2+4+8=15 calls."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.08.v3.practice",
+        "question": "Predict the exact output of \"Depth three\".",
+        "options": [
+          "15",
+          "7",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Count calls level by level.",
+          "Depth tracks one active path."
+        ],
+        "explanation": "1+2+4+8=15 calls."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.08.v3.check",
+        "question": "Why is total work exponential while active depth is linear?",
+        "options": [
+          "Every branch is active simultaneously",
+          "Many branches execute sequentially at the same depth",
+          "The base case never runs",
+          "All branches are memoized"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count calls level by level.",
+          "Depth tracks one active path."
+        ],
+        "explanation": "A recurrence tree counts total calls across all branches. A full binary recursion with depth d has 2^(d+1)-1 calls including leaves. Its maximum active depth is only d+1."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw recurrence tree for depth four and count leaves."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.09.v3",
+    "planning_id": "expand.pattern.recursion.09",
+    "title": "Stack depth",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Maximum logical stack depth counts simultaneously active calls. A balanced split down to size one has depth floor/ceil log depending on branch; the deepest path follows the larger half. A singleton has one frame.",
+    "concept_explanation": {
+      "title": "Stack depth",
+      "text": "Maximum logical stack depth counts simultaneously active calls. A balanced split down to size one has depth floor/ceil log depending on branch; the deepest path follows the larger half. A singleton has one frame."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stack depth",
+      "Compare chain recursion and balanced recursion for n=1024."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[8]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x//2+x%2)\nprint(f(a[0]))\n",
+      "expected_stdout": "4\n",
+      "explanation": "Maximum logical stack depth counts simultaneously active calls. A balanced split down to size one has depth floor/ceil log depending on branch; the deepest path follows the larger half. A singleton has one frame.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Eight",
+          "code": "a=[8]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x//2+x%2)\nprint(f(a[0]))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Sizes 8,4,2,1."
+        },
+        {
+          "label": "Nine",
+          "code": "a=[9]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x//2+x%2)\nprint(f(a[0]))\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Sizes 9,5,3,2,1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "O(log n) depth and calls in this depth-measurement function.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Eight",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x<=1?1:1+f(x/2+x%2);}\nint main(void){int a[1]={8};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Sizes 8,4,2,1."
+            },
+            {
+              "label": "Nine",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x<=1?1:1+f(x/2+x%2);}\nint main(void){int a[1]={9};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Sizes 9,5,3,2,1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "O(log n) depth and calls in this depth-measurement function.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Eight",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x<=1?1:1+f(x/2+x%2);}\nint main(){std::vector<int> a={8};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Sizes 8,4,2,1."
+            },
+            {
+              "label": "Nine",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x<=1?1:1+f(x/2+x%2);}\nint main(){std::vector<int> a={9};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Sizes 9,5,3,2,1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "O(log n) depth and calls in this depth-measurement function.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Eight",
+              "code": "a=[8]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x//2+x%2)\nprint(f(a[0]))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Sizes 8,4,2,1."
+            },
+            {
+              "label": "Nine",
+              "code": "a=[9]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x//2+x%2)\nprint(f(a[0]))\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Sizes 9,5,3,2,1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "O(log n) depth and calls in this depth-measurement function.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Eight",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x<=1?1:1+f(x/2+x%2);}\npublic static void main(String[] args){int[] a={8};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Sizes 8,4,2,1."
+            },
+            {
+              "label": "Nine",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x<=1?1:1+f(x/2+x%2);}\npublic static void main(String[] args){int[] a={9};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Sizes 9,5,3,2,1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.09.v3.practice",
+        "question": "Predict the exact output of \"Nine\".",
+        "options": [
+          "4",
+          "5",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Follow the deepest active path.",
+          "Count frames, not just recursive edges."
+        ],
+        "explanation": "Sizes 9,5,3,2,1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.09.v3.check",
+        "question": "What is included in logical stack depth?",
+        "options": [
+          "All completed sibling calls",
+          "Only the caller at the root",
+          "The base frame as well as its active callers",
+          "All possible inputs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Follow the deepest active path.",
+          "Count frames, not just recursive edges."
+        ],
+        "explanation": "Maximum logical stack depth counts simultaneously active calls. A balanced split down to size one has depth floor/ceil log depending on branch; the deepest path follows the larger half. A singleton has one frame."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare chain recursion and balanced recursion for n=1024."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.10.v3",
+    "planning_id": "expand.pattern.recursion.10",
+    "title": "Exponential repetition",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Naive Fibonacci recursion repeats overlapping subproblems. Count calls rather than just the answer: T(0)=T(1)=1 and T(n)=1+T(n-1)+T(n-2). Memoization can avoid repeated evaluation.",
+    "concept_explanation": {
+      "title": "Exponential repetition",
+      "text": "Naive Fibonacci recursion repeats overlapping subproblems. Count calls rather than just the answer: T(0)=T(1)=1 and T(n)=1+T(n-1)+T(n-2). Memoization can avoid repeated evaluation."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exponential repetition",
+      "Instrument naive and memoized Fibonacci and compare distinct states."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x-1)+f(x-2)\nprint(f(a[0]))\n",
+      "expected_stdout": "9\n",
+      "explanation": "Naive Fibonacci recursion repeats overlapping subproblems. Count calls rather than just the answer: T(0)=T(1)=1 and T(n)=1+T(n-1)+T(n-2). Memoization can avoid repeated evaluation.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "n=4",
+          "code": "a=[4]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x-1)+f(x-2)\nprint(f(a[0]))\n",
+          "illustrative_output": "9\n",
+          "reasoning": "The recursive call tree has nine calls."
+        },
+        {
+          "label": "n=5",
+          "code": "a=[5]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x-1)+f(x-2)\nprint(f(a[0]))\n",
+          "illustrative_output": "15\n",
+          "reasoning": "Repeated subproblems expand the tree."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "Exponential calls, O(n) logical stack.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "n=4",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x<=1?1:1+f(x-1)+f(x-2);}\nint main(void){int a[1]={4};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "The recursive call tree has nine calls."
+            },
+            {
+              "label": "n=5",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x){return x<=1?1:1+f(x-1)+f(x-2);}\nint main(void){int a[1]={5};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Repeated subproblems expand the tree."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "Exponential calls, O(n) logical stack.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "n=4",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x<=1?1:1+f(x-1)+f(x-2);}\nint main(){std::vector<int> a={4};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "The recursive call tree has nine calls."
+            },
+            {
+              "label": "n=5",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x){return x<=1?1:1+f(x-1)+f(x-2);}\nint main(){std::vector<int> a={5};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Repeated subproblems expand the tree."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "Exponential calls, O(n) logical stack.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "n=4",
+              "code": "a=[4]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x-1)+f(x-2)\nprint(f(a[0]))\n",
+              "illustrative_output": "9\n",
+              "reasoning": "The recursive call tree has nine calls."
+            },
+            {
+              "label": "n=5",
+              "code": "a=[5]\nn=len(a)\ndef f(x):return 1 if x<=1 else 1+f(x-1)+f(x-2)\nprint(f(a[0]))\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Repeated subproblems expand the tree."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "Exponential calls, O(n) logical stack.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "n=4",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x<=1?1:1+f(x-1)+f(x-2);}\npublic static void main(String[] args){int[] a={4};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "The recursive call tree has nine calls."
+            },
+            {
+              "label": "n=5",
+              "code": "import java.util.*;\npublic class Main{static int f(int x){return x<=1?1:1+f(x-1)+f(x-2);}\npublic static void main(String[] args){int[] a={5};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "15\n",
+              "reasoning": "Repeated subproblems expand the tree."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.10.v3.practice",
+        "question": "Predict the exact output of \"n=5\".",
+        "options": [
+          "9",
+          "No output",
+          "15",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Both F(n-1) and F(n-2) can ask for F(n-3).",
+          "Cache by the subproblem's argument."
+        ],
+        "explanation": "Repeated subproblems expand the tree."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.10.v3.check",
+        "question": "What causes redundant work in naive Fibonacci?",
+        "options": [
+          "Each subproblem is unique",
+          "The array is sorted",
+          "Only one branch is called",
+          "The same subproblem is recomputed on multiple branches"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Both F(n-1) and F(n-2) can ask for F(n-3).",
+          "Cache by the subproblem's argument."
+        ],
+        "explanation": "Naive Fibonacci recursion repeats overlapping subproblems. Count calls rather than just the answer: T(0)=T(1)=1 and T(n)=1+T(n-1)+T(n-2). Memoization can avoid repeated evaluation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Instrument naive and memoized Fibonacci and compare distinct states."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.recursion.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.recursion.11.v3",
+    "planning_id": "expand.pattern.recursion.11",
+    "title": "Tail recursion caveat",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Tail recursion places the recursive call in final position, carrying an accumulator. This form can be converted to a loop, but the four languages do not all guarantee tail-call optimization. A loop avoids growing logical frames.",
+    "concept_explanation": {
+      "title": "Tail recursion caveat",
+      "text": "Tail recursion places the recursive call in final position, carrying an accumulator. This form can be converted to a loop, but the four languages do not all guarantee tail-call optimization. A loop avoids growing logical frames."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Tail recursion caveat",
+      "Rewrite accumulator factorial as an iterative loop."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4]\nn=len(a)\ndef f(x,acc):return acc if x==0 else f(x-1,acc+x)\nprint(f(a[0],0))\n",
+      "expected_stdout": "10\n",
+      "explanation": "Tail recursion places the recursive call in final position, carrying an accumulator. This form can be converted to a loop, but the four languages do not all guarantee tail-call optimization. A loop avoids growing logical frames.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Four",
+          "code": "a=[4]\nn=len(a)\ndef f(x,acc):return acc if x==0 else f(x-1,acc+x)\nprint(f(a[0],0))\n",
+          "illustrative_output": "10\n",
+          "reasoning": "The accumulator reaches 10."
+        },
+        {
+          "label": "Zero",
+          "code": "a=[0]\nn=len(a)\ndef f(x,acc):return acc if x==0 else f(x-1,acc+x)\nprint(f(a[0],0))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The initial accumulator returns."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "library": "C: recursive functions and explicit parameters; local variables are automatic storage. No guaranteed tail-call elimination.",
+          "complexity": "O(n) calls, O(n) logical frames unless optimized.",
+          "pitfall": "Prove base and progress; validate input bounds.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Four",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x,int acc){return x==0?acc:f(x-1,acc+x);}\nint main(void){int a[1]={4};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0],0)));\nreturn 0;}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "The accumulator reaches 10."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int x,int acc){return x==0?acc:f(x-1,acc+x);}\nint main(void){int a[1]={0};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0],0)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The initial accumulator returns."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "library": "C++: recursive functions with values or references; vector for explicit stack if recursion is too deep.",
+          "complexity": "O(n) calls, O(n) logical frames unless optimized.",
+          "pitfall": "Avoid passing whole vectors by value unnecessarily.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Four",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x,int acc){return x==0?acc:f(x-1,acc+x);}\nint main(){std::vector<int> a={4};int n=(int)a.size();\nstd::cout<<(f(a[0],0))<<\"\\n\";\n}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "The accumulator reaches 10."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int x,int acc){return x==0?acc:f(x-1,acc+x);}\nint main(){std::vector<int> a={0};int n=(int)a.size();\nstd::cout<<(f(a[0],0))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The initial accumulator returns."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "library": "Python: def, recursive frames, recursion limit; explicit stack for large depth.",
+          "complexity": "O(n) calls, O(n) logical frames unless optimized.",
+          "pitfall": "Avoid slicing recursively when claiming constant per-call work.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Four",
+              "code": "a=[4]\nn=len(a)\ndef f(x,acc):return acc if x==0 else f(x-1,acc+x)\nprint(f(a[0],0))\n",
+              "illustrative_output": "10\n",
+              "reasoning": "The accumulator reaches 10."
+            },
+            {
+              "label": "Zero",
+              "code": "a=[0]\nn=len(a)\ndef f(x,acc):return acc if x==0 else f(x-1,acc+x)\nprint(f(a[0],0))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The initial accumulator returns."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "library": "Java: static methods and JVM frames; deep recursion can cause StackOverflowError.",
+          "complexity": "O(n) calls, O(n) logical frames unless optimized.",
+          "pitfall": "Do not assume the JVM removes tail-recursive frames.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Four",
+              "code": "import java.util.*;\npublic class Main{static int f(int x,int acc){return x==0?acc:f(x-1,acc+x);}\npublic static void main(String[] args){int[] a={4};int n=a.length;\nSystem.out.println(f(a[0],0));\n}}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "The accumulator reaches 10."
+            },
+            {
+              "label": "Zero",
+              "code": "import java.util.*;\npublic class Main{static int f(int x,int acc){return x==0?acc:f(x-1,acc+x);}\npublic static void main(String[] args){int[] a={0};int n=a.length;\nSystem.out.println(f(a[0],0));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The initial accumulator returns."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.11.v3.practice",
+        "question": "Predict the exact output of \"Zero\".",
+        "options": [
+          "10",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A tail call has no pending arithmetic.",
+          "Language and runtime guarantees determine stack behavior."
+        ],
+        "explanation": "The initial accumulator returns."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.recursion.11.v3.check",
+        "question": "Can tail recursion always be assumed to use constant stack space?",
+        "options": [
+          "No, optimization is not universally guaranteed",
+          "Yes in all four languages",
+          "Yes for all recursive functions",
+          "Only when the answer is zero"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A tail call has no pending arithmetic.",
+          "Language and runtime guarantees determine stack behavior."
+        ],
+        "explanation": "Tail recursion places the recursive call in final position, carrying an accumulator. This form can be converted to a loop, but the four languages do not all guarantee tail-call optimization. A loop avoids growing logical frames."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Rewrite accumulator factorial as an iterative loop."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

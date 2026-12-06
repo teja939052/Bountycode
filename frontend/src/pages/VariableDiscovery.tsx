@@ -161,17 +161,18 @@ const VariableDiscovery = () => {
     setOutput("");
     setCheckResult(null);
     try {
-      const result = await api.post("/api/v1/compiler/execute", {
+      const result = await api.compiler.executeCode({
         code,
         language: sandbox.language,
         stdin: "",
         timeout: 10,
       });
       if (result.success) {
-        setOutput(result.stdout || "(no output)");
+        setOutput(result.stdout ?? result.output ?? "(no output)");
       } else {
         setOutput(result.stderr || result.error || "Execution failed");
       }
+      return result;
     } catch (err: any) {
       setOutput(err.message || "Failed to execute");
     } finally {
@@ -182,7 +183,7 @@ const VariableDiscovery = () => {
   const checkSandboxAnswer = useCallback(async () => {
     const expected = sandbox.test_cases[0].expected_output.trim();
     const result = await handleRunCode();
-    const actual = (result?.stdout || "").trim();
+    const actual = (result?.stdout ?? result?.output ?? "").trim();
     const passed = result?.success === true && actual === expected;
     setCheckResult(passed ? "pass" : "fail");
   }, [handleRunCode, sandbox.test_cases]);
@@ -190,7 +191,7 @@ const VariableDiscovery = () => {
   const checkTransferAnswer = useCallback(async () => {
     const expected = transfer.expected_output.trim();
     const result = await handleRunCode();
-    const actual = (result?.stdout || "").trim();
+    const actual = (result?.stdout ?? result?.output ?? "").trim();
     const passed = result?.success === true && actual === expected;
     setCheckResult(passed ? "pass" : "fail");
     if (passed) {
@@ -220,20 +221,9 @@ const VariableDiscovery = () => {
   };
 
   const handleCompleteLesson = useCallback(async () => {
-    setCompleting(true);
-    try {
-      const result = await api.post("/api/v1/learning/lesson/variable-discovery/complete", {});
-      setXpResult(result);
-      setPhase("celebration");
-      window.dispatchEvent(
-        new CustomEvent("xp-gained", { detail: { xp: result.xp_gained || content.xp_reward } })
-      );
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setCompleting(false);
-    }
-  }, [content.xp_reward]);
+    setXpResult(null);
+    setPhase("celebration");
+  }, []);
 
   const resetSandbox = () => {
     setCode(sandbox.starter_code);
@@ -733,7 +723,7 @@ const VariableDiscovery = () => {
                 transition={{ delay: 0.3 }}
               >
                 <p className="text-3xl font-bold text-green-600">
-                  +{xpResult?.xp_gained || content.xp_reward}
+                  Formative practice finished
                 </p>
                 <p className="text-xs text-brand-muted font-mono">XP EARNED</p>
               </motion.div>

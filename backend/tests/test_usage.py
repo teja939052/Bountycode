@@ -1,221 +1,110 @@
-"""Tests for usage tracking and free-tier enforcement."""
-
-import pytest
+"""Usage tests migrated from removed Mongo collection mocks to the SQLAlchemy contract."""
 from datetime import datetime, timezone, timedelta
-from bson import ObjectId
-from app.services.usage import check_and_reset_monthly_usage, can_use_feature, mark_feature_used
-from app.config import get_settings
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+from uuid import uuid4
+import pytest
+from app.services import usage
 
+@pytest.fixture
+def setup(monkeypatch):
+    now=datetime.now(timezone.utc)
+    user=SimpleNamespace(id=uuid4(),plan="free",monthly_reset_date=now,
+        interviews_used=0,resumes_used=0,aptitude_used=0,daily_usage={"other":42})
+    session=SimpleNamespace(commit=AsyncMock())
+    class Context:
+        async def __aenter__(self): return session
+        async def __aexit__(self,*args): return False
+    monkeypatch.setattr(usage,"get_session_factory",lambda:Context)
+    locked=AsyncMock(return_value=user)
+    monkeypatch.setattr(usage,"_locked",locked)
+    return user,session,locked
 
-class TestCheckAndResetMonthlyUsage:
-    """Tests for monthly usage reset logic."""
+@pytest.mark.asyncio
+async def test_no_reset_for_new_user(setup):
+    user,session,_=setup
+    user.monthly_reset_date=None
+    result=await usage.check_and_reset_monthly_usage(str(user.id))
+    assert result["monthly_reset_date"] is not None
+    session.commit.assert_awaited_once()
 
-    @pytest.mark.asyncio
-    async def test_no_reset_for_new_user(self, mocker):
-        mock_user = {
-            "id": "507f1f77bcf86cd799439011",
-            "plan": "free",
-            "monthly_reset_date": None,
-            "interviews_used": 0,
-        }
-        mock_update = mocker.AsyncMock()
-        mock_collection = mocker.AsyncMock()
-        mock_collection.update_one = mock_update
-        mocker.patch(
-            "app.services.usage.users_collection",
-            mock_collection,
-        )
+@pytest.mark.asyncio
+async def test_no_reset_for_pro_user(setup):
+    user,_,_=setup
+    user.plan="pro"; user.monthly_reset_date=datetime.now(timezone.utc)-timedelta(days=60); user.interviews_used=100
+    before=user.monthly_reset_date
+    result=await usage.check_and_reset_monthly_usage(str(user.id))
+    assert result["interviews_used"]==100 and result["monthly_reset_date"]==before
 
-        result = await check_and_reset_monthly_usage(mock_user)
+@pytest.mark.asyncio
+async def test_reset_when_month_changed(setup):
+    user,_,_=setup
+    user.monthly_reset_date=datetime.now(timezone.utc)-timedelta(days=40)
+    user.interviews_used=3;user.resumes_used=3;user.aptitude_used=5
+    user.daily_usage={"other":42,usage._KEY:{"company_mocks_used":1,"predictions_used":3,"question_bank_used":5,"streak_repairs_used":1}}
+    before=user.monthly_reset_date
+    result=await usage.check_and_reset_monthly_usage(str(user.id))
+    assert result["monthly_reset_date"]>before
+    for key in usage._COUNTERS.values(): assert result[key]==0
+    assert user.daily_usage["other"]==42
 
-        assert result["monthly_reset_date"] is not None
-        mock_update.assert_called_once()
+@pytest.mark.asyncio
+async def test_no_reset_within_same_month(setup):
+    user,_,_=setup
+    user.interviews_used=1; before=user.monthly_reset_date
+    result=await usage.check_and_reset_monthly_usage(str(user.id))
+    assert result["interviews_used"]==1 and user.monthly_reset_date==before
 
-    @pytest.mark.asyncio
-    async def test_no_reset_for_pro_user(self, mocker):
-        now = datetime.now(timezone.utc)
-        last_reset = now - timedelta(days=60)
-        mock_user = {
-            "id": "507f1f77bcf86cd799439011",
-            "plan": "pro",
-            "monthly_reset_date": last_reset,
-            "interviews_used": 100,
-        }
+@pytest.mark.asyncio
+@pytest.mark.parametrize("plan",["pro","lifetime"])
+async def test_premium_user_can_use_known_feature(setup,plan):
+    user,_,_=setup
+    user.plan=plan;user.interviews_used=999
+    assert await usage.can_use_feature(str(user.id),"interview")== (True,"")
 
-        result = await check_and_reset_monthly_usage(mock_user)
+@pytest.mark.asyncio
+@pytest.mark.parametrize("feature",["interview","resume","aptitude"])
+async def test_free_user_at_and_over_limit(setup,feature):
+    user,_,_=setup
+    key=usage._COUNTERS[feature];limit=usage._limits()[feature]
+    for delta in (0,1):
+        setattr(user,key,limit+delta)
+        allowed,message=await usage.can_use_feature(str(user.id),feature)
+        assert not allowed and "limit" in message.lower()
 
-        assert result["interviews_used"] == 100
-        assert result["monthly_reset_date"] == last_reset
+@pytest.mark.asyncio
+async def test_free_user_within_limit(setup):
+    user,_,_=setup
+    user.interviews_used=0
+    assert await usage.can_use_feature(str(user.id),"interview")==(True,"")
 
-    @pytest.mark.asyncio
-    async def test_reset_when_month_changed(self, mocker):
-        last_month = datetime.now(timezone.utc) - timedelta(days=40)
-        mock_user = {
-            "id": "507f1f77bcf86cd799439011",
-            "plan": "free",
-            "monthly_reset_date": last_month,
-            "interviews_used": 3,
-            "resumes_used": 3,
-            "aptitude_used": 5,
-            "cover_letters_used": 3,
-            "company_mocks_used": 1,
-            "predictions_used": 3,
-            "question_bank_used": 5,
-            "streak_repairs_used": 1,
-        }
-        mock_update = mocker.AsyncMock()
-        mock_collection = mocker.AsyncMock()
-        mock_collection.update_one = mock_update
-        mocker.patch(
-            "app.services.usage.users_collection",
-            mock_collection,
-        )
+@pytest.mark.asyncio
+async def test_unknown_feature_and_user_denied(setup):
+    user,_,locked=setup
+    assert not (await usage.can_use_feature(str(user.id),"unknown_feature"))[0]
+    locked.return_value=None
+    assert not (await usage.can_use_feature(str(user.id),"interview"))[0]
 
-        result = await check_and_reset_monthly_usage(mock_user)
+@pytest.mark.asyncio
+async def test_mark_feature_used_increments_column_and_json_counter(setup):
+    user,session,_=setup
+    await usage.mark_feature_used(str(user.id),"interview")
+    await usage.mark_feature_used(str(user.id),"question_bank")
+    assert user.interviews_used==1
+    assert user.daily_usage[usage._KEY]["question_bank_used"]==1
+    assert user.daily_usage["other"]==42
+    assert session.commit.await_count==2
 
-        assert result["interviews_used"] == 0
-        assert result["resumes_used"] == 0
-        assert result["aptitude_used"] == 0
-        mock_update.assert_called_once()
+@pytest.mark.asyncio
+async def test_mark_feature_used_does_not_increment_for_pro(setup):
+    user,_,_=setup
+    user.plan="pro";user.interviews_used=100
+    await usage.mark_feature_used(str(user.id),"interview")
+    assert user.interviews_used==100
 
-    @pytest.mark.asyncio
-    async def test_no_reset_within_same_month(self, mocker):
-        now = datetime.now(timezone.utc)
-        mock_user = {
-            "id": "507f1f77bcf86cd799439011",
-            "plan": "free",
-            "monthly_reset_date": now,
-            "interviews_used": 1,
-        }
-        mock_update = mocker.AsyncMock()
-        mock_collection = mocker.AsyncMock()
-        mock_collection.update_one = mock_update
-        mocker.patch(
-            "app.services.usage.users_collection",
-            mock_collection,
-        )
-
-        result = await check_and_reset_monthly_usage(mock_user)
-
-        assert result["interviews_used"] == 1
-        mock_update.assert_not_called()
-
-    @pytest.mark.asyncio
-    async def test_monthly_reset_date_updated(self, mocker):
-        last_month = datetime.now(timezone.utc) - timedelta(days=40)
-        mock_user = {
-            "id": "507f1f77bcf86cd799439011",
-            "plan": "free",
-            "monthly_reset_date": last_month,
-            "interviews_used": 3,
-        }
-        mock_update = mocker.AsyncMock()
-        mock_collection = mocker.AsyncMock()
-        mock_collection.update_one = mock_update
-        mocker.patch(
-            "app.services.usage.users_collection",
-            mock_collection,
-        )
-
-        result = await check_and_reset_monthly_usage(mock_user)
-
-        assert result["monthly_reset_date"] > last_month
-
-
-class TestCanUseFeature:
-    """Tests for feature access control."""
-
-    def test_pro_user_can_use_any_feature(self):
-        user = {"plan": "pro", "interviews_used": 999}
-        can_use, message = can_use_feature(user, "interview")
-        assert can_use is True
-        assert message == ""
-
-    def test_lifetime_user_can_use_any_feature(self):
-        user = {"plan": "lifetime", "interviews_used": 999}
-        can_use, message = can_use_feature(user, "interview")
-        assert can_use is True
-        assert message == ""
-
-    def test_free_user_within_limit(self):
-        user = {"plan": "free", "interviews_used": 1}
-        can_use, message = can_use_feature(user, "interview")
-        assert can_use is True
-
-    def test_free_user_at_limit(self):
-        settings = get_settings()
-        user = {"plan": "free", "interviews_used": settings.FREE_TIER_INTERVIEW_LIMIT}
-        can_use, message = can_use_feature(user, "interview")
-        assert can_use is False
-        assert "limit" in message.lower() or "upgrade" in message.lower()
-
-    def test_free_user_over_limit(self):
-        settings = get_settings()
-        user = {"plan": "free", "interviews_used": settings.FREE_TIER_INTERVIEW_LIMIT + 1}
-        can_use, message = can_use_feature(user, "interview")
-        assert can_use is False
-
-    def test_resume_feature_limit(self):
-        settings = get_settings()
-        user = {"plan": "free", "resumes_used": settings.FREE_TIER_RESUME_LIMIT}
-        can_use, message = can_use_feature(user, "resume")
-        assert can_use is False
-
-    def test_unknown_feature_denied(self):
-        user = {"plan": "free", "interviews_used": 0}
-        can_use, message = can_use_feature(user, "unknown_feature")
-        assert can_use is False
-
-
-class TestMarkFeatureUsed:
-    """Tests for mark_feature_used function."""
-
-    @pytest.mark.asyncio
-    async def test_mark_feature_used_increments_counter(self, mocker):
-        mock_user_id = "507f1f77bcf86cd799439011"
-        mock_update = mocker.AsyncMock()
-        mock_find = mocker.AsyncMock(
-            return_value={
-                "_id": ObjectId(mock_user_id),
-                "plan": "free",
-                "email": "test@example.com",
-                "name": "Test",
-                "interviews_used": 0,
-            }
-        )
-        mock_collection = mocker.AsyncMock()
-        mock_collection.update_one = mock_update
-        mock_collection.find_one = mock_find
-        mocker.patch(
-            "app.services.usage.users_collection",
-            mock_collection,
-        )
-
-        await mark_feature_used(mock_user_id, "interview")
-
-        mock_update.assert_called_once()
-        call_args = mock_update.call_args
-        assert call_args[0][0] == {"_id": ObjectId(mock_user_id)}
-
-    @pytest.mark.asyncio
-    async def test_mark_feature_used_does_not_increment_for_pro(self, mocker):
-        mock_user_id = "507f1f77bcf86cd799439011"
-        mock_find = mocker.AsyncMock(
-            return_value={
-                "_id": ObjectId(mock_user_id),
-                "plan": "pro",
-                "email": "test@example.com",
-                "name": "Test",
-                "interviews_used": 100,
-            }
-        )
-        mock_collection = mocker.AsyncMock()
-        mock_collection.find_one = mock_find
-        mocker.patch(
-            "app.services.usage.users_collection",
-            mock_collection,
-        )
-
-        await mark_feature_used(mock_user_id, "interview")
-
-        mock_find.assert_called_once()
+@pytest.mark.asyncio
+async def test_auth_context_survives_monthly_usage_refresh(setup):
+    user,_,_=setup
+    result=await usage.check_and_reset_monthly_usage({"id":str(user.id),"email":"student@example.com","is_admin":False,"role":None})
+    assert result["email"]=="student@example.com" and result["is_admin"] is False and result["role"] is None
+    assert result["interviews_limit"]==usage._limits()["interview"]

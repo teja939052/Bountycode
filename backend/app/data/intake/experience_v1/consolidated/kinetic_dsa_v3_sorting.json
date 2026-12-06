@@ -1,0 +1,2150 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.sorting.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.01.v3",
+    "planning_id": "expand.pattern.sorting.01",
+    "title": "Bubble sort",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Bubble sort repeatedly compares adjacent values and swaps inversions. After a full pass, the largest remaining value reaches the end. If a pass swaps nothing, the array is already sorted.",
+    "concept_explanation": {
+      "title": "Bubble sort",
+      "text": "Bubble sort repeatedly compares adjacent values and swaps inversions. After a full pass, the largest remaining value reaches the end. If a pass swaps nothing, the array is already sorted."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bubble sort",
+      "Count swaps and comparisons on sorted and reverse-sorted arrays."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,1,4,2]\nn=len(a)\nfor e in range(n-1,0,-1):\n    changed=False\n    for i in range(e):\n        if a[i]>a[i+1]:a[i],a[i+1]=a[i+1],a[i];changed=True\n    if not changed:break\nprint(*a)\n",
+      "expected_stdout": "1 2 4 5\n",
+      "explanation": "Bubble sort repeatedly compares adjacent values and swaps inversions. After a full pass, the largest remaining value reaches the end. If a pass swaps nothing, the array is already sorted.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Unsorted",
+          "code": "a=[5,1,4,2]\nn=len(a)\nfor e in range(n-1,0,-1):\n    changed=False\n    for i in range(e):\n        if a[i]>a[i+1]:a[i],a[i+1]=a[i+1],a[i];changed=True\n    if not changed:break\nprint(*a)\n",
+          "illustrative_output": "1 2 4 5\n",
+          "reasoning": "Every adjacent inversion is removed."
+        },
+        {
+          "label": "Duplicates",
+          "code": "a=[3,1,3,-2]\nn=len(a)\nfor e in range(n-1,0,-1):\n    changed=False\n    for i in range(e):\n        if a[i]>a[i+1]:a[i],a[i+1]=a[i+1],a[i];changed=True\n    if not changed:break\nprint(*a)\n",
+          "illustrative_output": "-2 1 3 3\n",
+          "reasoning": "Repeated values are retained."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n²) worst-case, O(n) best with early exit, O(1) auxiliary space; stable with strict swaps.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,1,4,2};int n=4;\nfor(int e=n-1;e>0;e--){int changed=0;for(int i=0;i<e;i++)if(a[i]>a[i+1]){int t=a[i];a[i]=a[i+1];a[i+1]=t;changed=1;}if(!changed)break;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,1,3,-2};int n=4;\nfor(int e=n-1;e>0;e--){int changed=0;for(int i=0;i<e;i++)if(a[i]>a[i+1]){int t=a[i];a[i]=a[i+1];a[i+1]=t;changed=1;}if(!changed)break;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n²) worst-case, O(n) best with early exit, O(1) auxiliary space; stable with strict swaps.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,1,4,2};int n=(int)a.size();\nfor(int e=n-1;e>0;e--){int changed=0;for(int i=0;i<e;i++)if(a[i]>a[i+1]){int t=a[i];a[i]=a[i+1];a[i+1]=t;changed=1;}if(!changed)break;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,1,3,-2};int n=(int)a.size();\nfor(int e=n-1;e>0;e--){int changed=0;for(int i=0;i<e;i++)if(a[i]>a[i+1]){int t=a[i];a[i]=a[i+1];a[i+1]=t;changed=1;}if(!changed)break;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n²) worst-case, O(n) best with early exit, O(1) auxiliary space; stable with strict swaps.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "a=[5,1,4,2]\nn=len(a)\nfor e in range(n-1,0,-1):\n    changed=False\n    for i in range(e):\n        if a[i]>a[i+1]:a[i],a[i+1]=a[i+1],a[i];changed=True\n    if not changed:break\nprint(*a)\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "a=[3,1,3,-2]\nn=len(a)\nfor e in range(n-1,0,-1):\n    changed=False\n    for i in range(e):\n        if a[i]>a[i+1]:a[i],a[i+1]=a[i+1],a[i];changed=True\n    if not changed:break\nprint(*a)\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n²) worst-case, O(n) best with early exit, O(1) auxiliary space; stable with strict swaps.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,1,4,2};int n=a.length;\nfor(int e=n-1;e>0;e--){int changed=0;for(int i=0;i<e;i++)if(a[i]>a[i+1]){int t=a[i];a[i]=a[i+1];a[i+1]=t;changed=1;}if(changed==0)break;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,1,3,-2};int n=a.length;\nfor(int e=n-1;e>0;e--){int changed=0;for(int i=0;i<e;i++)if(a[i]>a[i+1]){int t=a[i];a[i]=a[i+1];a[i+1]=t;changed=1;}if(changed==0)break;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.01.v3.practice",
+        "question": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "1 2 4 5",
+          "-2 1 3 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Adjacent inversions move larger values right.",
+          "Track the last active position."
+        ],
+        "explanation": "Repeated values are retained."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.01.v3.check",
+        "question": "What is guaranteed after the first full pass?",
+        "options": [
+          "The array is always fully sorted",
+          "The smallest value reaches index zero",
+          "The largest value reaches the last position",
+          "All duplicates are deleted"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Adjacent inversions move larger values right.",
+          "Track the last active position."
+        ],
+        "explanation": "Bubble sort repeatedly compares adjacent values and swaps inversions. After a full pass, the largest remaining value reaches the end. If a pass swaps nothing, the array is already sorted."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count swaps and comparisons on sorted and reverse-sorted arrays."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.02.v3",
+    "planning_id": "expand.pattern.sorting.02",
+    "title": "Selection sort",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Selection sort chooses the smallest item in the unsorted suffix and places it at its first position. The prefix is sorted and contains the smallest processed selection of values. Swapping distant elements can break stability.",
+    "concept_explanation": {
+      "title": "Selection sort",
+      "text": "Selection sort chooses the smallest item in the unsorted suffix and places it at its first position. The prefix is sorted and contains the smallest processed selection of values. Swapping distant elements can break stability."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Selection sort",
+      "Trace selection sort on labeled equal keys and identify an unstable swap."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,1,4,2]\nn=len(a)\nfor i in range(n-1):\n    m=i\n    for j in range(i+1,n):\n        if a[j]<a[m]:m=j\n    a[i],a[m]=a[m],a[i]\nprint(*a)\n",
+      "expected_stdout": "1 2 4 5\n",
+      "explanation": "Selection sort chooses the smallest item in the unsorted suffix and places it at its first position. The prefix is sorted and contains the smallest processed selection of values. Swapping distant elements can break stability.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Unsorted",
+          "code": "a=[5,1,4,2]\nn=len(a)\nfor i in range(n-1):\n    m=i\n    for j in range(i+1,n):\n        if a[j]<a[m]:m=j\n    a[i],a[m]=a[m],a[i]\nprint(*a)\n",
+          "illustrative_output": "1 2 4 5\n",
+          "reasoning": "Every adjacent inversion is removed."
+        },
+        {
+          "label": "Duplicates",
+          "code": "a=[3,1,3,-2]\nn=len(a)\nfor i in range(n-1):\n    m=i\n    for j in range(i+1,n):\n        if a[j]<a[m]:m=j\n    a[i],a[m]=a[m],a[i]\nprint(*a)\n",
+          "illustrative_output": "-2 1 3 3\n",
+          "reasoning": "Repeated values are retained."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "Theta(n²) comparisons, O(n) swaps, O(1) extra space.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,1,4,2};int n=4;\nfor(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;int t=a[i];a[i]=a[m];a[m]=t;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,1,3,-2};int n=4;\nfor(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;int t=a[i];a[i]=a[m];a[m]=t;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "Theta(n²) comparisons, O(n) swaps, O(1) extra space.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,1,4,2};int n=(int)a.size();\nfor(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;int t=a[i];a[i]=a[m];a[m]=t;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,1,3,-2};int n=(int)a.size();\nfor(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;int t=a[i];a[i]=a[m];a[m]=t;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "Theta(n²) comparisons, O(n) swaps, O(1) extra space.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "a=[5,1,4,2]\nn=len(a)\nfor i in range(n-1):\n    m=i\n    for j in range(i+1,n):\n        if a[j]<a[m]:m=j\n    a[i],a[m]=a[m],a[i]\nprint(*a)\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "a=[3,1,3,-2]\nn=len(a)\nfor i in range(n-1):\n    m=i\n    for j in range(i+1,n):\n        if a[j]<a[m]:m=j\n    a[i],a[m]=a[m],a[i]\nprint(*a)\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "Theta(n²) comparisons, O(n) swaps, O(1) extra space.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,1,4,2};int n=a.length;\nfor(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;int t=a[i];a[i]=a[m];a[m]=t;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,1,3,-2};int n=a.length;\nfor(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;int t=a[i];a[i]=a[m];a[m]=t;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.02.v3.practice",
+        "question": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "1 2 4 5",
+          "No output",
+          "-2 1 3 3",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Find the minimum of the remaining suffix.",
+          "Place it immediately after the fixed prefix."
+        ],
+        "explanation": "Repeated values are retained."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.02.v3.check",
+        "question": "Which invariant holds after placing i values?",
+        "options": [
+          "The suffix is always sorted",
+          "No more comparisons are needed",
+          "Every equal record remains stable",
+          "The prefix contains the i smallest values in sorted order"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Find the minimum of the remaining suffix.",
+          "Place it immediately after the fixed prefix."
+        ],
+        "explanation": "Selection sort chooses the smallest item in the unsorted suffix and places it at its first position. The prefix is sorted and contains the smallest processed selection of values. Swapping distant elements can break stability."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace selection sort on labeled equal keys and identify an unstable swap."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.03.v3",
+    "planning_id": "expand.pattern.sorting.03",
+    "title": "Insertion sort",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Insertion sort keeps a sorted prefix. Take the next key, shift larger earlier values right, then insert it into the gap. Strict comparison preserves the relative order of equal keys.",
+    "concept_explanation": {
+      "title": "Insertion sort",
+      "text": "Insertion sort keeps a sorted prefix. Take the next key, shift larger earlier values right, then insert it into the gap. Strict comparison preserves the relative order of equal keys."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Insertion sort",
+      "Compare shifts for nearly sorted versus reverse-sorted inputs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,1,4,2]\nn=len(a)\nfor i in range(1,n):\n    key=a[i];j=i-1\n    while j>=0 and a[j]>key:a[j+1]=a[j];j-=1\n    a[j+1]=key\nprint(*a)\n",
+      "expected_stdout": "1 2 4 5\n",
+      "explanation": "Insertion sort keeps a sorted prefix. Take the next key, shift larger earlier values right, then insert it into the gap. Strict comparison preserves the relative order of equal keys.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Unsorted",
+          "code": "a=[5,1,4,2]\nn=len(a)\nfor i in range(1,n):\n    key=a[i];j=i-1\n    while j>=0 and a[j]>key:a[j+1]=a[j];j-=1\n    a[j+1]=key\nprint(*a)\n",
+          "illustrative_output": "1 2 4 5\n",
+          "reasoning": "Every adjacent inversion is removed."
+        },
+        {
+          "label": "Duplicates",
+          "code": "a=[3,1,3,-2]\nn=len(a)\nfor i in range(1,n):\n    key=a[i];j=i-1\n    while j>=0 and a[j]>key:a[j+1]=a[j];j-=1\n    a[j+1]=key\nprint(*a)\n",
+          "illustrative_output": "-2 1 3 3\n",
+          "reasoning": "Repeated values are retained."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n²) worst-case, O(n) best-case, O(1) extra space.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,1,4,2};int n=4;\nfor(int i=1;i<n;i++){int key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}a[j+1]=key;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,1,3,-2};int n=4;\nfor(int i=1;i<n;i++){int key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}a[j+1]=key;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n²) worst-case, O(n) best-case, O(1) extra space.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,1,4,2};int n=(int)a.size();\nfor(int i=1;i<n;i++){int key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}a[j+1]=key;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,1,3,-2};int n=(int)a.size();\nfor(int i=1;i<n;i++){int key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}a[j+1]=key;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n²) worst-case, O(n) best-case, O(1) extra space.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "a=[5,1,4,2]\nn=len(a)\nfor i in range(1,n):\n    key=a[i];j=i-1\n    while j>=0 and a[j]>key:a[j+1]=a[j];j-=1\n    a[j+1]=key\nprint(*a)\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "a=[3,1,3,-2]\nn=len(a)\nfor i in range(1,n):\n    key=a[i];j=i-1\n    while j>=0 and a[j]>key:a[j+1]=a[j];j-=1\n    a[j+1]=key\nprint(*a)\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n²) worst-case, O(n) best-case, O(1) extra space.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,1,4,2};int n=a.length;\nfor(int i=1;i<n;i++){int key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}a[j+1]=key;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,1,3,-2};int n=a.length;\nfor(int i=1;i<n;i++){int key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}a[j+1]=key;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.03.v3.practice",
+        "question": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "1 2 4 5",
+          "No output",
+          "An error occurs",
+          "-2 1 3 3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The gap moves left while larger values shift right.",
+          "Keep the item being inserted separately."
+        ],
+        "explanation": "Repeated values are retained."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.03.v3.check",
+        "question": "Why store key before shifting?",
+        "options": [
+          "The original slot may be overwritten during shifts",
+          "The key must be discarded",
+          "It makes the array immutable",
+          "It avoids all comparisons"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The gap moves left while larger values shift right.",
+          "Keep the item being inserted separately."
+        ],
+        "explanation": "Insertion sort keeps a sorted prefix. Take the next key, shift larger earlier values right, then insert it into the gap. Strict comparison preserves the relative order of equal keys."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare shifts for nearly sorted versus reverse-sorted inputs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.04.v3",
+    "planning_id": "expand.pattern.sorting.04",
+    "title": "Stable ties",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A stable sort preserves original order among records with equal keys. Here records encode key*10+label, with labels 0..9; sort only by key, not by label. Insertion with strict key comparison preserves equal-record order.",
+    "concept_explanation": {
+      "title": "Stable ties",
+      "text": "A stable sort preserves original order among records with equal keys. Here records encode key*10+label, with labels 0..9; sort only by key, not by label. Insertion with strict key comparison preserves equal-record order."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stable ties",
+      "Sort student records by score while retaining arrival order for equal scores."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[22,11,21,12]\nn=len(a)\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]//10>x//10:a[j+1]=a[j];j-=1\n    a[j+1]=x\nprint(*a)\n",
+      "expected_stdout": "11 12 22 21\n",
+      "explanation": "A stable sort preserves original order among records with equal keys. Here records encode key*10+label, with labels 0..9; sort only by key, not by label. Insertion with strict key comparison preserves equal-record order.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Equal keys",
+          "code": "a=[22,11,21,12]\nn=len(a)\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]//10>x//10:a[j+1]=a[j];j-=1\n    a[j+1]=x\nprint(*a)\n",
+          "illustrative_output": "11 12 22 21\n",
+          "reasoning": "Both key-2 records remain in original order."
+        },
+        {
+          "label": "Reversed labels",
+          "code": "a=[13,11,22]\nn=len(a)\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]//10>x//10:a[j+1]=a[j];j-=1\n    a[j+1]=x\nprint(*a)\n",
+          "illustrative_output": "13 11 22\n",
+          "reasoning": "Key-1 records stay in arrival order."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n²) worst-case for this explicit stable insertion algorithm; library stable sorts may be O(n log n).",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Equal keys",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={22,11,21,12};int n=4;\nfor(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]/10>x/10){a[j+1]=a[j];j--;}a[j+1]=x;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "11 12 22 21\n",
+              "reasoning": "Both key-2 records remain in original order."
+            },
+            {
+              "label": "Reversed labels",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={13,11,22};int n=3;\nfor(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]/10>x/10){a[j+1]=a[j];j--;}a[j+1]=x;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "13 11 22\n",
+              "reasoning": "Key-1 records stay in arrival order."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n²) worst-case for this explicit stable insertion algorithm; library stable sorts may be O(n log n).",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Equal keys",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={22,11,21,12};int n=(int)a.size();\nfor(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]/10>x/10){a[j+1]=a[j];j--;}a[j+1]=x;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "11 12 22 21\n",
+              "reasoning": "Both key-2 records remain in original order."
+            },
+            {
+              "label": "Reversed labels",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={13,11,22};int n=(int)a.size();\nfor(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]/10>x/10){a[j+1]=a[j];j--;}a[j+1]=x;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "13 11 22\n",
+              "reasoning": "Key-1 records stay in arrival order."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n²) worst-case for this explicit stable insertion algorithm; library stable sorts may be O(n log n).",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Equal keys",
+              "code": "a=[22,11,21,12]\nn=len(a)\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]//10>x//10:a[j+1]=a[j];j-=1\n    a[j+1]=x\nprint(*a)\n",
+              "illustrative_output": "11 12 22 21\n",
+              "reasoning": "Both key-2 records remain in original order."
+            },
+            {
+              "label": "Reversed labels",
+              "code": "a=[13,11,22]\nn=len(a)\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]//10>x//10:a[j+1]=a[j];j-=1\n    a[j+1]=x\nprint(*a)\n",
+              "illustrative_output": "13 11 22\n",
+              "reasoning": "Key-1 records stay in arrival order."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n²) worst-case for this explicit stable insertion algorithm; library stable sorts may be O(n log n).",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Equal keys",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={22,11,21,12};int n=a.length;\nfor(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]/10>x/10){a[j+1]=a[j];j--;}a[j+1]=x;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "11 12 22 21\n",
+              "reasoning": "Both key-2 records remain in original order."
+            },
+            {
+              "label": "Reversed labels",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={13,11,22};int n=a.length;\nfor(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]/10>x/10){a[j+1]=a[j];j--;}a[j+1]=x;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "13 11 22\n",
+              "reasoning": "Key-1 records stay in arrival order."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.04.v3.practice",
+        "question": "Predict the exact output of \"Reversed labels\".",
+        "options": [
+          "13 11 22",
+          "11 12 22 21",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare only key fields.",
+          "Original order matters when keys tie."
+        ],
+        "explanation": "Key-1 records stay in arrival order."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.04.v3.check",
+        "question": "Which sorting policy is stable for equal keys?",
+        "options": [
+          "Break ties by arbitrary swaps",
+          "Do not move an equal-key record ahead of an earlier one",
+          "Sort by the full encoded value always",
+          "Remove duplicate records"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare only key fields.",
+          "Original order matters when keys tie."
+        ],
+        "explanation": "A stable sort preserves original order among records with equal keys. Here records encode key*10+label, with labels 0..9; sort only by key, not by label. Insertion with strict key comparison preserves equal-record order."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sort student records by score while retaining arrival order for equal scores."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.05.v3",
+    "planning_id": "expand.pattern.sorting.05",
+    "title": "Merge sort",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Merge sort divides a range into halves, recursively sorts them, then merges by repeatedly taking the smaller front item. The merge invariant preserves the smallest unmerged value. A bottom-up version merges sorted runs of widths 1,2,4,...",
+    "concept_explanation": {
+      "title": "Merge sort",
+      "text": "Merge sort divides a range into halves, recursively sorts them, then merges by repeatedly taking the smaller front item. The merge invariant preserves the smallest unmerged value. A bottom-up version merges sorted runs of widths 1,2,4,..."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Merge sort",
+      "Trace run widths for a length-five input and compare with recursive merge sort."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,1,4,2]\nn=len(a)\nw=1;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(*a)\n",
+      "expected_stdout": "1 2 4 5\n",
+      "explanation": "Merge sort divides a range into halves, recursively sorts them, then merges by repeatedly taking the smaller front item. The merge invariant preserves the smallest unmerged value. A bottom-up version merges sorted runs of widths 1,2,4,...",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Unsorted",
+          "code": "a=[5,1,4,2]\nn=len(a)\nw=1;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(*a)\n",
+          "illustrative_output": "1 2 4 5\n",
+          "reasoning": "Every adjacent inversion is removed."
+        },
+        {
+          "label": "Duplicates",
+          "code": "a=[3,1,3,-2]\nn=len(a)\nw=1;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(*a)\n",
+          "illustrative_output": "-2 1 3 3\n",
+          "reasoning": "Repeated values are retained."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n log n) time, O(n) auxiliary buffer; fixture bounded to 32 slots.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,1,4,2};int n=4;\nint tmp[32]={0};for(int w=1;w<n;w*=2){for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r)tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,1,3,-2};int n=4;\nint tmp[32]={0};for(int w=1;w<n;w*=2){for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r)tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n log n) time, O(n) auxiliary buffer; fixture bounded to 32 slots.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,1,4,2};int n=(int)a.size();\nint tmp[32]={0};for(int w=1;w<n;w*=2){for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r)tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,1,3,-2};int n=(int)a.size();\nint tmp[32]={0};for(int w=1;w<n;w*=2){for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r)tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n log n) time, O(n) auxiliary buffer; fixture bounded to 32 slots.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "a=[5,1,4,2]\nn=len(a)\nw=1;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(*a)\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "a=[3,1,3,-2]\nn=len(a)\nw=1;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(*a)\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n log n) time, O(n) auxiliary buffer; fixture bounded to 32 slots.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,1,4,2};int n=a.length;\nint[] tmp=new int[32];for(int w=1;w<n;w*=2){for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r)tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,1,3,-2};int n=a.length;\nint[] tmp=new int[32];for(int w=1;w<n;w*=2){for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r)tmp[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.05.v3.practice",
+        "question": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "1 2 4 5",
+          "-2 1 3 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Start with singleton runs.",
+          "After a merge the combined run is sorted."
+        ],
+        "explanation": "Repeated values are retained."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.05.v3.check",
+        "question": "Why double the run width after a pass?",
+        "options": [
+          "Each pass deletes half the values",
+          "The array length doubles",
+          "Each merge combines two already sorted runs",
+          "All values become distinct"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Start with singleton runs.",
+          "After a merge the combined run is sorted."
+        ],
+        "explanation": "Merge sort divides a range into halves, recursively sorts them, then merges by repeatedly taking the smaller front item. The merge invariant preserves the smallest unmerged value. A bottom-up version merges sorted runs of widths 1,2,4,..."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace run widths for a length-five input and compare with recursive merge sort."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.06.v3",
+    "planning_id": "expand.pattern.sorting.06",
+    "title": "Merge two sequences",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Merging two sorted sequences requires two cursors. Take the smaller current value, then append leftovers after one sequence ends. This produces sorted output without sorting the combined sequence again.",
+    "concept_explanation": {
+      "title": "Merge two sequences",
+      "text": "Merging two sorted sequences requires two cursors. Take the smaller current value, then append leftovers after one sequence ends. This produces sorted output without sorting the combined sequence again."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Merge two sequences",
+      "Merge unequal lengths with duplicate values and verify stability across the split."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,4,7,2,3,8]\nn=len(a)\ni,j=0,3;out=[]\nwhile i<3 and j<n:\n    if a[i]<=a[j]:out.append(a[i]);i+=1\n    else:out.append(a[j]);j+=1\nwhile i<3:out.append(a[i]);i+=1\nwhile j<n:out.append(a[j]);j+=1\nprint(*out)\n",
+      "expected_stdout": "1 2 3 4 7 8\n",
+      "explanation": "Merging two sorted sequences requires two cursors. Take the smaller current value, then append leftovers after one sequence ends. This produces sorted output without sorting the combined sequence again.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two runs",
+          "code": "a=[1,4,7,2,3,8]\nn=len(a)\ni,j=0,3;out=[]\nwhile i<3 and j<n:\n    if a[i]<=a[j]:out.append(a[i]);i+=1\n    else:out.append(a[j]);j+=1\nwhile i<3:out.append(a[i]);i+=1\nwhile j<n:out.append(a[j]);j+=1\nprint(*out)\n",
+          "illustrative_output": "1 2 3 4 7 8\n",
+          "reasoning": "Both length-three runs are sorted."
+        },
+        {
+          "label": "Empty left run",
+          "code": "a=[1,1,5]\nn=len(a)\ni,j=0,0;out=[]\nwhile i<0 and j<n:\n    if a[i]<=a[j]:out.append(a[i]);i+=1\n    else:out.append(a[j]);j+=1\nwhile i<0:out.append(a[i]);i+=1\nwhile j<n:out.append(a[j]);j+=1\nprint(*out)\n",
+          "illustrative_output": "1 1 5\n",
+          "reasoning": "Only the right run remains."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n+m) time, O(n+m) output space; constant cursor state.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two runs",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,4,7,2,3,8};int n=6;\nint out[32]={0};int i=0,j=3,k=0;while(i<3&&j<n)out[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<3)out[k++]=a[i++];while(j<n)out[k++]=a[j++];for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 4 7 8\n",
+              "reasoning": "Both length-three runs are sorted."
+            },
+            {
+              "label": "Empty left run",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,1,5};int n=3;\nint out[32]={0};int i=0,j=0,k=0;while(i<0&&j<n)out[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<0)out[k++]=a[i++];while(j<n)out[k++]=a[j++];for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 1 5\n",
+              "reasoning": "Only the right run remains."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n+m) time, O(n+m) output space; constant cursor state.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two runs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,4,7,2,3,8};int n=(int)a.size();\nint out[32]={0};int i=0,j=3,k=0;while(i<3&&j<n)out[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<3)out[k++]=a[i++];while(j<n)out[k++]=a[j++];for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 4 7 8\n",
+              "reasoning": "Both length-three runs are sorted."
+            },
+            {
+              "label": "Empty left run",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,5};int n=(int)a.size();\nint out[32]={0};int i=0,j=0,k=0;while(i<0&&j<n)out[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<0)out[k++]=a[i++];while(j<n)out[k++]=a[j++];for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 1 5\n",
+              "reasoning": "Only the right run remains."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n+m) time, O(n+m) output space; constant cursor state.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two runs",
+              "code": "a=[1,4,7,2,3,8]\nn=len(a)\ni,j=0,3;out=[]\nwhile i<3 and j<n:\n    if a[i]<=a[j]:out.append(a[i]);i+=1\n    else:out.append(a[j]);j+=1\nwhile i<3:out.append(a[i]);i+=1\nwhile j<n:out.append(a[j]);j+=1\nprint(*out)\n",
+              "illustrative_output": "1 2 3 4 7 8\n",
+              "reasoning": "Both length-three runs are sorted."
+            },
+            {
+              "label": "Empty left run",
+              "code": "a=[1,1,5]\nn=len(a)\ni,j=0,0;out=[]\nwhile i<0 and j<n:\n    if a[i]<=a[j]:out.append(a[i]);i+=1\n    else:out.append(a[j]);j+=1\nwhile i<0:out.append(a[i]);i+=1\nwhile j<n:out.append(a[j]);j+=1\nprint(*out)\n",
+              "illustrative_output": "1 1 5\n",
+              "reasoning": "Only the right run remains."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n+m) time, O(n+m) output space; constant cursor state.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two runs",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,4,7,2,3,8};int n=a.length;\nint[] out=new int[32];int i=0,j=3,k=0;while(i<3&&j<n)out[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<3)out[k++]=a[i++];while(j<n)out[k++]=a[j++];for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 4 7 8\n",
+              "reasoning": "Both length-three runs are sorted."
+            },
+            {
+              "label": "Empty left run",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,5};int n=a.length;\nint[] out=new int[32];int i=0,j=0,k=0;while(i<0&&j<n)out[k++]=a[i]<=a[j]?a[i++]:a[j++];while(i<0)out[k++]=a[i++];while(j<n)out[k++]=a[j++];for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 1 5\n",
+              "reasoning": "Only the right run remains."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.06.v3.practice",
+        "question": "Predict the exact output of \"Empty left run\".",
+        "options": [
+          "1 2 3 4 7 8",
+          "No output",
+          "1 1 5",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The remaining run is already sorted.",
+          "Every output must contain every input occurrence."
+        ],
+        "explanation": "Only the right run remains."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.06.v3.check",
+        "question": "What happens when one run is exhausted?",
+        "options": [
+          "Discard remaining values",
+          "Restart both cursors",
+          "Sort the output again",
+          "Append the unconsumed suffix of the other run"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The remaining run is already sorted.",
+          "Every output must contain every input occurrence."
+        ],
+        "explanation": "Merging two sorted sequences requires two cursors. Take the smaller current value, then append leftovers after one sequence ends. This produces sorted output without sorting the combined sequence again."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Merge unequal lengths with duplicate values and verify stability across the split."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.07.v3",
+    "planning_id": "expand.pattern.sorting.07",
+    "title": "Quicksort partition",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Lomuto partition chooses the last value as pivot. Maintain a prefix of values <= pivot, scan the rest, then swap pivot into its final partition position. The returned position divides the range; neither side is necessarily sorted.",
+    "concept_explanation": {
+      "title": "Quicksort partition",
+      "text": "Lomuto partition chooses the last value as pivot. Maintain a prefix of values <= pivot, scan the rest, then swap pivot into its final partition position. The returned position divides the range; neither side is necessarily sorted."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Quicksort partition",
+      "Check the returned pivot index and partition property on random arrays."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,1,3,2]\nn=len(a)\npivot=a[-1];w=0\nfor i in range(n-1):\n    if a[i]<=pivot:a[i],a[w]=a[w],a[i];w+=1\na[w],a[-1]=a[-1],a[w]\nprint(*a)\n",
+      "expected_stdout": "1 2 3 4\n",
+      "explanation": "Lomuto partition chooses the last value as pivot. Maintain a prefix of values <= pivot, scan the rest, then swap pivot into its final partition position. The returned position divides the range; neither side is necessarily sorted.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Distinct",
+          "code": "a=[4,1,3,2]\nn=len(a)\npivot=a[-1];w=0\nfor i in range(n-1):\n    if a[i]<=pivot:a[i],a[w]=a[w],a[i];w+=1\na[w],a[-1]=a[-1],a[w]\nprint(*a)\n",
+          "illustrative_output": "1 2 3 4\n",
+          "reasoning": "Pivot 2 ends at index 1."
+        },
+        {
+          "label": "Repeated pivot",
+          "code": "a=[3,2,1,2]\nn=len(a)\npivot=a[-1];w=0\nfor i in range(n-1):\n    if a[i]<=pivot:a[i],a[w]=a[w],a[i];w+=1\na[w],a[-1]=a[-1],a[w]\nprint(*a)\n",
+          "illustrative_output": "2 1 2 3\n",
+          "reasoning": "Values <=2 precede the larger value."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n) partition time, O(1) extra space; nonempty input.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Distinct",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,1,3,2};int n=4;\nint pivot=a[n-1],w=0;for(int i=0;i<n-1;i++)if(a[i]<=pivot){int t=a[i];a[i]=a[w];a[w++]=t;}int t=a[w];a[w]=a[n-1];a[n-1]=t;for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 4\n",
+              "reasoning": "Pivot 2 ends at index 1."
+            },
+            {
+              "label": "Repeated pivot",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,2,1,2};int n=4;\nint pivot=a[n-1],w=0;for(int i=0;i<n-1;i++)if(a[i]<=pivot){int t=a[i];a[i]=a[w];a[w++]=t;}int t=a[w];a[w]=a[n-1];a[n-1]=t;for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 1 2 3\n",
+              "reasoning": "Values <=2 precede the larger value."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n) partition time, O(1) extra space; nonempty input.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Distinct",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,1,3,2};int n=(int)a.size();\nint pivot=a[n-1],w=0;for(int i=0;i<n-1;i++)if(a[i]<=pivot){int t=a[i];a[i]=a[w];a[w++]=t;}int t=a[w];a[w]=a[n-1];a[n-1]=t;for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 4\n",
+              "reasoning": "Pivot 2 ends at index 1."
+            },
+            {
+              "label": "Repeated pivot",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,2,1,2};int n=(int)a.size();\nint pivot=a[n-1],w=0;for(int i=0;i<n-1;i++)if(a[i]<=pivot){int t=a[i];a[i]=a[w];a[w++]=t;}int t=a[w];a[w]=a[n-1];a[n-1]=t;for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 1 2 3\n",
+              "reasoning": "Values <=2 precede the larger value."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n) partition time, O(1) extra space; nonempty input.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Distinct",
+              "code": "a=[4,1,3,2]\nn=len(a)\npivot=a[-1];w=0\nfor i in range(n-1):\n    if a[i]<=pivot:a[i],a[w]=a[w],a[i];w+=1\na[w],a[-1]=a[-1],a[w]\nprint(*a)\n",
+              "illustrative_output": "1 2 3 4\n",
+              "reasoning": "Pivot 2 ends at index 1."
+            },
+            {
+              "label": "Repeated pivot",
+              "code": "a=[3,2,1,2]\nn=len(a)\npivot=a[-1];w=0\nfor i in range(n-1):\n    if a[i]<=pivot:a[i],a[w]=a[w],a[i];w+=1\na[w],a[-1]=a[-1],a[w]\nprint(*a)\n",
+              "illustrative_output": "2 1 2 3\n",
+              "reasoning": "Values <=2 precede the larger value."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n) partition time, O(1) extra space; nonempty input.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Distinct",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,1,3,2};int n=a.length;\nint pivot=a[n-1],w=0;for(int i=0;i<n-1;i++)if(a[i]<=pivot){int t=a[i];a[i]=a[w];a[w++]=t;}int t=a[w];a[w]=a[n-1];a[n-1]=t;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 4\n",
+              "reasoning": "Pivot 2 ends at index 1."
+            },
+            {
+              "label": "Repeated pivot",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,2,1,2};int n=a.length;\nint pivot=a[n-1],w=0;for(int i=0;i<n-1;i++)if(a[i]<=pivot){int t=a[i];a[i]=a[w];a[w++]=t;}int t=a[w];a[w]=a[n-1];a[n-1]=t;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 1 2 3\n",
+              "reasoning": "Values <=2 precede the larger value."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.07.v3.practice",
+        "question": "Predict the exact output of \"Repeated pivot\".",
+        "options": [
+          "1 2 3 4",
+          "No output",
+          "An error occurs",
+          "2 1 2 3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Track the prefix boundary.",
+          "The final swap places the pivot between partitions."
+        ],
+        "explanation": "Values <=2 precede the larger value."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.07.v3.check",
+        "question": "What is guaranteed about the pivot after partition?",
+        "options": [
+          "Every left value is <= pivot and every right value is > pivot",
+          "The entire input is sorted",
+          "The pivot is always the median",
+          "All equal values are removed"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track the prefix boundary.",
+          "The final swap places the pivot between partitions."
+        ],
+        "explanation": "Lomuto partition chooses the last value as pivot. Maintain a prefix of values <= pivot, scan the rest, then swap pivot into its final partition position. The returned position divides the range; neither side is necessarily sorted."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Check the returned pivot index and partition property on random arrays."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.08.v3",
+    "planning_id": "expand.pattern.sorting.08",
+    "title": "Pivot selection",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Pivot choice influences quicksort partition balance. For an already ascending array, choosing the last element makes one side empty. Choosing a middle value as pivot can balance this fixture; it is not a universal guarantee.",
+    "concept_explanation": {
+      "title": "Pivot selection",
+      "text": "Pivot choice influences quicksort partition balance. For an already ascending array, choosing the last element makes one side empty. Choosing a middle value as pivot can balance this fixture; it is not a universal guarantee."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pivot selection",
+      "Compare first, middle, last and randomized pivots on sorted, reversed and duplicate-heavy inputs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4,5]\nn=len(a)\np=a[4]\nprint(sum(x<p for x in a),sum(x>p for x in a))\n",
+      "expected_stdout": "4 0\n",
+      "explanation": "Pivot choice influences quicksort partition balance. For an already ascending array, choosing the last element makes one side empty. Choosing a middle value as pivot can balance this fixture; it is not a universal guarantee.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Last element",
+          "code": "a=[1,2,3,4,5]\nn=len(a)\np=a[4]\nprint(sum(x<p for x in a),sum(x>p for x in a))\n",
+          "illustrative_output": "4 0\n",
+          "reasoning": "Four values are smaller and none larger."
+        },
+        {
+          "label": "Middle element",
+          "code": "a=[1,2,3,4,5]\nn=len(a)\np=a[2]\nprint(sum(x<p for x in a),sum(x>p for x in a))\n",
+          "illustrative_output": "2 2\n",
+          "reasoning": "Two values lie on either side."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n) partition count; quicksort expected O(n log n) with suitable randomized pivot, worst O(n²).",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Last element",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,3,4,5};int n=5;\nint pivot=a[4],lo=0,hi=0;for(int i=0;i<n;i++){if(a[i]<pivot)lo++;if(a[i]>pivot)hi++;}printf(\"%lld %lld\\n\",(long long)(lo),(long long)(hi));\nreturn 0;}\n",
+              "illustrative_output": "4 0\n",
+              "reasoning": "Four values are smaller and none larger."
+            },
+            {
+              "label": "Middle element",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,3,4,5};int n=5;\nint pivot=a[2],lo=0,hi=0;for(int i=0;i<n;i++){if(a[i]<pivot)lo++;if(a[i]>pivot)hi++;}printf(\"%lld %lld\\n\",(long long)(lo),(long long)(hi));\nreturn 0;}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Two values lie on either side."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n) partition count; quicksort expected O(n log n) with suitable randomized pivot, worst O(n²).",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Last element",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4,5};int n=(int)a.size();\nint pivot=a[4],lo=0,hi=0;for(int i=0;i<n;i++){if(a[i]<pivot)lo++;if(a[i]>pivot)hi++;}std::cout<<(lo)<<\" \"<<(hi)<<\"\\n\";\n}\n",
+              "illustrative_output": "4 0\n",
+              "reasoning": "Four values are smaller and none larger."
+            },
+            {
+              "label": "Middle element",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4,5};int n=(int)a.size();\nint pivot=a[2],lo=0,hi=0;for(int i=0;i<n;i++){if(a[i]<pivot)lo++;if(a[i]>pivot)hi++;}std::cout<<(lo)<<\" \"<<(hi)<<\"\\n\";\n}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Two values lie on either side."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n) partition count; quicksort expected O(n log n) with suitable randomized pivot, worst O(n²).",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Last element",
+              "code": "a=[1,2,3,4,5]\nn=len(a)\np=a[4]\nprint(sum(x<p for x in a),sum(x>p for x in a))\n",
+              "illustrative_output": "4 0\n",
+              "reasoning": "Four values are smaller and none larger."
+            },
+            {
+              "label": "Middle element",
+              "code": "a=[1,2,3,4,5]\nn=len(a)\np=a[2]\nprint(sum(x<p for x in a),sum(x>p for x in a))\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Two values lie on either side."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n) partition count; quicksort expected O(n log n) with suitable randomized pivot, worst O(n²).",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Last element",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4,5};int n=a.length;\nint pivot=a[4],lo=0,hi=0;for(int i=0;i<n;i++){if(a[i]<pivot)lo++;if(a[i]>pivot)hi++;}System.out.println((lo)+\" \"+(hi));\n}}\n",
+              "illustrative_output": "4 0\n",
+              "reasoning": "Four values are smaller and none larger."
+            },
+            {
+              "label": "Middle element",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4,5};int n=a.length;\nint pivot=a[2],lo=0,hi=0;for(int i=0;i<n;i++){if(a[i]<pivot)lo++;if(a[i]>pivot)hi++;}System.out.println((lo)+\" \"+(hi));\n}}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Two values lie on either side."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.08.v3.practice",
+        "question": "Predict the exact output of \"Middle element\".",
+        "options": [
+          "2 2",
+          "4 0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare n-1 and 0 with two equal-sized halves.",
+          "Sum the sizes of repeated unbalanced partitions."
+        ],
+        "explanation": "Two values lie on either side."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.08.v3.check",
+        "question": "Why can a consistently extreme pivot cause quadratic quicksort?",
+        "options": [
+          "The partition becomes constant time",
+          "The recursion may reduce the problem size by only one each time",
+          "Every element is chosen twice",
+          "The array becomes unsorted forever"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare n-1 and 0 with two equal-sized halves.",
+          "Sum the sizes of repeated unbalanced partitions."
+        ],
+        "explanation": "Pivot choice influences quicksort partition balance. For an already ascending array, choosing the last element makes one side empty. Choosing a middle value as pivot can balance this fixture; it is not a universal guarantee."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare first, middle, last and randomized pivots on sorted, reversed and duplicate-heavy inputs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.09.v3",
+    "planning_id": "expand.pattern.sorting.09",
+    "title": "Counting sort",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Counting sort uses a frequency array for a known small integer range. Count each value, then emit it exactly its frequency times in ascending order. This value-only version does not claim stable record sorting.",
+    "concept_explanation": {
+      "title": "Counting sort",
+      "text": "Counting sort uses a frequency array for a known small integer range. Count each value, then emit it exactly its frequency times in ascending order. This value-only version does not claim stable record sorting."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Counting sort",
+      "Adapt to bounded negative keys with an offset and test invalid ranges."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,1,4,0]\nn=len(a)\nf=[0]*10\nfor x in a:f[x]+=1\nk=0\nfor v in range(10):\n    for _ in range(f[v]):a[k]=v;k+=1\nprint(*a)\n",
+      "expected_stdout": "0 1 4 4\n",
+      "explanation": "Counting sort uses a frequency array for a known small integer range. Count each value, then emit it exactly its frequency times in ascending order. This value-only version does not claim stable record sorting.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Small range",
+          "code": "a=[4,1,4,0]\nn=len(a)\nf=[0]*10\nfor x in a:f[x]+=1\nk=0\nfor v in range(10):\n    for _ in range(f[v]):a[k]=v;k+=1\nprint(*a)\n",
+          "illustrative_output": "0 1 4 4\n",
+          "reasoning": "Counts determine sorted multiplicities."
+        },
+        {
+          "label": "Repeated zero",
+          "code": "a=[0,2,0]\nn=len(a)\nf=[0]*10\nfor x in a:f[x]+=1\nk=0\nfor v in range(10):\n    for _ in range(f[v]):a[k]=v;k+=1\nprint(*a)\n",
+          "illustrative_output": "0 0 2\n",
+          "reasoning": "Zero appears twice."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n+U) time, O(U) extra space, U=10 here.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Small range",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,1,4,0};int n=4;\nint f[10]={0};for(int i=0;i<n;i++)f[a[i]]++;int k=0;for(int v=0;v<10;v++)while(f[v]>0){a[k++]=v;f[v]--;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 1 4 4\n",
+              "reasoning": "Counts determine sorted multiplicities."
+            },
+            {
+              "label": "Repeated zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={0,2,0};int n=3;\nint f[10]={0};for(int i=0;i<n;i++)f[a[i]]++;int k=0;for(int v=0;v<10;v++)while(f[v]>0){a[k++]=v;f[v]--;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 0 2\n",
+              "reasoning": "Zero appears twice."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n+U) time, O(U) extra space, U=10 here.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Small range",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,1,4,0};int n=(int)a.size();\nint f[10]={0};for(int i=0;i<n;i++)f[a[i]]++;int k=0;for(int v=0;v<10;v++)while(f[v]>0){a[k++]=v;f[v]--;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1 4 4\n",
+              "reasoning": "Counts determine sorted multiplicities."
+            },
+            {
+              "label": "Repeated zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,2,0};int n=(int)a.size();\nint f[10]={0};for(int i=0;i<n;i++)f[a[i]]++;int k=0;for(int v=0;v<10;v++)while(f[v]>0){a[k++]=v;f[v]--;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 0 2\n",
+              "reasoning": "Zero appears twice."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n+U) time, O(U) extra space, U=10 here.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Small range",
+              "code": "a=[4,1,4,0]\nn=len(a)\nf=[0]*10\nfor x in a:f[x]+=1\nk=0\nfor v in range(10):\n    for _ in range(f[v]):a[k]=v;k+=1\nprint(*a)\n",
+              "illustrative_output": "0 1 4 4\n",
+              "reasoning": "Counts determine sorted multiplicities."
+            },
+            {
+              "label": "Repeated zero",
+              "code": "a=[0,2,0]\nn=len(a)\nf=[0]*10\nfor x in a:f[x]+=1\nk=0\nfor v in range(10):\n    for _ in range(f[v]):a[k]=v;k+=1\nprint(*a)\n",
+              "illustrative_output": "0 0 2\n",
+              "reasoning": "Zero appears twice."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n+U) time, O(U) extra space, U=10 here.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Small range",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,1,4,0};int n=a.length;\nint[] f=new int[10];for(int i=0;i<n;i++)f[a[i]]++;int k=0;for(int v=0;v<10;v++)while(f[v]>0){a[k++]=v;f[v]--;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 1 4 4\n",
+              "reasoning": "Counts determine sorted multiplicities."
+            },
+            {
+              "label": "Repeated zero",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,2,0};int n=a.length;\nint[] f=new int[10];for(int i=0;i<n;i++)f[a[i]]++;int k=0;for(int v=0;v<10;v++)while(f[v]>0){a[k++]=v;f[v]--;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 0 2\n",
+              "reasoning": "Zero appears twice."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.09.v3.practice",
+        "question": "Predict the exact output of \"Repeated zero\".",
+        "options": [
+          "0 1 4 4",
+          "0 0 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "It avoids comparisons by indexing counts.",
+          "Memory depends on the universe width."
+        ],
+        "explanation": "Zero appears twice."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.09.v3.check",
+        "question": "When is counting sort attractive?",
+        "options": [
+          "Keys are arbitrary strings without encoding",
+          "The input must use constant memory for every domain",
+          "The key range is small relative to the input size",
+          "Every key must be unique"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "It avoids comparisons by indexing counts.",
+          "Memory depends on the universe width."
+        ],
+        "explanation": "Counting sort uses a frequency array for a known small integer range. Count each value, then emit it exactly its frequency times in ascending order. This value-only version does not claim stable record sorting."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Adapt to bounded negative keys with an offset and test invalid ranges."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.10.v3",
+    "planning_id": "expand.pattern.sorting.10",
+    "title": "Heap sort",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Heap sort first builds a max-heap. The root is the largest remaining value, so swap it with the last active item, shrink the heap and restore the heap invariant by sifting down.",
+    "concept_explanation": {
+      "title": "Heap sort",
+      "text": "Heap sort first builds a max-heap. The root is the largest remaining value, so swap it with the last active item, shrink the heap and restore the heap invariant by sifting down."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Heap sort",
+      "Validate the heap invariant after each extraction and compare against library sorting."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,1,4,2]\nn=len(a)\ndef down(i,end):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<end and a[l]>a[b]:b=l\n        if r<end and a[r]>a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i,n)\nfor end in range(n-1,0,-1):\n    a[0],a[end]=a[end],a[0];down(0,end)\nprint(*a)\n",
+      "expected_stdout": "1 2 4 5\n",
+      "explanation": "Heap sort first builds a max-heap. The root is the largest remaining value, so swap it with the last active item, shrink the heap and restore the heap invariant by sifting down.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Unsorted",
+          "code": "a=[5,1,4,2]\nn=len(a)\ndef down(i,end):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<end and a[l]>a[b]:b=l\n        if r<end and a[r]>a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i,n)\nfor end in range(n-1,0,-1):\n    a[0],a[end]=a[end],a[0];down(0,end)\nprint(*a)\n",
+          "illustrative_output": "1 2 4 5\n",
+          "reasoning": "Every adjacent inversion is removed."
+        },
+        {
+          "label": "Duplicates",
+          "code": "a=[3,1,3,-2]\nn=len(a)\ndef down(i,end):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<end and a[l]>a[b]:b=l\n        if r<end and a[r]>a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i,n)\nfor end in range(n-1,0,-1):\n    a[0],a[end]=a[end],a[0];down(0,end)\nprint(*a)\n",
+          "illustrative_output": "-2 1 3 3\n",
+          "reasoning": "Repeated values are retained."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n log n) worst-case time, O(1) auxiliary state for in-place iterative heap sort.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,1,4,2};int n=4;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]>a[b])b=l;if(r<n&&a[r]>a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int end=n-1;end>0;end--){int t=a[0];a[0]=a[end];a[end]=t;int i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<end&&a[l]>a[b])b=l;if(r<end&&a[r]>a[b])b=r;if(b==i)break;t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,1,3,-2};int n=4;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]>a[b])b=l;if(r<n&&a[r]>a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int end=n-1;end>0;end--){int t=a[0];a[0]=a[end];a[end]=t;int i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<end&&a[l]>a[b])b=l;if(r<end&&a[r]>a[b])b=r;if(b==i)break;t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n log n) worst-case time, O(1) auxiliary state for in-place iterative heap sort.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,1,4,2};int n=(int)a.size();\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]>a[b])b=l;if(r<n&&a[r]>a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int end=n-1;end>0;end--){int t=a[0];a[0]=a[end];a[end]=t;int i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<end&&a[l]>a[b])b=l;if(r<end&&a[r]>a[b])b=r;if(b==i)break;t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,1,3,-2};int n=(int)a.size();\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]>a[b])b=l;if(r<n&&a[r]>a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int end=n-1;end>0;end--){int t=a[0];a[0]=a[end];a[end]=t;int i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<end&&a[l]>a[b])b=l;if(r<end&&a[r]>a[b])b=r;if(b==i)break;t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n log n) worst-case time, O(1) auxiliary state for in-place iterative heap sort.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "a=[5,1,4,2]\nn=len(a)\ndef down(i,end):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<end and a[l]>a[b]:b=l\n        if r<end and a[r]>a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i,n)\nfor end in range(n-1,0,-1):\n    a[0],a[end]=a[end],a[0];down(0,end)\nprint(*a)\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "a=[3,1,3,-2]\nn=len(a)\ndef down(i,end):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<end and a[l]>a[b]:b=l\n        if r<end and a[r]>a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i,n)\nfor end in range(n-1,0,-1):\n    a[0],a[end]=a[end],a[0];down(0,end)\nprint(*a)\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n log n) worst-case time, O(1) auxiliary state for in-place iterative heap sort.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Unsorted",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,1,4,2};int n=a.length;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]>a[b])b=l;if(r<n&&a[r]>a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int end=n-1;end>0;end--){int t=a[0];a[0]=a[end];a[end]=t;int i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<end&&a[l]>a[b])b=l;if(r<end&&a[r]>a[b])b=r;if(b==i)break;t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 4 5\n",
+              "reasoning": "Every adjacent inversion is removed."
+            },
+            {
+              "label": "Duplicates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,1,3,-2};int n=a.length;\nfor(int start=n/2-1;start>=0;start--){int i=start;for(;;){int b=i,l=2*i+1,r=l+1;if(l<n&&a[l]>a[b])b=l;if(r<n&&a[r]>a[b])b=r;if(b==i)break;int t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int end=n-1;end>0;end--){int t=a[0];a[0]=a[end];a[end]=t;int i=0;for(;;){int b=i,l=2*i+1,r=l+1;if(l<end&&a[l]>a[b])b=l;if(r<end&&a[r]>a[b])b=r;if(b==i)break;t=a[i];a[i]=a[b];a[b]=t;i=b;}}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "-2 1 3 3\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.10.v3.practice",
+        "question": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "1 2 4 5",
+          "No output",
+          "-2 1 3 3",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The sorted suffix grows one position each time.",
+          "Sift down within the active heap only."
+        ],
+        "explanation": "Repeated values are retained."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.10.v3.check",
+        "question": "Why shrink the heap after moving the root to the end?",
+        "options": [
+          "The array loses an element permanently",
+          "The root becomes the minimum",
+          "Heap sort needs two arrays",
+          "That position is now final and must not participate in heap restoration"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The sorted suffix grows one position each time.",
+          "Sift down within the active heap only."
+        ],
+        "explanation": "Heap sort first builds a max-heap. The root is the largest remaining value, so swap it with the last active item, shrink the heap and restore the heap invariant by sifting down."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Validate the heap invariant after each extraction and compare against library sorting."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.11.v3",
+    "planning_id": "expand.pattern.sorting.11",
+    "title": "Comparator consistency",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A comparator defines an ordering relation. For integer comparison, compute (x>y)-(x<y) instead of x-y, which may overflow at extremes. For C++ Boolean ordering, use x<y; do not return a three-way sign as a Boolean.",
+    "concept_explanation": {
+      "title": "Comparator consistency",
+      "text": "A comparator defines an ordering relation. For integer comparison, compute (x>y)-(x<y) instead of x-y, which may overflow at extremes. For C++ Boolean ordering, use x<y; do not return a three-way sign as a Boolean."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Comparator consistency",
+      "Define comparison by descending score then ascending original index; test equal and extreme inputs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[-2147483647,2147483647]\nn=len(a)\nprint(int(a[0]>a[1])-int(a[0]<a[1]))\n",
+      "expected_stdout": "-1\n",
+      "explanation": "A comparator defines an ordering relation. For integer comparison, compute (x>y)-(x<y) instead of x-y, which may overflow at extremes. For C++ Boolean ordering, use x<y; do not return a three-way sign as a Boolean.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Extreme integers",
+          "code": "a=[-2147483647,2147483647]\nn=len(a)\nprint(int(a[0]>a[1])-int(a[0]<a[1]))\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "The first value is smaller without unsafe subtraction."
+        },
+        {
+          "label": "Equal",
+          "code": "a=[7,7]\nn=len(a)\nprint(int(a[0]>a[1])-int(a[0]<a[1]))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Equal values compare as zero."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(1) scalar comparison.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Extreme integers",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={-2147483647,2147483647};int n=2;\nprintf(\"%lld\\n\",(long long)((a[0]>a[1]?1:0)-(a[0]<a[1]?1:0)));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The first value is smaller without unsafe subtraction."
+            },
+            {
+              "label": "Equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={7,7};int n=2;\nprintf(\"%lld\\n\",(long long)((a[0]>a[1]?1:0)-(a[0]<a[1]?1:0)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Equal values compare as zero."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(1) scalar comparison.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Extreme integers",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={-2147483647,2147483647};int n=(int)a.size();\nstd::cout<<((a[0]>a[1]?1:0)-(a[0]<a[1]?1:0))<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The first value is smaller without unsafe subtraction."
+            },
+            {
+              "label": "Equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={7,7};int n=(int)a.size();\nstd::cout<<((a[0]>a[1]?1:0)-(a[0]<a[1]?1:0))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Equal values compare as zero."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(1) scalar comparison.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Extreme integers",
+              "code": "a=[-2147483647,2147483647]\nn=len(a)\nprint(int(a[0]>a[1])-int(a[0]<a[1]))\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The first value is smaller without unsafe subtraction."
+            },
+            {
+              "label": "Equal",
+              "code": "a=[7,7]\nn=len(a)\nprint(int(a[0]>a[1])-int(a[0]<a[1]))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Equal values compare as zero."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(1) scalar comparison.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Extreme integers",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={-2147483647,2147483647};int n=a.length;\nSystem.out.println(Integer.compare(a[0],a[1]));\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The first value is smaller without unsafe subtraction."
+            },
+            {
+              "label": "Equal",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={7,7};int n=a.length;\nSystem.out.println(Integer.compare(a[0],a[1]));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Equal values compare as zero."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.11.v3.practice",
+        "question": "Predict the exact output of \"Equal\".",
+        "options": [
+          "-1",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A comparator needs consistency on equal and reversed arguments.",
+          "Compare values before subtracting the small flags."
+        ],
+        "explanation": "Equal values compare as zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.11.v3.check",
+        "question": "Which comparator avoids integer subtraction overflow?",
+        "options": [
+          "Compare relationally and return the sign",
+          "Return x-y unconditionally",
+          "Always return true",
+          "Return a random sign"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A comparator needs consistency on equal and reversed arguments.",
+          "Compare values before subtracting the small flags."
+        ],
+        "explanation": "A comparator defines an ordering relation. For integer comparison, compute (x>y)-(x<y) instead of x-y, which may overflow at extremes. For C++ Boolean ordering, use x<y; do not return a three-way sign as a Boolean."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Define comparison by descending score then ascending original index; test equal and extreme inputs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.12.v3",
+    "planning_id": "expand.pattern.sorting.12",
+    "title": "Sorting trade-offs",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Sorting algorithm selection depends on constraints: stability, memory, key range, worst-case guarantee and input order. Instrument insertion-sort shifts to see why nearly sorted inputs can be cheap even though worst-case quadratic.",
+    "concept_explanation": {
+      "title": "Sorting trade-offs",
+      "text": "Sorting algorithm selection depends on constraints: stability, memory, key range, worst-case guarantee and input order. Instrument insertion-sort shifts to see why nearly sorted inputs can be cheap even though worst-case quadratic."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sorting trade-offs",
+      "Compare insertion, merge, counting and heap sort for three different constraints."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4]\nn=len(a)\nshifts=0\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]>x:a[j+1]=a[j];j-=1;shifts+=1\n    a[j+1]=x\nprint(shifts)\n",
+      "expected_stdout": "0\n",
+      "explanation": "Sorting algorithm selection depends on constraints: stability, memory, key range, worst-case guarantee and input order. Instrument insertion-sort shifts to see why nearly sorted inputs can be cheap even though worst-case quadratic.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Already sorted",
+          "code": "a=[1,2,3,4]\nn=len(a)\nshifts=0\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]>x:a[j+1]=a[j];j-=1;shifts+=1\n    a[j+1]=x\nprint(shifts)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No key shifts are necessary."
+        },
+        {
+          "label": "Reverse sorted",
+          "code": "a=[4,3,2,1]\nn=len(a)\nshifts=0\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]>x:a[j+1]=a[j];j-=1;shifts+=1\n    a[j+1]=x\nprint(shifts)\n",
+          "illustrative_output": "6\n",
+          "reasoning": "There are six inversions and six shifts."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "library": "C: array and length, explicit comparisons and swaps; qsort for library sorting.",
+          "complexity": "O(n+I) insertion-sort work with I inversions; O(1) extra space.",
+          "pitfall": "Never use subtraction as an unrestricted comparator; it can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Already sorted",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,3,4};int n=4;\nint shifts=0;for(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]>x){a[j+1]=a[j];j--;shifts++;}a[j+1]=x;}printf(\"%lld\\n\",(long long)(shifts));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No key shifts are necessary."
+            },
+            {
+              "label": "Reverse sorted",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,3,2,1};int n=4;\nint shifts=0;for(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]>x){a[j+1]=a[j];j--;shifts++;}a[j+1]=x;}printf(\"%lld\\n\",(long long)(shifts));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "There are six inversions and six shifts."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "library": "C++: vector, std::sort and std::stable_sort; explicit algorithm traces here.",
+          "complexity": "O(n+I) insertion-sort work with I inversions; O(1) extra space.",
+          "pitfall": "Comparator must satisfy strict weak ordering.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Already sorted",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nint shifts=0;for(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]>x){a[j+1]=a[j];j--;shifts++;}a[j+1]=x;}std::cout<<(shifts)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No key shifts are necessary."
+            },
+            {
+              "label": "Reverse sorted",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,3,2,1};int n=(int)a.size();\nint shifts=0;for(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]>x){a[j+1]=a[j];j--;shifts++;}a[j+1]=x;}std::cout<<(shifts)<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "There are six inversions and six shifts."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "library": "Python: list, sorted and list.sort; key functions; explicit trace here.",
+          "complexity": "O(n+I) insertion-sort work with I inversions; O(1) extra space.",
+          "pitfall": "sorted creates a copy; list.sort mutates and returns None.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Already sorted",
+              "code": "a=[1,2,3,4]\nn=len(a)\nshifts=0\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]>x:a[j+1]=a[j];j-=1;shifts+=1\n    a[j+1]=x\nprint(shifts)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No key shifts are necessary."
+            },
+            {
+              "label": "Reverse sorted",
+              "code": "a=[4,3,2,1]\nn=len(a)\nshifts=0\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]>x:a[j+1]=a[j];j-=1;shifts+=1\n    a[j+1]=x\nprint(shifts)\n",
+              "illustrative_output": "6\n",
+              "reasoning": "There are six inversions and six shifts."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "library": "Java: int[], Arrays.sort; comparator on boxed records; explicit trace here.",
+          "complexity": "O(n+I) insertion-sort work with I inversions; O(1) extra space.",
+          "pitfall": "Arrays.sort(int[]) cannot accept a custom Comparator.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Already sorted",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nint shifts=0;for(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]>x){a[j+1]=a[j];j--;shifts++;}a[j+1]=x;}System.out.println(shifts);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No key shifts are necessary."
+            },
+            {
+              "label": "Reverse sorted",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,3,2,1};int n=a.length;\nint shifts=0;for(int i=1;i<n;i++){int x=a[i],j=i-1;while(j>=0&&a[j]>x){a[j+1]=a[j];j--;shifts++;}a[j+1]=x;}System.out.println(shifts);\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "There are six inversions and six shifts."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.12.v3.practice",
+        "question": "Predict the exact output of \"Reverse sorted\".",
+        "options": [
+          "6",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Every shift fixes one inversion.",
+          "Sorted input causes no shifts."
+        ],
+        "explanation": "There are six inversions and six shifts."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.12.v3.check",
+        "question": "Which property makes insertion sort especially useful on small nearly sorted runs?",
+        "options": [
+          "It always uses a heap",
+          "Its work depends on the number of inversions",
+          "It is worst-case constant time",
+          "It requires a fixed key universe"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Every shift fixes one inversion.",
+          "Sorted input causes no shifts."
+        ],
+        "explanation": "Sorting algorithm selection depends on constraints: stability, memory, key range, worst-case guarantee and input order. Instrument insertion-sort shifts to see why nearly sorted inputs can be cheap even though worst-case quadratic."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare insertion, merge, counting and heap sort for three different constraints."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

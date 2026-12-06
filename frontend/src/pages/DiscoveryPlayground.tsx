@@ -186,7 +186,7 @@ const DiscoveryPlayground = () => {
           <div className="flex gap-2 overflow-x-auto pb-2">
             <Button
               variant={categoryFilter === null ? "primary" : "outline"}
-              size="xs"
+              size="sm"
               onClick={() => setCategoryFilter(null)}
             >
               All Laboratories
@@ -195,7 +195,7 @@ const DiscoveryPlayground = () => {
               <Button
                 key={cat.id}
                 variant={categoryFilter === cat.id ? "primary" : "outline"}
-                size="xs"
+                size="sm"
                 onClick={() => setCategoryFilter(cat.id)}
               >
                 {cat.label}
@@ -219,7 +219,7 @@ const DiscoveryPlayground = () => {
                   <Button
                     key={widgetId}
                     variant={selectedWidget === widgetId ? "primary" : "outline"}
-                    size="xs"
+                    size="sm"
                     className="w-full flex justify-start text-left"
                     onClick={() => selectWidget(widgetId)}
                   >

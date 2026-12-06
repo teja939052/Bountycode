@@ -73,7 +73,7 @@ export const quizApi = {
   listQuestions(filters = {}) {
     const params = new URLSearchParams();
     Object.entries(filters).forEach(([k, v]) => {
-      if (v != null) params.set(k, v);
+      if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") params.set(k, String(v));
     });
     return request(`/api/v1/quiz/questions?${params.toString()}`);
   },

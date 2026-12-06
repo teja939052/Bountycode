@@ -1,0 +1,1971 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.dsu.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.01.v3",
+    "planning_id": "expand.pattern.dsu.01",
+    "title": "Representative",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Each disjoint set is represented by a rooted parent forest. Find follows parent links until parent[x]==x, returning the root representative. Members of one set share a root. The fixtures use four declared vertices; parent and size arrays are bounded.",
+    "concept_explanation": {
+      "title": "Representative",
+      "text": "Each disjoint set is represented by a rooted parent forest. Find follows parent links until parent[x]==x, returning the root representative. Members of one set share a root. The fixtures use four declared vertices; parent and size arrays are bounded."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Representative",
+      "Draw forest before and after several unions."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(find(2))\n",
+      "expected_stdout": "0\n",
+      "explanation": "Each disjoint set is represented by a rooted parent forest. Find follows parent links until parent[x]==x, returning the root representative. Members of one set share a root. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Same component",
+          "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(find(2))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "2 belongs to root 0's set."
+        },
+        {
+          "label": "Isolated",
+          "code": "a=[0,1]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(find(3))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "3 remains its own parent."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "Find costs O(height) before amortized analysis.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Same component",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[4]={0,1,1,2};int n=4;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);printf(\"%lld\\n\",(long long)(find(p,2)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "2 belongs to root 0's set."
+            },
+            {
+              "label": "Isolated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[2]={0,1};int n=2;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);printf(\"%lld\\n\",(long long)(find(p,3)));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3 remains its own parent."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "Find costs O(height) before amortized analysis.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Same component",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);std::cout<<(find(p,2))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "2 belongs to root 0's set."
+            },
+            {
+              "label": "Isolated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);std::cout<<(find(p,3))<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3 remains its own parent."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "Find costs O(height) before amortized analysis.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Same component",
+              "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(find(2))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "2 belongs to root 0's set."
+            },
+            {
+              "label": "Isolated",
+              "code": "a=[0,1]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(find(3))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3 remains its own parent."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "Find costs O(height) before amortized analysis.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Same component",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);System.out.println(find(p,2));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "2 belongs to root 0's set."
+            },
+            {
+              "label": "Isolated",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);System.out.println(find(p,3));\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3 remains its own parent."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.01.v3.practice",
+        "question": "Predict the exact output of \"Isolated\".",
+        "options": [
+          "0",
+          "3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Follow parent links.",
+          "Stop at a self-parent."
+        ],
+        "explanation": "3 remains its own parent."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.01.v3.check",
+        "question": "What identifies a root?",
+        "options": [
+          "Root value is always zero",
+          "Root has no array slot",
+          "parent[root]==root",
+          "Root is always largest ID"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Follow parent links.",
+          "Stop at a self-parent."
+        ],
+        "explanation": "Each disjoint set is represented by a rooted parent forest. Find follows parent links until parent[x]==x, returning the root representative. Members of one set share a root. The fixtures use four declared vertices; parent and size arrays are bounded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw forest before and after several unions."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.02.v3",
+    "planning_id": "expand.pattern.dsu.02",
+    "title": "Union",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Union first finds both roots. If distinct, connect one root to the other; if already equal, no set merge is needed. Connecting arbitrary nonroots can corrupt the representation. The fixtures use four declared vertices; parent and size arrays are bounded.",
+    "concept_explanation": {
+      "title": "Union",
+      "text": "Union first finds both roots. If distinct, connect one root to the other; if already equal, no set merge is needed. Connecting arbitrary nonroots can corrupt the representation. The fixtures use four declared vertices; parent and size arrays are bounded."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Union",
+      "Test repeated union and union of an element with itself."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(unite(0,2))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Union first finds both roots. If distinct, connect one root to the other; if already equal, no set merge is needed. Connecting arbitrary nonroots can corrupt the representation. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Merge",
+          "code": "a=[0,1]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(unite(0,2))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Joining root of 0 with isolated 2 succeeds."
+        },
+        {
+          "label": "Already connected",
+          "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(unite(0,2))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "0 and 2 already share a root."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "Near-constant amortized operations with compression and size linking.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Merge",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[2]={0,1};int n=2;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);printf(\"%lld\\n\",(long long)(unite(p,s,0,2)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Joining root of 0 with isolated 2 succeeds."
+            },
+            {
+              "label": "Already connected",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[4]={0,1,1,2};int n=4;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);printf(\"%lld\\n\",(long long)(unite(p,s,0,2)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "0 and 2 already share a root."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "Near-constant amortized operations with compression and size linking.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Merge",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);std::cout<<(unite(p,s,0,2))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Joining root of 0 with isolated 2 succeeds."
+            },
+            {
+              "label": "Already connected",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);std::cout<<(unite(p,s,0,2))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "0 and 2 already share a root."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "Near-constant amortized operations with compression and size linking.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Merge",
+              "code": "a=[0,1]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(unite(0,2))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Joining root of 0 with isolated 2 succeeds."
+            },
+            {
+              "label": "Already connected",
+              "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nprint(unite(0,2))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "0 and 2 already share a root."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "Near-constant amortized operations with compression and size linking.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Merge",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);System.out.println(unite(p,s,0,2));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Joining root of 0 with isolated 2 succeeds."
+            },
+            {
+              "label": "Already connected",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);System.out.println(unite(p,s,0,2));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "0 and 2 already share a root."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.02.v3.practice",
+        "question": "Predict the exact output of \"Already connected\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Find both roots first.",
+          "Equal roots mean already connected."
+        ],
+        "explanation": "0 and 2 already share a root."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.02.v3.check",
+        "question": "When should a union change parent structure?",
+        "options": [
+          "Every time even for same root",
+          "Only when keys are adjacent",
+          "Only when both roots are zero",
+          "Only when the two representatives differ"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Find both roots first.",
+          "Equal roots mean already connected."
+        ],
+        "explanation": "Union first finds both roots. If distinct, connect one root to the other; if already equal, no set merge is needed. Connecting arbitrary nonroots can corrupt the representation. The fixtures use four declared vertices; parent and size arrays are bounded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test repeated union and union of an element with itself."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.03.v3",
+    "planning_id": "expand.pattern.dsu.03",
+    "title": "Path compression",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Path compression rewrites visited parent links toward the root. Full compression recursively assigns parent[x]=find(parent[x]); the next lookup is shorter. This demonstration starts with a chain parent array.",
+    "concept_explanation": {
+      "title": "Path compression",
+      "text": "Path compression rewrites visited parent links toward the root. Full compression recursively assigns parent[x]=find(parent[x]); the next lookup is shorter. This demonstration starts with a chain parent array."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Path compression",
+      "Measure parent-hop counts before and after full compression."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,0,1,2]\nn=len(a)\ndef find(x):\n    if a[x]!=x:a[x]=find(a[x])\n    return a[x]\nr=find(3);print(r,a[3])\n",
+      "expected_stdout": "0 0\n",
+      "explanation": "Path compression rewrites visited parent links toward the root. Full compression recursively assigns parent[x]=find(parent[x]); the next lookup is shorter. This demonstration starts with a chain parent array.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Chain",
+          "code": "a=[0,0,1,2]\nn=len(a)\ndef find(x):\n    if a[x]!=x:a[x]=find(a[x])\n    return a[x]\nr=find(3);print(r,a[3])\n",
+          "illustrative_output": "0 0\n",
+          "reasoning": "Find(3) returns 0 and parent[3] becomes 0."
+        },
+        {
+          "label": "Short chain",
+          "code": "a=[0,0,1,3]\nn=len(a)\ndef find(x):\n    if a[x]!=x:a[x]=find(a[x])\n    return a[x]\nr=find(2);print(r,a[2])\n",
+          "illustrative_output": "0 0\n",
+          "reasoning": "Find(2) flattens its link."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "O(height) single find; repeated compressed finds improve path length.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){if(p[x]!=x)p[x]=find(p,p[x]);return p[x];}\nint main(void){int a[4]={0,0,1,2};int n=4;\nint r=find(a,3);printf(\"%lld %lld\\n\",(long long)(r),(long long)(a[3]));\nreturn 0;}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Find(3) returns 0 and parent[3] becomes 0."
+            },
+            {
+              "label": "Short chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){if(p[x]!=x)p[x]=find(p,p[x]);return p[x];}\nint main(void){int a[4]={0,0,1,3};int n=4;\nint r=find(a,2);printf(\"%lld %lld\\n\",(long long)(r),(long long)(a[2]));\nreturn 0;}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Find(2) flattens its link."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "O(height) single find; repeated compressed finds improve path length.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint find(std::vector<int>&p,int x){if(p[x]!=x)p[x]=find(p,p[x]);return p[x];}\nint main(){std::vector<int> a={0,0,1,2};int n=(int)a.size();\nint r=find(a,3);std::cout<<(r)<<\" \"<<(a[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Find(3) returns 0 and parent[3] becomes 0."
+            },
+            {
+              "label": "Short chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint find(std::vector<int>&p,int x){if(p[x]!=x)p[x]=find(p,p[x]);return p[x];}\nint main(){std::vector<int> a={0,0,1,3};int n=(int)a.size();\nint r=find(a,2);std::cout<<(r)<<\" \"<<(a[2])<<\"\\n\";\n}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Find(2) flattens its link."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "O(height) single find; repeated compressed finds improve path length.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Chain",
+              "code": "a=[0,0,1,2]\nn=len(a)\ndef find(x):\n    if a[x]!=x:a[x]=find(a[x])\n    return a[x]\nr=find(3);print(r,a[3])\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Find(3) returns 0 and parent[3] becomes 0."
+            },
+            {
+              "label": "Short chain",
+              "code": "a=[0,0,1,3]\nn=len(a)\ndef find(x):\n    if a[x]!=x:a[x]=find(a[x])\n    return a[x]\nr=find(2);print(r,a[2])\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Find(2) flattens its link."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "O(height) single find; repeated compressed finds improve path length.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Chain",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){if(p[x]!=x)p[x]=find(p,p[x]);return p[x];}\npublic static void main(String[] args){int[] a={0,0,1,2};int n=a.length;\nint r=find(a,3);System.out.println((r)+\" \"+(a[3]));\n}}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Find(3) returns 0 and parent[3] becomes 0."
+            },
+            {
+              "label": "Short chain",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){if(p[x]!=x)p[x]=find(p,p[x]);return p[x];}\npublic static void main(String[] args){int[] a={0,0,1,3};int n=a.length;\nint r=find(a,2);System.out.println((r)+\" \"+(a[2]));\n}}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Find(2) flattens its link."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.03.v3.practice",
+        "question": "Predict the exact output of \"Short chain\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "0",
+          "0 0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Every rewritten link points to the same representative.",
+          "Future finds skip intermediate nodes."
+        ],
+        "explanation": "Find(2) flattens its link."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.03.v3.check",
+        "question": "What does compression change?",
+        "options": [
+          "Parent links, not set membership",
+          "Which elements exist",
+          "Every root's identity randomly",
+          "The number of sets"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Every rewritten link points to the same representative.",
+          "Future finds skip intermediate nodes."
+        ],
+        "explanation": "Path compression rewrites visited parent links toward the root. Full compression recursively assigns parent[x]=find(parent[x]); the next lookup is shorter. This demonstration starts with a chain parent array."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Measure parent-hop counts before and after full compression."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.04.v3",
+    "planning_id": "expand.pattern.dsu.04",
+    "title": "Union by size",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Union by size attaches the smaller root under the larger root. Only the surviving root's size is updated. Ties in this implementation keep the first representative. This bounds tree height even without compression. The fixtures use four declared vertices; parent and size arrays are bounded.",
+    "concept_explanation": {
+      "title": "Union by size",
+      "text": "Union by size attaches the smaller root under the larger root. Only the surviving root's size is updated. Ties in this implementation keep the first representative. This bounds tree height even without compression. The fixtures use four declared vertices; parent and size arrays are bounded."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Union by size",
+      "Prove height O(log n) for size linking without compression."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,2,0]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nr=find(2);print(r,s[r])\n",
+      "expected_stdout": "0 3\n",
+      "explanation": "Union by size attaches the smaller root under the larger root. Only the surviving root's size is updated. Ties in this implementation keep the first representative. This bounds tree height even without compression. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three members",
+          "code": "a=[0,1,2,0]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nr=find(2);print(r,s[r])\n",
+          "illustrative_output": "0 3\n",
+          "reasoning": "Singleton 2 attaches to root 0's larger set."
+        },
+        {
+          "label": "Two pairs",
+          "code": "a=[0,1,2,3]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nr=find(3);print(r,s[r])\n",
+          "illustrative_output": "2 2\n",
+          "reasoning": "Root 2 owns two members."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "O(log V) height without compression; inverse-Ackermann amortized with compression.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three members",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[4]={0,1,2,0};int n=4;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);int r=find(p,2);printf(\"%lld %lld\\n\",(long long)(r),(long long)(s[r]));\nreturn 0;}\n",
+              "illustrative_output": "0 3\n",
+              "reasoning": "Singleton 2 attaches to root 0's larger set."
+            },
+            {
+              "label": "Two pairs",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[4]={0,1,2,3};int n=4;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);int r=find(p,3);printf(\"%lld %lld\\n\",(long long)(r),(long long)(s[r]));\nreturn 0;}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Root 2 owns two members."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "O(log V) height without compression; inverse-Ackermann amortized with compression.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three members",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,2,0};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);int r=find(p,2);std::cout<<(r)<<\" \"<<(s[r])<<\"\\n\";\n}\n",
+              "illustrative_output": "0 3\n",
+              "reasoning": "Singleton 2 attaches to root 0's larger set."
+            },
+            {
+              "label": "Two pairs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,2,3};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);int r=find(p,3);std::cout<<(r)<<\" \"<<(s[r])<<\"\\n\";\n}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Root 2 owns two members."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "O(log V) height without compression; inverse-Ackermann amortized with compression.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three members",
+              "code": "a=[0,1,2,0]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nr=find(2);print(r,s[r])\n",
+              "illustrative_output": "0 3\n",
+              "reasoning": "Singleton 2 attaches to root 0's larger set."
+            },
+            {
+              "label": "Two pairs",
+              "code": "a=[0,1,2,3]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nr=find(3);print(r,s[r])\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Root 2 owns two members."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "O(log V) height without compression; inverse-Ackermann amortized with compression.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three members",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,2,0};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);int r=find(p,2);System.out.println((r)+\" \"+(s[r]));\n}}\n",
+              "illustrative_output": "0 3\n",
+              "reasoning": "Singleton 2 attaches to root 0's larger set."
+            },
+            {
+              "label": "Two pairs",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,2,3};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}for(int i=0;i<n;i+=2)unite(p,s,a[i],a[i+1]);int r=find(p,3);System.out.println((r)+\" \"+(s[r]));\n}}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Root 2 owns two members."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.04.v3.practice",
+        "question": "Predict the exact output of \"Two pairs\".",
+        "options": [
+          "2 2",
+          "0 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Size is a root property.",
+          "Attach smaller tree below larger."
+        ],
+        "explanation": "Root 2 owns two members."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.04.v3.check",
+        "question": "Which root's size should be increased?",
+        "options": [
+          "Every member's size",
+          "The root that remains representative",
+          "The smaller root after attachment",
+          "The input vertex regardless of root"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Size is a root property.",
+          "Attach smaller tree below larger."
+        ],
+        "explanation": "Union by size attaches the smaller root under the larger root. Only the surviving root's size is updated. Ties in this implementation keep the first representative. This bounds tree height even without compression. The fixtures use four declared vertices; parent and size arrays are bounded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Prove height O(log n) for size linking without compression."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.05.v3",
+    "planning_id": "expand.pattern.dsu.05",
+    "title": "Component count",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Component count starts at V and decreases exactly once for each successful union between different roots. Duplicate edges and self-unions leave it unchanged. The fixtures use four declared vertices; parent and size arrays are bounded.",
+    "concept_explanation": {
+      "title": "Component count",
+      "text": "Component count starts at V and decreases exactly once for each successful union between different roots. Duplicate edges and self-unions leave it unchanged. The fixtures use four declared vertices; parent and size arrays are bounded."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Component count",
+      "Maintain counts as edges arrive and compare BFS components."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nc=4\nfor i in range(0,n,2):c-=unite(a[i],a[i+1])\nprint(c)\n",
+      "expected_stdout": "2\n",
+      "explanation": "Component count starts at V and decreases exactly once for each successful union between different roots. Duplicate edges and self-unions leave it unchanged. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Chain of three",
+          "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nc=4\nfor i in range(0,n,2):c-=unite(a[i],a[i+1])\nprint(c)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Two merges reduce four sets to two."
+        },
+        {
+          "label": "Duplicate",
+          "code": "a=[0,1,0,1]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nc=4\nfor i in range(0,n,2):c-=unite(a[i],a[i+1])\nprint(c)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Only the first union succeeds."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "O(E alpha(V)) amortized plus O(V) initialization.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Chain of three",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[4]={0,1,1,2};int n=4;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int c=4;for(int i=0;i<n;i+=2)c-=unite(p,s,a[i],a[i+1]);printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two merges reduce four sets to two."
+            },
+            {
+              "label": "Duplicate",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[4]={0,1,0,1};int n=4;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int c=4;for(int i=0;i<n;i+=2)c-=unite(p,s,a[i],a[i+1]);printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only the first union succeeds."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "O(E alpha(V)) amortized plus O(V) initialization.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Chain of three",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int c=4;for(int i=0;i<n;i+=2)c-=unite(p,s,a[i],a[i+1]);std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two merges reduce four sets to two."
+            },
+            {
+              "label": "Duplicate",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,0,1};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int c=4;for(int i=0;i<n;i+=2)c-=unite(p,s,a[i],a[i+1]);std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only the first union succeeds."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "O(E alpha(V)) amortized plus O(V) initialization.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Chain of three",
+              "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nc=4\nfor i in range(0,n,2):c-=unite(a[i],a[i+1])\nprint(c)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two merges reduce four sets to two."
+            },
+            {
+              "label": "Duplicate",
+              "code": "a=[0,1,0,1]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nc=4\nfor i in range(0,n,2):c-=unite(a[i],a[i+1])\nprint(c)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only the first union succeeds."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "O(E alpha(V)) amortized plus O(V) initialization.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Chain of three",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int c=4;for(int i=0;i<n;i+=2)c-=unite(p,s,a[i],a[i+1]);System.out.println(c);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two merges reduce four sets to two."
+            },
+            {
+              "label": "Duplicate",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,0,1};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int c=4;for(int i=0;i<n;i+=2)c-=unite(p,s,a[i],a[i+1]);System.out.println(c);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only the first union succeeds."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.05.v3.practice",
+        "question": "Predict the exact output of \"Duplicate\".",
+        "options": [
+          "2",
+          "3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each merge replaces two sets with one.",
+          "Already-connected endpoints do not merge."
+        ],
+        "explanation": "Only the first union succeeds."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.05.v3.check",
+        "question": "When does the component count decrease?",
+        "options": [
+          "Every input edge",
+          "Every find",
+          "Only on successful merge of distinct sets",
+          "Only on repeated edges"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Each merge replaces two sets with one.",
+          "Already-connected endpoints do not merge."
+        ],
+        "explanation": "Component count starts at V and decreases exactly once for each successful union between different roots. Duplicate edges and self-unions leave it unchanged. The fixtures use four declared vertices; parent and size arrays are bounded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Maintain counts as edges arrive and compare BFS components."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.06.v3",
+    "planning_id": "expand.pattern.dsu.06",
+    "title": "Cycle detection",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "domain": "dsa",
+    "language": "python",
+    "description": "In an undirected graph, adding an edge whose endpoints are already connected creates a cycle (for a simple graph; parallel edges/self-loops need an explicit convention). DSU detects this online. The fixtures use four declared vertices; parent and size arrays are bounded.",
+    "concept_explanation": {
+      "title": "Cycle detection",
+      "text": "In an undirected graph, adding an edge whose endpoints are already connected creates a cycle (for a simple graph; parallel edges/self-loops need an explicit convention). DSU detects this online. The fixtures use four declared vertices; parent and size arrays are bounded."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cycle detection",
+      "Test self-loops and parallel edges under an explicit multigraph contract."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2,2,0]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncycle=0\nfor i in range(0,n,2):\n    if not unite(a[i],a[i+1]):cycle=1\nprint(cycle)\n",
+      "expected_stdout": "1\n",
+      "explanation": "In an undirected graph, adding an edge whose endpoints are already connected creates a cycle (for a simple graph; parallel edges/self-loops need an explicit convention). DSU detects this online. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Triangle",
+          "code": "a=[0,1,1,2,2,0]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncycle=0\nfor i in range(0,n,2):\n    if not unite(a[i],a[i+1]):cycle=1\nprint(cycle)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Final edge connects already joined endpoints."
+        },
+        {
+          "label": "Chain",
+          "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncycle=0\nfor i in range(0,n,2):\n    if not unite(a[i],a[i+1]):cycle=1\nprint(cycle)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Each edge connects distinct sets."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "O(E alpha(V)) amortized.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Triangle",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[6]={0,1,1,2,2,0};int n=6;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cycle=0;for(int i=0;i<n;i+=2)if(unite(p,s,a[i],a[i+1])==0)cycle=1;printf(\"%lld\\n\",(long long)(cycle));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Final edge connects already joined endpoints."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[4]={0,1,1,2};int n=4;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cycle=0;for(int i=0;i<n;i+=2)if(unite(p,s,a[i],a[i+1])==0)cycle=1;printf(\"%lld\\n\",(long long)(cycle));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Each edge connects distinct sets."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "O(E alpha(V)) amortized.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Triangle",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,1,2,2,0};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cycle=0;for(int i=0;i<n;i+=2)if(unite(p,s,a[i],a[i+1])==0)cycle=1;std::cout<<(cycle)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Final edge connects already joined endpoints."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cycle=0;for(int i=0;i<n;i+=2)if(unite(p,s,a[i],a[i+1])==0)cycle=1;std::cout<<(cycle)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Each edge connects distinct sets."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "O(E alpha(V)) amortized.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Triangle",
+              "code": "a=[0,1,1,2,2,0]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncycle=0\nfor i in range(0,n,2):\n    if not unite(a[i],a[i+1]):cycle=1\nprint(cycle)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Final edge connects already joined endpoints."
+            },
+            {
+              "label": "Chain",
+              "code": "a=[0,1,1,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncycle=0\nfor i in range(0,n,2):\n    if not unite(a[i],a[i+1]):cycle=1\nprint(cycle)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Each edge connects distinct sets."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "O(E alpha(V)) amortized.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Triangle",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,1,2,2,0};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cycle=0;for(int i=0;i<n;i+=2)if(unite(p,s,a[i],a[i+1])==0)cycle=1;System.out.println(cycle);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Final edge connects already joined endpoints."
+            },
+            {
+              "label": "Chain",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cycle=0;for(int i=0;i<n;i+=2)if(unite(p,s,a[i],a[i+1])==0)cycle=1;System.out.println(cycle);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Each edge connects distinct sets."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.06.v3.practice",
+        "question": "Predict the exact output of \"Chain\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Existing connectivity plus a new edge closes a route.",
+          "This rule is for undirected edges."
+        ],
+        "explanation": "Each edge connects distinct sets."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.06.v3.check",
+        "question": "What does a failed union for a new undirected edge mean?",
+        "options": [
+          "Its weight is negative",
+          "The graph is directed",
+          "Every vertex is isolated",
+          "Its endpoints already have a connecting path"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Existing connectivity plus a new edge closes a route.",
+          "This rule is for undirected edges."
+        ],
+        "explanation": "In an undirected graph, adding an edge whose endpoints are already connected creates a cycle (for a simple graph; parallel edges/self-loops need an explicit convention). DSU detects this online. The fixtures use four declared vertices; parent and size arrays are bounded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test self-loops and parallel edges under an explicit multigraph contract."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.07.v3",
+    "planning_id": "expand.pattern.dsu.07",
+    "title": "Kruskal",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Kruskal processes undirected edges in nondecreasing weight order, accepting an edge only if it joins different components. The accepted edges form a minimum spanning forest; the fixture provides already weight-sorted triples. The fixtures use four declared vertices; parent and size arrays are bounded.",
+    "concept_explanation": {
+      "title": "Kruskal",
+      "text": "Kruskal processes undirected edges in nondecreasing weight order, accepting an edge only if it joins different components. The accepted edges form a minimum spanning forest; the fixture provides already weight-sorted triples. The fixtures use four declared vertices; parent and size arrays are bounded."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Kruskal",
+      "Sort unsorted triples, preserve original edge IDs and verify selected forest."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,1,2,2,0,2,3,2,3,4]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncost=0\nfor i in range(0,n,3):\n    if unite(a[i],a[i+1]):cost+=a[i+2]\nprint(cost)\n",
+      "expected_stdout": "7\n",
+      "explanation": "Kruskal processes undirected edges in nondecreasing weight order, accepting an edge only if it joins different components. The accepted edges form a minimum spanning forest; the fixture provides already weight-sorted triples. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Connected",
+          "code": "a=[0,1,1,1,2,2,0,2,3,2,3,4]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncost=0\nfor i in range(0,n,3):\n    if unite(a[i],a[i+1]):cost+=a[i+2]\nprint(cost)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Weights 1,2,4 connect all vertices."
+        },
+        {
+          "label": "Disconnected",
+          "code": "a=[0,1,2,2,3,5]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncost=0\nfor i in range(0,n,3):\n    if unite(a[i],a[i+1]):cost+=a[i+2]\nprint(cost)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Both edges form a forest."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "O(E log E) including sorting; DSU amortized O(E alpha(V)).",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Connected",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[12]={0,1,1,1,2,2,0,2,3,2,3,4};int n=12;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cost=0;for(int i=0;i<n;i+=3)if(unite(p,s,a[i],a[i+1]))cost+=a[i+2];printf(\"%lld\\n\",(long long)(cost));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Weights 1,2,4 connect all vertices."
+            },
+            {
+              "label": "Disconnected",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[6]={0,1,2,2,3,5};int n=6;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cost=0;for(int i=0;i<n;i+=3)if(unite(p,s,a[i],a[i+1]))cost+=a[i+2];printf(\"%lld\\n\",(long long)(cost));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Both edges form a forest."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "O(E log E) including sorting; DSU amortized O(E alpha(V)).",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Connected",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,1,1,2,2,0,2,3,2,3,4};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cost=0;for(int i=0;i<n;i+=3)if(unite(p,s,a[i],a[i+1]))cost+=a[i+2];std::cout<<(cost)<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Weights 1,2,4 connect all vertices."
+            },
+            {
+              "label": "Disconnected",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,2,2,3,5};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cost=0;for(int i=0;i<n;i+=3)if(unite(p,s,a[i],a[i+1]))cost+=a[i+2];std::cout<<(cost)<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Both edges form a forest."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "O(E log E) including sorting; DSU amortized O(E alpha(V)).",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Connected",
+              "code": "a=[0,1,1,1,2,2,0,2,3,2,3,4]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncost=0\nfor i in range(0,n,3):\n    if unite(a[i],a[i+1]):cost+=a[i+2]\nprint(cost)\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Weights 1,2,4 connect all vertices."
+            },
+            {
+              "label": "Disconnected",
+              "code": "a=[0,1,2,2,3,5]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncost=0\nfor i in range(0,n,3):\n    if unite(a[i],a[i+1]):cost+=a[i+2]\nprint(cost)\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Both edges form a forest."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "O(E log E) including sorting; DSU amortized O(E alpha(V)).",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Connected",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,1,1,2,2,0,2,3,2,3,4};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cost=0;for(int i=0;i<n;i+=3)if(unite(p,s,a[i],a[i+1])!=0)cost+=a[i+2];System.out.println(cost);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Weights 1,2,4 connect all vertices."
+            },
+            {
+              "label": "Disconnected",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,2,2,3,5};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int cost=0;for(int i=0;i<n;i+=3)if(unite(p,s,a[i],a[i+1])!=0)cost+=a[i+2];System.out.println(cost);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Both edges form a forest."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.07.v3.practice",
+        "question": "Predict the exact output of \"Disconnected\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "0",
+          "7"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Process lightest edges first.",
+          "Only add edges that connect components."
+        ],
+        "explanation": "Both edges form a forest."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.07.v3.check",
+        "question": "Why reject edges joining already connected endpoints?",
+        "options": [
+          "They would create a cycle in the selected forest",
+          "Their weight must be zero",
+          "They cannot exist in weighted graphs",
+          "They always join different components"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Process lightest edges first.",
+          "Only add edges that connect components."
+        ],
+        "explanation": "Kruskal processes undirected edges in nondecreasing weight order, accepting an edge only if it joins different components. The accepted edges form a minimum spanning forest; the fixture provides already weight-sorted triples. The fixtures use four declared vertices; parent and size arrays are bounded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sort unsorted triples, preserve original edge IDs and verify selected forest."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.08.v3",
+    "planning_id": "expand.pattern.dsu.08",
+    "title": "Prim",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Prim grows a minimum spanning tree from a chosen vertex by selecting the lightest edge crossing from visited to unvisited vertices. It differs from shortest paths: priority is edge weight, not accumulated source distance. Here use explicit cut scanning.",
+    "concept_explanation": {
+      "title": "Prim",
+      "text": "Prim grows a minimum spanning tree from a chosen vertex by selecting the lightest edge crossing from visited to unvisited vertices. It differs from shortest paths: priority is edge weight, not accumulated source distance. Here use explicit cut scanning."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prim",
+      "Implement heap-based Prim and compare with Kruskal on connected random graphs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,0,2,4,1,2,2,2,3,3]\nn=len(a)\nseen={0};cost=0\nfor _ in range(3):\n    edges=[(w,u,v) for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u in seen)!=(v in seen)]\n    if not edges:break\n    w,u,v=min(edges);seen.update((u,v));cost+=w\nprint(cost)\n",
+      "expected_stdout": "6\n",
+      "explanation": "Prim grows a minimum spanning tree from a chosen vertex by selecting the lightest edge crossing from visited to unvisited vertices. It differs from shortest paths: priority is edge weight, not accumulated source distance. Here use explicit cut scanning.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Connected",
+          "code": "a=[0,1,1,0,2,4,1,2,2,2,3,3]\nn=len(a)\nseen={0};cost=0\nfor _ in range(3):\n    edges=[(w,u,v) for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u in seen)!=(v in seen)]\n    if not edges:break\n    w,u,v=min(edges);seen.update((u,v));cost+=w\nprint(cost)\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Crossing edge weights 1,2,3 total six."
+        },
+        {
+          "label": "Different edges",
+          "code": "a=[0,1,5,0,2,1,2,1,2,1,3,1]\nn=len(a)\nseen={0};cost=0\nfor _ in range(3):\n    edges=[(w,u,v) for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u in seen)!=(v in seen)]\n    if not edges:break\n    w,u,v=min(edges);seen.update((u,v));cost+=w\nprint(cost)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Pick weights 1,2,1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "O(VE) cut-scan fixture; heap-based Prim O(E log V) with suitable indexed queue.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Connected",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[12]={0,1,1,0,2,4,1,2,2,2,3,3};int n=12;\nint seen[4]={0};seen[0]=1;int cost=0;for(int t=0;t<3;t++){int b=-1;for(int i=0;i<n;i+=3)if(seen[a[i]]!=seen[a[i+1]]&&(b<0||a[i+2]<a[b+2]))b=i;if(b<0)break;seen[a[b]]=seen[a[b+1]]=1;cost+=a[b+2];}printf(\"%lld\\n\",(long long)(cost));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Crossing edge weights 1,2,3 total six."
+            },
+            {
+              "label": "Different edges",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[12]={0,1,5,0,2,1,2,1,2,1,3,1};int n=12;\nint seen[4]={0};seen[0]=1;int cost=0;for(int t=0;t<3;t++){int b=-1;for(int i=0;i<n;i+=3)if(seen[a[i]]!=seen[a[i+1]]&&(b<0||a[i+2]<a[b+2]))b=i;if(b<0)break;seen[a[b]]=seen[a[b+1]]=1;cost+=a[b+2];}printf(\"%lld\\n\",(long long)(cost));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Pick weights 1,2,1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "O(VE) cut-scan fixture; heap-based Prim O(E log V) with suitable indexed queue.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Connected",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,0,2,4,1,2,2,2,3,3};int n=(int)a.size();\nint seen[4]={0};seen[0]=1;int cost=0;for(int t=0;t<3;t++){int b=-1;for(int i=0;i<n;i+=3)if(seen[a[i]]!=seen[a[i+1]]&&(b<0||a[i+2]<a[b+2]))b=i;if(b<0)break;seen[a[b]]=seen[a[b+1]]=1;cost+=a[b+2];}std::cout<<(cost)<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Crossing edge weights 1,2,3 total six."
+            },
+            {
+              "label": "Different edges",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,5,0,2,1,2,1,2,1,3,1};int n=(int)a.size();\nint seen[4]={0};seen[0]=1;int cost=0;for(int t=0;t<3;t++){int b=-1;for(int i=0;i<n;i+=3)if(seen[a[i]]!=seen[a[i+1]]&&(b<0||a[i+2]<a[b+2]))b=i;if(b<0)break;seen[a[b]]=seen[a[b+1]]=1;cost+=a[b+2];}std::cout<<(cost)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Pick weights 1,2,1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "O(VE) cut-scan fixture; heap-based Prim O(E log V) with suitable indexed queue.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Connected",
+              "code": "a=[0,1,1,0,2,4,1,2,2,2,3,3]\nn=len(a)\nseen={0};cost=0\nfor _ in range(3):\n    edges=[(w,u,v) for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u in seen)!=(v in seen)]\n    if not edges:break\n    w,u,v=min(edges);seen.update((u,v));cost+=w\nprint(cost)\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Crossing edge weights 1,2,3 total six."
+            },
+            {
+              "label": "Different edges",
+              "code": "a=[0,1,5,0,2,1,2,1,2,1,3,1]\nn=len(a)\nseen={0};cost=0\nfor _ in range(3):\n    edges=[(w,u,v) for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u in seen)!=(v in seen)]\n    if not edges:break\n    w,u,v=min(edges);seen.update((u,v));cost+=w\nprint(cost)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Pick weights 1,2,1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "O(VE) cut-scan fixture; heap-based Prim O(E log V) with suitable indexed queue.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Connected",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,0,2,4,1,2,2,2,3,3};int n=a.length;\nint[] seen=new int[4];seen[0]=1;int cost=0;for(int t=0;t<3;t++){int b=-1;for(int i=0;i<n;i+=3)if(seen[a[i]]!=seen[a[i+1]]&&(b<0||a[i+2]<a[b+2]))b=i;if(b<0)break;seen[a[b]]=seen[a[b+1]]=1;cost+=a[b+2];}System.out.println(cost);\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Crossing edge weights 1,2,3 total six."
+            },
+            {
+              "label": "Different edges",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,5,0,2,1,2,1,2,1,3,1};int n=a.length;\nint[] seen=new int[4];seen[0]=1;int cost=0;for(int t=0;t<3;t++){int b=-1;for(int i=0;i<n;i+=3)if(seen[a[i]]!=seen[a[i+1]]&&(b<0||a[i+2]<a[b+2]))b=i;if(b<0)break;seen[a[b]]=seen[a[b+1]]=1;cost+=a[b+2];}System.out.println(cost);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Pick weights 1,2,1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.08.v3.practice",
+        "question": "Predict the exact output of \"Different edges\".",
+        "options": [
+          "4",
+          "6",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Each accepted edge grows the tree by one vertex.",
+          "Choose minimum crossing weight."
+        ],
+        "explanation": "Pick weights 1,2,1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.08.v3.check",
+        "question": "Which edge is eligible for Prim?",
+        "options": [
+          "Any edge inside visited set",
+          "An edge crossing from the visited set to an unvisited vertex",
+          "Any edge inside unvisited set",
+          "Only an edge from original source"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each accepted edge grows the tree by one vertex.",
+          "Choose minimum crossing weight."
+        ],
+        "explanation": "Prim grows a minimum spanning tree from a chosen vertex by selecting the lightest edge crossing from visited to unvisited vertices. It differs from shortest paths: priority is edge weight, not accumulated source distance. Here use explicit cut scanning."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement heap-based Prim and compare with Kruskal on connected random graphs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.09.v3",
+    "planning_id": "expand.pattern.dsu.09",
+    "title": "Cut intuition",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "The MST cut property says a lightest edge crossing a cut that respects the already chosen forest is safe to add to some MST. This fixture partitions vertices into {0,1} and {2,3}, and finds the cheapest crossing edge.",
+    "concept_explanation": {
+      "title": "Cut intuition",
+      "text": "The MST cut property says a lightest edge crossing a cut that respects the already chosen forest is safe to add to some MST. This fixture partitions vertices into {0,1} and {2,3}, and finds the cheapest crossing edge."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cut intuition",
+      "Explain the exchange proof for a lightest crossing edge."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,1,2,4,0,3,3]\nn=len(a)\nprint(min(w for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u<2)!=(v<2)))\n",
+      "expected_stdout": "3\n",
+      "explanation": "The MST cut property says a lightest edge crossing a cut that respects the already chosen forest is safe to add to some MST. This fixture partitions vertices into {0,1} and {2,3}, and finds the cheapest crossing edge.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Crossing",
+          "code": "a=[0,1,1,1,2,4,0,3,3]\nn=len(a)\nprint(min(w for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u<2)!=(v<2)))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Internal edge weight 1 is not eligible."
+        },
+        {
+          "label": "Different minimum",
+          "code": "a=[0,2,8,1,3,2,2,3,1]\nn=len(a)\nprint(min(w for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u<2)!=(v<2)))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "The cheapest crossing edge weighs 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "O(E) cut scan, O(1) scalar state.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Crossing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={0,1,1,1,2,4,0,3,3};int n=9;\nint best=1000000;for(int i=0;i<n;i+=3)if((a[i]<2)!=(a[i+1]<2)&&a[i+2]<best)best=a[i+2];printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Internal edge weight 1 is not eligible."
+            },
+            {
+              "label": "Different minimum",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={0,2,8,1,3,2,2,3,1};int n=9;\nint best=1000000;for(int i=0;i<n;i+=3)if((a[i]<2)!=(a[i+1]<2)&&a[i+2]<best)best=a[i+2];printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "The cheapest crossing edge weighs 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "O(E) cut scan, O(1) scalar state.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Crossing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,1,2,4,0,3,3};int n=(int)a.size();\nint best=1000000;for(int i=0;i<n;i+=3)if((a[i]<2)!=(a[i+1]<2)&&a[i+2]<best)best=a[i+2];std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Internal edge weight 1 is not eligible."
+            },
+            {
+              "label": "Different minimum",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,2,8,1,3,2,2,3,1};int n=(int)a.size();\nint best=1000000;for(int i=0;i<n;i+=3)if((a[i]<2)!=(a[i+1]<2)&&a[i+2]<best)best=a[i+2];std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "The cheapest crossing edge weighs 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "O(E) cut scan, O(1) scalar state.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Crossing",
+              "code": "a=[0,1,1,1,2,4,0,3,3]\nn=len(a)\nprint(min(w for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u<2)!=(v<2)))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Internal edge weight 1 is not eligible."
+            },
+            {
+              "label": "Different minimum",
+              "code": "a=[0,2,8,1,3,2,2,3,1]\nn=len(a)\nprint(min(w for u,v,w in zip(a[::3],a[1::3],a[2::3]) if (u<2)!=(v<2)))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "The cheapest crossing edge weighs 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "O(E) cut scan, O(1) scalar state.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Crossing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,1,2,4,0,3,3};int n=a.length;\nint best=1000000;for(int i=0;i<n;i+=3)if((a[i]<2)!=(a[i+1]<2)&&a[i+2]<best)best=a[i+2];System.out.println(best);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Internal edge weight 1 is not eligible."
+            },
+            {
+              "label": "Different minimum",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,2,8,1,3,2,2,3,1};int n=a.length;\nint best=1000000;for(int i=0;i<n;i+=3)if((a[i]<2)!=(a[i+1]<2)&&a[i+2]<best)best=a[i+2];System.out.println(best);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "The cheapest crossing edge weighs 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.09.v3.practice",
+        "question": "Predict the exact output of \"Different minimum\".",
+        "options": [
+          "3",
+          "2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A cut divides the vertex set.",
+          "Internal edges cannot join the two sides."
+        ],
+        "explanation": "The cheapest crossing edge weighs 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.09.v3.check",
+        "question": "What is a crossing edge?",
+        "options": [
+          "Both endpoints are on the same side",
+          "It has the global largest weight",
+          "Its endpoints are on opposite sides of the cut",
+          "It must be directed"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A cut divides the vertex set.",
+          "Internal edges cannot join the two sides."
+        ],
+        "explanation": "The MST cut property says a lightest edge crossing a cut that respects the already chosen forest is safe to add to some MST. This fixture partitions vertices into {0,1} and {2,3}, and finds the cheapest crossing edge."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Explain the exchange proof for a lightest crossing edge."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.10.v3",
+    "planning_id": "expand.pattern.dsu.10",
+    "title": "Disconnected forest",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A disconnected undirected graph cannot have a single spanning tree. Kruskal still yields a minimum spanning forest with V-c accepted edges, where c is the final component count. The fixtures use four declared vertices; parent and size arrays are bounded.",
+    "concept_explanation": {
+      "title": "Disconnected forest",
+      "text": "A disconnected undirected graph cannot have a single spanning tree. Kruskal still yields a minimum spanning forest with V-c accepted edges, where c is the final component count. The fixtures use four declared vertices; parent and size arrays are bounded."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Disconnected forest",
+      "Report disconnected input separately when a single MST is required."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2,3,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nused=0\nfor i in range(0,n,3):used+=unite(a[i],a[i+1])\nprint(used,4-used)\n",
+      "expected_stdout": "2 2\n",
+      "explanation": "A disconnected undirected graph cannot have a single spanning tree. Kruskal still yields a minimum spanning forest with V-c accepted edges, where c is the final component count. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two components",
+          "code": "a=[0,1,1,2,3,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nused=0\nfor i in range(0,n,3):used+=unite(a[i],a[i+1])\nprint(used,4-used)\n",
+          "illustrative_output": "2 2\n",
+          "reasoning": "Two edges and two components."
+        },
+        {
+          "label": "Connected",
+          "code": "a=[0,1,1,1,2,2,2,3,3]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nused=0\nfor i in range(0,n,3):used+=unite(a[i],a[i+1])\nprint(used,4-used)\n",
+          "illustrative_output": "3 1\n",
+          "reasoning": "Three edges and one component."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "O(E alpha(V)) for already sorted edges.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two components",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[6]={0,1,1,2,3,2};int n=6;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int used=0;for(int i=0;i<n;i+=3)used+=unite(p,s,a[i],a[i+1]);printf(\"%lld %lld\\n\",(long long)(used),(long long)(4-used));\nreturn 0;}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Two edges and two components."
+            },
+            {
+              "label": "Connected",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(void){int a[9]={0,1,1,1,2,2,2,3,3};int n=9;\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int used=0;for(int i=0;i<n;i+=3)used+=unite(p,s,a[i],a[i+1]);printf(\"%lld %lld\\n\",(long long)(used),(long long)(4-used));\nreturn 0;}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "Three edges and one component."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "O(E alpha(V)) for already sorted edges.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two components",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,1,2,3,2};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int used=0;for(int i=0;i<n;i+=3)used+=unite(p,s,a[i],a[i+1]);std::cout<<(used)<<\" \"<<(4-used)<<\"\\n\";\n}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Two edges and two components."
+            },
+            {
+              "label": "Connected",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int find(int*p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int*p,int*s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\nint main(){std::vector<int> a={0,1,1,1,2,2,2,3,3};int n=(int)a.size();\nint p[8]={0};int s[8]={0};for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int used=0;for(int i=0;i<n;i+=3)used+=unite(p,s,a[i],a[i+1]);std::cout<<(used)<<\" \"<<(4-used)<<\"\\n\";\n}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "Three edges and one component."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "O(E alpha(V)) for already sorted edges.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two components",
+              "code": "a=[0,1,1,2,3,2]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nused=0\nfor i in range(0,n,3):used+=unite(a[i],a[i+1])\nprint(used,4-used)\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Two edges and two components."
+            },
+            {
+              "label": "Connected",
+              "code": "a=[0,1,1,1,2,2,2,3,3]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nused=0\nfor i in range(0,n,3):used+=unite(a[i],a[i+1])\nprint(used,4-used)\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "Three edges and one component."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "O(E alpha(V)) for already sorted edges.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two components",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,1,2,3,2};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int used=0;for(int i=0;i<n;i+=3)used+=unite(p,s,a[i],a[i+1]);System.out.println((used)+\" \"+(4-used));\n}}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Two edges and two components."
+            },
+            {
+              "label": "Connected",
+              "code": "import java.util.*;\npublic class Main{static int find(int[]p,int x){while(p[x]!=x){p[x]=p[p[x]];x=p[x];}return x;}static int unite(int[]p,int[]s,int x,int y){x=find(p,x);y=find(p,y);if(x==y)return 0;if(s[x]<s[y]){int t=x;x=y;y=t;}p[y]=x;s[x]+=s[y];return 1;}\npublic static void main(String[] args){int[] a={0,1,1,1,2,2,2,3,3};int n=a.length;\nint[] p=new int[8];int[] s=new int[8];for(int i=0;i<4;i++){p[i]=i;s[i]=1;}int used=0;for(int i=0;i<n;i+=3)used+=unite(p,s,a[i],a[i+1]);System.out.println((used)+\" \"+(4-used));\n}}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "Three edges and one component."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.10.v3.practice",
+        "question": "Predict the exact output of \"Connected\".",
+        "options": [
+          "2 2",
+          "No output",
+          "3 1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Each component tree has size minus one edges.",
+          "Sum across all components."
+        ],
+        "explanation": "Three edges and one component."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.10.v3.check",
+        "question": "How many edges does a spanning forest on V vertices and c components contain?",
+        "options": [
+          "V",
+          "V+c",
+          "c-1",
+          "V-c"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Each component tree has size minus one edges.",
+          "Sum across all components."
+        ],
+        "explanation": "A disconnected undirected graph cannot have a single spanning tree. Kruskal still yields a minimum spanning forest with V-c accepted edges, where c is the final component count. The fixtures use four declared vertices; parent and size arrays are bounded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Report disconnected input separately when a single MST is required."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.dsu.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.dsu.11.v3",
+    "planning_id": "expand.pattern.dsu.11",
+    "title": "Amortized complexity",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Amortized DSU analysis concerns a sequence of operations, not one worst-case find. Path compression flattens a chain; compare the number of parent hops before and after compression on the same vertex.",
+    "concept_explanation": {
+      "title": "Amortized complexity",
+      "text": "Amortized DSU analysis concerns a sequence of operations, not one worst-case find. Path compression flattens a chain; compare the number of parent hops before and after compression on the same vertex."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Amortized complexity",
+      "Combine size linking and compression and measure random union/find workloads."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,0,1,2,3]\nn=len(a)\nx=4;c=0\nwhile a[x]!=x:x=a[x];c+=1\nr=x;x=4\nwhile a[x]!=x:nxt=a[x];a[x]=r;x=nxt\nd=0;x=4\nwhile a[x]!=x:x=a[x];d+=1\nprint(c,d)\n",
+      "expected_stdout": "4 1\n",
+      "explanation": "Amortized DSU analysis concerns a sequence of operations, not one worst-case find. Path compression flattens a chain; compare the number of parent hops before and after compression on the same vertex.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Long chain",
+          "code": "a=[0,0,1,2,3]\nn=len(a)\nx=4;c=0\nwhile a[x]!=x:x=a[x];c+=1\nr=x;x=4\nwhile a[x]!=x:nxt=a[x];a[x]=r;x=nxt\nd=0;x=4\nwhile a[x]!=x:x=a[x];d+=1\nprint(c,d)\n",
+          "illustrative_output": "4 1\n",
+          "reasoning": "Initial four hops become one."
+        },
+        {
+          "label": "Short chain",
+          "code": "a=[0,0,1]\nn=len(a)\nx=2;c=0\nwhile a[x]!=x:x=a[x];c+=1\nr=x;x=2\nwhile a[x]!=x:nxt=a[x];a[x]=r;x=nxt\nd=0;x=2\nwhile a[x]!=x:x=a[x];d+=1\nprint(c,d)\n",
+          "illustrative_output": "2 1\n",
+          "reasoning": "Initial two hops become one."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "library": "C: explicit parent and size arrays, sorted edge records and integer vertex IDs.",
+          "complexity": "One chain compression O(h); union by size plus compression yields O(alpha(V)) amortized per operation.",
+          "pitfall": "Check vertex IDs and avoid parent cycles.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Long chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={0,0,1,2,3};int n=5;\nint x=4,c=0;while(a[x]!=x){x=a[x];c++;}int r=x;x=4;while(a[x]!=x){int next=a[x];a[x]=r;x=next;}int d=0;x=4;while(a[x]!=x){x=a[x];d++;}printf(\"%lld %lld\\n\",(long long)(c),(long long)(d));\nreturn 0;}\n",
+              "illustrative_output": "4 1\n",
+              "reasoning": "Initial four hops become one."
+            },
+            {
+              "label": "Short chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={0,0,1};int n=3;\nint x=2,c=0;while(a[x]!=x){x=a[x];c++;}int r=x;x=2;while(a[x]!=x){int next=a[x];a[x]=r;x=next;}int d=0;x=2;while(a[x]!=x){x=a[x];d++;}printf(\"%lld %lld\\n\",(long long)(c),(long long)(d));\nreturn 0;}\n",
+              "illustrative_output": "2 1\n",
+              "reasoning": "Initial two hops become one."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "library": "C++: vector<int> parents, sort edge records, priority_queue for heap-based Prim; no standard DSU.",
+          "complexity": "One chain compression O(h); union by size plus compression yields O(alpha(V)) amortized per operation.",
+          "pitfall": "A DSU representative is not necessarily the smallest member.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Long chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,0,1,2,3};int n=(int)a.size();\nint x=4,c=0;while(a[x]!=x){x=a[x];c++;}int r=x;x=4;while(a[x]!=x){int next=a[x];a[x]=r;x=next;}int d=0;x=4;while(a[x]!=x){x=a[x];d++;}std::cout<<(c)<<\" \"<<(d)<<\"\\n\";\n}\n",
+              "illustrative_output": "4 1\n",
+              "reasoning": "Initial four hops become one."
+            },
+            {
+              "label": "Short chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,0,1};int n=(int)a.size();\nint x=2,c=0;while(a[x]!=x){x=a[x];c++;}int r=x;x=2;while(a[x]!=x){int next=a[x];a[x]=r;x=next;}int d=0;x=2;while(a[x]!=x){x=a[x];d++;}std::cout<<(c)<<\" \"<<(d)<<\"\\n\";\n}\n",
+              "illustrative_output": "2 1\n",
+              "reasoning": "Initial two hops become one."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "library": "Python: list parents and sizes; sorted edge tuples and heapq for priority-based traversal.",
+          "complexity": "One chain compression O(h); union by size plus compression yields O(alpha(V)) amortized per operation.",
+          "pitfall": "Initialize each element as its own parent.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Long chain",
+              "code": "a=[0,0,1,2,3]\nn=len(a)\nx=4;c=0\nwhile a[x]!=x:x=a[x];c+=1\nr=x;x=4\nwhile a[x]!=x:nxt=a[x];a[x]=r;x=nxt\nd=0;x=4\nwhile a[x]!=x:x=a[x];d+=1\nprint(c,d)\n",
+              "illustrative_output": "4 1\n",
+              "reasoning": "Initial four hops become one."
+            },
+            {
+              "label": "Short chain",
+              "code": "a=[0,0,1]\nn=len(a)\nx=2;c=0\nwhile a[x]!=x:x=a[x];c+=1\nr=x;x=2\nwhile a[x]!=x:nxt=a[x];a[x]=r;x=nxt\nd=0;x=2\nwhile a[x]!=x:x=a[x];d+=1\nprint(c,d)\n",
+              "illustrative_output": "2 1\n",
+              "reasoning": "Initial two hops become one."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "library": "Java: int[] parent/size, comparator-based edge sorting, PriorityQueue for Prim.",
+          "complexity": "One chain compression O(h); union by size plus compression yields O(alpha(V)) amortized per operation.",
+          "pitfall": "Use union only on distinct roots; size is meaningful at roots.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Long chain",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,0,1,2,3};int n=a.length;\nint x=4,c=0;while(a[x]!=x){x=a[x];c++;}int r=x;x=4;while(a[x]!=x){int next=a[x];a[x]=r;x=next;}int d=0;x=4;while(a[x]!=x){x=a[x];d++;}System.out.println((c)+\" \"+(d));\n}}\n",
+              "illustrative_output": "4 1\n",
+              "reasoning": "Initial four hops become one."
+            },
+            {
+              "label": "Short chain",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,0,1};int n=a.length;\nint x=2,c=0;while(a[x]!=x){x=a[x];c++;}int r=x;x=2;while(a[x]!=x){int next=a[x];a[x]=r;x=next;}int d=0;x=2;while(a[x]!=x){x=a[x];d++;}System.out.println((c)+\" \"+(d));\n}}\n",
+              "illustrative_output": "2 1\n",
+              "reasoning": "Initial two hops become one."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.11.v3.practice",
+        "question": "Predict the exact output of \"Short chain\".",
+        "options": [
+          "4 1",
+          "No output",
+          "An error occurs",
+          "2 1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Expensive compression helps subsequent operations.",
+          "Analyze aggregate work across a sequence."
+        ],
+        "explanation": "Initial two hops become one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.dsu.11.v3.check",
+        "question": "What does amortized complexity describe?",
+        "options": [
+          "Average cost bound across a worst-case operation sequence",
+          "Average over random inputs only",
+          "Every single operation has identical cost",
+          "Wall-clock seconds on one computer"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Expensive compression helps subsequent operations.",
+          "Analyze aggregate work across a sequence."
+        ],
+        "explanation": "Amortized DSU analysis concerns a sequence of operations, not one worst-case find. Path compression flattens a chain; compare the number of parent hops before and after compression on the same vertex."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Combine size linking and compression and measure random union/find workloads."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

@@ -1,5 +1,7 @@
 """Authenticated public question catalog. Grading keys stay server-side."""
 from typing import Optional
+from pydantic import BaseModel, Field
+from app.services import released_practice, released_assessment
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 
@@ -18,16 +20,75 @@ async def browse_questions(
     company: Optional[str] = Query(None),
     type: Optional[str] = Query(None),
     format: Optional[str] = Query(None),
+    pattern: Optional[str] = Query(None),
+    skill_id: Optional[str] = Query(None),
     page: int = Query(1, ge=1),
     limit: int = Query(50, ge=1, le=100),
 ):
     query = {k: v for k, v in {"topic": topic, "difficulty": difficulty,
-                              "company": company, "type": type, "format": format}.items() if v is not None}
+                              "company": company, "type": type, "format": format, "pattern": pattern, "skill_id": skill_id}.items() if v is not None}
     questions = await question_store.find(query)
     total = len(questions)
     return {"questions": questions[(page-1)*limit:page*limit], "total": total,
             "page": page, "pages": (total+limit-1)//limit}
 
+
+class PracticeStart(BaseModel):
+    question_id: str = Field(min_length=1, max_length=200)
+
+class PracticeAnswer(BaseModel):
+    version: str = Field(min_length=1, max_length=100)
+    operation_id: UUID
+    option_id: str = Field(min_length=1, max_length=8)
+
+class PracticeHint(BaseModel):
+    version: str = Field(min_length=1, max_length=100)
+    operation_id: UUID
+
+@router.post("/practice/start")
+async def start_released_practice(req: PracticeStart, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_practice.start(session, UUID(str(user["id"])), req.question_id)
+    await session.commit()
+    return result
+
+@router.get("/practice/{session_id}")
+async def view_released_practice(session_id: UUID, user=Depends(get_current_user), session=Depends(get_session)):
+    return await released_practice.view(session, UUID(str(user["id"])), session_id)
+
+@router.post("/practice/{session_id}/answer")
+async def answer_released_practice(session_id: UUID, req: PracticeAnswer, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_practice.answer(session, UUID(str(user["id"])), session_id, req.operation_id, req.option_id, req.version)
+    await session.commit()
+    return result
+
+@router.post("/practice/{session_id}/hint")
+async def hint_released_practice(session_id: UUID, req: PracticeHint, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_practice.hint(session, UUID(str(user["id"])), session_id, req.operation_id, req.version)
+    await session.commit()
+    return result
+
+class AssessmentStart(BaseModel):
+    skill_id: str = Field(min_length=1, max_length=150)
+
+@router.get("/assessment/catalog")
+async def assessment_catalog(user=Depends(get_current_user), session=Depends(get_session)):
+    return {"skills": await released_assessment.catalog(session, UUID(str(user["id"])))}
+
+@router.post("/assessment/start")
+async def assessment_start(req: AssessmentStart, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_assessment.start(session, UUID(str(user["id"])), req.skill_id)
+    await session.commit()
+    return result
+
+@router.get("/assessment/{session_id}")
+async def assessment_view(session_id: UUID, user=Depends(get_current_user), session=Depends(get_session)):
+    return await released_assessment.view(session, UUID(str(user["id"])), session_id)
+
+@router.post("/assessment/{session_id}/answer")
+async def assessment_answer(session_id: UUID, req: PracticeAnswer, user=Depends(get_current_user), session=Depends(get_session)):
+    result = await released_assessment.answer(session, UUID(str(user["id"])), session_id, req.operation_id, req.option_id, req.version)
+    await session.commit()
+    return result
 
 # Static paths must precede the parameterized detail path.
 @router.get("/filters")

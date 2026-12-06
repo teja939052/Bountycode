@@ -1,0 +1,2214 @@
+[
+  {
+    "slug": "kinetic.c.002.v2",
+    "lesson_id": "kinetic.c.002.v2",
+    "planning_id": "plan.c.002",
+    "version": "1.0.0",
+    "skill_id": "c.preprocessor",
+    "srs_concept_tag": "c.preprocessor",
+    "title": "Compilation and linking",
+    "domain": "c",
+    "language": "c",
+    "description": "C source is translated into object code and then linked with other objects and libraries.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compilation and linking",
+      "Put the definition in helper.c and the declaration in main.c; build and link both translation units."
+    ],
+    "concept_explanation": {
+      "title": "Compilation and linking",
+      "text": "C source is translated into object code and then linked with other objects and libraries. A declaration allows a call to be checked; the definition supplies its implementation. A missing definition can cause a link error even when translation succeeds. Here declaration and definition share a file; split them into two files for the transfer task."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint twice(int x);\nint twice(int x) { return 2*x; }\nint main(void) {\n    printf(\"%d\\n\", twice(6));\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Find the definition called by main. Expected stdout: 12.",
+      "expected_stdout": "12\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.002.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "12",
+          "6",
+          "8",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Find the definition called by main.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Find the definition called by main. Output: 12."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.002.v2.check",
+        "question": "If a used external function is declared but never defined in any linked object or library, what may happen?",
+        "options": [
+          "It returns zero by default",
+          "The call is ignored",
+          "The declaration becomes its definition",
+          "The linker reports an unresolved symbol"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Distinguish the information needed for type checking from the implementation needed at link time.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The declaration supplies a type, not executable implementation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Put the definition in helper.c and the declaration in main.c; build and link both translation units."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.003.v2",
+    "lesson_id": "kinetic.c.003.v2",
+    "planning_id": "plan.c.003",
+    "version": "1.0.0",
+    "skill_id": "coding.return_values",
+    "srs_concept_tag": "coding.return_values",
+    "title": "main",
+    "domain": "c",
+    "language": "c",
+    "description": "In a hosted C implementation, int main(void) is a standard entry point when no arguments are required.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "main",
+      "Write a main that prints a message and returns EXIT_FAILURE when a stated condition is false."
+    ],
+    "concept_explanation": {
+      "title": "main",
+      "text": "In a hosted C implementation, int main(void) is a standard entry point when no arguments are required. Returning zero reports successful termination to the environment. Printing a value is separate from returning the exit status."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    printf(\"%d\\n\", 7);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Read the printf argument, not the return statement. Expected stdout: 7.",
+      "expected_stdout": "7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.003.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "0",
+          "1",
+          "77",
+          "7"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Read the printf argument, not the return statement.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Read the printf argument, not the return statement. Output: 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.003.v2.check",
+        "question": "What does return 0 from main communicate?",
+        "options": [
+          "The next function argument",
+          "The number of bytes printed",
+          "The printed value must be zero",
+          "Successful termination"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Think about the process status separately from displayed text.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The exit status is distinct from stdout."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Write a main that prints a message and returns EXIT_FAILURE when a stated condition is false."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.toolchain.01.v2",
+    "lesson_id": "kinetic.c.toolchain.01.v2",
+    "planning_id": "expand.c.toolchain.01",
+    "version": "1.0.0",
+    "skill_id": "c.preprocessor",
+    "srs_concept_tag": "c.preprocessor",
+    "title": "Separate declaration and definition across files",
+    "domain": "c",
+    "language": "c",
+    "description": "A shared header can declare a function; exactly one external definition provides its body.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate declaration and definition across files",
+      "Create add.h, add.c and main.c with matching declarations and compile them together."
+    ],
+    "concept_explanation": {
+      "title": "Separate declaration and definition across files",
+      "text": "A shared header can declare a function; exactly one external definition provides its body. Including the declaration in both translation units keeps the interface consistent. The runnable program below uses one translation unit to demonstrate the same contract."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint add(int, int);\nint add(int a,int b){ return a+b; }\nint main(void) {\n    printf(\"%d\\n\", add(3,8));\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Bind both arguments to the declared parameters. Expected stdout: 11.",
+      "expected_stdout": "11\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.toolchain.01.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "24",
+          "8",
+          "11",
+          "5"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Bind both arguments to the declared parameters.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Bind both arguments to the declared parameters. Output: 11."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.toolchain.01.v2.check",
+        "question": "Which belongs in a shared header for an ordinary external function?",
+        "options": [
+          "An executable binary",
+          "A declaration with parameter types",
+          "A separate main in each file",
+          "A non-inline external definition copied into every translation unit"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify which information both translation units need to share.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The header communicates the interface; the single definition is linked."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Create add.h, add.c and main.c with matching declarations and compile them together."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.toolchain.02.v2",
+    "lesson_id": "kinetic.c.toolchain.02.v2",
+    "planning_id": "expand.c.toolchain.02",
+    "version": "1.0.0",
+    "skill_id": "c.preprocessor",
+    "srs_concept_tag": "c.preprocessor",
+    "title": "Internal versus external linkage",
+    "domain": "c",
+    "language": "c",
+    "description": "A file-scope static function has internal linkage: its name refers to an entity local to the translation unit.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Internal versus external linkage",
+      "Expose a public function through a header while retaining a private helper in its .c file."
+    ],
+    "concept_explanation": {
+      "title": "Internal versus external linkage",
+      "text": "A file-scope static function has internal linkage: its name refers to an entity local to the translation unit. An ordinary file-scope function can have external linkage. Linkage is not the same as the lifetime of local objects."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nstatic int helper(int x){return x+1;}\nint public_result(int x){return helper(x)*2;}\nint main(void) {\n    printf(\"%d\\n\", public_result(4));\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Evaluate the private helper before multiplying. Expected stdout: 10.",
+      "expected_stdout": "10\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.toolchain.02.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "5",
+          "10",
+          "8",
+          "9"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Evaluate the private helper before multiplying.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Evaluate the private helper before multiplying. Output: 10."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.toolchain.02.v2.check",
+        "question": "What does static on a file-scope function change?",
+        "options": [
+          "It executes only once",
+          "It has internal linkage",
+          "It cannot return a value",
+          "It must allocate on the heap"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Ask whether the name must be accessible from another translation unit.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The name is not externally linked across translation units."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Expose a public function through a header while retaining a private helper in its .c file."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.toolchain.03.v2",
+    "lesson_id": "kinetic.c.toolchain.03.v2",
+    "planning_id": "expand.c.toolchain.03",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Use compiler warnings as feedback",
+    "domain": "c",
+    "language": "c",
+    "description": "Compiler warnings can reveal suspicious conversions, missing declarations and incorrect format arguments.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use compiler warnings as feedback",
+      "Compare the warning and output behavior of integer division assigned to double versus explicit floating division."
+    ],
+    "concept_explanation": {
+      "title": "Use compiler warnings as feedback",
+      "text": "Compiler warnings can reveal suspicious conversions, missing declarations and incorrect format arguments. Treat them as feedback, not proof of a defect or a complete correctness check. Use an explicit conversion when it matches the intended arithmetic."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a=7,b=2; double ratio=(double)a/b; printf(\"%.1f\\n\",ratio);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Convert before dividing so the division is floating-point. Expected stdout: 3.5.",
+      "expected_stdout": "3.5\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.toolchain.03.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "3.5",
+          "3.0",
+          "4.0",
+          "0.0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Convert before dividing so the division is floating-point.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Convert before dividing so the division is floating-point. Output: 3.5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.toolchain.03.v2.check",
+        "question": "Why compile with -Wall -Wextra?",
+        "options": [
+          "To enable useful diagnostics",
+          "To disable type checking",
+          "To eliminate every runtime error",
+          "To guarantee every algorithm is correct"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Consider what compiler diagnostics do and do not prove.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Warnings expose some issues; tests and reasoning remain necessary."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Compare the warning and output behavior of integer division assigned to double versus explicit floating division."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.toolchain.04.v2",
+    "lesson_id": "kinetic.c.toolchain.04.v2",
+    "planning_id": "expand.c.toolchain.04",
+    "version": "1.0.0",
+    "skill_id": "coding.return_values",
+    "srs_concept_tag": "coding.return_values",
+    "title": "Return an exit status",
+    "domain": "c",
+    "language": "c",
+    "description": "A hosted C program can report success or failure through its exit status.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Return an exit status",
+      "Change valid to zero and observe the process status separately from output."
+    ],
+    "concept_explanation": {
+      "title": "Return an exit status",
+      "text": "A hosted C program can report success or failure through its exit status. EXIT_SUCCESS and EXIT_FAILURE from stdlib.h express portable intent. Standard output remains a separate channel. This example handles a valid input."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int valid=1; if(!valid) return EXIT_FAILURE; puts(\"ok\");\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "The failure branch is skipped. Expected stdout: ok.",
+      "expected_stdout": "ok\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.toolchain.04.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "failure",
+          "1",
+          "0",
+          "ok"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The failure branch is skipped.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "The failure branch is skipped. Output: ok."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.toolchain.04.v2.check",
+        "question": "Which macro expresses unsuccessful termination portably?",
+        "options": [
+          "EXIT_FAILURE",
+          "EXIT_SUCCESS",
+          "EOF",
+          "NULL"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Find the macro expressing the unsuccessful case, not a stream or pointer marker.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "EXIT_FAILURE communicates unsuccessful termination to the host environment."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Change valid to zero and observe the process status separately from output."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.004.v2",
+    "lesson_id": "kinetic.c.004.v2",
+    "planning_id": "plan.c.004",
+    "version": "1.0.0",
+    "skill_id": "c.type_casting_c",
+    "srs_concept_tag": "c.type_casting_c",
+    "title": "Types and ranges",
+    "domain": "c",
+    "language": "c",
+    "description": "C integer widths vary by implementation; limits.h gives actual ranges.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Types and ranges",
+      "Print INT_MIN, INT_MAX, UCHAR_MAX and CHAR_BIT on your compiler; explain why they are not universal fixed constants."
+    ],
+    "concept_explanation": {
+      "title": "Types and ranges",
+      "text": "C integer widths vary by implementation; limits.h gives actual ranges. sizeof returns a size in bytes, not necessarily bits. The unsigned char range includes at least 0 through 255; using small values avoids assuming a particular machine width."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    unsigned char x=200; printf(\"%u\\n\",(unsigned)x);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Unsigned char can represent 200 on conforming implementations. Expected stdout: 200.",
+      "expected_stdout": "200\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.004.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "0",
+          "255",
+          "200",
+          "-56"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Unsigned char can represent 200 on conforming implementations.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Unsigned char can represent 200 on conforming implementations. Output: 200."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.004.v2.check",
+        "question": "How should a portable program discover the maximum value of int?",
+        "options": [
+          "Use CHAR_MAX for every type",
+          "Assume 2147483647",
+          "Use INT_MAX from limits.h",
+          "Use sizeof(int) as the maximum"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Look for a standard header that exposes integer range limits.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "INT_MAX describes the implementation's actual int range."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Print INT_MIN, INT_MAX, UCHAR_MAX and CHAR_BIT on your compiler; explain why they are not universal fixed constants."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.006.v2",
+    "lesson_id": "kinetic.c.006.v2",
+    "planning_id": "plan.c.006",
+    "version": "1.0.0",
+    "skill_id": "c.type_casting_c",
+    "srs_concept_tag": "c.type_casting_c",
+    "title": "Conversions",
+    "domain": "c",
+    "language": "c",
+    "description": "An explicit cast converts a value to a specified type.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Conversions",
+      "Validate a floating value before converting it to a small integer range."
+    ],
+    "concept_explanation": {
+      "title": "Conversions",
+      "text": "An explicit cast converts a value to a specified type. Converting a finite floating value within the destination integer range discards its fractional part toward zero. Conversion is not rounding to the nearest integer."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    double d=-3.75; int n=(int)d; printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Truncate toward zero, not toward negative infinity. Expected stdout: -3.",
+      "expected_stdout": "-3\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.006.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "4",
+          "-3",
+          "-4",
+          "3"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Truncate toward zero, not toward negative infinity.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Truncate toward zero, not toward negative infinity. Output: -3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.006.v2.check",
+        "question": "When converting a floating value outside the destination integer range in C17, what is safe to assume?",
+        "options": [
+          "Always wraps",
+          "Always saturates",
+          "Do not perform the conversion without checking range",
+          "Always returns zero"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check whether the destination type can represent the mathematical result.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Out-of-range floating-to-integer conversion is not a portable numeric result."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Validate a floating value before converting it to a small integer range."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.007.v2",
+    "lesson_id": "kinetic.c.007.v2",
+    "planning_id": "plan.c.007",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Operators",
+    "domain": "c",
+    "language": "c",
+    "description": "C arithmetic and comparison operators have different result contracts.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Operators",
+      "Calculate quotient, remainder and a Boolean relation for two nonnegative integers."
+    ],
+    "concept_explanation": {
+      "title": "Operators",
+      "text": "C arithmetic and comparison operators have different result contracts. Integer arithmetic follows operand types. A comparison produces int 0 or 1. Parenthesize the intended relation when combining operations."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a=9,b=4; printf(\"%d %d\\n\",a-b,a>b);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Compute the difference and comparison separately. Expected stdout: 5 1.",
+      "expected_stdout": "5 1\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.007.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "5 1",
+          "5 9",
+          "13 1",
+          "5 0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compute the difference and comparison separately.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Compute the difference and comparison separately. Output: 5 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.007.v2.check",
+        "question": "What is the type of a relational comparison such as a>b in C?",
+        "options": [
+          "int",
+          "char*",
+          "void",
+          "double"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the result type specified for a comparison in C.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "C relational expressions produce an int truth value."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Calculate quotient, remainder and a Boolean relation for two nonnegative integers."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.008.v2",
+    "lesson_id": "kinetic.c.008.v2",
+    "planning_id": "plan.c.008",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Precedence",
+    "domain": "c",
+    "language": "c",
+    "description": "Operator precedence groups expressions, but does not in general specify operand evaluation order.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Precedence",
+      "Correct a formula for computing a mean and explain its grouping."
+    ],
+    "concept_explanation": {
+      "title": "Precedence",
+      "text": "Operator precedence groups expressions, but does not in general specify operand evaluation order. Multiplication binds more tightly than addition. Parentheses make intended grouping explicit and avoid accidental formulas."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int x=2+3*4; int y=(2+3)*4; printf(\"%d %d\\n\",x,y);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Evaluate multiplication first in x and grouped addition first in y. Expected stdout: 14 20.",
+      "expected_stdout": "14 20\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.008.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "20 14",
+          "20 20",
+          "14 14",
+          "14 20"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Evaluate multiplication first in x and grouped addition first in y.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Evaluate multiplication first in x and grouped addition first in y. Output: 14 20."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.008.v2.check",
+        "question": "Does precedence alone tell you which side of + executes first when both operands are function calls?",
+        "options": [
+          "No",
+          "Only when the result is int",
+          "Yes, always left first",
+          "Yes, always right first"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Distinguish grouping of operations from their sequencing.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Grouping and evaluation sequencing are distinct rules."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Correct a formula for computing a mean and explain its grouping."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.types.01.v2",
+    "lesson_id": "kinetic.c.types.01.v2",
+    "planning_id": "expand.c.types.01",
+    "version": "1.0.0",
+    "skill_id": "c.type_casting_c",
+    "srs_concept_tag": "c.type_casting_c",
+    "title": "Unsigned wrap versus signed overflow",
+    "domain": "c",
+    "language": "c",
+    "description": "Unsigned arithmetic is reduced modulo one more than the type's maximum value.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unsigned wrap versus signed overflow",
+      "Design a guard for adding two nonnegative int values without overflow."
+    ],
+    "concept_explanation": {
+      "title": "Unsigned wrap versus signed overflow",
+      "text": "Unsigned arithmetic is reduced modulo one more than the type's maximum value. Signed overflow is undefined behavior in C17; it is not a reliable wrap mechanism. Use unsigned only when modular arithmetic matches the contract."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <limits.h>\nint main(void) {\n    unsigned x=UINT_MAX; x+=1u; printf(\"%u\\n\",x);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "The successor of the maximum unsigned value is zero modulo the range. Expected stdout: 0.",
+      "expected_stdout": "0\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.types.01.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "-1",
+          "4294967295",
+          "0",
+          "1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The successor of the maximum unsigned value is zero modulo the range.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "The successor of the maximum unsigned value is zero modulo the range. Output: 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.types.01.v2.check",
+        "question": "May a C17 program rely on INT_MAX+1 wrapping to INT_MIN?",
+        "options": [
+          "Yes if assigned to unsigned afterward",
+          "Yes on every compiler",
+          "No, signed overflow is undefined",
+          "Only at optimization level zero"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check whether the addition is signed and whether its mathematical result fits.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "A signed overflowing addition is already invalid before a later conversion."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Design a guard for adding two nonnegative int values without overflow."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.types.02.v2",
+    "lesson_id": "kinetic.c.types.02.v2",
+    "planning_id": "expand.c.types.02",
+    "version": "1.0.0",
+    "skill_id": "c.type_casting_c",
+    "srs_concept_tag": "c.type_casting_c",
+    "title": "Integer division and remainder",
+    "domain": "c",
+    "language": "c",
+    "description": "In C17 integer division truncates toward zero for representable quotients.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Integer division and remainder",
+      "Compare the C17 result with mathematical floor division for −11 divided by 4."
+    ],
+    "concept_explanation": {
+      "title": "Integer division and remainder",
+      "text": "In C17 integer division truncates toward zero for representable quotients. The remainder satisfies a == (a/b)*b + a%b. A nonzero remainder has the sign of the dividend. Check zero divisors and the INT_MIN/−1 case."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a=-7,b=3; printf(\"%d %d\\n\",a/b,a%b);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Truncate −2.333 toward zero, then recover remainder. Expected stdout: -2 -1.",
+      "expected_stdout": "-2 -1\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.types.02.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "-2 1",
+          "-2 -1",
+          "-3 2",
+          "2 1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Truncate −2.333 toward zero, then recover remainder.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Truncate −2.333 toward zero, then recover remainder. Output: -2 -1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.types.02.v2.check",
+        "question": "Which expression recovers the dividend when division is defined?",
+        "options": [
+          "a/b+a%b",
+          "(a/b)*b+a%b",
+          "a%b*b",
+          "(a/b)*a"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Start from the quotient and remainder identity.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Quotient times divisor plus remainder reconstructs a."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Compare the C17 result with mathematical floor division for −11 divided by 4."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.types.03.v2",
+    "lesson_id": "kinetic.c.types.03.v2",
+    "planning_id": "expand.c.types.03",
+    "version": "1.0.0",
+    "skill_id": "c.type_casting_c",
+    "srs_concept_tag": "c.type_casting_c",
+    "title": "Widen before multiplying",
+    "domain": "c",
+    "language": "c",
+    "description": "The type of an arithmetic operation is determined before assignment.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Widen before multiplying",
+      "Rewrite an int product using a verified wider type and guard its supported range."
+    ],
+    "concept_explanation": {
+      "title": "Widen before multiplying",
+      "text": "The type of an arithmetic operation is determined before assignment. Assigning to a wider type afterward cannot rescue a narrow overflowing intermediate. Convert an operand before multiplication; choose a destination that can represent the result."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    long long a=2000000LL; long long product=a*2000; printf(\"%lld\\n\",product);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Multiply the two operands in long long arithmetic. Expected stdout: 4000000000.",
+      "expected_stdout": "4000000000\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.types.03.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "4000000000",
+          "2000000",
+          "4000000",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Multiply the two operands in long long arithmetic.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Multiply the two operands in long long arithmetic. Output: 4000000000."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.types.03.v2.check",
+        "question": "Where must widening occur to avoid an overflowing int multiplication?",
+        "options": [
+          "Before multiplication",
+          "Only after storing the result",
+          "Never",
+          "After printing"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Determine the type of the intermediate expression before assignment.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The intermediate expression must have sufficient range."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Rewrite an int product using a verified wider type and guard its supported range."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.types.04.v2",
+    "lesson_id": "kinetic.c.types.04.v2",
+    "planning_id": "expand.c.types.04",
+    "version": "1.0.0",
+    "skill_id": "c.type_casting_c",
+    "srs_concept_tag": "c.type_casting_c",
+    "title": "Floating point rounding",
+    "domain": "c",
+    "language": "c",
+    "description": "Floating point uses finite precision; formatting to two decimal places changes the displayed representation, not the stored type or underlying value.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Floating point rounding",
+      "Use an exact binary fraction away from a midpoint to test display precision; compare with storing paise as integers."
+    ],
+    "concept_explanation": {
+      "title": "Floating point rounding",
+      "text": "Floating point uses finite precision; formatting to two decimal places changes the displayed representation, not the stored type or underlying value. Exact decimal money can instead be modeled in integer minor units within range."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    double x=1.26; printf(\"%.1f %.2f\\n\",x,x);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "The first format displays one fractional digit; the second uses two. Expected stdout: 1.3 1.26.",
+      "expected_stdout": "1.3 1.26\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.types.04.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "1.3 1.3",
+          "1.26 1.26",
+          "1.2 1.2",
+          "1.3 1.26"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the requested digits after the decimal point.",
+          "Round the displayed value to the specified precision."
+        ],
+        "explanation": "The first format displays 1.3; the second displays 1.26."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.types.04.v2.check",
+        "question": "Does printf formatting mutate x?",
+        "options": [
+          "Only with %.1f",
+          "Only when x is positive",
+          "Yes, always",
+          "No"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Distinguish the representation sent to stdout from the stored value.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Formatting reads the value and produces text."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Use an exact binary fraction away from a midpoint to test display precision; compare with storing paise as integers."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.types.05.v2",
+    "lesson_id": "kinetic.c.types.05.v2",
+    "planning_id": "expand.c.types.05",
+    "version": "1.0.0",
+    "skill_id": "c.type_casting_c",
+    "srs_concept_tag": "c.type_casting_c",
+    "title": "Character codes and digit conversion",
+    "domain": "c",
+    "language": "c",
+    "description": "The C basic execution character set guarantees that decimal digit characters are consecutive.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Character codes and digit conversion",
+      "Parse a two-character decimal number after checking both characters."
+    ],
+    "concept_explanation": {
+      "title": "Character codes and digit conversion",
+      "text": "The C basic execution character set guarantees that decimal digit characters are consecutive. Subtracting '0' from a digit character gives its numeric value. Do not assume a particular ASCII code for unrelated characters."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    char ch='7'; int d=ch-'0'; printf(\"%d\\n\",d+2);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Convert the character digit to the integer seven first. Expected stdout: 9.",
+      "expected_stdout": "9\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.types.05.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "7",
+          "72",
+          "9",
+          "57"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Convert the character digit to the integer seven first.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Convert the character digit to the integer seven first. Output: 9."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.types.05.v2.check",
+        "question": "What should be checked before using ch-'0' as a digit value?",
+        "options": [
+          "sizeof(ch)>1",
+          "ch >= '0' && ch <= '9'",
+          "ch is any nonzero character",
+          "ch is an uppercase letter"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Consider which character range the digit subtraction contract accepts.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Only a decimal digit meets this conversion contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Parse a two-character decimal number after checking both characters."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.types.06.v2",
+    "lesson_id": "kinetic.c.types.06.v2",
+    "planning_id": "expand.c.types.06",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Boolean values with stdbool",
+    "domain": "c",
+    "language": "c",
+    "description": "C17 stdbool.h provides bool, true and false macros for the Boolean type.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boolean values with stdbool",
+      "Create two Boolean conditions for a valid age and an active account."
+    ],
+    "concept_explanation": {
+      "title": "Boolean values with stdbool",
+      "text": "C17 stdbool.h provides bool, true and false macros for the Boolean type. Converting a scalar nonzero value to _Bool produces one; zero produces zero. This is distinct from bitwise masking."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdbool.h>\nint main(void) {\n    bool ready=5; bool empty=0; printf(\"%d %d\\n\",(int)ready,(int)empty);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "A Boolean conversion normalizes nonzero to one. Expected stdout: 1 0.",
+      "expected_stdout": "1 0\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.types.06.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "5 1",
+          "1 0",
+          "5 0",
+          "0 1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A Boolean conversion normalizes nonzero to one.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "A Boolean conversion normalizes nonzero to one. Output: 1 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.types.06.v2.check",
+        "question": "Which conversion yields false?",
+        "options": [
+          "-2",
+          "7",
+          "0",
+          "1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Apply C's zero versus nonzero rule.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Zero converts to false."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Create two Boolean conditions for a valid age and an active account."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.009.v2",
+    "lesson_id": "kinetic.c.009.v2",
+    "planning_id": "plan.c.009",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Formatted input",
+    "domain": "c",
+    "language": "c",
+    "description": "Formatted input conversions require correctly typed destination pointers.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Formatted input",
+      "Read two integers from stdin and reject input when the assignment count is not two."
+    ],
+    "concept_explanation": {
+      "title": "Formatted input",
+      "text": "Formatted input conversions require correctly typed destination pointers. Check the number of successful assignments before using values. This deterministic example uses sscanf on a string; scanf uses the same conversion rules on stdin."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a=0,b=0; int n=sscanf(\"12 5\",\"%d %d\",&a,&b); if(n==2) printf(\"%d\\n\",a+b);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Both conversions succeed, then add the two values. Expected stdout: 17.",
+      "expected_stdout": "17\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.009.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "17",
+          "12",
+          "5",
+          "2"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Both conversions succeed, then add the two values.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Both conversions succeed, then add the two values. Output: 17."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.009.v2.check",
+        "question": "For %d with scanf, which destination type is required?",
+        "options": [
+          "int*",
+          "double*",
+          "char* always",
+          "int"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Which type describes the address of an integer object?",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The conversion stores into an int object via its address."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Read two integers from stdin and reject input when the assignment count is not two."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.010.v2",
+    "lesson_id": "kinetic.c.010.v2",
+    "planning_id": "plan.c.010",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Formatted output",
+    "domain": "c",
+    "language": "c",
+    "description": "Formatted output uses conversion specifiers matching argument types after default argument promotions.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Formatted output",
+      "Format a count, average and size in bytes using matching specifiers."
+    ],
+    "concept_explanation": {
+      "title": "Formatted output",
+      "text": "Formatted output uses conversion specifiers matching argument types after default argument promotions. Width and precision determine presentation. The %d conversion prints a signed int; %.2f prints a double with two digits after the decimal point."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n=7; double x=2.5; printf(\"%d %.2f\\n\",n,x);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Read the format string left to right. Expected stdout: 7 2.50.",
+      "expected_stdout": "7 2.50\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.010.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "7 2.5",
+          "7.00 2",
+          "2.50 7",
+          "7 2.50"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Read the format string left to right.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Read the format string left to right. Output: 7 2.50."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.010.v2.check",
+        "question": "What is the portable format for a size_t value in printf?",
+        "options": [
+          "%zu",
+          "%s",
+          "%d",
+          "%f"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Match the size type with its length modifier and unsigned conversion.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "%zu matches size_t."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Format a count, average and size in bytes using matching specifiers."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.io.01.v2",
+    "lesson_id": "kinetic.c.io.01.v2",
+    "planning_id": "expand.c.io.01",
+    "version": "1.0.0",
+    "skill_id": "coding.error_handling",
+    "srs_concept_tag": "coding.error_handling",
+    "title": "Check scanf conversion count",
+    "domain": "c",
+    "language": "c",
+    "description": "scanf and sscanf return the number of input items successfully assigned, or EOF if input fails before the first conversion.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Check scanf conversion count",
+      "Test complete, partial and empty inputs without reading an uninitialized variable."
+    ],
+    "concept_explanation": {
+      "title": "Check scanf conversion count",
+      "text": "scanf and sscanf return the number of input items successfully assigned, or EOF if input fails before the first conversion. A partial match is not full success. Initialize destinations and use them only after verifying the contract."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a=0,b=0; int n=sscanf(\"9 x\",\"%d %d\",&a,&b); printf(\"%d %d\\n\",n,a);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "The first integer parses; the second token cannot match %d. Expected stdout: 1 9.",
+      "expected_stdout": "1 9\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.io.01.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "0 0",
+          "1 0",
+          "1 9",
+          "2 9"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The first integer parses; the second token cannot match %d.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "The first integer parses; the second token cannot match %d. Output: 1 9."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.io.01.v2.check",
+        "question": "What should code do when two required conversions return one?",
+        "options": [
+          "Call free on both integers",
+          "Use both values anyway",
+          "Treat input as incomplete and handle failure",
+          "Assume second value is zero by contract"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare the returned assignment count with the number of required fields.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Only the first assignment succeeded."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Test complete, partial and empty inputs without reading an uninitialized variable."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.io.02.v2",
+    "lesson_id": "kinetic.c.io.02.v2",
+    "planning_id": "expand.c.io.02",
+    "version": "1.0.0",
+    "skill_id": "c.file_io_c",
+    "srs_concept_tag": "c.file_io_c",
+    "title": "Read a bounded line with fgets",
+    "domain": "c",
+    "language": "c",
+    "description": "fgets reads at most size−1 characters into a supplied buffer and adds a null terminator on success.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read a bounded line with fgets",
+      "Read a line longer than the buffer and detect that the newline did not fit."
+    ],
+    "concept_explanation": {
+      "title": "Read a bounded line with fgets",
+      "text": "fgets reads at most size−1 characters into a supplied buffer and adds a null terminator on success. It may retain a newline when one fits. Check its return value before using the buffer. A short buffer may leave input unread."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(void) {\n    FILE *f=tmpfile(); if(!f) return EXIT_FAILURE; fputs(\"abc\\n\",f); rewind(f); char buf[8]; if(fgets(buf,sizeof buf,f)) printf(\"%zu\\n\",strlen(buf)); fclose(f);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "The newline fits and counts as a string character. Expected stdout: 4.",
+      "expected_stdout": "4\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.io.02.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "8",
+          "4",
+          "3",
+          "7"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The newline fits and counts as a string character.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "The newline fits and counts as a string character. Output: 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.io.02.v2.check",
+        "question": "Why is the size argument important?",
+        "options": [
+          "It sets the file length",
+          "It bounds writes into the destination buffer",
+          "It prevents every I/O error",
+          "It removes all spaces"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Think about the capacity available for characters plus the terminating byte.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The function reserves space for the terminator."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Read a line longer than the buffer and detect that the newline did not fit."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.io.03.v2",
+    "lesson_id": "kinetic.c.io.03.v2",
+    "planning_id": "expand.c.io.03",
+    "version": "1.0.0",
+    "skill_id": "coding.error_handling",
+    "srs_concept_tag": "coding.error_handling",
+    "title": "Parse integer text with strtol",
+    "domain": "c",
+    "language": "c",
+    "description": "strtol parses an integer prefix, provides an end pointer and reports range errors through errno.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Parse integer text with strtol",
+      "Reject trailing junk and ERANGE before converting to int."
+    ],
+    "concept_explanation": {
+      "title": "Parse integer text with strtol",
+      "text": "strtol parses an integer prefix, provides an end pointer and reports range errors through errno. Check that at least one digit was consumed, that the remaining text satisfies the contract, and that the result fits the target type before converting."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\nint main(void) {\n    const char *s=\"42x\"; char *end; errno=0; long n=strtol(s,&end,10); printf(\"%ld %c\\n\",n,*end);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Parsing stops before the first nonnumeric character. Expected stdout: 42 x.",
+      "expected_stdout": "42 x\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.io.03.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "42 x",
+          "42 0",
+          "0 x",
+          "0 4"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Parsing stops before the first nonnumeric character.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Parsing stops before the first nonnumeric character. Output: 42 x."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.io.03.v2.check",
+        "question": "What indicates that no conversion was performed?",
+        "options": [
+          "n == 0 always",
+          "errno == 0 always",
+          "end points to the terminator",
+          "end == s"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare the end pointer with the start of the source text.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "If no digits are converted, end equals the starting pointer."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Reject trailing junk and ERANGE before converting to int."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.io.04.v2",
+    "lesson_id": "kinetic.c.io.04.v2",
+    "planning_id": "expand.c.io.04",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Format integer types portably",
+    "domain": "c",
+    "language": "c",
+    "description": "Use matching printf formats: %zu for size_t, %ld for long, %lld for long long.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Format integer types portably",
+      "Print the size of an array and a long long sum with correct formats."
+    ],
+    "concept_explanation": {
+      "title": "Format integer types portably",
+      "text": "Use matching printf formats: %zu for size_t, %ld for long, %lld for long long. For exact-width types provided by stdint.h, inttypes.h supplies format macros when those types exist. Do not assume all integer types share a size."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    size_t count=5; long long total=12345678901LL; printf(\"%zu %lld\\n\",count,total);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Match each specifier with its declared argument type. Expected stdout: 5 12345678901.",
+      "expected_stdout": "5 12345678901\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.io.04.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "5 12345",
+          "12345678901 5",
+          "0 5",
+          "5 12345678901"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Match each specifier with its declared argument type.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Match each specifier with its declared argument type. Output: 5 12345678901."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.io.04.v2.check",
+        "question": "Why not use %d for size_t?",
+        "options": [
+          "size_t is always signed int",
+          "It prints a pointer address",
+          "It always prints a decimal fraction",
+          "A mismatched variadic argument type can have undefined behavior"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Consider the type expected by a variadic format conversion.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Format conversions impose argument-type requirements."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Print the size of an array and a long long sum with correct formats."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.011.v2",
+    "lesson_id": "kinetic.c.011.v2",
+    "planning_id": "plan.c.011",
+    "version": "1.0.0",
+    "skill_id": "coding.conditions",
+    "srs_concept_tag": "coding.conditions",
+    "title": "Conditionals",
+    "domain": "c",
+    "language": "c",
+    "description": "A C if condition tests whether a scalar compares unequal to zero.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Conditionals",
+      "Write and test a condition checking an inclusive score threshold."
+    ],
+    "concept_explanation": {
+      "title": "Conditionals",
+      "text": "A C if condition tests whether a scalar compares unequal to zero. Use braces to make the selected body explicit. Assignment and equality comparison differ; use == when checking equality."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n=4; if(n==4){n+=3;}else{n-=1;} printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "The equality succeeds, so execute only the first branch. Expected stdout: 7.",
+      "expected_stdout": "7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.011.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "4",
+          "8",
+          "7",
+          "3"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The equality succeeds, so execute only the first branch.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "The equality succeeds, so execute only the first branch. Output: 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.011.v2.check",
+        "question": "What does if(n=4) do when n is int?",
+        "options": [
+          "Is identical to if(n==4)",
+          "Compares n with 4",
+          "Assigns 4 then tests a nonzero value",
+          "Always fails"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish = from == and then evaluate the condition.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The assignment produces the assigned value; four is nonzero."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Write and test a condition checking an inclusive score threshold."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.012.v2",
+    "lesson_id": "kinetic.c.012.v2",
+    "planning_id": "plan.c.012",
+    "version": "1.0.0",
+    "skill_id": "coding.conditionals",
+    "srs_concept_tag": "coding.conditionals",
+    "title": "Switch",
+    "domain": "c",
+    "language": "c",
+    "description": "A switch selects a matching integral case label or default, if present.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Switch",
+      "Add a default case and test an unsupported menu selection."
+    ],
+    "concept_explanation": {
+      "title": "Switch",
+      "text": "A switch selects a matching integral case label or default, if present. Execution continues until a break, return or end of the switch; labels do not automatically stop execution. Use a switch for discrete alternatives."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int mode=2; switch(mode){case 1: puts(\"A\"); break; case 2: puts(\"B\"); break; default: puts(\"other\");}\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Enter the matching case and stop at break. Expected stdout: B.",
+      "expected_stdout": "B\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.012.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "A B",
+          "B",
+          "A",
+          "other"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Enter the matching case and stop at break.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Enter the matching case and stop at break. Output: B."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.012.v2.check",
+        "question": "Which expression type can control an ordinary C switch?",
+        "options": [
+          "A struct",
+          "An integer type",
+          "A pointer to char string",
+          "double"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Consider the permitted type of a switch controlling expression.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The controlling expression must have integer type."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Add a default case and test an unsupported menu selection."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.013.v2",
+    "lesson_id": "kinetic.c.013.v2",
+    "planning_id": "plan.c.013",
+    "version": "1.0.0",
+    "skill_id": "coding.for_loops",
+    "srs_concept_tag": "coding.for_loops",
+    "title": "For loops",
+    "domain": "c",
+    "language": "c",
+    "description": "A C for loop evaluates initialization once, checks its condition before each body, then evaluates the iteration expression after the body.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "For loops",
+      "Sum the first n positive integers with a loop and test n=0."
+    ],
+    "concept_explanation": {
+      "title": "For loops",
+      "text": "A C for loop evaluates initialization once, checks its condition before each body, then evaluates the iteration expression after the body. A half-open index range i<n visits exactly n positions for nonnegative n."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int s=0; for(int i=0;i<4;i++){s+=i;} printf(\"%d\\n\",s);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "List visited indices 0,1,2,3. Expected stdout: 6.",
+      "expected_stdout": "6\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.013.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "6",
+          "10",
+          "4",
+          "3"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "List visited indices 0,1,2,3.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "List visited indices 0,1,2,3. Output: 6."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.013.v2.check",
+        "question": "Which condition avoids accessing a[n] in a length-n array?",
+        "options": [
+          "i<n",
+          "i==n",
+          "i>=n",
+          "i<=n"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the first index that is outside the array.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "n is the excluded endpoint."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Sum the first n positive integers with a loop and test n=0."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.014.v2",
+    "lesson_id": "kinetic.c.014.v2",
+    "planning_id": "plan.c.014",
+    "version": "1.0.0",
+    "skill_id": "coding.while",
+    "srs_concept_tag": "coding.while",
+    "title": "While loops",
+    "domain": "c",
+    "language": "c",
+    "description": "A while loop tests the condition before the body.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "While loops",
+      "Trace a countdown from zero and from five."
+    ],
+    "concept_explanation": {
+      "title": "While loops",
+      "text": "A while loop tests the condition before the body. Its update must progress toward termination for the intended domain. Trace the final failed condition as well as successful visits."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n=13,c=0; while(n>1){n/=2;c++;} printf(\"%d %d\\n\",n,c);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace integer halving 13→6→3→1. Expected stdout: 1 3.",
+      "expected_stdout": "1 3\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.014.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "0 4",
+          "1 4",
+          "2 3",
+          "1 3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Trace integer halving 13→6→3→1.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Trace integer halving 13→6→3→1. Output: 1 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.014.v2.check",
+        "question": "How many body visits if initial n=1?",
+        "options": [
+          "2",
+          "Infinite",
+          "0",
+          "1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Evaluate the initial loop condition before counting visits.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The first condition is false."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Trace a countdown from zero and from five."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.015.v2",
+    "lesson_id": "kinetic.c.015.v2",
+    "planning_id": "plan.c.015",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "title": "Do while",
+    "domain": "c",
+    "language": "c",
+    "description": "The C do-while loop executes its body before checking the continuation condition.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Do while",
+      "Implement a menu that is shown once before checking whether another iteration is needed."
+    ],
+    "concept_explanation": {
+      "title": "Do while",
+      "text": "The C do-while loop executes its body before checking the continuation condition. It runs at least once when control enters it. The semicolon after while(condition) is required."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n=0; do{n+=2;}while(n<0); printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "The first update happens even though the following test fails. Expected stdout: 2.",
+      "expected_stdout": "2\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.015.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "-2",
+          "4",
+          "2",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The first update happens even though the following test fails.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "The first update happens even though the following test fails. Output: 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.015.v2.check",
+        "question": "Which construct checks its condition after the body?",
+        "options": [
+          "switch",
+          "while",
+          "for",
+          "do-while"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Locate the continuation condition relative to the body.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "do-while is a post-test loop."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Implement a menu that is shown once before checking whether another iteration is needed."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.016.v2",
+    "lesson_id": "kinetic.c.016.v2",
+    "planning_id": "plan.c.016",
+    "version": "1.0.0",
+    "skill_id": "coding.loop_control",
+    "srs_concept_tag": "coding.loop_control",
+    "title": "Break and continue",
+    "domain": "c",
+    "language": "c",
+    "description": "break exits the nearest loop or switch; continue skips the remaining current loop body and proceeds to the loop's next iteration mechanism.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Break and continue",
+      "Trace an inner-loop break and show the outer loop continuing."
+    ],
+    "concept_explanation": {
+      "title": "Break and continue",
+      "text": "break exits the nearest loop or switch; continue skips the remaining current loop body and proceeds to the loop's next iteration mechanism. In a for loop the iteration expression still executes after continue."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    int s=0; for(int i=1;i<=5;i++){if(i==2)continue;if(i==4)break;s+=i;} printf(\"%d\\n\",s);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Only i=1 and i=3 reach the addition. Expected stdout: 4.",
+      "expected_stdout": "4\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.016.v2.practice",
+        "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "9",
+          "4",
+          "3",
+          "6"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Only i=1 and i=3 reach the addition.",
+          "Trace the executed statements in main and any called functions."
+        ],
+        "explanation": "Only i=1 and i=3 reach the addition. Output: 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.016.v2.check",
+        "question": "What does continue in a C for loop do next?",
+        "options": [
+          "Exits the whole loop",
+          "Evaluates its iteration expression then condition",
+          "Restarts main",
+          "Skips the condition forever"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Locate the for loop's iteration expression after a skipped body.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The loop proceeds to the next iteration mechanism."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Trace an inner-loop break and show the outer loop continuing."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  }
+]

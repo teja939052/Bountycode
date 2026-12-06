@@ -1,0 +1,2150 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.01.v3",
+    "planning_id": "expand.pattern.sliding-window.01",
+    "title": "Fixed length",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For fixed length k, valid windows begin at positions 0 through n-k, so there are n-k+1 windows when 1<=k<=n. The count comes from legal boundaries, not from comparing elements.",
+    "concept_explanation": {
+      "title": "Fixed length",
+      "text": "For fixed length k, valid windows begin at positions 0 through n-k, so there are n-k+1 windows when 1<=k<=n. The count comes from legal boundaries, not from comparing elements."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fixed length",
+      "List all half-open windows for n=6,k=4 and handle k=0 explicitly."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,4,1,6,3]\nn=len(a)\nprint(n-3+1 if 0<3<=n else 0)\n",
+      "expected_stdout": "3\n",
+      "explanation": "For fixed length k, valid windows begin at positions 0 through n-k, so there are n-k+1 windows when 1<=k<=n. The count comes from legal boundaries, not from comparing elements.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three-length windows",
+          "code": "a=[2,4,1,6,3]\nn=len(a)\nprint(n-3+1 if 0<3<=n else 0)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Starts are 0,1,2."
+        },
+        {
+          "label": "Oversized window",
+          "code": "a=[2,4]\nn=len(a)\nprint(n-3+1 if 0<3<=n else 0)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No length-three window fits."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(1) window-count calculation, excluding input storage.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three-length windows",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={2,4,1,6,3};int n=5;\nprintf(\"%lld\\n\",(long long)(3>0&&3<=n?n-3+1:0));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Starts are 0,1,2."
+            },
+            {
+              "label": "Oversized window",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={2,4};int n=2;\nprintf(\"%lld\\n\",(long long)(3>0&&3<=n?n-3+1:0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No length-three window fits."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(1) window-count calculation, excluding input storage.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three-length windows",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,1,6,3};int n=(int)a.size();\nstd::cout<<(3>0&&3<=n?n-3+1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Starts are 0,1,2."
+            },
+            {
+              "label": "Oversized window",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4};int n=(int)a.size();\nstd::cout<<(3>0&&3<=n?n-3+1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No length-three window fits."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(1) window-count calculation, excluding input storage.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three-length windows",
+              "code": "a=[2,4,1,6,3]\nn=len(a)\nprint(n-3+1 if 0<3<=n else 0)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Starts are 0,1,2."
+            },
+            {
+              "label": "Oversized window",
+              "code": "a=[2,4]\nn=len(a)\nprint(n-3+1 if 0<3<=n else 0)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No length-three window fits."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(1) window-count calculation, excluding input storage.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three-length windows",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,1,6,3};int n=a.length;\nSystem.out.println(3>0&&3<=n?n-3+1:0);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Starts are 0,1,2."
+            },
+            {
+              "label": "Oversized window",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4};int n=a.length;\nSystem.out.println(3>0&&3<=n?n-3+1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No length-three window fits."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.01.v3.practice",
+        "question": "Predict the exact output of \"Oversized window\".",
+        "options": [
+          "3",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The last legal start is n-k.",
+          "Include start index zero."
+        ],
+        "explanation": "No length-three window fits."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.01.v3.check",
+        "question": "How many length-3 windows fit in n=5?",
+        "options": [
+          "2",
+          "5",
+          "3",
+          "6"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The last legal start is n-k.",
+          "Include start index zero."
+        ],
+        "explanation": "For fixed length k, valid windows begin at positions 0 through n-k, so there are n-k+1 windows when 1<=k<=n. The count comes from legal boundaries, not from comparing elements."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "List all half-open windows for n=6,k=4 and handle k=0 explicitly."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.02.v3",
+    "planning_id": "expand.pattern.sliding-window.02",
+    "title": "Rolling sum",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Compute the first length-k sum once. For every shift, remove the outgoing value and add the incoming value. The invariant is that sum represents exactly the current k consecutive elements.",
+    "concept_explanation": {
+      "title": "Rolling sum",
+      "text": "Compute the first length-k sum once. For every shift, remove the outgoing value and add the incoming value. The invariant is that sum represents exactly the current k consecutive elements."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Rolling sum",
+      "Return the earliest starting index of a maximum window and test negative data."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,5,1,7,3]\nn=len(a)\ns=sum(a[i] for i in range(3));best=s\nfor i in range(3,n):\n    s+=a[i]-a[i-3];best=max(best,s)\nprint(best)\n",
+      "expected_stdout": "13\n",
+      "explanation": "Compute the first length-k sum once. For every shift, remove the outgoing value and add the incoming value. The invariant is that sum represents exactly the current k consecutive elements.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Maximum sum",
+          "code": "a=[2,5,1,7,3]\nn=len(a)\ns=sum(a[i] for i in range(3));best=s\nfor i in range(3,n):\n    s+=a[i]-a[i-3];best=max(best,s)\nprint(best)\n",
+          "illustrative_output": "13\n",
+          "reasoning": "The window [5,1,7] sums to 13, larger than 8 and 11."
+        },
+        {
+          "label": "All negative",
+          "code": "a=[-5,-2,-8]\nn=len(a)\ns=sum(a[i] for i in range(2));best=s\nfor i in range(2,n):\n    s+=a[i]-a[i-2];best=max(best,s)\nprint(best)\n",
+          "illustrative_output": "-7\n",
+          "reasoning": "Initialize best with the first actual window."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) time and O(1) auxiliary state for valid 1<=k<=n.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Maximum sum",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={2,5,1,7,3};int n=5;\nlong long sum=0;for(int i=0;i<3;i++)sum+=a[i];long long best=sum;for(int i=3;i<n;i++){sum+=(long long) a[i]-a[i-3];if(sum>best)best=sum;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "The window [5,1,7] sums to 13, larger than 8 and 11."
+            },
+            {
+              "label": "All negative",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={-5,-2,-8};int n=3;\nlong long sum=0;for(int i=0;i<2;i++)sum+=a[i];long long best=sum;for(int i=2;i<n;i++){sum+=(long long) a[i]-a[i-2];if(sum>best)best=sum;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "-7\n",
+              "reasoning": "Initialize best with the first actual window."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) time and O(1) auxiliary state for valid 1<=k<=n.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Maximum sum",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,5,1,7,3};int n=(int)a.size();\nlong long sum=0;for(int i=0;i<3;i++)sum+=a[i];long long best=sum;for(int i=3;i<n;i++){sum+=(long long) a[i]-a[i-3];if(sum>best)best=sum;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "The window [5,1,7] sums to 13, larger than 8 and 11."
+            },
+            {
+              "label": "All negative",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={-5,-2,-8};int n=(int)a.size();\nlong long sum=0;for(int i=0;i<2;i++)sum+=a[i];long long best=sum;for(int i=2;i<n;i++){sum+=(long long) a[i]-a[i-2];if(sum>best)best=sum;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "-7\n",
+              "reasoning": "Initialize best with the first actual window."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) time and O(1) auxiliary state for valid 1<=k<=n.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Maximum sum",
+              "code": "a=[2,5,1,7,3]\nn=len(a)\ns=sum(a[i] for i in range(3));best=s\nfor i in range(3,n):\n    s+=a[i]-a[i-3];best=max(best,s)\nprint(best)\n",
+              "illustrative_output": "13\n",
+              "reasoning": "The window [5,1,7] sums to 13, larger than 8 and 11."
+            },
+            {
+              "label": "All negative",
+              "code": "a=[-5,-2,-8]\nn=len(a)\ns=sum(a[i] for i in range(2));best=s\nfor i in range(2,n):\n    s+=a[i]-a[i-2];best=max(best,s)\nprint(best)\n",
+              "illustrative_output": "-7\n",
+              "reasoning": "Initialize best with the first actual window."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) time and O(1) auxiliary state for valid 1<=k<=n.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Maximum sum",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,5,1,7,3};int n=a.length;\nlong sum=0;for(int i=0;i<3;i++)sum+=a[i];long best=sum;for(int i=3;i<n;i++){sum+=(long) a[i]-a[i-3];if(sum>best)best=sum;}System.out.println(best);\n}}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "The window [5,1,7] sums to 13, larger than 8 and 11."
+            },
+            {
+              "label": "All negative",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={-5,-2,-8};int n=a.length;\nlong sum=0;for(int i=0;i<2;i++)sum+=a[i];long best=sum;for(int i=2;i<n;i++){sum+=(long) a[i]-a[i-2];if(sum>best)best=sum;}System.out.println(best);\n}}\n",
+              "illustrative_output": "-7\n",
+              "reasoning": "Initialize best with the first actual window."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.02.v3.practice",
+        "question": "Predict the exact output of \"All negative\".",
+        "options": [
+          "13",
+          "No output",
+          "-7",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The k-1 shared positions cancel.",
+          "Initialize with a complete first window."
+        ],
+        "explanation": "Initialize best with the first actual window."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.02.v3.check",
+        "question": "What changes when shifting a fixed-length window by one?",
+        "options": [
+          "Recompute every prefix",
+          "Remove the largest value",
+          "Add every remaining value",
+          "Subtract outgoing and add incoming"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The k-1 shared positions cancel.",
+          "Initialize with a complete first window."
+        ],
+        "explanation": "Compute the first length-k sum once. For every shift, remove the outgoing value and add the incoming value. The invariant is that sum represents exactly the current k consecutive elements."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return the earliest starting index of a maximum window and test negative data."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.03.v3",
+    "planning_id": "expand.pattern.sliding-window.03",
+    "title": "Fixed-window extrema",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A decreasing deque stores candidate maximum indices. Expire indices no longer in the window, discard smaller or equal tail candidates, then insert the new index. Each discarded tail can never beat the newer value before it expires.",
+    "concept_explanation": {
+      "title": "Fixed-window extrema",
+      "text": "A decreasing deque stores candidate maximum indices. Expire indices no longer in the window, discard smaller or equal tail candidates, then insert the new index. Each discarded tail can never beat the newer value before it expires."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fixed-window extrema",
+      "Trace a decreasing window, an increasing window and duplicate maxima."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,1,4,3]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=2-1:out.append(a[q[0]])\nprint(*out)\n",
+      "expected_stdout": "2 4 4\n",
+      "explanation": "A decreasing deque stores candidate maximum indices. Expire indices no longer in the window, discard smaller or equal tail candidates, then insert the new index. Each discarded tail can never beat the newer value before it expires.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed windows",
+          "code": "a=[2,1,4,3]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=2-1:out.append(a[q[0]])\nprint(*out)\n",
+          "illustrative_output": "2 4 4\n",
+          "reasoning": "The front gives each window maximum."
+        },
+        {
+          "label": "Equal values",
+          "code": "a=[2,2,1]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=2-1:out.append(a[q[0]])\nprint(*out)\n",
+          "illustrative_output": "2 2\n",
+          "reasoning": "The newer equal candidate is retained."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) amortized time, O(k) active deque entries; C fixture reserves 32 index slots.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed windows",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,1,4,3};int n=4;\nint q[32],h=0,t=0,out=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;if(i>=2-1){if(out++)putchar(32);printf(\"%d\",a[q[h]]);}}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 4 4\n",
+              "reasoning": "The front gives each window maximum."
+            },
+            {
+              "label": "Equal values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,1};int n=3;\nint q[32],h=0,t=0,out=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;if(i>=2-1){if(out++)putchar(32);printf(\"%d\",a[q[h]]);}}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "The newer equal candidate is retained."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) amortized time, O(k) active deque entries; C fixture reserves 32 index slots.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed windows",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,1,4,3};int n=(int)a.size();\nstd::deque<int> q;int out=0;for(int i=0;i<n;i++){while(!q.empty()&&q.front()<=i-2)q.pop_front();while(!q.empty()&&a[q.back()]<=a[i])q.pop_back();q.push_back(i);if(i>=2-1){if(out++)std::cout<<' ';std::cout<<a[q.front()];}}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 4 4\n",
+              "reasoning": "The front gives each window maximum."
+            },
+            {
+              "label": "Equal values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,1};int n=(int)a.size();\nstd::deque<int> q;int out=0;for(int i=0;i<n;i++){while(!q.empty()&&q.front()<=i-2)q.pop_front();while(!q.empty()&&a[q.back()]<=a[i])q.pop_back();q.push_back(i);if(i>=2-1){if(out++)std::cout<<' ';std::cout<<a[q.front()];}}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "The newer equal candidate is retained."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) amortized time, O(k) active deque entries; C fixture reserves 32 index slots.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed windows",
+              "code": "a=[2,1,4,3]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=2-1:out.append(a[q[0]])\nprint(*out)\n",
+              "illustrative_output": "2 4 4\n",
+              "reasoning": "The front gives each window maximum."
+            },
+            {
+              "label": "Equal values",
+              "code": "a=[2,2,1]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=2-1:out.append(a[q[0]])\nprint(*out)\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "The newer equal candidate is retained."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) amortized time, O(k) active deque entries; C fixture reserves 32 index slots.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed windows",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,1,4,3};int n=a.length;\nDeque<Integer> q=new ArrayDeque<>();int out=0;for(int i=0;i<n;i++){while(!q.isEmpty()&&q.peekFirst()<=i-2)q.removeFirst();while(!q.isEmpty()&&a[q.peekLast()]<=a[i])q.removeLast();q.addLast(i);if(i>=2-1){if(out++>0)System.out.print(\" \");System.out.print(a[q.peekFirst()]);}}System.out.println();\n}}\n",
+              "illustrative_output": "2 4 4\n",
+              "reasoning": "The front gives each window maximum."
+            },
+            {
+              "label": "Equal values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,1};int n=a.length;\nDeque<Integer> q=new ArrayDeque<>();int out=0;for(int i=0;i<n;i++){while(!q.isEmpty()&&q.peekFirst()<=i-2)q.removeFirst();while(!q.isEmpty()&&a[q.peekLast()]<=a[i])q.removeLast();q.addLast(i);if(i>=2-1){if(out++>0)System.out.print(\" \");System.out.print(a[q.peekFirst()]);}}System.out.println();\n}}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "The newer equal candidate is retained."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.03.v3.practice",
+        "question": "Predict the exact output of \"Equal values\".",
+        "options": [
+          "2 4 4",
+          "No output",
+          "An error occurs",
+          "2 2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A value may occur at more than one position.",
+          "The front must belong to the current window."
+        ],
+        "explanation": "The newer equal candidate is retained."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.03.v3.check",
+        "question": "Why store indices in a monotonic window deque?",
+        "options": [
+          "To determine when a candidate leaves the window",
+          "To sort the original array",
+          "To remove every duplicate globally",
+          "To avoid tracking the window size"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A value may occur at more than one position.",
+          "The front must belong to the current window."
+        ],
+        "explanation": "A decreasing deque stores candidate maximum indices. Expire indices no longer in the window, discard smaller or equal tail candidates, then insert the new index. Each discarded tail can never beat the newer value before it expires."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a decreasing window, an increasing window and duplicate maxima."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.04.v3",
+    "planning_id": "expand.pattern.sliding-window.04",
+    "title": "Frequency window",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A frequency window maintains counts for exactly the active range. When a count becomes zero, the corresponding key no longer contributes to distinctness. For each fixed-length window, the distinct count changes only on zero-to-one or one-to-zero transitions.",
+    "concept_explanation": {
+      "title": "Frequency window",
+      "text": "A frequency window maintains counts for exactly the active range. When a count becomes zero, the corresponding key no longer contributes to distinctness. For each fixed-length window, the distinct count changes only on zero-to-one or one-to-zero transitions."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Frequency window",
+      "Count distinct values in every window and test repeated endpoints."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,1,2,3]\nn=len(a)\nfrom collections import Counter\nf=Counter();out=[]\nfor i,x in enumerate(a):\n    f[x]+=1\n    if i>=3:\n        old=a[i-3];f[old]-=1\n        if f[old]==0:del f[old]\n    if i>=3-1:out.append(len(f))\nprint(*out)\n",
+      "expected_stdout": "2 3\n",
+      "explanation": "A frequency window maintains counts for exactly the active range. When a count becomes zero, the corresponding key no longer contributes to distinctness. For each fixed-length window, the distinct count changes only on zero-to-one or one-to-zero transitions.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated symbol",
+          "code": "a=[1,1,2,3]\nn=len(a)\nfrom collections import Counter\nf=Counter();out=[]\nfor i,x in enumerate(a):\n    f[x]+=1\n    if i>=3:\n        old=a[i-3];f[old]-=1\n        if f[old]==0:del f[old]\n    if i>=3-1:out.append(len(f))\nprint(*out)\n",
+          "illustrative_output": "2 3\n",
+          "reasoning": "[1,1,2] has two distinct keys; [1,2,3] has three."
+        },
+        {
+          "label": "All same",
+          "code": "a=[2,2,2]\nn=len(a)\nfrom collections import Counter\nf=Counter();out=[]\nfor i,x in enumerate(a):\n    f[x]+=1\n    if i>=2:\n        old=a[i-2];f[old]-=1\n        if f[old]==0:del f[old]\n    if i>=2-1:out.append(len(f))\nprint(*out)\n",
+          "illustrative_output": "1 1\n",
+          "reasoning": "Both windows have one distinct key."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) time, O(k) hash entries or O(U) bounded table.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated symbol",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,1,2,3};int n=4;\nint f[10]={0},d=0,out=0;for(int i=0;i<n;i++){if(f[a[i]]++==0)d++;if(i>=3&&--f[a[i-3]]==0)d--;if(i>=3-1){if(out++)putchar(32);printf(\"%d\",d);}}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 3\n",
+              "reasoning": "[1,1,2] has two distinct keys; [1,2,3] has three."
+            },
+            {
+              "label": "All same",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,2};int n=3;\nint f[10]={0},d=0,out=0;for(int i=0;i<n;i++){if(f[a[i]]++==0)d++;if(i>=2&&--f[a[i-2]]==0)d--;if(i>=2-1){if(out++)putchar(32);printf(\"%d\",d);}}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both windows have one distinct key."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) time, O(k) hash entries or O(U) bounded table.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated symbol",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,2,3};int n=(int)a.size();\nstd::unordered_map<int,int> f;int out=0;for(int i=0;i<n;i++){++f[a[i]];if(i>=3&&--f[a[i-3]]==0)f.erase(a[i-3]);if(i>=3-1){if(out++)std::cout<<' ';std::cout<<f.size();}}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 3\n",
+              "reasoning": "[1,1,2] has two distinct keys; [1,2,3] has three."
+            },
+            {
+              "label": "All same",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,2};int n=(int)a.size();\nstd::unordered_map<int,int> f;int out=0;for(int i=0;i<n;i++){++f[a[i]];if(i>=2&&--f[a[i-2]]==0)f.erase(a[i-2]);if(i>=2-1){if(out++)std::cout<<' ';std::cout<<f.size();}}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both windows have one distinct key."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) time, O(k) hash entries or O(U) bounded table.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated symbol",
+              "code": "a=[1,1,2,3]\nn=len(a)\nfrom collections import Counter\nf=Counter();out=[]\nfor i,x in enumerate(a):\n    f[x]+=1\n    if i>=3:\n        old=a[i-3];f[old]-=1\n        if f[old]==0:del f[old]\n    if i>=3-1:out.append(len(f))\nprint(*out)\n",
+              "illustrative_output": "2 3\n",
+              "reasoning": "[1,1,2] has two distinct keys; [1,2,3] has three."
+            },
+            {
+              "label": "All same",
+              "code": "a=[2,2,2]\nn=len(a)\nfrom collections import Counter\nf=Counter();out=[]\nfor i,x in enumerate(a):\n    f[x]+=1\n    if i>=2:\n        old=a[i-2];f[old]-=1\n        if f[old]==0:del f[old]\n    if i>=2-1:out.append(len(f))\nprint(*out)\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both windows have one distinct key."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) time, O(k) hash entries or O(U) bounded table.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated symbol",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,2,3};int n=a.length;\nMap<Integer,Integer> f=new HashMap<>();int out=0;for(int i=0;i<n;i++){f.merge(a[i],1,Integer::sum);if(i>=3){int old=a[i-3];int c=f.get(old)-1;if(c==0)f.remove(old);else f.put(old,c);}if(i>=3-1){if(out++>0)System.out.print(\" \");System.out.print(f.size());}}System.out.println();\n}}\n",
+              "illustrative_output": "2 3\n",
+              "reasoning": "[1,1,2] has two distinct keys; [1,2,3] has three."
+            },
+            {
+              "label": "All same",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,2};int n=a.length;\nMap<Integer,Integer> f=new HashMap<>();int out=0;for(int i=0;i<n;i++){f.merge(a[i],1,Integer::sum);if(i>=2){int old=a[i-2];int c=f.get(old)-1;if(c==0)f.remove(old);else f.put(old,c);}if(i>=2-1){if(out++>0)System.out.print(\" \");System.out.print(f.size());}}System.out.println();\n}}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both windows have one distinct key."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.04.v3.practice",
+        "question": "Predict the exact output of \"All same\".",
+        "options": [
+          "1 1",
+          "2 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Other copies may remain.",
+          "Distinctness changes at the zero boundary."
+        ],
+        "explanation": "Both windows have one distinct key."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.04.v3.check",
+        "question": "When does removing a symbol reduce the distinct count?",
+        "options": [
+          "Every time it leaves",
+          "When its remaining frequency becomes zero",
+          "Only when the window is full",
+          "When its count increases"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Other copies may remain.",
+          "Distinctness changes at the zero boundary."
+        ],
+        "explanation": "A frequency window maintains counts for exactly the active range. When a count becomes zero, the corresponding key no longer contributes to distinctness. For each fixed-length window, the distinct count changes only on zero-to-one or one-to-zero transitions."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count distinct values in every window and test repeated endpoints."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.05.v3",
+    "planning_id": "expand.pattern.sliding-window.05",
+    "title": "At most k distinct",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For at most k distinct values, expand the right endpoint and shrink from the left while distinctness exceeds k. After restoring validity, every suffix of the current window is also valid, contributing right-left+1 subarrays.",
+    "concept_explanation": {
+      "title": "At most k distinct",
+      "text": "For at most k distinct values, expand the right endpoint and shrink from the left while distinctness exceeds k. After restoring validity, every suffix of the current window is also valid, contributing right-left+1 subarrays."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "At most k distinct",
+      "Derive atMost(0), atMost(1) and atMost(2) for [1,2,1]."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,1,3]\nn=len(a)\nfrom collections import Counter\nf=Counter();l=total=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while len(f)>2:\n        y=a[l];l+=1;f[y]-=1\n        if f[y]==0:del f[y]\n    total+=r-l+1\nprint(total)\n",
+      "expected_stdout": "8\n",
+      "explanation": "For at most k distinct values, expand the right endpoint and shrink from the left while distinctness exceeds k. After restoring validity, every suffix of the current window is also valid, contributing right-left+1 subarrays.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "At most two",
+          "code": "a=[1,2,1,3]\nn=len(a)\nfrom collections import Counter\nf=Counter();l=total=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while len(f)>2:\n        y=a[l];l+=1;f[y]-=1\n        if f[y]==0:del f[y]\n    total+=r-l+1\nprint(total)\n",
+          "illustrative_output": "8\n",
+          "reasoning": "Valid ending-window counts are 1,2,3,2."
+        },
+        {
+          "label": "Zero allowed",
+          "code": "a=[1,2]\nn=len(a)\nfrom collections import Counter\nf=Counter();l=total=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while len(f)>0:\n        y=a[l];l+=1;f[y]-=1\n        if f[y]==0:del f[y]\n    total+=r-l+1\nprint(total)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No nonempty window has zero distinct values."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) expected time; O(d) count entries or bounded C array.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "At most two",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,1,3};int n=4;\nint f[10]={0},l=0,d=0;long long total=0;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>2){if(--f[a[l++]]==0)d--;}total+=r-l+1;}printf(\"%lld\\n\",(long long)(total));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Valid ending-window counts are 1,2,3,2."
+            },
+            {
+              "label": "Zero allowed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={1,2};int n=2;\nint f[10]={0},l=0,d=0;long long total=0;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>0){if(--f[a[l++]]==0)d--;}total+=r-l+1;}printf(\"%lld\\n\",(long long)(total));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nonempty window has zero distinct values."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) expected time; O(d) count entries or bounded C array.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "At most two",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,3};int n=(int)a.size();\nint f[10]={0},l=0,d=0;long long total=0;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>2){if(--f[a[l++]]==0)d--;}total+=r-l+1;}std::cout<<(total)<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Valid ending-window counts are 1,2,3,2."
+            },
+            {
+              "label": "Zero allowed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2};int n=(int)a.size();\nint f[10]={0},l=0,d=0;long long total=0;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>0){if(--f[a[l++]]==0)d--;}total+=r-l+1;}std::cout<<(total)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nonempty window has zero distinct values."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) expected time; O(d) count entries or bounded C array.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "At most two",
+              "code": "a=[1,2,1,3]\nn=len(a)\nfrom collections import Counter\nf=Counter();l=total=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while len(f)>2:\n        y=a[l];l+=1;f[y]-=1\n        if f[y]==0:del f[y]\n    total+=r-l+1\nprint(total)\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Valid ending-window counts are 1,2,3,2."
+            },
+            {
+              "label": "Zero allowed",
+              "code": "a=[1,2]\nn=len(a)\nfrom collections import Counter\nf=Counter();l=total=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while len(f)>0:\n        y=a[l];l+=1;f[y]-=1\n        if f[y]==0:del f[y]\n    total+=r-l+1\nprint(total)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nonempty window has zero distinct values."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) expected time; O(d) count entries or bounded C array.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "At most two",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,3};int n=a.length;\nint[] f=new int[10];int l=0,d=0;long total=0;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>2){if(--f[a[l++]]==0)d--;}total+=r-l+1;}System.out.println(total);\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Valid ending-window counts are 1,2,3,2."
+            },
+            {
+              "label": "Zero allowed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2};int n=a.length;\nint[] f=new int[10];int l=0,d=0;long total=0;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>0){if(--f[a[l++]]==0)d--;}total+=r-l+1;}System.out.println(total);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nonempty window has zero distinct values."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.05.v3.practice",
+        "question": "Predict the exact output of \"Zero allowed\".",
+        "options": [
+          "8",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Removing elements cannot increase distinctness.",
+          "Count the possible valid starts."
+        ],
+        "explanation": "No nonempty window has zero distinct values."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.05.v3.check",
+        "question": "Why add right-left+1 after restoring validity?",
+        "options": [
+          "All suffixes have exactly k distinct values",
+          "The window must have length k",
+          "Every suffix ending at right also satisfies at-most-k",
+          "Every prefix starts at zero"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Removing elements cannot increase distinctness.",
+          "Count the possible valid starts."
+        ],
+        "explanation": "For at most k distinct values, expand the right endpoint and shrink from the left while distinctness exceeds k. After restoring validity, every suffix of the current window is also valid, contributing right-left+1 subarrays."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Derive atMost(0), atMost(1) and atMost(2) for [1,2,1]."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.06.v3",
+    "planning_id": "expand.pattern.sliding-window.06",
+    "title": "Exactly k via difference",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Every subarray with exactly k distinct values is counted by atMost(k) but not by atMost(k-1). Subtract the two counts. For k<=0, the nonempty-subarray answer is zero under this contract.",
+    "concept_explanation": {
+      "title": "Exactly k via difference",
+      "text": "Every subarray with exactly k distinct values is counted by atMost(k) but not by atMost(k-1). Subtract the two counts. For k<=0, the nonempty-subarray answer is zero under this contract."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exactly k via difference",
+      "Test against a brute-force distinct count on all short sequences."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,1,2,3]\nn=len(a)\nfrom collections import Counter\ndef atmost(k):\n    if k<0:return 0\n    f=Counter();l=c=0\n    for r,x in enumerate(a):\n        f[x]+=1\n        while len(f)>k:\n            y=a[l];l+=1;f[y]-=1\n            if f[y]==0:del f[y]\n        c+=r-l+1\n    return c\nprint(atmost(2)-atmost(2-1))\n",
+      "expected_stdout": "7\n",
+      "explanation": "Every subarray with exactly k distinct values is counted by atMost(k) but not by atMost(k-1). Subtract the two counts. For k<=0, the nonempty-subarray answer is zero under this contract.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Exactly two",
+          "code": "a=[1,2,1,2,3]\nn=len(a)\nfrom collections import Counter\ndef atmost(k):\n    if k<0:return 0\n    f=Counter();l=c=0\n    for r,x in enumerate(a):\n        f[x]+=1\n        while len(f)>k:\n            y=a[l];l+=1;f[y]-=1\n            if f[y]==0:del f[y]\n        c+=r-l+1\n    return c\nprint(atmost(2)-atmost(2-1))\n",
+          "illustrative_output": "7\n",
+          "reasoning": "The difference atMost(2)-atMost(1) is 7."
+        },
+        {
+          "label": "Exactly one",
+          "code": "a=[1,1,2]\nn=len(a)\nfrom collections import Counter\ndef atmost(k):\n    if k<0:return 0\n    f=Counter();l=c=0\n    for r,x in enumerate(a):\n        f[x]+=1\n        while len(f)>k:\n            y=a[l];l+=1;f[y]-=1\n            if f[y]==0:del f[y]\n        c+=r-l+1\n    return c\nprint(atmost(1)-atmost(1-1))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Three all-1 subarrays and one all-2 subarray."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) time for two linear passes; O(d) frequency workspace.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Exactly two",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,1,2,3};int n=5;\nlong long totals[2]={0,0};for(int t=0;t<2;t++){int k=2-t,f[10]={0},l=0,d=0;if(k<0)continue;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>k)if(--f[a[l++]]==0)d--;totals[t]+=r-l+1;}}printf(\"%lld\\n\",(long long)(totals[0]-totals[1]));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The difference atMost(2)-atMost(1) is 7."
+            },
+            {
+              "label": "Exactly one",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,1,2};int n=3;\nlong long totals[2]={0,0};for(int t=0;t<2;t++){int k=1-t,f[10]={0},l=0,d=0;if(k<0)continue;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>k)if(--f[a[l++]]==0)d--;totals[t]+=r-l+1;}}printf(\"%lld\\n\",(long long)(totals[0]-totals[1]));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Three all-1 subarrays and one all-2 subarray."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) time for two linear passes; O(d) frequency workspace.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Exactly two",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,2,3};int n=(int)a.size();\nlong long totals[2]={0,0};for(int t=0;t<2;t++){int k=2-t,f[10]={0},l=0,d=0;if(k<0)continue;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>k)if(--f[a[l++]]==0)d--;totals[t]+=r-l+1;}}std::cout<<(totals[0]-totals[1])<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The difference atMost(2)-atMost(1) is 7."
+            },
+            {
+              "label": "Exactly one",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,2};int n=(int)a.size();\nlong long totals[2]={0,0};for(int t=0;t<2;t++){int k=1-t,f[10]={0},l=0,d=0;if(k<0)continue;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>k)if(--f[a[l++]]==0)d--;totals[t]+=r-l+1;}}std::cout<<(totals[0]-totals[1])<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Three all-1 subarrays and one all-2 subarray."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) time for two linear passes; O(d) frequency workspace.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Exactly two",
+              "code": "a=[1,2,1,2,3]\nn=len(a)\nfrom collections import Counter\ndef atmost(k):\n    if k<0:return 0\n    f=Counter();l=c=0\n    for r,x in enumerate(a):\n        f[x]+=1\n        while len(f)>k:\n            y=a[l];l+=1;f[y]-=1\n            if f[y]==0:del f[y]\n        c+=r-l+1\n    return c\nprint(atmost(2)-atmost(2-1))\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The difference atMost(2)-atMost(1) is 7."
+            },
+            {
+              "label": "Exactly one",
+              "code": "a=[1,1,2]\nn=len(a)\nfrom collections import Counter\ndef atmost(k):\n    if k<0:return 0\n    f=Counter();l=c=0\n    for r,x in enumerate(a):\n        f[x]+=1\n        while len(f)>k:\n            y=a[l];l+=1;f[y]-=1\n            if f[y]==0:del f[y]\n        c+=r-l+1\n    return c\nprint(atmost(1)-atmost(1-1))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Three all-1 subarrays and one all-2 subarray."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) time for two linear passes; O(d) frequency workspace.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Exactly two",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,2,3};int n=a.length;\nlong[] totals=new long[2];for(int t=0;t<2;t++){int k=2-t,l=0,d=0;int[] f=new int[10];if(k<0)continue;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>k)if(--f[a[l++]]==0)d--;totals[t]+=r-l+1;}}System.out.println(totals[0]-totals[1]);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The difference atMost(2)-atMost(1) is 7."
+            },
+            {
+              "label": "Exactly one",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,2};int n=a.length;\nlong[] totals=new long[2];for(int t=0;t<2;t++){int k=1-t,l=0,d=0;int[] f=new int[10];if(k<0)continue;for(int r=0;r<n;r++){if(f[a[r]]++==0)d++;while(d>k)if(--f[a[l++]]==0)d--;totals[t]+=r-l+1;}}System.out.println(totals[0]-totals[1]);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Three all-1 subarrays and one all-2 subarray."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.06.v3.practice",
+        "question": "Predict the exact output of \"Exactly one\".",
+        "options": [
+          "7",
+          "No output",
+          "4",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "At-most sets are nested.",
+          "Remove the cases with fewer than k."
+        ],
+        "explanation": "Three all-1 subarrays and one all-2 subarray."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.06.v3.check",
+        "question": "Which identity counts exactly k distinct values?",
+        "options": [
+          "atMost(k)+atMost(k-1)",
+          "atMost(k)/k",
+          "atMost(k-1)-atMost(k)",
+          "atMost(k) - atMost(k-1)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "At-most sets are nested.",
+          "Remove the cases with fewer than k."
+        ],
+        "explanation": "Every subarray with exactly k distinct values is counted by atMost(k) but not by atMost(k-1). Subtract the two counts. For k<=0, the nonempty-subarray answer is zero under this contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test against a brute-force distinct count on all short sequences."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.07.v3",
+    "planning_id": "expand.pattern.sliding-window.07",
+    "title": "Longest valid window",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For the longest window with sum at most a limit and nonnegative elements, expand right and shrink while the sum is too large. Once valid, compare its length with the best. Nonnegativity makes removing the leftmost item unable to increase sum.",
+    "concept_explanation": {
+      "title": "Longest valid window",
+      "text": "For the longest window with sum at most a limit and nonnegative elements, expand right and shrink while the sum is too large. Once valid, compare its length with the best. Nonnegativity makes removing the leftmost item unable to increase sum."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Longest valid window",
+      "Test zero values, all-too-large values and a limit of zero."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,1,3,1,1]\nn=len(a)\nl=s=best=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>5:s-=a[l];l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+      "expected_stdout": "3\n",
+      "explanation": "For the longest window with sum at most a limit and nonnegative elements, expand right and shrink while the sum is too large. Once valid, compare its length with the best. Nonnegativity makes removing the leftmost item unable to increase sum.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Positive values",
+          "code": "a=[2,1,3,1,1]\nn=len(a)\nl=s=best=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>5:s-=a[l];l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "A valid length-three range exists; no length-four range fits."
+        },
+        {
+          "label": "No element fits",
+          "code": "a=[4,5]\nn=len(a)\nl=s=best=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>3:s-=a[l];l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Every singleton exceeds the limit."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) time, O(1) scalar state.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Positive values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={2,1,3,1,1};int n=5;\nint l=0,best=0;long long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>5)sum-=a[l++];if(r-l+1>best)best=r-l+1;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A valid length-three range exists; no length-four range fits."
+            },
+            {
+              "label": "No element fits",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={4,5};int n=2;\nint l=0,best=0;long long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>3)sum-=a[l++];if(r-l+1>best)best=r-l+1;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Every singleton exceeds the limit."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) time, O(1) scalar state.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Positive values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,1,3,1,1};int n=(int)a.size();\nint l=0,best=0;long long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>5)sum-=a[l++];if(r-l+1>best)best=r-l+1;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A valid length-three range exists; no length-four range fits."
+            },
+            {
+              "label": "No element fits",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,5};int n=(int)a.size();\nint l=0,best=0;long long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>3)sum-=a[l++];if(r-l+1>best)best=r-l+1;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Every singleton exceeds the limit."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) time, O(1) scalar state.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Positive values",
+              "code": "a=[2,1,3,1,1]\nn=len(a)\nl=s=best=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>5:s-=a[l];l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A valid length-three range exists; no length-four range fits."
+            },
+            {
+              "label": "No element fits",
+              "code": "a=[4,5]\nn=len(a)\nl=s=best=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>3:s-=a[l];l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Every singleton exceeds the limit."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) time, O(1) scalar state.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Positive values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,1,3,1,1};int n=a.length;\nint l=0,best=0;long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>5)sum-=a[l++];if(r-l+1>best)best=r-l+1;}System.out.println(best);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A valid length-three range exists; no length-four range fits."
+            },
+            {
+              "label": "No element fits",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,5};int n=a.length;\nint l=0,best=0;long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>3)sum-=a[l++];if(r-l+1>best)best=r-l+1;}System.out.println(best);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Every singleton exceeds the limit."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.07.v3.practice",
+        "question": "Predict the exact output of \"No element fits\".",
+        "options": [
+          "3",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Removing a nonnegative number cannot increase sum.",
+          "Negative values can restore validity after expansion."
+        ],
+        "explanation": "Every singleton exceeds the limit."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.07.v3.check",
+        "question": "Which precondition supports monotonic shrinking for sum<=limit?",
+        "options": [
+          "Nonnegative input values",
+          "All values are distinct",
+          "Sorted array",
+          "The window size is fixed"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Removing a nonnegative number cannot increase sum.",
+          "Negative values can restore validity after expansion."
+        ],
+        "explanation": "For the longest window with sum at most a limit and nonnegative elements, expand right and shrink while the sum is too large. Once valid, compare its length with the best. Nonnegativity makes removing the leftmost item unable to increase sum."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test zero values, all-too-large values and a limit of zero."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.08.v3",
+    "planning_id": "expand.pattern.sliding-window.08",
+    "title": "Shortest feasible positive-sum window",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For the shortest subarray with sum at least a positive target and positive inputs, expand until feasible, then repeatedly shrink while feasible, updating the minimum before removal. If no window qualifies, return zero.",
+    "concept_explanation": {
+      "title": "Shortest feasible positive-sum window",
+      "text": "For the shortest subarray with sum at least a positive target and positive inputs, expand until feasible, then repeatedly shrink while feasible, updating the minimum before removal. If no window qualifies, return zero."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Shortest feasible positive-sum window",
+      "Return the shortest range boundaries and compare with all ranges."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,3,1,2,4,3]\nn=len(a)\nl=s=0;best=n+1\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>=7:\n        best=min(best,r-l+1);s-=a[l];l+=1\nprint(0 if best==n+1 else best)\n",
+      "expected_stdout": "2\n",
+      "explanation": "For the shortest subarray with sum at least a positive target and positive inputs, expand until feasible, then repeatedly shrink while feasible, updating the minimum before removal. If no window qualifies, return zero.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Shortest length two",
+          "code": "a=[2,3,1,2,4,3]\nn=len(a)\nl=s=0;best=n+1\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>=7:\n        best=min(best,r-l+1);s-=a[l];l+=1\nprint(0 if best==n+1 else best)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "The final [4,3] reaches 7 in two positions."
+        },
+        {
+          "label": "No feasible",
+          "code": "a=[1,2,1]\nn=len(a)\nl=s=0;best=n+1\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>=9:\n        best=min(best,r-l+1);s-=a[l];l+=1\nprint(0 if best==n+1 else best)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The total sum is below 9."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) time and O(1) scalar state for positive values.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Shortest length two",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={2,3,1,2,4,3};int n=6;\nint l=0,best=n+1;long long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>=7){if(r-l+1<best)best=r-l+1;sum-=a[l++];}}printf(\"%lld\\n\",(long long)(best==n+1?0:best));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "The final [4,3] reaches 7 in two positions."
+            },
+            {
+              "label": "No feasible",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,1};int n=3;\nint l=0,best=n+1;long long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>=9){if(r-l+1<best)best=r-l+1;sum-=a[l++];}}printf(\"%lld\\n\",(long long)(best==n+1?0:best));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The total sum is below 9."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) time and O(1) scalar state for positive values.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Shortest length two",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,3,1,2,4,3};int n=(int)a.size();\nint l=0,best=n+1;long long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>=7){if(r-l+1<best)best=r-l+1;sum-=a[l++];}}std::cout<<(best==n+1?0:best)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "The final [4,3] reaches 7 in two positions."
+            },
+            {
+              "label": "No feasible",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1};int n=(int)a.size();\nint l=0,best=n+1;long long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>=9){if(r-l+1<best)best=r-l+1;sum-=a[l++];}}std::cout<<(best==n+1?0:best)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The total sum is below 9."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) time and O(1) scalar state for positive values.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Shortest length two",
+              "code": "a=[2,3,1,2,4,3]\nn=len(a)\nl=s=0;best=n+1\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>=7:\n        best=min(best,r-l+1);s-=a[l];l+=1\nprint(0 if best==n+1 else best)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "The final [4,3] reaches 7 in two positions."
+            },
+            {
+              "label": "No feasible",
+              "code": "a=[1,2,1]\nn=len(a)\nl=s=0;best=n+1\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>=9:\n        best=min(best,r-l+1);s-=a[l];l+=1\nprint(0 if best==n+1 else best)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The total sum is below 9."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) time and O(1) scalar state for positive values.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Shortest length two",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,3,1,2,4,3};int n=a.length;\nint l=0,best=n+1;long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>=7){if(r-l+1<best)best=r-l+1;sum-=a[l++];}}System.out.println(best==n+1?0:best);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "The final [4,3] reaches 7 in two positions."
+            },
+            {
+              "label": "No feasible",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1};int n=a.length;\nint l=0,best=n+1;long sum=0;for(int r=0;r<n;r++){sum+=a[r];while(l<=r&&sum>=9){if(r-l+1<best)best=r-l+1;sum-=a[l++];}}System.out.println(best==n+1?0:best);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The total sum is below 9."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.08.v3.practice",
+        "question": "Predict the exact output of \"No feasible\".",
+        "options": [
+          "0",
+          "2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The current window already meets the target.",
+          "Shrinking may find a shorter feasible one."
+        ],
+        "explanation": "The total sum is below 9."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.08.v3.check",
+        "question": "When should best length be updated?",
+        "options": [
+          "Only when the window is infeasible",
+          "Before removing an element from a feasible window",
+          "Only after scanning every element",
+          "Whenever the sum is zero"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The current window already meets the target.",
+          "Shrinking may find a shorter feasible one."
+        ],
+        "explanation": "For the shortest subarray with sum at least a positive target and positive inputs, expand until feasible, then repeatedly shrink while feasible, updating the minimum before removal. If no window qualifies, return zero."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return the shortest range boundaries and compare with all ranges."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.09.v3",
+    "planning_id": "expand.pattern.sliding-window.09",
+    "title": "No-repeat substring",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "To find the longest substring without repeated symbols, track each symbol's most recent index. On repetition inside the active window, move left to previous index+1. Never move left backward when the previous occurrence is outside the active window.",
+    "concept_explanation": {
+      "title": "No-repeat substring",
+      "text": "To find the longest substring without repeated symbols, track each symbol's most recent index. On repetition inside the active window, move left to previous index+1. Never move left backward when the previous occurrence is outside the active window."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "No-repeat substring",
+      "Trace [1,2,2,1] and compare with a frequency-based shrinking implementation."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,1,3]\nn=len(a)\nlast={};l=best=0\nfor r,x in enumerate(a):\n    l=max(l,last.get(x,-1)+1);last[x]=r;best=max(best,r-l+1)\nprint(best)\n",
+      "expected_stdout": "3\n",
+      "explanation": "To find the longest substring without repeated symbols, track each symbol's most recent index. On repetition inside the active window, move left to previous index+1. Never move left backward when the previous occurrence is outside the active window.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeat inside",
+          "code": "a=[1,2,1,3]\nn=len(a)\nlast={};l=best=0\nfor r,x in enumerate(a):\n    l=max(l,last.get(x,-1)+1);last[x]=r;best=max(best,r-l+1)\nprint(best)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "The longest distinct suffix is [2,1,3]."
+        },
+        {
+          "label": "All repeated",
+          "code": "a=[4,4,4]\nn=len(a)\nlast={};l=best=0\nfor r,x in enumerate(a):\n    l=max(l,last.get(x,-1)+1);last[x]=r;best=max(best,r-l+1)\nprint(best)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Only single-symbol windows are valid."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) expected time with last-seen map, O(d) entries; bounded table O(U).",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeat inside",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,1,3};int n=4;\nint last[10],l=0,best=0;for(int i=0;i<10;i++)last[i]=-1;for(int r=0;r<n;r++){if(last[a[r]]>=l)l=last[a[r]]+1;last[a[r]]=r;if(r-l+1>best)best=r-l+1;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The longest distinct suffix is [2,1,3]."
+            },
+            {
+              "label": "All repeated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={4,4,4};int n=3;\nint last[10],l=0,best=0;for(int i=0;i<10;i++)last[i]=-1;for(int r=0;r<n;r++){if(last[a[r]]>=l)l=last[a[r]]+1;last[a[r]]=r;if(r-l+1>best)best=r-l+1;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only single-symbol windows are valid."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) expected time with last-seen map, O(d) entries; bounded table O(U).",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeat inside",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,3};int n=(int)a.size();\nint last[10],l=0,best=0;for(int i=0;i<10;i++)last[i]=-1;for(int r=0;r<n;r++){if(last[a[r]]>=l)l=last[a[r]]+1;last[a[r]]=r;if(r-l+1>best)best=r-l+1;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The longest distinct suffix is [2,1,3]."
+            },
+            {
+              "label": "All repeated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,4,4};int n=(int)a.size();\nint last[10],l=0,best=0;for(int i=0;i<10;i++)last[i]=-1;for(int r=0;r<n;r++){if(last[a[r]]>=l)l=last[a[r]]+1;last[a[r]]=r;if(r-l+1>best)best=r-l+1;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only single-symbol windows are valid."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) expected time with last-seen map, O(d) entries; bounded table O(U).",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeat inside",
+              "code": "a=[1,2,1,3]\nn=len(a)\nlast={};l=best=0\nfor r,x in enumerate(a):\n    l=max(l,last.get(x,-1)+1);last[x]=r;best=max(best,r-l+1)\nprint(best)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The longest distinct suffix is [2,1,3]."
+            },
+            {
+              "label": "All repeated",
+              "code": "a=[4,4,4]\nn=len(a)\nlast={};l=best=0\nfor r,x in enumerate(a):\n    l=max(l,last.get(x,-1)+1);last[x]=r;best=max(best,r-l+1)\nprint(best)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only single-symbol windows are valid."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) expected time with last-seen map, O(d) entries; bounded table O(U).",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeat inside",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,3};int n=a.length;\nint[] last=new int[10];Arrays.fill(last,-1);int l=0,best=0;for(int r=0;r<n;r++){l=Math.max(l,last[a[r]]+1);last[a[r]]=r;best=Math.max(best,r-l+1);}System.out.println(best);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The longest distinct suffix is [2,1,3]."
+            },
+            {
+              "label": "All repeated",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,4,4};int n=a.length;\nint[] last=new int[10];Arrays.fill(last,-1);int l=0,best=0;for(int r=0;r<n;r++){l=Math.max(l,last[a[r]]+1);last[a[r]]=r;best=Math.max(best,r-l+1);}System.out.println(best);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only single-symbol windows are valid."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.09.v3.practice",
+        "question": "Predict the exact output of \"All repeated\".",
+        "options": [
+          "3",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The left boundary is monotonic.",
+          "Only repetitions inside the current range invalidate it."
+        ],
+        "explanation": "Only single-symbol windows are valid."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.09.v3.check",
+        "question": "Why use max(left,last[x]+1)?",
+        "options": [
+          "To force a fixed size",
+          "To sort symbols",
+          "An old occurrence outside the window must not move left backward",
+          "To forget every previous occurrence"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The left boundary is monotonic.",
+          "Only repetitions inside the current range invalidate it."
+        ],
+        "explanation": "To find the longest substring without repeated symbols, track each symbol's most recent index. On repetition inside the active window, move left to previous index+1. Never move left backward when the previous occurrence is outside the active window."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace [1,2,2,1] and compare with a frequency-based shrinking implementation."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.10.v3",
+    "planning_id": "expand.pattern.sliding-window.10",
+    "title": "Replacement budget",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For a window that can be made uniform by replacing at most k symbols, the required replacements are length minus the maximum symbol frequency. This reference recomputes the maximum over a small alphabet 0..2 after each change, making the feasibility invariant explicit.",
+    "concept_explanation": {
+      "title": "Replacement budget",
+      "text": "For a window that can be made uniform by replacing at most k symbols, the required replacements are length minus the maximum symbol frequency. This reference recomputes the maximum over a small alphabet 0..2 after each change, making the feasibility invariant explicit."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Replacement budget",
+      "Compare exact maximum recomputation with the stale-maximum optimization and prove the latter separately."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,0,2,0]\nn=len(a)\nf=[0]*3;l=best=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while r-l+1-max(f)>1:f[a[l]]-=1;l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+      "expected_stdout": "3\n",
+      "explanation": "For a window that can be made uniform by replacing at most k symbols, the required replacements are length minus the maximum symbol frequency. This reference recomputes the maximum over a small alphabet 0..2 after each change, making the feasibility invariant explicit.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "One replacement",
+          "code": "a=[0,1,0,2,0]\nn=len(a)\nf=[0]*3;l=best=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while r-l+1-max(f)>1:f[a[l]]-=1;l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "A length-three window can be uniform with one change; length four cannot."
+        },
+        {
+          "label": "Two replacements",
+          "code": "a=[0,1,0,2,0]\nn=len(a)\nf=[0]*3;l=best=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while r-l+1-max(f)>2:f[a[l]]-=1;l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Three zeros can remain and two others change."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n*U) time with alphabet size U=3, O(U) storage.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "One replacement",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={0,1,0,2,0};int n=5;\nint f[3]={0},l=0,best=0;for(int r=0;r<n;r++){f[a[r]]++;for(;;){int mx=0;for(int i=0;i<3;i++)if(f[i]>mx)mx=f[i];if(r-l+1-mx<=1)break;f[a[l++]]--;}if(r-l+1>best)best=r-l+1;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A length-three window can be uniform with one change; length four cannot."
+            },
+            {
+              "label": "Two replacements",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={0,1,0,2,0};int n=5;\nint f[3]={0},l=0,best=0;for(int r=0;r<n;r++){f[a[r]]++;for(;;){int mx=0;for(int i=0;i<3;i++)if(f[i]>mx)mx=f[i];if(r-l+1-mx<=2)break;f[a[l++]]--;}if(r-l+1>best)best=r-l+1;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Three zeros can remain and two others change."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n*U) time with alphabet size U=3, O(U) storage.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "One replacement",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,0,2,0};int n=(int)a.size();\nint f[3]={0},l=0,best=0;for(int r=0;r<n;r++){f[a[r]]++;for(;;){int mx=0;for(int i=0;i<3;i++)if(f[i]>mx)mx=f[i];if(r-l+1-mx<=1)break;f[a[l++]]--;}if(r-l+1>best)best=r-l+1;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A length-three window can be uniform with one change; length four cannot."
+            },
+            {
+              "label": "Two replacements",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,0,2,0};int n=(int)a.size();\nint f[3]={0},l=0,best=0;for(int r=0;r<n;r++){f[a[r]]++;for(;;){int mx=0;for(int i=0;i<3;i++)if(f[i]>mx)mx=f[i];if(r-l+1-mx<=2)break;f[a[l++]]--;}if(r-l+1>best)best=r-l+1;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Three zeros can remain and two others change."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n*U) time with alphabet size U=3, O(U) storage.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "One replacement",
+              "code": "a=[0,1,0,2,0]\nn=len(a)\nf=[0]*3;l=best=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while r-l+1-max(f)>1:f[a[l]]-=1;l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A length-three window can be uniform with one change; length four cannot."
+            },
+            {
+              "label": "Two replacements",
+              "code": "a=[0,1,0,2,0]\nn=len(a)\nf=[0]*3;l=best=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while r-l+1-max(f)>2:f[a[l]]-=1;l+=1\n    best=max(best,r-l+1)\nprint(best)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Three zeros can remain and two others change."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n*U) time with alphabet size U=3, O(U) storage.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "One replacement",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,0,2,0};int n=a.length;\nint[] f=new int[3];int l=0,best=0;for(int r=0;r<n;r++){f[a[r]]++;for(;;){int mx=0;for(int x:f)mx=Math.max(mx,x);if(r-l+1-mx<=1)break;f[a[l++]]--;}best=Math.max(best,r-l+1);}System.out.println(best);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A length-three window can be uniform with one change; length four cannot."
+            },
+            {
+              "label": "Two replacements",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,0,2,0};int n=a.length;\nint[] f=new int[3];int l=0,best=0;for(int r=0;r<n;r++){f[a[r]]++;for(;;){int mx=0;for(int x:f)mx=Math.max(mx,x);if(r-l+1-mx<=2)break;f[a[l++]]--;}best=Math.max(best,r-l+1);}System.out.println(best);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Three zeros can remain and two others change."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.10.v3.practice",
+        "question": "Predict the exact output of \"Two replacements\".",
+        "options": [
+          "3",
+          "No output",
+          "5",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Keep the most frequent symbol unchanged.",
+          "Every other position must be changed."
+        ],
+        "explanation": "Three zeros can remain and two others change."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.10.v3.check",
+        "question": "How many replacements are needed to make a window uniform?",
+        "options": [
+          "Number of distinct symbols",
+          "Highest frequency only",
+          "Window length divided by k",
+          "window length minus highest frequency"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Keep the most frequent symbol unchanged.",
+          "Every other position must be changed."
+        ],
+        "explanation": "For a window that can be made uniform by replacing at most k symbols, the required replacements are length minus the maximum symbol frequency. This reference recomputes the maximum over a small alphabet 0..2 after each change, making the feasibility invariant explicit."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare exact maximum recomputation with the stale-maximum optimization and prove the latter separately."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.11.v3",
+    "planning_id": "expand.pattern.sliding-window.11",
+    "title": "Monotonic feasibility",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A sliding-window feasibility rule must support monotonic endpoint movement. For nonnegative numbers, expanding a window cannot decrease its sum and shrinking cannot increase it. This makes discarded starts unnecessary for a maximum-length sum<=limit query.",
+    "concept_explanation": {
+      "title": "Monotonic feasibility",
+      "text": "A sliding-window feasibility rule must support monotonic endpoint movement. For nonnegative numbers, expanding a window cannot decrease its sum and shrinking cannot increase it. This makes discarded starts unnecessary for a maximum-length sum<=limit query."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Monotonic feasibility",
+      "Construct a negative-value counterexample and explain which invariant fails."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,3,1]\nn=len(a)\nprint(a[0]+a[1])\n",
+      "expected_stdout": "5\n",
+      "explanation": "A sliding-window feasibility rule must support monotonic endpoint movement. For nonnegative numbers, expanding a window cannot decrease its sum and shrinking cannot increase it. This makes discarded starts unnecessary for a maximum-length sum<=limit query.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Expansion raises sum",
+          "code": "a=[2,3,1]\nn=len(a)\nprint(a[0]+a[1])\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Adding 3 to the first value gives 5."
+        },
+        {
+          "label": "Expansion can decrease",
+          "code": "a=[2,-3,1]\nn=len(a)\nprint(a[0]+a[1])\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Adding -3 decreases the sum, violating the monotonic property."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(1) two-element demonstration; full monotonic window scan O(n).",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Expansion raises sum",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,3,1};int n=3;\nprintf(\"%lld\\n\",(long long)(a[0]+a[1]));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Adding 3 to the first value gives 5."
+            },
+            {
+              "label": "Expansion can decrease",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,-3,1};int n=3;\nprintf(\"%lld\\n\",(long long)(a[0]+a[1]));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Adding -3 decreases the sum, violating the monotonic property."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(1) two-element demonstration; full monotonic window scan O(n).",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Expansion raises sum",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,3,1};int n=(int)a.size();\nstd::cout<<(a[0]+a[1])<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Adding 3 to the first value gives 5."
+            },
+            {
+              "label": "Expansion can decrease",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,-3,1};int n=(int)a.size();\nstd::cout<<(a[0]+a[1])<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Adding -3 decreases the sum, violating the monotonic property."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(1) two-element demonstration; full monotonic window scan O(n).",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Expansion raises sum",
+              "code": "a=[2,3,1]\nn=len(a)\nprint(a[0]+a[1])\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Adding 3 to the first value gives 5."
+            },
+            {
+              "label": "Expansion can decrease",
+              "code": "a=[2,-3,1]\nn=len(a)\nprint(a[0]+a[1])\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Adding -3 decreases the sum, violating the monotonic property."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(1) two-element demonstration; full monotonic window scan O(n).",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Expansion raises sum",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,3,1};int n=a.length;\nSystem.out.println(a[0]+a[1]);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Adding 3 to the first value gives 5."
+            },
+            {
+              "label": "Expansion can decrease",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,-3,1};int n=a.length;\nSystem.out.println(a[0]+a[1]);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Adding -3 decreases the sum, violating the monotonic property."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.11.v3.practice",
+        "question": "Predict the exact output of \"Expansion can decrease\".",
+        "options": [
+          "5",
+          "No output",
+          "An error occurs",
+          "-1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Consider extending the same start.",
+          "Nonnegative additions cannot repair a too-large sum."
+        ],
+        "explanation": "Adding -3 decreases the sum, violating the monotonic property."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.11.v3.check",
+        "question": "Which fact allows a too-large prefix to be discarded permanently for longest sum<=limit with nonnegative inputs?",
+        "options": [
+          "Future right expansions cannot lower that prefix sum",
+          "All windows have equal length",
+          "The array is sorted",
+          "The sum is always strictly increasing"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Consider extending the same start.",
+          "Nonnegative additions cannot repair a too-large sum."
+        ],
+        "explanation": "A sliding-window feasibility rule must support monotonic endpoint movement. For nonnegative numbers, expanding a window cannot decrease its sum and shrinking cannot increase it. This makes discarded starts unnecessary for a maximum-length sum<=limit query."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct a negative-value counterexample and explain which invariant fails."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sliding-window.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.sliding-window.12.v3",
+    "planning_id": "expand.pattern.sliding-window.12",
+    "title": "Negative-number counterexamples",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Negative values break the ordinary sum<=limit shrinking rule. On [5,-4] with limit 2, shrinking immediately discards 5, missing the valid length-two range of sum 1. Compare the flawed nonnegative-window algorithm with exhaustive enumeration.",
+    "concept_explanation": {
+      "title": "Negative-number counterexamples",
+      "text": "Negative values break the ordinary sum<=limit shrinking rule. On [5,-4] with limit 2, shrinking immediately discards 5, missing the valid length-two range of sum 1. Compare the flawed nonnegative-window algorithm with exhaustive enumeration."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Negative-number counterexamples",
+      "For arbitrary signed values, derive an appropriate prefix-sum-based method for a stated query; do not assume the same window algorithm."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,1,3]\nn=len(a)\nl=s=fast=slow=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>3:s-=a[l];l+=1\n    fast=max(fast,r-l+1)\nfor i in range(n):\n    t=0\n    for j in range(i,n):\n        t+=a[j]\n        if t<=3:slow=max(slow,j-i+1)\nprint(fast,slow)\n",
+      "expected_stdout": "2 2\n",
+      "explanation": "Negative values break the ordinary sum<=limit shrinking rule. On [5,-4] with limit 2, shrinking immediately discards 5, missing the valid length-two range of sum 1. Compare the flawed nonnegative-window algorithm with exhaustive enumeration.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Nonnegative input",
+          "code": "a=[2,1,3]\nn=len(a)\nl=s=fast=slow=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>3:s-=a[l];l+=1\n    fast=max(fast,r-l+1)\nfor i in range(n):\n    t=0\n    for j in range(i,n):\n        t+=a[j]\n        if t<=3:slow=max(slow,j-i+1)\nprint(fast,slow)\n",
+          "illustrative_output": "2 2\n",
+          "reasoning": "Both methods find length two."
+        },
+        {
+          "label": "Negative counterexample",
+          "code": "a=[5,-4]\nn=len(a)\nl=s=fast=slow=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>2:s-=a[l];l+=1\n    fast=max(fast,r-l+1)\nfor i in range(n):\n    t=0\n    for j in range(i,n):\n        t+=a[j]\n        if t<=2:slow=max(slow,j-i+1)\nprint(fast,slow)\n",
+          "illustrative_output": "1 2\n",
+          "reasoning": "The window scan misses the valid full range."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "library": "Raw array, signed indices, widened running totals. Bounded frequency arrays only for declared small symbols.",
+          "complexity": "O(n) flawed window and O(n²) correct exhaustive reference; O(1) scalar state.",
+          "pitfall": "Check k and array bounds; avoid unsigned underflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Nonnegative input",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,1,3};int n=3;\nint l=0,fast=0,slow=0;long long s=0;for(int r=0;r<n;r++){s+=a[r];while(l<=r&&s>3)s-=a[l++];if(r-l+1>fast)fast=r-l+1;}for(int i=0;i<n;i++){long long t=0;for(int j=i;j<n;j++){t+=a[j];if(t<=3&&j-i+1>slow)slow=j-i+1;}}printf(\"%d %d\\n\",fast,slow);\nreturn 0;}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Both methods find length two."
+            },
+            {
+              "label": "Negative counterexample",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={5,-4};int n=2;\nint l=0,fast=0,slow=0;long long s=0;for(int r=0;r<n;r++){s+=a[r];while(l<=r&&s>2)s-=a[l++];if(r-l+1>fast)fast=r-l+1;}for(int i=0;i<n;i++){long long t=0;for(int j=i;j<n;j++){t+=a[j];if(t<=2&&j-i+1>slow)slow=j-i+1;}}printf(\"%d %d\\n\",fast,slow);\nreturn 0;}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "The window scan misses the valid full range."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "library": "vector<int>; unordered_map for arbitrary frequency keys, deque for monotonic candidates.",
+          "complexity": "O(n) flawed window and O(n²) correct exhaustive reference; O(1) scalar state.",
+          "pitfall": "Do not erase map entries while using invalidated iterators.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Nonnegative input",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,1,3};int n=(int)a.size();\nint l=0,fast=0,slow=0;long long s=0;for(int r=0;r<n;r++){s+=a[r];while(l<=r&&s>3)s-=a[l++];if(r-l+1>fast)fast=r-l+1;}for(int i=0;i<n;i++){long long t=0;for(int j=i;j<n;j++){t+=a[j];if(t<=3&&j-i+1>slow)slow=j-i+1;}}std::cout<<fast<<\" \"<<slow<<\"\\n\";\n}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Both methods find length two."
+            },
+            {
+              "label": "Negative counterexample",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,-4};int n=(int)a.size();\nint l=0,fast=0,slow=0;long long s=0;for(int r=0;r<n;r++){s+=a[r];while(l<=r&&s>2)s-=a[l++];if(r-l+1>fast)fast=r-l+1;}for(int i=0;i<n;i++){long long t=0;for(int j=i;j<n;j++){t+=a[j];if(t<=2&&j-i+1>slow)slow=j-i+1;}}std::cout<<fast<<\" \"<<slow<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "The window scan misses the valid full range."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "library": "list, dict/Counter and collections.deque; use indices for window boundaries.",
+          "complexity": "O(n) flawed window and O(n²) correct exhaustive reference; O(1) scalar state.",
+          "pitfall": "Do not slice every window when claiming O(1) update.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Nonnegative input",
+              "code": "a=[2,1,3]\nn=len(a)\nl=s=fast=slow=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>3:s-=a[l];l+=1\n    fast=max(fast,r-l+1)\nfor i in range(n):\n    t=0\n    for j in range(i,n):\n        t+=a[j]\n        if t<=3:slow=max(slow,j-i+1)\nprint(fast,slow)\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Both methods find length two."
+            },
+            {
+              "label": "Negative counterexample",
+              "code": "a=[5,-4]\nn=len(a)\nl=s=fast=slow=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>2:s-=a[l];l+=1\n    fast=max(fast,r-l+1)\nfor i in range(n):\n    t=0\n    for j in range(i,n):\n        t+=a[j]\n        if t<=2:slow=max(slow,j-i+1)\nprint(fast,slow)\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "The window scan misses the valid full range."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "library": "int[], HashMap and ArrayDeque; long for sums and counts.",
+          "complexity": "O(n) flawed window and O(n²) correct exhaustive reference; O(1) scalar state.",
+          "pitfall": "Use long for counts of all subarrays.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Nonnegative input",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,1,3};int n=a.length;\nint l=0,fast=0,slow=0;long s=0;for(int r=0;r<n;r++){s+=a[r];while(l<=r&&s>3)s-=a[l++];if(r-l+1>fast)fast=r-l+1;}for(int i=0;i<n;i++){long t=0;for(int j=i;j<n;j++){t+=a[j];if(t<=3&&j-i+1>slow)slow=j-i+1;}}System.out.println(fast+\" \"+slow);\n}}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Both methods find length two."
+            },
+            {
+              "label": "Negative counterexample",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,-4};int n=a.length;\nint l=0,fast=0,slow=0;long s=0;for(int r=0;r<n;r++){s+=a[r];while(l<=r&&s>2)s-=a[l++];if(r-l+1>fast)fast=r-l+1;}for(int i=0;i<n;i++){long t=0;for(int j=i;j<n;j++){t+=a[j];if(t<=2&&j-i+1>slow)slow=j-i+1;}}System.out.println(fast+\" \"+slow);\n}}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "The window scan misses the valid full range."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.12.v3.practice",
+        "question": "Predict the exact output of \"Negative counterexample\".",
+        "options": [
+          "1 2",
+          "2 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The running sum can decrease on expansion.",
+          "Discarding a start loses future ranges using that start."
+        ],
+        "explanation": "The window scan misses the valid full range."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sliding-window.12.v3.check",
+        "question": "Why is the first 5 unsafe to discard in [5,-4]?",
+        "options": [
+          "The array has length two",
+          "A later negative value can make the full window feasible",
+          "The value 5 equals the target",
+          "Negative values cannot be summed"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The running sum can decrease on expansion.",
+          "Discarding a start loses future ranges using that start."
+        ],
+        "explanation": "Negative values break the ordinary sum<=limit shrinking rule. On [5,-4] with limit 2, shrinking immediately discards 5, missing the valid length-two range of sum 1. Compare the flawed nonnegative-window algorithm with exhaustive enumeration."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "For arbitrary signed values, derive an appropriate prefix-sum-based method for a stated query; do not assume the same window algorithm."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

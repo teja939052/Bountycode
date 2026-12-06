@@ -182,7 +182,7 @@ function JourneyRegion({
             {item.completed ? (
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <item.icon size={18} className="text-primary" />
+                  <item.icon width={18} height={18} className="text-primary" />
                   <span className="font-medium text-text-primary">{item.label}</span>
                 </div>
                 <Check size={14} className="text-primary" />
@@ -195,7 +195,7 @@ function JourneyRegion({
             ) : (
               <Link to={`/modules/${item.id}`} className="flex items-center justify-between group">
                 <div className="flex items-center gap-2">
-                  <item.icon size={18} className="text-blue" />
+                  <item.icon width={18} height={18} className="text-blue" />
                   <span className="font-medium text-text-primary">{item.label}</span>
                 </div>
                 <ArrowRight size={14} className="text-text-muted group-hover:text-primary transition-colors" />

@@ -117,7 +117,7 @@ export function useMockSession({
 
   const triggerFullscreen = useCallback(async () => {
     try {
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (!document.fullscreenElement && !(document as Document & {webkitFullscreenElement?: Element | null}).webkitFullscreenElement) {
         await document.documentElement.requestFullscreen().catch(() => {});
       }
       setState((prev) => ({ ...prev, isFullscreen: true }));
@@ -200,7 +200,7 @@ export function useMockSession({
     };
 
     const handleFullscreenChange = () => {
-      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      const isFs = !!(document.fullscreenElement || (document as Document & {webkitFullscreenElement?: Element | null}).webkitFullscreenElement);
       setState((prev) => ({ ...prev, isFullscreen: isFs }));
     };
 

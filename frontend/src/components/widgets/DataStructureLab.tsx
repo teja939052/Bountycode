@@ -23,21 +23,8 @@ export function DataStructureLab({
   const [hashTable, setHashTable] = useState<Map<number, number>>(new Map());
   const [heap, setHeap] = useState<number[]>([]);
   const [inputValue, setInputValue] = useState<string>("");
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const init = async () => {
-      try {
-        const started = await api.lessonRuntime.startSession(skillId);
-        setSessionId(started.session_id);
-        setSessionStudentId(started.student_id);
-      } catch {
-        // Local fallback
-      }
-    };
-    init();
-  }, [skillId]);
 
   const handlePush = useCallback(() => {
     const val = parseInt(inputValue, 10);
@@ -56,7 +43,7 @@ export function DataStructureLab({
         setError("Stack is empty");
         return prev;
       }
-      const rest = prev.slice(1);
+      const rest = prev.slice(0, -1);
       return rest;
     });
   }, []);
@@ -251,7 +238,7 @@ export function DataStructureLab({
     );
   });
 
-  const structureButtons = [ "stack", "queue", "linked_list", "hash_table", "heap" ].map(function (t) {
+  const structureButtons = ([ "stack", "queue", "linked_list", "hash_table", "heap" ] as const).map(function (t) {
     return (
       <Button
         key={t}
@@ -446,9 +433,7 @@ export function DataStructureLab({
           <Button variant="outline" size="sm" onClick={handleReset}>
             Reset
           </Button>
-          <Button variant="primary" size="sm" onClick={function () { setCompleted(true); }}>
-            Complete
-          </Button>
+          <span className="text-xs text-text-muted">Explore freely; assessment is a separate activity.</span>
         </div>
 
         {error && (

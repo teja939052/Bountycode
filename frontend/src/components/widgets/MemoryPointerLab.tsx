@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, Play, Terminal, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -94,7 +94,7 @@ export function CMemoryLab({
             `${skillId}_step_0`
           );
 
-          if (view.view.memory) {
+          if (Array.isArray(view.view.memory)) {
             setMemory(
               view.view.memory.map(([addr, val]: [number, number]) => ({
                 address: addr,
@@ -124,14 +124,14 @@ export function CMemoryLab({
       // Notify parent of submission
       onAction?.(action, payload);
     },
-    [sessionId, sessionStudentId, skillId, memory, pointers, onAction]
+    [effectiveSessionId, effectiveStudentId, skillId, memory, pointers, onAction]
   );
 
   const handleLocalAction = useCallback(
     (action: string, payload: Record<string, unknown>) => {
       setError(null);
       const newMemory = memory.map((m) => ({ ...m }));
-      const newPointers = { ...pointers };
+      const newPointers = { p: {...pointers.p}, q: {...pointers.q} };
 
       if (action === "pointer_increment") {
         const name = payload.name as string;
@@ -142,7 +142,7 @@ export function CMemoryLab({
             setError("Pointer incremented past array bounds");
           } else {
             ptr.address = newAddr;
-            ptr.value = newMemory.find((m) => m.address === newAddr)?.value;
+            ptr.value = newMemory.find((m) => m.address === newAddr)?.value ?? null;
           }
         }
       } else if (action === "pointer_decrement") {
@@ -154,7 +154,7 @@ export function CMemoryLab({
             setError("Pointer decremented before array start");
           } else {
             ptr.address = newAddr;
-            ptr.value = newMemory.find((m) => m.address === newAddr)?.value;
+            ptr.value = newMemory.find((m) => m.address === newAddr)?.value ?? null;
           }
         }
       } else if (action === "dereference_write") {
@@ -181,7 +181,7 @@ export function CMemoryLab({
 
       setMemory(newMemory);
       setPointers(newPointers);
-      checkCompletion();
+      // Local exploration is not verified completion.
     },
     [memory, pointers]
   );
@@ -296,7 +296,7 @@ export function CMemoryLab({
                     ? "bg-blue-50 border-blue-300 text-blue-700"
                     : "bg-white border border-slate-200"
                 }`}
-                onClick={() => handlePointerAction("dereference_write", { name: "p", value: 35 })}
+                onClick={() => handleAction("dereference_write", { name: "p", value: 35 })}
               >
                 <div
                   className={`w-14 h-14 rounded-lg border flex items-center justify-center font-mono font-bold text-xs transition-all duration-200 ${
@@ -373,7 +373,7 @@ export function CMemoryLab({
           <Button
             variant="outline"
             size="sm"
-            onClick={() => handlePointerAction("pointer_decrement", { name: "p" })}
+            onClick={() => handleAction("pointer_decrement", { name: "p" })}
             disabled={!pointers.p || pointers.p.address === BASE_ADDRESS}
           >
             p--
@@ -381,7 +381,7 @@ export function CMemoryLab({
           <Button
             variant="outline"
             size="sm"
-            onClick={() => handlePointerAction("pointer_increment", { name: "p" })}
+            onClick={() => handleAction("pointer_increment", { name: "p" })}
             disabled={
               !pointers.p ||
               pointers.p.address >= BASE_ADDRESS + (memory.length - 1) * ELEMENT_SIZE
@@ -393,7 +393,7 @@ export function CMemoryLab({
             variant="outline"
             size="sm"
             onClick={() =>
-              handlePointerAction("dereference_write", {
+              handleAction("dereference_write", {
                 name: "p",
                 value: 35,
               })}
@@ -405,7 +405,7 @@ export function CMemoryLab({
           variant="outline"
           size="sm"
           onClick={() =>
-            handlePointerAction("assign_pointer", {
+            handleAction("assign_pointer", {
               name: "p",
               address: BASE_ADDRESS,
             })}
@@ -416,14 +416,14 @@ export function CMemoryLab({
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => handlePointerAction("print_address", { name: "p" })}
+          onClick={() => handleAction("print_address", { name: "p" })}
         >
           Print p addr
         </Button>
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => handlePointerAction("print_value", { name: "p" })}
+          onClick={() => handleAction("print_value", { name: "p" })}
         >
           Print *p
         </Button>
@@ -438,3 +438,5 @@ export function CMemoryLab({
   </Card>
   );
 }
+
+export default CMemoryLab;

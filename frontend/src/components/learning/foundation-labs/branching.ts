@@ -1,0 +1,8 @@
+import type {Demo} from "./contracts";
+export const branching:Demo={
+ id:"branching",title:"Choose a path using a condition",purpose:"A condition decides which block executes. Change the input around the boundary to see why an if-else checks one Boolean result and executes only one branch.",
+ controls:[{key:"score",label:"Score",min:0,max:100,initial:50},{key:"cutoff",label:"Pass threshold",min:0,max:100,initial:60}],
+ trace:({score,cutoff})=>[{title:"Read inputs",narration:"The program reads the score and threshold.",cells:[{label:"score",value:String(score)},{label:"threshold",value:String(cutoff)}]},{title:"Compare",narration:`${score} is ${score>=cutoff?"at least":"less than"} ${cutoff}.`,cells:[{label:"score >= threshold",value:String(score>=cutoff),active:true}]},{title:"Execute one branch",narration:score>=cutoff?"The true branch runs.":"The else branch runs.",cells:[{label:"if",value:"Pass",active:score>=cutoff},{label:"else",value:"Retry",active:score<cutoff}],output:score>=cutoff?"Pass":"Retry"}],
+ code:({score,cutoff},l)=>({c:`int score = ${score};\nif (score >= ${cutoff}) printf("Pass");\nelse printf("Retry");`,cpp:`int score = ${score};\nif (score >= ${cutoff}) std::cout << "Pass";\nelse std::cout << "Retry";`,python:`score = ${score}\nif score >= ${cutoff}:\n    print("Pass")\nelse:\n    print("Retry")`,java:`int score = ${score};\nif (score >= ${cutoff}) System.out.println("Pass");\nelse System.out.println("Retry");`})[l],
+ shortcut:"Check boundary cases: threshold − 1, threshold, threshold + 1.",trap:"Using > instead of >= changes the outcome exactly at the threshold."
+};

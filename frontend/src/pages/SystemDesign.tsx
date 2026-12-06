@@ -33,7 +33,7 @@ export default function SystemDesign() {
   const startSession = async () => {
     setLoading(true); setError('');
     try {
-      const data = await api.startSystemDesign(difficulty, topic);
+      const data = await api.startSystemDesign({ difficulty, topic });
       setSessionId(data.session_id); setQuestion(data); setStep('design');
     } catch (err) { setError(err.message); }
     setLoading(false);
@@ -43,7 +43,7 @@ export default function SystemDesign() {
     if (!answer.trim()) return;
     setLoading(true); setError('');
     try {
-      const data = await api.submitSystemDesignAnswer(sessionId, question.question, answer, diagram);
+      const data = await api.submitSystemDesignAnswer({ session_id: sessionId, question: question.question, answer, diagram_description: diagram });
       setFeedback(data.feedback);
     } catch (err) { setError(err.message); }
     setLoading(false);

@@ -84,7 +84,7 @@ export const oaApi = {
         duration_minutes: req.duration_minutes ?? 90,
         mode: req.mode || "calm",
         integrity: req.integrity ?? false,
-        verified_only: req.verified_only ?? true,
+        verified_only: true,
       }),
     });
   },

@@ -18,6 +18,7 @@ from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_public import public_lesson_content
+from app.content.lesson_access import lesson_available, preview_enabled
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -57,7 +58,7 @@ router = APIRouter(prefix="/api/v1/lesson-runtime", tags=["lesson-runtime"])
 
 
 class StartSessionRequest(BaseModel):
-    lesson_id: str = Field(..., min_length=1)
+    lesson_id: str = Field(..., min_length=1, max_length=255)
 
 
 class StartSessionResponse(BaseModel):
@@ -68,8 +69,8 @@ class StartSessionResponse(BaseModel):
 
 
 class InteractRequest(BaseModel):
-    action: str = Field(..., min_length=1)
-    submission_id: Optional[str] = None
+    action: str = Field(..., min_length=1, max_length=80)
+    submission_id: Optional[str] = Field(default=None, max_length=200)
     seed: Optional[int] = None
     # Simulation exploration actions
     pointer: Optional[str] = None
@@ -86,13 +87,14 @@ class InteractRequest(BaseModel):
     # Simulation submission actions
     predicted_variables: Optional[Dict[str, Any]] = None
     predicted_array: Optional[list] = None
+    order: Optional[list[int]] = Field(default=None, max_length=100)
     predicted_value: Any = None
     submitted_result: Any = None
     submitted_assignment: Optional[Dict[str, Any]] = None
     # Choice/code steps
     selected_index: Optional[int] = None
     selected_option_id: Optional[str] = None
-    code: Optional[str] = None
+    code: Optional[str] = Field(default=None, max_length=16000)
 
 
 class InteractResponse(BaseModel):
@@ -116,7 +118,14 @@ async def start_session(
 ):
     """Start a durable lesson session for the authenticated student."""
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
-    session = await LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    try:
+        UUID(student_id)
+    except (TypeError, ValueError):
+        raise HTTPException(401, "Unauthenticated")
+    try:
+        session = await LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    except ValueError:
+        raise HTTPException(404, "Lesson not available")
     return StartSessionResponse(
         session_id=session["session_id"],
         lesson_id=session["lesson_id"],
@@ -127,7 +136,7 @@ async def start_session(
 
 @router.post("/{session_id}/interact", response_model=InteractResponse)
 async def interact(
-    session_id: str = FastAPIPath(..., min_length=1),
+    session_id: UUID = FastAPIPath(...),
     req: InteractRequest = ...,
     user=Depends(get_current_user),
 ):
@@ -166,6 +175,8 @@ async def interact(
         action_payload["predicted_variables"] = req.predicted_variables
     if req.predicted_array is not None:
         action_payload["predicted_array"] = req.predicted_array
+    if req.order is not None:
+        action_payload["order"] = req.order
     if req.predicted_value is not None:
         action_payload["predicted_value"] = req.predicted_value
     if req.submitted_result is not None:
@@ -180,13 +191,15 @@ async def interact(
         action_payload["code"] = req.code
 
     result, error = await LESSON_RUNTIME.submit_interaction(
-        session_id=session_id,
+        session_id=str(session_id),
         student_id=student_id,
         action=req.action,
         action_payload=action_payload,
     )
 
     if error:
+        if error == "lesson_version_changed":
+            raise HTTPException(409, "Lesson version changed; reload required")
         if error == "submission_conflict":
             raise HTTPException(status_code=409, detail="Submission ID reused with different input")
         if error == "session_ownership_mismatch":
@@ -274,7 +287,7 @@ async def get_simulation_view(
 async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1), user=Depends(get_current_user)):
     """Get lesson content by slug for frontend rendering."""
     lesson = LESSON_CONTENT_CACHE.get(slug)
-    if lesson is None or not is_servable(slug):
+    if not lesson_available(lesson, slug, preview=preview_enabled()):
         raise HTTPException(status_code=404, detail="Lesson not available")
     return public_lesson_content(lesson)
 
@@ -291,6 +304,6 @@ async def list_lesson_content(user=Depends(get_current_user)):
                 "canonical_skill": ldict.get("canonical_skill", ""),
                 "estimated_minutes": ldict.get("estimated_minutes", 15),
             }
-            for lid, ldict in LESSON_CONTENT_CACHE.items() if is_servable(lid)
+            for lid, ldict in LESSON_CONTENT_CACHE.items() if lesson_available(ldict, lid, preview=preview_enabled())
         ]
     }

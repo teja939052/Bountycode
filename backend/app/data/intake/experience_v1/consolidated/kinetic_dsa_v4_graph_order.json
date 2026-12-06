@@ -1,0 +1,1971 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.01.v3",
+    "planning_id": "expand.pattern.graph-order.01",
+    "title": "Indegree",
+    "version": "1.0.0",
+    "skill_id": "dsa.topological_sort",
+    "srs_concept_tag": "dsa.topological_sort",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Indegree counts incoming directed edges. A zero-indegree vertex has no unmet predecessor in the remaining graph. Count indegrees from edge destination, not source.",
+    "concept_explanation": {
+      "title": "Indegree",
+      "text": "Indegree counts incoming directed edges. A zero-indegree vertex has no unmet predecessor in the remaining graph. Count indegrees from edge destination, not source."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Indegree",
+      "Compute both indegree and outdegree for a dependency graph."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,2,1,2,2,3]\nn=len(a)\nind=[0]*4\nfor i in range(0,n,2):ind[a[i+1]]+=1\nprint(ind[2])\n",
+      "expected_stdout": "2\n",
+      "explanation": "Indegree counts incoming directed edges. A zero-indegree vertex has no unmet predecessor in the remaining graph. Count indegrees from edge destination, not source.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two incoming",
+          "code": "a=[0,2,1,2,2,3]\nn=len(a)\nind=[0]*4\nfor i in range(0,n,2):ind[a[i+1]]+=1\nprint(ind[2])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Two edges end at 2."
+        },
+        {
+          "label": "No incoming",
+          "code": "a=[0,2,1,2,2,3]\nn=len(a)\nind=[0]*4\nfor i in range(0,n,2):ind[a[i+1]]+=1\nprint(ind[0])\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No edge ends at 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(V+E) construction and O(V) degree storage.",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two incoming",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,2,1,2,2,3};int n=6;\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;printf(\"%lld\\n\",(long long)(ind[2]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two edges end at 2."
+            },
+            {
+              "label": "No incoming",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,2,1,2,2,3};int n=6;\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;printf(\"%lld\\n\",(long long)(ind[0]));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge ends at 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(V+E) construction and O(V) degree storage.",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two incoming",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,2,1,2,2,3};int n=(int)a.size();\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;std::cout<<(ind[2])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two edges end at 2."
+            },
+            {
+              "label": "No incoming",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,2,1,2,2,3};int n=(int)a.size();\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;std::cout<<(ind[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge ends at 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(V+E) construction and O(V) degree storage.",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two incoming",
+              "code": "a=[0,2,1,2,2,3]\nn=len(a)\nind=[0]*4\nfor i in range(0,n,2):ind[a[i+1]]+=1\nprint(ind[2])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two edges end at 2."
+            },
+            {
+              "label": "No incoming",
+              "code": "a=[0,2,1,2,2,3]\nn=len(a)\nind=[0]*4\nfor i in range(0,n,2):ind[a[i+1]]+=1\nprint(ind[0])\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge ends at 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(V+E) construction and O(V) degree storage.",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two incoming",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,2,1,2,2,3};int n=a.length;\nint[] ind=new int[4];for(int i=0;i<n;i+=2)ind[a[i+1]]++;System.out.println(ind[2]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two edges end at 2."
+            },
+            {
+              "label": "No incoming",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,2,1,2,2,3};int n=a.length;\nint[] ind=new int[4];for(int i=0;i<n;i+=2)ind[a[i+1]]++;System.out.println(ind[0]);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge ends at 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.01.v3.practice",
+        "question": "Predict the exact output of \"No incoming\".",
+        "options": [
+          "2",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Directed edges have a source and destination.",
+          "An incoming edge ends at the vertex."
+        ],
+        "explanation": "No edge ends at 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.01.v3.check",
+        "question": "Which endpoint contributes to indegree?",
+        "options": [
+          "Source vertex",
+          "Both always",
+          "Destination vertex",
+          "Neither"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Directed edges have a source and destination.",
+          "An incoming edge ends at the vertex."
+        ],
+        "explanation": "Indegree counts incoming directed edges. A zero-indegree vertex has no unmet predecessor in the remaining graph. Count indegrees from edge destination, not source."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compute both indegree and outdegree for a dependency graph."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.02.v3",
+    "planning_id": "expand.pattern.graph-order.02",
+    "title": "Kahn ordering",
+    "version": "1.0.0",
+    "skill_id": "dsa.topological_sort",
+    "srs_concept_tag": "dsa.topological_sort",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Kahn's topological order repeatedly removes a zero-indegree vertex and decrements its outgoing neighbors' indegrees. Enqueue a neighbor exactly when its remaining indegree reaches zero. Initial ties use ascending vertex ID, later ties follow discovery order.",
+    "concept_explanation": {
+      "title": "Kahn ordering",
+      "text": "Kahn's topological order repeatedly removes a zero-indegree vertex and decrements its outgoing neighbors' indegrees. Enqueue a neighbor exactly when its remaining indegree reaches zero. Initial ties use ascending vertex ID, later ties follow discovery order."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Kahn ordering",
+      "Implement adjacency-list Kahn and verify every edge precedes its destination."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,2,1,2,2,3]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(*out)\n",
+      "expected_stdout": "0 1 2 3\n",
+      "explanation": "Kahn's topological order repeatedly removes a zero-indegree vertex and decrements its outgoing neighbors' indegrees. Enqueue a neighbor exactly when its remaining indegree reaches zero. Initial ties use ascending vertex ID, later ties follow discovery order.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "DAG",
+          "code": "a=[0,2,1,2,2,3]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(*out)\n",
+          "illustrative_output": "0 1 2 3\n",
+          "reasoning": "Both prerequisites precede 2."
+        },
+        {
+          "label": "Chain",
+          "code": "a=[2,1,1,3]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(*out)\n",
+          "illustrative_output": "0 2 1 3\n",
+          "reasoning": "Isolated 0 is initially ready."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "C/C++/Java fixture scans edges per vertex O(VE); adjacency-list Python O(V+E).",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "DAG",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,2,1,2,2,3};int n=6;\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;int q[4]={0};int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}for(int z=0;z<t;z++){if(z)putchar(32);printf(\"%lld\",(long long)q[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 1 2 3\n",
+              "reasoning": "Both prerequisites precede 2."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,1,1,3};int n=4;\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;int q[4]={0};int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}for(int z=0;z<t;z++){if(z)putchar(32);printf(\"%lld\",(long long)q[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 2 1 3\n",
+              "reasoning": "Isolated 0 is initially ready."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "C/C++/Java fixture scans edges per vertex O(VE); adjacency-list Python O(V+E).",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "DAG",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,2,1,2,2,3};int n=(int)a.size();\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;int q[4]={0};int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}for(int z=0;z<t;z++){if(z)std::cout<<\" \";std::cout<<q[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1 2 3\n",
+              "reasoning": "Both prerequisites precede 2."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,1,1,3};int n=(int)a.size();\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;int q[4]={0};int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}for(int z=0;z<t;z++){if(z)std::cout<<\" \";std::cout<<q[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 2 1 3\n",
+              "reasoning": "Isolated 0 is initially ready."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "C/C++/Java fixture scans edges per vertex O(VE); adjacency-list Python O(V+E).",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "DAG",
+              "code": "a=[0,2,1,2,2,3]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(*out)\n",
+              "illustrative_output": "0 1 2 3\n",
+              "reasoning": "Both prerequisites precede 2."
+            },
+            {
+              "label": "Chain",
+              "code": "a=[2,1,1,3]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(*out)\n",
+              "illustrative_output": "0 2 1 3\n",
+              "reasoning": "Isolated 0 is initially ready."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "C/C++/Java fixture scans edges per vertex O(VE); adjacency-list Python O(V+E).",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "DAG",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,2,1,2,2,3};int n=a.length;\nint[] ind=new int[4];for(int i=0;i<n;i+=2)ind[a[i+1]]++;int[] q=new int[4];int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}for(int z=0;z<t;z++){if(z>0)System.out.print(\" \");System.out.print(q[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 1 2 3\n",
+              "reasoning": "Both prerequisites precede 2."
+            },
+            {
+              "label": "Chain",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,1,1,3};int n=a.length;\nint[] ind=new int[4];for(int i=0;i<n;i+=2)ind[a[i+1]]++;int[] q=new int[4];int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}for(int z=0;z<t;z++){if(z>0)System.out.print(\" \");System.out.print(q[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 2 1 3\n",
+              "reasoning": "Isolated 0 is initially ready."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.02.v3.practice",
+        "question": "Predict the exact output of \"Chain\".",
+        "options": [
+          "0 1 2 3",
+          "No output",
+          "0 2 1 3",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "All predecessor obligations must be removed.",
+          "Decrement on outgoing edge processing."
+        ],
+        "explanation": "Isolated 0 is initially ready."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.02.v3.check",
+        "question": "When does a successor become ready?",
+        "options": [
+          "Immediately after one predecessor",
+          "When its original indegree is positive",
+          "When its ID is largest",
+          "When its remaining indegree becomes zero"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "All predecessor obligations must be removed.",
+          "Decrement on outgoing edge processing."
+        ],
+        "explanation": "Kahn's topological order repeatedly removes a zero-indegree vertex and decrements its outgoing neighbors' indegrees. Enqueue a neighbor exactly when its remaining indegree reaches zero. Initial ties use ascending vertex ID, later ties follow discovery order."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement adjacency-list Kahn and verify every edge precedes its destination."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.03.v3",
+    "planning_id": "expand.pattern.graph-order.03",
+    "title": "DFS topological order",
+    "version": "1.0.0",
+    "skill_id": "dsa.topological_sort",
+    "srs_concept_tag": "dsa.topological_sort",
+    "domain": "dsa",
+    "language": "python",
+    "description": "DFS topological ordering appends each vertex after exploring its successors, then reverses finish order. This is valid for DAGs; active-path cycle detection is required for general inputs.",
+    "concept_explanation": {
+      "title": "DFS topological order",
+      "text": "DFS topological ordering appends each vertex after exploring its successors, then reverses finish order. This is valid for DAGs; active-path cycle detection is required for general inputs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "DFS topological order",
+      "Add a color-state cycle rejection before returning an order."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,0,2,1,3,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\ns=set();out=[]\ndef dfs(u):\n    s.add(u)\n    for v in g[u]:\n        if v not in s:dfs(v)\n    out.append(u)\nfor u in range(4):\n    if u not in s:dfs(u)\nprint(*out[::-1])\n",
+      "expected_stdout": "0 2 1 3\n",
+      "explanation": "DFS topological ordering appends each vertex after exploring its successors, then reverses finish order. This is valid for DAGs; active-path cycle detection is required for general inputs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "DAG",
+          "code": "a=[0,1,0,2,1,3,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\ns=set();out=[]\ndef dfs(u):\n    s.add(u)\n    for v in g[u]:\n        if v not in s:dfs(v)\n    out.append(u)\nfor u in range(4):\n    if u not in s:dfs(u)\nprint(*out[::-1])\n",
+          "illustrative_output": "0 2 1 3\n",
+          "reasoning": "Reverse finish order is a valid topological ordering."
+        },
+        {
+          "label": "Chain",
+          "code": "a=[0,1,1,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\ns=set();out=[]\ndef dfs(u):\n    s.add(u)\n    for v in g[u]:\n        if v not in s:dfs(v)\n    out.append(u)\nfor u in range(4):\n    if u not in s:dfs(u)\nprint(*out[::-1])\n",
+          "illustrative_output": "3 0 1 2\n",
+          "reasoning": "Isolated vertex 3 finishes last."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(VE) edge-scan fixture; O(V+E) adjacency-list DFS.",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "DAG",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic void dfs(int u,int*a,int n,int*s,int*out,int*k){s[u]=1;for(int i=0;i<n;i+=2)if(a[i]==u&&!s[a[i+1]])dfs(a[i+1],a,n,s,out,k);out[(*k)++]=u;}\nint main(void){int a[8]={0,1,0,2,1,3,2,3};int n=8;\nint seen[4]={0};int out[4]={0};int k=0;for(int u=0;u<4;u++)if(seen[u]==0)dfs(u,a,n,seen,out,&k);for(int i=0;i<2;i++){int x=out[i];out[i]=out[3-i];out[3-i]=x;}for(int z=0;z<4;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 2 1 3\n",
+              "reasoning": "Reverse finish order is a valid topological ordering."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic void dfs(int u,int*a,int n,int*s,int*out,int*k){s[u]=1;for(int i=0;i<n;i+=2)if(a[i]==u&&!s[a[i+1]])dfs(a[i+1],a,n,s,out,k);out[(*k)++]=u;}\nint main(void){int a[4]={0,1,1,2};int n=4;\nint seen[4]={0};int out[4]={0};int k=0;for(int u=0;u<4;u++)if(seen[u]==0)dfs(u,a,n,seen,out,&k);for(int i=0;i<2;i++){int x=out[i];out[i]=out[3-i];out[3-i]=x;}for(int z=0;z<4;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 0 1 2\n",
+              "reasoning": "Isolated vertex 3 finishes last."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(VE) edge-scan fixture; O(V+E) adjacency-list DFS.",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "DAG",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nvoid dfs(int u,std::vector<int>&a,int n,int*s,int*out,int*k){s[u]=1;for(int i=0;i<n;i+=2)if(a[i]==u&&!s[a[i+1]])dfs(a[i+1],a,n,s,out,k);out[(*k)++]=u;}\nint main(){std::vector<int> a={0,1,0,2,1,3,2,3};int n=(int)a.size();\nint seen[4]={0};int out[4]={0};int k=0;for(int u=0;u<4;u++)if(seen[u]==0)dfs(u,a,n,seen,out,&k);for(int i=0;i<2;i++){int x=out[i];out[i]=out[3-i];out[3-i]=x;}for(int z=0;z<4;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 2 1 3\n",
+              "reasoning": "Reverse finish order is a valid topological ordering."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nvoid dfs(int u,std::vector<int>&a,int n,int*s,int*out,int*k){s[u]=1;for(int i=0;i<n;i+=2)if(a[i]==u&&!s[a[i+1]])dfs(a[i+1],a,n,s,out,k);out[(*k)++]=u;}\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint seen[4]={0};int out[4]={0};int k=0;for(int u=0;u<4;u++)if(seen[u]==0)dfs(u,a,n,seen,out,&k);for(int i=0;i<2;i++){int x=out[i];out[i]=out[3-i];out[3-i]=x;}for(int z=0;z<4;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 0 1 2\n",
+              "reasoning": "Isolated vertex 3 finishes last."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(VE) edge-scan fixture; O(V+E) adjacency-list DFS.",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "DAG",
+              "code": "a=[0,1,0,2,1,3,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\ns=set();out=[]\ndef dfs(u):\n    s.add(u)\n    for v in g[u]:\n        if v not in s:dfs(v)\n    out.append(u)\nfor u in range(4):\n    if u not in s:dfs(u)\nprint(*out[::-1])\n",
+              "illustrative_output": "0 2 1 3\n",
+              "reasoning": "Reverse finish order is a valid topological ordering."
+            },
+            {
+              "label": "Chain",
+              "code": "a=[0,1,1,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\ns=set();out=[]\ndef dfs(u):\n    s.add(u)\n    for v in g[u]:\n        if v not in s:dfs(v)\n    out.append(u)\nfor u in range(4):\n    if u not in s:dfs(u)\nprint(*out[::-1])\n",
+              "illustrative_output": "3 0 1 2\n",
+              "reasoning": "Isolated vertex 3 finishes last."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(VE) edge-scan fixture; O(V+E) adjacency-list DFS.",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "DAG",
+              "code": "import java.util.*;\npublic class Main{static void dfs(int u,int[]a,int n,int[]s,int[]out,int[]k){s[u]=1;for(int i=0;i<n;i+=2)if(a[i]==u&&s[a[i+1]]==0)dfs(a[i+1],a,n,s,out,k);out[k[0]++]=u;}\npublic static void main(String[] args){int[] a={0,1,0,2,1,3,2,3};int n=a.length;\nint[] seen=new int[4];int[] out=new int[4];int[] k={0};for(int u=0;u<4;u++)if(seen[u]==0)dfs(u,a,n,seen,out,k);for(int i=0;i<2;i++){int x=out[i];out[i]=out[3-i];out[3-i]=x;}for(int z=0;z<4;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 2 1 3\n",
+              "reasoning": "Reverse finish order is a valid topological ordering."
+            },
+            {
+              "label": "Chain",
+              "code": "import java.util.*;\npublic class Main{static void dfs(int u,int[]a,int n,int[]s,int[]out,int[]k){s[u]=1;for(int i=0;i<n;i+=2)if(a[i]==u&&s[a[i+1]]==0)dfs(a[i+1],a,n,s,out,k);out[k[0]++]=u;}\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[] seen=new int[4];int[] out=new int[4];int[] k={0};for(int u=0;u<4;u++)if(seen[u]==0)dfs(u,a,n,seen,out,k);for(int i=0;i<2;i++){int x=out[i];out[i]=out[3-i];out[3-i]=x;}for(int z=0;z<4;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 0 1 2\n",
+              "reasoning": "Isolated vertex 3 finishes last."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.03.v3.practice",
+        "question": "Predict the exact output of \"Chain\".",
+        "options": [
+          "0 2 1 3",
+          "No output",
+          "An error occurs",
+          "3 0 1 2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Finish time is after recursive children.",
+          "Reverse the finish list."
+        ],
+        "explanation": "Isolated vertex 3 finishes last."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.03.v3.check",
+        "question": "Why append a vertex after its outgoing descendants?",
+        "options": [
+          "Reversing finish order places each prerequisite before successors",
+          "It guarantees ascending numeric order",
+          "It removes cycles automatically",
+          "Every vertex has one child"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Finish time is after recursive children.",
+          "Reverse the finish list."
+        ],
+        "explanation": "DFS topological ordering appends each vertex after exploring its successors, then reverses finish order. This is valid for DAGs; active-path cycle detection is required for general inputs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add a color-state cycle rejection before returning an order."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.04.v3",
+    "planning_id": "expand.pattern.graph-order.04",
+    "title": "Cycle rejection",
+    "version": "1.0.0",
+    "skill_id": "dsa.topological_sort",
+    "srs_concept_tag": "dsa.topological_sort",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Kahn's algorithm rejects a directed cycle when fewer than V vertices can be removed. Remaining vertices have unsatisfied incoming dependencies; a complete topological order cannot exist.",
+    "concept_explanation": {
+      "title": "Cycle rejection",
+      "text": "Kahn's algorithm rejects a directed cycle when fewer than V vertices can be removed. Remaining vertices have unsatisfied incoming dependencies; a complete topological order cannot exist."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cycle rejection",
+      "Test a cycle in a disconnected component."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,0]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(int(len(out)==4))\n",
+      "expected_stdout": "0\n",
+      "explanation": "Kahn's algorithm rejects a directed cycle when fewer than V vertices can be removed. Remaining vertices have unsatisfied incoming dependencies; a complete topological order cannot exist.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Cycle",
+          "code": "a=[0,1,1,0]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(int(len(out)==4))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Vertices 0 and 1 never become ready."
+        },
+        {
+          "label": "DAG",
+          "code": "a=[0,1,1,2]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(int(len(out)==4))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "All four vertices are removable."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(VE) edge-scan fixture; adjacency list O(V+E).",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Cycle",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,1,0};int n=4;\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;int q[4]={0};int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}printf(\"%lld\\n\",(long long)(t==4?1:0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Vertices 0 and 1 never become ready."
+            },
+            {
+              "label": "DAG",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,1,2};int n=4;\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;int q[4]={0};int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}printf(\"%lld\\n\",(long long)(t==4?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "All four vertices are removable."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(VE) edge-scan fixture; adjacency list O(V+E).",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Cycle",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,0};int n=(int)a.size();\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;int q[4]={0};int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}std::cout<<(t==4?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Vertices 0 and 1 never become ready."
+            },
+            {
+              "label": "DAG",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint ind[4]={0};for(int i=0;i<n;i+=2)ind[a[i+1]]++;int q[4]={0};int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}std::cout<<(t==4?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "All four vertices are removable."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(VE) edge-scan fixture; adjacency list O(V+E).",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Cycle",
+              "code": "a=[0,1,1,0]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(int(len(out)==4))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Vertices 0 and 1 never become ready."
+            },
+            {
+              "label": "DAG",
+              "code": "a=[0,1,1,2]\nn=len(a)\nfrom collections import deque\nind=[0]*4;g=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];ind[v]+=1;g[u].append(v)\nq=deque(i for i in range(4) if ind[i]==0);out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        ind[v]-=1\n        if ind[v]==0:q.append(v)\nprint(int(len(out)==4))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "All four vertices are removable."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(VE) edge-scan fixture; adjacency list O(V+E).",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Cycle",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,0};int n=a.length;\nint[] ind=new int[4];for(int i=0;i<n;i+=2)ind[a[i+1]]++;int[] q=new int[4];int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}System.out.println(t==4?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Vertices 0 and 1 never become ready."
+            },
+            {
+              "label": "DAG",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[] ind=new int[4];for(int i=0;i<n;i+=2)ind[a[i+1]]++;int[] q=new int[4];int h=0,t=0;for(int i=0;i<4;i++)if(ind[i]==0)q[t++]=i;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&--ind[a[i+1]]==0)q[t++]=a[i+1];}System.out.println(t==4?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "All four vertices are removable."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.04.v3.practice",
+        "question": "Predict the exact output of \"DAG\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A cycle keeps at least one dependency unresolved.",
+          "Compare final count to declared vertices."
+        ],
+        "explanation": "All four vertices are removable."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.04.v3.check",
+        "question": "How does Kahn detect a cycle?",
+        "options": [
+          "Queue starts with one vertex",
+          "Processed vertex count is less than V",
+          "Every edge points forward by ID",
+          "All indegrees originally equal zero"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A cycle keeps at least one dependency unresolved.",
+          "Compare final count to declared vertices."
+        ],
+        "explanation": "Kahn's algorithm rejects a directed cycle when fewer than V vertices can be removed. Remaining vertices have unsatisfied incoming dependencies; a complete topological order cannot exist."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test a cycle in a disconnected component."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.05.v3",
+    "planning_id": "expand.pattern.graph-order.05",
+    "title": "Shortest unweighted path",
+    "version": "1.0.0",
+    "skill_id": "dsa.bfs",
+    "srs_concept_tag": "dsa.bfs",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For unweighted shortest path, BFS records distance and predecessor on first discovery. Distance from source is zero; unreachable is -1. The fixture uses directed edges and returns edge count to a target.",
+    "concept_explanation": {
+      "title": "Shortest unweighted path",
+      "text": "For unweighted shortest path, BFS records distance and predecessor on first discovery. Distance from source is zero; unreachable is -1. The fixture uses directed edges and returns edge count to a target."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Shortest unweighted path",
+      "Return actual path using a predecessor array."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2,0,3]\nn=len(a)\nfrom collections import deque\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\nd=[0,-1,-1,-1];q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[2])\n",
+      "expected_stdout": "2\n",
+      "explanation": "For unweighted shortest path, BFS records distance and predecessor on first discovery. Distance from source is zero; unreachable is -1. The fixture uses directed edges and returns edge count to a target.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Reachable",
+          "code": "a=[0,1,1,2,0,3]\nn=len(a)\nfrom collections import deque\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\nd=[0,-1,-1,-1];q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[2])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "0→1→2 uses two edges."
+        },
+        {
+          "label": "Unreachable",
+          "code": "a=[0,1,2,3]\nn=len(a)\nfrom collections import deque\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\nd=[0,-1,-1,-1];q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[3])\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "No directed route from 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(VE) edge-scan fixture; adjacency-list BFS O(V+E).",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Reachable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,1,1,2,0,3};int n=6;\nint d[4]={0};int q[4]={0};for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&d[a[i+1]]<0){d[a[i+1]]=d[u]+1;q[t++]=a[i+1];}}printf(\"%lld\\n\",(long long)(d[2]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "0→1→2 uses two edges."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,2,3};int n=4;\nint d[4]={0};int q[4]={0};for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&d[a[i+1]]<0){d[a[i+1]]=d[u]+1;q[t++]=a[i+1];}}printf(\"%lld\\n\",(long long)(d[3]));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No directed route from 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(VE) edge-scan fixture; adjacency-list BFS O(V+E).",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Reachable",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2,0,3};int n=(int)a.size();\nint d[4]={0};int q[4]={0};for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&d[a[i+1]]<0){d[a[i+1]]=d[u]+1;q[t++]=a[i+1];}}std::cout<<(d[2])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "0→1→2 uses two edges."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2,3};int n=(int)a.size();\nint d[4]={0};int q[4]={0};for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&d[a[i+1]]<0){d[a[i+1]]=d[u]+1;q[t++]=a[i+1];}}std::cout<<(d[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No directed route from 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(VE) edge-scan fixture; adjacency-list BFS O(V+E).",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Reachable",
+              "code": "a=[0,1,1,2,0,3]\nn=len(a)\nfrom collections import deque\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\nd=[0,-1,-1,-1];q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[2])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "0→1→2 uses two edges."
+            },
+            {
+              "label": "Unreachable",
+              "code": "a=[0,1,2,3]\nn=len(a)\nfrom collections import deque\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):g[a[i]].append(a[i+1])\nd=[0,-1,-1,-1];q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[3])\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No directed route from 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(VE) edge-scan fixture; adjacency-list BFS O(V+E).",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Reachable",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2,0,3};int n=a.length;\nint[] d=new int[4];int[] q=new int[4];for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&d[a[i+1]]<0){d[a[i+1]]=d[u]+1;q[t++]=a[i+1];}}System.out.println(d[2]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "0→1→2 uses two edges."
+            },
+            {
+              "label": "Unreachable",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2,3};int n=a.length;\nint[] d=new int[4];int[] q=new int[4];for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<n;i+=2)if(a[i]==u&&d[a[i+1]]<0){d[a[i+1]]=d[u]+1;q[t++]=a[i+1];}}System.out.println(d[3]);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No directed route from 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.05.v3.practice",
+        "question": "Predict the exact output of \"Unreachable\".",
+        "options": [
+          "2",
+          "-1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "FIFO visits shorter layers first.",
+          "Store predecessor only on first discovery."
+        ],
+        "explanation": "No directed route from 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.05.v3.check",
+        "question": "What makes BFS optimal for edge-count distance?",
+        "options": [
+          "Edges may have arbitrary negative cost",
+          "Every vertex has a unique predecessor",
+          "Every edge has equal unit cost",
+          "Vertices are sorted"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "FIFO visits shorter layers first.",
+          "Store predecessor only on first discovery."
+        ],
+        "explanation": "For unweighted shortest path, BFS records distance and predecessor on first discovery. Distance from source is zero; unreachable is -1. The fixture uses directed edges and returns edge count to a target."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return actual path using a predecessor array."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.06.v3",
+    "planning_id": "expand.pattern.graph-order.06",
+    "title": "Dijkstra nonnegative weights",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Dijkstra finalizes the unsettled vertex of smallest tentative distance, then relaxes outgoing edges. Nonnegative edge weights are essential to the finalization proof. This bounded four-vertex fixture uses linear minimum selection; Python uses a heap.",
+    "concept_explanation": {
+      "title": "Dijkstra nonnegative weights",
+      "text": "Dijkstra finalizes the unsettled vertex of smallest tentative distance, then relaxes outgoing edges. Nonnegative edge weights are essential to the finalization proof. This bounded four-vertex fixture uses linear minimum selection; Python uses a heap."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dijkstra nonnegative weights",
+      "Compare distances with Bellman-Ford on random nonnegative graphs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,5,0,2,1,2,1,1,1,3,2]\nn=len(a)\nimport heapq\ng=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nd=[10**6]*4;d[0]=0;q=[(0,0)]\nwhile q:\n    du,u=heapq.heappop(q)\n    if du!=d[u]:continue\n    for v,w in g[u]:\n        if du+w<d[v]:d[v]=du+w;heapq.heappush(q,(d[v],v))\nprint(-1 if d[3]==10**6 else d[3])\n",
+      "expected_stdout": "4\n",
+      "explanation": "Dijkstra finalizes the unsettled vertex of smallest tentative distance, then relaxes outgoing edges. Nonnegative edge weights are essential to the finalization proof. This bounded four-vertex fixture uses linear minimum selection; Python uses a heap.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Cheaper indirect",
+          "code": "a=[0,1,5,0,2,1,2,1,1,1,3,2]\nn=len(a)\nimport heapq\ng=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nd=[10**6]*4;d[0]=0;q=[(0,0)]\nwhile q:\n    du,u=heapq.heappop(q)\n    if du!=d[u]:continue\n    for v,w in g[u]:\n        if du+w<d[v]:d[v]=du+w;heapq.heappush(q,(d[v],v))\nprint(-1 if d[3]==10**6 else d[3])\n",
+          "illustrative_output": "4\n",
+          "reasoning": "0→2→1→3 costs four."
+        },
+        {
+          "label": "Unreachable",
+          "code": "a=[0,1,2,2,3,1]\nn=len(a)\nimport heapq\ng=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nd=[10**6]*4;d[0]=0;q=[(0,0)]\nwhile q:\n    du,u=heapq.heappop(q)\n    if du!=d[u]:continue\n    for v,w in g[u]:\n        if du+w<d[v]:d[v]=du+w;heapq.heappush(q,(d[v],v))\nprint(-1 if d[3]==10**6 else d[3])\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "No path from 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(V²+VE) edge-scan fixture; adjacency-list heap O((V+E) log(V+E)) upper bound.",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Cheaper indirect",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[12]={0,1,5,0,2,1,2,1,1,1,3,2};int n=12;\nlong long d[4]={0};int seen[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<4;p++){int u=-1;for(int i=0;i<4;i++)if(seen[i]==0&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]==1000000)break;seen[u]=1;for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];}printf(\"%lld\\n\",(long long)(d[3]==1000000?-1:d[3]));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "0→2→1→3 costs four."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,1,2,2,3,1};int n=6;\nlong long d[4]={0};int seen[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<4;p++){int u=-1;for(int i=0;i<4;i++)if(seen[i]==0&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]==1000000)break;seen[u]=1;for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];}printf(\"%lld\\n\",(long long)(d[3]==1000000?-1:d[3]));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No path from 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(V²+VE) edge-scan fixture; adjacency-list heap O((V+E) log(V+E)) upper bound.",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Cheaper indirect",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,5,0,2,1,2,1,1,1,3,2};int n=(int)a.size();\nlong long d[4]={0};int seen[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<4;p++){int u=-1;for(int i=0;i<4;i++)if(seen[i]==0&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]==1000000)break;seen[u]=1;for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];}std::cout<<(d[3]==1000000?-1:d[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "0→2→1→3 costs four."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2,2,3,1};int n=(int)a.size();\nlong long d[4]={0};int seen[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<4;p++){int u=-1;for(int i=0;i<4;i++)if(seen[i]==0&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]==1000000)break;seen[u]=1;for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];}std::cout<<(d[3]==1000000?-1:d[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No path from 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(V²+VE) edge-scan fixture; adjacency-list heap O((V+E) log(V+E)) upper bound.",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Cheaper indirect",
+              "code": "a=[0,1,5,0,2,1,2,1,1,1,3,2]\nn=len(a)\nimport heapq\ng=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nd=[10**6]*4;d[0]=0;q=[(0,0)]\nwhile q:\n    du,u=heapq.heappop(q)\n    if du!=d[u]:continue\n    for v,w in g[u]:\n        if du+w<d[v]:d[v]=du+w;heapq.heappush(q,(d[v],v))\nprint(-1 if d[3]==10**6 else d[3])\n",
+              "illustrative_output": "4\n",
+              "reasoning": "0→2→1→3 costs four."
+            },
+            {
+              "label": "Unreachable",
+              "code": "a=[0,1,2,2,3,1]\nn=len(a)\nimport heapq\ng=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nd=[10**6]*4;d[0]=0;q=[(0,0)]\nwhile q:\n    du,u=heapq.heappop(q)\n    if du!=d[u]:continue\n    for v,w in g[u]:\n        if du+w<d[v]:d[v]=du+w;heapq.heappush(q,(d[v],v))\nprint(-1 if d[3]==10**6 else d[3])\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No path from 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(V²+VE) edge-scan fixture; adjacency-list heap O((V+E) log(V+E)) upper bound.",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Cheaper indirect",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,5,0,2,1,2,1,1,1,3,2};int n=a.length;\nlong[] d=new long[4];int[] seen=new int[4];for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<4;p++){int u=-1;for(int i=0;i<4;i++)if(seen[i]==0&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]==1000000)break;seen[u]=1;for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];}System.out.println(d[3]==1000000?-1:d[3]);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "0→2→1→3 costs four."
+            },
+            {
+              "label": "Unreachable",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2,2,3,1};int n=a.length;\nlong[] d=new long[4];int[] seen=new int[4];for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<4;p++){int u=-1;for(int i=0;i<4;i++)if(seen[i]==0&&(u<0||d[i]<d[u]))u=i;if(u<0||d[u]==1000000)break;seen[u]=1;for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];}System.out.println(d[3]==1000000?-1:d[3]);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No path from 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.06.v3.practice",
+        "question": "Predict the exact output of \"Unreachable\".",
+        "options": [
+          "4",
+          "No output",
+          "-1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Think about extending a path by another edge.",
+          "Negative costs can break finalization."
+        ],
+        "explanation": "No path from 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.06.v3.check",
+        "question": "Why must Dijkstra's edge weights be nonnegative?",
+        "options": [
+          "It requires all weights equal",
+          "Negative values cannot be represented",
+          "Heap keys must be integers",
+          "A later path through an unsettled vertex cannot improve a finalized smaller distance"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Think about extending a path by another edge.",
+          "Negative costs can break finalization."
+        ],
+        "explanation": "Dijkstra finalizes the unsettled vertex of smallest tentative distance, then relaxes outgoing edges. Nonnegative edge weights are essential to the finalization proof. This bounded four-vertex fixture uses linear minimum selection; Python uses a heap."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare distances with Bellman-Ford on random nonnegative graphs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.07.v3",
+    "planning_id": "expand.pattern.graph-order.07",
+    "title": "Stale priority entries",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Lazy priority-queue Dijkstra may contain an old entry after a shorter distance to the same vertex is found. On removal, compare the queued distance with the current best; stale entries must not be expanded. This fixture isolates the stale-entry predicate.",
+    "concept_explanation": {
+      "title": "Stale priority entries",
+      "text": "Lazy priority-queue Dijkstra may contain an old entry after a shorter distance to the same vertex is found. On removal, compare the queued distance with the current best; stale entries must not be expanded. This fixture isolates the stale-entry predicate."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stale priority entries",
+      "Construct a graph causing two heap entries for the same vertex and count skipped records."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[8,3]\nn=len(a)\nprint(int(a[0]!=a[1]))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Lazy priority-queue Dijkstra may contain an old entry after a shorter distance to the same vertex is found. On removal, compare the queued distance with the current best; stale entries must not be expanded. This fixture isolates the stale-entry predicate.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Stale",
+          "code": "a=[8,3]\nn=len(a)\nprint(int(a[0]!=a[1]))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Queued 8 differs from current 3."
+        },
+        {
+          "label": "Live",
+          "code": "a=[3,3]\nn=len(a)\nprint(int(a[0]!=a[1]))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Queued distance equals current best."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(1) stale check; lazy heap may store O(E) records.",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Stale",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={8,3};int n=2;\nprintf(\"%lld\\n\",(long long)(a[0]!=a[1]?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Queued 8 differs from current 3."
+            },
+            {
+              "label": "Live",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={3,3};int n=2;\nprintf(\"%lld\\n\",(long long)(a[0]!=a[1]?1:0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Queued distance equals current best."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(1) stale check; lazy heap may store O(E) records.",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Stale",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={8,3};int n=(int)a.size();\nstd::cout<<(a[0]!=a[1]?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Queued 8 differs from current 3."
+            },
+            {
+              "label": "Live",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,3};int n=(int)a.size();\nstd::cout<<(a[0]!=a[1]?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Queued distance equals current best."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(1) stale check; lazy heap may store O(E) records.",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Stale",
+              "code": "a=[8,3]\nn=len(a)\nprint(int(a[0]!=a[1]))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Queued 8 differs from current 3."
+            },
+            {
+              "label": "Live",
+              "code": "a=[3,3]\nn=len(a)\nprint(int(a[0]!=a[1]))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Queued distance equals current best."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(1) stale check; lazy heap may store O(E) records.",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Stale",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8,3};int n=a.length;\nSystem.out.println(a[0]!=a[1]?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Queued 8 differs from current 3."
+            },
+            {
+              "label": "Live",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,3};int n=a.length;\nSystem.out.println(a[0]!=a[1]?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Queued distance equals current best."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.07.v3.practice",
+        "question": "Predict the exact output of \"Live\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A newer relaxation can lower a best distance.",
+          "The old record remains in a lazy heap."
+        ],
+        "explanation": "Queued distance equals current best."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.07.v3.check",
+        "question": "Which queued entry is stale?",
+        "options": [
+          "Its distance differs from the current best distance",
+          "Its vertex has a small ID",
+          "Its priority equals current best",
+          "It was inserted last"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A newer relaxation can lower a best distance.",
+          "The old record remains in a lazy heap."
+        ],
+        "explanation": "Lazy priority-queue Dijkstra may contain an old entry after a shorter distance to the same vertex is found. On removal, compare the queued distance with the current best; stale entries must not be expanded. This fixture isolates the stale-entry predicate."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct a graph causing two heap entries for the same vertex and count skipped records."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.08.v3",
+    "planning_id": "expand.pattern.graph-order.08",
+    "title": "Bellman-Ford",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Bellman-Ford relaxes all directed edges up to V-1 passes. A finite shortest simple path has at most V-1 edges when no reachable negative cycle affects it. Negative edges are allowed; skip unreachable source distances.",
+    "concept_explanation": {
+      "title": "Bellman-Ford",
+      "text": "Bellman-Ford relaxes all directed edges up to V-1 passes. A finite shortest simple path has at most V-1 edges when no reachable negative cycle affects it. Negative edges are allowed; skip unreachable source distances."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bellman-Ford",
+      "Add early-stop detection and compare with Dijkstra on nonnegative inputs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,4,0,2,5,1,2,-3,2,3,2]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(-1 if d[3]==10**6 else d[3])\n",
+      "expected_stdout": "3\n",
+      "explanation": "Bellman-Ford relaxes all directed edges up to V-1 passes. A finite shortest simple path has at most V-1 edges when no reachable negative cycle affects it. Negative edges are allowed; skip unreachable source distances.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Negative edge",
+          "code": "a=[0,1,4,0,2,5,1,2,-3,2,3,2]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(-1 if d[3]==10**6 else d[3])\n",
+          "illustrative_output": "3\n",
+          "reasoning": "0→1→2→3 costs 3."
+        },
+        {
+          "label": "Unreachable",
+          "code": "a=[0,1,4,2,3,-2]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(-1 if d[3]==10**6 else d[3])\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "The negative edge's source is unreachable."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(VE) time, O(V) distance storage.",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Negative edge",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[12]={0,1,4,0,2,5,1,2,-3,2,3,2};int n=12;\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}printf(\"%lld\\n\",(long long)(d[3]==1000000?-1:d[3]));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "0→1→2→3 costs 3."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,1,4,2,3,-2};int n=6;\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}printf(\"%lld\\n\",(long long)(d[3]==1000000?-1:d[3]));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The negative edge's source is unreachable."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(VE) time, O(V) distance storage.",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Negative edge",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,4,0,2,5,1,2,-3,2,3,2};int n=(int)a.size();\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}std::cout<<(d[3]==1000000?-1:d[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "0→1→2→3 costs 3."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,4,2,3,-2};int n=(int)a.size();\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}std::cout<<(d[3]==1000000?-1:d[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The negative edge's source is unreachable."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(VE) time, O(V) distance storage.",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Negative edge",
+              "code": "a=[0,1,4,0,2,5,1,2,-3,2,3,2]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(-1 if d[3]==10**6 else d[3])\n",
+              "illustrative_output": "3\n",
+              "reasoning": "0→1→2→3 costs 3."
+            },
+            {
+              "label": "Unreachable",
+              "code": "a=[0,1,4,2,3,-2]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(-1 if d[3]==10**6 else d[3])\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The negative edge's source is unreachable."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(VE) time, O(V) distance storage.",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Negative edge",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,4,0,2,5,1,2,-3,2,3,2};int n=a.length;\nlong[] d=new long[4];for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}System.out.println(d[3]==1000000?-1:d[3]);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "0→1→2→3 costs 3."
+            },
+            {
+              "label": "Unreachable",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,4,2,3,-2};int n=a.length;\nlong[] d=new long[4];for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}System.out.println(d[3]==1000000?-1:d[3]);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The negative edge's source is unreachable."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.08.v3.practice",
+        "question": "Predict the exact output of \"Unreachable\".",
+        "options": [
+          "-1",
+          "3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Only a real source path may be extended.",
+          "Infinity arithmetic must not create fake paths."
+        ],
+        "explanation": "The negative edge's source is unreachable."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.08.v3.check",
+        "question": "Why guard against relaxing from unreachable vertices?",
+        "options": [
+          "Negative edges are forbidden",
+          "A sentinel is not a real finite path distance",
+          "Every vertex must already be reached",
+          "The guard sorts edges"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Only a real source path may be extended.",
+          "Infinity arithmetic must not create fake paths."
+        ],
+        "explanation": "Bellman-Ford relaxes all directed edges up to V-1 passes. A finite shortest simple path has at most V-1 edges when no reachable negative cycle affects it. Negative edges are allowed; skip unreachable source distances."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add early-stop detection and compare with Dijkstra on nonnegative inputs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.09.v3",
+    "planning_id": "expand.pattern.graph-order.09",
+    "title": "Negative cycle",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "After V-1 Bellman-Ford passes, an additional successful relaxation from a reachable vertex indicates a reachable negative cycle. A cycle in a disconnected component does not invalidate source distances.",
+    "concept_explanation": {
+      "title": "Negative cycle",
+      "text": "After V-1 Bellman-Ford passes, an additional successful relaxation from a reachable vertex indicates a reachable negative cycle. A cycle in a disconnected component does not invalidate source distances."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Negative cycle",
+      "Mark every vertex whose shortest distance is affected by a reachable negative cycle."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,1,2,-3,2,1,1]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(int(any(d[a[i]]!=10**6 and d[a[i]]+a[i+2]<d[a[i+1]] for i in range(0,n,3))))\n",
+      "expected_stdout": "1\n",
+      "explanation": "After V-1 Bellman-Ford passes, an additional successful relaxation from a reachable vertex indicates a reachable negative cycle. A cycle in a disconnected component does not invalidate source distances.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Reachable negative cycle",
+          "code": "a=[0,1,1,1,2,-3,2,1,1]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(int(any(d[a[i]]!=10**6 and d[a[i]]+a[i+2]<d[a[i+1]] for i in range(0,n,3))))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Cycle 1→2→1 costs -2."
+        },
+        {
+          "label": "Unreachable cycle",
+          "code": "a=[0,1,1,2,3,-3,3,2,1]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(int(any(d[a[i]]!=10**6 and d[a[i]]+a[i+2]<d[a[i+1]] for i in range(0,n,3))))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The cycle cannot be reached from source 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(VE) time, O(V) state.",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Reachable negative cycle",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={0,1,1,1,2,-3,2,1,1};int n=9;\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}int cycle=0;for(int i=0;i<n;i+=3)if(d[a[i]]!=1000000&&d[a[i]]+a[i+2]<d[a[i+1]])cycle=1;printf(\"%lld\\n\",(long long)(cycle));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Cycle 1→2→1 costs -2."
+            },
+            {
+              "label": "Unreachable cycle",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={0,1,1,2,3,-3,3,2,1};int n=9;\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}int cycle=0;for(int i=0;i<n;i+=3)if(d[a[i]]!=1000000&&d[a[i]]+a[i+2]<d[a[i+1]])cycle=1;printf(\"%lld\\n\",(long long)(cycle));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The cycle cannot be reached from source 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(VE) time, O(V) state.",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Reachable negative cycle",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,1,2,-3,2,1,1};int n=(int)a.size();\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}int cycle=0;for(int i=0;i<n;i+=3)if(d[a[i]]!=1000000&&d[a[i]]+a[i+2]<d[a[i+1]])cycle=1;std::cout<<(cycle)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Cycle 1→2→1 costs -2."
+            },
+            {
+              "label": "Unreachable cycle",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2,3,-3,3,2,1};int n=(int)a.size();\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}int cycle=0;for(int i=0;i<n;i+=3)if(d[a[i]]!=1000000&&d[a[i]]+a[i+2]<d[a[i+1]])cycle=1;std::cout<<(cycle)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The cycle cannot be reached from source 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(VE) time, O(V) state.",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Reachable negative cycle",
+              "code": "a=[0,1,1,1,2,-3,2,1,1]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(int(any(d[a[i]]!=10**6 and d[a[i]]+a[i+2]<d[a[i+1]] for i in range(0,n,3))))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Cycle 1→2→1 costs -2."
+            },
+            {
+              "label": "Unreachable cycle",
+              "code": "a=[0,1,1,2,3,-3,3,2,1]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(int(any(d[a[i]]!=10**6 and d[a[i]]+a[i+2]<d[a[i+1]] for i in range(0,n,3))))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The cycle cannot be reached from source 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(VE) time, O(V) state.",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Reachable negative cycle",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,1,2,-3,2,1,1};int n=a.length;\nlong[] d=new long[4];for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}int cycle=0;for(int i=0;i<n;i+=3)if(d[a[i]]!=1000000&&d[a[i]]+a[i+2]<d[a[i+1]])cycle=1;System.out.println(cycle);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Cycle 1→2→1 costs -2."
+            },
+            {
+              "label": "Unreachable cycle",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2,3,-3,3,2,1};int n=a.length;\nlong[] d=new long[4];for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int p=0;p<3;p++)for(int i=0;i<n;i+=3){int u=a[i],v=a[i+1],w=a[i+2];if(d[u]!=1000000&&d[u]+w<d[v])d[v]=d[u]+w;}int cycle=0;for(int i=0;i<n;i+=3)if(d[a[i]]!=1000000&&d[a[i]]+a[i+2]<d[a[i+1]])cycle=1;System.out.println(cycle);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The cycle cannot be reached from source 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.09.v3.practice",
+        "question": "Predict the exact output of \"Unreachable cycle\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A shortest simple path needs at most V-1 edges.",
+          "Further improvement implies a repeated negative-cost cycle."
+        ],
+        "explanation": "The cycle cannot be reached from source 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.09.v3.check",
+        "question": "What does a reachable relaxation after V-1 passes indicate?",
+        "options": [
+          "Every edge is negative",
+          "The graph is a DAG",
+          "A reachable negative cycle",
+          "All vertices are unreachable"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A shortest simple path needs at most V-1 edges.",
+          "Further improvement implies a repeated negative-cost cycle."
+        ],
+        "explanation": "After V-1 Bellman-Ford passes, an additional successful relaxation from a reachable vertex indicates a reachable negative cycle. A cycle in a disconnected component does not invalidate source distances."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Mark every vertex whose shortest distance is affected by a reachable negative cycle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.10.v3",
+    "planning_id": "expand.pattern.graph-order.10",
+    "title": "Floyd-Warshall",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Floyd-Warshall computes all-pairs shortest distances by allowing intermediate vertices one at a time. The update is d[i][j]=min(d[i][j],d[i][k]+d[k][j]); k must be the outer loop. Guard unreachable entries.",
+    "concept_explanation": {
+      "title": "Floyd-Warshall",
+      "text": "Floyd-Warshall computes all-pairs shortest distances by allowing intermediate vertices one at a time. The update is d[i][j]=min(d[i][j],d[i][k]+d[k][j]); k must be the outer loop. Guard unreachable entries."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Floyd-Warshall",
+      "Detect negative cycles using diagonal entries; reconstruct paths separately."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,2,1,2,3,0,2,9]\nn=len(a)\nd=[[0 if i==j else 10**6 for j in range(4)] for i in range(4)]\nfor i in range(0,n,3):\n    u,v,w=a[i:i+3];d[u][v]=min(d[u][v],w)\nfor k in range(4):\n    for i in range(4):\n        for j in range(4):\n            if d[i][k]!=10**6 and d[k][j]!=10**6:d[i][j]=min(d[i][j],d[i][k]+d[k][j])\nprint(-1 if d[0][2]==10**6 else d[0][2])\n",
+      "expected_stdout": "5\n",
+      "explanation": "Floyd-Warshall computes all-pairs shortest distances by allowing intermediate vertices one at a time. The update is d[i][j]=min(d[i][j],d[i][k]+d[k][j]); k must be the outer loop. Guard unreachable entries.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Indirect",
+          "code": "a=[0,1,2,1,2,3,0,2,9]\nn=len(a)\nd=[[0 if i==j else 10**6 for j in range(4)] for i in range(4)]\nfor i in range(0,n,3):\n    u,v,w=a[i:i+3];d[u][v]=min(d[u][v],w)\nfor k in range(4):\n    for i in range(4):\n        for j in range(4):\n            if d[i][k]!=10**6 and d[k][j]!=10**6:d[i][j]=min(d[i][j],d[i][k]+d[k][j])\nprint(-1 if d[0][2]==10**6 else d[0][2])\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Via vertex 1 costs 5."
+        },
+        {
+          "label": "Unreachable",
+          "code": "a=[0,1,2]\nn=len(a)\nd=[[0 if i==j else 10**6 for j in range(4)] for i in range(4)]\nfor i in range(0,n,3):\n    u,v,w=a[i:i+3];d[u][v]=min(d[u][v],w)\nfor k in range(4):\n    for i in range(4):\n        for j in range(4):\n            if d[i][k]!=10**6 and d[k][j]!=10**6:d[i][j]=min(d[i][j],d[i][k]+d[k][j])\nprint(-1 if d[1][3]==10**6 else d[1][3])\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "No path from 1 to 3."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(V³) time, O(V²) distance storage.",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Indirect",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={0,1,2,1,2,3,0,2,9};int n=9;\nlong long d[16]={0};for(int i=0;i<4;i++)for(int j=0;j<4;j++)d[4*i+j]=i==j?0:1000000;for(int i=0;i<n;i+=3){int k=4*a[i]+a[i+1];if(a[i+2]<d[k])d[k]=a[i+2];}for(int k=0;k<4;k++)for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(d[4*i+k]!=1000000&&d[4*k+j]!=1000000&&d[4*i+k]+d[4*k+j]<d[4*i+j])d[4*i+j]=d[4*i+k]+d[4*k+j];printf(\"%lld\\n\",(long long)(d[4*0+2]==1000000?-1:d[4*0+2]));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Via vertex 1 costs 5."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={0,1,2};int n=3;\nlong long d[16]={0};for(int i=0;i<4;i++)for(int j=0;j<4;j++)d[4*i+j]=i==j?0:1000000;for(int i=0;i<n;i+=3){int k=4*a[i]+a[i+1];if(a[i+2]<d[k])d[k]=a[i+2];}for(int k=0;k<4;k++)for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(d[4*i+k]!=1000000&&d[4*k+j]!=1000000&&d[4*i+k]+d[4*k+j]<d[4*i+j])d[4*i+j]=d[4*i+k]+d[4*k+j];printf(\"%lld\\n\",(long long)(d[4*1+3]==1000000?-1:d[4*1+3]));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No path from 1 to 3."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(V³) time, O(V²) distance storage.",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Indirect",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2,1,2,3,0,2,9};int n=(int)a.size();\nlong long d[16]={0};for(int i=0;i<4;i++)for(int j=0;j<4;j++)d[4*i+j]=i==j?0:1000000;for(int i=0;i<n;i+=3){int k=4*a[i]+a[i+1];if(a[i+2]<d[k])d[k]=a[i+2];}for(int k=0;k<4;k++)for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(d[4*i+k]!=1000000&&d[4*k+j]!=1000000&&d[4*i+k]+d[4*k+j]<d[4*i+j])d[4*i+j]=d[4*i+k]+d[4*k+j];std::cout<<(d[4*0+2]==1000000?-1:d[4*0+2])<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Via vertex 1 costs 5."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2};int n=(int)a.size();\nlong long d[16]={0};for(int i=0;i<4;i++)for(int j=0;j<4;j++)d[4*i+j]=i==j?0:1000000;for(int i=0;i<n;i+=3){int k=4*a[i]+a[i+1];if(a[i+2]<d[k])d[k]=a[i+2];}for(int k=0;k<4;k++)for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(d[4*i+k]!=1000000&&d[4*k+j]!=1000000&&d[4*i+k]+d[4*k+j]<d[4*i+j])d[4*i+j]=d[4*i+k]+d[4*k+j];std::cout<<(d[4*1+3]==1000000?-1:d[4*1+3])<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No path from 1 to 3."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(V³) time, O(V²) distance storage.",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Indirect",
+              "code": "a=[0,1,2,1,2,3,0,2,9]\nn=len(a)\nd=[[0 if i==j else 10**6 for j in range(4)] for i in range(4)]\nfor i in range(0,n,3):\n    u,v,w=a[i:i+3];d[u][v]=min(d[u][v],w)\nfor k in range(4):\n    for i in range(4):\n        for j in range(4):\n            if d[i][k]!=10**6 and d[k][j]!=10**6:d[i][j]=min(d[i][j],d[i][k]+d[k][j])\nprint(-1 if d[0][2]==10**6 else d[0][2])\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Via vertex 1 costs 5."
+            },
+            {
+              "label": "Unreachable",
+              "code": "a=[0,1,2]\nn=len(a)\nd=[[0 if i==j else 10**6 for j in range(4)] for i in range(4)]\nfor i in range(0,n,3):\n    u,v,w=a[i:i+3];d[u][v]=min(d[u][v],w)\nfor k in range(4):\n    for i in range(4):\n        for j in range(4):\n            if d[i][k]!=10**6 and d[k][j]!=10**6:d[i][j]=min(d[i][j],d[i][k]+d[k][j])\nprint(-1 if d[1][3]==10**6 else d[1][3])\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No path from 1 to 3."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(V³) time, O(V²) distance storage.",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Indirect",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2,1,2,3,0,2,9};int n=a.length;\nlong[] d=new long[16];for(int i=0;i<4;i++)for(int j=0;j<4;j++)d[4*i+j]=i==j?0:1000000;for(int i=0;i<n;i+=3){int k=4*a[i]+a[i+1];if(a[i+2]<d[k])d[k]=a[i+2];}for(int k=0;k<4;k++)for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(d[4*i+k]!=1000000&&d[4*k+j]!=1000000&&d[4*i+k]+d[4*k+j]<d[4*i+j])d[4*i+j]=d[4*i+k]+d[4*k+j];System.out.println(d[4*0+2]==1000000?-1:d[4*0+2]);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Via vertex 1 costs 5."
+            },
+            {
+              "label": "Unreachable",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2};int n=a.length;\nlong[] d=new long[16];for(int i=0;i<4;i++)for(int j=0;j<4;j++)d[4*i+j]=i==j?0:1000000;for(int i=0;i<n;i+=3){int k=4*a[i]+a[i+1];if(a[i+2]<d[k])d[k]=a[i+2];}for(int k=0;k<4;k++)for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(d[4*i+k]!=1000000&&d[4*k+j]!=1000000&&d[4*i+k]+d[4*k+j]<d[4*i+j])d[4*i+j]=d[4*i+k]+d[4*k+j];System.out.println(d[4*1+3]==1000000?-1:d[4*1+3]);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No path from 1 to 3."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.10.v3.practice",
+        "question": "Predict the exact output of \"Unreachable\".",
+        "options": [
+          "5",
+          "No output",
+          "-1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Phase k allows one additional intermediate.",
+          "Use the previous phase's path closure."
+        ],
+        "explanation": "No path from 1 to 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.10.v3.check",
+        "question": "Which loop must be outermost for the intermediate-vertex invariant?",
+        "options": [
+          "i",
+          "j",
+          "Any order always",
+          "k"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Phase k allows one additional intermediate.",
+          "Use the previous phase's path closure."
+        ],
+        "explanation": "Floyd-Warshall computes all-pairs shortest distances by allowing intermediate vertices one at a time. The update is d[i][j]=min(d[i][j],d[i][k]+d[k][j]); k must be the outer loop. Guard unreachable entries."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Detect negative cycles using diagonal entries; reconstruct paths separately."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph-order.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph-order.11.v3",
+    "planning_id": "expand.pattern.graph-order.11",
+    "title": "DAG shortest path",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Shortest paths in a weighted DAG can be found by relaxing outgoing edges once in topological order, even with negative weights. This fixture has vertex IDs already in topological order, so every edge goes from a lower to a higher ID.",
+    "concept_explanation": {
+      "title": "DAG shortest path",
+      "text": "Shortest paths in a weighted DAG can be found by relaxing outgoing edges once in topological order, even with negative weights. This fixture has vertex IDs already in topological order, so every edge goes from a lower to a higher ID."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "DAG shortest path",
+      "Compute topological order first, reject cycles and represent unreachable explicitly."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,5,0,2,2,1,3,-6,2,3,1]\nn=len(a)\nd=[10**6]*4;d[0]=0;g=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nfor u in range(4):\n    if d[u]!=10**6:\n        for v,w in g[u]:d[v]=min(d[v],d[u]+w)\nprint(d[3])\n",
+      "expected_stdout": "-1\n",
+      "explanation": "Shortest paths in a weighted DAG can be found by relaxing outgoing edges once in topological order, even with negative weights. This fixture has vertex IDs already in topological order, so every edge goes from a lower to a higher ID.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Negative shortcut",
+          "code": "a=[0,1,5,0,2,2,1,3,-6,2,3,1]\nn=len(a)\nd=[10**6]*4;d[0]=0;g=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nfor u in range(4):\n    if d[u]!=10**6:\n        for v,w in g[u]:d[v]=min(d[v],d[u]+w)\nprint(d[3])\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "0→1→3 costs -1; this is a real finite distance."
+        },
+        {
+          "label": "Positive",
+          "code": "a=[0,1,4,1,3,3,0,3,10]\nn=len(a)\nd=[10**6]*4;d[0]=0;g=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nfor u in range(4):\n    if d[u]!=10**6:\n        for v,w in g[u]:d[v]=min(d[v],d[u]+w)\nprint(d[3])\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Via 1 costs 7."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "library": "C17: bounded adjacency/edge arrays, explicit queues and distance arrays; no standard priority queue.",
+          "complexity": "O(VE) edge-scan fixture; adjacency-list topological relaxation O(V+E).",
+          "pitfall": "Validate vertex IDs and weights; avoid adding to unreachable sentinel.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Negative shortcut",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[12]={0,1,5,0,2,2,1,3,-6,2,3,1};int n=12;\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int u=0;u<4;u++)if(d[u]!=1000000)for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];printf(\"%lld\\n\",(long long)(d[3]));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "0→1→3 costs -1; this is a real finite distance."
+            },
+            {
+              "label": "Positive",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={0,1,4,1,3,3,0,3,10};int n=9;\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int u=0;u<4;u++)if(d[u]!=1000000)for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];printf(\"%lld\\n\",(long long)(d[3]));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Via 1 costs 7."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "library": "C++17: vector adjacency, queue and priority_queue with min comparator; use long long distances.",
+          "complexity": "O(VE) edge-scan fixture; adjacency-list topological relaxation O(V+E).",
+          "pitfall": "Default priority_queue is maximum-first; discard stale entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Negative shortcut",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,5,0,2,2,1,3,-6,2,3,1};int n=(int)a.size();\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int u=0;u<4;u++)if(d[u]!=1000000)for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];std::cout<<(d[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "0→1→3 costs -1; this is a real finite distance."
+            },
+            {
+              "label": "Positive",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,4,1,3,3,0,3,10};int n=(int)a.size();\nlong long d[4]={0};for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int u=0;u<4;u++)if(d[u]!=1000000)for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];std::cout<<(d[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Via 1 costs 7."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "library": "Python: lists, deque and heapq; arbitrary-precision integers; explicit unreachable marker.",
+          "complexity": "O(VE) edge-scan fixture; adjacency-list topological relaxation O(V+E).",
+          "pitfall": "Do not use ordinary BFS for general weighted graphs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Negative shortcut",
+              "code": "a=[0,1,5,0,2,2,1,3,-6,2,3,1]\nn=len(a)\nd=[10**6]*4;d[0]=0;g=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nfor u in range(4):\n    if d[u]!=10**6:\n        for v,w in g[u]:d[v]=min(d[v],d[u]+w)\nprint(d[3])\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "0→1→3 costs -1; this is a real finite distance."
+            },
+            {
+              "label": "Positive",
+              "code": "a=[0,1,4,1,3,3,0,3,10]\nn=len(a)\nd=[10**6]*4;d[0]=0;g=[[] for _ in range(4)]\nfor i in range(0,n,3):g[a[i]].append((a[i+1],a[i+2]))\nfor u in range(4):\n    if d[u]!=10**6:\n        for v,w in g[u]:d[v]=min(d[v],d[u]+w)\nprint(d[3])\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Via 1 costs 7."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "library": "Java17: arrays, ArrayDeque, PriorityQueue and long distances; safe comparators.",
+          "complexity": "O(VE) edge-scan fixture; adjacency-list topological relaxation O(V+E).",
+          "pitfall": "Use long and avoid comparator subtraction overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Negative shortcut",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,5,0,2,2,1,3,-6,2,3,1};int n=a.length;\nlong[] d=new long[4];for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int u=0;u<4;u++)if(d[u]!=1000000)for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];System.out.println(d[3]);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "0→1→3 costs -1; this is a real finite distance."
+            },
+            {
+              "label": "Positive",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,4,1,3,3,0,3,10};int n=a.length;\nlong[] d=new long[4];for(int i=0;i<4;i++)d[i]=1000000;d[0]=0;for(int u=0;u<4;u++)if(d[u]!=1000000)for(int i=0;i<n;i+=3)if(a[i]==u&&d[u]+a[i+2]<d[a[i+1]])d[a[i+1]]=d[u]+a[i+2];System.out.println(d[3]);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Via 1 costs 7."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.11.v3.practice",
+        "question": "Predict the exact output of \"Positive\".",
+        "options": [
+          "-1",
+          "No output",
+          "An error occurs",
+          "7"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "There is no cycle to revisit a finalized dependency.",
+          "Use edge order induced by a valid topological order."
+        ],
+        "explanation": "Via 1 costs 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph-order.11.v3.check",
+        "question": "Why can DAG shortest paths handle negative weights?",
+        "options": [
+          "Topological order ensures all predecessors are processed before a vertex",
+          "Negative weights become positive",
+          "A DAG always has one edge",
+          "Every path has equal length"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "There is no cycle to revisit a finalized dependency.",
+          "Use edge order induced by a valid topological order."
+        ],
+        "explanation": "Shortest paths in a weighted DAG can be found by relaxing outgoing edges once in topological order, even with negative weights. This fixture has vertex IDs already in topological order, so every edge goes from a lower to a higher ID."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compute topological order first, reject cycles and represent unreachable explicitly."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

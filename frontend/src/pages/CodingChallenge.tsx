@@ -84,7 +84,7 @@ export default function CodingChallenge() {
     setLoading(true);
     setError("");
     try {
-      const data = await api.startCodingChallengeV2(difficulty, selectedTopic, language, company, role);
+      const data = await api.startCodingChallengeV2({difficulty,topic:selectedTopic,language,company,role});
       setChallenge(data.challenge || data);
       setChallengeId(data.challenge_id);
       setTimer(0);
@@ -104,15 +104,13 @@ export default function CodingChallenge() {
     setHyperdriveState("compiling");
     setTimeout(() => setHyperdriveState("running"), 1000);
     try {
-      const result = await api.submitCodingAnswer(challengeId, code, timer);
+      const result = await api.submitCodingAnswer({challenge_id:challengeId,code,time_taken:timer});
       setTestResults(result.test_results);
       setScore(result.score || 0);
       setInterviewerEval(result.interviewer_eval);
       setHyperdriveState(result.score >= 80 ? "success" : result.score > 0 ? "partial" : "failed");
 
       if (result.xp_gained) {
-        setXpData({ xpGained: result.xp_gained, level: result.level, streak: result.streak, newBadges: result.new_badges || [] });
-        setShowXP(true);
       }
       if (result.score >= 80) {
         setShowCelebration(true);

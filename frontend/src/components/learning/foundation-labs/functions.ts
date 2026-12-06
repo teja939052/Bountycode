@@ -1,0 +1,8 @@
+import type {Demo} from "./contracts";
+export const functions:Demo={
+ id:"functions",title:"Call a function and use its result",purpose:"A function packages a reusable operation. Arguments provide inputs, parameters name those inputs inside the function, and return gives a result back to the caller.",
+ controls:[{key:"x",label:"First argument",min:0,max:12,initial:4},{key:"y",label:"Second argument",min:0,max:12,initial:7}],
+ trace:({x,y})=>[{title:"Call add",narration:`The caller supplies ${x} and ${y}.`,cells:[{label:"arg 1",value:String(x)},{label:"arg 2",value:String(y)}]},{title:"Compute inside add",narration:"Parameters a and b receive the integer values. The function adds them.",cells:[{label:"a",value:String(x)},{label:"b",value:String(y)},{label:"a+b",value:String(x+y),active:true}]},{title:"Return",narration:`The caller receives ${x+y} and assigns it to result.`,cells:[{label:"result",value:String(x+y),active:true}],output:String(x+y)}],
+ code:({x,y},l)=>({c:`// Define outside main\nint add(int a,int b){return a+b;}\n// Inside main\nint result=add(${x},${y});\nprintf("%d",result);`,cpp:`// Define outside main\nint add(int a,int b){return a+b;}\n// Inside main\nint result=add(${x},${y});\nstd::cout << result;`,python:`def add(a,b):\n    return a+b\nresult=add(${x},${y})\nprint(result)`,java:`// Static method inside class\nstatic int add(int a,int b){return a+b;}\n// Inside main\nint result=add(${x},${y});\nSystem.out.println(result);`})[l],
+ shortcut:"Separate the function's input, transformation and output when tracing a call.",trap:"Printing and returning are different. A function that prints a value does not necessarily return that value."
+};

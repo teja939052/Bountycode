@@ -28,11 +28,11 @@ const nodeRadius = nodeSize / 2;
 function getNodeColor(status: JourneyNode["status"], type?: JourneyNode["type"]) {
   switch (status) {
     case "completed":
-      return colors.semantic.success;
+      return colors.semantic.success.DEFAULT;
     case "current":
       return colors.brand.primary;
     case "locked":
-      return colors.semantic.locked;
+      return colors.text.dim;
     case "upcoming":
       return colors.text.dim;
     default:
@@ -43,11 +43,11 @@ function getNodeColor(status: JourneyNode["status"], type?: JourneyNode["type"])
 function getNodeBorder(status: JourneyNode["status"]) {
   switch (status) {
     case "completed":
-      return colors.semantic.success;
+      return colors.semantic.success.DEFAULT;
     case "current":
       return colors.brand.primary;
     case "locked":
-      return colors.semantic.locked;
+      return colors.text.dim;
     case "upcoming":
       return colors.border.primary;
     default:
@@ -194,7 +194,7 @@ export function JourneyPath({
                 borderRadius: radii.full,
                 backgroundColor:
                   node.status === "completed"
-                    ? colors.semantic.success
+                    ? colors.semantic.success.DEFAULT
                     : node.status === "current"
                     ? colors.brand.primary
                     : "transparent",

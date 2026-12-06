@@ -178,3 +178,5 @@ CommitNode.displayName = "CommitNode";
 export default CommitNode;
 
 
+
+export { CommitNode };

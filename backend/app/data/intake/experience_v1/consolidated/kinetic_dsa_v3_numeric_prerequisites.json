@@ -1,0 +1,2150 @@
+[
+  {
+    "slug": "kinetic.dsa.prereq.67.v2",
+    "lesson_id": "kinetic.dsa.prereq.67.v2",
+    "planning_id": "expand.dsa.prereq.67",
+    "title": "Derive a safe integer width for accumulated values",
+    "version": "1.0.0",
+    "skill_id": "dsa.bit_manipulation",
+    "srs_concept_tag": "dsa.bit_manipulation",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not.",
+    "concept_explanation": {
+      "title": "Derive a safe integer width for accumulated values",
+      "text": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Derive a safe integer width for accumulated values",
+      "Derive an accumulator type for 200000 values of absolute magnitude 1000000000."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "n=100000\nprint(n*100000)\n",
+      "expected_stdout": "10000000000\n",
+      "explanation": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 100000",
+          "code": "n=100000\nprint(n*100000)\n",
+          "illustrative_output": "10000000000\n",
+          "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 100000, the program produces 10000000000."
+        },
+        {
+          "label": "Input 50000",
+          "code": "n=50000\nprint(n*100000)\n",
+          "illustrative_output": "5000000000\n",
+          "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 50000, the program produces 5000000000."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "int64_t, INT64_C and PRId64 from stdint.h/inttypes.h. Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not.",
+          "library": "int64_t, INT64_C and PRId64 from stdint.h/inttypes.h",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Signed overflow is undefined; ensure bounds fit int64_t.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 100000",
+              "code": "#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\n\nint main(void){int64_t n=100000; printf(\"%\" PRId64 \"\\n\",n*INT64_C(100000));return 0;}\n",
+              "illustrative_output": "10000000000\n",
+              "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 100000, the program produces 10000000000."
+            },
+            {
+              "label": "Input 50000",
+              "code": "#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\n\nint main(void){int64_t n=50000; printf(\"%\" PRId64 \"\\n\",n*INT64_C(100000));return 0;}\n",
+              "illustrative_output": "5000000000\n",
+              "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 50000, the program produces 5000000000."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::int64_t from cstdint. Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not.",
+          "library": "std::int64_t from cstdint",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Widen before evaluating expressions.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 100000",
+              "code": "#include <iostream>\n#include <cstdint>\n\nint main(){std::int64_t n=100000; std::cout<<n*100000<<\"\\n\";}\n",
+              "illustrative_output": "10000000000\n",
+              "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 100000, the program produces 10000000000."
+            },
+            {
+              "label": "Input 50000",
+              "code": "#include <iostream>\n#include <cstdint>\n\nint main(){std::int64_t n=50000; std::cout<<n*100000<<\"\\n\";}\n",
+              "illustrative_output": "5000000000\n",
+              "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 50000, the program produces 5000000000."
+            }
+          ]
+        },
+        "python": {
+          "overview": "int has arbitrary precision subject to memory. Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not.",
+          "library": "int has arbitrary precision subject to memory",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Large integer operations cost more as bit length increases.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 100000",
+              "code": "n=100000\nprint(n*100000)\n",
+              "illustrative_output": "10000000000\n",
+              "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 100000, the program produces 10000000000."
+            },
+            {
+              "label": "Input 50000",
+              "code": "n=50000\nprint(n*100000)\n",
+              "illustrative_output": "5000000000\n",
+              "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 50000, the program produces 5000000000."
+            }
+          ]
+        },
+        "java": {
+          "overview": "long is 64-bit; use L literals. Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not.",
+          "library": "long is 64-bit; use L literals",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "int multiplication can wrap before assignment to long.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 100000",
+              "code": "public class Main{\npublic static void main(String[] args){long n=100000;System.out.println(n*100000L);}}\n",
+              "illustrative_output": "10000000000\n",
+              "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 100000, the program produces 10000000000."
+            },
+            {
+              "label": "Input 50000",
+              "code": "public class Main{\npublic static void main(String[] args){long n=50000;System.out.println(n*100000L);}}\n",
+              "illustrative_output": "5000000000\n",
+              "reasoning": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 50000, the program produces 5000000000."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.67.v2.practice",
+        "question": "Predict the exact output for input 50000.",
+        "options": [
+          "10000000000",
+          "0",
+          "1",
+          "5000000000"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Bound the entire sum, not one element.",
+          "Convert an operand before evaluating the product."
+        ],
+        "explanation": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not. For input 50000, the program produces 5000000000."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.67.v2.check",
+        "question": "What must be widened before calculating n*M in a fixed-width language?",
+        "options": [
+          "At least one operand before multiplication",
+          "Only the stored result after multiplication",
+          "The loop index only",
+          "Nothing if result is assigned to a wide type"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Bound the entire sum, not one element.",
+          "Convert an operand before evaluating the product."
+        ],
+        "explanation": "Before accumulating n values bounded by M, derive the maximum absolute result n*M. Select a representation that can hold it, and widen before multiplying or adding. Python integers grow as needed; fixed-width types do not."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Derive an accumulator type for 200000 values of absolute magnitude 1000000000."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.68.v2",
+    "lesson_id": "kinetic.dsa.prereq.68.v2",
+    "planning_id": "expand.dsa.prereq.68",
+    "title": "Distinguish exact integers from floating-point approximations",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.complexity",
+    "srs_concept_tag": "cs_fundamentals.complexity",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+    "concept_explanation": {
+      "title": "Distinguish exact integers from floating-point approximations",
+      "text": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish exact integers from floating-point approximations",
+      "Compare exact counts with floating-point conversions near 2^53."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "a=float(9007199254740991)\nprint(int(a+1.0!=a))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 9007199254740991",
+          "code": "a=float(9007199254740991)\nprint(int(a+1.0!=a))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740991, the program produces 1."
+        },
+        {
+          "label": "Input 9007199254740992",
+          "code": "a=float(9007199254740992)\nprint(int(a+1.0!=a))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740992, the program produces 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "double; float.h identifies the implementation precision. Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+          "library": "double; float.h identifies the implementation precision",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "C does not mandate binary64 for double.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 9007199254740991",
+              "code": "#include <stdio.h>\n#include <float.h>\nint main(void){if(FLT_RADIX!=2 || DBL_MANT_DIG!=53)return 1;volatile double a=(double)9007199254740991LL;volatile double b=a+1.0;printf(\"%d\\n\",b!=a);return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740991, the program produces 1."
+            },
+            {
+              "label": "Input 9007199254740992",
+              "code": "#include <stdio.h>\n#include <float.h>\nint main(void){if(FLT_RADIX!=2 || DBL_MANT_DIG!=53)return 1;volatile double a=(double)9007199254740992LL;volatile double b=a+1.0;printf(\"%d\\n\",b!=a);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740992, the program produces 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "double and numeric_limits. Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+          "library": "double and numeric_limits",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "C++ does not mandate binary64 for double.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 9007199254740991",
+              "code": "#include <iostream>\n#include <limits>\n\nint main(){static_assert(std::numeric_limits<double>::digits==53);double a=static_cast<double>(9007199254740991LL);std::cout<<(a+1.0!=a)<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740991, the program produces 1."
+            },
+            {
+              "label": "Input 9007199254740992",
+              "code": "#include <iostream>\n#include <limits>\n\nint main(){static_assert(std::numeric_limits<double>::digits==53);double a=static_cast<double>(9007199254740992LL);std::cout<<(a+1.0!=a)<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740992, the program produces 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "float is normally binary64; int for exact counts. Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+          "library": "float is normally binary64; int for exact counts",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Do not convert huge counts to float for equality checks.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 9007199254740991",
+              "code": "a=float(9007199254740991)\nprint(int(a+1.0!=a))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740991, the program produces 1."
+            },
+            {
+              "label": "Input 9007199254740992",
+              "code": "a=float(9007199254740992)\nprint(int(a+1.0!=a))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740992, the program produces 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "double is binary64; long for bounded exact counts. Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+          "library": "double is binary64; long for bounded exact counts",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Use BigInteger for exact integers exceeding long.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 9007199254740991",
+              "code": "public class Main{\npublic static void main(String[] args){double a=(double)9007199254740991L;System.out.println(a+1.0!=a?1:0);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740991, the program produces 1."
+            },
+            {
+              "label": "Input 9007199254740992",
+              "code": "public class Main{\npublic static void main(String[] args){double a=(double)9007199254740992L;System.out.println(a+1.0!=a?1:0);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740992, the program produces 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.68.v2.practice",
+        "question": "Predict the exact output for input 9007199254740992.",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the spacing between representable values.",
+          "At 2^53 the next larger representable binary64 value is 2^53+2."
+        ],
+        "explanation": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions. For input 9007199254740992, the program produces 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.68.v2.check",
+        "question": "Why can adding one to a sufficiently large double leave it unchanged?",
+        "options": [
+          "The compiler skips every addition",
+          "Representable values are spaced farther apart",
+          "All floating-point values are integers",
+          "Addition changes only the sign"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the spacing between representable values.",
+          "At 2^53 the next larger representable binary64 value is 2^53+2."
+        ],
+        "explanation": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare exact counts with floating-point conversions near 2^53."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.69.v2",
+    "lesson_id": "kinetic.dsa.prereq.69.v2",
+    "planning_id": "expand.dsa.prereq.69",
+    "title": "Use quotient and remainder to decompose indices",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+    "concept_explanation": {
+      "title": "Use quotient and remainder to decompose indices",
+      "text": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use quotient and remainder to decompose indices",
+      "Convert each valid flat index of a 3-by-5 matrix into row and column."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "print(*divmod(7,5))\n",
+      "expected_stdout": "1 2\n",
+      "explanation": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 7",
+          "code": "print(*divmod(7,5))\n",
+          "illustrative_output": "1 2\n",
+          "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 7, the program produces 1 2."
+        },
+        {
+          "label": "Input 12",
+          "code": "print(*divmod(12,5))\n",
+          "illustrative_output": "2 2\n",
+          "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 12, the program produces 2 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Integer division / and remainder %. For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+          "library": "Integer division / and remainder %",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Validate w>0 and bounds before indexing.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 7",
+              "code": "#include <stdio.h>\n\n\nint main(void){int k=7;printf(\"%d %d\\n\",k/5,k%5);return 0;}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 7, the program produces 1 2."
+            },
+            {
+              "label": "Input 12",
+              "code": "#include <stdio.h>\n\n\nint main(void){int k=12;printf(\"%d %d\\n\",k/5,k%5);return 0;}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 12, the program produces 2 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Integer / and %. For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+          "library": "Integer / and %",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Use a wide type for row*width.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 7",
+              "code": "#include <iostream>\n\n\nint main(){int k=7;std::cout<<k/5<<\" \"<<k%5<<\"\\n\";}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 7, the program produces 1 2."
+            },
+            {
+              "label": "Input 12",
+              "code": "#include <iostream>\n\n\nint main(){int k=12;std::cout<<k/5<<\" \"<<k%5<<\"\\n\";}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 12, the program produces 2 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "divmod(k,w). For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+          "library": "divmod(k,w)",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Negative inputs have floor-division semantics.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 7",
+              "code": "print(*divmod(7,5))\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 7, the program produces 1 2."
+            },
+            {
+              "label": "Input 12",
+              "code": "print(*divmod(12,5))\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 12, the program produces 2 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Integer / and %. For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+          "library": "Integer / and %",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Validate dimensions before allocating an array.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 7",
+              "code": "public class Main{\npublic static void main(String[] args){int k=7;System.out.println(k/5+\" \"+k%5);}}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 7, the program produces 1 2."
+            },
+            {
+              "label": "Input 12",
+              "code": "public class Main{\npublic static void main(String[] args){int k=12;System.out.println(k/5+\" \"+k%5);}}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 12, the program produces 2 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.69.v2.practice",
+        "question": "Predict the exact output for input 12.",
+        "options": [
+          "1 2",
+          "2 2",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The quotient counts complete rows.",
+          "The remainder is the offset inside a row."
+        ],
+        "explanation": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage. For input 12, the program produces 2 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.69.v2.check",
+        "question": "For width 5, what is the column of flat index 14?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "14"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The quotient counts complete rows.",
+          "The remainder is the offset inside a row."
+        ],
+        "explanation": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Convert each valid flat index of a 3-by-5 matrix into row and column."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.70.v2",
+    "lesson_id": "kinetic.dsa.prereq.70.v2",
+    "planning_id": "expand.dsa.prereq.70",
+    "title": "Derive divisibility conditions without enumeration",
+    "version": "1.0.0",
+    "skill_id": "dsa.math_geometry",
+    "srs_concept_tag": "dsa.math_geometry",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer.",
+    "concept_explanation": {
+      "title": "Derive divisibility conditions without enumeration",
+      "text": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Derive divisibility conditions without enumeration",
+      "Count multiples of 7 in a closed positive interval [L,R]."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "print(20//4)\n",
+      "expected_stdout": "5\n",
+      "explanation": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 20",
+          "code": "print(20//4)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 20, the program produces 5."
+        },
+        {
+          "label": "Input 3",
+          "code": "print(3//4)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 3, the program produces 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "/ and % on nonnegative integers. An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer.",
+          "library": "/ and % on nonnegative integers",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Dividing by zero is undefined.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 20",
+              "code": "#include <stdio.h>\n\n\nint main(void){printf(\"%d\\n\",20/4);return 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 20, the program produces 5."
+            },
+            {
+              "label": "Input 3",
+              "code": "#include <stdio.h>\n\n\nint main(void){printf(\"%d\\n\",3/4);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 3, the program produces 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "/ and % on nonnegative integers. An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer.",
+          "library": "/ and % on nonnegative integers",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Avoid multiplying to test divisibility.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 20",
+              "code": "#include <iostream>\n\n\nint main(){std::cout<<20/4<<\"\\n\";}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 20, the program produces 5."
+            },
+            {
+              "label": "Input 3",
+              "code": "#include <iostream>\n\n\nint main(){std::cout<<3/4<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 3, the program produces 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "// and %. An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer.",
+          "library": "// and %",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "// differs from truncation for negative operands.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 20",
+              "code": "print(20//4)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 20, the program produces 5."
+            },
+            {
+              "label": "Input 3",
+              "code": "print(3//4)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 3, the program produces 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "/ and %. An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer.",
+          "library": "/ and %",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Specify positive divisor and nonnegative limit.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 20",
+              "code": "public class Main{\npublic static void main(String[] args){System.out.println(20/4);}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 20, the program produces 5."
+            },
+            {
+              "label": "Input 3",
+              "code": "public class Main{\npublic static void main(String[] args){System.out.println(3/4);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 3, the program produces 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.70.v2.practice",
+        "question": "Predict the exact output for input 3.",
+        "options": [
+          "5",
+          "1",
+          "0",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The multiples are 4,8,12,...",
+          "The largest multiplier k satisfies 4*k<=20."
+        ],
+        "explanation": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer. For input 3, the program produces 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.70.v2.check",
+        "question": "How many positive multiples of 4 are at most 20?",
+        "options": [
+          "4",
+          "6",
+          "20",
+          "5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The multiples are 4,8,12,...",
+          "The largest multiplier k satisfies 4*k<=20."
+        ],
+        "explanation": "An integer is divisible by a positive divisor exactly when its remainder is zero. To count positive multiples of d at most n, use floor(n/d) rather than scanning every integer."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count multiples of 7 in a closed positive interval [L,R]."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.71.v2",
+    "lesson_id": "kinetic.dsa.prereq.71.v2",
+    "planning_id": "expand.dsa.prereq.71",
+    "title": "Reason about gcd and common divisors",
+    "version": "1.0.0",
+    "skill_id": "dsa.math_geometry",
+    "srs_concept_tag": "dsa.math_geometry",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive.",
+    "concept_explanation": {
+      "title": "Reason about gcd and common divisors",
+      "text": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reason about gcd and common divisors",
+      "Derive LCM using gcd and division before multiplication; handle zero."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "import math\nprint(math.gcd(12,18))\n",
+      "expected_stdout": "6\n",
+      "explanation": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 18",
+          "code": "import math\nprint(math.gcd(12,18))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 18, the program produces 6."
+        },
+        {
+          "label": "Input 0",
+          "code": "import math\nprint(math.gcd(12,0))\n",
+          "illustrative_output": "12\n",
+          "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 0, the program produces 12."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Implement the remainder loop; no standard gcd in C17. Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive.",
+          "library": "Implement the remainder loop; no standard gcd in C17",
+          "complexity": "O(log(min(a,b)+1)) remainder steps for positive operands; integer arithmetic cost depends on width.",
+          "pitfall": "Never compute remainder with b=0.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 18",
+              "code": "#include <stdio.h>\n\n\nint main(void){int a=12,b=18;while(b){int r=a%b;a=b;b=r;}printf(\"%d\\n\",a);return 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 18, the program produces 6."
+            },
+            {
+              "label": "Input 0",
+              "code": "#include <stdio.h>\n\n\nint main(void){int a=12,b=0;while(b){int r=a%b;a=b;b=r;}printf(\"%d\\n\",a);return 0;}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 0, the program produces 12."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::gcd in <numeric>. Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive.",
+          "library": "std::gcd in <numeric>",
+          "complexity": "O(log(min(a,b)+1)) remainder steps for positive operands; integer arithmetic cost depends on width.",
+          "pitfall": "For signed extremes, absolute-value representability matters.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 18",
+              "code": "#include <iostream>\n#include <numeric>\n\nint main(){std::cout<<std::gcd(12,18)<<\"\\n\";}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 18, the program produces 6."
+            },
+            {
+              "label": "Input 0",
+              "code": "#include <iostream>\n#include <numeric>\n\nint main(){std::cout<<std::gcd(12,0)<<\"\\n\";}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 0, the program produces 12."
+            }
+          ]
+        },
+        "python": {
+          "overview": "math.gcd. Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive.",
+          "library": "math.gcd",
+          "complexity": "O(log(min(a,b)+1)) remainder steps for positive operands; integer arithmetic cost depends on width.",
+          "pitfall": "math.gcd handles zeros and negatives.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 18",
+              "code": "import math\nprint(math.gcd(12,18))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 18, the program produces 6."
+            },
+            {
+              "label": "Input 0",
+              "code": "import math\nprint(math.gcd(12,0))\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 0, the program produces 12."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Explicit Euclidean loop for primitive int; BigInteger.gcd for big integers. Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive.",
+          "library": "Explicit Euclidean loop for primitive int; BigInteger.gcd for big integers",
+          "complexity": "O(log(min(a,b)+1)) remainder steps for positive operands; integer arithmetic cost depends on width.",
+          "pitfall": "Do not assume Math has a primitive gcd method.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 18",
+              "code": "public class Main{\npublic static void main(String[] args){int a=12,b=18;while(b!=0){int r=a%b;a=b;b=r;}System.out.println(a);}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 18, the program produces 6."
+            },
+            {
+              "label": "Input 0",
+              "code": "public class Main{\npublic static void main(String[] args){int a=12,b=0;while(b!=0){int r=a%b;a=b;b=r;}System.out.println(a);}}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 0, the program produces 12."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.71.v2.practice",
+        "question": "Predict the exact output for input 0.",
+        "options": [
+          "6",
+          "0",
+          "1",
+          "12"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Write a=q*b+r.",
+          "Every common divisor of a and b divides r, and conversely."
+        ],
+        "explanation": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive. For input 0, the program produces 12."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.71.v2.check",
+        "question": "Why is replacing (a,b) with (b,a%b) valid?",
+        "options": [
+          "The pairs have exactly the same common divisors",
+          "Their products are equal",
+          "Their sums are equal",
+          "Both numbers always increase"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Write a=q*b+r.",
+          "Every common divisor of a and b divides r, and conversely."
+        ],
+        "explanation": "Euclid's algorithm preserves gcd(a,b)=gcd(b,a mod b) for nonnegative inputs. Stop when the second operand is zero; the first is the greatest common divisor. The remainder strictly decreases while positive."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Derive LCM using gcd and division before multiplication; handle zero."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.72.v2",
+    "lesson_id": "kinetic.dsa.prereq.72.v2",
+    "planning_id": "expand.dsa.prereq.72",
+    "title": "Normalize negative modular residues across languages",
+    "version": "1.0.0",
+    "skill_id": "dsa.math_geometry",
+    "srs_concept_tag": "dsa.math_geometry",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+    "concept_explanation": {
+      "title": "Normalize negative modular residues across languages",
+      "text": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Normalize negative modular residues across languages",
+      "Normalize circular-buffer positions after moving backwards."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "print(-7%5)\n",
+      "expected_stdout": "3\n",
+      "explanation": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input -7",
+          "code": "print(-7%5)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input -7, the program produces 3."
+        },
+        {
+          "label": "Input 7",
+          "code": "print(7%5)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input 7, the program produces 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "% then conditional addition. For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+          "library": "% then conditional addition",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Never use negative remainder as array index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input -7",
+              "code": "#include <stdio.h>\n\n\nint main(void){int r=-7%5;if(r<0)r+=5;printf(\"%d\\n\",r);return 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input -7, the program produces 3."
+            },
+            {
+              "label": "Input 7",
+              "code": "#include <stdio.h>\n\n\nint main(void){int r=7%5;if(r<0)r+=5;printf(\"%d\\n\",r);return 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input 7, the program produces 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "% then conditional addition. For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+          "library": "% then conditional addition",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Avoid (r+m)%m if r+m can overflow.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input -7",
+              "code": "#include <iostream>\n\n\nint main(){int r=-7%5;if(r<0)r+=5;std::cout<<r<<\"\\n\";}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input -7, the program produces 3."
+            },
+            {
+              "label": "Input 7",
+              "code": "#include <iostream>\n\n\nint main(){int r=7%5;if(r<0)r+=5;std::cout<<r<<\"\\n\";}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input 7, the program produces 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "% with positive divisor. For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+          "library": "% with positive divisor",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Require positive modulus for this convention.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input -7",
+              "code": "print(-7%5)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input -7, the program produces 3."
+            },
+            {
+              "label": "Input 7",
+              "code": "print(7%5)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input 7, the program produces 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Math.floorMod. For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+          "library": "Math.floorMod",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "% alone can give a negative value.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input -7",
+              "code": "public class Main{\npublic static void main(String[] args){System.out.println(Math.floorMod(-7,5));}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input -7, the program produces 3."
+            },
+            {
+              "label": "Input 7",
+              "code": "public class Main{\npublic static void main(String[] args){System.out.println(Math.floorMod(7,5));}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input 7, the program produces 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.72.v2.practice",
+        "question": "Predict the exact output for input 7.",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Find a congruent value in [0,5).",
+          "Add 5 to a negative truncating remainder."
+        ],
+        "explanation": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once. For input 7, the program produces 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.72.v2.check",
+        "question": "What is the canonical residue of -7 modulo 5?",
+        "options": [
+          "-2",
+          "3",
+          "2",
+          "-7"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Find a congruent value in [0,5).",
+          "Add 5 to a negative truncating remainder."
+        ],
+        "explanation": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Normalize circular-buffer positions after moving backwards."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.73.v2",
+    "lesson_id": "kinetic.dsa.prereq.73.v2",
+    "planning_id": "expand.dsa.prereq.73",
+    "title": "Recognize when arithmetic multiplication can overflow before modulo",
+    "version": "1.0.0",
+    "skill_id": "dsa.math_geometry",
+    "srs_concept_tag": "dsa.math_geometry",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method.",
+    "concept_explanation": {
+      "title": "Recognize when arithmetic multiplication can overflow before modulo",
+      "text": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize when arithmetic multiplication can overflow before modulo",
+      "Calculate a product modulo 1000000007 with values near 2^31-1."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "print((100000*100000)%1000000007)\n",
+      "expected_stdout": "999999937\n",
+      "explanation": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 100000",
+          "code": "print((100000*100000)%1000000007)\n",
+          "illustrative_output": "999999937\n",
+          "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 999999937."
+        },
+        {
+          "label": "Input 100001",
+          "code": "print((100001*100000)%1000000007)\n",
+          "illustrative_output": "99930\n",
+          "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 99930."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "int64_t intermediate. Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method.",
+          "library": "int64_t intermediate",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Check the bound for 64-bit inputs separately.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 100000",
+              "code": "#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\n\nint main(void){int64_t a=100000;printf(\"%\" PRId64 \"\\n\",(a*100000)%INT64_C(1000000007));return 0;}\n",
+              "illustrative_output": "999999937\n",
+              "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 999999937."
+            },
+            {
+              "label": "Input 100001",
+              "code": "#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\n\nint main(void){int64_t a=100001;printf(\"%\" PRId64 \"\\n\",(a*100000)%INT64_C(1000000007));return 0;}\n",
+              "illustrative_output": "99930\n",
+              "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 99930."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::int64_t intermediate. Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method.",
+          "library": "std::int64_t intermediate",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Casting after multiplication is too late.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 100000",
+              "code": "#include <iostream>\n#include <cstdint>\n\nint main(){std::int64_t a=100000;std::cout<<(a*100000)%1000000007<<\"\\n\";}\n",
+              "illustrative_output": "999999937\n",
+              "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 999999937."
+            },
+            {
+              "label": "Input 100001",
+              "code": "#include <iostream>\n#include <cstdint>\n\nint main(){std::int64_t a=100001;std::cout<<(a*100000)%1000000007<<\"\\n\";}\n",
+              "illustrative_output": "99930\n",
+              "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 99930."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Arbitrary-precision int and %. Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method.",
+          "library": "Arbitrary-precision int and %",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Arbitrary precision does not imply constant cost.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 100000",
+              "code": "print((100000*100000)%1000000007)\n",
+              "illustrative_output": "999999937\n",
+              "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 999999937."
+            },
+            {
+              "label": "Input 100001",
+              "code": "print((100001*100000)%1000000007)\n",
+              "illustrative_output": "99930\n",
+              "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 99930."
+            }
+          ]
+        },
+        "java": {
+          "overview": "long intermediate. Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method.",
+          "library": "long intermediate",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "A long result cannot repair prior int overflow.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 100000",
+              "code": "public class Main{\npublic static void main(String[] args){long a=100000;System.out.println((a*100000L)%1000000007L);}}\n",
+              "illustrative_output": "999999937\n",
+              "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 999999937."
+            },
+            {
+              "label": "Input 100001",
+              "code": "public class Main{\npublic static void main(String[] args){long a=100001;System.out.println((a*100000L)%1000000007L);}}\n",
+              "illustrative_output": "99930\n",
+              "reasoning": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 99930."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.73.v2.practice",
+        "question": "Predict the exact output for input 100001.",
+        "options": [
+          "999999937",
+          "99930",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The product is evaluated before remainder.",
+          "Use a 64-bit operand for 32-bit factors."
+        ],
+        "explanation": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method. The remainder is 99930."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.73.v2.check",
+        "question": "When should widening occur for a*b % m?",
+        "options": [
+          "After remainder calculation",
+          "Only after printing",
+          "Before a*b is evaluated",
+          "Never when m is small"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The product is evaluated before remainder.",
+          "Use a 64-bit operand for 32-bit factors."
+        ],
+        "explanation": "Reducing a product modulo m does not prevent overflow during multiplication. For two nonnegative 32-bit operands, a signed 64-bit intermediate is sufficient. Larger operands need a wider or overflow-safe modular method."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Calculate a product modulo 1000000007 with values near 2^31-1."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.74.v2",
+    "lesson_id": "kinetic.dsa.prereq.74.v2",
+    "planning_id": "expand.dsa.prereq.74",
+    "title": "Calculate a finite search-space bound from independent choices",
+    "version": "1.0.0",
+    "skill_id": "dsa.math_geometry",
+    "srs_concept_tag": "dsa.math_geometry",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
+    "concept_explanation": {
+      "title": "Calculate a finite search-space bound from independent choices",
+      "text": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Calculate a finite search-space bound from independent choices",
+      "Estimate the search space of a six-character code over four symbols."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "print(3**3)\n",
+      "expected_stdout": "27\n",
+      "explanation": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 3",
+          "code": "print(3**3)\n",
+          "illustrative_output": "27\n",
+          "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 3, the program produces 27."
+        },
+        {
+          "label": "Input 5",
+          "code": "print(3**5)\n",
+          "illustrative_output": "243\n",
+          "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 5, the program produces 243."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Checked integer multiplication loop. Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
+          "library": "Checked integer multiplication loop",
+          "complexity": "The demonstrated loop uses O(n) multiplications and O(1) fixed-width storage; only valid while the count fits.",
+          "pitfall": "Exponential counts quickly overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 3",
+              "code": "#include <stdio.h>\n\n\nint main(void){int n=3,count=1;for(int i=0;i<n;i++)count*=3;printf(\"%d\\n\",count);return 0;}\n",
+              "illustrative_output": "27\n",
+              "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 3, the program produces 27."
+            },
+            {
+              "label": "Input 5",
+              "code": "#include <stdio.h>\n\n\nint main(void){int n=5,count=1;for(int i=0;i<n;i++)count*=3;printf(\"%d\\n\",count);return 0;}\n",
+              "illustrative_output": "243\n",
+              "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 5, the program produces 243."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Checked integer multiplication loop. Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
+          "library": "Checked integer multiplication loop",
+          "complexity": "The demonstrated loop uses O(n) multiplications and O(1) fixed-width storage; only valid while the count fits.",
+          "pitfall": "std::pow uses floating arithmetic for ordinary numeric arguments.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 3",
+              "code": "#include <iostream>\n\n\nint main(){int n=3,count=1;for(int i=0;i<n;i++)count*=3;std::cout<<count<<\"\\n\";}\n",
+              "illustrative_output": "27\n",
+              "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 3, the program produces 27."
+            },
+            {
+              "label": "Input 5",
+              "code": "#include <iostream>\n\n\nint main(){int n=5,count=1;for(int i=0;i<n;i++)count*=3;std::cout<<count<<\"\\n\";}\n",
+              "illustrative_output": "243\n",
+              "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 5, the program produces 243."
+            }
+          ]
+        },
+        "python": {
+          "overview": "** for exact integer exponentiation. Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
+          "library": "** for exact integer exponentiation",
+          "complexity": "Exponentiation uses arbitrary-precision arithmetic; the result requires Theta(n) bits for base three.",
+          "pitfall": "Do not enumerate merely to calculate cardinality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 3",
+              "code": "print(3**3)\n",
+              "illustrative_output": "27\n",
+              "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 3, the program produces 27."
+            },
+            {
+              "label": "Input 5",
+              "code": "print(3**5)\n",
+              "illustrative_output": "243\n",
+              "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 5, the program produces 243."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Integer multiplication loop or BigInteger.pow. Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound.",
+          "library": "Integer multiplication loop or BigInteger.pow",
+          "complexity": "The demonstrated loop uses O(n) multiplications and O(1) fixed-width storage; only valid while the count fits.",
+          "pitfall": "Math.pow returns double, not an exact integer.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 3",
+              "code": "public class Main{\npublic static void main(String[] args){int n=3,count=1;for(int i=0;i<n;i++)count*=3;System.out.println(count);}}\n",
+              "illustrative_output": "27\n",
+              "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 3, the program produces 27."
+            },
+            {
+              "label": "Input 5",
+              "code": "public class Main{\npublic static void main(String[] args){int n=5,count=1;for(int i=0;i<n;i++)count*=3;System.out.println(count);}}\n",
+              "illustrative_output": "243\n",
+              "reasoning": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 5, the program produces 243."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.74.v2.practice",
+        "question": "Predict the exact output for input 5.",
+        "options": [
+          "27",
+          "0",
+          "243",
+          "1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Each position independently offers three choices.",
+          "Multiply four factors of three."
+        ],
+        "explanation": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound. For input 5, the program produces 243."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.74.v2.check",
+        "question": "How many length-4 sequences over three symbols exist?",
+        "options": [
+          "12",
+          "64",
+          "7",
+          "81"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Each position independently offers three choices.",
+          "Multiply four factors of three."
+        ],
+        "explanation": "Independent choices multiply: k possibilities at each of n positions give k^n sequences. This counts the search space before enumerating it. If choices depend on previous decisions, the product may be only an upper bound."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Estimate the search space of a six-character code over four symbols."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.75.v2",
+    "lesson_id": "kinetic.dsa.prereq.75.v2",
+    "planning_id": "expand.dsa.prereq.75",
+    "title": "Distinguish combinations from ordered selections",
+    "version": "1.0.0",
+    "skill_id": "dsa.math_geometry",
+    "srs_concept_tag": "dsa.math_geometry",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count.",
+    "concept_explanation": {
+      "title": "Distinguish combinations from ordered selections",
+      "text": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish combinations from ordered selections",
+      "Compare combinations and permutations when selecting three distinct positions."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "n=4\nprint(n*(n-1)//2,n*(n-1))\n",
+      "expected_stdout": "6 12\n",
+      "explanation": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 4",
+          "code": "n=4\nprint(n*(n-1)//2,n*(n-1))\n",
+          "illustrative_output": "6 12\n",
+          "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 4, the program produces 6 12."
+        },
+        {
+          "label": "Input 1",
+          "code": "n=1\nprint(n*(n-1)//2,n*(n-1))\n",
+          "illustrative_output": "0 0\n",
+          "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 1, the program produces 0 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Integer arithmetic; nested i<j for enumeration. Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count.",
+          "library": "Integer arithmetic; nested i<j for enumeration",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Use wider arithmetic for large n.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 4",
+              "code": "#include <stdio.h>\n\n\nint main(void){int n=4;printf(\"%d %d\\n\",n*(n-1)/2,n*(n-1));return 0;}\n",
+              "illustrative_output": "6 12\n",
+              "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 4, the program produces 6 12."
+            },
+            {
+              "label": "Input 1",
+              "code": "#include <stdio.h>\n\n\nint main(void){int n=1;printf(\"%d %d\\n\",n*(n-1)/2,n*(n-1));return 0;}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 1, the program produces 0 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Integer arithmetic; nested i<j. Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count.",
+          "library": "Integer arithmetic; nested i<j",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "A pair of equal values can have distinct indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 4",
+              "code": "#include <iostream>\n\n\nint main(){int n=4;std::cout<<n*(n-1)/2<<\" \"<<n*(n-1)<<\"\\n\";}\n",
+              "illustrative_output": "6 12\n",
+              "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 4, the program produces 6 12."
+            },
+            {
+              "label": "Input 1",
+              "code": "#include <iostream>\n\n\nint main(){int n=1;std::cout<<n*(n-1)/2<<\" \"<<n*(n-1)<<\"\\n\";}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 1, the program produces 0 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "math.comb and math.perm for general counts. Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count.",
+          "library": "math.comb and math.perm for general counts",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "itertools.combinations selects positions.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 4",
+              "code": "n=4\nprint(n*(n-1)//2,n*(n-1))\n",
+              "illustrative_output": "6 12\n",
+              "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 4, the program produces 6 12."
+            },
+            {
+              "label": "Input 1",
+              "code": "n=1\nprint(n*(n-1)//2,n*(n-1))\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 1, the program produces 0 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Integer arithmetic; BigInteger for large exact counts. Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count.",
+          "library": "Integer arithmetic; BigInteger for large exact counts",
+          "complexity": "Constant number of arithmetic operations for fixed-width scalar inputs; variable-width arithmetic has bit-length-dependent cost.",
+          "pitfall": "Avoid multiplying large int counts before widening.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 4",
+              "code": "public class Main{\npublic static void main(String[] args){int n=4;System.out.println(n*(n-1)/2+\" \"+n*(n-1));}}\n",
+              "illustrative_output": "6 12\n",
+              "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 4, the program produces 6 12."
+            },
+            {
+              "label": "Input 1",
+              "code": "public class Main{\npublic static void main(String[] args){int n=1;System.out.println(n*(n-1)/2+\" \"+n*(n-1));}}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 1, the program produces 0 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.75.v2.practice",
+        "question": "Predict the exact output for input 1.",
+        "options": [
+          "6 12",
+          "0",
+          "1",
+          "0 0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Exclude choosing one position twice.",
+          "Each unordered pair corresponds to two orders."
+        ],
+        "explanation": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count. For input 1, the program produces 0 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.75.v2.check",
+        "question": "How many unordered pairs can be chosen from five positions?",
+        "options": [
+          "10",
+          "20",
+          "25",
+          "5"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Exclude choosing one position twice.",
+          "Each unordered pair corresponds to two orders."
+        ],
+        "explanation": "Selecting two distinct positions without order gives n(n-1)/2 combinations. Ordered selections give n(n-1). Divide by two because each unordered pair appears twice in the ordered count."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare combinations and permutations when selecting three distinct positions."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.76.v2",
+    "lesson_id": "kinetic.dsa.prereq.76.v2",
+    "planning_id": "expand.dsa.prereq.76",
+    "title": "Use logarithms to estimate binary search decision depth",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
+    "concept_explanation": {
+      "title": "Use logarithms to estimate binary search decision depth",
+      "text": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use logarithms to estimate binary search decision depth",
+      "Compare decision-tree depth for 1024 and 1025 possibilities."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "n=8\nprint((n-1).bit_length())\n",
+      "expected_stdout": "3\n",
+      "explanation": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 8",
+          "code": "n=8\nprint((n-1).bit_length())\n",
+          "illustrative_output": "3\n",
+          "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 8, the program produces 3."
+        },
+        {
+          "label": "Input 9",
+          "code": "n=9\nprint((n-1).bit_length())\n",
+          "illustrative_output": "4\n",
+          "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 9, the program produces 4."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Integer ceiling-halving loop. A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
+          "library": "Integer ceiling-halving loop",
+          "complexity": "O(log n) loop iterations and O(1) scalar workspace.",
+          "pitfall": "Do not evaluate floating logs at exact powers when an exact integer answer matters.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 8",
+              "code": "#include <stdio.h>\n\n\nint main(void){int n=8,k=0;while(n>1){n=n/2+n%2;k++;}printf(\"%d\\n\",k);return 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 8, the program produces 3."
+            },
+            {
+              "label": "Input 9",
+              "code": "#include <stdio.h>\n\n\nint main(void){int n=9,k=0;while(n>1){n=n/2+n%2;k++;}printf(\"%d\\n\",k);return 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 9, the program produces 4."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Integer ceiling-halving loop. A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
+          "library": "Integer ceiling-halving loop",
+          "complexity": "O(log n) loop iterations and O(1) scalar workspace.",
+          "pitfall": "This counts decision depth, not every binary-search comparison.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 8",
+              "code": "#include <iostream>\n\n\nint main(){int n=8,k=0;while(n>1){n=n/2+n%2;++k;}std::cout<<k<<\"\\n\";}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 8, the program produces 3."
+            },
+            {
+              "label": "Input 9",
+              "code": "#include <iostream>\n\n\nint main(){int n=9,k=0;while(n>1){n=n/2+n%2;++k;}std::cout<<k<<\"\\n\";}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 9, the program produces 4."
+            }
+          ]
+        },
+        "python": {
+          "overview": "int.bit_length on n-1. A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
+          "library": "int.bit_length on n-1",
+          "complexity": "bit_length reads the integer's representation; the mathematical decision bound is ceil(log2(n)).",
+          "pitfall": "Require n>=1.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 8",
+              "code": "n=8\nprint((n-1).bit_length())\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 8, the program produces 3."
+            },
+            {
+              "label": "Input 9",
+              "code": "n=9\nprint((n-1).bit_length())\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 9, the program produces 4."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Integer loop or numberOfLeadingZeros. A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine.",
+          "library": "Integer loop or numberOfLeadingZeros",
+          "complexity": "O(log n) loop iterations and O(1) scalar workspace.",
+          "pitfall": "Avoid overflow in (n+1)/2 for large int.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 8",
+              "code": "public class Main{\npublic static void main(String[] args){int n=8,k=0;while(n>1){n=n/2+n%2;k++;}System.out.println(k);}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 8, the program produces 3."
+            },
+            {
+              "label": "Input 9",
+              "code": "public class Main{\npublic static void main(String[] args){int n=9,k=0;while(n>1){n=n/2+n%2;k++;}System.out.println(k);}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 9, the program produces 4."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.76.v2.practice",
+        "question": "Predict the exact output for input 9.",
+        "options": [
+          "4",
+          "3",
+          "0",
+          "1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Three decisions distinguish at most eight outcomes.",
+          "Find the smallest k with 2^k>=9."
+        ],
+        "explanation": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine. For input 9, the program produces 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.76.v2.check",
+        "question": "How many balanced binary decisions are necessary to distinguish nine possible outcomes?",
+        "options": [
+          "3",
+          "4",
+          "9",
+          "2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Three decisions distinguish at most eight outcomes.",
+          "Find the smallest k with 2^k>=9."
+        ],
+        "explanation": "A balanced binary decision splits a candidate set approximately in half. To distinguish n>=1 possible outcomes, at least ceil(log2(n)) yes/no decisions are needed in the worst case. This is a decision-tree bound, not the exact comparison count of every search routine."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare decision-tree depth for 1024 and 1025 possibilities."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.77.v2",
+    "lesson_id": "kinetic.dsa.prereq.77.v2",
+    "planning_id": "expand.dsa.prereq.77",
+    "title": "Estimate recursion stack memory from call depth",
+    "version": "1.0.0",
+    "skill_id": "dsa.recursion",
+    "srs_concept_tag": "dsa.recursion",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+    "concept_explanation": {
+      "title": "Estimate recursion stack memory from call depth",
+      "text": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Estimate recursion stack memory from call depth",
+      "Trace active depth in a branching recurrence and compare with total calls."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "def depth(n): return 1 if n==0 else 1+depth(n-1)\nprint(depth(3))\n",
+      "expected_stdout": "4\n",
+      "explanation": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 3",
+          "code": "def depth(n): return 1 if n==0 else 1+depth(n-1)\nprint(depth(3))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 3, the program produces 4."
+        },
+        {
+          "label": "Input 0",
+          "code": "def depth(n): return 1 if n==0 else 1+depth(n-1)\nprint(depth(0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 0, the program produces 1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Function calls and local frames. A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+          "library": "Function calls and local frames",
+          "complexity": "O(n) logical calls and O(n) maximum logical stack frames; physical stack use may differ with optimization.",
+          "pitfall": "Compiler optimization can alter physical frames; the demo models logical depth.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 3",
+              "code": "#include <stdio.h>\n\nstatic int depth(int n){if(n==0)return 1;return 1+depth(n-1);}\nint main(void){printf(\"%d\\n\",depth(3));return 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 3, the program produces 4."
+            },
+            {
+              "label": "Input 0",
+              "code": "#include <stdio.h>\n\nstatic int depth(int n){if(n==0)return 1;return 1+depth(n-1);}\nint main(void){printf(\"%d\\n\",depth(0));return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 0, the program produces 1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Function calls and automatic object lifetimes. A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+          "library": "Function calls and automatic object lifetimes",
+          "complexity": "O(n) logical calls and O(n) maximum logical stack frames; physical stack use may differ with optimization.",
+          "pitfall": "Tail-call optimization is not guaranteed.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 3",
+              "code": "#include <iostream>\n\nint depth(int n){if(n==0)return 1;return 1+depth(n-1);}\nint main(){std::cout<<depth(3)<<\"\\n\";}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 3, the program produces 4."
+            },
+            {
+              "label": "Input 0",
+              "code": "#include <iostream>\n\nint depth(int n){if(n==0)return 1;return 1+depth(n-1);}\nint main(){std::cout<<depth(0)<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 0, the program produces 1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python function frames and recursion limit. A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+          "library": "Python function frames and recursion limit",
+          "complexity": "O(n) logical calls and O(n) maximum logical stack frames; physical stack use may differ with optimization.",
+          "pitfall": "Python has a recursion limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 3",
+              "code": "def depth(n): return 1 if n==0 else 1+depth(n-1)\nprint(depth(3))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 3, the program produces 4."
+            },
+            {
+              "label": "Input 0",
+              "code": "def depth(n): return 1 if n==0 else 1+depth(n-1)\nprint(depth(0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 0, the program produces 1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "JVM frames; StackOverflowError risk. A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+          "library": "JVM frames; StackOverflowError risk",
+          "complexity": "O(n) logical calls and O(n) maximum logical stack frames; physical stack use may differ with optimization.",
+          "pitfall": "Java does not guarantee tail-call elimination.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 3",
+              "code": "public class Main{static int depth(int n){return n==0?1:1+depth(n-1);}\npublic static void main(String[] args){System.out.println(depth(3));}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 3, the program produces 4."
+            },
+            {
+              "label": "Input 0",
+              "code": "public class Main{static int depth(int n){return n==0?1:1+depth(n-1);}\npublic static void main(String[] args){System.out.println(depth(0));}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 0, the program produces 1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.77.v2.practice",
+        "question": "Predict the exact output for input 0.",
+        "options": [
+          "4",
+          "1",
+          "0",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Distinguish active frames from completed calls.",
+          "The base call occupies a frame too."
+        ],
+        "explanation": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point. For input 0, the program produces 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.77.v2.check",
+        "question": "Which quantity determines maximum recursion-frame storage?",
+        "options": [
+          "Total number of calls always",
+          "Number of distinct return values",
+          "Maximum simultaneous call depth",
+          "Array length regardless of recursion"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish active frames from completed calls.",
+          "The base call occupies a frame too."
+        ],
+        "explanation": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace active depth in a branching recurrence and compare with total calls."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.78.v2",
+    "lesson_id": "kinetic.dsa.prereq.78.v2",
+    "planning_id": "expand.dsa.prereq.78",
+    "title": "Count output-sensitive work when many results are required",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.complexity",
+    "srs_concept_tag": "cs_fundamentals.complexity",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost.",
+    "concept_explanation": {
+      "title": "Count output-sensitive work when many results are required",
+      "text": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost."
+    },
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count output-sensitive work when many results are required",
+      "Compare returning all pairs versus returning only their count."
+    ],
+    "worked_example": {
+      "title": "Trace the operation in your chosen language",
+      "problem": "Compare the changed input and predict the output.",
+      "code": "from itertools import combinations\nprint(sum(1 for _ in combinations(range(4),2)))\n",
+      "expected_stdout": "6\n",
+      "explanation": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Input 4",
+          "code": "from itertools import combinations\nprint(sum(1 for _ in combinations(range(4),2)))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 4, the program produces 6."
+        },
+        {
+          "label": "Input 0",
+          "code": "from itertools import combinations\nprint(sum(1 for _ in combinations(range(0),2)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 0, the program produces 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Nested loops with i<j. A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost.",
+          "library": "Nested loops with i<j",
+          "complexity": "O(n^2) pair enumeration, O(1) auxiliary state when streaming.",
+          "pitfall": "Counting alone can use a formula; don't confuse it with enumeration.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Input 4",
+              "code": "#include <stdio.h>\n\n\nint main(void){int n=4,count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)count++;printf(\"%d\\n\",count);return 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 4, the program produces 6."
+            },
+            {
+              "label": "Input 0",
+              "code": "#include <stdio.h>\n\n\nint main(void){int n=0,count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)count++;printf(\"%d\\n\",count);return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 0, the program produces 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Nested loops or output iterator. A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost.",
+          "library": "Nested loops or output iterator",
+          "complexity": "O(n^2) pair enumeration, O(1) auxiliary state when streaming.",
+          "pitfall": "Avoid storing all pairs if streaming suffices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Input 4",
+              "code": "#include <iostream>\n\n\nint main(){int n=4,count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)++count;std::cout<<count<<\"\\n\";}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 4, the program produces 6."
+            },
+            {
+              "label": "Input 0",
+              "code": "#include <iostream>\n\n\nint main(){int n=0,count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)++count;std::cout<<count<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 0, the program produces 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "itertools.combinations. A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost.",
+          "library": "itertools.combinations",
+          "complexity": "O(n^2) pair enumeration, O(1) auxiliary state when streaming.",
+          "pitfall": "Lazy generators avoid materializing output, not the emission time.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Input 4",
+              "code": "from itertools import combinations\nprint(sum(1 for _ in combinations(range(4),2)))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 4, the program produces 6."
+            },
+            {
+              "label": "Input 0",
+              "code": "from itertools import combinations\nprint(sum(1 for _ in combinations(range(0),2)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 0, the program produces 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Nested loops or streaming consumer. A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost.",
+          "library": "Nested loops or streaming consumer",
+          "complexity": "O(n^2) pair enumeration, O(1) auxiliary state when streaming.",
+          "pitfall": "Use long for counts beyond int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Input 4",
+              "code": "public class Main{\npublic static void main(String[] args){int n=4,count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)count++;System.out.println(count);}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 4, the program produces 6."
+            },
+            {
+              "label": "Input 0",
+              "code": "public class Main{\npublic static void main(String[] args){int n=0,count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)count++;System.out.println(count);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 0, the program produces 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.78.v2.practice",
+        "question": "Predict the exact output for input 0.",
+        "options": [
+          "6",
+          "1",
+          "0",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Count the required output objects.",
+          "Each distinct unordered pair must be emitted."
+        ],
+        "explanation": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost. For input 0, the program produces 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.78.v2.check",
+        "question": "Why cannot explicitly emitting every unordered pair of n distinct positions take O(n) time in general?",
+        "options": [
+          "The input must be sorted first",
+          "Hashing always takes quadratic time",
+          "Every result has n values",
+          "There are Theta(n^2) output pairs"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Count the required output objects.",
+          "Each distinct unordered pair must be emitted."
+        ],
+        "explanation": "A task returning every qualifying result must spend at least proportional work to emit those results. For all unordered pairs of n distinct positions, output count is n(n-1)/2 even if individual pair generation is constant cost."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare returning all pairs versus returning only their count."
+    },
+    "source_provenance": {
+      "source": "Original multilingual DSA prerequisite instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

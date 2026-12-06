@@ -485,7 +485,6 @@ function ProveStep({
         onClick={onRunCode}
         disabled={isRunning}
         className="w-full rounded-full bg-red-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-red-700 disabled:opacity-60"
-        disabled={isRunning}
       >
         {isRunning ? "Running Tests…" : "Submit for Review"}
       </button>
@@ -496,7 +495,7 @@ function ProveStep({
       )}
       {checkResult === true && (
         <div className="rounded-xl border-2 border-green-400 bg-green-50 px-4 py-3 text-sm font-bold text-green-700 flex items-center gap-2">
-          <Shield size={16} className="text-green-500" /> Boss defeated! Mastery achieved.
+          <Shield size={16} className="text-green-500" /> Practice check passed.
         </div>
       )}
     </div>

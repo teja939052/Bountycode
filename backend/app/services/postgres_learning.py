@@ -11,6 +11,7 @@ from uuid import UUID, uuid4
 import hashlib
 import json
 import logging
+import math
 
 from fastapi import HTTPException
 from sqlalchemy.exc import IntegrityError
@@ -45,6 +46,7 @@ from app.models.learning import (
     BKTObservation,
 )
 from app.models.identity import User
+from app.services.postgres_gamification import PostgresGamificationService
 
 logger = logging.getLogger(__name__)
 
@@ -167,6 +169,11 @@ class PostgresLearningService:
         """
         if session is None:
             session = self.session
+        if session is not self.session:
+            raise ValueError("Canonical activity must use the injected transaction")
+        if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 10:
+            raise HTTPException(422, "Activity score must be between 0 and 10")
+        supplied_session_id = assessment_session_id
         # Transaction ownership is managed by the get_session() dependency
         # (commit/rollback on exit). No pre-check here.
 
@@ -184,6 +191,13 @@ class PostgresLearningService:
         hints_used = int(activity_data.get("hints_used", 0))
         attempt_number = int(activity_data.get("attempt_number", 1))
         time_spent = int(activity_data.get("time_spent_seconds", 0))
+
+        if not isinstance(question_id, str) or not question_id.strip():
+            raise HTTPException(422, "A concrete question identity is required")
+        if hints_used < 0 or attempt_number < 1 or time_spent < 0:
+            raise HTTPException(422, "Invalid activity metadata")
+        if encounter_id is not None and supplied_session_id is None:
+            raise HTTPException(422, "Encounter requires an assessment session")
 
         # -- Server-owned assessment session — never from client --
         # assessment_session_id is provided by the server-authorized session
@@ -204,6 +218,8 @@ class PostgresLearningService:
         }
         fingerprint = _compute_fingerprint(fingerprint_payload)
 
+        # Serialize all canonical writes for this learner, including first skill-state creation.
+        await session.execute(select(User.id).where(User.id == user_id).with_for_update())
         # -- Idempotency: check by idempotency_key directly --
         if idempotency_key:
             existing = await self.attempt_repo.get_by_idempotency_key(user_id, idempotency_key)
@@ -211,6 +227,10 @@ class PostgresLearningService:
                 existing_meta = existing.attempt_metadata or {}
                 existing_fingerprint = existing_meta.get("fingerprint")
                 if existing_fingerprint == fingerprint:
+                    if supplied_session_id is not None and existing.assessment_session_id != supplied_session_id:
+                        raise HTTPException(409, "Idempotency key belongs to a different assessment session")
+                    if encounter_id is not None and existing.encounter_id != encounter_id:
+                        raise HTTPException(409, "Idempotency key belongs to a different encounter")
                     # Same key + same fingerprint → return original result
                     logger.info("Idempotent replay: user=%s key=%s", user_id, idempotency_key)
                     return {
@@ -248,6 +268,8 @@ class PostgresLearningService:
         )
         encounter = encounter_result.scalar_one_or_none()
 
+        if encounter_id is not None and (encounter is None or encounter.id != encounter_id):
+            raise HTTPException(409, "Encounter does not belong to this user, session and question")
         if encounter is None:
             # No existing encounter — create one server-side; flush to get ID
             encounter = QuestionEncounter(
@@ -258,6 +280,10 @@ class PostgresLearningService:
             session.add(encounter)
             await session.flush()
             encounter_id_obj = encounter.id
+        # Only a bound, server-graded encounter may affect measured learner state.
+        # Detached legacy events remain audit records, not independent proof.
+        activity_data = {**activity_data,
+                         "_bound_encounter": encounter_id is not None and supplied_session_id is not None and bool(idempotency_key)}
         # encounter_id_obj will be set inside _run_activity_transaction from encounter.id
 
         # -- Single transaction: all writes commit or roll back together ──
@@ -423,8 +449,16 @@ class PostgresLearningService:
                         skill_uuid = skill.id
                         skill_exists = True
 
+            # A caller-provided trust label is not a release authorization.
+            eligible = False
+            if skill_exists and activity_data.get("_bound_encounter") is True and activity_data.get("server_graded") is True:
+                from app.services.question_store import get_grading_question
+                released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment")
+                eligible = bool(released and released.get("skill_id") == skill.name)
+            independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
+
             # 2. Determine diagnosis codes (server-computed on failure)
-            passed = bool(activity_data.get("passed", False))
+            passed = score >= 7
             diagnosis_codes = list(activity_data.get("diagnosis_codes", []))
             if not passed and skill_uuid and not diagnosis_codes:
                 try:
@@ -445,7 +479,7 @@ class PostgresLearningService:
                     logger.warning("Auto-diagnosis failed for %s: %s", user_id, exc)
 
             # 3. Create attempt record
-            evidence_type = "assisted" if hints_used > 0 else "independent"
+            evidence_type = ("independent" if independent else "assisted") if eligible else "unverified"
             attempt = await self.attempt_repo.create({
                 "user_id": user_id,
                 "skill_id": skill_uuid,
@@ -458,13 +492,19 @@ class PostgresLearningService:
                 "attempt_number": attempt_number,
                 "passed": passed,
                 "idempotency_key": idempotency_key,
+                "assessment_session_id": assessment_session_id,
+                "encounter_id": encounter_id_obj,
                 "attempt_metadata": {
                     "idempotency_key": idempotency_key,
                     "fingerprint": fingerprint,
                     "source": source,
                     "role": role,
                     "company": company,
-                    "trust_status": activity_data.get("trust_status"),
+                    "content_version": content_version,
+                    "grading_version": grading_version,
+                    "difficulty": released.get("difficulty") if eligible else None,
+                    "trust_status": "TRUSTED" if eligible else "UNVERIFIED",
+                    "server_graded": eligible,
                     "verification_version": activity_data.get("verification_version"),
                     "source_bank": activity_data.get("source_bank"),
                     "assessment_session_id": str(assessment_session_id),
@@ -496,35 +536,19 @@ class PostgresLearningService:
             mastery_before = None
             mastery_after = None
             bkt_updated = False
-            if skill_exists and existing_bkt is None:
+            if independent and existing_bkt is None:
                 existing_state = await self.skill_state_repo.get_by_user_and_skill(
                     user_id, skill_uuid
                 )
                 mastery_before = existing_state.mastery_level if existing_state else None
 
-                from app.services.mastery_engine import record_solve
-                mastery_result = record_solve(
-                    topic=activity_data.get("topic", "unknown"),
-                    sub_topic=activity_data.get("sub_topic", "general"),
-                    question_id=question_id or "",
-                    question_type=activity_data.get("question_type", "coding"),
-                    difficulty=activity_data.get("difficulty", "medium"),
-                    is_correct=passed,
-                    trust_status=activity_data.get("trust_status", "unverified"),
-                    is_transfer=bool(activity_data.get("is_transfer", False)),
-                    existing_stats=activity_data.get("existing_stats"),
-                    prerequisite_skills=activity_data.get("prerequisite_skills"),
-                    prerequisites_met=bool(activity_data.get("prerequisites_met", True)),
-                )
-
+                from app.services.evidence_aggregate import independent_rows, independent_summary
+                summary = independent_summary(await independent_rows(session, user_id, skill_uuid))
+                mastery_after = f"level_{summary['level']}"
                 await self.skill_state_repo.create_or_update(
-                    user_id=user_id,
-                    skill_id=skill_uuid,
-                    score=int(score),
-                    mastery_level=f"level_{mastery_result['current_level']}",
-                    total_attempts=mastery_result["total_attempts"],
+                    user_id=user_id, skill_id=skill_uuid, score=10 * summary["score"],
+                    mastery_level=mastery_after, total_attempts=summary["distinct_questions"],
                 )
-                mastery_after = f"level_{mastery_result['current_level']}"
                 bkt_updated = True
 
                 # Record BKT observation (one per encounter)
@@ -534,8 +558,8 @@ class PostgresLearningService:
                         encounter_id=encounter_id_obj,
                         skill_id=skill_uuid,
                         score=int(score),
-                        mastery_level=f"level_{mastery_result['current_level']}",
-                        evidence_count=mastery_result["unique_questions_attempted"],
+                        mastery_level=mastery_after,
+                        evidence_count=summary["distinct_questions"],
                         score_at_snapshot=int(score),
                     )
                 )
@@ -545,13 +569,13 @@ class PostgresLearningService:
                 await snapshot_repo.create({
                     "user_id": user_id,
                     "skill_id": skill_uuid,
-                    "mastery_level": f"level_{mastery_result['current_level']}",
-                    "evidence_count": mastery_result["unique_questions_attempted"],
+                    "mastery_level": mastery_after,
+                    "evidence_count": summary["distinct_questions"],
                     "score_at_snapshot": int(score),
                 })
 
             # 6. SRS card update
-            if skill_exists or activity_data.get("competency_id"):
+            if independent:
                 try:
                     from app.services.spaced_repetition import (
                         SpacedRepetitionEngine,
@@ -572,7 +596,7 @@ class PostgresLearningService:
                             )
                             state.interval = existing_card.interval
                             state.repetitions = existing_card.repetitions
-                            state.ease_factor = existing_card.ease_factor
+                            state.ease_factor = min(5.0, max(1.3, existing_card.ease_factor / 1000.0))
                             state.next_review = existing_card.next_review
                         else:
                             state = engine.create_new_card(
@@ -588,14 +612,15 @@ class PostgresLearningService:
                             else "medium",
                             interval=state.interval,
                             repetitions=state.repetitions,
-                            ease_factor=int(state.ease_factor * 100),
+                            ease_factor=round(state.ease_factor * 1000),
                         )
                 except Exception as exc:
-                    logger.warning("SRS update skipped for %s: %s", user_id, exc)
+                    logger.exception("SRS write failed for %s", user_id)
+                    raise
 
             # 7. Repair mission on failure
             repair_id = None
-            if not passed and skill_uuid:
+            if independent and not passed and skill_uuid:
                 if not diagnosis_codes:
                     try:
                         from app.services.diagnosis import diagnose_question_failure
@@ -639,13 +664,14 @@ class PostgresLearningService:
                             })
                         )
                 except Exception as exc:
-                    logger.warning("Auto-repair mission failed for %s: %s", user_id, exc)
+                    logger.exception("Repair write failed for %s", user_id)
+                    raise
 
             # ── Mission lifecycle transitions ──
             # Completion driven by canonical activity completion, not client click.
             # Start: first activity for a skill with a planned repair mission → in_progress
             # Complete: passed activity for a skill with an in-progress repair mission → completed
-            if skill_uuid:
+            if independent and activity_type == "retest" and passed and activity_data.get("retest_verified") is True:
                 try:
                     open_mission = await self.repair_repo.get_open_by_user_and_skill(user_id, skill_uuid)
                     if open_mission:
@@ -699,11 +725,11 @@ class PostgresLearningService:
             # 8. Gamification / XP — shares this session, never commits independently
             diamonds = 0
             xp_awarded = 0
-            if award_reward:
+            if award_reward and independent:
                 try:
                     gamification_service = PostgresGamificationService(session)
                     prac_result = await gamification_service.record_practice(
-                        str(user_id),
+                        user_id,
                         activity_type=activity_type,
                         score=score,
                         metadata={
@@ -724,7 +750,8 @@ class PostgresLearningService:
                         xp_awarded = int(prac_result.get("xp_gained", 0) or 0)
                         diamonds = xp_awarded
                 except Exception as exc:
-                    logger.warning("Gamification record failed for %s: %s", user_id, exc)
+                    logger.exception("Reward write failed for %s", user_id)
+                    raise
 
         return {
             "recorded": True,
@@ -735,7 +762,7 @@ class PostgresLearningService:
             "score": score,
             "diamonds": diamonds,
             "xp_awarded": xp_awarded,
-            "xp_applied": award_reward,
+            "xp_applied": xp_awarded > 0,
             "mastery_before": mastery_before,
             "mastery_after": mastery_after,
             "diagnosis_codes": diagnosis_codes,

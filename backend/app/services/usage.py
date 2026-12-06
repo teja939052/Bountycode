@@ -1,82 +1,28 @@
-"""Usage tracking service — PostgreSQL-backed, replaces MongoDB None operations."""
+"""Monthly feature usage on the existing PostgreSQL user record.
 
+Existing counter columns remain authoritative. Other feature counters use a
+namespaced entry in the existing JSONB usage map, not nonexistent attributes.
+Every mutation locks the user row and commits before returning.
+"""
 from datetime import datetime, timezone
-from typing import Dict, Any, Optional
-
-from sqlalchemy import select, update, func
-from sqlalchemy.ext.asyncio import AsyncSession
-
-from app.database import get_session
-from app.repositories.identity import UserRepository
-from app.config import get_settings
-from app.services.email import send_email, limit_reached_email
+from uuid import UUID
+from sqlalchemy import select
+from app.database import get_session_factory
 from app.models.identity import User
+from app.config import get_settings
 
 settings = get_settings()
+_COUNTERS = {
+    "interview": "interviews_used", "resume": "resumes_used",
+    "aptitude": "aptitude_used", "company_mock": "company_mocks_used",
+    "predictor": "predictions_used", "question_bank": "question_bank_used",
+    "interview_booking": "interview_bookings_used", "streak_repair": "streak_repairs_used",
+}
+_COLUMNS = {"interviews_used", "resumes_used", "aptitude_used"}
+_KEY = "monthly_feature_usage_v1"
 
-
-async def check_and_reset_monthly_usage(user_id: str) -> dict:
-    """Check if monthly reset is needed and reset counters if so."""
-    async with get_session() as session:
-        repo = UserRepository(session)
-        user = await repo.get_by_id(user_id)
-
-        if not user:
-            return user
-
-        now = datetime.now(timezone.utc)
-        last_reset = user.monthly_reset_date
-
-        if last_reset is None:
-            await repo.update(user_id, {
-                "monthly_reset_date": now,
-            })
-            return {
-                "id": str(user.id),
-                "monthly_reset_date": now,
-            }
-
-        last_reset_utc = last_reset.replace(tzinfo=timezone.utc) if last_reset.tzinfo is None else last_reset
-        months_diff = (now.year - last_reset_utc.year) * 12 + (now.month - last_reset_utc.month)
-
-        if months_diff >= 1:
-            await repo.update(user_id, {
-                "interviews_used": 0,
-                "resumes_used": 0,
-                "aptitude_used": 0,
-                "company_mocks_used": 0,
-                "predictions_used": 0,
-                "question_bank_used": 0,
-                "streak_repairs_used": 0,
-                "monthly_reset_date": now,
-            })
-
-        return {
-            "id": str(user.id),
-            "interviews_used": user.interviews_used,
-            "resumes_used": user.resumes_used,
-            "aptitude_used": user.aptitude_used,
-            "company_mocks_used": user.company_mocks_used,
-            "predictions_used": user.predictions_used,
-            "question_bank_used": user.question_bank_used,
-            "streak_repairs_used": user.streak_repairs_used,
-            "monthly_reset_date": user.monthly_reset_date,
-        }
-
-
-async def can_use_feature(user_id: str, feature: str) -> tuple[bool, str]:
-    """Check if user can use a feature based on their plan and usage."""
-    async with get_session() as session:
-        repo = UserRepository(session)
-        user = await repo.get_by_id(user_id)
-
-        if not user:
-            return True, ""  # Unknown user, allow
-
-        if user.plan in ("pro", "lifetime"):
-            return True, ""
-
-    limits = {
+def _limits():
+    return {
         "interview": settings.FREE_TIER_INTERVIEW_LIMIT,
         "resume": settings.FREE_TIER_RESUME_LIMIT,
         "aptitude": getattr(settings, "FREE_TIER_APTITUDE_LIMIT", 5),
@@ -87,126 +33,92 @@ async def can_use_feature(user_id: str, feature: str) -> tuple[bool, str]:
         "streak_repair": getattr(settings, "FREE_TIER_STREAK_REPAIRS", 1),
     }
 
-    used_keys = {
-        "interview": "interviews_used",
-        "resume": "resumes_used",
-        "aptitude": "aptitude_used",
-        "company_mock": "company_mocks_used",
-        "predictor": "predictions_used",
-        "question_bank": "question_bank_used",
-        "interview_booking": "interview_bookings_used",
-        "streak_repair": "streak_repairs_used",
-    }
+def _premium(user):
+    return user.plan in {"pro", "lifetime"}
 
-    limit = limits.get(feature, 0)
-    used = user.get(used_keys.get(feature, ""), 0) if hasattr(user, used_keys.get(feature, "")) else 0
+def _uid(value):
+    return UUID(str(value.get("id") if isinstance(value, dict) else value))
 
-    if used >= limit:
-        return False, f"Free tier limit reached for {feature}. Upgrade to Pro for unlimited."
+def _extra(user):
+    return dict((user.daily_usage or {}).get(_KEY) or {})
 
-    return True, ""
+def _count(user, key):
+    value = getattr(user, key, 0) if key in _COLUMNS else _extra(user).get(key, 0)
+    return max(0, value) if type(value) is int else 0
 
+def _reset(user, now):
+    if _premium(user):
+        return False
+    last = user.monthly_reset_date
+    if last is None:
+        user.monthly_reset_date = now
+        return True
+    if last.tzinfo is None:
+        last = last.replace(tzinfo=timezone.utc)
+    last = last.astimezone(timezone.utc)
+    if (last.year, last.month) < (now.year, now.month):
+        for key in _COLUMNS:
+            setattr(user, key, 0)
+        user.daily_usage = {**(user.daily_usage or {}), _KEY: {}}
+        user.monthly_reset_date = now
+        return True
+    return False
 
-async def mark_feature_used(user_id: str, feature: str) -> None:
-    """Increment the usage counter for a feature."""
-    async with get_session() as session:
-        repo = UserRepository(session)
-        user = await repo.get_by_id(user_id)
+def _stats(user):
+    result = {"plan": user.plan, "monthly_reset_date": user.monthly_reset_date}
+    for feature, key in _COUNTERS.items():
+        result[key] = _count(user, key)
+        result[key.removesuffix("_used") + "_limit"] = "unlimited" if _premium(user) else _limits()[feature]
+    return result
 
-        if not user:
-            return
+async def _locked(session, user_id):
+    try:
+        uid = _uid(user_id)
+    except (ValueError, TypeError, AttributeError):
+        return None
+    return (await session.execute(select(User).where(User.id == uid).with_for_update())).scalar_one_or_none()
 
-        used_keys = {
-            "interview": "interviews_used",
-            "resume": "resumes_used",
-            "aptitude": "aptitude_used",
-            "company_mock": "company_mocks_used",
-            "predictor": "predictions_used",
-            "question_bank": "question_bank_used",
-            "interview_booking": "interview_bookings_used",
-            "streak_repair": "streak_repairs_used",
-        }
-        key = used_keys.get(feature)
-        if not key:
-            return
+async def check_and_reset_monthly_usage(user_id):
+    async with get_session_factory()() as session:
+        user = await _locked(session, user_id)
+        if user is None:
+            return None
+        _reset(user, datetime.now(timezone.utc))
+        result = {**(user_id if isinstance(user_id, dict) else {}), "id": str(user.id), **_stats(user)}
+        await session.commit()
+        return result
 
-        # Update usage counter
-        updates = {key: getattr(user, key, 0) + 1}
-        await repo.update(user_id, updates)
+async def get_usage_stats(user_id):
+    result = await check_and_reset_monthly_usage(user_id)
+    if result is None:
+        raise ValueError("User not found")
+    return {key: value for key, value in result.items()
+            if key == "plan" or key.endswith(("_used", "_limit"))}
 
-        # Lifecycle upsell: the instant a free user hits their limit is the
-        # highest-intent conversion moment. Email them once per 2-day cooldown so
-        # we don't spam on repeated attempts (routes block further use anyway).
-        _LIMITS = {
-            "interview": settings.FREE_TIER_INTERVIEW_LIMIT,
-            "resume": settings.FREE_TIER_RESUME_LIMIT,
-            "aptitude": getattr(settings, "FREE_TIER_APTITUDE_LIMIT", 5),
-            "company_mock": getattr(settings, "FREE_TIER_COMPANY_MOCK_LIMIT", 1),
-            "predictor": getattr(settings, "FREE_TIER_PREDICTOR_LIMIT", 3),
-            "question_bank": getattr(settings, "FREE_TIER_QUESTION_BANK_LIMIT", 5),
-            "interview_booking": getattr(settings, "FREE_TIER_INTERVIEW_BOOKING_LIMIT", 3),
-            "streak_repair": getattr(settings, "FREE_TIER_STREAK_REPAIRS", 1),
-        }
-        limit = _LIMITS.get(feature)
-        if not limit:
-            return
+async def can_use_feature(user_id, feature):
+    if feature not in _COUNTERS:
+        return False, "Unknown feature"
+    async with get_session_factory()() as session:
+        user = await _locked(session, user_id)
+        if user is None:
+            return False, "User not found"
+        _reset(user, datetime.now(timezone.utc))
+        allowed = _premium(user) or _count(user, _COUNTERS[feature]) < _limits()[feature]
+        await session.commit()
+        return allowed, "" if allowed else f"Free tier limit reached for {feature}."
 
-        # Re-fetch user after update
-        user = await repo.get_by_id(user_id)
-        if not user or user.plan in ("pro", "lifetime", "trial"):
-            return
-
-        if user.get(key, 0) >= limit:
-            last = user.last_limit_email
-            now = datetime.now(timezone.utc)
-            if last is None or (now - last).total_seconds() > 2 * 86400:
-                try:
-                    asyncio.create_task(
-                        send_email(user.email, *limit_reached_email(user.name, feature))
-                    )
-                    await repo.update(user_id, {"last_limit_email": now})
-                except Exception:
-                    pass
-
-
-async def get_usage_stats(user_id: str) -> dict:
-    """Get usage statistics for a user."""
-    async with get_session() as session:
-        repo = UserRepository(session)
-        user = await repo.get_by_id(user_id)
-
-        if not user:
-            is_premium = False
-            return {
-                "plan": "free",
-                "interviews_used": 0,
-                "interviews_limit": settings.FREE_TIER_INTERVIEW_LIMIT,
-                "resumes_used": 0,
-                "resumes_limit": settings.FREE_TIER_RESUME_LIMIT,
-                "aptitude_used": 0,
-                "aptitude_limit": getattr(settings, "FREE_TIER_APTITUDE_LIMIT", 5),
-                "company_mocks_used": 0,
-                "company_mocks_limit": getattr(settings, "FREE_TIER_COMPANY_MOCK_LIMIT", 1),
-                "predictions_used": 0,
-                "predictions_limit": getattr(settings, "FREE_TIER_PREDICTOR_LIMIT", 3),
-                "question_bank_used": 0,
-                "question_bank_limit": getattr(settings, "FREE_TIER_QUESTION_BANK_LIMIT", 5),
-            }
-
-        is_premium = user.plan in ("pro", "lifetime")
-
-        return {
-            "plan": user.plan,
-            "interviews_used": user.interviews_used,
-            "interviews_limit": "unlimited" if is_premium else settings.FREE_TIER_INTERVIEW_LIMIT,
-            "resumes_used": user.resumes_used,
-            "resumes_limit": "unlimited" if is_premium else settings.FREE_TIER_RESUME_LIMIT,
-            "aptitude_used": user.aptitude_used,
-            "aptitude_limit": "unlimited" if is_premium else getattr(settings, "FREE_TIER_APTITUDE_LIMIT", 5),
-            "company_mocks_used": user.company_mocks_used,
-            "company_mocks_limit": "unlimited" if is_premium else getattr(settings, "FREE_TIER_COMPANY_MOCK_LIMIT", 1),
-            "predictions_used": user.predictions_used,
-            "predictions_limit": "unlimited" if is_premium else getattr(settings, "FREE_TIER_PREDICTOR_LIMIT", 3),
-            "question_bank_used": user.question_bank_used,
-            "question_bank_limit": "unlimited" if is_premium else getattr(settings, "FREE_TIER_QUESTION_BANK_LIMIT", 5),
-        }
+async def mark_feature_used(user_id, feature):
+    if feature not in _COUNTERS:
+        raise ValueError("Unknown feature")
+    async with get_session_factory()() as session:
+        user = await _locked(session, user_id)
+        if user is None:
+            raise ValueError("User not found")
+        _reset(user, datetime.now(timezone.utc))
+        if not _premium(user):
+            key = _COUNTERS[feature]
+            if key in _COLUMNS:
+                setattr(user, key, _count(user, key) + 1)
+            else:
+                user.daily_usage = {**(user.daily_usage or {}), _KEY: {**_extra(user), key: _count(user, key) + 1}}
+        await session.commit()

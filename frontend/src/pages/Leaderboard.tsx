@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import api from '../services/api';
 import useAuthStore from '../store/authStore';
 import { Card, getRarityColor } from '../components/ui/Card';
-import DiamondsBar from '../components/XPBar';
+import XPBar from '../components/XPBar';
 import VirtualList from '../components/ui/VirtualList';
 import { LeaderboardRowSkeleton } from '../components/ui/Skeleton';
 import type { LeaderboardEntry } from '../services/api/types';
@@ -72,7 +72,7 @@ export default function Leaderboard() {
         setMyRank(me);
       } else {
         const lb = await api.gamification.getLeaderboard(50, "all").catch(() => ({ entries: [] }));
-        const entries = lb.entries || [];
+        const entries: LeaderboardEntry[] = Array.isArray(lb) ? lb : Array.isArray(lb.entries) ? lb.entries : [];
         setLeaderboard(entries);
         const me = entries.find((e: LeaderboardEntry) => e.user_id === user?.id || e.name === user?.name) || null;
         setMyRank(me);
@@ -226,7 +226,7 @@ export default function Leaderboard() {
                     )}
                   </div>
                 </div>
-                <XPBar diamonds={user?.diamonds || 0} level={myRank?.level} compact className="w-32" />
+                <span className="text-sm tabular-nums">{myRank?.level != null ? `Level ${myRank.level}` : "Unranked"}</span>
               </div>
             </Card>
           </motion.div>

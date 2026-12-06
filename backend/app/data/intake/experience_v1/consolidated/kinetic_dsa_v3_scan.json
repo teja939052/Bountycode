@@ -1,0 +1,1792 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.scan.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.01.v3",
+    "planning_id": "expand.pattern.scan.01",
+    "title": "First occurrence",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A first-occurrence scan maintains that all earlier indices do not match. Return the first matching index immediately; use -1 for absence, not for a valid value.",
+    "concept_explanation": {
+      "title": "First occurrence",
+      "text": "A first-occurrence scan maintains that all earlier indices do not match. Return the first matching index immediately; use -1 for absence, not for a valid value."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "First occurrence",
+      "Test target at index zero, final index, duplicates and empty input."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[8,4,4,2]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i;break\nprint(found)\n",
+      "expected_stdout": "1\n",
+      "explanation": "A first-occurrence scan maintains that all earlier indices do not match. Return the first matching index immediately; use -1 for absence, not for a valid value.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated target",
+          "code": "a=[8,4,4,2]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i;break\nprint(found)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Index 1 is the first match."
+        },
+        {
+          "label": "Absent target",
+          "code": "a=[8,4,2]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==5:found=i;break\nprint(found)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "No index matches."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={8,4,4,2};int n=4;\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4){found=i;break;}printf(\"%lld\\n\",(long long)(found));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Index 1 is the first match."
+            },
+            {
+              "label": "Absent target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={8,4,2};int n=3;\nint found=-1;for(int i=0;i<n;i++)if(a[i]==5){found=i;break;}printf(\"%lld\\n\",(long long)(found));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No index matches."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={8,4,4,2};int n=(int)a.size();\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4){found=i;break;}std::cout<<(found)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Index 1 is the first match."
+            },
+            {
+              "label": "Absent target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={8,4,2};int n=(int)a.size();\nint found=-1;for(int i=0;i<n;i++)if(a[i]==5){found=i;break;}std::cout<<(found)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No index matches."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated target",
+              "code": "a=[8,4,4,2]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i;break\nprint(found)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Index 1 is the first match."
+            },
+            {
+              "label": "Absent target",
+              "code": "a=[8,4,2]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==5:found=i;break\nprint(found)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No index matches."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated target",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8,4,4,2};int n=a.length;\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4){found=i;break;}System.out.println(found);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Index 1 is the first match."
+            },
+            {
+              "label": "Absent target",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8,4,2};int n=a.length;\nint found=-1;for(int i=0;i<n;i++)if(a[i]==5){found=i;break;}System.out.println(found);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No index matches."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.01.v3.practice",
+        "question": "Predict the exact output of \"Absent target\".",
+        "options": [
+          "1",
+          "-1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track the indices already checked.",
+          "The contract asks for the smallest matching index."
+        ],
+        "explanation": "No index matches."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.01.v3.check",
+        "question": "Why stop at the first match?",
+        "options": [
+          "Every element is unique",
+          "The array is sorted",
+          "The earlier prefix has already been ruled out",
+          "Later elements cannot equal the target"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Track the indices already checked.",
+          "The contract asks for the smallest matching index."
+        ],
+        "explanation": "A first-occurrence scan maintains that all earlier indices do not match. Return the first matching index immediately; use -1 for absence, not for a valid value."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test target at index zero, final index, duplicates and empty input."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.02.v3",
+    "planning_id": "expand.pattern.scan.02",
+    "title": "Last occurrence",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For last occurrence, a forward scan can overwrite the candidate on every match. The invariant is that the candidate is the greatest matching index in the processed prefix. A reverse scan can stop at its first match.",
+    "concept_explanation": {
+      "title": "Last occurrence",
+      "text": "For last occurrence, a forward scan can overwrite the candidate on every match. The invariant is that the candidate is the greatest matching index in the processed prefix. A reverse scan can stop at its first match."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Last occurrence",
+      "Implement reverse scan and compare the number of comparisons."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,1,4,4]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i\nprint(found)\n",
+      "expected_stdout": "3\n",
+      "explanation": "For last occurrence, a forward scan can overwrite the candidate on every match. The invariant is that the candidate is the greatest matching index in the processed prefix. A reverse scan can stop at its first match.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated target",
+          "code": "a=[4,1,4,4]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i\nprint(found)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "The last matching index is 3."
+        },
+        {
+          "label": "Missing target",
+          "code": "a=[1,2]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i\nprint(found)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "The candidate is unchanged."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,1,4,4};int n=4;\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4)found=i;printf(\"%lld\\n\",(long long)(found));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The last matching index is 3."
+            },
+            {
+              "label": "Missing target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={1,2};int n=2;\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4)found=i;printf(\"%lld\\n\",(long long)(found));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The candidate is unchanged."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,1,4,4};int n=(int)a.size();\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4)found=i;std::cout<<(found)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The last matching index is 3."
+            },
+            {
+              "label": "Missing target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2};int n=(int)a.size();\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4)found=i;std::cout<<(found)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The candidate is unchanged."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated target",
+              "code": "a=[4,1,4,4]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i\nprint(found)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The last matching index is 3."
+            },
+            {
+              "label": "Missing target",
+              "code": "a=[1,2]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i\nprint(found)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The candidate is unchanged."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated target",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,1,4,4};int n=a.length;\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4)found=i;System.out.println(found);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The last matching index is 3."
+            },
+            {
+              "label": "Missing target",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2};int n=a.length;\nint found=-1;for(int i=0;i<n;i++)if(a[i]==4)found=i;System.out.println(found);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The candidate is unchanged."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.02.v3.practice",
+        "question": "Predict the exact output of \"Missing target\".",
+        "options": [
+          "3",
+          "No output",
+          "-1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A later match replaces an earlier one.",
+          "Keep -1 until a match occurs."
+        ],
+        "explanation": "The candidate is unchanged."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.02.v3.check",
+        "question": "What is stored after each iteration?",
+        "options": [
+          "The first matching index",
+          "The count of matches",
+          "The greatest array value",
+          "The latest matching index in the processed prefix"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A later match replaces an earlier one.",
+          "Keep -1 until a match occurs."
+        ],
+        "explanation": "For last occurrence, a forward scan can overwrite the candidate on every match. The invariant is that the candidate is the greatest matching index in the processed prefix. A reverse scan can stop at its first match."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement reverse scan and compare the number of comparisons."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.03.v3",
+    "planning_id": "expand.pattern.scan.03",
+    "title": "Count matches",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Counting matches aggregates a predicate rather than returning a location. Initialize count to zero and increment for each matching element. At loop end every occurrence, including duplicates, has contributed exactly once.",
+    "concept_explanation": {
+      "title": "Count matches",
+      "text": "Counting matches aggregates a predicate rather than returning a location. Initialize count to zero and increment for each matching element. At loop end every occurrence, including duplicates, has contributed exactly once."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count matches",
+      "Count values in an inclusive interval without constructing a filtered list."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,2,5,2]\nn=len(a)\ncount=0\nfor v in a:\n    if v==2:count+=1\nprint(count)\n",
+      "expected_stdout": "3\n",
+      "explanation": "Counting matches aggregates a predicate rather than returning a location. Initialize count to zero and increment for each matching element. At loop end every occurrence, including duplicates, has contributed exactly once.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three matches",
+          "code": "a=[2,2,5,2]\nn=len(a)\ncount=0\nfor v in a:\n    if v==2:count+=1\nprint(count)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Three separate positions hold 2."
+        },
+        {
+          "label": "Empty sequence",
+          "code": "a=[]\nn=len(a)\ncount=0\nfor v in a:\n    if v==2:count+=1\nprint(count)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The empty count is zero."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three matches",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,2,5,2};int n=4;\nint count=0;for(int i=0;i<n;i++)if(a[i]==2)count++;printf(\"%lld\\n\",(long long)(count));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three separate positions hold 2."
+            },
+            {
+              "label": "Empty sequence",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=0;\nint count=0;for(int i=0;i<n;i++)if(a[i]==2)count++;printf(\"%lld\\n\",(long long)(count));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The empty count is zero."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three matches",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,5,2};int n=(int)a.size();\nint count=0;for(int i=0;i<n;i++)if(a[i]==2)count++;std::cout<<(count)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three separate positions hold 2."
+            },
+            {
+              "label": "Empty sequence",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={};int n=(int)a.size();\nint count=0;for(int i=0;i<n;i++)if(a[i]==2)count++;std::cout<<(count)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The empty count is zero."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three matches",
+              "code": "a=[2,2,5,2]\nn=len(a)\ncount=0\nfor v in a:\n    if v==2:count+=1\nprint(count)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three separate positions hold 2."
+            },
+            {
+              "label": "Empty sequence",
+              "code": "a=[]\nn=len(a)\ncount=0\nfor v in a:\n    if v==2:count+=1\nprint(count)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The empty count is zero."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three matches",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,5,2};int n=a.length;\nint count=0;for(int i=0;i<n;i++)if(a[i]==2)count++;System.out.println(count);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three separate positions hold 2."
+            },
+            {
+              "label": "Empty sequence",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={};int n=a.length;\nint count=0;for(int i=0;i<n;i++)if(a[i]==2)count++;System.out.println(count);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The empty count is zero."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.03.v3.practice",
+        "question": "Predict the exact output of \"Empty sequence\".",
+        "options": [
+          "3",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Before scanning, no matches have been observed.",
+          "Each matching position increments the count."
+        ],
+        "explanation": "The empty count is zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.03.v3.check",
+        "question": "Which initialization makes the invariant true on the empty prefix?",
+        "options": [
+          "count=0",
+          "count=1",
+          "count=-1",
+          "count=n"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Before scanning, no matches have been observed.",
+          "Each matching position increments the count."
+        ],
+        "explanation": "Counting matches aggregates a predicate rather than returning a location. Initialize count to zero and increment for each matching element. At loop end every occurrence, including duplicates, has contributed exactly once."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count values in an inclusive interval without constructing a filtered list."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.04.v3",
+    "planning_id": "expand.pattern.scan.04",
+    "title": "Extrema",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For a nonempty array, initialize minimum and maximum from the first actual value. Each new element updates either bound. Initializing maximum to zero is wrong for all-negative inputs.",
+    "concept_explanation": {
+      "title": "Extrema",
+      "text": "For a nonempty array, initialize minimum and maximum from the first actual value. Each new element updates either bound. Initializing maximum to zero is wrong for all-negative inputs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Extrema",
+      "Return both minimum and maximum in one pass and define empty behavior."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[-5,7,2]\nn=len(a)\nbest=a[0]\nfor i in range(1,n):\n    v=a[i]\n    if v>best:best=v\nprint(best)\n",
+      "expected_stdout": "7\n",
+      "explanation": "For a nonempty array, initialize minimum and maximum from the first actual value. Each new element updates either bound. Initializing maximum to zero is wrong for all-negative inputs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed signs",
+          "code": "a=[-5,7,2]\nn=len(a)\nbest=a[0]\nfor i in range(1,n):\n    v=a[i]\n    if v>best:best=v\nprint(best)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "The maximum is 7."
+        },
+        {
+          "label": "All negative",
+          "code": "a=[-8,-3,-5]\nn=len(a)\nbest=a[0]\nfor i in range(1,n):\n    v=a[i]\n    if v>best:best=v\nprint(best)\n",
+          "illustrative_output": "-3\n",
+          "reasoning": "The maximum is -3, not zero."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "O(n) comparisons and O(1) scalar state; this Python example is amended below to avoid slicing.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed signs",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={-5,7,2};int n=3;\nint best=a[0];for(int i=1;i<n;i++)if(a[i]>best)best=a[i];printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The maximum is 7."
+            },
+            {
+              "label": "All negative",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={-8,-3,-5};int n=3;\nint best=a[0];for(int i=1;i<n;i++)if(a[i]>best)best=a[i];printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "-3\n",
+              "reasoning": "The maximum is -3, not zero."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "O(n) comparisons and O(1) scalar state; this Python example is amended below to avoid slicing.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed signs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={-5,7,2};int n=(int)a.size();\nint best=a[0];for(int i=1;i<n;i++)if(a[i]>best)best=a[i];std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The maximum is 7."
+            },
+            {
+              "label": "All negative",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={-8,-3,-5};int n=(int)a.size();\nint best=a[0];for(int i=1;i<n;i++)if(a[i]>best)best=a[i];std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "-3\n",
+              "reasoning": "The maximum is -3, not zero."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "O(n) comparisons and O(1) auxiliary scalar state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed signs",
+              "code": "a=[-5,7,2]\nn=len(a)\nbest=a[0]\nfor i in range(1,n):\n    v=a[i]\n    if v>best:best=v\nprint(best)\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The maximum is 7."
+            },
+            {
+              "label": "All negative",
+              "code": "a=[-8,-3,-5]\nn=len(a)\nbest=a[0]\nfor i in range(1,n):\n    v=a[i]\n    if v>best:best=v\nprint(best)\n",
+              "illustrative_output": "-3\n",
+              "reasoning": "The maximum is -3, not zero."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "O(n) comparisons and O(1) scalar state; this Python example is amended below to avoid slicing.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed signs",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={-5,7,2};int n=a.length;\nint best=a[0];for(int i=1;i<n;i++)if(a[i]>best)best=a[i];System.out.println(best);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The maximum is 7."
+            },
+            {
+              "label": "All negative",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={-8,-3,-5};int n=a.length;\nint best=a[0];for(int i=1;i<n;i++)if(a[i]>best)best=a[i];System.out.println(best);\n}}\n",
+              "illustrative_output": "-3\n",
+              "reasoning": "The maximum is -3, not zero."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.04.v3.practice",
+        "question": "Predict the exact output of \"All negative\".",
+        "options": [
+          "-3",
+          "7",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Consider [-8,-3].",
+          "A maximum must be a member of the nonempty input."
+        ],
+        "explanation": "The maximum is -3, not zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.04.v3.check",
+        "question": "Why initialize maximum from a[0]?",
+        "options": [
+          "The first element is always largest",
+          "It is a valid input candidate even when all values are negative",
+          "It makes the scan constant time",
+          "Zero is forbidden in arrays"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Consider [-8,-3].",
+          "A maximum must be a member of the nonempty input."
+        ],
+        "explanation": "For a nonempty array, initialize minimum and maximum from the first actual value. Each new element updates either bound. Initializing maximum to zero is wrong for all-negative inputs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return both minimum and maximum in one pass and define empty behavior."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.05.v3",
+    "planning_id": "expand.pattern.scan.05",
+    "title": "Second distinct maximum",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Second distinct maximum excludes repeated occurrences of the maximum. Track the largest and next smaller distinct value with an explicit presence flag. Equal maxima do not update the second value.",
+    "concept_explanation": {
+      "title": "Second distinct maximum",
+      "text": "Second distinct maximum excludes repeated occurrences of the maximum. Track the largest and next smaller distinct value with an explicit presence flag. Equal maxima do not update the second value."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Second distinct maximum",
+      "Design an explicit no-second-value return contract and test all-equal input."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[8,8,2,5]\nn=len(a)\nhi=a[0];second=None\nfor i in range(1,n):\n    x=a[i]\n    if x>hi:second,hi=hi,x\n    elif x<hi and (second is None or x>second):second=x\nprint(0 if second is None else second)\n",
+      "expected_stdout": "5\n",
+      "explanation": "Second distinct maximum excludes repeated occurrences of the maximum. Track the largest and next smaller distinct value with an explicit presence flag. Equal maxima do not update the second value.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated largest",
+          "code": "a=[8,8,2,5]\nn=len(a)\nhi=a[0];second=None\nfor i in range(1,n):\n    x=a[i]\n    if x>hi:second,hi=hi,x\n    elif x<hi and (second is None or x>second):second=x\nprint(0 if second is None else second)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "The distinct second maximum is 5."
+        },
+        {
+          "label": "Negative values",
+          "code": "a=[-4,-2,-2,-7]\nn=len(a)\nhi=a[0];second=None\nfor i in range(1,n):\n    x=a[i]\n    if x>hi:second,hi=hi,x\n    elif x<hi and (second is None or x>second):second=x\nprint(0 if second is None else second)\n",
+          "illustrative_output": "-4\n",
+          "reasoning": "-4 is the second distinct value."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "O(n) time, O(1) scalar state. Both demonstrated fixtures contain at least two distinct values.",
+          "pitfall": "Use n, not sizeof on a decayed pointer. The demo requires two distinct values; do not use zero as an absence sentinel in a general API.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated largest",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={8,8,2,5};int n=4;\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(!has||x>second)){second=x;has=1;}}printf(\"%lld\\n\",(long long)(has?second:0));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The distinct second maximum is 5."
+            },
+            {
+              "label": "Negative values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={-4,-2,-2,-7};int n=4;\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(!has||x>second)){second=x;has=1;}}printf(\"%lld\\n\",(long long)(has?second:0));\nreturn 0;}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "-4 is the second distinct value."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "O(n) time, O(1) scalar state. Both demonstrated fixtures contain at least two distinct values.",
+          "pitfall": "Never dereference end(). The demo requires two distinct values; do not use zero as an absence sentinel in a general API.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated largest",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={8,8,2,5};int n=(int)a.size();\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(!has||x>second)){second=x;has=1;}}std::cout<<(has?second:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The distinct second maximum is 5."
+            },
+            {
+              "label": "Negative values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={-4,-2,-2,-7};int n=(int)a.size();\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(!has||x>second)){second=x;has=1;}}std::cout<<(has?second:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "-4 is the second distinct value."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "O(n) time, O(1) scalar state. Both demonstrated fixtures contain at least two distinct values.",
+          "pitfall": "Negative indices wrap; check an absent -1 result. The demo requires two distinct values; do not use zero as an absence sentinel in a general API.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated largest",
+              "code": "a=[8,8,2,5]\nn=len(a)\nhi=a[0];second=None\nfor i in range(1,n):\n    x=a[i]\n    if x>hi:second,hi=hi,x\n    elif x<hi and (second is None or x>second):second=x\nprint(0 if second is None else second)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The distinct second maximum is 5."
+            },
+            {
+              "label": "Negative values",
+              "code": "a=[-4,-2,-2,-7]\nn=len(a)\nhi=a[0];second=None\nfor i in range(1,n):\n    x=a[i]\n    if x>hi:second,hi=hi,x\n    elif x<hi and (second is None or x>second):second=x\nprint(0 if second is None else second)\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "-4 is the second distinct value."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "O(n) time, O(1) scalar state. Both demonstrated fixtures contain at least two distinct values.",
+          "pitfall": "Validate indices and handle empty arrays explicitly. The demo requires two distinct values; do not use zero as an absence sentinel in a general API.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated largest",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8,8,2,5};int n=a.length;\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(has==0||x>second)){second=x;has=1;}}System.out.println(has!=0?second:0);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The distinct second maximum is 5."
+            },
+            {
+              "label": "Negative values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={-4,-2,-2,-7};int n=a.length;\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(has==0||x>second)){second=x;has=1;}}System.out.println(has!=0?second:0);\n}}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "-4 is the second distinct value."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.05.v3.practice",
+        "question": "Predict the exact output of \"Negative values\".",
+        "options": [
+          "5",
+          "-4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Maintain the two largest distinct candidates.",
+          "Separate presence from value when the second candidate does not exist."
+        ],
+        "explanation": "-4 is the second distinct value."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.05.v3.check",
+        "question": "Why must equality with hi be ignored?",
+        "options": [
+          "Equal values are always smaller",
+          "The array is sorted",
+          "The second value must be distinct",
+          "A duplicate changes the largest value"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Maintain the two largest distinct candidates.",
+          "Separate presence from value when the second candidate does not exist."
+        ],
+        "explanation": "Second distinct maximum excludes repeated occurrences of the maximum. Track the largest and next smaller distinct value with an explicit presence flag. Equal maxima do not update the second value."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design an explicit no-second-value return contract and test all-equal input."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.06.v3",
+    "planning_id": "expand.pattern.scan.06",
+    "title": "Running state",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Running state summarizes the processed prefix. To count increases between adjacent values, retain the previous value or use the previous index; every adjacent pair is visited once.",
+    "concept_explanation": {
+      "title": "Running state",
+      "text": "Running state summarizes the processed prefix. To count increases between adjacent values, retain the previous value or use the previous index; every adjacent pair is visited once."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Running state",
+      "Extend the state to longest strictly increasing contiguous run."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,4,3,8]\nn=len(a)\nprint(sum(a[i]>a[i-1] for i in range(1,n)))\n",
+      "expected_stdout": "2\n",
+      "explanation": "Running state summarizes the processed prefix. To count increases between adjacent values, retain the previous value or use the previous index; every adjacent pair is visited once.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two rises",
+          "code": "a=[2,4,3,8]\nn=len(a)\nprint(sum(a[i]>a[i-1] for i in range(1,n)))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "2→4 and 3→8 increase."
+        },
+        {
+          "label": "Nonincreasing",
+          "code": "a=[5,5,3]\nn=len(a)\nprint(sum(a[i]>a[i-1] for i in range(1,n)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No strict increase occurs."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two rises",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,4,3,8};int n=4;\nint count=0;for(int i=1;i<n;i++)if(a[i]>a[i-1])count++;printf(\"%lld\\n\",(long long)(count));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "2→4 and 3→8 increase."
+            },
+            {
+              "label": "Nonincreasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={5,5,3};int n=3;\nint count=0;for(int i=1;i<n;i++)if(a[i]>a[i-1])count++;printf(\"%lld\\n\",(long long)(count));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No strict increase occurs."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two rises",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,3,8};int n=(int)a.size();\nint count=0;for(int i=1;i<n;i++)if(a[i]>a[i-1])count++;std::cout<<(count)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "2→4 and 3→8 increase."
+            },
+            {
+              "label": "Nonincreasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,5,3};int n=(int)a.size();\nint count=0;for(int i=1;i<n;i++)if(a[i]>a[i-1])count++;std::cout<<(count)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No strict increase occurs."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two rises",
+              "code": "a=[2,4,3,8]\nn=len(a)\nprint(sum(a[i]>a[i-1] for i in range(1,n)))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "2→4 and 3→8 increase."
+            },
+            {
+              "label": "Nonincreasing",
+              "code": "a=[5,5,3]\nn=len(a)\nprint(sum(a[i]>a[i-1] for i in range(1,n)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No strict increase occurs."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two rises",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,3,8};int n=a.length;\nint count=0;for(int i=1;i<n;i++)if(a[i]>a[i-1])count++;System.out.println(count);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "2→4 and 3→8 increase."
+            },
+            {
+              "label": "Nonincreasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,5,3};int n=a.length;\nint count=0;for(int i=1;i<n;i++)if(a[i]>a[i-1])count++;System.out.println(count);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No strict increase occurs."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.06.v3.practice",
+        "question": "Predict the exact output of \"Nonincreasing\".",
+        "options": [
+          "2",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare each value only with its immediate predecessor.",
+          "Equal adjacent values are not a strict increase."
+        ],
+        "explanation": "No strict increase occurs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.06.v3.check",
+        "question": "Which comparison counts a strict rise?",
+        "options": [
+          "a[i] >= a[i-1]",
+          "a[i] < a[i-1]",
+          "a[i] == a[i-1]",
+          "a[i] > a[i-1]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare each value only with its immediate predecessor.",
+          "Equal adjacent values are not a strict increase."
+        ],
+        "explanation": "Running state summarizes the processed prefix. To count increases between adjacent values, retain the previous value or use the previous index; every adjacent pair is visited once."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Extend the state to longest strictly increasing contiguous run."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.07.v3",
+    "planning_id": "expand.pattern.scan.07",
+    "title": "Stable tie handling",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Stable tie handling is a deliberate comparison policy. To return the earliest index of a maximum, replace the best index only for strictly larger values. Replacing on equality selects the latest instead.",
+    "concept_explanation": {
+      "title": "Stable tie handling",
+      "text": "Stable tie handling is a deliberate comparison policy. To return the earliest index of a maximum, replace the best index only for strictly larger values. Replacing on equality selects the latest instead."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stable tie handling",
+      "Modify the comparison to return the latest maximum and explain the difference."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3,9,9,2]\nn=len(a)\nbest=0\nfor i in range(1,n):\n    if a[i]>a[best]:best=i\nprint(best)\n",
+      "expected_stdout": "1\n",
+      "explanation": "Stable tie handling is a deliberate comparison policy. To return the earliest index of a maximum, replace the best index only for strictly larger values. Replacing on equality selects the latest instead.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Early tie",
+          "code": "a=[3,9,9,2]\nn=len(a)\nbest=0\nfor i in range(1,n):\n    if a[i]>a[best]:best=i\nprint(best)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The earliest maximum is index 1."
+        },
+        {
+          "label": "All equal",
+          "code": "a=[7,7,7]\nn=len(a)\nbest=0\nfor i in range(1,n):\n    if a[i]>a[best]:best=i\nprint(best)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Index zero remains best."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Early tie",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,9,9,2};int n=4;\nint best=0;for(int i=1;i<n;i++)if(a[i]>a[best])best=i;printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The earliest maximum is index 1."
+            },
+            {
+              "label": "All equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={7,7,7};int n=3;\nint best=0;for(int i=1;i<n;i++)if(a[i]>a[best])best=i;printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Index zero remains best."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Early tie",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,9,9,2};int n=(int)a.size();\nint best=0;for(int i=1;i<n;i++)if(a[i]>a[best])best=i;std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The earliest maximum is index 1."
+            },
+            {
+              "label": "All equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={7,7,7};int n=(int)a.size();\nint best=0;for(int i=1;i<n;i++)if(a[i]>a[best])best=i;std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Index zero remains best."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Early tie",
+              "code": "a=[3,9,9,2]\nn=len(a)\nbest=0\nfor i in range(1,n):\n    if a[i]>a[best]:best=i\nprint(best)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The earliest maximum is index 1."
+            },
+            {
+              "label": "All equal",
+              "code": "a=[7,7,7]\nn=len(a)\nbest=0\nfor i in range(1,n):\n    if a[i]>a[best]:best=i\nprint(best)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Index zero remains best."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "O(n) time, O(1) auxiliary scalar state.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Early tie",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,9,9,2};int n=a.length;\nint best=0;for(int i=1;i<n;i++)if(a[i]>a[best])best=i;System.out.println(best);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The earliest maximum is index 1."
+            },
+            {
+              "label": "All equal",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={7,7,7};int n=a.length;\nint best=0;for(int i=1;i<n;i++)if(a[i]>a[best])best=i;System.out.println(best);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Index zero remains best."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.07.v3.practice",
+        "question": "Predict the exact output of \"All equal\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Equal candidates are not an improvement.",
+          "The initial candidate is already the earliest seen."
+        ],
+        "explanation": "Index zero remains best."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.07.v3.check",
+        "question": "Which comparison preserves the earliest maximum?",
+        "options": [
+          "Strict greater-than",
+          "Greater-than-or-equal",
+          "Less-than",
+          "Equality only"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Equal candidates are not an improvement.",
+          "The initial candidate is already the earliest seen."
+        ],
+        "explanation": "Stable tie handling is a deliberate comparison policy. To return the earliest index of a maximum, replace the best index only for strictly larger values. Replacing on equality selects the latest instead."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify the comparison to return the latest maximum and explain the difference."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.08.v3",
+    "planning_id": "expand.pattern.scan.08",
+    "title": "Nested brute force",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Brute-force enumeration provides a clear baseline for pair problems. Visit every unordered pair of distinct indices exactly once by choosing j>i. This does not assume sorting or a bounded value domain.",
+    "concept_explanation": {
+      "title": "Nested brute force",
+      "text": "Brute-force enumeration provides a clear baseline for pair problems. Visit every unordered pair of distinct indices exactly once by choosing j>i. This does not assume sorting or a bounded value domain."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Nested brute force",
+      "Use this implementation as an oracle for a hash-based pair counter."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,1,3,3]\nn=len(a)\nprint(sum(a[i]+a[j]==4 for i in range(n) for j in range(i+1,n)))\n",
+      "expected_stdout": "4\n",
+      "explanation": "Brute-force enumeration provides a clear baseline for pair problems. Visit every unordered pair of distinct indices exactly once by choosing j>i. This does not assume sorting or a bounded value domain.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Duplicate pairs",
+          "code": "a=[1,1,3,3]\nn=len(a)\nprint(sum(a[i]+a[j]==4 for i in range(n) for j in range(i+1,n)))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Each of the two ones pairs with each of the two threes."
+        },
+        {
+          "label": "No valid pairs",
+          "code": "a=[1,2,3]\nn=len(a)\nprint(sum(a[i]+a[j]==9 for i in range(n) for j in range(i+1,n)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "All three pairs miss the target."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "Theta(n²) candidate visits, O(1) auxiliary scalar state.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Duplicate pairs",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,1,3,3};int n=4;\nint count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long long)a[i]+a[j]==4)count++;printf(\"%lld\\n\",(long long)(count));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Each of the two ones pairs with each of the two threes."
+            },
+            {
+              "label": "No valid pairs",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,3};int n=3;\nint count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long long)a[i]+a[j]==9)count++;printf(\"%lld\\n\",(long long)(count));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "All three pairs miss the target."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "Theta(n²) candidate visits, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Duplicate pairs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,3,3};int n=(int)a.size();\nint count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long long)a[i]+a[j]==4)count++;std::cout<<(count)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Each of the two ones pairs with each of the two threes."
+            },
+            {
+              "label": "No valid pairs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nint count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long long)a[i]+a[j]==9)count++;std::cout<<(count)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "All three pairs miss the target."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "Theta(n²) candidate visits, O(1) auxiliary scalar state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Duplicate pairs",
+              "code": "a=[1,1,3,3]\nn=len(a)\nprint(sum(a[i]+a[j]==4 for i in range(n) for j in range(i+1,n)))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Each of the two ones pairs with each of the two threes."
+            },
+            {
+              "label": "No valid pairs",
+              "code": "a=[1,2,3]\nn=len(a)\nprint(sum(a[i]+a[j]==9 for i in range(n) for j in range(i+1,n)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "All three pairs miss the target."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "Theta(n²) candidate visits, O(1) auxiliary scalar state.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Duplicate pairs",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,3,3};int n=a.length;\nint count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long)a[i]+a[j]==4)count++;System.out.println(count);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Each of the two ones pairs with each of the two threes."
+            },
+            {
+              "label": "No valid pairs",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nint count=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if((long)a[i]+a[j]==9)count++;System.out.println(count);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "All three pairs miss the target."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.08.v3.practice",
+        "question": "Predict the exact output of \"No valid pairs\".",
+        "options": [
+          "0",
+          "4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Both indices must be distinct.",
+          "The pair (j,i) is the same unordered pair."
+        ],
+        "explanation": "All three pairs miss the target."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.08.v3.check",
+        "question": "Why begin j at i+1?",
+        "options": [
+          "Sort the array",
+          "Avoid self-pairs and duplicate ordering",
+          "Skip all repeated values",
+          "Guarantee linear time"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Both indices must be distinct.",
+          "The pair (j,i) is the same unordered pair."
+        ],
+        "explanation": "Brute-force enumeration provides a clear baseline for pair problems. Visit every unordered pair of distinct indices exactly once by choosing j>i. This does not assume sorting or a bounded value domain."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use this implementation as an oracle for a hash-based pair counter."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.09.v3",
+    "planning_id": "expand.pattern.scan.09",
+    "title": "Early termination",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Early termination is valid when one observation proves the requested property. For an all-positive predicate, the first nonpositive element disproves it. An empty sequence satisfies the universal predicate vacuously.",
+    "concept_explanation": {
+      "title": "Early termination",
+      "text": "Early termination is valid when one observation proves the requested property. For an all-positive predicate, the first nonpositive element disproves it. An empty sequence satisfies the universal predicate vacuously."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Early termination",
+      "Implement any-negative and all-even predicates and test empty inputs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,0,9]\nn=len(a)\nok=1\nfor v in a:\n    if v<=0:ok=0;break\nprint(ok)\n",
+      "expected_stdout": "0\n",
+      "explanation": "Early termination is valid when one observation proves the requested property. For an all-positive predicate, the first nonpositive element disproves it. An empty sequence satisfies the universal predicate vacuously.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Nonpositive early",
+          "code": "a=[2,0,9]\nn=len(a)\nok=1\nfor v in a:\n    if v<=0:ok=0;break\nprint(ok)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Zero disproves all-positive."
+        },
+        {
+          "label": "Empty",
+          "code": "a=[]\nn=len(a)\nok=1\nfor v in a:\n    if v<=0:ok=0;break\nprint(ok)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "No counterexample exists."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "O(n) worst-case, O(1) best-case for an early counterexample, O(1) auxiliary state.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Nonpositive early",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,0,9};int n=3;\nint ok=1;for(int i=0;i<n;i++)if(a[i]<=0){ok=0;break;}printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Zero disproves all-positive."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=0;\nint ok=1;for(int i=0;i<n;i++)if(a[i]<=0){ok=0;break;}printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "No counterexample exists."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "O(n) worst-case, O(1) best-case for an early counterexample, O(1) auxiliary state.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Nonpositive early",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,0,9};int n=(int)a.size();\nint ok=1;for(int i=0;i<n;i++)if(a[i]<=0){ok=0;break;}std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Zero disproves all-positive."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={};int n=(int)a.size();\nint ok=1;for(int i=0;i<n;i++)if(a[i]<=0){ok=0;break;}std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "No counterexample exists."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "O(n) worst-case, O(1) best-case for an early counterexample, O(1) auxiliary state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Nonpositive early",
+              "code": "a=[2,0,9]\nn=len(a)\nok=1\nfor v in a:\n    if v<=0:ok=0;break\nprint(ok)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Zero disproves all-positive."
+            },
+            {
+              "label": "Empty",
+              "code": "a=[]\nn=len(a)\nok=1\nfor v in a:\n    if v<=0:ok=0;break\nprint(ok)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "No counterexample exists."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "O(n) worst-case, O(1) best-case for an early counterexample, O(1) auxiliary state.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Nonpositive early",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,0,9};int n=a.length;\nint ok=1;for(int i=0;i<n;i++)if(a[i]<=0){ok=0;break;}System.out.println(ok);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Zero disproves all-positive."
+            },
+            {
+              "label": "Empty",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={};int n=a.length;\nint ok=1;for(int i=0;i<n;i++)if(a[i]<=0){ok=0;break;}System.out.println(ok);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "No counterexample exists."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.09.v3.practice",
+        "question": "Predict the exact output of \"Empty\".",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The predicate is true only if every value is positive.",
+          "A single counterexample suffices."
+        ],
+        "explanation": "No counterexample exists."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.09.v3.check",
+        "question": "Why is early exit safe here?",
+        "options": [
+          "One positive proves all are positive",
+          "The values are sorted",
+          "One nonpositive element disproves the universal claim",
+          "The loop ignores zero"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The predicate is true only if every value is positive.",
+          "A single counterexample suffices."
+        ],
+        "explanation": "Early termination is valid when one observation proves the requested property. For an all-positive predicate, the first nonpositive element disproves it. An empty sequence satisfies the universal predicate vacuously."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement any-negative and all-even predicates and test empty inputs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.10.v3",
+    "planning_id": "expand.pattern.scan.10",
+    "title": "Unsorted search lower bound",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "In an arbitrary unsorted array, a membership algorithm cannot safely rule out an unread position without additional information. If every examined value misses, the target could still occupy any unexamined slot.",
+    "concept_explanation": {
+      "title": "Unsorted search lower bound",
+      "text": "In an arbitrary unsorted array, a membership algorithm cannot safely rule out an unread position without additional information. If every examined value misses, the target could still occupy any unexamined slot."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unsorted search lower bound",
+      "Explain how an index or hash set changes the query cost and preprocessing cost."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,7,4,9]\nn=len(a)\nc=0\nfor v in a:\n    c+=1\n    if v==9:break\nprint(c)\n",
+      "expected_stdout": "4\n",
+      "explanation": "In an arbitrary unsorted array, a membership algorithm cannot safely rule out an unread position without additional information. If every examined value misses, the target could still occupy any unexamined slot.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Last position",
+          "code": "a=[1,7,4,9]\nn=len(a)\nc=0\nfor v in a:\n    c+=1\n    if v==9:break\nprint(c)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "All four positions are checked."
+        },
+        {
+          "label": "First position",
+          "code": "a=[9,7,4,1]\nn=len(a)\nc=0\nfor v in a:\n    c+=1\n    if v==9:break\nprint(c)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "One comparison is sufficient."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw int array and explicit index loop; pass length separately.",
+          "library": "Raw int array and explicit index loop; pass length separately.",
+          "complexity": "Theta(n) worst-case comparisons; O(1) auxiliary state.",
+          "pitfall": "Use n, not sizeof on a decayed pointer.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Last position",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,7,4,9};int n=4;\nint comparisons=0;for(int i=0;i<n;i++){comparisons++;if(a[i]==9)break;}printf(\"%lld\\n\",(long long)(comparisons));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four positions are checked."
+            },
+            {
+              "label": "First position",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={9,7,4,1};int n=4;\nint comparisons=0;for(int i=0;i<n;i++){comparisons++;if(a[i]==9)break;}printf(\"%lld\\n\",(long long)(comparisons));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One comparison is sufficient."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "library": "std::vector<int> and explicit loop; STL search algorithms are alternatives.",
+          "complexity": "Theta(n) worst-case comparisons; O(1) auxiliary state.",
+          "pitfall": "Never dereference end().",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Last position",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,7,4,9};int n=(int)a.size();\nint comparisons=0;for(int i=0;i<n;i++){comparisons++;if(a[i]==9)break;}std::cout<<(comparisons)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four positions are checked."
+            },
+            {
+              "label": "First position",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={9,7,4,1};int n=(int)a.size();\nint comparisons=0;for(int i=0;i<n;i++){comparisons++;if(a[i]==9)break;}std::cout<<(comparisons)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One comparison is sufficient."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and enumerate; explicit scan makes the invariant visible.",
+          "library": "list and enumerate; explicit scan makes the invariant visible.",
+          "complexity": "Theta(n) worst-case comparisons; O(1) auxiliary state.",
+          "pitfall": "Negative indices wrap; check an absent -1 result.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Last position",
+              "code": "a=[1,7,4,9]\nn=len(a)\nc=0\nfor v in a:\n    c+=1\n    if v==9:break\nprint(c)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four positions are checked."
+            },
+            {
+              "label": "First position",
+              "code": "a=[9,7,4,1]\nn=len(a)\nc=0\nfor v in a:\n    c+=1\n    if v==9:break\nprint(c)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One comparison is sufficient."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "library": "int[] and explicit index loop; Arrays utilities have separate contracts.",
+          "complexity": "Theta(n) worst-case comparisons; O(1) auxiliary state.",
+          "pitfall": "Validate indices and handle empty arrays explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Last position",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,7,4,9};int n=a.length;\nint comparisons=0;for(int i=0;i<n;i++){comparisons++;if(a[i]==9)break;}System.out.println(comparisons);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four positions are checked."
+            },
+            {
+              "label": "First position",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={9,7,4,1};int n=a.length;\nint comparisons=0;for(int i=0;i<n;i++){comparisons++;if(a[i]==9)break;}System.out.println(comparisons);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One comparison is sufficient."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.10.v3.practice",
+        "question": "Predict the exact output of \"First position\".",
+        "options": [
+          "4",
+          "No output",
+          "1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "An adversary can hide the value at the last unread index.",
+          "An absent target forces every position to be ruled out."
+        ],
+        "explanation": "One comparison is sufficient."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.10.v3.check",
+        "question": "What is the worst-case comparison lower bound for one arbitrary unsorted membership query without preprocessing?",
+        "options": [
+          "Omega(log n) only",
+          "O(1) always",
+          "Omega(n²)",
+          "Omega(n)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "An adversary can hide the value at the last unread index.",
+          "An absent target forces every position to be ruled out."
+        ],
+        "explanation": "In an arbitrary unsorted array, a membership algorithm cannot safely rule out an unread position without additional information. If every examined value misses, the target could still occupy any unexamined slot."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Explain how an index or hash set changes the query cost and preprocessing cost."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

@@ -39,6 +39,8 @@ const CelebrationOverlay = lazy(
 );
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
+import ReleasedPracticePage from "./pages/ReleasedPracticePage";
+import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
 import type { Area } from "@/components/learning/experience/contracts";
@@ -222,7 +224,7 @@ function AnimatedRoutes() {
         />
         <Route path="/home" element={<Home />} />
         <Route path="/hub" element={<Home />} />
-        <Route path="/prepare" element={<Prepare />} />
+
         <Route path="/practice" element={<Practice />} />
         <Route path="/sql-practice" element={<SQLPracticeStudio />} />
         <Route path="/mistake-notebook" element={<MistakeNotebook />} />
@@ -230,6 +232,8 @@ function AnimatedRoutes() {
         <Route path="/compete" element={<Compete />} />
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
+        <Route path="/prepare/practice/:questionId" element={<ReleasedPracticePage />} />
+        <Route path="/prepare/assessment/:skillId" element={<IndependentAssessmentPage />} />
         <Route path="/lessons/:lessonId" element={<LessonPlayer />} />
         <Route path="/skills" element={<SkillMap />} />
         <Route
@@ -755,10 +759,10 @@ function AnimatedRoutes() {
         <Route path="/daily-drill" element={<Navigate to="/tower" replace />}         />
 
         {/* Removed-page redirects (August 2026 cleanup) — keep old links alive */}
-        <Route path="/academy" element={<Navigate to="/question-bank" replace />} />
-        <Route path="/journey" element={<Navigate to="/learn" replace />} />
+        <Route path="/academy" element={<Navigate to="/prepare?area=journey" replace />} />
+        <Route path="/journey" element={<Navigate to="/prepare?area=journey" replace />} />
         <Route path="/rank" element={<Navigate to="/leaderboard" replace />} />
-        <Route path="/company-prep" element={<Navigate to="/company-tracks" replace />} />
+        <Route path="/company-prep" element={<Navigate to="/prepare?area=companies" replace />} />
         <Route path="/quiz" element={<Navigate to="/question-bank" replace />} />
         <Route path="/levels" element={<Navigate to="/tower" replace />} />
         <Route path="/modules" element={<Navigate to="/learn/modules" replace />} />
@@ -769,7 +773,7 @@ function AnimatedRoutes() {
 
         {/* Six primary navigation hubs (canonical destinations) */}
         <Route path="/profile" element={<StudentDashboard />} />
-        <Route path="/company-tracks" element={<SkillMap />} />
+        <Route path="/company-tracks" element={<Navigate to="/prepare?area=companies" replace />} />
 
         {/* Parameterized removed-page redirects */}
         <Route path="/tracks/:param" element={<Navigate to="/company-tracks" replace />} />

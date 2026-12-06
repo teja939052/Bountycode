@@ -1,0 +1,2150 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.graph.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.01.v3",
+    "planning_id": "expand.pattern.graph.01",
+    "title": "Adjacency list",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An adjacency list stores a neighbor sequence for each vertex, including isolated vertices. Every ordinary undirected edge contributes two entries. The fixture prints degree of a requested vertex. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "Adjacency list",
+      "text": "An adjacency list stores a neighbor sequence for each vertex, including isolated vertices. Every ordinary undirected edge contributes two entries. The fixture prints degree of a requested vertex. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Adjacency list",
+      "Construct a sparse graph and sum degrees."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,0,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nprint(len(g[0]))\n",
+      "expected_stdout": "2\n",
+      "explanation": "An adjacency list stores a neighbor sequence for each vertex, including isolated vertices. Every ordinary undirected edge contributes two entries. The fixture prints degree of a requested vertex. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Vertex with neighbors",
+          "code": "a=[0,1,0,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nprint(len(g[0]))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Vertex 0 has two neighbors."
+        },
+        {
+          "label": "Isolated vertex",
+          "code": "a=[0,1,0,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nprint(len(g[3]))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Vertex 3 still exists but has no neighbors."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) adjacency entries; bounded array fixture reserves fixed capacity.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Vertex with neighbors",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,0,2};int n=4;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}printf(\"%lld\\n\",(long long)(deg[0]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Vertex 0 has two neighbors."
+            },
+            {
+              "label": "Isolated vertex",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,0,2};int n=4;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}printf(\"%lld\\n\",(long long)(deg[3]));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Vertex 3 still exists but has no neighbors."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) adjacency entries; bounded array fixture reserves fixed capacity.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Vertex with neighbors",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,0,2};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}std::cout<<(deg[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Vertex 0 has two neighbors."
+            },
+            {
+              "label": "Isolated vertex",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,0,2};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}std::cout<<(deg[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Vertex 3 still exists but has no neighbors."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) adjacency entries; bounded array fixture reserves fixed capacity.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Vertex with neighbors",
+              "code": "a=[0,1,0,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nprint(len(g[0]))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Vertex 0 has two neighbors."
+            },
+            {
+              "label": "Isolated vertex",
+              "code": "a=[0,1,0,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nprint(len(g[3]))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Vertex 3 still exists but has no neighbors."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) adjacency entries; bounded array fixture reserves fixed capacity.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Vertex with neighbors",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,0,2};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}System.out.println(deg[0]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Vertex 0 has two neighbors."
+            },
+            {
+              "label": "Isolated vertex",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,0,2};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}System.out.println(deg[3]);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Vertex 3 still exists but has no neighbors."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.01.v3.practice",
+        "question": "Predict the exact output of \"Isolated vertex\".",
+        "options": [
+          "2",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The vertex set is separate from edge list.",
+          "An empty neighbor list is valid."
+        ],
+        "explanation": "Vertex 3 still exists but has no neighbors."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.01.v3.check",
+        "question": "Why create containers for declared isolated vertices?",
+        "options": [
+          "Every vertex must have degree two",
+          "Only edge endpoints are valid vertices",
+          "Vertices can exist without incident edges",
+          "It removes self-loops"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The vertex set is separate from edge list.",
+          "An empty neighbor list is valid."
+        ],
+        "explanation": "An adjacency list stores a neighbor sequence for each vertex, including isolated vertices. Every ordinary undirected edge contributes two entries. The fixture prints degree of a requested vertex. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct a sparse graph and sum degrees."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.02.v3",
+    "planning_id": "expand.pattern.graph.02",
+    "title": "Adjacency matrix",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An adjacency matrix stores a cell for each ordered vertex pair. A boolean matrix answers direct edge existence in constant time but uses V² cells, and does not preserve parallel-edge multiplicity.",
+    "concept_explanation": {
+      "title": "Adjacency matrix",
+      "text": "An adjacency matrix stores a cell for each ordered vertex pair. A boolean matrix answers direct edge existence in constant time but uses V² cells, and does not preserve parallel-edge multiplicity."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Adjacency matrix",
+      "Compare storage and edge lookup with adjacency lists."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2]\nn=len(a)\ng=[[0]*4 for _ in range(4)]\nfor i in range(0,n,2):g[a[i]][a[i+1]]=1\nprint(g[0][1])\n",
+      "expected_stdout": "1\n",
+      "explanation": "An adjacency matrix stores a cell for each ordered vertex pair. A boolean matrix answers direct edge existence in constant time but uses V² cells, and does not preserve parallel-edge multiplicity.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Edge",
+          "code": "a=[0,1,1,2]\nn=len(a)\ng=[[0]*4 for _ in range(4)]\nfor i in range(0,n,2):g[a[i]][a[i+1]]=1\nprint(g[0][1])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The edge 0→1 exists."
+        },
+        {
+          "label": "No edge",
+          "code": "a=[0,1,1,2]\nn=len(a)\ng=[[0]*4 for _ in range(4)]\nfor i in range(0,n,2):g[a[i]][a[i+1]]=1\nprint(g[0][2])\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No edge 0→2 exists."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V²+E) build, O(1) edge query.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Edge",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,1,2};int n=4;\nint g[4][4]={0};for(int i=0;i<n;i+=2)g[a[i]][a[i+1]]=1;printf(\"%lld\\n\",(long long)(g[0][1]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The edge 0→1 exists."
+            },
+            {
+              "label": "No edge",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,1,2};int n=4;\nint g[4][4]={0};for(int i=0;i<n;i+=2)g[a[i]][a[i+1]]=1;printf(\"%lld\\n\",(long long)(g[0][2]));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge 0→2 exists."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V²+E) build, O(1) edge query.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Edge",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint g[4][4]={0};for(int i=0;i<n;i+=2)g[a[i]][a[i+1]]=1;std::cout<<(g[0][1])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The edge 0→1 exists."
+            },
+            {
+              "label": "No edge",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint g[4][4]={0};for(int i=0;i<n;i+=2)g[a[i]][a[i+1]]=1;std::cout<<(g[0][2])<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge 0→2 exists."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V²+E) build, O(1) edge query.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Edge",
+              "code": "a=[0,1,1,2]\nn=len(a)\ng=[[0]*4 for _ in range(4)]\nfor i in range(0,n,2):g[a[i]][a[i+1]]=1\nprint(g[0][1])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The edge 0→1 exists."
+            },
+            {
+              "label": "No edge",
+              "code": "a=[0,1,1,2]\nn=len(a)\ng=[[0]*4 for _ in range(4)]\nfor i in range(0,n,2):g[a[i]][a[i+1]]=1\nprint(g[0][2])\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge 0→2 exists."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V²+E) build, O(1) edge query.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Edge",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[][] g=new int[4][4];for(int i=0;i<n;i+=2)g[a[i]][a[i+1]]=1;System.out.println(g[0][1]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The edge 0→1 exists."
+            },
+            {
+              "label": "No edge",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[][] g=new int[4][4];for(int i=0;i<n;i+=2)g[a[i]][a[i+1]]=1;System.out.println(g[0][2]);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge 0→2 exists."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.02.v3.practice",
+        "question": "Predict the exact output of \"No edge\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Every ordered pair has a cell.",
+          "Sparse graphs still reserve absent-edge cells."
+        ],
+        "explanation": "No edge 0→2 exists."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.02.v3.check",
+        "question": "What is adjacency matrix storage for V vertices?",
+        "options": [
+          "Theta(E) always",
+          "Theta(V) always",
+          "Theta(log V)",
+          "Theta(V²) cells"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Every ordered pair has a cell.",
+          "Sparse graphs still reserve absent-edge cells."
+        ],
+        "explanation": "An adjacency matrix stores a cell for each ordered vertex pair. A boolean matrix answers direct edge existence in constant time but uses V² cells, and does not preserve parallel-edge multiplicity."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare storage and edge lookup with adjacency lists."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.03.v3",
+    "planning_id": "expand.pattern.graph.03",
+    "title": "Directed versus undirected",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A directed edge u→v does not imply v→u. An undirected edge is represented by both directions in adjacency storage. Compare reverse adjacency after adding the same edge.",
+    "concept_explanation": {
+      "title": "Directed versus undirected",
+      "text": "A directed edge u→v does not imply v→u. An undirected edge is represented by both directions in adjacency storage. Compare reverse adjacency after adding the same edge."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Directed versus undirected",
+      "Represent a one-way road network and compare with two-way roads."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1]\nn=len(a)\ng=[[0]*4 for _ in range(4)];g[a[0]][a[1]]=1\nif 0==1:g[a[1]][a[0]]=1\nprint(g[1][0])\n",
+      "expected_stdout": "0\n",
+      "explanation": "A directed edge u→v does not imply v→u. An undirected edge is represented by both directions in adjacency storage. Compare reverse adjacency after adding the same edge.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Directed",
+          "code": "a=[0,1]\nn=len(a)\ng=[[0]*4 for _ in range(4)];g[a[0]][a[1]]=1\nif 0==1:g[a[1]][a[0]]=1\nprint(g[1][0])\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No reverse edge was added."
+        },
+        {
+          "label": "Undirected",
+          "code": "a=[0,1]\nn=len(a)\ng=[[0]*4 for _ in range(4)];g[a[0]][a[1]]=1\nif 1==1:g[a[1]][a[0]]=1\nprint(g[1][0])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The reverse edge is added explicitly."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(1) insertion into matrix.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Directed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={0,1};int n=2;\nint g[4][4]={0};g[a[0]][a[1]]=1;if(0==1)g[a[1]][a[0]]=1;printf(\"%lld\\n\",(long long)(g[1][0]));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No reverse edge was added."
+            },
+            {
+              "label": "Undirected",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={0,1};int n=2;\nint g[4][4]={0};g[a[0]][a[1]]=1;if(1==1)g[a[1]][a[0]]=1;printf(\"%lld\\n\",(long long)(g[1][0]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The reverse edge is added explicitly."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(1) insertion into matrix.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Directed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1};int n=(int)a.size();\nint g[4][4]={0};g[a[0]][a[1]]=1;if(0==1)g[a[1]][a[0]]=1;std::cout<<(g[1][0])<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No reverse edge was added."
+            },
+            {
+              "label": "Undirected",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1};int n=(int)a.size();\nint g[4][4]={0};g[a[0]][a[1]]=1;if(1==1)g[a[1]][a[0]]=1;std::cout<<(g[1][0])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The reverse edge is added explicitly."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(1) insertion into matrix.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Directed",
+              "code": "a=[0,1]\nn=len(a)\ng=[[0]*4 for _ in range(4)];g[a[0]][a[1]]=1\nif 0==1:g[a[1]][a[0]]=1\nprint(g[1][0])\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No reverse edge was added."
+            },
+            {
+              "label": "Undirected",
+              "code": "a=[0,1]\nn=len(a)\ng=[[0]*4 for _ in range(4)];g[a[0]][a[1]]=1\nif 1==1:g[a[1]][a[0]]=1\nprint(g[1][0])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The reverse edge is added explicitly."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(1) insertion into matrix.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Directed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1};int n=a.length;\nint[][] g=new int[4][4];g[a[0]][a[1]]=1;if(0==1)g[a[1]][a[0]]=1;System.out.println(g[1][0]);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No reverse edge was added."
+            },
+            {
+              "label": "Undirected",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1};int n=a.length;\nint[][] g=new int[4][4];g[a[0]][a[1]]=1;if(1==1)g[a[1]][a[0]]=1;System.out.println(g[1][0]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The reverse edge is added explicitly."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.03.v3.practice",
+        "question": "Predict the exact output of \"Undirected\".",
+        "options": [
+          "0",
+          "No output",
+          "An error occurs",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Direction is part of edge contract.",
+          "Add both directions only when required."
+        ],
+        "explanation": "The reverse edge is added explicitly."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.03.v3.check",
+        "question": "Does directed u→v guarantee v→u?",
+        "options": [
+          "No",
+          "Yes always",
+          "Only if u<v",
+          "Only if graph has no cycles"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Direction is part of edge contract.",
+          "Add both directions only when required."
+        ],
+        "explanation": "A directed edge u→v does not imply v→u. An undirected edge is represented by both directions in adjacency storage. Compare reverse adjacency after adding the same edge."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Represent a one-way road network and compare with two-way roads."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.04.v3",
+    "planning_id": "expand.pattern.graph.04",
+    "title": "Visited marking",
+    "version": "1.0.0",
+    "skill_id": "dsa.bfs",
+    "srs_concept_tag": "dsa.bfs",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Mark a vertex visited when enqueuing it, not later when removing it. In a diamond graph, two parents can reach the same child; early marking prevents duplicate enqueue. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "Visited marking",
+      "text": "Mark a vertex visited when enqueuing it, not later when removing it. In a diamond graph, two parents can reach the same child; early marking prevents duplicate enqueue. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Visited marking",
+      "Instrument enqueue counts with late versus early marking."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,0,2,1,3,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nq=deque([0]);seen={0};out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        if v not in seen:seen.add(v);q.append(v)\nprint(len(out))\n",
+      "expected_stdout": "4\n",
+      "explanation": "Mark a vertex visited when enqueuing it, not later when removing it. In a diamond graph, two parents can reach the same child; early marking prevents duplicate enqueue. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Diamond",
+          "code": "a=[0,1,0,2,1,3,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nq=deque([0]);seen={0};out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        if v not in seen:seen.add(v);q.append(v)\nprint(len(out))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "All four vertices enter exactly once."
+        },
+        {
+          "label": "Disconnected",
+          "code": "a=[0,1,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nq=deque([0]);seen={0};out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        if v not in seen:seen.add(v);q.append(v)\nprint(len(out))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Only 0 and 1 are reachable from 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) time, O(V) queue/visited state.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Diamond",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[8]={0,1,0,2,1,3,2,3};int n=8;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int seen[8]={0};int h=0,t=0;seen[0]=1;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(seen[v]==0){seen[v]=1;q[t++]=v;}}}printf(\"%lld\\n\",(long long)(t));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four vertices enter exactly once."
+            },
+            {
+              "label": "Disconnected",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,2,3};int n=4;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int seen[8]={0};int h=0,t=0;seen[0]=1;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(seen[v]==0){seen[v]=1;q[t++]=v;}}}printf(\"%lld\\n\",(long long)(t));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Only 0 and 1 are reachable from 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) time, O(V) queue/visited state.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Diamond",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,0,2,1,3,2,3};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int seen[8]={0};int h=0,t=0;seen[0]=1;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(seen[v]==0){seen[v]=1;q[t++]=v;}}}std::cout<<(t)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four vertices enter exactly once."
+            },
+            {
+              "label": "Disconnected",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2,3};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int seen[8]={0};int h=0,t=0;seen[0]=1;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(seen[v]==0){seen[v]=1;q[t++]=v;}}}std::cout<<(t)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Only 0 and 1 are reachable from 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) time, O(V) queue/visited state.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Diamond",
+              "code": "a=[0,1,0,2,1,3,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nq=deque([0]);seen={0};out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        if v not in seen:seen.add(v);q.append(v)\nprint(len(out))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four vertices enter exactly once."
+            },
+            {
+              "label": "Disconnected",
+              "code": "a=[0,1,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nq=deque([0]);seen={0};out=[]\nwhile q:\n    u=q.popleft();out.append(u)\n    for v in g[u]:\n        if v not in seen:seen.add(v);q.append(v)\nprint(len(out))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Only 0 and 1 are reachable from 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) time, O(V) queue/visited state.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Diamond",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,0,2,1,3,2,3};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] q=new int[8];int[] seen=new int[8];int h=0,t=0;seen[0]=1;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(seen[v]==0){seen[v]=1;q[t++]=v;}}}System.out.println(t);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four vertices enter exactly once."
+            },
+            {
+              "label": "Disconnected",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2,3};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] q=new int[8];int[] seen=new int[8];int h=0,t=0;seen[0]=1;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(seen[v]==0){seen[v]=1;q[t++]=v;}}}System.out.println(t);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Only 0 and 1 are reachable from 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.04.v3.practice",
+        "question": "Predict the exact output of \"Disconnected\".",
+        "options": [
+          "2",
+          "4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Two parents may discover the same vertex.",
+          "Mark before adding it to the frontier."
+        ],
+        "explanation": "Only 0 and 1 are reachable from 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.04.v3.check",
+        "question": "When should BFS mark a neighbor visited?",
+        "options": [
+          "Only after all traversal ends",
+          "When it is discovered and enqueued",
+          "Every time it is removed",
+          "Never for graphs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Two parents may discover the same vertex.",
+          "Mark before adding it to the frontier."
+        ],
+        "explanation": "Mark a vertex visited when enqueuing it, not later when removing it. In a diamond graph, two parents can reach the same child; early marking prevents duplicate enqueue. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Instrument enqueue counts with late versus early marking."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.05.v3",
+    "planning_id": "expand.pattern.graph.05",
+    "title": "BFS layers",
+    "version": "1.0.0",
+    "skill_id": "dsa.bfs",
+    "srs_concept_tag": "dsa.bfs",
+    "domain": "dsa",
+    "language": "python",
+    "description": "BFS layers count minimum edge distance from the source in an unweighted graph. Discover a neighbor at distance dist[u]+1; the first discovery is shortest because FIFO processes nondecreasing distances. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "BFS layers",
+      "text": "BFS layers count minimum edge distance from the source in an unweighted graph. Discover a neighbor at distance dist[u]+1; the first discovery is shortest because FIFO processes nondecreasing distances. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "BFS layers",
+      "Store predecessors and reconstruct a shortest path."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2,0,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[-1]*4;d[0]=0;q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[2])\n",
+      "expected_stdout": "2\n",
+      "explanation": "BFS layers count minimum edge distance from the source in an unweighted graph. Discover a neighbor at distance dist[u]+1; the first discovery is shortest because FIFO processes nondecreasing distances. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two hops",
+          "code": "a=[0,1,1,2,0,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[-1]*4;d[0]=0;q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[2])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "0→1→2 uses two edges."
+        },
+        {
+          "label": "Unreachable",
+          "code": "a=[0,1,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[-1]*4;d[0]=0;q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[3])\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Vertex 3 lies in another component."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two hops",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,1,1,2,0,3};int n=6;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int dist[8]={0};for(int i=0;i<4;i++)dist[i]=-1;int h=0,t=0;dist[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(dist[v]<0){dist[v]=dist[u]+1;q[t++]=v;}}}printf(\"%lld\\n\",(long long)(dist[2]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "0→1→2 uses two edges."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,2,3};int n=4;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int dist[8]={0};for(int i=0;i<4;i++)dist[i]=-1;int h=0,t=0;dist[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(dist[v]<0){dist[v]=dist[u]+1;q[t++]=v;}}}printf(\"%lld\\n\",(long long)(dist[3]));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Vertex 3 lies in another component."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two hops",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2,0,3};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int dist[8]={0};for(int i=0;i<4;i++)dist[i]=-1;int h=0,t=0;dist[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(dist[v]<0){dist[v]=dist[u]+1;q[t++]=v;}}}std::cout<<(dist[2])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "0→1→2 uses two edges."
+            },
+            {
+              "label": "Unreachable",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2,3};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int dist[8]={0};for(int i=0;i<4;i++)dist[i]=-1;int h=0,t=0;dist[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(dist[v]<0){dist[v]=dist[u]+1;q[t++]=v;}}}std::cout<<(dist[3])<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Vertex 3 lies in another component."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two hops",
+              "code": "a=[0,1,1,2,0,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[-1]*4;d[0]=0;q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[2])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "0→1→2 uses two edges."
+            },
+            {
+              "label": "Unreachable",
+              "code": "a=[0,1,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[-1]*4;d[0]=0;q=deque([0])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(d[3])\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Vertex 3 lies in another component."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two hops",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2,0,3};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] q=new int[8];int[] dist=new int[8];for(int i=0;i<4;i++)dist[i]=-1;int h=0,t=0;dist[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(dist[v]<0){dist[v]=dist[u]+1;q[t++]=v;}}}System.out.println(dist[2]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "0→1→2 uses two edges."
+            },
+            {
+              "label": "Unreachable",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2,3};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] q=new int[8];int[] dist=new int[8];for(int i=0;i<4;i++)dist[i]=-1;int h=0,t=0;dist[0]=0;q[t++]=0;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(dist[v]<0){dist[v]=dist[u]+1;q[t++]=v;}}}System.out.println(dist[3]);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Vertex 3 lies in another component."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.05.v3.practice",
+        "question": "Predict the exact output of \"Unreachable\".",
+        "options": [
+          "2",
+          "-1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each edge adds one step.",
+          "A shorter route would be explored in an earlier layer."
+        ],
+        "explanation": "Vertex 3 lies in another component."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.05.v3.check",
+        "question": "Why is first discovery a shortest unweighted distance?",
+        "options": [
+          "Every vertex has degree one",
+          "The graph is sorted",
+          "FIFO explores vertices in nondecreasing edge distance",
+          "Every edge has arbitrary different weight"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Each edge adds one step.",
+          "A shorter route would be explored in an earlier layer."
+        ],
+        "explanation": "BFS layers count minimum edge distance from the source in an unweighted graph. Discover a neighbor at distance dist[u]+1; the first discovery is shortest because FIFO processes nondecreasing distances. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Store predecessors and reconstruct a shortest path."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.06.v3",
+    "planning_id": "expand.pattern.graph.06",
+    "title": "DFS discovery",
+    "version": "1.0.0",
+    "skill_id": "dsa.dfs",
+    "srs_concept_tag": "dsa.dfs",
+    "domain": "dsa",
+    "language": "python",
+    "description": "DFS marks current vertex then recursively explores each unseen neighbor. Discovery order depends on adjacency ordering. It reaches the same reachable set as BFS but uses a depth-first frontier. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "DFS discovery",
+      "text": "DFS marks current vertex then recursively explores each unseen neighbor. Discovery order depends on adjacency ordering. It reaches the same reachable set as BFS but uses a depth-first frontier. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "DFS discovery",
+      "Implement an iterative DFS preserving neighbor order."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,0,2,1,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();out=[]\ndef dfs(u):\n    seen.add(u);out.append(u)\n    for v in g[u]:\n        if v not in seen:dfs(v)\ndfs(0);print(*out)\n",
+      "expected_stdout": "0 1 3 2\n",
+      "explanation": "DFS marks current vertex then recursively explores each unseen neighbor. Discovery order depends on adjacency ordering. It reaches the same reachable set as BFS but uses a depth-first frontier. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Branching",
+          "code": "a=[0,1,0,2,1,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();out=[]\ndef dfs(u):\n    seen.add(u);out.append(u)\n    for v in g[u]:\n        if v not in seen:dfs(v)\ndfs(0);print(*out)\n",
+          "illustrative_output": "0 1 3 2\n",
+          "reasoning": "First child 1 leads to 3 before 2."
+        },
+        {
+          "label": "Chain",
+          "code": "a=[0,2,2,1]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();out=[]\ndef dfs(u):\n    seen.add(u);out.append(u)\n    for v in g[u]:\n        if v not in seen:dfs(v)\ndfs(0);print(*out)\n",
+          "illustrative_output": "0 2 1\n",
+          "reasoning": "DFS follows the only branch."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) time, O(V) worst-case logical depth.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Branching",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic void dfs(int u,int g[][8],int*d,int*s,int*out,int*k){s[u]=1;out[(*k)++]=u;for(int i=0;i<d[u];i++){int v=g[u][i];if(!s[v])dfs(v,g,d,s,out,k);}}\nint main(void){int a[6]={0,1,0,2,1,3};int n=6;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int out[8]={0};int k=0;dfs(0,g,deg,seen,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 1 3 2\n",
+              "reasoning": "First child 1 leads to 3 before 2."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic void dfs(int u,int g[][8],int*d,int*s,int*out,int*k){s[u]=1;out[(*k)++]=u;for(int i=0;i<d[u];i++){int v=g[u][i];if(!s[v])dfs(v,g,d,s,out,k);}}\nint main(void){int a[4]={0,2,2,1};int n=4;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int out[8]={0};int k=0;dfs(0,g,deg,seen,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 2 1\n",
+              "reasoning": "DFS follows the only branch."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) time, O(V) worst-case logical depth.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Branching",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic void dfs(int u,int g[][8],int*d,int*s,int*out,int*k){s[u]=1;out[(*k)++]=u;for(int i=0;i<d[u];i++){int v=g[u][i];if(!s[v])dfs(v,g,d,s,out,k);}}\nint main(){std::vector<int> a={0,1,0,2,1,3};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int out[8]={0};int k=0;dfs(0,g,deg,seen,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1 3 2\n",
+              "reasoning": "First child 1 leads to 3 before 2."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic void dfs(int u,int g[][8],int*d,int*s,int*out,int*k){s[u]=1;out[(*k)++]=u;for(int i=0;i<d[u];i++){int v=g[u][i];if(!s[v])dfs(v,g,d,s,out,k);}}\nint main(){std::vector<int> a={0,2,2,1};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int out[8]={0};int k=0;dfs(0,g,deg,seen,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 2 1\n",
+              "reasoning": "DFS follows the only branch."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) time, O(V) worst-case logical depth.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Branching",
+              "code": "a=[0,1,0,2,1,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();out=[]\ndef dfs(u):\n    seen.add(u);out.append(u)\n    for v in g[u]:\n        if v not in seen:dfs(v)\ndfs(0);print(*out)\n",
+              "illustrative_output": "0 1 3 2\n",
+              "reasoning": "First child 1 leads to 3 before 2."
+            },
+            {
+              "label": "Chain",
+              "code": "a=[0,2,2,1]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();out=[]\ndef dfs(u):\n    seen.add(u);out.append(u)\n    for v in g[u]:\n        if v not in seen:dfs(v)\ndfs(0);print(*out)\n",
+              "illustrative_output": "0 2 1\n",
+              "reasoning": "DFS follows the only branch."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) time, O(V) worst-case logical depth.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Branching",
+              "code": "import java.util.*;\npublic class Main{static void dfs(int u,int[][]g,int[]d,int[]s,int[]out,int[]k){s[u]=1;out[k[0]++]=u;for(int i=0;i<d[u];i++){int v=g[u][i];if(s[v]==0)dfs(v,g,d,s,out,k);}}\npublic static void main(String[] args){int[] a={0,1,0,2,1,3};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] seen=new int[8],out=new int[8],k={0};dfs(0,g,deg,seen,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 1 3 2\n",
+              "reasoning": "First child 1 leads to 3 before 2."
+            },
+            {
+              "label": "Chain",
+              "code": "import java.util.*;\npublic class Main{static void dfs(int u,int[][]g,int[]d,int[]s,int[]out,int[]k){s[u]=1;out[k[0]++]=u;for(int i=0;i<d[u];i++){int v=g[u][i];if(s[v]==0)dfs(v,g,d,s,out,k);}}\npublic static void main(String[] args){int[] a={0,2,2,1};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] seen=new int[8],out=new int[8],k={0};dfs(0,g,deg,seen,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 2 1\n",
+              "reasoning": "DFS follows the only branch."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.06.v3.practice",
+        "question": "Predict the exact output of \"Chain\".",
+        "options": [
+          "0 1 3 2",
+          "No output",
+          "0 2 1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Cycles can lead back to the current vertex.",
+          "Visited state prevents repeated discovery."
+        ],
+        "explanation": "DFS follows the only branch."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.06.v3.check",
+        "question": "What must happen before exploring neighbors?",
+        "options": [
+          "Clear all visited state",
+          "Sort every edge globally",
+          "Remove current vertex from graph",
+          "Mark the current vertex visited"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Cycles can lead back to the current vertex.",
+          "Visited state prevents repeated discovery."
+        ],
+        "explanation": "DFS marks current vertex then recursively explores each unseen neighbor. Discovery order depends on adjacency ordering. It reaches the same reachable set as BFS but uses a depth-first frontier. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement an iterative DFS preserving neighbor order."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.07.v3",
+    "planning_id": "expand.pattern.graph.07",
+    "title": "Connected components",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Connected components of an undirected graph partition vertices by reachability. Scan every vertex; when unseen, increment component count and traverse its entire component. Isolated vertices each form one component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "Connected components",
+      "text": "Connected components of an undirected graph partition vertices by reachability. Scan every vertex; when unseen, increment component count and traverse its entire component. Isolated vertices each form one component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Connected components",
+      "Label each vertex with a component ID."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();c=0\nfor s in range(4):\n    if s in seen:continue\n    c+=1;seen.add(s);st=[s]\n    while st:\n        u=st.pop()\n        for v in g[u]:\n            if v not in seen:seen.add(v);st.append(v)\nprint(c)\n",
+      "expected_stdout": "2\n",
+      "explanation": "Connected components of an undirected graph partition vertices by reachability. Scan every vertex; when unseen, increment component count and traverse its entire component. Isolated vertices each form one component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two pairs",
+          "code": "a=[0,1,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();c=0\nfor s in range(4):\n    if s in seen:continue\n    c+=1;seen.add(s);st=[s]\n    while st:\n        u=st.pop()\n        for v in g[u]:\n            if v not in seen:seen.add(v);st.append(v)\nprint(c)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Two connected components."
+        },
+        {
+          "label": "One edge",
+          "code": "a=[0,1]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();c=0\nfor s in range(4):\n    if s in seen:continue\n    c+=1;seen.add(s);st=[s]\n    while st:\n        u=st.pop()\n        for v in g[u]:\n            if v not in seen:seen.add(v);st.append(v)\nprint(c)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "One pair and two isolated vertices."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two pairs",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={0,1,2,3};int n=4;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int q[8]={0};int c=0;for(int s=0;s<4;s++){if(seen[s])continue;c++;int h=0,t=0;seen[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(!seen[v]){seen[v]=1;q[t++]=v;}}}}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two connected components."
+            },
+            {
+              "label": "One edge",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={0,1};int n=2;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int q[8]={0};int c=0;for(int s=0;s<4;s++){if(seen[s])continue;c++;int h=0,t=0;seen[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(!seen[v]){seen[v]=1;q[t++]=v;}}}}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "One pair and two isolated vertices."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two pairs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,2,3};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int q[8]={0};int c=0;for(int s=0;s<4;s++){if(seen[s])continue;c++;int h=0,t=0;seen[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(!seen[v]){seen[v]=1;q[t++]=v;}}}}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two connected components."
+            },
+            {
+              "label": "One edge",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int q[8]={0};int c=0;for(int s=0;s<4;s++){if(seen[s])continue;c++;int h=0,t=0;seen[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(!seen[v]){seen[v]=1;q[t++]=v;}}}}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "One pair and two isolated vertices."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two pairs",
+              "code": "a=[0,1,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();c=0\nfor s in range(4):\n    if s in seen:continue\n    c+=1;seen.add(s);st=[s]\n    while st:\n        u=st.pop()\n        for v in g[u]:\n            if v not in seen:seen.add(v);st.append(v)\nprint(c)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two connected components."
+            },
+            {
+              "label": "One edge",
+              "code": "a=[0,1]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();c=0\nfor s in range(4):\n    if s in seen:continue\n    c+=1;seen.add(s);st=[s]\n    while st:\n        u=st.pop()\n        for v in g[u]:\n            if v not in seen:seen.add(v);st.append(v)\nprint(c)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "One pair and two isolated vertices."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two pairs",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,2,3};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] seen=new int[8];int[] q=new int[8];int c=0;for(int s=0;s<4;s++){if(seen[s]!=0)continue;c++;int h=0,t=0;seen[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(seen[v]==0){seen[v]=1;q[t++]=v;}}}}System.out.println(c);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two connected components."
+            },
+            {
+              "label": "One edge",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] seen=new int[8];int[] q=new int[8];int c=0;for(int s=0;s<4;s++){if(seen[s]!=0)continue;c++;int h=0,t=0;seen[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(seen[v]==0){seen[v]=1;q[t++]=v;}}}}System.out.println(c);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "One pair and two isolated vertices."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.07.v3.practice",
+        "question": "Predict the exact output of \"One edge\".",
+        "options": [
+          "2",
+          "No output",
+          "An error occurs",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Visited vertices already belong to a counted component.",
+          "An isolated vertex is also a component."
+        ],
+        "explanation": "One pair and two isolated vertices."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.07.v3.check",
+        "question": "Why start another traversal from each unseen vertex?",
+        "options": [
+          "One source cannot reach disconnected components",
+          "Every graph has a cycle",
+          "Each edge must be traversed twice in separate runs",
+          "It sorts vertices"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Visited vertices already belong to a counted component.",
+          "An isolated vertex is also a component."
+        ],
+        "explanation": "Connected components of an undirected graph partition vertices by reachability. Scan every vertex; when unseen, increment component count and traverse its entire component. Isolated vertices each form one component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Label each vertex with a component ID."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.08.v3",
+    "planning_id": "expand.pattern.graph.08",
+    "title": "Grid flood fill",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Flood fill treats a grid as an implicit graph. Starting from cell zero in a 2x3 grid, visit only orthogonal neighbors whose value equals the source value. Mark before pushing, and count the filled component.",
+    "concept_explanation": {
+      "title": "Grid flood fill",
+      "text": "Flood fill treats a grid as an implicit graph. Starting from cell zero in a 2x3 grid, visit only orthogonal neighbors whose value equals the source value. Mark before pushing, and count the filled component."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Grid flood fill",
+      "Generalize with four direction vectors and explicit row/column bounds."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,1,0,0,1,1]\nn=len(a)\nst=[0];seen={0};c=0\nwhile st:\n    u=st.pop();c+=1\n    for v in range(6):\n        if v not in seen and a[v]==a[0] and abs(u//3-v//3)+abs(u%3-v%3)==1:seen.add(v);st.append(v)\nprint(c)\n",
+      "expected_stdout": "4\n",
+      "explanation": "Flood fill treats a grid as an implicit graph. Starting from cell zero in a 2x3 grid, visit only orthogonal neighbors whose value equals the source value. Mark before pushing, and count the filled component.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Connected region",
+          "code": "a=[1,1,0,0,1,1]\nn=len(a)\nst=[0];seen={0};c=0\nwhile st:\n    u=st.pop();c+=1\n    for v in range(6):\n        if v not in seen and a[v]==a[0] and abs(u//3-v//3)+abs(u%3-v%3)==1:seen.add(v);st.append(v)\nprint(c)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Four ones are connected orthogonally."
+        },
+        {
+          "label": "Diagonal separated",
+          "code": "a=[1,0,0,0,1,1]\nn=len(a)\nst=[0];seen={0};c=0\nwhile st:\n    u=st.pop();c+=1\n    for v in range(6):\n        if v not in seen and a[v]==a[0] and abs(u//3-v//3)+abs(u%3-v%3)==1:seen.add(v);st.append(v)\nprint(c)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Diagonal cells are not connected."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(R*C) with four-neighbor enumeration; this tiny fixture scans six positions per visited cell.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Connected region",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,1,0,0,1,1};int n=6;\nint st[8]={0};int seen[8]={0};int t=0,c=0;st[t++]=0;seen[0]=1;while(t>0){int u=st[--t];c++;for(int v=0;v<6;v++)if(seen[v]==0&&a[v]==a[0]&&llabs(u/3-v/3)+llabs(u%3-v%3)==1){seen[v]=1;st[t++]=v;}}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Four ones are connected orthogonally."
+            },
+            {
+              "label": "Diagonal separated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,0,0,0,1,1};int n=6;\nint st[8]={0};int seen[8]={0};int t=0,c=0;st[t++]=0;seen[0]=1;while(t>0){int u=st[--t];c++;for(int v=0;v<6;v++)if(seen[v]==0&&a[v]==a[0]&&llabs(u/3-v/3)+llabs(u%3-v%3)==1){seen[v]=1;st[t++]=v;}}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Diagonal cells are not connected."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(R*C) with four-neighbor enumeration; this tiny fixture scans six positions per visited cell.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Connected region",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,0,0,1,1};int n=(int)a.size();\nint st[8]={0};int seen[8]={0};int t=0,c=0;st[t++]=0;seen[0]=1;while(t>0){int u=st[--t];c++;for(int v=0;v<6;v++)if(seen[v]==0&&a[v]==a[0]&&std::llabs(u/3-v/3)+std::llabs(u%3-v%3)==1){seen[v]=1;st[t++]=v;}}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Four ones are connected orthogonally."
+            },
+            {
+              "label": "Diagonal separated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,0,0,0,1,1};int n=(int)a.size();\nint st[8]={0};int seen[8]={0};int t=0,c=0;st[t++]=0;seen[0]=1;while(t>0){int u=st[--t];c++;for(int v=0;v<6;v++)if(seen[v]==0&&a[v]==a[0]&&std::llabs(u/3-v/3)+std::llabs(u%3-v%3)==1){seen[v]=1;st[t++]=v;}}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Diagonal cells are not connected."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(R*C) with four-neighbor enumeration; this tiny fixture scans six positions per visited cell.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Connected region",
+              "code": "a=[1,1,0,0,1,1]\nn=len(a)\nst=[0];seen={0};c=0\nwhile st:\n    u=st.pop();c+=1\n    for v in range(6):\n        if v not in seen and a[v]==a[0] and abs(u//3-v//3)+abs(u%3-v%3)==1:seen.add(v);st.append(v)\nprint(c)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Four ones are connected orthogonally."
+            },
+            {
+              "label": "Diagonal separated",
+              "code": "a=[1,0,0,0,1,1]\nn=len(a)\nst=[0];seen={0};c=0\nwhile st:\n    u=st.pop();c+=1\n    for v in range(6):\n        if v not in seen and a[v]==a[0] and abs(u//3-v//3)+abs(u%3-v%3)==1:seen.add(v);st.append(v)\nprint(c)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Diagonal cells are not connected."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(R*C) with four-neighbor enumeration; this tiny fixture scans six positions per visited cell.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Connected region",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,0,0,1,1};int n=a.length;\nint[] st=new int[8];int[] seen=new int[8];int t=0,c=0;st[t++]=0;seen[0]=1;while(t>0){int u=st[--t];c++;for(int v=0;v<6;v++)if(seen[v]==0&&a[v]==a[0]&&Math.abs(u/3-v/3)+Math.abs(u%3-v%3)==1){seen[v]=1;st[t++]=v;}}System.out.println(c);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Four ones are connected orthogonally."
+            },
+            {
+              "label": "Diagonal separated",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,0,0,0,1,1};int n=a.length;\nint[] st=new int[8];int[] seen=new int[8];int t=0,c=0;st[t++]=0;seen[0]=1;while(t>0){int u=st[--t];c++;for(int v=0;v<6;v++)if(seen[v]==0&&a[v]==a[0]&&Math.abs(u/3-v/3)+Math.abs(u%3-v%3)==1){seen[v]=1;st[t++]=v;}}System.out.println(c);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Diagonal cells are not connected."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.08.v3.practice",
+        "question": "Predict the exact output of \"Diagonal separated\".",
+        "options": [
+          "1",
+          "4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Use Manhattan distance one.",
+          "Check the fill predicate."
+        ],
+        "explanation": "Diagonal cells are not connected."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.08.v3.check",
+        "question": "Which neighbors are permitted here?",
+        "options": [
+          "Every diagonal cell",
+          "Orthogonally adjacent cells with the source value",
+          "Every equal value anywhere",
+          "Only cells in same row"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use Manhattan distance one.",
+          "Check the fill predicate."
+        ],
+        "explanation": "Flood fill treats a grid as an implicit graph. Starting from cell zero in a 2x3 grid, visit only orthogonal neighbors whose value equals the source value. Mark before pushing, and count the filled component."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generalize with four direction vectors and explicit row/column bounds."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.09.v3",
+    "planning_id": "expand.pattern.graph.09",
+    "title": "Undirected cycles",
+    "version": "1.0.0",
+    "skill_id": "dsa.dfs",
+    "srs_concept_tag": "dsa.dfs",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For undirected cycle detection in a simple graph, DFS ignores the immediate parent edge. Encountering another visited neighbor signals a cycle. Scan all components to cover disconnected graphs. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "Undirected cycles",
+      "text": "For undirected cycle detection in a simple graph, DFS ignores the immediate parent edge. Encountering another visited neighbor signals a cycle. Scan all components to cover disconnected graphs. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Undirected cycles",
+      "Adapt to multigraphs using edge IDs to distinguish parallel edges."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set()\ndef dfs(u,p):\n    seen.add(u)\n    for v in g[u]:\n        if v==p:continue\n        if v in seen or dfs(v,u):return True\n    return False\nprint(int(any(dfs(u,-1) for u in range(4) if u not in seen)))\n",
+      "expected_stdout": "1\n",
+      "explanation": "For undirected cycle detection in a simple graph, DFS ignores the immediate parent edge. Encountering another visited neighbor signals a cycle. Scan all components to cover disconnected graphs. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Triangle",
+          "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set()\ndef dfs(u,p):\n    seen.add(u)\n    for v in g[u]:\n        if v==p:continue\n        if v in seen or dfs(v,u):return True\n    return False\nprint(int(any(dfs(u,-1) for u in range(4) if u not in seen)))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "An edge returns to an ancestor other than parent."
+        },
+        {
+          "label": "Chain",
+          "code": "a=[0,1,1,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set()\ndef dfs(u,p):\n    seen.add(u)\n    for v in g[u]:\n        if v==p:continue\n        if v in seen or dfs(v,u):return True\n    return False\nprint(int(any(dfs(u,-1) for u in range(4) if u not in seen)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The only backward edge is parent."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) time, O(V) depth/visited.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Triangle",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int dfs(int u,int p,int g[][8],int*d,int*s){s[u]=1;for(int i=0;i<d[u];i++){int v=g[u][i];if(v==p)continue;if(s[v]||dfs(v,u,g,d,s))return 1;}return 0;}\nint main(void){int a[6]={0,1,1,2,2,0};int n=6;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int ok=0;for(int i=0;i<4;i++)if(!seen[i]&&dfs(i,-1,g,deg,seen))ok=1;printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An edge returns to an ancestor other than parent."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int dfs(int u,int p,int g[][8],int*d,int*s){s[u]=1;for(int i=0;i<d[u];i++){int v=g[u][i];if(v==p)continue;if(s[v]||dfs(v,u,g,d,s))return 1;}return 0;}\nint main(void){int a[4]={0,1,1,2};int n=4;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int ok=0;for(int i=0;i<4;i++)if(!seen[i]&&dfs(i,-1,g,deg,seen))ok=1;printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only backward edge is parent."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) time, O(V) depth/visited.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Triangle",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int dfs(int u,int p,int g[][8],int*d,int*s){s[u]=1;for(int i=0;i<d[u];i++){int v=g[u][i];if(v==p)continue;if(s[v]||dfs(v,u,g,d,s))return 1;}return 0;}\nint main(){std::vector<int> a={0,1,1,2,2,0};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int ok=0;for(int i=0;i<4;i++)if(!seen[i]&&dfs(i,-1,g,deg,seen))ok=1;std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An edge returns to an ancestor other than parent."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int dfs(int u,int p,int g[][8],int*d,int*s){s[u]=1;for(int i=0;i<d[u];i++){int v=g[u][i];if(v==p)continue;if(s[v]||dfs(v,u,g,d,s))return 1;}return 0;}\nint main(){std::vector<int> a={0,1,1,2};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int seen[8]={0};int ok=0;for(int i=0;i<4;i++)if(!seen[i]&&dfs(i,-1,g,deg,seen))ok=1;std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only backward edge is parent."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) time, O(V) depth/visited.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Triangle",
+              "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set()\ndef dfs(u,p):\n    seen.add(u)\n    for v in g[u]:\n        if v==p:continue\n        if v in seen or dfs(v,u):return True\n    return False\nprint(int(any(dfs(u,-1) for u in range(4) if u not in seen)))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An edge returns to an ancestor other than parent."
+            },
+            {
+              "label": "Chain",
+              "code": "a=[0,1,1,2]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set()\ndef dfs(u,p):\n    seen.add(u)\n    for v in g[u]:\n        if v==p:continue\n        if v in seen or dfs(v,u):return True\n    return False\nprint(int(any(dfs(u,-1) for u in range(4) if u not in seen)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only backward edge is parent."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) time, O(V) depth/visited.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Triangle",
+              "code": "import java.util.*;\npublic class Main{static boolean dfs(int u,int p,int[][]g,int[]d,int[]s){s[u]=1;for(int i=0;i<d[u];i++){int v=g[u][i];if(v==p)continue;if(s[v]!=0||dfs(v,u,g,d,s))return true;}return false;}\npublic static void main(String[] args){int[] a={0,1,1,2,2,0};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] seen=new int[8];int ok=0;for(int i=0;i<4;i++)if(seen[i]==0&&dfs(i,-1,g,deg,seen))ok=1;System.out.println(ok);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "An edge returns to an ancestor other than parent."
+            },
+            {
+              "label": "Chain",
+              "code": "import java.util.*;\npublic class Main{static boolean dfs(int u,int p,int[][]g,int[]d,int[]s){s[u]=1;for(int i=0;i<d[u];i++){int v=g[u][i];if(v==p)continue;if(s[v]!=0||dfs(v,u,g,d,s))return true;}return false;}\npublic static void main(String[] args){int[] a={0,1,1,2};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] seen=new int[8];int ok=0;for(int i=0;i<4;i++)if(seen[i]==0&&dfs(i,-1,g,deg,seen))ok=1;System.out.println(ok);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only backward edge is parent."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.09.v3.practice",
+        "question": "Predict the exact output of \"Chain\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The reverse copy of a discovery edge is expected.",
+          "A different visited neighbor is the signal."
+        ],
+        "explanation": "The only backward edge is parent."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.09.v3.check",
+        "question": "Why ignore the parent edge?",
+        "options": [
+          "Parents never exist in graphs",
+          "A parent always indicates a cycle",
+          "Every undirected tree edge is stored in both directions",
+          "It removes every visited vertex"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The reverse copy of a discovery edge is expected.",
+          "A different visited neighbor is the signal."
+        ],
+        "explanation": "For undirected cycle detection in a simple graph, DFS ignores the immediate parent edge. Encountering another visited neighbor signals a cycle. Scan all components to cover disconnected graphs. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Adapt to multigraphs using edge IDs to distinguish parallel edges."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.10.v3",
+    "planning_id": "expand.pattern.graph.10",
+    "title": "Directed cycles",
+    "version": "1.0.0",
+    "skill_id": "dsa.dfs",
+    "srs_concept_tag": "dsa.dfs",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Directed cycle detection distinguishes unseen, active and finished vertices. A directed edge to an active node is a back edge and proves a cycle. An edge to a finished node alone does not. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "Directed cycles",
+      "text": "Directed cycle detection distinguishes unseen, active and finished vertices. A directed edge to an active node is a back edge and proves a cycle. An edge to a finished node alone does not. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Directed cycles",
+      "Trace color changes on a diamond DAG and then add a back edge."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v)\ncolor=[0]*4\ndef dfs(u):\n    if color[u]==1:return True\n    if color[u]==2:return False\n    color[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    color[u]=2;return False\nprint(int(any(dfs(u) for u in range(4) if color[u]==0)))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Directed cycle detection distinguishes unseen, active and finished vertices. A directed edge to an active node is a back edge and proves a cycle. An edge to a finished node alone does not. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Cycle",
+          "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v)\ncolor=[0]*4\ndef dfs(u):\n    if color[u]==1:return True\n    if color[u]==2:return False\n    color[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    color[u]=2;return False\nprint(int(any(dfs(u) for u in range(4) if color[u]==0)))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "DFS encounters an active ancestor."
+        },
+        {
+          "label": "Diamond DAG",
+          "code": "a=[0,1,0,2,1,3,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v)\ncolor=[0]*4\ndef dfs(u):\n    if color[u]==1:return True\n    if color[u]==2:return False\n    color[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    color[u]=2;return False\nprint(int(any(dfs(u) for u in range(4) if color[u]==0)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Shared descendants can be finished without a cycle."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) time, O(V) depth/state.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Cycle",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int dfs(int u,int g[][8],int*d,int*c){if(c[u]==1)return 1;if(c[u]==2)return 0;c[u]=1;for(int i=0;i<d[u];i++)if(dfs(g[u][i],g,d,c))return 1;c[u]=2;return 0;}\nint main(void){int a[6]={0,1,1,2,2,0};int n=6;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;}int color[8]={0};int ok=0;for(int i=0;i<4;i++)if(color[i]==0&&dfs(i,g,deg,color))ok=1;printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "DFS encounters an active ancestor."
+            },
+            {
+              "label": "Diamond DAG",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int dfs(int u,int g[][8],int*d,int*c){if(c[u]==1)return 1;if(c[u]==2)return 0;c[u]=1;for(int i=0;i<d[u];i++)if(dfs(g[u][i],g,d,c))return 1;c[u]=2;return 0;}\nint main(void){int a[8]={0,1,0,2,1,3,2,3};int n=8;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;}int color[8]={0};int ok=0;for(int i=0;i<4;i++)if(color[i]==0&&dfs(i,g,deg,color))ok=1;printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Shared descendants can be finished without a cycle."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) time, O(V) depth/state.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Cycle",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int dfs(int u,int g[][8],int*d,int*c){if(c[u]==1)return 1;if(c[u]==2)return 0;c[u]=1;for(int i=0;i<d[u];i++)if(dfs(g[u][i],g,d,c))return 1;c[u]=2;return 0;}\nint main(){std::vector<int> a={0,1,1,2,2,0};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;}int color[8]={0};int ok=0;for(int i=0;i<4;i++)if(color[i]==0&&dfs(i,g,deg,color))ok=1;std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "DFS encounters an active ancestor."
+            },
+            {
+              "label": "Diamond DAG",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int dfs(int u,int g[][8],int*d,int*c){if(c[u]==1)return 1;if(c[u]==2)return 0;c[u]=1;for(int i=0;i<d[u];i++)if(dfs(g[u][i],g,d,c))return 1;c[u]=2;return 0;}\nint main(){std::vector<int> a={0,1,0,2,1,3,2,3};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;}int color[8]={0};int ok=0;for(int i=0;i<4;i++)if(color[i]==0&&dfs(i,g,deg,color))ok=1;std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Shared descendants can be finished without a cycle."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) time, O(V) depth/state.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Cycle",
+              "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v)\ncolor=[0]*4\ndef dfs(u):\n    if color[u]==1:return True\n    if color[u]==2:return False\n    color[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    color[u]=2;return False\nprint(int(any(dfs(u) for u in range(4) if color[u]==0)))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "DFS encounters an active ancestor."
+            },
+            {
+              "label": "Diamond DAG",
+              "code": "a=[0,1,0,2,1,3,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v)\ncolor=[0]*4\ndef dfs(u):\n    if color[u]==1:return True\n    if color[u]==2:return False\n    color[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    color[u]=2;return False\nprint(int(any(dfs(u) for u in range(4) if color[u]==0)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Shared descendants can be finished without a cycle."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) time, O(V) depth/state.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Cycle",
+              "code": "import java.util.*;\npublic class Main{static boolean dfs(int u,int[][]g,int[]d,int[]c){if(c[u]==1)return true;if(c[u]==2)return false;c[u]=1;for(int i=0;i<d[u];i++)if(dfs(g[u][i],g,d,c))return true;c[u]=2;return false;}\npublic static void main(String[] args){int[] a={0,1,1,2,2,0};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;}int[] color=new int[8];int ok=0;for(int i=0;i<4;i++)if(color[i]==0&&dfs(i,g,deg,color))ok=1;System.out.println(ok);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "DFS encounters an active ancestor."
+            },
+            {
+              "label": "Diamond DAG",
+              "code": "import java.util.*;\npublic class Main{static boolean dfs(int u,int[][]g,int[]d,int[]c){if(c[u]==1)return true;if(c[u]==2)return false;c[u]=1;for(int i=0;i<d[u];i++)if(dfs(g[u][i],g,d,c))return true;c[u]=2;return false;}\npublic static void main(String[] args){int[] a={0,1,0,2,1,3,2,3};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;}int[] color=new int[8];int ok=0;for(int i=0;i<4;i++)if(color[i]==0&&dfs(i,g,deg,color))ok=1;System.out.println(ok);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Shared descendants can be finished without a cycle."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.10.v3.practice",
+        "question": "Predict the exact output of \"Diamond DAG\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Active means current recursion ancestry.",
+          "Finished shared descendants are not back edges."
+        ],
+        "explanation": "Shared descendants can be finished without a cycle."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.10.v3.check",
+        "question": "Which edge proves a directed cycle during DFS?",
+        "options": [
+          "Any edge to a finished vertex",
+          "Any edge to an unseen vertex",
+          "Every edge",
+          "An edge to an active-path vertex"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Active means current recursion ancestry.",
+          "Finished shared descendants are not back edges."
+        ],
+        "explanation": "Directed cycle detection distinguishes unseen, active and finished vertices. A directed edge to an active node is a back edge and proves a cycle. An edge to a finished node alone does not. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace color changes on a diamond DAG and then add a back edge."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.11.v3",
+    "planning_id": "expand.pattern.graph.11",
+    "title": "Bipartite coloring",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A graph is bipartite iff its vertices can receive two colors so each edge joins opposite colors. BFS assigns opposite color to unseen neighbors; a conflict proves non-bipartiteness. Check every component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "Bipartite coloring",
+      "text": "A graph is bipartite iff its vertices can receive two colors so each edge joins opposite colors. BFS assigns opposite color to unseen neighbors; a conflict proves non-bipartiteness. Check every component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bipartite coloring",
+      "Return the two vertex partitions or report a conflict."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2,2,3,3,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nc=[0]*4;ok=1\nfor s in range(4):\n    if c[s]:continue\n    c[s]=1;q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in g[u]:\n            if not c[v]:c[v]=3-c[u];q.append(v)\n            elif c[v]==c[u]:ok=0\nprint(ok)\n",
+      "expected_stdout": "1\n",
+      "explanation": "A graph is bipartite iff its vertices can receive two colors so each edge joins opposite colors. BFS assigns opposite color to unseen neighbors; a conflict proves non-bipartiteness. Check every component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Even cycle",
+          "code": "a=[0,1,1,2,2,3,3,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nc=[0]*4;ok=1\nfor s in range(4):\n    if c[s]:continue\n    c[s]=1;q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in g[u]:\n            if not c[v]:c[v]=3-c[u];q.append(v)\n            elif c[v]==c[u]:ok=0\nprint(ok)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Alternating colors work."
+        },
+        {
+          "label": "Triangle",
+          "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nc=[0]*4;ok=1\nfor s in range(4):\n    if c[s]:continue\n    c[s]=1;q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in g[u]:\n            if not c[v]:c[v]=3-c[u];q.append(v)\n            elif c[v]==c[u]:ok=0\nprint(ok)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "An odd cycle forces a conflict."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) time, O(V) state.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Even cycle",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[8]={0,1,1,2,2,3,3,0};int n=8;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int c[8]={0};int q[8]={0};int ok=1;for(int s=0;s<4;s++){if(c[s])continue;int h=0,t=0;c[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(c[v]==0){c[v]=3-c[u];q[t++]=v;}else if(c[v]==c[u])ok=0;}}}printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Alternating colors work."
+            },
+            {
+              "label": "Triangle",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,1,1,2,2,0};int n=6;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int c[8]={0};int q[8]={0};int ok=1;for(int s=0;s<4;s++){if(c[s])continue;int h=0,t=0;c[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(c[v]==0){c[v]=3-c[u];q[t++]=v;}else if(c[v]==c[u])ok=0;}}}printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An odd cycle forces a conflict."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) time, O(V) state.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Even cycle",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2,2,3,3,0};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int c[8]={0};int q[8]={0};int ok=1;for(int s=0;s<4;s++){if(c[s])continue;int h=0,t=0;c[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(c[v]==0){c[v]=3-c[u];q[t++]=v;}else if(c[v]==c[u])ok=0;}}}std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Alternating colors work."
+            },
+            {
+              "label": "Triangle",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2,2,0};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int c[8]={0};int q[8]={0};int ok=1;for(int s=0;s<4;s++){if(c[s])continue;int h=0,t=0;c[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(c[v]==0){c[v]=3-c[u];q[t++]=v;}else if(c[v]==c[u])ok=0;}}}std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An odd cycle forces a conflict."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) time, O(V) state.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Even cycle",
+              "code": "a=[0,1,1,2,2,3,3,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nc=[0]*4;ok=1\nfor s in range(4):\n    if c[s]:continue\n    c[s]=1;q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in g[u]:\n            if not c[v]:c[v]=3-c[u];q.append(v)\n            elif c[v]==c[u]:ok=0\nprint(ok)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Alternating colors work."
+            },
+            {
+              "label": "Triangle",
+              "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nc=[0]*4;ok=1\nfor s in range(4):\n    if c[s]:continue\n    c[s]=1;q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in g[u]:\n            if not c[v]:c[v]=3-c[u];q.append(v)\n            elif c[v]==c[u]:ok=0\nprint(ok)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An odd cycle forces a conflict."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) time, O(V) state.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Even cycle",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2,2,3,3,0};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] c=new int[8];int[] q=new int[8];int ok=1;for(int s=0;s<4;s++){if(c[s]!=0)continue;int h=0,t=0;c[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(c[v]==0){c[v]=3-c[u];q[t++]=v;}else if(c[v]==c[u])ok=0;}}}System.out.println(ok);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Alternating colors work."
+            },
+            {
+              "label": "Triangle",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2,2,0};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] c=new int[8];int[] q=new int[8];int ok=1;for(int s=0;s<4;s++){if(c[s]!=0)continue;int h=0,t=0;c[s]=1;q[t++]=s;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(c[v]==0){c[v]=3-c[u];q[t++]=v;}else if(c[v]==c[u])ok=0;}}}System.out.println(ok);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "An odd cycle forces a conflict."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.11.v3.practice",
+        "question": "Predict the exact output of \"Triangle\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Opposite colors are required across every edge.",
+          "Odd cycles cannot alternate consistently."
+        ],
+        "explanation": "An odd cycle forces a conflict."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.11.v3.check",
+        "question": "What constitutes a coloring conflict?",
+        "options": [
+          "An edge connects two vertices of the same assigned color",
+          "An isolated vertex is colored",
+          "The two colors are different",
+          "A vertex is discovered once"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Opposite colors are required across every edge.",
+          "Odd cycles cannot alternate consistently."
+        ],
+        "explanation": "A graph is bipartite iff its vertices can receive two colors so each edge joins opposite colors. BFS assigns opposite color to unseen neighbors; a conflict proves non-bipartiteness. Check every component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return the two vertex partitions or report a conflict."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.graph.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.graph.12.v3",
+    "planning_id": "expand.pattern.graph.12",
+    "title": "Multi-source BFS",
+    "version": "1.0.0",
+    "skill_id": "dsa.bfs",
+    "srs_concept_tag": "dsa.bfs",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Multi-source BFS initializes every source at distance zero and enqueues them before exploring. The first discovery gives the minimum unweighted distance from any source. Here sources are vertices 0 and 3. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+    "concept_explanation": {
+      "title": "Multi-source BFS",
+      "text": "Multi-source BFS initializes every source at distance zero and enqueues them before exploring. The first discovery gives the minimum unweighted distance from any source. Here sources are vertices 0 and 3. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Multi-source BFS",
+      "Apply to nearest zero cell in a binary grid."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,1,1,2,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[0,-1,-1,0];q=deque([0,3])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(*d)\n",
+      "expected_stdout": "0 1 1 0\n",
+      "explanation": "Multi-source BFS initializes every source at distance zero and enqueues them before exploring. The first discovery gives the minimum unweighted distance from any source. Here sources are vertices 0 and 3. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Line",
+          "code": "a=[0,1,1,2,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[0,-1,-1,0];q=deque([0,3])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(*d)\n",
+          "illustrative_output": "0 1 1 0\n",
+          "reasoning": "Middle vertices are one edge from their nearer source."
+        },
+        {
+          "label": "Disconnected",
+          "code": "a=[0,1]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[0,-1,-1,0];q=deque([0,3])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(*d)\n",
+          "illustrative_output": "0 1 -1 0\n",
+          "reasoning": "Vertex 2 is unreachable from either source."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "library": "C17: explicit adjacency storage, degree/visited arrays and bounded FIFO; no standard graph container.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Validate every endpoint and reserve both directions for undirected edges.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Line",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,1,1,2,2,3};int n=6;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int d[8]={0};for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=d[3]=0;q[t++]=0;q[t++]=3;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(d[v]<0){d[v]=d[u]+1;q[t++]=v;}}}for(int z=0;z<4;z++){if(z)putchar(32);printf(\"%lld\",(long long)d[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 1 1 0\n",
+              "reasoning": "Middle vertices are one edge from their nearer source."
+            },
+            {
+              "label": "Disconnected",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={0,1};int n=2;\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int d[8]={0};for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=d[3]=0;q[t++]=0;q[t++]=3;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(d[v]<0){d[v]=d[u]+1;q[t++]=v;}}}for(int z=0;z<4;z++){if(z)putchar(32);printf(\"%lld\",(long long)d[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 1 -1 0\n",
+              "reasoning": "Vertex 2 is unreachable from either source."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "library": "C++17: vector<vector<int>>, queue and explicit visited flags; small fixtures use indexed buffers.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Mark on enqueue, not after removal, to avoid repeated frontier entries.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Line",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1,1,2,2,3};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int d[8]={0};for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=d[3]=0;q[t++]=0;q[t++]=3;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(d[v]<0){d[v]=d[u]+1;q[t++]=v;}}}for(int z=0;z<4;z++){if(z)std::cout<<\" \";std::cout<<d[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1 1 0\n",
+              "reasoning": "Middle vertices are one edge from their nearer source."
+            },
+            {
+              "label": "Disconnected",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,1};int n=(int)a.size();\nint g[8][8]={0},deg[8]={0};for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int q[8]={0};int d[8]={0};for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=d[3]=0;q[t++]=0;q[t++]=3;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(d[v]<0){d[v]=d[u]+1;q[t++]=v;}}}for(int z=0;z<4;z++){if(z)std::cout<<\" \";std::cout<<d[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1 -1 0\n",
+              "reasoning": "Vertex 2 is unreachable from either source."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list of neighbor lists, deque and set/list visited state.",
+          "library": "Python: list of neighbor lists, deque and set/list visited state.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Avoid [[]]*V aliasing and list.pop(0) for BFS.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Line",
+              "code": "a=[0,1,1,2,2,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[0,-1,-1,0];q=deque([0,3])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(*d)\n",
+              "illustrative_output": "0 1 1 0\n",
+              "reasoning": "Middle vertices are one edge from their nearer source."
+            },
+            {
+              "label": "Disconnected",
+              "code": "a=[0,1]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nd=[0,-1,-1,0];q=deque([0,3])\nwhile q:\n    u=q.popleft()\n    for v in g[u]:\n        if d[v]<0:d[v]=d[u]+1;q.append(v)\nprint(*d)\n",
+              "illustrative_output": "0 1 -1 0\n",
+              "reasoning": "Vertex 2 is unreachable from either source."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "library": "Java17: List<List<Integer>> or int[][], ArrayDeque and boolean/int[] state; use separate mutable neighbor lists.",
+          "complexity": "O(V+E) time, O(V) storage.",
+          "pitfall": "Allocate each adjacency list independently; avoid null unboxing.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Line",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1,1,2,2,3};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] q=new int[8];int[] d=new int[8];for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=d[3]=0;q[t++]=0;q[t++]=3;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(d[v]<0){d[v]=d[u]+1;q[t++]=v;}}}for(int z=0;z<4;z++){if(z>0)System.out.print(\" \");System.out.print(d[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 1 1 0\n",
+              "reasoning": "Middle vertices are one edge from their nearer source."
+            },
+            {
+              "label": "Disconnected",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,1};int n=a.length;\nint[][] g=new int[8][8];int[] deg=new int[8];for(int i=0;i<n;i+=2){int u=a[i],v=a[i+1];g[u][deg[u]++]=v;g[v][deg[v]++]=u;}int[] q=new int[8];int[] d=new int[8];for(int i=0;i<4;i++)d[i]=-1;int h=0,t=0;d[0]=d[3]=0;q[t++]=0;q[t++]=3;while(h<t){int u=q[h++];for(int i=0;i<deg[u];i++){int v=g[u][i];if(d[v]<0){d[v]=d[u]+1;q[t++]=v;}}}for(int z=0;z<4;z++){if(z>0)System.out.print(\" \");System.out.print(d[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 1 -1 0\n",
+              "reasoning": "Vertex 2 is unreachable from either source."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.graph.12.v3.practice",
+        "question": "Predict the exact output of \"Disconnected\".",
+        "options": [
+          "0 1 -1 0",
+          "0 1 1 0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "All sources compete from the same initial layer.",
+          "First discovery gives nearest-source distance."
+        ],
+        "explanation": "Vertex 2 is unreachable from either source."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.graph.12.v3.check",
+        "question": "How should the queue be initialized?",
+        "options": [
+          "With only the largest source",
+          "With every source marked at distance zero",
+          "With all vertices at distance one",
+          "With no vertices"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "All sources compete from the same initial layer.",
+          "First discovery gives nearest-source distance."
+        ],
+        "explanation": "Multi-source BFS initializes every source at distance zero and enqueues them before exploring. The first discovery gives the minimum unweighted distance from any source. Here sources are vertices 0 and 3. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Apply to nearest zero cell in a binary grid."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

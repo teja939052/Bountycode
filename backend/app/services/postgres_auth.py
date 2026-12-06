@@ -266,7 +266,15 @@ class PostgresAuthService:
         onboarding: dict,
     ) -> Optional[User]:
         """Update onboarding data for a user."""
-        return await self.update_user(user_id, {"onboarding": onboarding})
+        from sqlalchemy import select
+        from app.models.identity import User
+        from fastapi import HTTPException
+        account = (await self.session.execute(select(User).where(User.id == user_id).with_for_update())).scalar_one_or_none()
+        if account is None:
+            raise HTTPException(404, "User not found")
+        account.onboarding = {**(account.onboarding or {}), **onboarding}
+        await self.session.flush()
+        return account
 
 
 async def PostgresAuthService_stub(user_id: str) -> dict:

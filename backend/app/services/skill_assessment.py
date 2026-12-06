@@ -43,28 +43,12 @@ async def _skill_observations(
     Each observation: {question_id, correct: bool, server_graded: True}.
     Only distinct question IDs count as independent evidence.
     """
-    repo = LearningAttemptRepository(session)
-    rows = await repo.get_practice_evidence_by_user(user_id, limit=5000)
-
-    grouped: Dict[str, List[dict]] = {}
-    seen: Dict[str, set] = {}
-    for row in rows:
-        skill_id = row.get("skill_id", "")
-        qid = row.get("question_id", "")
-        if not skill_id or not qid:
-            continue
-        if skill_id not in seen:
-            seen[skill_id] = set()
-        if qid in seen[skill_id]:
-            continue
-        seen[skill_id].add(qid)
-        score = float(row.get("score", 0) or 0)
-        grouped.setdefault(skill_id, []).append({
-            "question_id": qid,
-            "correct": score >= 7.0,
-            "server_graded": True,
-        })
-    return grouped
+    from app.services.evidence_aggregate import independent_rows, independent_summary
+    grouped = {}
+    for row in await independent_rows(session, user_id):
+        if row.skill_id is not None:
+            grouped.setdefault(str(row.skill_id), []).append(row)
+    return {key: independent_summary(rows)["observations"] for key, rows in grouped.items()}
 
 
 async def assess_skill(

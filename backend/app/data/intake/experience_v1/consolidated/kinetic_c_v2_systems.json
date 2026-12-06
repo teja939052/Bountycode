@@ -1,0 +1,2451 @@
+[
+  {
+    "slug": "kinetic.c.034.v2",
+    "lesson_id": "kinetic.c.034.v2",
+    "planning_id": "plan.c.034",
+    "version": "1.0.0",
+    "skill_id": "c.structs",
+    "srs_concept_tag": "c.structs",
+    "title": "Structs",
+    "domain": "c",
+    "language": "c",
+    "description": "A struct groups named fields of possibly different types into one object.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Structs",
+      "Define a record with an ID and a score and update only the score."
+    ],
+    "concept_explanation": {
+      "title": "Structs",
+      "text": "A struct groups named fields of possibly different types into one object. Access a member with . on the object or -> on a valid pointer. A struct assignment copies member values; pointed-to data is not deeply copied."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nstruct Point {int x,y;};\nint main(void) {\n    struct Point p={3,4}; p.x+=2; printf(\"%d %d\\n\",p.x,p.y);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 5 4.",
+      "expected_stdout": "5 4\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.034.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "5 4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 5 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.034.v2.check",
+        "question": "Which expression accesses x through struct Point *q?",
+        "options": [
+          "q.x",
+          "q->x",
+          "*q.x",
+          "q[x]"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The arrow combines dereference and member access.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "q->x equals (*q).x."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Define a record with an ID and a score and update only the score."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.035.v2",
+    "lesson_id": "kinetic.c.035.v2",
+    "planning_id": "plan.c.035",
+    "version": "1.0.0",
+    "skill_id": "c.structs",
+    "srs_concept_tag": "c.structs",
+    "title": "Unions",
+    "domain": "c",
+    "language": "c",
+    "description": "A union provides overlapping storage for its members, unlike a struct whose ordinary members occupy distinct regions.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unions",
+      "Design a tagged union that stores either an integer or a floating value."
+    ],
+    "concept_explanation": {
+      "title": "Unions",
+      "text": "A union provides overlapping storage for its members, unlike a struct whose ordinary members occupy distinct regions. Track which member was most recently stored. Portable beginner code should read that member, rather than depending on representation-specific reinterpretation."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nunion Value{int n; double real;};\nint main(void) {\n    union Value v; v.n=7; printf(\"%d\\n\",v.n);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
+      "expected_stdout": "7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.035.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "7",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.035.v2.check",
+        "question": "Why should a union used for alternative values have a separate tag?",
+        "options": [
+          "To make every member independently stored",
+          "To eliminate initialization",
+          "To guarantee all members have equal size",
+          "To identify which member represents the current value"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Only one alternative is logically active.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "A tag records which interpretation is intended."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Design a tagged union that stores either an integer or a floating value."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.036.v2",
+    "lesson_id": "kinetic.c.036.v2",
+    "planning_id": "plan.c.036",
+    "version": "1.0.0",
+    "skill_id": "c.structs",
+    "srs_concept_tag": "c.structs",
+    "title": "Enums",
+    "domain": "c",
+    "language": "c",
+    "description": "An enum names integral constants.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Enums",
+      "Use an enum to model allowed states of a booking and reject invalid transitions."
+    ],
+    "concept_explanation": {
+      "title": "Enums",
+      "text": "An enum names integral constants. In C17 the enumerator constants have type int. Explicit values can set a starting number; subsequent unassigned enumerators increase by one. Enum variables should follow a declared domain contract."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nenum State{PENDING=2,READY,DONE};\nint main(void) {\n    enum State s=READY; printf(\"%d\\n\",(int)s);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 3.",
+      "expected_stdout": "3\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.036.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "3",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.036.v2.check",
+        "question": "What integer constant is DONE?",
+        "options": [
+          "4",
+          "5",
+          "2",
+          "3"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Advance one after READY.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "DONE is four."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Use an enum to model allowed states of a booking and reject invalid transitions."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.037.v2",
+    "lesson_id": "kinetic.c.037.v2",
+    "planning_id": "plan.c.037",
+    "version": "1.0.0",
+    "skill_id": "c.structs",
+    "srs_concept_tag": "c.structs",
+    "title": "Typedef",
+    "domain": "c",
+    "language": "c",
+    "description": "typedef creates an alias for an existing type, not a new distinct incompatible type.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Typedef",
+      "Create a typedef for a struct and compare declarations before and after the alias."
+    ],
+    "concept_explanation": {
+      "title": "Typedef",
+      "text": "typedef creates an alias for an existing type, not a new distinct incompatible type. It can simplify declarations and clarify intent, but can hide pointer qualifiers, so inspect the aliased type."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\ntypedef struct {int id; int score;} Student;\nint main(void) {\n    Student s={7,90}; printf(\"%d\\n\",s.score);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 90.",
+      "expected_stdout": "90\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.037.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "90",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 90."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.037.v2.check",
+        "question": "Does typedef int Count create an integer type incompatible with int?",
+        "options": [
+          "Only on 64-bit machines",
+          "Yes always",
+          "No, it aliases int",
+          "Only inside functions"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "An alias does not introduce a new type.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Count denotes int."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Create a typedef for a struct and compare declarations before and after the alias."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.038.v2",
+    "lesson_id": "kinetic.c.038.v2",
+    "planning_id": "plan.c.038",
+    "version": "1.0.0",
+    "skill_id": "c.structs",
+    "srs_concept_tag": "c.structs",
+    "title": "Padding",
+    "domain": "c",
+    "language": "c",
+    "description": "A compiler may insert padding between or after struct members to satisfy alignment requirements.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Padding",
+      "Measure sizeof and offsetof for two field orders on your compiler without assuming a universal layout."
+    ],
+    "concept_explanation": {
+      "title": "Padding",
+      "text": "A compiler may insert padding between or after struct members to satisfy alignment requirements. Do not assume sizeof struct equals the sum of member sizes. Use sizeof and offsetof for actual layout; serialize fields explicitly for portable formats."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nstruct Record {char flag; int count;};\nint main(void) {\n    printf(\"%d\\n\",sizeof(struct Record)>=sizeof(char)+sizeof(int));\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 1.",
+      "expected_stdout": "1\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.038.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "-1",
+          "Undefined behavior for this valid example",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.038.v2.check",
+        "question": "Why is dumping raw struct bytes a poor portable interchange format?",
+        "options": [
+          "Padding and representation can differ between implementations",
+          "All structs have exactly two bytes",
+          "Structs cannot contain integers",
+          "sizeof is always zero"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Storage layout is implementation-dependent.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Padding, byte order and member representation can vary."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Measure sizeof and offsetof for two field orders on your compiler without assuming a universal layout."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.objects.01.v2",
+    "lesson_id": "kinetic.c.objects.01.v2",
+    "planning_id": "expand.c.objects.01",
+    "version": "1.0.0",
+    "skill_id": "c.structs",
+    "srs_concept_tag": "c.structs",
+    "title": "Designated initializers",
+    "domain": "c",
+    "language": "c",
+    "description": "C designated initializers name members explicitly with .member=value.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Designated initializers",
+      "Initialize a configuration struct using named members and document intentional zero defaults."
+    ],
+    "concept_explanation": {
+      "title": "Designated initializers",
+      "text": "C designated initializers name members explicitly with .member=value. Unspecified members are initialized as if they had static storage duration, so omitted arithmetic fields become zero. This avoids depending on declaration order."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nstruct Item {int id,quantity,price;};\nint main(void) {\n    struct Item x={.price=8,.id=3}; printf(\"%d %d %d\\n\",x.id,x.quantity,x.price);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 3 0 8.",
+      "expected_stdout": "3 0 8\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.objects.01.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "3 0 8",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 3 0 8."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.objects.01.v2.check",
+        "question": "What is x.quantity?",
+        "options": [
+          "0",
+          "3",
+          "8",
+          "Undefined"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The omitted field is an arithmetic member of an initialized aggregate.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "It is zero-initialized."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Initialize a configuration struct using named members and document intentional zero defaults."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.objects.02.v2",
+    "lesson_id": "kinetic.c.objects.02.v2",
+    "planning_id": "expand.c.objects.02",
+    "version": "1.0.0",
+    "skill_id": "c.structs",
+    "srs_concept_tag": "c.structs",
+    "title": "Pass struct by value versus pointer",
+    "domain": "c",
+    "language": "c",
+    "description": "Passing a struct by value copies its member values into a parameter.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pass struct by value versus pointer",
+      "Implement a read-only total function and a separate mutating update function."
+    ],
+    "concept_explanation": {
+      "title": "Pass struct by value versus pointer",
+      "text": "Passing a struct by value copies its member values into a parameter. Passing a pointer permits caller-visible modification of the original struct. Use const pointer access for read-only functions when suitable."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nstruct Pair{int x,y;};\nstatic void change(struct Pair *p){p->x+=3;}\nint main(void) {\n    struct Pair p={2,8}; change(&p); printf(\"%d %d\\n\",p.x,p.y);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 5 8.",
+      "expected_stdout": "5 8\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.objects.02.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "5 8",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 5 8."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.objects.02.v2.check",
+        "question": "If change accepted struct Pair p and modified p.x instead, caller x would be?",
+        "options": [
+          "8",
+          "0",
+          "2",
+          "5"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The value parameter is a copy.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The caller's object would remain unchanged."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Implement a read-only total function and a separate mutating update function."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.objects.03.v2",
+    "lesson_id": "kinetic.c.objects.03.v2",
+    "planning_id": "expand.c.objects.03",
+    "version": "1.0.0",
+    "skill_id": "c.type_casting_c",
+    "srs_concept_tag": "c.type_casting_c",
+    "title": "Use size_t for object sizes",
+    "domain": "c",
+    "language": "c",
+    "description": "sizeof yields size_t, an unsigned integer type suitable for object sizes.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use size_t for object sizes",
+      "Write a capacity check that reserves one extra byte for a terminator."
+    ],
+    "concept_explanation": {
+      "title": "Use size_t for object sizes",
+      "text": "sizeof yields size_t, an unsigned integer type suitable for object sizes. Use %zu to print it. When subtracting unsigned sizes, check ordering first to avoid wraparound; use element sizes rather than hard-coded byte counts."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    char a[12]; size_t capacity=sizeof a; size_t used=5; printf(\"%zu\\n\",capacity-used);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
+      "expected_stdout": "7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.objects.03.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "7",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.objects.03.v2.check",
+        "question": "What happens if unsigned used exceeds capacity and you subtract anyway?",
+        "options": [
+          "Compiler always rejects it",
+          "The result becomes a negative signed number automatically",
+          "Unsigned arithmetic can wrap to a large value",
+          "Always zero"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The arithmetic is unsigned.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Check used<=capacity before subtraction."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Write a capacity check that reserves one extra byte for a terminator."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.039.v2",
+    "lesson_id": "kinetic.c.039.v2",
+    "planning_id": "plan.c.039",
+    "version": "1.0.0",
+    "skill_id": "c.dynamic_memory",
+    "srs_concept_tag": "c.dynamic_memory",
+    "title": "Malloc",
+    "domain": "c",
+    "language": "c",
+    "description": "malloc allocates a requested number of bytes and returns a pointer or null on failure.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Malloc",
+      "Allocate n ints with a checked size and compute their sum after initialization."
+    ],
+    "concept_explanation": {
+      "title": "Malloc",
+      "text": "malloc allocates a requested number of bytes and returns a pointer or null on failure. The contents are not initialized. Use sizeof *p, check the returned pointer, initialize objects before reading and free the allocation when finished."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=malloc(3*sizeof *p); if(!p)return EXIT_FAILURE; for(int i=0;i<3;i++)p[i]=i+2; printf(\"%d\\n\",p[0]+p[2]); free(p);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 6.",
+      "expected_stdout": "6\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.039.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "6"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 6."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.039.v2.check",
+        "question": "Can the program assume malloc returns zero-filled int elements?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if sizeof(int)==4",
+          "Only for three elements"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Allocation and initialization are different.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Explicitly assign values before reading."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Allocate n ints with a checked size and compute their sum after initialization."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.040.v2",
+    "lesson_id": "kinetic.c.040.v2",
+    "planning_id": "plan.c.040",
+    "version": "1.0.0",
+    "skill_id": "c.dynamic_memory",
+    "srs_concept_tag": "c.dynamic_memory",
+    "title": "Calloc",
+    "domain": "c",
+    "language": "c",
+    "description": "calloc allocates storage for a count and element size and initializes all bits to zero.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Calloc",
+      "Use calloc for an integer frequency array and update selected counters."
+    ],
+    "concept_explanation": {
+      "title": "Calloc",
+      "text": "calloc allocates storage for a count and element size and initializes all bits to zero. For int objects this represents zero; do not generalize zero bytes to every pointer or floating representation. Check allocation success."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=calloc(4,sizeof *p); if(!p)return EXIT_FAILURE; printf(\"%d %d\\n\",p[0],p[3]); free(p);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 0 0.",
+      "expected_stdout": "0 0\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.040.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "0 0",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 0 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.040.v2.check",
+        "question": "Which function explicitly provides zero-initialized allocated bytes?",
+        "options": [
+          "calloc",
+          "realloc always",
+          "free",
+          "malloc"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The function name combines count and allocation.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "calloc sets the allocated bytes to zero."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Use calloc for an integer frequency array and update selected counters."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.041.v2",
+    "lesson_id": "kinetic.c.041.v2",
+    "planning_id": "plan.c.041",
+    "version": "1.0.0",
+    "skill_id": "c.dynamic_memory",
+    "srs_concept_tag": "c.dynamic_memory",
+    "title": "Realloc",
+    "domain": "c",
+    "language": "c",
+    "description": "realloc can resize an allocation and may move it.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Realloc",
+      "Resize a buffer with explicit logical length and initialize newly added elements."
+    ],
+    "concept_explanation": {
+      "title": "Realloc",
+      "text": "realloc can resize an allocation and may move it. For a positive new size, failure leaves the original allocation valid. Use a temporary pointer, check success, then replace the old pointer. Newly added bytes are not initialized by realloc."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=malloc(2*sizeof *p); if(!p)return EXIT_FAILURE; p[0]=4;p[1]=7; int *q=realloc(p,3*sizeof *p); if(!q){free(p);return EXIT_FAILURE;} p=q;p[2]=9;printf(\"%d\\n\",p[0]+p[1]+p[2]);free(p);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 20.",
+      "expected_stdout": "20\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.041.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "20",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 20."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.041.v2.check",
+        "question": "What is preserved after a successful grow operation?",
+        "options": [
+          "Every new byte is zero",
+          "The address must stay unchanged",
+          "Existing bytes up to the old size",
+          "All old pointer aliases remain valid"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The allocation may move, but existing contents are preserved.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The old prefix survives; aliases must not be used after relocation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Resize a buffer with explicit logical length and initialize newly added elements."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.042.v2",
+    "lesson_id": "kinetic.c.042.v2",
+    "planning_id": "plan.c.042",
+    "version": "1.0.0",
+    "skill_id": "c.dynamic_memory",
+    "srs_concept_tag": "c.dynamic_memory",
+    "title": "Free",
+    "domain": "c",
+    "language": "c",
+    "description": "free releases a live allocation obtained through a compatible allocator.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Free",
+      "List the cleanup paths for a function that allocates two buffers and can fail after the first."
+    ],
+    "concept_explanation": {
+      "title": "Free",
+      "text": "free releases a live allocation obtained through a compatible allocator. After release, do not dereference or free the old pointer again. Setting the owning pointer to NULL helps prevent accidental reuse of that variable but does not repair other aliases."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\nint main(void) {\n    int *p=malloc(sizeof *p); if(!p)return EXIT_FAILURE; *p=6; printf(\"%d\\n\",*p); free(p); p=NULL; free(p);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 6.",
+      "expected_stdout": "6\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.042.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "6",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 6."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.042.v2.check",
+        "question": "What does free(NULL) do?",
+        "options": [
+          "Resets all aliases",
+          "Always crashes",
+          "Does nothing",
+          "Allocates one byte"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "NULL is an explicitly allowed argument to free.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "It has no effect."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "List the cleanup paths for a function that allocates two buffers and can fail after the first."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.043.v2",
+    "lesson_id": "kinetic.c.043.v2",
+    "planning_id": "plan.c.043",
+    "version": "1.0.0",
+    "skill_id": "coding.memory_model",
+    "srs_concept_tag": "coding.memory_model",
+    "title": "Lifetime",
+    "domain": "c",
+    "language": "c",
+    "description": "An object's lifetime determines when it exists and may be accessed.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Lifetime",
+      "Compare returning a value, a pointer to caller storage and a newly allocated object."
+    ],
+    "concept_explanation": {
+      "title": "Lifetime",
+      "text": "An object's lifetime determines when it exists and may be accessed. Automatic local objects end their lifetime when their block exits; allocated objects live until released. Return a value or use caller-provided storage instead of returning an address to an expired automatic local."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nstatic int make_value(void){int local=12;return local;}\nint main(void) {\n    int n=make_value(); printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 12.",
+      "expected_stdout": "12\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.043.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "12"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 12."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.043.v2.check",
+        "question": "Why is returning &local from make_value unsafe if local is automatic?",
+        "options": [
+          "Its lifetime ends when the function returns",
+          "Its integer value is always zero",
+          "Pointers cannot be returned",
+          "Every local has static storage"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The pointed-to object no longer exists.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The address does not extend the object's lifetime."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Compare returning a value, a pointer to caller storage and a newly allocated object."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.044.v2",
+    "lesson_id": "kinetic.c.044.v2",
+    "planning_id": "plan.c.044",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Undefined behavior",
+    "domain": "c",
+    "language": "c",
+    "description": "Undefined behavior means the C standard imposes no requirements on that execution.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Undefined behavior",
+      "Repair an unsafe access by defining and checking its index contract."
+    ],
+    "concept_explanation": {
+      "title": "Undefined behavior",
+      "text": "Undefined behavior means the C standard imposes no requirements on that execution. It is not guaranteed to crash or produce a predictable value. Avoid it by establishing preconditions before operations, such as checking a divisor or array index."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    int a[]={4,8}; size_t i=2; if(i<sizeof a/sizeof a[0])printf(\"%d\\n\",a[i]);else puts(\"invalid\");\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: invalid.",
+      "expected_stdout": "invalid\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.044.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "invalid",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: invalid."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.044.v2.check",
+        "question": "What should a student predict for a C program that dereferences an out-of-bounds array pointer?",
+        "options": [
+          "Always a crash",
+          "No portable result is guaranteed",
+          "Always the next array element",
+          "Always zero"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The standard does not specify the behavior.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Undefined behavior is not a deterministic output question."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Repair an unsafe access by defining and checking its index contract."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.045.v2",
+    "lesson_id": "kinetic.c.045.v2",
+    "planning_id": "plan.c.045",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Buffer bounds",
+    "domain": "c",
+    "language": "c",
+    "description": "Buffer bounds are measured in actual capacity and element count.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Buffer bounds",
+      "Use snprintf to format an identifier and reject truncation."
+    ],
+    "concept_explanation": {
+      "title": "Buffer bounds",
+      "text": "Buffer bounds are measured in actual capacity and element count. A C string also needs a terminator. Before copying or formatting into a fixed buffer, check the return status and the resulting length contract."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nstatic void bounded_format(const char *text) {\n    char b[4];\n    int n=snprintf(b,sizeof b,\"%s\",text);\n    if(n>=0) printf(\"%s %d\\n\",b,n);\n}\nint main(void) {\n    bounded_format(\"abcde\");\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: abc 5.",
+      "expected_stdout": "abc 5\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.045.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "abc 5",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: abc 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.045.v2.check",
+        "question": "What does snprintf return here on success?",
+        "options": [
+          "Always sizeof buffer",
+          "Always zero",
+          "Stored character count only",
+          "The number that would have been written excluding the terminator"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The full desired text has five letters.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The return value reports required length, so n>=capacity detects truncation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Use snprintf to format an identifier and reject truncation."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.memory.01.v2",
+    "lesson_id": "kinetic.c.memory.01.v2",
+    "planning_id": "expand.c.memory.01",
+    "version": "1.0.0",
+    "skill_id": "c.dynamic_memory",
+    "srs_concept_tag": "c.dynamic_memory",
+    "title": "Allocation size overflow guard",
+    "domain": "c",
+    "language": "c",
+    "description": "Before allocating count×element_size bytes, guard against unsigned multiplication overflow.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Allocation size overflow guard",
+      "Implement a checked allocator that handles zero count explicitly."
+    ],
+    "concept_explanation": {
+      "title": "Allocation size overflow guard",
+      "text": "Before allocating count×element_size bytes, guard against unsigned multiplication overflow. For a positive element size, count>SIZE_MAX/element_size means the product cannot fit in size_t. Check before performing the multiplication."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdint.h>\n#include <stddef.h>\nint main(void) {\n    size_t n=SIZE_MAX; size_t elem=2; puts(n>SIZE_MAX/elem?\"too large\":\"fits\");\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: too large.",
+      "expected_stdout": "too large\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.memory.01.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "too large",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: too large."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.memory.01.v2.check",
+        "question": "Which test guards n*sizeof *p before allocation when sizeof *p>0?",
+        "options": [
+          "n<sizeof *p",
+          "n>SIZE_MAX/sizeof *p",
+          "n*sizeof *p>SIZE_MAX after multiplication",
+          "n==0 always"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare using division before multiplying.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The division-based guard avoids the overflowing product itself."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Implement a checked allocator that handles zero count explicitly."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.memory.02.v2",
+    "lesson_id": "kinetic.c.memory.02.v2",
+    "planning_id": "expand.c.memory.02",
+    "version": "1.0.0",
+    "skill_id": "c.dynamic_memory",
+    "srs_concept_tag": "c.dynamic_memory",
+    "title": "Retain original pointer on realloc failure",
+    "domain": "c",
+    "language": "c",
+    "description": "Never overwrite the sole owning pointer directly with realloc's result when requesting a positive size.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Retain original pointer on realloc failure",
+      "Add an explicit failure status to a grow-buffer function."
+    ],
+    "concept_explanation": {
+      "title": "Retain original pointer on realloc failure",
+      "text": "Never overwrite the sole owning pointer directly with realloc's result when requesting a positive size. A null return signals failure while the original remains allocated. Keep the old pointer until success is known."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=malloc(sizeof *p); if(!p)return EXIT_FAILURE; *p=11; int *q=realloc(p,2*sizeof *p); if(q)p=q; printf(\"%d\\n\",p[0]);free(p);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 11.",
+      "expected_stdout": "11\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.memory.02.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "11"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 11."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.memory.02.v2.check",
+        "question": "If a positive-size realloc fails, what must happen to p?",
+        "options": [
+          "Discard p without freeing it",
+          "Preserve the original allocation for use or cleanup",
+          "Assume p is NULL automatically",
+          "Dereference q"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Failure does not free the original allocation.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The original owner must retain responsibility."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Add an explicit failure status to a grow-buffer function."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.memory.03.v2",
+    "lesson_id": "kinetic.c.memory.03.v2",
+    "planning_id": "expand.c.memory.03",
+    "version": "1.0.0",
+    "skill_id": "c.dynamic_memory",
+    "srs_concept_tag": "c.dynamic_memory",
+    "title": "Ownership and single cleanup path",
+    "domain": "c",
+    "language": "c",
+    "description": "Ownership describes which code must release an allocation.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Ownership and single cleanup path",
+      "Draw ownership and cleanup for a function that creates a dynamically allocated result."
+    ],
+    "concept_explanation": {
+      "title": "Ownership and single cleanup path",
+      "text": "Ownership describes which code must release an allocation. Initialize owner pointers to NULL and use a shared cleanup path so partial failure does not leak resources. Avoid freeing borrowed pointers unless the contract transfers ownership."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\nint main(void) {\n    int *a=NULL,*b=NULL; int status=EXIT_FAILURE; a=malloc(sizeof *a); if(!a)goto cleanup; b=malloc(sizeof *b); if(!b)goto cleanup; *a=2;*b=5;printf(\"%d\\n\",*a+*b);status=EXIT_SUCCESS; cleanup: free(b);free(a);return status;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
+      "expected_stdout": "7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.memory.03.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "7",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.memory.03.v2.check",
+        "question": "If the second allocation fails, which allocation still requires cleanup?",
+        "options": [
+          "Only the first successful allocation",
+          "Only b although it is NULL",
+          "Every borrowed object",
+          "Neither"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The first allocation already exists.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Cleanup frees a and safely ignores null b."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Draw ownership and cleanup for a function that creates a dynamically allocated result."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.memory.04.v2",
+    "lesson_id": "kinetic.c.memory.04.v2",
+    "planning_id": "expand.c.memory.04",
+    "version": "1.0.0",
+    "skill_id": "c.dynamic_memory",
+    "srs_concept_tag": "c.dynamic_memory",
+    "title": "Initialize allocated elements",
+    "domain": "c",
+    "language": "c",
+    "description": "Allocated int storage must be initialized before reading its elements.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Initialize allocated elements",
+      "Extend the initialized prefix by one element and update used only after writing it."
+    ],
+    "concept_explanation": {
+      "title": "Initialize allocated elements",
+      "text": "Allocated int storage must be initialized before reading its elements. Write every intended slot before using it, or use calloc when zero initialization matches the contract. Keep initialized length distinct from capacity."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\nint main(void) {\n    int *a=malloc(4*sizeof *a); if(!a)return EXIT_FAILURE; size_t used=2; a[0]=3;a[1]=8; int sum=0;for(size_t i=0;i<used;i++)sum+=a[i];printf(\"%d\\n\",sum);free(a);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 11.",
+      "expected_stdout": "11\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.memory.04.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "11",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 11."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.memory.04.v2.check",
+        "question": "Why does the loop stop at used rather than four?",
+        "options": [
+          "Array index four is always valid",
+          "To skip the first two",
+          "Only two elements have been initialized",
+          "malloc initializes only the last two"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Capacity is not initialized length.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The last two allocated slots were never assigned."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Extend the initialized prefix by one element and update used only after writing it."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.046.v2",
+    "lesson_id": "kinetic.c.046.v2",
+    "planning_id": "plan.c.046",
+    "version": "1.0.0",
+    "skill_id": "c.preprocessor",
+    "srs_concept_tag": "c.preprocessor",
+    "title": "Preprocessor",
+    "domain": "c",
+    "language": "c",
+    "description": "The preprocessor handles directives before ordinary C translation.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Preprocessor",
+      "Build with FEATURE set to zero and compare the compiled behavior."
+    ],
+    "concept_explanation": {
+      "title": "Preprocessor",
+      "text": "The preprocessor handles directives before ordinary C translation. Conditional compilation selects text according to macro definitions; a macro is not a runtime variable. Keep configurations explicit and test each supported branch."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#define FEATURE 1\nint main(void) {\n    #if FEATURE\n    puts(\"enabled\");\n#else\n    puts(\"disabled\");\n#endif\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: enabled.",
+      "expected_stdout": "enabled\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.046.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "enabled",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: enabled."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.046.v2.check",
+        "question": "When is #if FEATURE evaluated?",
+        "options": [
+          "By malloc",
+          "During preprocessing",
+          "At every runtime iteration",
+          "After the program exits"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The directive selects source before compilation.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The excluded branch is not compiled as ordinary code."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Build with FEATURE set to zero and compare the compiled behavior."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.047.v2",
+    "lesson_id": "kinetic.c.047.v2",
+    "planning_id": "plan.c.047",
+    "version": "1.0.0",
+    "skill_id": "c.preprocessor",
+    "srs_concept_tag": "c.preprocessor",
+    "title": "Macros",
+    "domain": "c",
+    "language": "c",
+    "description": "Function-like macros substitute tokens.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Macros",
+      "Replace the macro with a typed static inline function and compare calls."
+    ],
+    "concept_explanation": {
+      "title": "Macros",
+      "text": "Function-like macros substitute tokens. Parenthesize parameters and the complete replacement expression to avoid precedence errors. Even parenthesized macros can evaluate an argument multiple times; prefer an inline function for side-effecting expressions."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#define SQUARE(x) ((x)*(x))\nint main(void) {\n    int n=3; printf(\"%d\\n\",SQUARE(n+1));\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 16.",
+      "expected_stdout": "16\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.047.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "16"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 16."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.047.v2.check",
+        "question": "Why avoid SQUARE(i++)?",
+        "options": [
+          "The macro can evaluate i++ twice",
+          "Macro arguments are never evaluated",
+          "It always returns zero",
+          "It is the same as a safe function call"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the replacement tokens.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The expression would contain two modifications of i with no required sequencing."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Replace the macro with a typed static inline function and compare calls."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.049.v2",
+    "lesson_id": "kinetic.c.049.v2",
+    "planning_id": "plan.c.049",
+    "version": "1.0.0",
+    "skill_id": "c.file_io_c",
+    "srs_concept_tag": "c.file_io_c",
+    "title": "File IO",
+    "domain": "c",
+    "language": "c",
+    "description": "File I/O uses a FILE* stream and checks operation results.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "File IO",
+      "Handle an open failure, a malformed record and successful input separately."
+    ],
+    "concept_explanation": {
+      "title": "File IO",
+      "text": "File I/O uses a FILE* stream and checks operation results. Open a stream, write or read, and close it when finished. This example uses tmpfile so it does not require a pre-existing external file."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    FILE *f=tmpfile(); if(!f)return EXIT_FAILURE; if(fputs(\"7 9\",f)==EOF){fclose(f);return EXIT_FAILURE;} rewind(f); int a=0,b=0; if(fscanf(f,\"%d %d\",&a,&b)==2)printf(\"%d\\n\",a+b); fclose(f);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 16.",
+      "expected_stdout": "16\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.049.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "16",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 16."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.049.v2.check",
+        "question": "What does rewind(f) do here?",
+        "options": [
+          "Deletes the stream contents",
+          "Changes all digits to zero",
+          "Closes f",
+          "Moves the stream position back to the beginning"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Reading must start where the written text begins.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "rewind resets the file position."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Handle an open failure, a malformed record and successful input separately."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.050.v2",
+    "lesson_id": "kinetic.c.050.v2",
+    "planning_id": "plan.c.050",
+    "version": "1.0.0",
+    "skill_id": "coding.error_handling",
+    "srs_concept_tag": "coding.error_handling",
+    "title": "Error handling",
+    "domain": "c",
+    "language": "c",
+    "description": "C APIs communicate errors through documented return values and sometimes errno.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Error handling",
+      "Define an integer parser that distinguishes malformed input, range error and valid zero."
+    ],
+    "concept_explanation": {
+      "title": "Error handling",
+      "text": "C APIs communicate errors through documented return values and sometimes errno. Check the return value first. errno is meaningful only when the specific API indicates it is relevant; a prior error can leave a nonzero value behind."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\nint main(void) {\n    errno=0; char *end; const char *s=\"x\"; long v=strtol(s,&end,10); (void)v; puts(end==s?\"invalid\":\"ok\");\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: invalid.",
+      "expected_stdout": "invalid\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.050.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "invalid",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: invalid."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.050.v2.check",
+        "question": "Which condition detects that strtol consumed no digits?",
+        "options": [
+          "v==0 always",
+          "*s==0 always",
+          "end==s",
+          "errno!=0 always"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The end pointer identifies where conversion stopped.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "No conversion leaves end at the original pointer."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Define an integer parser that distinguishes malformed input, range error and valid zero."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.051.v2",
+    "lesson_id": "kinetic.c.051.v2",
+    "planning_id": "plan.c.051",
+    "version": "1.0.0",
+    "skill_id": "c.bitwise_operations_c",
+    "srs_concept_tag": "c.bitwise_operations_c",
+    "title": "Bit operations",
+    "domain": "c",
+    "language": "c",
+    "description": "Unsigned bitwise operations manipulate bit patterns.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bit operations",
+      "Implement set, clear and test operations for three flags."
+    ],
+    "concept_explanation": {
+      "title": "Bit operations",
+      "text": "Unsigned bitwise operations manipulate bit patterns. Use a correctly typed mask, check shift counts against the type width, and distinguish setting from toggling bits. Bitwise AND can test whether selected bits are present."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\nint main(void) {\n    unsigned flags=2u; flags|=4u; flags^=2u; printf(\"%u\\n\",flags);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 4.",
+      "expected_stdout": "4\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.051.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "4",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.051.v2.check",
+        "question": "Which operation clears bits selected by mask?",
+        "options": [
+          "flags && mask",
+          "flags | mask",
+          "flags ^ mask always",
+          "flags & ~mask"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Complement the selection mask then retain other bits.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "AND with the complement clears selected positions."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Implement set, clear and test operations for three flags."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.052.v2",
+    "lesson_id": "kinetic.c.052.v2",
+    "planning_id": "plan.c.052",
+    "version": "1.0.0",
+    "skill_id": "coding.data_structures",
+    "srs_concept_tag": "coding.data_structures",
+    "title": "Linked lists",
+    "domain": "c",
+    "language": "c",
+    "description": "A singly linked list represents a sequence of nodes connected by next pointers.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Linked lists",
+      "Draw a three-node list and explain how to insert a new head without losing the old list."
+    ],
+    "concept_explanation": {
+      "title": "Linked lists",
+      "text": "A singly linked list represents a sequence of nodes connected by next pointers. Each node may be separately allocated or, as here, live in local storage during traversal. End at NULL and never follow a dangling next pointer."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nstruct Node{int value;struct Node *next;};\nint main(void) {\n    struct Node b={8,NULL},a={3,&b}; int sum=0;for(struct Node *p=&a;p;p=p->next)sum+=p->value;printf(\"%d\\n\",sum);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 11.",
+      "expected_stdout": "11\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.052.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "11"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 11."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.052.v2.check",
+        "question": "What marks the end of this list?",
+        "options": [
+          "A node value of zero",
+          "A NULL next pointer",
+          "A negative count",
+          "An array length"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The final node has no successor.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "NULL terminates traversal."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Draw a three-node list and explain how to insert a new head without losing the old list."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.053.v2",
+    "lesson_id": "kinetic.c.053.v2",
+    "planning_id": "plan.c.053",
+    "version": "1.0.0",
+    "skill_id": "coding.data_structures",
+    "srs_concept_tag": "coding.data_structures",
+    "title": "Stacks",
+    "domain": "c",
+    "language": "c",
+    "description": "A stack implements last-in-first-out behavior.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stacks",
+      "Implement push/pop status results and test full and empty states."
+    ],
+    "concept_explanation": {
+      "title": "Stacks",
+      "text": "A stack implements last-in-first-out behavior. In an array-backed stack, maintain size as the next free index, check capacity before push and check nonempty before pop. The physical array does not shrink on pop."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    int a[3]; size_t size=0; a[size++]=4;a[size++]=9;int popped=a[--size];printf(\"%d %zu\\n\",popped,size);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 9 1.",
+      "expected_stdout": "9 1\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.053.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "9 1",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 9 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.053.v2.check",
+        "question": "What is popped next if the stack is still nonempty?",
+        "options": [
+          "9",
+          "0",
+          "Undefined always",
+          "4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The last remaining pushed value is four.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "LIFO returns four next."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Implement push/pop status results and test full and empty states."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.054.v2",
+    "lesson_id": "kinetic.c.054.v2",
+    "planning_id": "plan.c.054",
+    "version": "1.0.0",
+    "skill_id": "coding.data_structures",
+    "srs_concept_tag": "coding.data_structures",
+    "title": "Queues",
+    "domain": "c",
+    "language": "c",
+    "description": "A circular array queue implements FIFO with a head and a logical count.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Queues",
+      "Implement enqueue and dequeue with a count, including wraparound and full-buffer tests."
+    ],
+    "concept_explanation": {
+      "title": "Queues",
+      "text": "A circular array queue implements FIFO with a head and a logical count. Compute insertion index as (head+count)%capacity for nonzero capacity. After removal advance head modulo capacity. Check full and empty explicitly."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    int a[3]={0}; size_t head=2,count=0; a[(head+count)%3]=7;count++;a[(head+count)%3]=5;count++;int first=a[head];head=(head+1)%3;count--;printf(\"%d %d\\n\",first,a[head]);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7 5.",
+      "expected_stdout": "7 5\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.054.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "7 5",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.054.v2.check",
+        "question": "What index follows head=2 in capacity three?",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Advance then reduce modulo three.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The next index wraps to zero."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Implement enqueue and dequeue with a count, including wraparound and full-buffer tests."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.055.v2",
+    "lesson_id": "kinetic.c.055.v2",
+    "planning_id": "plan.c.055",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Debugging",
+    "domain": "c",
+    "language": "c",
+    "description": "Debugging starts with a reproducible mismatch, not random edits.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Debugging",
+      "Create a minimal failing input for the buggy bound and then test the repair."
+    ],
+    "concept_explanation": {
+      "title": "Debugging",
+      "text": "Debugging starts with a reproducible mismatch, not random edits. Check the first divergent state against the intended invariant. Add diagnostics or assertions, then fix the cause and preserve the failing case as a regression test."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    int a[]={2,5,7};int sum=0;for(size_t i=0;i<sizeof a/sizeof a[0];i++)sum+=a[i];printf(\"%d\\n\",sum);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 14.",
+      "expected_stdout": "14\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.055.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "14",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 14."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.055.v2.check",
+        "question": "If a buggy loop used i<length−1, what would it omit here?",
+        "options": [
+          "All values",
+          "2",
+          "5",
+          "7"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The final index would never be visited.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "Seven is the last element."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Create a minimal failing input for the buggy bound and then test the repair."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.056.v2",
+    "lesson_id": "kinetic.c.056.v2",
+    "planning_id": "plan.c.056",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Unit testing",
+    "domain": "c",
+    "language": "c",
+    "description": "A unit test checks a small function against an independently derived expectation.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unit testing",
+      "Add tests for minimum, equality and negative inputs using contract-derived expected values."
+    ],
+    "concept_explanation": {
+      "title": "Unit testing",
+      "text": "A unit test checks a small function against an independently derived expectation. Include ordinary cases and boundaries. C assert checks its condition unless disabled with NDEBUG; tests should be compiled without that macro."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <assert.h>\nstatic int max2(int a,int b){return a>b?a:b;}\nint main(void) {\n    assert(max2(2,5)==5);assert(max2(-7,-2)==-2);assert(max2(4,4)==4);puts(\"tests passed\");\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: tests passed.",
+      "expected_stdout": "tests passed\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.056.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "tests passed"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: tests passed."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.056.v2.check",
+        "question": "Which test exposes a wrong max2 implementation returning zero for every negative input?",
+        "options": [
+          "max2(1,2)",
+          "max2(-7,-2)",
+          "max2(0,0)",
+          "max2(5,5)"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Both arguments must be negative.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The correct maximum is −2, not zero."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Add tests for minimum, equality and negative inputs using contract-derived expected values."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.testing.01.v2",
+    "lesson_id": "kinetic.c.testing.01.v2",
+    "planning_id": "expand.c.testing.01",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Use assert for regression checks",
+    "domain": "c",
+    "language": "c",
+    "description": "assert is useful for internal invariants and regression tests.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use assert for regression checks",
+      "Move side effects outside assertions and test both debug and release configurations."
+    ],
+    "concept_explanation": {
+      "title": "Use assert for regression checks",
+      "text": "assert is useful for internal invariants and regression tests. It must not contain required side effects because the expression may not execute when NDEBUG is defined. Use ordinary error checks for required production validation."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <assert.h>\nint main(void) {\n    int n=4;assert(n>0);n+=3;assert(n==7);printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
+      "expected_stdout": "7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.testing.01.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "7",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.testing.01.v2.check",
+        "question": "Why should assert(++n>0) not perform a required increment?",
+        "options": [
+          "Increment is forbidden in all expressions",
+          "assert always returns n",
+          "It changes n to a pointer",
+          "NDEBUG can remove evaluation of the assertion"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Consider a build with assertions disabled.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "A required side effect could disappear."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Move side effects outside assertions and test both debug and release configurations."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.testing.02.v2",
+    "lesson_id": "kinetic.c.testing.02.v2",
+    "planning_id": "expand.c.testing.02",
+    "version": "1.0.0",
+    "skill_id": "coding.error_handling",
+    "srs_concept_tag": "coding.error_handling",
+    "title": "Separate error status and output value",
+    "domain": "c",
+    "language": "c",
+    "description": "Separate status from output when every possible numeric result is valid.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate error status and output value",
+      "Test valid zero, invalid divisor and the INT_MIN/−1 case separately."
+    ],
+    "concept_explanation": {
+      "title": "Separate error status and output value",
+      "text": "Separate status from output when every possible numeric result is valid. A function may return a Boolean success status and write the result through an output parameter only on success. This avoids ambiguous numeric sentinels."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <limits.h>\n#include <stdbool.h>\nstatic bool quotient(int a,int b,int *out){if(!out||b==0||(a==INT_MIN&&b==-1))return false;*out=a/b;return true;}\nint main(void) {\n    int result=99;bool ok=quotient(0,3,&result);printf(\"%d %d\\n\",(int)ok,result);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 1 0.",
+      "expected_stdout": "1 0\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.testing.02.v2.practice",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "1 0",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual output statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 1 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.testing.02.v2.check",
+        "question": "What is status for quotient(7,0,&result)?",
+        "options": [
+          "true with seven",
+          "Undefined because the guarded division still executes",
+          "true with zero",
+          "false"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The zero-divisor check precedes division.",
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
+        ],
+        "explanation": "The function returns failure without writing the result."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Test valid zero, invalid divisor and the INT_MIN/−1 case separately."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  }
+]

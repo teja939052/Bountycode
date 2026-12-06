@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Plus, Minus, Terminal, Calculator, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
@@ -41,21 +41,24 @@ export function MathSlider({
   const [completed, setCompleted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [localSession, setLocalSession] = useState<{id:string;student:string}|null>(null);
+  const sid = sessionId || localSession?.id;
+  const student = sessionStudentId || localSession?.student;
   useEffect(() => {
     const init = async () => {
       try {
         if (sessionId && sessionStudentId) return;
         const started = await api.lessonRuntime.startSession(skillId);
-        setSessionId(started.session_id);
+        setLocalSession({id:started.session_id,student:started.student_id});
         const view = await api.lessonRuntime.getSimulationView(
           started.session_id,
           started.student_id,
           `${skillId}_step_0`
         );
-        if (view.view.current_value !== undefined) {
+        if (typeof view.view.current_value === "number") {
           setCurrentValue(view.view.current_value);
         }
-        if (view.view.base_value !== undefined) {
+        if (typeof view.view.base_value === "number") {
           setBaseValue(view.view.base_value);
         }
       } catch {
@@ -68,7 +71,7 @@ export function MathSlider({
 
   const handleAction = useCallback(
     async (action: string, payload: Record<string, unknown> = {}) => {
-      if (!sessionId) {
+      if (!sid || !student) {
         handleLocalAction(action, payload);
         return;
       }
@@ -76,34 +79,32 @@ export function MathSlider({
       setError(null);
       try {
         await api.lessonRuntime.submitInteraction(
-          sessionId,
-          sessionStudentId,
+          sid,
+          student,
           action,
           { ...payload, submission_id: `ms_${Date.now()}` }
         );
 
         const view = await api.lessonRuntime.getSimulationView(
-          sessionId,
-          sessionStudentId,
+          sid,
+          student,
           `${skillId}_step_0`
         );
 
-        if (view.view.current_value !== undefined) {
+        if (typeof view.view.current_value === "number") {
           setCurrentValue(view.view.current_value);
         }
         if (view.view.history) {
           setHistory(view.view.history as any[]);
         }
-        if (view.view.parameters) {
-          setBaseValue(view.view.parameters.base_value ?? DEFAULT_BASE_VALUE);
-        }
+        if (typeof view.view.base_value === "number") setBaseValue(view.view.base_value);
       } catch (err: any) {
         setError(err?.message || "Operation failed");
       }
 
       onAction?.(action, payload);
     },
-    [sessionId, sessionStudentId, skillId, baseValue]
+    [sid, student, skillId, baseValue, currentValue, history, onAction]
   );
 
   const handleLocalAction = useCallback(
@@ -139,7 +140,7 @@ export function MathSlider({
     const val = parseFloat(predictedValue);
     if (isNaN(val)) return;
 
-    if (!sessionId) {
+    if (!sid || !student) {
       // Local validation
       // Can't verify without server-side expected value
       return;
@@ -147,8 +148,8 @@ export function MathSlider({
 
     try {
       const result = await api.lessonRuntime.submitInteraction(
-        sessionId,
-        sessionStudentId,
+        sid,
+        student,
         "submit_answer",
         {
           submission_id: `ms_${Date.now()}`,
@@ -165,7 +166,7 @@ export function MathSlider({
     } catch (err: any) {
       setError(err?.message || "Prediction failed");
     }
-  }, [sessionId, sessionStudentId, predictedValue]);
+  }, [sid, student, predictedValue, onAction]);
 
   const reset = () => {
     setCurrentValue(baseValue);
@@ -175,7 +176,7 @@ export function MathSlider({
     setPredictedValue("");
   };
 
-  const netChange = ((currentValue - baseValue) / baseValue) * 100;
+  const netChange = baseValue === 0 ? 0 : ((currentValue - baseValue) / baseValue) * 100;
 
   return (
     <Card tone="aptitude" interactive={false} className="max-w-2xl mx-auto">
@@ -350,3 +351,5 @@ export function MathSlider({
     </Card>
   );
 }
+
+export default MathSlider;

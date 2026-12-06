@@ -1,0 +1,718 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.heap.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.09.v3",
+    "planning_id": "expand.pattern.heap.09",
+    "title": "Merge K sorted lists",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Merge k sorted chains by selecting the smallest current head, emitting it and advancing only its chain. A min-heap of heads reduces selection to O(log k). The fixture uses three equal-length runs and scans their heads explicitly in C; the other languages use a heap.",
+    "concept_explanation": {
+      "title": "Merge K sorted lists",
+      "text": "Merge k sorted chains by selecting the smallest current head, emitting it and advancing only its chain. A min-heap of heads reduces selection to O(log k). The fixture uses three equal-length runs and scans their heads explicitly in C; the other languages use a heap."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Merge K sorted lists",
+      "Generalize to unequal-length node chains and empty runs; preserve duplicate occurrences."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,4,2,5,3,6]\nn=len(a)\nimport heapq\nq=[(a[r*2],r,0) for r in range(3)];heapq.heapify(q);out=[]\nwhile q:\n    v,r,i=heapq.heappop(q);out.append(v);i+=1\n    if i<2:heapq.heappush(q,(a[r*2+i],r,i))\nprint(*out)\n",
+      "expected_stdout": "1 2 3 4 5 6\n",
+      "explanation": "Merge k sorted chains by selecting the smallest current head, emitting it and advancing only its chain. A min-heap of heads reduces selection to O(log k). The fixture uses three equal-length runs and scans their heads explicitly in C; the other languages use a heap.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three runs",
+          "code": "a=[1,4,2,5,3,6]\nn=len(a)\nimport heapq\nq=[(a[r*2],r,0) for r in range(3)];heapq.heapify(q);out=[]\nwhile q:\n    v,r,i=heapq.heappop(q);out.append(v);i+=1\n    if i<2:heapq.heappush(q,(a[r*2+i],r,i))\nprint(*out)\n",
+          "illustrative_output": "1 2 3 4 5 6\n",
+          "reasoning": "Select the minimum live head until exhausted."
+        },
+        {
+          "label": "Duplicates",
+          "code": "a=[1,1,0,4,2,2]\nn=len(a)\nimport heapq\nq=[(a[r*2],r,0) for r in range(3)];heapq.heapify(q);out=[]\nwhile q:\n    v,r,i=heapq.heappop(q);out.append(v);i+=1\n    if i<2:heapq.heappush(q,(a[r*2+i],r,i))\nprint(*out)\n",
+          "illustrative_output": "0 1 1 2 2 4\n",
+          "reasoning": "Equal heads are emitted separately."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and lengths; no standard heap/ordered-map container.",
+          "library": "C17: explicit bounded arrays and lengths; no standard heap/ordered-map container.",
+          "complexity": "O(N*k) head scan in C; heap versions O(N log k), O(k) heap state excluding output.",
+          "pitfall": "Check capacity and bounds; widen accumulated values.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three runs",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,4,2,5,3,6};int n=6;\nint pos[3]={0};int out[32]={0};for(int j=0;j<n;j++){int b=-1;for(int r=0;r<3;r++)if(pos[r]<2&&(b<0||a[r*2+pos[r]]<a[b*2+pos[b]]))b=r;out[j]=a[b*2+pos[b]++];}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 4 5 6\n",
+              "reasoning": "Select the minimum live head until exhausted."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,1,0,4,2,2};int n=6;\nint pos[3]={0};int out[32]={0};for(int j=0;j<n;j++){int b=-1;for(int r=0;r<3;r++)if(pos[r]<2&&(b<0||a[r*2+pos[r]]<a[b*2+pos[b]]))b=r;out[j]=a[b*2+pos[b]++];}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 1 1 2 2 4\n",
+              "reasoning": "Equal heads are emitted separately."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, priority_queue, sort and custom comparator; explicit algorithms show invariants.",
+          "library": "C++17: vector, priority_queue, sort and custom comparator; explicit algorithms show invariants.",
+          "complexity": "O(N*k) head scan in C; heap versions O(N log k), O(k) heap state excluding output.",
+          "pitfall": "Check empty before top/pop; comparator must be consistent.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three runs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,4,2,5,3,6};int n=(int)a.size();\nusing E=std::pair<int,int>;std::priority_queue<E,std::vector<E>,std::greater<E>> q;for(int r=0;r<3;r++)q.push({a[r*2],r*2});int out[32]={0};int k=0;while(!q.empty()){auto e=q.top();q.pop();out[k++]=e.first;int i=e.second+1;if(i%2)q.push({a[i],i});}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 4 5 6\n",
+              "reasoning": "Select the minimum live head until exhausted."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,0,4,2,2};int n=(int)a.size();\nusing E=std::pair<int,int>;std::priority_queue<E,std::vector<E>,std::greater<E>> q;for(int r=0;r<3;r++)q.push({a[r*2],r*2});int out[32]={0};int k=0;while(!q.empty()){auto e=q.top();q.pop();out[k++]=e.first;int i=e.second+1;if(i%2)q.push({a[i],i});}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1 1 2 2 4\n",
+              "reasoning": "Equal heads are emitted separately."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, heapq, sorted and tuple keys.",
+          "library": "Python: list, heapq, sorted and tuple keys.",
+          "complexity": "O(N*k) head scan in C; heap versions O(N log k), O(k) heap state excluding output.",
+          "pitfall": "heapq is min-first; do not assume heap iteration is sorted.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three runs",
+              "code": "a=[1,4,2,5,3,6]\nn=len(a)\nimport heapq\nq=[(a[r*2],r,0) for r in range(3)];heapq.heapify(q);out=[]\nwhile q:\n    v,r,i=heapq.heappop(q);out.append(v);i+=1\n    if i<2:heapq.heappush(q,(a[r*2+i],r,i))\nprint(*out)\n",
+              "illustrative_output": "1 2 3 4 5 6\n",
+              "reasoning": "Select the minimum live head until exhausted."
+            },
+            {
+              "label": "Duplicates",
+              "code": "a=[1,1,0,4,2,2]\nn=len(a)\nimport heapq\nq=[(a[r*2],r,0) for r in range(3)];heapq.heapify(q);out=[]\nwhile q:\n    v,r,i=heapq.heappop(q);out.append(v);i+=1\n    if i<2:heapq.heappush(q,(a[r*2+i],r,i))\nprint(*out)\n",
+              "illustrative_output": "0 1 1 2 2 4\n",
+              "reasoning": "Equal heads are emitted separately."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], PriorityQueue, Arrays.sort and comparators for records.",
+          "library": "Java17: int[], PriorityQueue, Arrays.sort and comparators for records.",
+          "complexity": "O(N*k) head scan in C; heap versions O(N log k), O(k) heap state excluding output.",
+          "pitfall": "Check empty before unboxing poll/peek; use Integer.compare for comparisons.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three runs",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,4,2,5,3,6};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>((i,j)->Integer.compare(a[i],a[j]));for(int r=0;r<3;r++)q.add(r*2);int[] out=new int[n];int k=0;while(!q.isEmpty()){int i=q.remove();out[k++]=a[i];i++;if(i%2!=0)q.add(i);}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 4 5 6\n",
+              "reasoning": "Select the minimum live head until exhausted."
+            },
+            {
+              "label": "Duplicates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,0,4,2,2};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>((i,j)->Integer.compare(a[i],a[j]));for(int r=0;r<3;r++)q.add(r*2);int[] out=new int[n];int k=0;while(!q.isEmpty()){int i=q.remove();out[k++]=a[i];i++;if(i%2!=0)q.add(i);}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 1 1 2 2 4\n",
+              "reasoning": "Equal heads are emitted separately."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.09.v3.practice",
+        "question": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "1 2 3 4 5 6",
+          "0 1 1 2 2 4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Only one candidate per live run is needed.",
+          "The runs are already sorted."
+        ],
+        "explanation": "Equal heads are emitted separately."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.09.v3.check",
+        "question": "What must be inserted after removing a run's head?",
+        "options": [
+          "Every item in that run",
+          "The preceding item",
+          "The next item of that same run, if present",
+          "A duplicate of the removed item"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Only one candidate per live run is needed.",
+          "The runs are already sorted."
+        ],
+        "explanation": "Merge k sorted chains by selecting the smallest current head, emitting it and advancing only its chain. A min-heap of heads reduces selection to O(log k). The fixture uses three equal-length runs and scans their heads explicitly in C; the other languages use a heap."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generalize to unequal-length node chains and empty runs; preserve duplicate occurrences."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.10.v3",
+    "planning_id": "expand.pattern.heap.10",
+    "title": "Streaming median",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A running median partitions values into a lower max-heap and upper min-heap. Maintain lower size equal to upper or one larger, and all lower values <= upper values. For even size average the two roots. The fixture prints twice the median after each insertion to avoid floating rounding; C uses a sorted-prefix reference.",
+    "concept_explanation": {
+      "title": "Streaming median",
+      "text": "A running median partitions values into a lower max-heap and upper min-heap. Maintain lower size equal to upper or one larger, and all lower values <= upper values. For even size average the two roots. The fixture prints twice the median after each insertion to avoid floating rounding; C uses a sorted-prefix reference."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Streaming median",
+      "Implement C two-heap version and compare every median with sorted-prefix oracle."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,1,7,2]\nn=len(a)\nimport heapq\nlo=[];hi=[];out=[]\nfor x in a:\n    heapq.heappush(lo,-x);heapq.heappush(hi,-heapq.heappop(lo))\n    if len(hi)>len(lo):heapq.heappush(lo,-heapq.heappop(hi))\n    out.append(-2*lo[0] if len(lo)>len(hi) else -lo[0]+hi[0])\nprint(*out)\n",
+      "expected_stdout": "8 5 8 6\n",
+      "explanation": "A running median partitions values into a lower max-heap and upper min-heap. Maintain lower size equal to upper or one larger, and all lower values <= upper values. For even size average the two roots. The fixture prints twice the median after each insertion to avoid floating rounding; C uses a sorted-prefix reference.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[4,1,7,2]\nn=len(a)\nimport heapq\nlo=[];hi=[];out=[]\nfor x in a:\n    heapq.heappush(lo,-x);heapq.heappush(hi,-heapq.heappop(lo))\n    if len(hi)>len(lo):heapq.heappush(lo,-heapq.heappop(hi))\n    out.append(-2*lo[0] if len(lo)>len(hi) else -lo[0]+hi[0])\nprint(*out)\n",
+          "illustrative_output": "8 5 8 6\n",
+          "reasoning": "Twice the running medians: 8,5,8,6."
+        },
+        {
+          "label": "Repeats",
+          "code": "a=[2,2,9]\nn=len(a)\nimport heapq\nlo=[];hi=[];out=[]\nfor x in a:\n    heapq.heappush(lo,-x);heapq.heappush(hi,-heapq.heappop(lo))\n    if len(hi)>len(lo):heapq.heappush(lo,-heapq.heappop(hi))\n    out.append(-2*lo[0] if len(lo)>len(hi) else -lo[0]+hi[0])\nprint(*out)\n",
+          "illustrative_output": "4 4 4\n",
+          "reasoning": "Repeated values are retained."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and lengths; no standard heap/ordered-map container.",
+          "library": "C17: explicit bounded arrays and lengths; no standard heap/ordered-map container.",
+          "complexity": "Heap version O(log n) per insertion, O(n) storage; C reference O(n) per insertion.",
+          "pitfall": "Check capacity and bounds; widen accumulated values.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,1,7,2};int n=4;\nint b[32]={0};int out[32]={0};for(int i=0;i<n;i++){int j=i;while(j>0&&b[j-1]>a[i]){b[j]=b[j-1];j--;}b[j]=a[i];out[i]=b[i/2]+b[(i+1)/2];}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "8 5 8 6\n",
+              "reasoning": "Twice the running medians: 8,5,8,6."
+            },
+            {
+              "label": "Repeats",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,9};int n=3;\nint b[32]={0};int out[32]={0};for(int i=0;i<n;i++){int j=i;while(j>0&&b[j-1]>a[i]){b[j]=b[j-1];j--;}b[j]=a[i];out[i]=b[i/2]+b[(i+1)/2];}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "4 4 4\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, priority_queue, sort and custom comparator; explicit algorithms show invariants.",
+          "library": "C++17: vector, priority_queue, sort and custom comparator; explicit algorithms show invariants.",
+          "complexity": "Heap version O(log n) per insertion, O(n) storage; C reference O(n) per insertion.",
+          "pitfall": "Check empty before top/pop; comparator must be consistent.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,1,7,2};int n=(int)a.size();\nstd::priority_queue<int> lo;std::priority_queue<int,std::vector<int>,std::greater<int>> hi;int out[32]={0};int k=0;for(int x:a){lo.push(x);hi.push(lo.top());lo.pop();if(hi.size()>lo.size()){lo.push(hi.top());hi.pop();}out[k++]=lo.size()>hi.size()?2*lo.top():lo.top()+hi.top();}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "8 5 8 6\n",
+              "reasoning": "Twice the running medians: 8,5,8,6."
+            },
+            {
+              "label": "Repeats",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,9};int n=(int)a.size();\nstd::priority_queue<int> lo;std::priority_queue<int,std::vector<int>,std::greater<int>> hi;int out[32]={0};int k=0;for(int x:a){lo.push(x);hi.push(lo.top());lo.pop();if(hi.size()>lo.size()){lo.push(hi.top());hi.pop();}out[k++]=lo.size()>hi.size()?2*lo.top():lo.top()+hi.top();}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "4 4 4\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, heapq, sorted and tuple keys.",
+          "library": "Python: list, heapq, sorted and tuple keys.",
+          "complexity": "Heap version O(log n) per insertion, O(n) storage; C reference O(n) per insertion.",
+          "pitfall": "heapq is min-first; do not assume heap iteration is sorted.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[4,1,7,2]\nn=len(a)\nimport heapq\nlo=[];hi=[];out=[]\nfor x in a:\n    heapq.heappush(lo,-x);heapq.heappush(hi,-heapq.heappop(lo))\n    if len(hi)>len(lo):heapq.heappush(lo,-heapq.heappop(hi))\n    out.append(-2*lo[0] if len(lo)>len(hi) else -lo[0]+hi[0])\nprint(*out)\n",
+              "illustrative_output": "8 5 8 6\n",
+              "reasoning": "Twice the running medians: 8,5,8,6."
+            },
+            {
+              "label": "Repeats",
+              "code": "a=[2,2,9]\nn=len(a)\nimport heapq\nlo=[];hi=[];out=[]\nfor x in a:\n    heapq.heappush(lo,-x);heapq.heappush(hi,-heapq.heappop(lo))\n    if len(hi)>len(lo):heapq.heappush(lo,-heapq.heappop(hi))\n    out.append(-2*lo[0] if len(lo)>len(hi) else -lo[0]+hi[0])\nprint(*out)\n",
+              "illustrative_output": "4 4 4\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], PriorityQueue, Arrays.sort and comparators for records.",
+          "library": "Java17: int[], PriorityQueue, Arrays.sort and comparators for records.",
+          "complexity": "Heap version O(log n) per insertion, O(n) storage; C reference O(n) per insertion.",
+          "pitfall": "Check empty before unboxing poll/peek; use Integer.compare for comparisons.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,1,7,2};int n=a.length;\nPriorityQueue<Integer> lo=new PriorityQueue<>(Comparator.reverseOrder()),hi=new PriorityQueue<>();int[] out=new int[n];int k=0;for(int x:a){lo.add(x);hi.add(lo.remove());if(hi.size()>lo.size())lo.add(hi.remove());out[k++]=lo.size()>hi.size()?2*lo.peek():lo.peek()+hi.peek();}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "8 5 8 6\n",
+              "reasoning": "Twice the running medians: 8,5,8,6."
+            },
+            {
+              "label": "Repeats",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,9};int n=a.length;\nPriorityQueue<Integer> lo=new PriorityQueue<>(Comparator.reverseOrder()),hi=new PriorityQueue<>();int[] out=new int[n];int k=0;for(int x:a){lo.add(x);hi.add(lo.remove());if(hi.size()>lo.size())lo.add(hi.remove());out[k++]=lo.size()>hi.size()?2*lo.peek():lo.peek()+hi.peek();}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "4 4 4\n",
+              "reasoning": "Repeated values are retained."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.10.v3.practice",
+        "question": "Predict the exact output of \"Repeats\".",
+        "options": [
+          "8 5 8 6",
+          "No output",
+          "4 4 4",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The middle values are at the two roots.",
+          "Rebalance after insertion."
+        ],
+        "explanation": "Repeated values are retained."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.10.v3.check",
+        "question": "What must the two heaps maintain?",
+        "options": [
+          "Both heaps contain every item",
+          "Both heaps have identical roots",
+          "Every insertion goes permanently into the same heap",
+          "Size balance and lower values no greater than upper values"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The middle values are at the two roots.",
+          "Rebalance after insertion."
+        ],
+        "explanation": "A running median partitions values into a lower max-heap and upper min-heap. Maintain lower size equal to upper or one larger, and all lower values <= upper values. For even size average the two roots. The fixture prints twice the median after each insertion to avoid floating rounding; C uses a sorted-prefix reference."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement C two-heap version and compare every median with sorted-prefix oracle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.11.v3",
+    "planning_id": "expand.pattern.heap.11",
+    "title": "Priority scheduling",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Priority scheduling must define ties. Serve the lowest priority number first, then earliest arrival index. Sorting or a heap using both fields makes the result deterministic; this bounded reference selects the best unserved task repeatedly.",
+    "concept_explanation": {
+      "title": "Priority scheduling",
+      "text": "Priority scheduling must define ties. Serve the lowest priority number first, then earliest arrival index. Sorting or a heap using both fields makes the result deterministic; this bounded reference selects the best unserved task repeatedly."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Priority scheduling",
+      "Add task cancellation with an ID and discuss stale heap records."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3,1,1,2]\nn=len(a)\nimport heapq\nq=[(v,i) for i,v in enumerate(a)];heapq.heapify(q);out=[]\nwhile q:out.append(heapq.heappop(q)[1])\nprint(*out)\n",
+      "expected_stdout": "1 2 3 0\n",
+      "explanation": "Priority scheduling must define ties. Serve the lowest priority number first, then earliest arrival index. Sorting or a heap using both fields makes the result deterministic; this bounded reference selects the best unserved task repeatedly.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Ties",
+          "code": "a=[3,1,1,2]\nn=len(a)\nimport heapq\nq=[(v,i) for i,v in enumerate(a)];heapq.heapify(q);out=[]\nwhile q:out.append(heapq.heappop(q)[1])\nprint(*out)\n",
+          "illustrative_output": "1 2 3 0\n",
+          "reasoning": "The two priority-1 tasks keep arrival order."
+        },
+        {
+          "label": "Equal",
+          "code": "a=[5,5,5]\nn=len(a)\nimport heapq\nq=[(v,i) for i,v in enumerate(a)];heapq.heapify(q);out=[]\nwhile q:out.append(heapq.heappop(q)[1])\nprint(*out)\n",
+          "illustrative_output": "0 1 2\n",
+          "reasoning": "Arrival breaks every tie."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and lengths; no standard heap/ordered-map container.",
+          "library": "C17: explicit bounded arrays and lengths; no standard heap/ordered-map container.",
+          "complexity": "O(n²) C selection reference; O(n log n) heap drain and O(n) heap storage.",
+          "pitfall": "Check capacity and bounds; widen accumulated values.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Ties",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,1,1,2};int n=4;\nint done[32]={0};int out[32]={0};for(int k=0;k<n;k++){int b=-1;for(int i=0;i<n;i++)if(!done[i]&&(b<0||a[i]<a[b]))b=i;done[b]=1;out[k]=b;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 0\n",
+              "reasoning": "The two priority-1 tasks keep arrival order."
+            },
+            {
+              "label": "Equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={5,5,5};int n=3;\nint done[32]={0};int out[32]={0};for(int k=0;k<n;k++){int b=-1;for(int i=0;i<n;i++)if(!done[i]&&(b<0||a[i]<a[b]))b=i;done[b]=1;out[k]=b;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 1 2\n",
+              "reasoning": "Arrival breaks every tie."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, priority_queue, sort and custom comparator; explicit algorithms show invariants.",
+          "library": "C++17: vector, priority_queue, sort and custom comparator; explicit algorithms show invariants.",
+          "complexity": "O(n²) C selection reference; O(n log n) heap drain and O(n) heap storage.",
+          "pitfall": "Check empty before top/pop; comparator must be consistent.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Ties",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,1,1,2};int n=(int)a.size();\nusing E=std::pair<int,int>;std::priority_queue<E,std::vector<E>,std::greater<E>> q;for(int i=0;i<n;i++)q.push({a[i],i});int out[32]={0};int k=0;while(!q.empty()){out[k++]=q.top().second;q.pop();}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 0\n",
+              "reasoning": "The two priority-1 tasks keep arrival order."
+            },
+            {
+              "label": "Equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,5,5};int n=(int)a.size();\nusing E=std::pair<int,int>;std::priority_queue<E,std::vector<E>,std::greater<E>> q;for(int i=0;i<n;i++)q.push({a[i],i});int out[32]={0};int k=0;while(!q.empty()){out[k++]=q.top().second;q.pop();}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1 2\n",
+              "reasoning": "Arrival breaks every tie."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, heapq, sorted and tuple keys.",
+          "library": "Python: list, heapq, sorted and tuple keys.",
+          "complexity": "O(n²) C selection reference; O(n log n) heap drain and O(n) heap storage.",
+          "pitfall": "heapq is min-first; do not assume heap iteration is sorted.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Ties",
+              "code": "a=[3,1,1,2]\nn=len(a)\nimport heapq\nq=[(v,i) for i,v in enumerate(a)];heapq.heapify(q);out=[]\nwhile q:out.append(heapq.heappop(q)[1])\nprint(*out)\n",
+              "illustrative_output": "1 2 3 0\n",
+              "reasoning": "The two priority-1 tasks keep arrival order."
+            },
+            {
+              "label": "Equal",
+              "code": "a=[5,5,5]\nn=len(a)\nimport heapq\nq=[(v,i) for i,v in enumerate(a)];heapq.heapify(q);out=[]\nwhile q:out.append(heapq.heappop(q)[1])\nprint(*out)\n",
+              "illustrative_output": "0 1 2\n",
+              "reasoning": "Arrival breaks every tie."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], PriorityQueue, Arrays.sort and comparators for records.",
+          "library": "Java17: int[], PriorityQueue, Arrays.sort and comparators for records.",
+          "complexity": "O(n²) C selection reference; O(n log n) heap drain and O(n) heap storage.",
+          "pitfall": "Check empty before unboxing poll/peek; use Integer.compare for comparisons.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Ties",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,1,1,2};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>((i,j)->{int c=Integer.compare(a[i],a[j]);return c!=0?c:Integer.compare(i,j);});for(int i=0;i<n;i++)q.add(i);int[] out=new int[n];int k=0;while(!q.isEmpty())out[k++]=q.remove();for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 0\n",
+              "reasoning": "The two priority-1 tasks keep arrival order."
+            },
+            {
+              "label": "Equal",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,5,5};int n=a.length;\nPriorityQueue<Integer> q=new PriorityQueue<>((i,j)->{int c=Integer.compare(a[i],a[j]);return c!=0?c:Integer.compare(i,j);});for(int i=0;i<n;i++)q.add(i);int[] out=new int[n];int k=0;while(!q.isEmpty())out[k++]=q.remove();for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 1 2\n",
+              "reasoning": "Arrival breaks every tie."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.11.v3.practice",
+        "question": "Predict the exact output of \"Equal\".",
+        "options": [
+          "1 2 3 0",
+          "No output",
+          "An error occurs",
+          "0 1 2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare priority before arrival.",
+          "A heap alone need not be stable."
+        ],
+        "explanation": "Arrival breaks every tie."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.11.v3.check",
+        "question": "Which key resolves equal priorities in this policy?",
+        "options": [
+          "Original arrival index",
+          "Random value",
+          "Largest task ID",
+          "Heap insertion location"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare priority before arrival.",
+          "A heap alone need not be stable."
+        ],
+        "explanation": "Priority scheduling must define ties. Serve the lowest priority number first, then earliest arrival index. Sorting or a heap using both fields makes the result deterministic; this bounded reference selects the best unserved task repeatedly."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add task cancellation with an ID and discuss stale heap records."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.heap.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.heap.12.v3",
+    "planning_id": "expand.pattern.heap.12",
+    "title": "Heap versus sort",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap",
+    "srs_concept_tag": "dsa.heap",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For only the minimum, a full sort is unnecessary. A linear scan suffices for one query, while a heap supports interleaved insertions and repeated minimum removals. Compare comparison counts for a scan and selection sort.",
+    "concept_explanation": {
+      "title": "Heap versus sort",
+      "text": "For only the minimum, a full sort is unnecessary. A linear scan suffices for one query, while a heap supports interleaved insertions and repeated minimum removals. Compare comparison counts for a scan and selection sort."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Heap versus sort",
+      "Compare a stream of inserts/removes with sorting after every insertion."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,1,7,2]\nn=len(a)\nb=a[0];scan=0\nfor i in range(1,n):\n    scan+=1;b=min(b,a[i])\nprint(scan,n*(n-1)//2)\n",
+      "expected_stdout": "3 6\n",
+      "explanation": "For only the minimum, a full sort is unnecessary. A linear scan suffices for one query, while a heap supports interleaved insertions and repeated minimum removals. Compare comparison counts for a scan and selection sort.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Four items",
+          "code": "a=[5,1,7,2]\nn=len(a)\nb=a[0];scan=0\nfor i in range(1,n):\n    scan+=1;b=min(b,a[i])\nprint(scan,n*(n-1)//2)\n",
+          "illustrative_output": "3 6\n",
+          "reasoning": "Minimum scan compares three times; selection sort compares six."
+        },
+        {
+          "label": "Singleton",
+          "code": "a=[9]\nn=len(a)\nb=a[0];scan=0\nfor i in range(1,n):\n    scan+=1;b=min(b,a[i])\nprint(scan,n*(n-1)//2)\n",
+          "illustrative_output": "0 0\n",
+          "reasoning": "No comparisons are needed."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and lengths; no standard heap/ordered-map container.",
+          "library": "C17: explicit bounded arrays and lengths; no standard heap/ordered-map container.",
+          "complexity": "O(n) minimum scan; comparison count for selection sort Theta(n²).",
+          "pitfall": "Check capacity and bounds; widen accumulated values.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Four items",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,1,7,2};int n=4;\nint scan=0,sort=0,b=a[0];for(int i=1;i<n;i++){scan++;if(a[i]<b)b=a[i];}for(int i=0;i<n-1;i++)for(int j=i+1;j<n;j++)sort++;printf(\"%lld %lld\\n\",(long long)(scan),(long long)(sort));\nreturn 0;}\n",
+              "illustrative_output": "3 6\n",
+              "reasoning": "Minimum scan compares three times; selection sort compares six."
+            },
+            {
+              "label": "Singleton",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={9};int n=1;\nint scan=0,sort=0,b=a[0];for(int i=1;i<n;i++){scan++;if(a[i]<b)b=a[i];}for(int i=0;i<n-1;i++)for(int j=i+1;j<n;j++)sort++;printf(\"%lld %lld\\n\",(long long)(scan),(long long)(sort));\nreturn 0;}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "No comparisons are needed."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, priority_queue, sort and custom comparator; explicit algorithms show invariants.",
+          "library": "C++17: vector, priority_queue, sort and custom comparator; explicit algorithms show invariants.",
+          "complexity": "O(n) minimum scan; comparison count for selection sort Theta(n²).",
+          "pitfall": "Check empty before top/pop; comparator must be consistent.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Four items",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,1,7,2};int n=(int)a.size();\nint scan=0,sort=0,b=a[0];for(int i=1;i<n;i++){scan++;if(a[i]<b)b=a[i];}for(int i=0;i<n-1;i++)for(int j=i+1;j<n;j++)sort++;std::cout<<(scan)<<\" \"<<(sort)<<\"\\n\";\n}\n",
+              "illustrative_output": "3 6\n",
+              "reasoning": "Minimum scan compares three times; selection sort compares six."
+            },
+            {
+              "label": "Singleton",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={9};int n=(int)a.size();\nint scan=0,sort=0,b=a[0];for(int i=1;i<n;i++){scan++;if(a[i]<b)b=a[i];}for(int i=0;i<n-1;i++)for(int j=i+1;j<n;j++)sort++;std::cout<<(scan)<<\" \"<<(sort)<<\"\\n\";\n}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "No comparisons are needed."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list, heapq, sorted and tuple keys.",
+          "library": "Python: list, heapq, sorted and tuple keys.",
+          "complexity": "O(n) minimum scan; comparison count for selection sort Theta(n²).",
+          "pitfall": "heapq is min-first; do not assume heap iteration is sorted.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Four items",
+              "code": "a=[5,1,7,2]\nn=len(a)\nb=a[0];scan=0\nfor i in range(1,n):\n    scan+=1;b=min(b,a[i])\nprint(scan,n*(n-1)//2)\n",
+              "illustrative_output": "3 6\n",
+              "reasoning": "Minimum scan compares three times; selection sort compares six."
+            },
+            {
+              "label": "Singleton",
+              "code": "a=[9]\nn=len(a)\nb=a[0];scan=0\nfor i in range(1,n):\n    scan+=1;b=min(b,a[i])\nprint(scan,n*(n-1)//2)\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "No comparisons are needed."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], PriorityQueue, Arrays.sort and comparators for records.",
+          "library": "Java17: int[], PriorityQueue, Arrays.sort and comparators for records.",
+          "complexity": "O(n) minimum scan; comparison count for selection sort Theta(n²).",
+          "pitfall": "Check empty before unboxing poll/peek; use Integer.compare for comparisons.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Four items",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,1,7,2};int n=a.length;\nint scan=0,sort=0,b=a[0];for(int i=1;i<n;i++){scan++;if(a[i]<b)b=a[i];}for(int i=0;i<n-1;i++)for(int j=i+1;j<n;j++)sort++;System.out.println((scan)+\" \"+(sort));\n}}\n",
+              "illustrative_output": "3 6\n",
+              "reasoning": "Minimum scan compares three times; selection sort compares six."
+            },
+            {
+              "label": "Singleton",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={9};int n=a.length;\nint scan=0,sort=0,b=a[0];for(int i=1;i<n;i++){scan++;if(a[i]<b)b=a[i];}for(int i=0;i<n-1;i++)for(int j=i+1;j<n;j++)sort++;System.out.println((scan)+\" \"+(sort));\n}}\n",
+              "illustrative_output": "0 0\n",
+              "reasoning": "No comparisons are needed."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.heap.12.v3.practice",
+        "question": "Predict the exact output of \"Singleton\".",
+        "options": [
+          "0 0",
+          "3 6",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Only one extreme is requested.",
+          "Building a more complex structure has a cost."
+        ],
+        "explanation": "No comparisons are needed."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.heap.12.v3.check",
+        "question": "What is usually best for one minimum query on unsorted input?",
+        "options": [
+          "Always build a heap and sort it",
+          "A linear scan",
+          "Sort repeatedly",
+          "Enumerate all subsets"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Only one extreme is requested.",
+          "Building a more complex structure has a cost."
+        ],
+        "explanation": "For only the minimum, a full sort is unnecessary. A linear scan suffices for one query, while a heap supports interleaved insertions and repeated minimum removals. Compare comparison counts for a scan and selection sort."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare a stream of inserts/removes with sorting after every insertion."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

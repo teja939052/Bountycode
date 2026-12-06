@@ -1,0 +1,2329 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.01.v3",
+    "planning_id": "expand.pattern.linked-list.01",
+    "title": "Nodes and links",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A singly linked list connects distinct nodes using next references. The head names the first node; null marks the end. Equal payloads do not imply equal node identity.",
+    "concept_explanation": {
+      "title": "Nodes and links",
+      "text": "A singly linked list connects distinct nodes using next references. The head names the first node; null marks the end. Equal payloads do not imply equal node identity."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Nodes and links",
+      "Draw nodes for [4,4,7] with distinct identities."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprint(head.v,head.next.v)\n",
+      "expected_stdout": "4 4\n",
+      "explanation": "A singly linked list connects distinct nodes using next references. The head names the first node; null marks the end. Equal payloads do not imply equal node identity.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two equal nodes",
+          "code": "a=[4,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprint(head.v,head.next.v)\n",
+          "illustrative_output": "4 4\n",
+          "reasoning": "Two separate nodes hold 4."
+        },
+        {
+          "label": "Three nodes",
+          "code": "a=[7,2,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprint(head.v,head.next.v)\n",
+          "illustrative_output": "7 2\n",
+          "reasoning": "The first link leads to node value 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(1) access to known node and successor; O(n) node storage.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two equal nodes",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[2]={4,4};int n=2;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;printf(\"%lld %lld\\n\",(long long)(head->v),(long long)(head->next->v));\nreturn 0;}\n",
+              "illustrative_output": "4 4\n",
+              "reasoning": "Two separate nodes hold 4."
+            },
+            {
+              "label": "Three nodes",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[3]={7,2,9};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;printf(\"%lld %lld\\n\",(long long)(head->v),(long long)(head->next->v));\nreturn 0;}\n",
+              "illustrative_output": "7 2\n",
+              "reasoning": "The first link leads to node value 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(1) access to known node and successor; O(n) node storage.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two equal nodes",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={4,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;std::cout<<(head->v)<<\" \"<<(head->next->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "4 4\n",
+              "reasoning": "Two separate nodes hold 4."
+            },
+            {
+              "label": "Three nodes",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={7,2,9};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;std::cout<<(head->v)<<\" \"<<(head->next->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "7 2\n",
+              "reasoning": "The first link leads to node value 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(1) access to known node and successor; O(n) node storage.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two equal nodes",
+              "code": "a=[4,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprint(head.v,head.next.v)\n",
+              "illustrative_output": "4 4\n",
+              "reasoning": "Two separate nodes hold 4."
+            },
+            {
+              "label": "Three nodes",
+              "code": "a=[7,2,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprint(head.v,head.next.v)\n",
+              "illustrative_output": "7 2\n",
+              "reasoning": "The first link leads to node value 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(1) access to known node and successor; O(n) node storage.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two equal nodes",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={4,4};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;System.out.println((head.v)+\" \"+(head.next.v));\n}}\n",
+              "illustrative_output": "4 4\n",
+              "reasoning": "Two separate nodes hold 4."
+            },
+            {
+              "label": "Three nodes",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={7,2,9};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;System.out.println((head.v)+\" \"+(head.next.v));\n}}\n",
+              "illustrative_output": "7 2\n",
+              "reasoning": "The first link leads to node value 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.01.v3.practice",
+        "question": "Predict the exact output of \"Three nodes\".",
+        "options": [
+          "4 4",
+          "7 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Separate identity from stored data.",
+          "The final node has no successor."
+        ],
+        "explanation": "The first link leads to node value 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.01.v3.check",
+        "question": "What does a node's next field store?",
+        "options": [
+          "Always the successor value",
+          "The total list length",
+          "A pointer or reference to its successor, or null",
+          "An array index in every implementation"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Separate identity from stored data.",
+          "The final node has no successor."
+        ],
+        "explanation": "A singly linked list connects distinct nodes using next references. The head names the first node; null marks the end. Equal payloads do not imply equal node identity."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw nodes for [4,4,7] with distinct identities."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.02.v3",
+    "planning_id": "expand.pattern.linked-list.02",
+    "title": "Traversal",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Traversal starts from head and follows next until null. The cursor visits each reachable node once in an acyclic list. Unlike arrays, arbitrary index access requires following links.",
+    "concept_explanation": {
+      "title": "Traversal",
+      "text": "Traversal starts from head and follows next until null. The cursor visits each reachable node once in an acyclic list. Unlike arrays, arbitrary index access requires following links."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Traversal",
+      "Count nodes and find the last node in an empty or singleton list."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,1,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=0;p=head\nwhile p is not None:s+=p.v;p=p.next\nprint(s)\n",
+      "expected_stdout": "13\n",
+      "explanation": "Traversal starts from head and follows next until null. The cursor visits each reachable node once in an acyclic list. Unlike arrays, arbitrary index access requires following links.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three values",
+          "code": "a=[4,1,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=0;p=head\nwhile p is not None:s+=p.v;p=p.next\nprint(s)\n",
+          "illustrative_output": "13\n",
+          "reasoning": "The reachable values sum to 13."
+        },
+        {
+          "label": "Empty",
+          "code": "a=[]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=0;p=head\nwhile p is not None:s+=p.v;p=p.next\nprint(s)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Null head leads to no visits."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n) worst-case traversal, O(1) scalar auxiliary state.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[3]={4,1,8};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;long long sum=0;for(Node *p=head;p;p=p->next)sum+=p->v;printf(\"%lld\\n\",(long long)(sum));\nreturn 0;}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "The reachable values sum to 13."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[1]={0};int n=0;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;long long sum=0;for(Node *p=head;p;p=p->next)sum+=p->v;printf(\"%lld\\n\",(long long)(sum));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Null head leads to no visits."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n) worst-case traversal, O(1) scalar auxiliary state.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={4,1,8};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;long long sum=0;for(Node *p=head;p;p=p->next)sum+=p->v;std::cout<<(sum)<<\"\\n\";\n}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "The reachable values sum to 13."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;long long sum=0;for(Node *p=head;p;p=p->next)sum+=p->v;std::cout<<(sum)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Null head leads to no visits."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n) worst-case traversal, O(1) scalar auxiliary state.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three values",
+              "code": "a=[4,1,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=0;p=head\nwhile p is not None:s+=p.v;p=p.next\nprint(s)\n",
+              "illustrative_output": "13\n",
+              "reasoning": "The reachable values sum to 13."
+            },
+            {
+              "label": "Empty",
+              "code": "a=[]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=0;p=head\nwhile p is not None:s+=p.v;p=p.next\nprint(s)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Null head leads to no visits."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n) worst-case traversal, O(1) scalar auxiliary state.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three values",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={4,1,8};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;long sum=0;for(Node p=head;p!=null;p=p.next)sum+=p.v;System.out.println(sum);\n}}\n",
+              "illustrative_output": "13\n",
+              "reasoning": "The reachable values sum to 13."
+            },
+            {
+              "label": "Empty",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;long sum=0;for(Node p=head;p!=null;p=p.next)sum+=p.v;System.out.println(sum);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Null head leads to no visits."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.02.v3.practice",
+        "question": "Predict the exact output of \"Empty\".",
+        "options": [
+          "13",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Zero is a legal payload.",
+          "The link, not the data, marks the end."
+        ],
+        "explanation": "Null head leads to no visits."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.02.v3.check",
+        "question": "What is the correct traversal stopping condition?",
+        "options": [
+          "Cursor value equals zero",
+          "Current value repeats",
+          "The first node is seen twice",
+          "Cursor is null"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Zero is a legal payload.",
+          "The link, not the data, marks the end."
+        ],
+        "explanation": "Traversal starts from head and follows next until null. The cursor visits each reachable node once in an acyclic list. Unlike arrays, arbitrary index access requires following links."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count nodes and find the last node in an empty or singleton list."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.03.v3",
+    "planning_id": "expand.pattern.linked-list.03",
+    "title": "Insertion",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Insertion after a known node preserves its old successor. First set new.next=known.next, then known.next=new. Reversing those assignments can lose the suffix or form a self-loop.",
+    "concept_explanation": {
+      "title": "Insertion",
+      "text": "Insertion after a known node preserves its old successor. First set new.next=known.next, then known.next=new. Reversing those assignments can lose the suffix or form a self-loop."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Insertion",
+      "Implement insertion at head and after tail, including empty list."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nextra=Node(2);extra.next=head.next;head.next=extra\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+      "expected_stdout": "1 2 3 4\n",
+      "explanation": "Insertion after a known node preserves its old successor. First set new.next=known.next, then known.next=new. Reversing those assignments can lose the suffix or form a self-loop.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Insert after head",
+          "code": "a=[1,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nextra=Node(2);extra.next=head.next;head.next=extra\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "1 2 3 4\n",
+          "reasoning": "New node 2 links to the former successor 3."
+        },
+        {
+          "label": "Insert after singleton",
+          "code": "a=[7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nextra=Node(9);extra.next=head.next;head.next=extra\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "7 9\n",
+          "reasoning": "The inserted node becomes tail."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(1) relinking when node is known; finding it may cost O(n).",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Insert after head",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[3]={1,3,4};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node extra={2,head->next};head->next=&extra;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 4\n",
+              "reasoning": "New node 2 links to the former successor 3."
+            },
+            {
+              "label": "Insert after singleton",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[1]={7};int n=1;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node extra={9,head->next};head->next=&extra;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "7 9\n",
+              "reasoning": "The inserted node becomes tail."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(1) relinking when node is known; finding it may cost O(n).",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Insert after head",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,3,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node extra={2,head->next};head->next=&extra;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 4\n",
+              "reasoning": "New node 2 links to the former successor 3."
+            },
+            {
+              "label": "Insert after singleton",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node extra={9,head->next};head->next=&extra;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "7 9\n",
+              "reasoning": "The inserted node becomes tail."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(1) relinking when node is known; finding it may cost O(n).",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Insert after head",
+              "code": "a=[1,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nextra=Node(2);extra.next=head.next;head.next=extra\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "1 2 3 4\n",
+              "reasoning": "New node 2 links to the former successor 3."
+            },
+            {
+              "label": "Insert after singleton",
+              "code": "a=[7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nextra=Node(9);extra.next=head.next;head.next=extra\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "7 9\n",
+              "reasoning": "The inserted node becomes tail."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(1) relinking when node is known; finding it may cost O(n).",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Insert after head",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,3,4};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node extra=new Node(2);extra.next=head.next;head.next=extra;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 4\n",
+              "reasoning": "New node 2 links to the former successor 3."
+            },
+            {
+              "label": "Insert after singleton",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={7};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node extra=new Node(9);extra.next=head.next;head.next=extra;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "7 9\n",
+              "reasoning": "The inserted node becomes tail."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.03.v3.practice",
+        "question": "Predict the exact output of \"Insert after singleton\".",
+        "options": [
+          "1 2 3 4",
+          "No output",
+          "An error occurs",
+          "7 9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A new node must still lead to the existing suffix.",
+          "Assign new.next first."
+        ],
+        "explanation": "The inserted node becomes tail."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.03.v3.check",
+        "question": "Which link must be preserved before replacing known.next?",
+        "options": [
+          "The old successor",
+          "The old head value only",
+          "The list length squared",
+          "The new node's data only"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A new node must still lead to the existing suffix.",
+          "Assign new.next first."
+        ],
+        "explanation": "Insertion after a known node preserves its old successor. First set new.next=known.next, then known.next=new. Reversing those assignments can lose the suffix or form a self-loop."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement insertion at head and after tail, including empty list."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.04.v3",
+    "planning_id": "expand.pattern.linked-list.04",
+    "title": "Deletion",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Deletion in a singly linked list requires the predecessor when deleting a nonhead node. Redirect predecessor.next to the removed node's successor. Actual owned heap storage must be freed or released according to the language's ownership model.",
+    "concept_explanation": {
+      "title": "Deletion",
+      "text": "Deletion in a singly linked list requires the predecessor when deleting a nonhead node. Redirect predecessor.next to the removed node's successor. Actual owned heap storage must be freed or released according to the language's ownership model."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Deletion",
+      "Implement delete-first-by-value with a null head and missing target."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nhead.next=head.next.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+      "expected_stdout": "1 3\n",
+      "explanation": "Deletion in a singly linked list requires the predecessor when deleting a nonhead node. Redirect predecessor.next to the removed node's successor. Actual owned heap storage must be freed or released according to the language's ownership model.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Remove second",
+          "code": "a=[1,2,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nhead.next=head.next.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "1 3\n",
+          "reasoning": "Head now points directly to 3."
+        },
+        {
+          "label": "Remove tail",
+          "code": "a=[8,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nhead.next=head.next.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "8\n",
+          "reasoning": "Head becomes the last node."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(1) relinking given predecessor; search O(n).",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Remove second",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[3]={1,2,3};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;head->next=head->next->next;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 3\n",
+              "reasoning": "Head now points directly to 3."
+            },
+            {
+              "label": "Remove tail",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[2]={8,9};int n=2;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;head->next=head->next->next;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Head becomes the last node."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(1) relinking given predecessor; search O(n).",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Remove second",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;head->next=head->next->next;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 3\n",
+              "reasoning": "Head now points directly to 3."
+            },
+            {
+              "label": "Remove tail",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={8,9};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;head->next=head->next->next;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Head becomes the last node."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(1) relinking given predecessor; search O(n).",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Remove second",
+              "code": "a=[1,2,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nhead.next=head.next.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "1 3\n",
+              "reasoning": "Head now points directly to 3."
+            },
+            {
+              "label": "Remove tail",
+              "code": "a=[8,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nhead.next=head.next.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Head becomes the last node."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(1) relinking given predecessor; search O(n).",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Remove second",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;head.next=head.next.next;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "1 3\n",
+              "reasoning": "Head now points directly to 3."
+            },
+            {
+              "label": "Remove tail",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={8,9};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;head.next=head.next.next;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Head becomes the last node."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.04.v3.practice",
+        "question": "Predict the exact output of \"Remove tail\".",
+        "options": [
+          "8",
+          "1 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Skip the removed node in the chain.",
+          "Handle head deletion as its own case."
+        ],
+        "explanation": "Head becomes the last node."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.04.v3.check",
+        "question": "Which reference must be updated when deleting a known nonhead node?",
+        "options": [
+          "Every node's payload",
+          "Its predecessor's next link",
+          "The successor's value",
+          "An unrelated tail pointer only"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Skip the removed node in the chain.",
+          "Handle head deletion as its own case."
+        ],
+        "explanation": "Deletion in a singly linked list requires the predecessor when deleting a nonhead node. Redirect predecessor.next to the removed node's successor. Actual owned heap storage must be freed or released according to the language's ownership model."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement delete-first-by-value with a null head and missing target."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.05.v3",
+    "planning_id": "expand.pattern.linked-list.05",
+    "title": "Iterative reversal",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Iterative reversal maintains a reversed processed prefix and an untouched suffix. Save next, point current.next to prev, then advance prev and current. The final prev becomes head.",
+    "concept_explanation": {
+      "title": "Iterative reversal",
+      "text": "Iterative reversal maintains a reversed processed prefix and an untouched suffix. Save next, point current.next to prev, then advance prev and current. The final prev becomes head."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Iterative reversal",
+      "Reverse twice and verify the original node order, not just values."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprev=None;p=head\nwhile p is not None:\n    nxt=p.next;p.next=prev;prev=p;p=nxt\nhead=prev\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+      "expected_stdout": "3 2 1\n",
+      "explanation": "Iterative reversal maintains a reversed processed prefix and an untouched suffix. Save next, point current.next to prev, then advance prev and current. The final prev becomes head.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three nodes",
+          "code": "a=[1,2,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprev=None;p=head\nwhile p is not None:\n    nxt=p.next;p.next=prev;prev=p;p=nxt\nhead=prev\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "3 2 1\n",
+          "reasoning": "All links reverse."
+        },
+        {
+          "label": "Singleton",
+          "code": "a=[9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprev=None;p=head\nwhile p is not None:\n    nxt=p.next;p.next=prev;prev=p;p=nxt\nhead=prev\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "9\n",
+          "reasoning": "One node remains its own head."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three nodes",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[3]={1,2,3};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *prev=NULL;Node *p=head;while(p){Node *next=p->next;p->next=prev;prev=p;p=next;}head=prev;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "All links reverse."
+            },
+            {
+              "label": "Singleton",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[1]={9};int n=1;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *prev=NULL;Node *p=head;while(p){Node *next=p->next;p->next=prev;prev=p;p=next;}head=prev;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "One node remains its own head."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three nodes",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *prev=NULL;Node *p=head;while(p){Node *next=p->next;p->next=prev;prev=p;p=next;}head=prev;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "All links reverse."
+            },
+            {
+              "label": "Singleton",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={9};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *prev=NULL;Node *p=head;while(p){Node *next=p->next;p->next=prev;prev=p;p=next;}head=prev;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "One node remains its own head."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three nodes",
+              "code": "a=[1,2,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprev=None;p=head\nwhile p is not None:\n    nxt=p.next;p.next=prev;prev=p;p=nxt\nhead=prev\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "All links reverse."
+            },
+            {
+              "label": "Singleton",
+              "code": "a=[9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprev=None;p=head\nwhile p is not None:\n    nxt=p.next;p.next=prev;prev=p;p=nxt\nhead=prev\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "9\n",
+              "reasoning": "One node remains its own head."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three nodes",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node prev=null,p=head;while(p!=null){Node next=p.next;p.next=prev;prev=p;p=next;}head=prev;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "All links reverse."
+            },
+            {
+              "label": "Singleton",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={9};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node prev=null,p=head;while(p!=null){Node next=p.next;p.next=prev;prev=p;p=next;}head=prev;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "One node remains its own head."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.05.v3.practice",
+        "question": "Predict the exact output of \"Singleton\".",
+        "options": [
+          "3 2 1",
+          "9",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "After reversing one link, the old successor would otherwise be lost.",
+          "Track prev, current and saved next."
+        ],
+        "explanation": "One node remains its own head."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.05.v3.check",
+        "question": "Why save next before overwriting current.next?",
+        "options": [
+          "To duplicate the node's value",
+          "To sort the list",
+          "To retain access to the untouched suffix",
+          "To avoid changing any links"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "After reversing one link, the old successor would otherwise be lost.",
+          "Track prev, current and saved next."
+        ],
+        "explanation": "Iterative reversal maintains a reversed processed prefix and an untouched suffix. Save next, point current.next to prev, then advance prev and current. The final prev becomes head."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Reverse twice and verify the original node order, not just values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.06.v3",
+    "planning_id": "expand.pattern.linked-list.06",
+    "title": "Recursive reversal",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Recursive reversal first reverses the suffix. On unwinding, the original successor points back to the current node, and current.next becomes null. The base case is empty or singleton. Clearing current.next prevents cycles.",
+    "concept_explanation": {
+      "title": "Recursive reversal",
+      "text": "Recursive reversal first reverses the suffix. On unwinding, the original successor points back to the current node, and current.next becomes null. The base case is empty or singleton. Clearing current.next prevents cycles."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive reversal",
+      "Trace the call stack for three nodes and compare memory with iterative reversal."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndef rev(p):\n    if p is None or p.next is None:return p\n    h=rev(p.next);p.next.next=p;p.next=None;return h\nhead=rev(head)\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+      "expected_stdout": "4 3 2 1\n",
+      "explanation": "Recursive reversal first reverses the suffix. On unwinding, the original successor points back to the current node, and current.next becomes null. The base case is empty or singleton. Clearing current.next prevents cycles.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Four nodes",
+          "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndef rev(p):\n    if p is None or p.next is None:return p\n    h=rev(p.next);p.next.next=p;p.next=None;return h\nhead=rev(head)\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "4 3 2 1\n",
+          "reasoning": "Unwinding reverses each edge."
+        },
+        {
+          "label": "Two nodes",
+          "code": "a=[4,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndef rev(p):\n    if p is None or p.next is None:return p\n    h=rev(p.next);p.next.next=p;p.next=None;return h\nhead=rev(head)\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "7 4\n",
+          "reasoning": "The old head becomes tail."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n) time, O(n) logical recursion frames.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Four nodes",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;static Node *rev(Node *p){if(!p||!p->next)return p;Node *h=rev(p->next);p->next->next=p;p->next=NULL;return h;}\nint main(void){int a[4]={1,2,3,4};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;head=rev(head);Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "4 3 2 1\n",
+              "reasoning": "Unwinding reverses each edge."
+            },
+            {
+              "label": "Two nodes",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;static Node *rev(Node *p){if(!p||!p->next)return p;Node *h=rev(p->next);p->next->next=p;p->next=NULL;return h;}\nint main(void){int a[2]={4,7};int n=2;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;head=rev(head);Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "7 4\n",
+              "reasoning": "The old head becomes tail."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n) time, O(n) logical recursion frames.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Four nodes",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;static Node *rev(Node *p){if(!p||!p->next)return p;Node *h=rev(p->next);p->next->next=p;p->next=NULL;return h;}\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;head=rev(head);Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "4 3 2 1\n",
+              "reasoning": "Unwinding reverses each edge."
+            },
+            {
+              "label": "Two nodes",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;static Node *rev(Node *p){if(!p||!p->next)return p;Node *h=rev(p->next);p->next->next=p;p->next=NULL;return h;}\nint main(){std::vector<int> a={4,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;head=rev(head);Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "7 4\n",
+              "reasoning": "The old head becomes tail."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n) time, O(n) logical recursion frames.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Four nodes",
+              "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndef rev(p):\n    if p is None or p.next is None:return p\n    h=rev(p.next);p.next.next=p;p.next=None;return h\nhead=rev(head)\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "4 3 2 1\n",
+              "reasoning": "Unwinding reverses each edge."
+            },
+            {
+              "label": "Two nodes",
+              "code": "a=[4,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndef rev(p):\n    if p is None or p.next is None:return p\n    h=rev(p.next);p.next.next=p;p.next=None;return h\nhead=rev(head)\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "7 4\n",
+              "reasoning": "The old head becomes tail."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n) time, O(n) logical recursion frames.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Four nodes",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}static Node rev(Node p){if(p==null||p.next==null)return p;Node h=rev(p.next);p.next.next=p;p.next=null;return h;}\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;head=rev(head);Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "4 3 2 1\n",
+              "reasoning": "Unwinding reverses each edge."
+            },
+            {
+              "label": "Two nodes",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}static Node rev(Node p){if(p==null||p.next==null)return p;Node h=rev(p.next);p.next.next=p;p.next=null;return h;}\npublic static void main(String[] args){int[] a={4,7};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;head=rev(head);Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "7 4\n",
+              "reasoning": "The old head becomes tail."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.06.v3.practice",
+        "question": "Predict the exact output of \"Two nodes\".",
+        "options": [
+          "4 3 2 1",
+          "No output",
+          "7 4",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The successor now points backward.",
+          "Remove the old forward edge."
+        ],
+        "explanation": "The old head becomes tail."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.06.v3.check",
+        "question": "Why set current.next to null during unwinding?",
+        "options": [
+          "It deletes all remaining nodes",
+          "It changes the data value",
+          "It makes the recursion constant space",
+          "Otherwise the original forward link may form a cycle"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The successor now points backward.",
+          "Remove the old forward edge."
+        ],
+        "explanation": "Recursive reversal first reverses the suffix. On unwinding, the original successor points back to the current node, and current.next becomes null. The base case is empty or singleton. Clearing current.next prevents cycles."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace the call stack for three nodes and compare memory with iterative reversal."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.07.v3",
+    "planning_id": "expand.pattern.linked-list.07",
+    "title": "Fast slow pointers",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A fast cursor advances two links per iteration while a slow cursor advances one. On an acyclic list, fast reaches null or the tail in roughly half as many steps. This is a relative-speed technique, not random indexing.",
+    "concept_explanation": {
+      "title": "Fast slow pointers",
+      "text": "A fast cursor advances two links per iteration while a slow cursor advances one. On an acyclic list, fast reaches null or the tail in roughly half as many steps. This is a relative-speed technique, not random indexing."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fast slow pointers",
+      "Trace slow and fast positions for lengths zero through seven."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nslow=fast=head;steps=0\nwhile fast is not None and fast.next is not None:slow=slow.next;fast=fast.next.next;steps+=1\nprint(steps)\n",
+      "expected_stdout": "2\n",
+      "explanation": "A fast cursor advances two links per iteration while a slow cursor advances one. On an acyclic list, fast reaches null or the tail in roughly half as many steps. This is a relative-speed technique, not random indexing.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Even length",
+          "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nslow=fast=head;steps=0\nwhile fast is not None and fast.next is not None:slow=slow.next;fast=fast.next.next;steps+=1\nprint(steps)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Two fast advances are possible."
+        },
+        {
+          "label": "Odd length",
+          "code": "a=[1,2,3,4,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nslow=fast=head;steps=0\nwhile fast is not None and fast.next is not None:slow=slow.next;fast=fast.next.next;steps+=1\nprint(steps)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Fast stops at the tail after two advances."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Even length",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[4]={1,2,3,4};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *slow=head,*fast=head;int steps=0;while(fast&&fast->next){slow=slow->next;fast=fast->next->next;steps++;}printf(\"%lld\\n\",(long long)(steps));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two fast advances are possible."
+            },
+            {
+              "label": "Odd length",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[5]={1,2,3,4,5};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *slow=head,*fast=head;int steps=0;while(fast&&fast->next){slow=slow->next;fast=fast->next->next;steps++;}printf(\"%lld\\n\",(long long)(steps));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Fast stops at the tail after two advances."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Even length",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *slow=head,*fast=head;int steps=0;while(fast&&fast->next){slow=slow->next;fast=fast->next->next;steps++;}std::cout<<(steps)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two fast advances are possible."
+            },
+            {
+              "label": "Odd length",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3,4,5};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *slow=head,*fast=head;int steps=0;while(fast&&fast->next){slow=slow->next;fast=fast->next->next;steps++;}std::cout<<(steps)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Fast stops at the tail after two advances."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Even length",
+              "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nslow=fast=head;steps=0\nwhile fast is not None and fast.next is not None:slow=slow.next;fast=fast.next.next;steps+=1\nprint(steps)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two fast advances are possible."
+            },
+            {
+              "label": "Odd length",
+              "code": "a=[1,2,3,4,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nslow=fast=head;steps=0\nwhile fast is not None and fast.next is not None:slow=slow.next;fast=fast.next.next;steps+=1\nprint(steps)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Fast stops at the tail after two advances."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Even length",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node slow=head,fast=head;int steps=0;while(fast!=null&&fast.next!=null){slow=slow.next;fast=fast.next.next;steps++;}System.out.println(steps);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two fast advances are possible."
+            },
+            {
+              "label": "Odd length",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3,4,5};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node slow=head,fast=head;int steps=0;while(fast!=null&&fast.next!=null){slow=slow.next;fast=fast.next.next;steps++;}System.out.println(steps);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Fast stops at the tail after two advances."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.07.v3.practice",
+        "question": "Predict the exact output of \"Odd length\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "0",
+          "2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Two dereferences must be safe.",
+          "Fast moves twice as far per iteration."
+        ],
+        "explanation": "Fast stops at the tail after two advances."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.07.v3.check",
+        "question": "What must be checked before taking two fast links?",
+        "options": [
+          "Fast and fast.next are both nonnull",
+          "Slow value is positive",
+          "The list is sorted",
+          "Head equals tail"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Two dereferences must be safe.",
+          "Fast moves twice as far per iteration."
+        ],
+        "explanation": "A fast cursor advances two links per iteration while a slow cursor advances one. On an acyclic list, fast reaches null or the tail in roughly half as many steps. This is a relative-speed technique, not random indexing."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace slow and fast positions for lengths zero through seven."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.08.v3",
+    "planning_id": "expand.pattern.linked-list.08",
+    "title": "Cycle detection",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Floyd cycle detection uses two speeds. In an acyclic list fast reaches null; inside a cycle the relative distance changes by one modulo cycle length, so the cursors eventually identify the same node. Compare identity, not payload.",
+    "concept_explanation": {
+      "title": "Cycle detection",
+      "text": "Floyd cycle detection uses two speeds. In an acyclic list fast reaches null; inside a cycle the relative distance changes by one modulo cycle length, so the cursors eventually identify the same node. Compare identity, not payload."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cycle detection",
+      "Test a self-loop, cycle starting at head and no cycle."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nif 1>=0:pool[-1].next=pool[1]\nslow=fast=head;ok=0\nwhile fast is not None and fast.next is not None:\n    slow=slow.next;fast=fast.next.next\n    if slow is fast:ok=1;break\nprint(ok)\n",
+      "expected_stdout": "1\n",
+      "explanation": "Floyd cycle detection uses two speeds. In an acyclic list fast reaches null; inside a cycle the relative distance changes by one modulo cycle length, so the cursors eventually identify the same node. Compare identity, not payload.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Cycle to index one",
+          "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nif 1>=0:pool[-1].next=pool[1]\nslow=fast=head;ok=0\nwhile fast is not None and fast.next is not None:\n    slow=slow.next;fast=fast.next.next\n    if slow is fast:ok=1;break\nprint(ok)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The tail links back to node 1."
+        },
+        {
+          "label": "Acyclic duplicates",
+          "code": "a=[4,4,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nif -1>=0:pool[-1].next=pool[-1]\nslow=fast=head;ok=0\nwhile fast is not None and fast.next is not None:\n    slow=slow.next;fast=fast.next.next\n    if slow is fast:ok=1;break\nprint(ok)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Equal values are not evidence of a cycle."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Cycle to index one",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[4]={1,2,3,4};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;if(1>=0)pool[n-1].next=&pool[1];Node *slow=head,*fast=head;int ok=0;while(fast&&fast->next){slow=slow->next;fast=fast->next->next;if(slow==fast){ok=1;break;}}printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The tail links back to node 1."
+            },
+            {
+              "label": "Acyclic duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[3]={4,4,4};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;if(-1>=0)pool[n-1].next=&pool[-1];Node *slow=head,*fast=head;int ok=0;while(fast&&fast->next){slow=slow->next;fast=fast->next->next;if(slow==fast){ok=1;break;}}printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Equal values are not evidence of a cycle."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Cycle to index one",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;if(1>=0)pool[n-1].next=&pool[1];Node *slow=head,*fast=head;int ok=0;while(fast&&fast->next){slow=slow->next;fast=fast->next->next;if(slow==fast){ok=1;break;}}std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The tail links back to node 1."
+            },
+            {
+              "label": "Acyclic duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={4,4,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;if(-1>=0)pool[n-1].next=&pool[-1];Node *slow=head,*fast=head;int ok=0;while(fast&&fast->next){slow=slow->next;fast=fast->next->next;if(slow==fast){ok=1;break;}}std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Equal values are not evidence of a cycle."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Cycle to index one",
+              "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nif 1>=0:pool[-1].next=pool[1]\nslow=fast=head;ok=0\nwhile fast is not None and fast.next is not None:\n    slow=slow.next;fast=fast.next.next\n    if slow is fast:ok=1;break\nprint(ok)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The tail links back to node 1."
+            },
+            {
+              "label": "Acyclic duplicates",
+              "code": "a=[4,4,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nif -1>=0:pool[-1].next=pool[-1]\nslow=fast=head;ok=0\nwhile fast is not None and fast.next is not None:\n    slow=slow.next;fast=fast.next.next\n    if slow is fast:ok=1;break\nprint(ok)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Equal values are not evidence of a cycle."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n) time, O(1) extra references.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Cycle to index one",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;if(1>=0)pool[n-1].next=pool[1];Node slow=head,fast=head;int ok=0;while(fast!=null&&fast.next!=null){slow=slow.next;fast=fast.next.next;if(slow==fast){ok=1;break;}}System.out.println(ok);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The tail links back to node 1."
+            },
+            {
+              "label": "Acyclic duplicates",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={4,4,4};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;if(-1>=0)pool[n-1].next=pool[-1];Node slow=head,fast=head;int ok=0;while(fast!=null&&fast.next!=null){slow=slow.next;fast=fast.next.next;if(slow==fast){ok=1;break;}}System.out.println(ok);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Equal values are not evidence of a cycle."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.08.v3.practice",
+        "question": "Predict the exact output of \"Acyclic duplicates\".",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A list can contain many equal data values.",
+          "Relative speed causes identity to coincide within a cycle."
+        ],
+        "explanation": "Equal values are not evidence of a cycle."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.08.v3.check",
+        "question": "Which comparison establishes a meeting?",
+        "options": [
+          "Their payloads match",
+          "The cursors reference the same node",
+          "Both payloads are positive",
+          "Their next values are sorted"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A list can contain many equal data values.",
+          "Relative speed causes identity to coincide within a cycle."
+        ],
+        "explanation": "Floyd cycle detection uses two speeds. In an acyclic list fast reaches null; inside a cycle the relative distance changes by one modulo cycle length, so the cursors eventually identify the same node. Compare identity, not payload."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test a self-loop, cycle starting at head and no cycle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.09.v3",
+    "planning_id": "expand.pattern.linked-list.09",
+    "title": "Cycle entry",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "After Floyd's meeting, move one cursor back to head and advance both one link at a time. The next identity meeting is the cycle entry. If the initial phase finds no cycle, report absence.",
+    "concept_explanation": {
+      "title": "Cycle entry",
+      "text": "After Floyd's meeting, move one cursor back to head and advance both one link at a time. The next identity meeting is the cycle entry. If the initial phase finds no cycle, report absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cycle entry",
+      "Prove the distance relation and extend the demo with an acyclic check."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,6,7,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\npool[-1].next=pool[2]\ns=f=head\nwhile True:\n    s=s.next;f=f.next.next\n    if s is f:break\ns=head\nwhile s is not f:s=s.next;f=f.next\nprint(s.v)\n",
+      "expected_stdout": "7\n",
+      "explanation": "After Floyd's meeting, move one cursor back to head and advance both one link at a time. The next identity meeting is the cycle entry. If the initial phase finds no cycle, report absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Cycle entry at 2",
+          "code": "a=[5,6,7,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\npool[-1].next=pool[2]\ns=f=head\nwhile True:\n    s=s.next;f=f.next.next\n    if s is f:break\ns=head\nwhile s is not f:s=s.next;f=f.next\nprint(s.v)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "The entry node carries 7."
+        },
+        {
+          "label": "Cycle begins at head",
+          "code": "a=[8,9,10]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\npool[-1].next=pool[0]\ns=f=head\nwhile True:\n    s=s.next;f=f.next.next\n    if s is f:break\ns=head\nwhile s is not f:s=s.next;f=f.next\nprint(s.v)\n",
+          "illustrative_output": "8\n",
+          "reasoning": "The entry is the original head."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n) time, O(1) references. These two fixtures guarantee a cycle; use the detection phase for general inputs.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Cycle entry at 2",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[4]={5,6,7,8};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;pool[n-1].next=&pool[2];Node *s=head,*f=head;do{s=s->next;f=f->next->next;}while(s!=f);s=head;while(s!=f){s=s->next;f=f->next;}printf(\"%lld\\n\",(long long)(s->v));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The entry node carries 7."
+            },
+            {
+              "label": "Cycle begins at head",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[3]={8,9,10};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;pool[n-1].next=&pool[0];Node *s=head,*f=head;do{s=s->next;f=f->next->next;}while(s!=f);s=head;while(s!=f){s=s->next;f=f->next;}printf(\"%lld\\n\",(long long)(s->v));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The entry is the original head."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n) time, O(1) references. These two fixtures guarantee a cycle; use the detection phase for general inputs.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Cycle entry at 2",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={5,6,7,8};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;pool[n-1].next=&pool[2];Node *s=head,*f=head;do{s=s->next;f=f->next->next;}while(s!=f);s=head;while(s!=f){s=s->next;f=f->next;}std::cout<<(s->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The entry node carries 7."
+            },
+            {
+              "label": "Cycle begins at head",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={8,9,10};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;pool[n-1].next=&pool[0];Node *s=head,*f=head;do{s=s->next;f=f->next->next;}while(s!=f);s=head;while(s!=f){s=s->next;f=f->next;}std::cout<<(s->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The entry is the original head."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n) time, O(1) references. These two fixtures guarantee a cycle; use the detection phase for general inputs.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Cycle entry at 2",
+              "code": "a=[5,6,7,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\npool[-1].next=pool[2]\ns=f=head\nwhile True:\n    s=s.next;f=f.next.next\n    if s is f:break\ns=head\nwhile s is not f:s=s.next;f=f.next\nprint(s.v)\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The entry node carries 7."
+            },
+            {
+              "label": "Cycle begins at head",
+              "code": "a=[8,9,10]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\npool[-1].next=pool[0]\ns=f=head\nwhile True:\n    s=s.next;f=f.next.next\n    if s is f:break\ns=head\nwhile s is not f:s=s.next;f=f.next\nprint(s.v)\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The entry is the original head."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n) time, O(1) references. These two fixtures guarantee a cycle; use the detection phase for general inputs.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Cycle entry at 2",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={5,6,7,8};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;pool[n-1].next=pool[2];Node s=head,f=head;do{s=s.next;f=f.next.next;}while(s!=f);s=head;while(s!=f){s=s.next;f=f.next;}System.out.println(s.v);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The entry node carries 7."
+            },
+            {
+              "label": "Cycle begins at head",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={8,9,10};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;pool[n-1].next=pool[0];Node s=head,f=head;do{s=s.next;f=f.next.next;}while(s!=f);s=head;while(s!=f){s=s.next;f=f.next;}System.out.println(s.v);\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "The entry is the original head."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.09.v3.practice",
+        "question": "Predict the exact output of \"Cycle begins at head\".",
+        "options": [
+          "7",
+          "8",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use the first meeting to align distances modulo cycle length.",
+          "The second phase uses equal speeds."
+        ],
+        "explanation": "The entry is the original head."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.09.v3.check",
+        "question": "After detecting a cycle, how are entry-finding cursors advanced?",
+        "options": [
+          "Fast still moves two links",
+          "Both reset to head",
+          "One link each, starting one at head and one at meeting",
+          "Move both backward"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Use the first meeting to align distances modulo cycle length.",
+          "The second phase uses equal speeds."
+        ],
+        "explanation": "After Floyd's meeting, move one cursor back to head and advance both one link at a time. The next identity meeting is the cycle entry. If the initial phase finds no cycle, report absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Prove the distance relation and extend the demo with an acyclic check."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.10.v3",
+    "planning_id": "expand.pattern.linked-list.10",
+    "title": "Middle node",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Fast/slow traversal returns the middle node of an acyclic nonempty list. With both cursors initially at head and fast moving twice as far, an even-length list returns the second of its two middle nodes.",
+    "concept_explanation": {
+      "title": "Middle node",
+      "text": "Fast/slow traversal returns the middle node of an acyclic nonempty list. With both cursors initially at head and fast moving twice as far, an even-length list returns the second of its two middle nodes."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Middle node",
+      "Modify the initialization to return the first middle on even-length input and handle empty head."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=f=head\nwhile f is not None and f.next is not None:s=s.next;f=f.next.next\nprint(s.v)\n",
+      "expected_stdout": "3\n",
+      "explanation": "Fast/slow traversal returns the middle node of an acyclic nonempty list. With both cursors initially at head and fast moving twice as far, an even-length list returns the second of its two middle nodes.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Odd length",
+          "code": "a=[1,2,3,4,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=f=head\nwhile f is not None and f.next is not None:s=s.next;f=f.next.next\nprint(s.v)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "The central node carries 3."
+        },
+        {
+          "label": "Even length",
+          "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=f=head\nwhile f is not None and f.next is not None:s=s.next;f=f.next.next\nprint(s.v)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "The second middle carries 3."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n) worst-case traversal, O(1) scalar auxiliary state.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Odd length",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[5]={1,2,3,4,5};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *s=head,*f=head;while(f&&f->next){s=s->next;f=f->next->next;}printf(\"%lld\\n\",(long long)(s->v));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The central node carries 3."
+            },
+            {
+              "label": "Even length",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[4]={1,2,3,4};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *s=head,*f=head;while(f&&f->next){s=s->next;f=f->next->next;}printf(\"%lld\\n\",(long long)(s->v));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The second middle carries 3."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n) worst-case traversal, O(1) scalar auxiliary state.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Odd length",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3,4,5};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *s=head,*f=head;while(f&&f->next){s=s->next;f=f->next->next;}std::cout<<(s->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The central node carries 3."
+            },
+            {
+              "label": "Even length",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *s=head,*f=head;while(f&&f->next){s=s->next;f=f->next->next;}std::cout<<(s->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The second middle carries 3."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n) worst-case traversal, O(1) scalar auxiliary state.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Odd length",
+              "code": "a=[1,2,3,4,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=f=head\nwhile f is not None and f.next is not None:s=s.next;f=f.next.next\nprint(s.v)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The central node carries 3."
+            },
+            {
+              "label": "Even length",
+              "code": "a=[1,2,3,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ns=f=head\nwhile f is not None and f.next is not None:s=s.next;f=f.next.next\nprint(s.v)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The second middle carries 3."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n) worst-case traversal, O(1) scalar auxiliary state.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Odd length",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3,4,5};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node s=head,f=head;while(f!=null&&f.next!=null){s=s.next;f=f.next.next;}System.out.println(s.v);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The central node carries 3."
+            },
+            {
+              "label": "Even length",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node s=head,f=head;while(f!=null&&f.next!=null){s=s.next;f=f.next.next;}System.out.println(s.v);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The second middle carries 3."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.10.v3.practice",
+        "question": "Predict the exact output of \"Even length\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "3",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Slow advances once for each two fast links.",
+          "The contract chooses the second middle."
+        ],
+        "explanation": "The second middle carries 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.10.v3.check",
+        "question": "For length four, which index is returned by this convention?",
+        "options": [
+          "1",
+          "0",
+          "3",
+          "2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Slow advances once for each two fast links.",
+          "The contract chooses the second middle."
+        ],
+        "explanation": "Fast/slow traversal returns the middle node of an acyclic nonempty list. With both cursors initially at head and fast moving twice as far, an even-length list returns the second of its two middle nodes."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify the initialization to return the first middle on even-length input and handle empty head."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.11.v3",
+    "planning_id": "expand.pattern.linked-list.11",
+    "title": "Merge sorted lists",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Merge sorted lists by relinking the smaller current node onto an output tail, then attach the remaining suffix. A temporary dummy node simplifies the empty-output case. The source lists must be disjoint and acyclic.",
+    "concept_explanation": {
+      "title": "Merge sorted lists",
+      "text": "Merge sorted lists by relinking the smaller current node onto an output tail, then attach the remaining suffix. A temporary dummy node simplifies the empty-output case. The source lists must be disjoint and acyclic."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Merge sorted lists",
+      "Merge with an empty list and equal keys; check node identities and acyclicity."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,4,7,2,3,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\np=head;q=pool[3];pool[3-1].next=None\ndummy=Node(0);tail=dummy\nwhile p is not None and q is not None:\n    if p.v<=q.v:tail.next=p;p=p.next\n    else:tail.next=q;q=q.next\n    tail=tail.next\ntail.next=p if p is not None else q;head=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+      "expected_stdout": "1 2 3 4 7 8\n",
+      "explanation": "Merge sorted lists by relinking the smaller current node onto an output tail, then attach the remaining suffix. A temporary dummy node simplifies the empty-output case. The source lists must be disjoint and acyclic.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two sorted lists",
+          "code": "a=[1,4,7,2,3,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\np=head;q=pool[3];pool[3-1].next=None\ndummy=Node(0);tail=dummy\nwhile p is not None and q is not None:\n    if p.v<=q.v:tail.next=p;p=p.next\n    else:tail.next=q;q=q.next\n    tail=tail.next\ntail.next=p if p is not None else q;head=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "1 2 3 4 7 8\n",
+          "reasoning": "The split separates two sorted chains."
+        },
+        {
+          "label": "Unequal lengths",
+          "code": "a=[2,6,1,3,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\np=head;q=pool[2];pool[2-1].next=None\ndummy=Node(0);tail=dummy\nwhile p is not None and q is not None:\n    if p.v<=q.v:tail.next=p;p=p.next\n    else:tail.next=q;q=q.next\n    tail=tail.next\ntail.next=p if p is not None else q;head=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "1 2 3 5 6\n",
+          "reasoning": "Append the unconsumed suffix."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n+m) time, O(1) auxiliary references for relinking.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two sorted lists",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[6]={1,4,7,2,3,8};int n=6;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *p=head,*q=&pool[3];pool[3-1].next=NULL;Node dummy={0,NULL},*tail=&dummy;while(p&&q){if(p->v<=q->v){tail->next=p;p=p->next;}else{tail->next=q;q=q->next;}tail=tail->next;}tail->next=p?p:q;head=dummy.next;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 4 7 8\n",
+              "reasoning": "The split separates two sorted chains."
+            },
+            {
+              "label": "Unequal lengths",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[5]={2,6,1,3,5};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *p=head,*q=&pool[2];pool[2-1].next=NULL;Node dummy={0,NULL},*tail=&dummy;while(p&&q){if(p->v<=q->v){tail->next=p;p=p->next;}else{tail->next=q;q=q->next;}tail=tail->next;}tail->next=p?p:q;head=dummy.next;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 5 6\n",
+              "reasoning": "Append the unconsumed suffix."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n+m) time, O(1) auxiliary references for relinking.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two sorted lists",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,4,7,2,3,8};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *p=head,*q=&pool[3];pool[3-1].next=NULL;Node dummy={0,NULL},*tail=&dummy;while(p&&q){if(p->v<=q->v){tail->next=p;p=p->next;}else{tail->next=q;q=q->next;}tail=tail->next;}tail->next=p?p:q;head=dummy.next;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 4 7 8\n",
+              "reasoning": "The split separates two sorted chains."
+            },
+            {
+              "label": "Unequal lengths",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={2,6,1,3,5};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node *p=head,*q=&pool[2];pool[2-1].next=NULL;Node dummy={0,NULL},*tail=&dummy;while(p&&q){if(p->v<=q->v){tail->next=p;p=p->next;}else{tail->next=q;q=q->next;}tail=tail->next;}tail->next=p?p:q;head=dummy.next;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 5 6\n",
+              "reasoning": "Append the unconsumed suffix."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n+m) time, O(1) auxiliary references for relinking.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two sorted lists",
+              "code": "a=[1,4,7,2,3,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\np=head;q=pool[3];pool[3-1].next=None\ndummy=Node(0);tail=dummy\nwhile p is not None and q is not None:\n    if p.v<=q.v:tail.next=p;p=p.next\n    else:tail.next=q;q=q.next\n    tail=tail.next\ntail.next=p if p is not None else q;head=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "1 2 3 4 7 8\n",
+              "reasoning": "The split separates two sorted chains."
+            },
+            {
+              "label": "Unequal lengths",
+              "code": "a=[2,6,1,3,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\np=head;q=pool[2];pool[2-1].next=None\ndummy=Node(0);tail=dummy\nwhile p is not None and q is not None:\n    if p.v<=q.v:tail.next=p;p=p.next\n    else:tail.next=q;q=q.next\n    tail=tail.next\ntail.next=p if p is not None else q;head=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "1 2 3 5 6\n",
+              "reasoning": "Append the unconsumed suffix."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n+m) time, O(1) auxiliary references for relinking.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two sorted lists",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,4,7,2,3,8};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node p=head,q=pool[3];pool[3-1].next=null;Node dummy=new Node(0),tail=dummy;while(p!=null&&q!=null){if(p.v<=q.v){tail.next=p;p=p.next;}else{tail.next=q;q=q.next;}tail=tail.next;}tail.next=p!=null?p:q;head=dummy.next;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 4 7 8\n",
+              "reasoning": "The split separates two sorted chains."
+            },
+            {
+              "label": "Unequal lengths",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={2,6,1,3,5};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node p=head,q=pool[2];pool[2-1].next=null;Node dummy=new Node(0),tail=dummy;while(p!=null&&q!=null){if(p.v<=q.v){tail.next=p;p=p.next;}else{tail.next=q;q=q.next;}tail=tail.next;}tail.next=p!=null?p:q;head=dummy.next;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 5 6\n",
+              "reasoning": "Append the unconsumed suffix."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.11.v3.practice",
+        "question": "Predict the exact output of \"Unequal lengths\".",
+        "options": [
+          "1 2 3 4 7 8",
+          "No output",
+          "An error occurs",
+          "1 2 3 5 6"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The other list is already sorted.",
+          "The output tail points to the final appended node."
+        ],
+        "explanation": "Append the unconsumed suffix."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.11.v3.check",
+        "question": "What can be attached when one source list becomes empty?",
+        "options": [
+          "The complete remaining sorted suffix",
+          "Only its first node",
+          "The original dummy node",
+          "A reversed suffix"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The other list is already sorted.",
+          "The output tail points to the final appended node."
+        ],
+        "explanation": "Merge sorted lists by relinking the smaller current node onto an output tail, then attach the remaining suffix. A temporary dummy node simplifies the empty-output case. The source lists must be disjoint and acyclic."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Merge with an empty list and equal keys; check node identities and acyclicity."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.12.v3",
+    "planning_id": "expand.pattern.linked-list.12",
+    "title": "Dummy node",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A dummy node provides a predecessor even for the real head. To remove matching nodes, scan with a predecessor; if its next matches, bypass that node without advancing predecessor. Return dummy.next, never the dummy itself.",
+    "concept_explanation": {
+      "title": "Dummy node",
+      "text": "A dummy node provides a predecessor even for the real head. To remove matching nodes, scan with a predecessor; if its next matches, bypass that node without advancing predecessor. Return dummy.next, never the dummy itself."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dummy node",
+      "Remove every node equal to a target, including a list containing only matches."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,2,3,2,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndummy=Node(0);dummy.next=head;p=dummy\nwhile p.next is not None:\n    if p.next.v==2:p.next=p.next.next\n    else:p=p.next\nhead=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+      "expected_stdout": "3 4\n",
+      "explanation": "A dummy node provides a predecessor even for the real head. To remove matching nodes, scan with a predecessor; if its next matches, bypass that node without advancing predecessor. Return dummy.next, never the dummy itself.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Remove leading repeats",
+          "code": "a=[2,2,3,2,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndummy=Node(0);dummy.next=head;p=dummy\nwhile p.next is not None:\n    if p.next.v==2:p.next=p.next.next\n    else:p=p.next\nhead=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "3 4\n",
+          "reasoning": "The dummy handles both leading deletions and interior deletions."
+        },
+        {
+          "label": "No matching values",
+          "code": "a=[1,3,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndummy=Node(0);dummy.next=head;p=dummy\nwhile p.next is not None:\n    if p.next.v==2:p.next=p.next.next\n    else:p=p.next\nhead=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+          "illustrative_output": "1 3 5\n",
+          "reasoning": "The original chain is unchanged."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n) time, O(1) auxiliary references; C arena nodes are not individually freed in this fixture.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Remove leading repeats",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[5]={2,2,3,2,4};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node dummy={0,head},*p=&dummy;while(p->next){if(p->next->v==2)p->next=p->next->next;else p=p->next;}head=dummy.next;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 4\n",
+              "reasoning": "The dummy handles both leading deletions and interior deletions."
+            },
+            {
+              "label": "No matching values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[3]={1,3,5};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node dummy={0,head},*p=&dummy;while(p->next){if(p->next->v==2)p->next=p->next->next;else p=p->next;}head=dummy.next;Node *cur=head;int z=0;while(cur){if(z++)putchar(32);printf(\"%d\",cur->v);cur=cur->next;}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 3 5\n",
+              "reasoning": "The original chain is unchanged."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n) time, O(1) auxiliary references; C arena nodes are not individually freed in this fixture.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Remove leading repeats",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={2,2,3,2,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node dummy={0,head},*p=&dummy;while(p->next){if(p->next->v==2)p->next=p->next->next;else p=p->next;}head=dummy.next;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 4\n",
+              "reasoning": "The dummy handles both leading deletions and interior deletions."
+            },
+            {
+              "label": "No matching values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,3,5};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node dummy={0,head},*p=&dummy;while(p->next){if(p->next->v==2)p->next=p->next->next;else p=p->next;}head=dummy.next;Node *cur=head;int z=0;while(cur){if(z++)std::cout<<' ';std::cout<<cur->v;cur=cur->next;}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 3 5\n",
+              "reasoning": "The original chain is unchanged."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n) time, O(1) auxiliary references; C arena nodes are not individually freed in this fixture.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Remove leading repeats",
+              "code": "a=[2,2,3,2,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndummy=Node(0);dummy.next=head;p=dummy\nwhile p.next is not None:\n    if p.next.v==2:p.next=p.next.next\n    else:p=p.next\nhead=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "3 4\n",
+              "reasoning": "The dummy handles both leading deletions and interior deletions."
+            },
+            {
+              "label": "No matching values",
+              "code": "a=[1,3,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\ndummy=Node(0);dummy.next=head;p=dummy\nwhile p.next is not None:\n    if p.next.v==2:p.next=p.next.next\n    else:p=p.next\nhead=dummy.next\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n",
+              "illustrative_output": "1 3 5\n",
+              "reasoning": "The original chain is unchanged."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n) time, O(1) auxiliary references; C arena nodes are not individually freed in this fixture.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Remove leading repeats",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={2,2,3,2,4};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node dummy=new Node(0),p=dummy;dummy.next=head;while(p.next!=null){if(p.next.v==2)p.next=p.next.next;else p=p.next;}head=dummy.next;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "3 4\n",
+              "reasoning": "The dummy handles both leading deletions and interior deletions."
+            },
+            {
+              "label": "No matching values",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,3,5};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node dummy=new Node(0),p=dummy;dummy.next=head;while(p.next!=null){if(p.next.v==2)p.next=p.next.next;else p=p.next;}head=dummy.next;Node cur=head;int z=0;while(cur!=null){if(z++>0)System.out.print(\" \");System.out.print(cur.v);cur=cur.next;}System.out.println();\n}}\n",
+              "illustrative_output": "1 3 5\n",
+              "reasoning": "The original chain is unchanged."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.12.v3.practice",
+        "question": "Predict the exact output of \"No matching values\".",
+        "options": [
+          "1 3 5",
+          "3 4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Bypassing changes predecessor.next.",
+          "Consecutive matches must each be checked."
+        ],
+        "explanation": "The original chain is unchanged."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.12.v3.check",
+        "question": "Why not advance predecessor immediately after a deletion?",
+        "options": [
+          "It would make the list sorted",
+          "Its new successor may also need deletion",
+          "The deleted node must become predecessor",
+          "The dummy is the real data node"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Bypassing changes predecessor.next.",
+          "Consecutive matches must each be checked."
+        ],
+        "explanation": "A dummy node provides a predecessor even for the real head. To remove matching nodes, scan with a predecessor; if its next matches, bypass that node without advancing predecessor. Return dummy.next, never the dummy itself."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Remove every node equal to a target, including a list containing only matches."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.linked-list.13.v3",
+    "lesson_id": "kinetic.dsa.pattern.linked-list.13.v3",
+    "planning_id": "expand.pattern.linked-list.13",
+    "title": "Intersection",
+    "version": "1.0.0",
+    "skill_id": "dsa.linked_list",
+    "srs_concept_tag": "dsa.linked_list",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Two acyclic linked lists intersect only if they share an actual node. The pointer-switch algorithm traverses A then B and B then A, equalizing path lengths. Their first identity meeting is the shared suffix entry, or both become null.",
+    "concept_explanation": {
+      "title": "Intersection",
+      "text": "Two acyclic linked lists intersect only if they share an actual node. The pointer-switch algorithm traverses A then B and B then A, equalizing path lengths. Their first identity meeting is the shared suffix entry, or both become null."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Intersection",
+      "Test intersection at head, unequal prefix lengths and distinct lists with equal values."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nother=Node(9);other.next=pool[2] if 1 else None\np=head;q=other\nwhile p is not q:p=p.next if p is not None else other;q=q.next if q is not None else head\nprint(p.v if p is not None else -1)\n",
+      "expected_stdout": "3\n",
+      "explanation": "Two acyclic linked lists intersect only if they share an actual node. The pointer-switch algorithm traverses A then B and B then A, equalizing path lengths. Their first identity meeting is the shared suffix entry, or both become null.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Shared suffix",
+          "code": "a=[1,2,3,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nother=Node(9);other.next=pool[2] if 1 else None\np=head;q=other\nwhile p is not q:p=p.next if p is not None else other;q=q.next if q is not None else head\nprint(p.v if p is not None else -1)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "A second head joins at node with value 3."
+        },
+        {
+          "label": "Disjoint singleton",
+          "code": "a=[1,2,3,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nother=Node(9);other.next=pool[2] if 0 else None\np=head;q=other\nwhile p is not q:p=p.next if p is not None else other;q=q.next if q is not None else head\nprint(p.v if p is not None else -1)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "The second head has no link to the first chain; both cursors reach null."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "library": "C17: struct Node with Node* next; bounded stack arena keeps nodes alive during this trace. General dynamic lists require allocation checks, ownership and free.",
+          "complexity": "O(n+m) time and O(1) extra references.",
+          "pitfall": "Never dereference NULL or a freed pointer; do not return pointers to local arena nodes.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Shared suffix",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[4]={1,2,3,8};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node other={9,1?&pool[2]:NULL};Node *p=head,*q=&other;while(p!=q){p=p?p->next:&other;q=q?q->next:head;}printf(\"%lld\\n\",(long long)(p?p->v:-1));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A second head joins at node with value 3."
+            },
+            {
+              "label": "Disjoint singleton",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(void){int a[4]={1,2,3,8};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node other={9,0?&pool[2]:NULL};Node *p=head,*q=&other;while(p!=q){p=p?p->next:&other;q=q?q->next:head;}printf(\"%lld\\n\",(long long)(p?p->v:-1));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The second head has no link to the first chain; both cursors reach null."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "library": "C++17: struct/class Node and non-owning pointers to a bounded local arena. Production ownership should use RAII or a documented arena; std::list provides a separate container API.",
+          "complexity": "O(n+m) time and O(1) extra references.",
+          "pitfall": "Do not let node references outlive the owning arena; distinguish identity from payload.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Shared suffix",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3,8};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node other={9,1?&pool[2]:NULL};Node *p=head,*q=&other;while(p!=q){p=p?p->next:&other;q=q?q->next:head;}std::cout<<(p?p->v:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A second head joins at node with value 3."
+            },
+            {
+              "label": "Disjoint singleton",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node {int v;struct Node *next;} Node;\nint main(){std::vector<int> a={1,2,3,8};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].next=i+1<n?&pool[i+1]:NULL;}Node *head=n?&pool[0]:NULL;Node other={9,0?&pool[2]:NULL};Node *p=head,*q=&other;while(p!=q){p=p?p->next:&other;q=q?q->next:head;}std::cout<<(p?p->v:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The second head has no link to the first chain; both cursors reach null."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "library": "Python: Node objects, next references and identity is; list is a dynamic array, not a linked list.",
+          "complexity": "O(n+m) time and O(1) extra references.",
+          "pitfall": "Do not confuse == (custom equality) with is (identity).",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Shared suffix",
+              "code": "a=[1,2,3,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nother=Node(9);other.next=pool[2] if 1 else None\np=head;q=other\nwhile p is not q:p=p.next if p is not None else other;q=q.next if q is not None else head\nprint(p.v if p is not None else -1)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A second head joins at node with value 3."
+            },
+            {
+              "label": "Disjoint singleton",
+              "code": "a=[1,2,3,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nother=Node(9);other.next=pool[2] if 0 else None\np=head;q=other\nwhile p is not q:p=p.next if p is not None else other;q=q.next if q is not None else head\nprint(p.v if p is not None else -1)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The second head has no link to the first chain; both cursors reach null."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "library": "Java: static Node class and references; LinkedList is a library container, not public raw-node access. GC handles unreachable objects, not explicit resource closure.",
+          "complexity": "O(n+m) time and O(1) extra references.",
+          "pitfall": "Use == for reference identity; check null before following next.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Shared suffix",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3,8};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node other=new Node(9);other.next=1>0?pool[2]:null;Node p=head,q=other;while(p!=q){p=p!=null?p.next:other;q=q!=null?q.next:head;}System.out.println(p!=null?p.v:-1);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "A second head joins at node with value 3."
+            },
+            {
+              "label": "Disjoint singleton",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node next;Node(int value){v=value;}}\npublic static void main(String[] args){int[] a={1,2,3,8};int n=a.length;\nNode[] pool=new Node[32];for(int i=0;i<n;i++)pool[i]=new Node(a[i]);for(int i=0;i+1<n;i++)pool[i].next=pool[i+1];Node head=n>0?pool[0]:null;Node other=new Node(9);other.next=0>0?pool[2]:null;Node p=head,q=other;while(p!=q){p=p!=null?p.next:other;q=q!=null?q.next:head;}System.out.println(p!=null?p.v:-1);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "The second head has no link to the first chain; both cursors reach null."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.13.v3.practice",
+        "question": "Predict the exact output of \"Disjoint singleton\".",
+        "options": [
+          "3",
+          "-1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Different prefix lengths cancel after traversing both lists.",
+          "A shared suffix has the same node identities."
+        ],
+        "explanation": "The second head has no link to the first chain; both cursors reach null."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.linked-list.13.v3.check",
+        "question": "Why switch each cursor to the opposite head when it reaches null?",
+        "options": [
+          "It sorts both lists",
+          "It compares node values instead of identity",
+          "Both cursors then traverse equal total path lengths",
+          "It creates a cycle"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Different prefix lengths cancel after traversing both lists.",
+          "A shared suffix has the same node identities."
+        ],
+        "explanation": "Two acyclic linked lists intersect only if they share an actual node. The pointer-switch algorithm traverses A then B and B then A, equalizing path lengths. Their first identity meeting is the shared suffix entry, or both become null."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test intersection at head, unequal prefix lengths and distinct lists with equal values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

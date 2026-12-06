@@ -143,3 +143,11 @@ export const companyMocksApi = {
     );
   },
 };
+
+/** Read-only company preparation catalog. Unavailable assessment start remains server-blocked. */
+export const companyPrepApi={
+ getBlueprints:()=>request<{blueprints:Record<string,unknown>[]}>("/api/v1/company-prep/blueprints"),
+ getBlueprint:(company:string)=>request<Record<string,unknown>>("/api/v1/company-prep/blueprints/"+encodeURIComponent(company)),
+ getQuestions:(company:string)=>request("/api/v1/company-prep/"+encodeURIComponent(company)+"/questions"),
+ getReadiness:(company:string)=>request("/api/v1/company-prep/"+encodeURIComponent(company)+"/readiness"),
+};

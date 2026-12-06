@@ -358,11 +358,7 @@ export default function Pricing() {
                   {plan.badge}
                 </div>
               )}
-              {plan.icon && (
-                <div className="flex justify-center mb-2">
-                  <plan.icon size={24} className="text-cyber-blue" />
-                </div>
-              )}
+              
               <h3 className="mb-2 text-lg font-bold text-slate-900">{plan.name}</h3>
               <div className="flex items-baseline gap-1 mb-1">
                 <span className="text-4xl font-extrabold tracking-tight text-slate-900">
@@ -372,8 +368,8 @@ export default function Pricing() {
                   <span className="text-sm text-slate-500">{plan.period}</span>
                 )}
               </div>
-              {isIndia && plan.priceInr && (
-                <p className="mb-1 text-sm font-semibold text-emerald-700">🇮🇳 {plan.priceInr}</p>
+              {isIndia && plan.priceINR && (
+                <p className="mb-1 text-sm font-semibold text-emerald-700">🇮🇳 {plan.priceINR}</p>
               )}
               {!isIndia && plan.priceUsd && (
                 <p className="text-xs text-cyber-green font-mono mb-1">{plan.priceUsd}</p>

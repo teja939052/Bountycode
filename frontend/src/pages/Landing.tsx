@@ -22,15 +22,15 @@ import { Card } from "../design-system/Card";
 import { SakuraPetals } from "../components/SakuraPetals";
 import useReducedMotion from "../hooks/useReducedMotion";
 import { ReadinessRing, MasteryBar, TreasureBadge } from "../design-system/Progress";
-import { Emblem } from "../components/emblems/Emblem";
-import { MasteryRadar } from "../components/MasteryRadar";
-import { BountyCard } from "../components/BountyCard";
-import { PatternTracer } from "../components/interactivity/PatternTracer";
-import { StreakConstellation } from "../components/StreakConstellation";
-import { JourneyMap, IslandNode, BountyCard as JourneyBountyCard } from "../design-system/JourneyMap";
-import { CandyCard } from "../components/candy/CandyCard";
-import { CandyButton } from "../components/candy/CandyButton";
-import { OrganicPath } from "../components/candy/OrganicPath";
+import Emblem from "../components/emblems/Emblem";
+import MasteryRadar from "../components/MasteryRadar";
+import BountyCard from "../components/BountyCard";
+import PatternTracer from "../components/interactivity/PatternTracer";
+import StreakConstellation from "../components/StreakConstellation";
+import { IslandNode, BountyCard as JourneyBountyCard } from "../design-system/JourneyMap";
+import CandyCard from "../components/candy/CandyCard";
+import CandyButton from "../components/candy/CandyButton";
+import OrganicPath from "../components/candy/OrganicPath";
 import { HeroBadge } from "../components/hero/HeroBadge";
 import SplashScreen from "../components/hero/SplashScreen";
 import { BountyTriquetra } from "../components/brand/BountyTriquetra";
@@ -699,8 +699,6 @@ export default function Landing() {
                 <Link
                   to="/register"
                   className="hero-btn-primary inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl px-9 py-5 text-base font-bold shadow-xl transition-all hover:scale-[1.03] hover:shadow-2xl active:scale-[0.98]"
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
                 >
                   Start free
                   <ArrowRight size={18} className="ml-2" />

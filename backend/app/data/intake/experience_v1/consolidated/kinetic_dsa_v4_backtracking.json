@@ -1,0 +1,2150 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.01.v3",
+    "planning_id": "expand.pattern.backtracking.01",
+    "title": "Decision tree",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A decision tree branches on each legal choice. For each of n independent binary choices, a leaf represents one complete sequence. Counting all leaves yields 2^n; constraints may remove branches.",
+    "concept_explanation": {
+      "title": "Decision tree",
+      "text": "A decision tree branches on each legal choice. For each of n independent binary choices, a leaf represents one complete sequence. Counting all leaves yields 2^n; constraints may remove branches."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Decision tree",
+      "Draw the binary tree for three choices and label its eight leaves."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3]\nn=len(a)\ndef f(i):return 1 if i==0 else f(i-1)+f(i-1)\nprint(f(a[0]))\n",
+      "expected_stdout": "8\n",
+      "explanation": "A decision tree branches on each legal choice. For each of n independent binary choices, a leaf represents one complete sequence. Counting all leaves yields 2^n; constraints may remove branches.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three decisions",
+          "code": "a=[3]\nn=len(a)\ndef f(i):return 1 if i==0 else f(i-1)+f(i-1)\nprint(f(a[0]))\n",
+          "illustrative_output": "8\n",
+          "reasoning": "Each level doubles the leaf count."
+        },
+        {
+          "label": "Zero decisions",
+          "code": "a=[0]\nn=len(a)\ndef f(i):return 1 if i==0 else f(i-1)+f(i-1)\nprint(f(a[0]))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The empty decision sequence is one complete solution."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "Theta(2^n) enumeration time and O(n) depth.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three decisions",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int n){return n==0?1:f(n-1)+f(n-1);}\nint main(void){int a[1]={3};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Each level doubles the leaf count."
+            },
+            {
+              "label": "Zero decisions",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int n){return n==0?1:f(n-1)+f(n-1);}\nint main(void){int a[1]={0};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0])));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The empty decision sequence is one complete solution."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "Theta(2^n) enumeration time and O(n) depth.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three decisions",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int n){return n==0?1:f(n-1)+f(n-1);}\nint main(){std::vector<int> a={3};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Each level doubles the leaf count."
+            },
+            {
+              "label": "Zero decisions",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(int n){return n==0?1:f(n-1)+f(n-1);}\nint main(){std::vector<int> a={0};int n=(int)a.size();\nstd::cout<<(f(a[0]))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The empty decision sequence is one complete solution."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "Theta(2^n) enumeration time and O(n) depth.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three decisions",
+              "code": "a=[3]\nn=len(a)\ndef f(i):return 1 if i==0 else f(i-1)+f(i-1)\nprint(f(a[0]))\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Each level doubles the leaf count."
+            },
+            {
+              "label": "Zero decisions",
+              "code": "a=[0]\nn=len(a)\ndef f(i):return 1 if i==0 else f(i-1)+f(i-1)\nprint(f(a[0]))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The empty decision sequence is one complete solution."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "Theta(2^n) enumeration time and O(n) depth.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three decisions",
+              "code": "import java.util.*;\npublic class Main{static int f(int n){return n==0?1:f(n-1)+f(n-1);}\npublic static void main(String[] args){int[] a={3};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Each level doubles the leaf count."
+            },
+            {
+              "label": "Zero decisions",
+              "code": "import java.util.*;\npublic class Main{static int f(int n){return n==0?1:f(n-1)+f(n-1);}\npublic static void main(String[] args){int[] a={0};int n=a.length;\nSystem.out.println(f(a[0]));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The empty decision sequence is one complete solution."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.01.v3.practice",
+        "question": "Predict the exact output of \"Zero decisions\".",
+        "options": [
+          "8",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count include/exclude decisions.",
+          "An empty sequence is still a completed sequence."
+        ],
+        "explanation": "The empty decision sequence is one complete solution."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.01.v3.check",
+        "question": "What does a leaf represent?",
+        "options": [
+          "Every possible choice at once",
+          "The first internal node only",
+          "One completed decision sequence",
+          "An invalid state always"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Count include/exclude decisions.",
+          "An empty sequence is still a completed sequence."
+        ],
+        "explanation": "A decision tree branches on each legal choice. For each of n independent binary choices, a leaf represents one complete sequence. Counting all leaves yields 2^n; constraints may remove branches."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw the binary tree for three choices and label its eight leaves."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.02.v3",
+    "planning_id": "expand.pattern.backtracking.02",
+    "title": "Choose explore undo",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Choose-explore-undo maintains a mutable partial solution. Mark a candidate used before recursion, explore its descendants, then clear that mark. Without undo, sibling branches inherit incorrect state.",
+    "concept_explanation": {
+      "title": "Choose explore undo",
+      "text": "Choose-explore-undo maintains a mutable partial solution. Mark a candidate used before recursion, explore its descendants, then clear that mark. Without undo, sibling branches inherit incorrect state."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose explore undo",
+      "Intentionally omit undo and explain the missing permutations."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3]\nn=len(a)\ndef f(i):\n    if i==a[0]:return 1\n    c=0\n    for j in range(a[0]):\n        if not used[j]:\n            used[j]=True;c+=f(i+1);used[j]=False\n    return c\nused=[False]*a[0];print(f(0))\n",
+      "expected_stdout": "6\n",
+      "explanation": "Choose-explore-undo maintains a mutable partial solution. Mark a candidate used before recursion, explore its descendants, then clear that mark. Without undo, sibling branches inherit incorrect state.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three positions",
+          "code": "a=[3]\nn=len(a)\ndef f(i):\n    if i==a[0]:return 1\n    c=0\n    for j in range(a[0]):\n        if not used[j]:\n            used[j]=True;c+=f(i+1);used[j]=False\n    return c\nused=[False]*a[0];print(f(0))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Every permutation of three positions is visited."
+        },
+        {
+          "label": "Two positions",
+          "code": "a=[2]\nn=len(a)\ndef f(i):\n    if i==a[0]:return 1\n    c=0\n    for j in range(a[0]):\n        if not used[j]:\n            used[j]=True;c+=f(i+1);used[j]=False\n    return c\nused=[False]*a[0];print(f(0))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Both arrangements are reachable."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(n*n!) candidate-loop work and O(n) state/depth.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three positions",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int n,int i,int*used){if(i==n)return 1;int c=0;for(int j=0;j<n;j++)if(!used[j]){used[j]=1;c+=f(n,i+1,used);used[j]=0;}return c;}\nint main(void){int a[1]={3};int n=1;\nint used[8]={0};printf(\"%lld\\n\",(long long)(f(a[0],0,used)));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Every permutation of three positions is visited."
+            },
+            {
+              "label": "Two positions",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int n,int i,int*used){if(i==n)return 1;int c=0;for(int j=0;j<n;j++)if(!used[j]){used[j]=1;c+=f(n,i+1,used);used[j]=0;}return c;}\nint main(void){int a[1]={2};int n=1;\nint used[8]={0};printf(\"%lld\\n\",(long long)(f(a[0],0,used)));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both arrangements are reachable."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(n*n!) candidate-loop work and O(n) state/depth.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three positions",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int f(int n,int i,int*used){if(i==n)return 1;int c=0;for(int j=0;j<n;j++)if(!used[j]){used[j]=1;c+=f(n,i+1,used);used[j]=0;}return c;}\nint main(){std::vector<int> a={3};int n=(int)a.size();\nint used[8]={0};std::cout<<(f(a[0],0,used))<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Every permutation of three positions is visited."
+            },
+            {
+              "label": "Two positions",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int f(int n,int i,int*used){if(i==n)return 1;int c=0;for(int j=0;j<n;j++)if(!used[j]){used[j]=1;c+=f(n,i+1,used);used[j]=0;}return c;}\nint main(){std::vector<int> a={2};int n=(int)a.size();\nint used[8]={0};std::cout<<(f(a[0],0,used))<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both arrangements are reachable."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(n*n!) candidate-loop work and O(n) state/depth.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three positions",
+              "code": "a=[3]\nn=len(a)\ndef f(i):\n    if i==a[0]:return 1\n    c=0\n    for j in range(a[0]):\n        if not used[j]:\n            used[j]=True;c+=f(i+1);used[j]=False\n    return c\nused=[False]*a[0];print(f(0))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Every permutation of three positions is visited."
+            },
+            {
+              "label": "Two positions",
+              "code": "a=[2]\nn=len(a)\ndef f(i):\n    if i==a[0]:return 1\n    c=0\n    for j in range(a[0]):\n        if not used[j]:\n            used[j]=True;c+=f(i+1);used[j]=False\n    return c\nused=[False]*a[0];print(f(0))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both arrangements are reachable."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(n*n!) candidate-loop work and O(n) state/depth.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three positions",
+              "code": "import java.util.*;\npublic class Main{static int f(int n,int i,int[]used){if(i==n)return 1;int c=0;for(int j=0;j<n;j++)if(used[j]==0){used[j]=1;c+=f(n,i+1,used);used[j]=0;}return c;}\npublic static void main(String[] args){int[] a={3};int n=a.length;\nint[] used=new int[8];System.out.println(f(a[0],0,used));\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Every permutation of three positions is visited."
+            },
+            {
+              "label": "Two positions",
+              "code": "import java.util.*;\npublic class Main{static int f(int n,int i,int[]used){if(i==n)return 1;int c=0;for(int j=0;j<n;j++)if(used[j]==0){used[j]=1;c+=f(n,i+1,used);used[j]=0;}return c;}\npublic static void main(String[] args){int[] a={2};int n=a.length;\nint[] used=new int[8];System.out.println(f(a[0],0,used));\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both arrangements are reachable."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.02.v3.practice",
+        "question": "Predict the exact output of \"Two positions\".",
+        "options": [
+          "6",
+          "No output",
+          "2",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The next sibling should begin with the same parent state.",
+          "Undo exactly the state changed by choose."
+        ],
+        "explanation": "Both arrangements are reachable."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.02.v3.check",
+        "question": "Why clear used[j] after the recursive call?",
+        "options": [
+          "To remove the completed solution",
+          "To sort all positions",
+          "To make recursion stop at the root",
+          "To restore the parent's state before trying another candidate"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The next sibling should begin with the same parent state.",
+          "Undo exactly the state changed by choose."
+        ],
+        "explanation": "Choose-explore-undo maintains a mutable partial solution. Mark a candidate used before recursion, explore its descendants, then clear that mark. Without undo, sibling branches inherit incorrect state."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Intentionally omit undo and explain the missing permutations."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.03.v3",
+    "planning_id": "expand.pattern.backtracking.03",
+    "title": "Subsets",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Subsets select zero or more distinct input positions. Recursively choose exclusion or inclusion of each position. Carry the current sum and count leaves matching a target; the empty subset contributes when the target is zero.",
+    "concept_explanation": {
+      "title": "Subsets",
+      "text": "Subsets select zero or more distinct input positions. Recursively choose exclusion or inclusion of each position. Carry the current sum and count leaves matching a target; the empty subset contributes when the target is zero."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Subsets",
+      "Enumerate the actual subsets for [1,2,3] and compare count with bit masks."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3]\nn=len(a)\ndef f(i,s):return int(s==3) if i==n else f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+      "expected_stdout": "2\n",
+      "explanation": "Subsets select zero or more distinct input positions. Recursively choose exclusion or inclusion of each position. Carry the current sum and count leaves matching a target; the empty subset contributes when the target is zero.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Target three",
+          "code": "a=[1,2,3]\nn=len(a)\ndef f(i,s):return int(s==3) if i==n else f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "{1,2} and {3} match."
+        },
+        {
+          "label": "Empty subset",
+          "code": "a=[4,5]\nn=len(a)\ndef f(i,s):return int(s==0) if i==n else f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Only selecting nothing sums to zero."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(2^n) leaves, O(n) depth.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Target three",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int i,int s,int k){return i==n?s==k:f(a,n,i+1,s,k)+f(a,n,i+1,s+a[i],k);}\nint main(void){int a[3]={1,2,3};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0,0,3)));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "{1,2} and {3} match."
+            },
+            {
+              "label": "Empty subset",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int i,int s,int k){return i==n?s==k:f(a,n,i+1,s,k)+f(a,n,i+1,s+a[i],k);}\nint main(void){int a[2]={4,5};int n=2;\nprintf(\"%lld\\n\",(long long)(f(a,n,0,0,0)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only selecting nothing sums to zero."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(2^n) leaves, O(n) depth.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Target three",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int i,int s,int k){return i==n?s==k:f(a,n,i+1,s,k)+f(a,n,i+1,s+a[i],k);}\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nstd::cout<<(f(a,n,0,0,3))<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "{1,2} and {3} match."
+            },
+            {
+              "label": "Empty subset",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int i,int s,int k){return i==n?s==k:f(a,n,i+1,s,k)+f(a,n,i+1,s+a[i],k);}\nint main(){std::vector<int> a={4,5};int n=(int)a.size();\nstd::cout<<(f(a,n,0,0,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only selecting nothing sums to zero."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(2^n) leaves, O(n) depth.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Target three",
+              "code": "a=[1,2,3]\nn=len(a)\ndef f(i,s):return int(s==3) if i==n else f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "{1,2} and {3} match."
+            },
+            {
+              "label": "Empty subset",
+              "code": "a=[4,5]\nn=len(a)\ndef f(i,s):return int(s==0) if i==n else f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only selecting nothing sums to zero."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(2^n) leaves, O(n) depth.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Target three",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int i,int s,int k){return i==n?(s==k?1:0):f(a,n,i+1,s,k)+f(a,n,i+1,s+a[i],k);}\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nSystem.out.println(f(a,n,0,0,3));\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "{1,2} and {3} match."
+            },
+            {
+              "label": "Empty subset",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int i,int s,int k){return i==n?(s==k?1:0):f(a,n,i+1,s,k)+f(a,n,i+1,s+a[i],k);}\npublic static void main(String[] args){int[] a={4,5};int n=a.length;\nSystem.out.println(f(a,n,0,0,0));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only selecting nothing sums to zero."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.03.v3.practice",
+        "question": "Predict the exact output of \"Empty subset\".",
+        "options": [
+          "2",
+          "No output",
+          "An error occurs",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A position may be included or excluded.",
+          "Both decisions finish that position."
+        ],
+        "explanation": "Only selecting nothing sums to zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.03.v3.check",
+        "question": "Why advance the index on both include and exclude branches?",
+        "options": [
+          "Every input position is decided exactly once",
+          "It forces all subsets to have equal length",
+          "It deletes duplicate values",
+          "It sorts the subset"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A position may be included or excluded.",
+          "Both decisions finish that position."
+        ],
+        "explanation": "Subsets select zero or more distinct input positions. Recursively choose exclusion or inclusion of each position. Carry the current sum and count leaves matching a target; the empty subset contributes when the target is zero."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Enumerate the actual subsets for [1,2,3] and compare count with bit masks."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.04.v3",
+    "planning_id": "expand.pattern.backtracking.04",
+    "title": "Duplicate subsets",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For unique value subsets, sort input and skip equal values at the same recursion depth, not globally. The fixture is already sorted. Recursing deeper still allows repeated copies when the input contains them.",
+    "concept_explanation": {
+      "title": "Duplicate subsets",
+      "text": "For unique value subsets, sort input and skip equal values at the same recursion depth, not globally. The fixture is already sorted. Recursing deeper still allows repeated copies when the input contains them."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Duplicate subsets",
+      "Generate all unique subsets for [1,1,2] and compare with a set of tuples."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,2]\nn=len(a)\ndef f(start):\n    c=1\n    for i in range(start,n):\n        if i>start and a[i]==a[i-1]:continue\n        c+=f(i+1)\n    return c\nprint(f(0))\n",
+      "expected_stdout": "6\n",
+      "explanation": "For unique value subsets, sort input and skip equal values at the same recursion depth, not globally. The fixture is already sorted. Recursing deeper still allows repeated copies when the input contains them.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "One duplicate",
+          "code": "a=[1,2,2]\nn=len(a)\ndef f(start):\n    c=1\n    for i in range(start,n):\n        if i>start and a[i]==a[i-1]:continue\n        c+=f(i+1)\n    return c\nprint(f(0))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "The six unique subsets include [2,2]."
+        },
+        {
+          "label": "All equal",
+          "code": "a=[3,3,3]\nn=len(a)\ndef f(start):\n    c=1\n    for i in range(start,n):\n        if i>start and a[i]==a[i-1]:continue\n        c+=f(i+1)\n    return c\nprint(f(0))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Choose zero, one, two or three copies."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(number of explored nodes * n) upper bound, O(n) depth.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "One duplicate",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int start){int c=1;for(int i=start;i<n;i++){if(i>start&&a[i]==a[i-1])continue;c+=f(a,n,i+1);}return c;}\nint main(void){int a[3]={1,2,2};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0)));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "The six unique subsets include [2,2]."
+            },
+            {
+              "label": "All equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int start){int c=1;for(int i=start;i<n;i++){if(i>start&&a[i]==a[i-1])continue;c+=f(a,n,i+1);}return c;}\nint main(void){int a[3]={3,3,3};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0)));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Choose zero, one, two or three copies."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(number of explored nodes * n) upper bound, O(n) depth.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "One duplicate",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int start){int c=1;for(int i=start;i<n;i++){if(i>start&&a[i]==a[i-1])continue;c+=f(a,n,i+1);}return c;}\nint main(){std::vector<int> a={1,2,2};int n=(int)a.size();\nstd::cout<<(f(a,n,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "The six unique subsets include [2,2]."
+            },
+            {
+              "label": "All equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int start){int c=1;for(int i=start;i<n;i++){if(i>start&&a[i]==a[i-1])continue;c+=f(a,n,i+1);}return c;}\nint main(){std::vector<int> a={3,3,3};int n=(int)a.size();\nstd::cout<<(f(a,n,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Choose zero, one, two or three copies."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(number of explored nodes * n) upper bound, O(n) depth.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "One duplicate",
+              "code": "a=[1,2,2]\nn=len(a)\ndef f(start):\n    c=1\n    for i in range(start,n):\n        if i>start and a[i]==a[i-1]:continue\n        c+=f(i+1)\n    return c\nprint(f(0))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "The six unique subsets include [2,2]."
+            },
+            {
+              "label": "All equal",
+              "code": "a=[3,3,3]\nn=len(a)\ndef f(start):\n    c=1\n    for i in range(start,n):\n        if i>start and a[i]==a[i-1]:continue\n        c+=f(i+1)\n    return c\nprint(f(0))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Choose zero, one, two or three copies."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(number of explored nodes * n) upper bound, O(n) depth.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "One duplicate",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int start){int c=1;for(int i=start;i<n;i++){if(i>start&&a[i]==a[i-1])continue;c+=f(a,n,i+1);}return c;}\npublic static void main(String[] args){int[] a={1,2,2};int n=a.length;\nSystem.out.println(f(a,n,0));\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "The six unique subsets include [2,2]."
+            },
+            {
+              "label": "All equal",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int start){int c=1;for(int i=start;i<n;i++){if(i>start&&a[i]==a[i-1])continue;c+=f(a,n,i+1);}return c;}\npublic static void main(String[] args){int[] a={3,3,3};int n=a.length;\nSystem.out.println(f(a,n,0));\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Choose zero, one, two or three copies."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.04.v3.practice",
+        "question": "Predict the exact output of \"All equal\".",
+        "options": [
+          "4",
+          "6",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Duplicate sibling choices generate duplicate value subsets.",
+          "A deeper level may still choose the next copy."
+        ],
+        "explanation": "Choose zero, one, two or three copies."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.04.v3.check",
+        "question": "When should an equal sibling be skipped?",
+        "options": [
+          "Whenever a value occurred anywhere",
+          "When i>start and a[i]==a[i-1]",
+          "Only at the final leaf",
+          "Never"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Duplicate sibling choices generate duplicate value subsets.",
+          "A deeper level may still choose the next copy."
+        ],
+        "explanation": "For unique value subsets, sort input and skip equal values at the same recursion depth, not globally. The fixture is already sorted. Recursing deeper still allows repeated copies when the input contains them."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generate all unique subsets for [1,1,2] and compare with a set of tuples."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.05.v3",
+    "planning_id": "expand.pattern.backtracking.05",
+    "title": "Permutations",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A permutation chooses an unused position for each output slot. In-place swapping can represent the decision: swap a candidate into the current position, recurse, then swap back. Count complete arrangements of distinct values.",
+    "concept_explanation": {
+      "title": "Permutations",
+      "text": "A permutation chooses an unused position for each output slot. In-place swapping can represent the decision: swap a candidate into the current position, recurse, then swap back. Count complete arrangements of distinct values."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Permutations",
+      "Return actual permutations and verify input restored after enumeration."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3]\nn=len(a)\ndef f(i):\n    if i==n:return 1\n    c=0\n    for j in range(i,n):\n        a[i],a[j]=a[j],a[i];c+=f(i+1);a[i],a[j]=a[j],a[i]\n    return c\nprint(f(0))\n",
+      "expected_stdout": "6\n",
+      "explanation": "A permutation chooses an unused position for each output slot. In-place swapping can represent the decision: swap a candidate into the current position, recurse, then swap back. Count complete arrangements of distinct values.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three distinct",
+          "code": "a=[1,2,3]\nn=len(a)\ndef f(i):\n    if i==n:return 1\n    c=0\n    for j in range(i,n):\n        a[i],a[j]=a[j],a[i];c+=f(i+1);a[i],a[j]=a[j],a[i]\n    return c\nprint(f(0))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "There are 3! arrangements."
+        },
+        {
+          "label": "Singleton",
+          "code": "a=[9]\nn=len(a)\ndef f(i):\n    if i==n:return 1\n    c=0\n    for j in range(i,n):\n        a[i],a[j]=a[j],a[i];c+=f(i+1);a[i],a[j]=a[j],a[i]\n    return c\nprint(f(0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "One arrangement."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(n!) leaves; O(n) logical depth and O(n*n!) when copying results.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three distinct",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int*a,int n,int i){if(i==n)return 1;int c=0;for(int j=i;j<n;j++){int t=a[i];a[i]=a[j];a[j]=t;c+=f(a,n,i+1);t=a[i];a[i]=a[j];a[j]=t;}return c;}\nint main(void){int a[3]={1,2,3};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0)));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "There are 3! arrangements."
+            },
+            {
+              "label": "Singleton",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int*a,int n,int i){if(i==n)return 1;int c=0;for(int j=i;j<n;j++){int t=a[i];a[i]=a[j];a[j]=t;c+=f(a,n,i+1);t=a[i];a[i]=a[j];a[j]=t;}return c;}\nint main(void){int a[1]={9};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a,n,0)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One arrangement."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(n!) leaves; O(n) logical depth and O(n*n!) when copying results.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three distinct",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(std::vector<int>&a,int n,int i){if(i==n)return 1;int c=0;for(int j=i;j<n;j++){std::swap(a[i],a[j]);c+=f(a,n,i+1);std::swap(a[i],a[j]);}return c;}\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nstd::cout<<(f(a,n,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "There are 3! arrangements."
+            },
+            {
+              "label": "Singleton",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(std::vector<int>&a,int n,int i){if(i==n)return 1;int c=0;for(int j=i;j<n;j++){std::swap(a[i],a[j]);c+=f(a,n,i+1);std::swap(a[i],a[j]);}return c;}\nint main(){std::vector<int> a={9};int n=(int)a.size();\nstd::cout<<(f(a,n,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One arrangement."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(n!) leaves; O(n) logical depth and O(n*n!) when copying results.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three distinct",
+              "code": "a=[1,2,3]\nn=len(a)\ndef f(i):\n    if i==n:return 1\n    c=0\n    for j in range(i,n):\n        a[i],a[j]=a[j],a[i];c+=f(i+1);a[i],a[j]=a[j],a[i]\n    return c\nprint(f(0))\n",
+              "illustrative_output": "6\n",
+              "reasoning": "There are 3! arrangements."
+            },
+            {
+              "label": "Singleton",
+              "code": "a=[9]\nn=len(a)\ndef f(i):\n    if i==n:return 1\n    c=0\n    for j in range(i,n):\n        a[i],a[j]=a[j],a[i];c+=f(i+1);a[i],a[j]=a[j],a[i]\n    return c\nprint(f(0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One arrangement."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(n!) leaves; O(n) logical depth and O(n*n!) when copying results.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three distinct",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int i){if(i==n)return 1;int c=0;for(int j=i;j<n;j++){int t=a[i];a[i]=a[j];a[j]=t;c+=f(a,n,i+1);t=a[i];a[i]=a[j];a[j]=t;}return c;}\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nSystem.out.println(f(a,n,0));\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "There are 3! arrangements."
+            },
+            {
+              "label": "Singleton",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int i){if(i==n)return 1;int c=0;for(int j=i;j<n;j++){int t=a[i];a[i]=a[j];a[j]=t;c+=f(a,n,i+1);t=a[i];a[i]=a[j];a[j]=t;}return c;}\npublic static void main(String[] args){int[] a={9};int n=a.length;\nSystem.out.println(f(a,n,0));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One arrangement."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.05.v3.practice",
+        "question": "Predict the exact output of \"Singleton\".",
+        "options": [
+          "6",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Only swap inside the unchosen suffix.",
+          "Undo the swap after exploring."
+        ],
+        "explanation": "One arrangement."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.05.v3.check",
+        "question": "What remains fixed during recursion at depth i?",
+        "options": [
+          "All elements after i",
+          "The final element only",
+          "The already chosen prefix [0,i)",
+          "The largest value"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Only swap inside the unchosen suffix.",
+          "Undo the swap after exploring."
+        ],
+        "explanation": "A permutation chooses an unused position for each output slot. In-place swapping can represent the decision: swap a candidate into the current position, recurse, then swap back. Count complete arrangements of distinct values."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return actual permutations and verify input restored after enumeration."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.06.v3",
+    "planning_id": "expand.pattern.backtracking.06",
+    "title": "Duplicate permutations",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Unique permutations can be generated from a frequency table instead of individual equal-valued positions. Choose a value with positive remaining count, decrement, recurse, restore. The fixture bounds values to 0..2.",
+    "concept_explanation": {
+      "title": "Duplicate permutations",
+      "text": "Unique permutations can be generated from a frequency table instead of individual equal-valued positions. Choose a value with positive remaining count, decrement, recurse, restore. The fixture bounds values to 0..2."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Duplicate permutations",
+      "Compare counts to n! divided by multiplicity factorials."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,1,2]\nn=len(a)\nfreq=[a.count(x) for x in range(3)]\ndef f(left):\n    if not left:return 1\n    c=0\n    for v in range(3):\n        if freq[v]:freq[v]-=1;c+=f(left-1);freq[v]+=1\n    return c\nprint(f(n))\n",
+      "expected_stdout": "3\n",
+      "explanation": "Unique permutations can be generated from a frequency table instead of individual equal-valued positions. Choose a value with positive remaining count, decrement, recurse, restore. The fixture bounds values to 0..2.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "One repeat",
+          "code": "a=[1,1,2]\nn=len(a)\nfreq=[a.count(x) for x in range(3)]\ndef f(left):\n    if not left:return 1\n    c=0\n    for v in range(3):\n        if freq[v]:freq[v]-=1;c+=f(left-1);freq[v]+=1\n    return c\nprint(f(n))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Only three distinct arrangements."
+        },
+        {
+          "label": "All equal",
+          "code": "a=[2,2,2]\nn=len(a)\nfreq=[a.count(x) for x in range(3)]\ndef f(left):\n    if not left:return 1\n    c=0\n    for v in range(3):\n        if freq[v]:freq[v]-=1;c+=f(left-1);freq[v]+=1\n    return c\nprint(f(n))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "One distinct arrangement."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(U * explored nodes) time and O(n+U) auxiliary state.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "One repeat",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int*c,int n){if(n==0)return 1;int z=0;for(int i=0;i<3;i++)if(c[i]){c[i]--;z+=f(c,n-1);c[i]++;}return z;}\nint main(void){int a[3]={1,1,2};int n=3;\nint freq[3]={0};for(int i=0;i<n;i++)freq[a[i]]++;printf(\"%lld\\n\",(long long)(f(freq,n)));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only three distinct arrangements."
+            },
+            {
+              "label": "All equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int*c,int n){if(n==0)return 1;int z=0;for(int i=0;i<3;i++)if(c[i]){c[i]--;z+=f(c,n-1);c[i]++;}return z;}\nint main(void){int a[3]={2,2,2};int n=3;\nint freq[3]={0};for(int i=0;i<n;i++)freq[a[i]]++;printf(\"%lld\\n\",(long long)(f(freq,n)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One distinct arrangement."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(U * explored nodes) time and O(n+U) auxiliary state.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "One repeat",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int f(int*c,int n){if(n==0)return 1;int z=0;for(int i=0;i<3;i++)if(c[i]){c[i]--;z+=f(c,n-1);c[i]++;}return z;}\nint main(){std::vector<int> a={1,1,2};int n=(int)a.size();\nint freq[3]={0};for(int i=0;i<n;i++)freq[a[i]]++;std::cout<<(f(freq,n))<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only three distinct arrangements."
+            },
+            {
+              "label": "All equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int f(int*c,int n){if(n==0)return 1;int z=0;for(int i=0;i<3;i++)if(c[i]){c[i]--;z+=f(c,n-1);c[i]++;}return z;}\nint main(){std::vector<int> a={2,2,2};int n=(int)a.size();\nint freq[3]={0};for(int i=0;i<n;i++)freq[a[i]]++;std::cout<<(f(freq,n))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One distinct arrangement."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(U * explored nodes) time and O(n+U) auxiliary state.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "One repeat",
+              "code": "a=[1,1,2]\nn=len(a)\nfreq=[a.count(x) for x in range(3)]\ndef f(left):\n    if not left:return 1\n    c=0\n    for v in range(3):\n        if freq[v]:freq[v]-=1;c+=f(left-1);freq[v]+=1\n    return c\nprint(f(n))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only three distinct arrangements."
+            },
+            {
+              "label": "All equal",
+              "code": "a=[2,2,2]\nn=len(a)\nfreq=[a.count(x) for x in range(3)]\ndef f(left):\n    if not left:return 1\n    c=0\n    for v in range(3):\n        if freq[v]:freq[v]-=1;c+=f(left-1);freq[v]+=1\n    return c\nprint(f(n))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One distinct arrangement."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(U * explored nodes) time and O(n+U) auxiliary state.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "One repeat",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]c,int n){if(n==0)return 1;int z=0;for(int i=0;i<3;i++)if(c[i]>0){c[i]--;z+=f(c,n-1);c[i]++;}return z;}\npublic static void main(String[] args){int[] a={1,1,2};int n=a.length;\nint[] freq=new int[3];for(int i=0;i<n;i++)freq[a[i]]++;System.out.println(f(freq,n));\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Only three distinct arrangements."
+            },
+            {
+              "label": "All equal",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]c,int n){if(n==0)return 1;int z=0;for(int i=0;i<3;i++)if(c[i]>0){c[i]--;z+=f(c,n-1);c[i]++;}return z;}\npublic static void main(String[] args){int[] a={2,2,2};int n=a.length;\nint[] freq=new int[3];for(int i=0;i<n;i++)freq[a[i]]++;System.out.println(f(freq,n));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "One distinct arrangement."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.06.v3.practice",
+        "question": "Predict the exact output of \"All equal\".",
+        "options": [
+          "3",
+          "No output",
+          "1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A frequency table tracks remaining multiplicity.",
+          "Restore a count after using one occurrence."
+        ],
+        "explanation": "One distinct arrangement."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.06.v3.check",
+        "question": "Why choose by value rather than by equal-position identity?",
+        "options": [
+          "It forbids every repeated value",
+          "It makes the input unique",
+          "It eliminates recursion entirely",
+          "Equal copies produce indistinguishable output choices"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A frequency table tracks remaining multiplicity.",
+          "Restore a count after using one occurrence."
+        ],
+        "explanation": "Unique permutations can be generated from a frequency table instead of individual equal-valued positions. Choose a value with positive remaining count, decrement, recurse, restore. The fixture bounds values to 0..2."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare counts to n! divided by multiplicity factorials."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.07.v3",
+    "planning_id": "expand.pattern.backtracking.07",
+    "title": "Combination sum",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Combination sum with positive distinct candidates allows repeated use without reordering duplicates. Recurse with the same candidate index after choosing it; consider later indices for different candidates. Negative remaining sum is infeasible.",
+    "concept_explanation": {
+      "title": "Combination sum",
+      "text": "Combination sum with positive distinct candidates allows repeated use without reordering duplicates. Recurse with the same candidate index after choosing it; consider later indices for different candidates. Negative remaining sum is infeasible."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Combination sum",
+      "Generate combinations for [2,3,5], target 8; reject nonpositive candidates."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,3,6,7]\nn=len(a)\ndef f(start,left):\n    if left==0:return 1\n    if left<0:return 0\n    return sum(f(i,left-a[i]) for i in range(start,n))\nprint(f(0,7))\n",
+      "expected_stdout": "2\n",
+      "explanation": "Combination sum with positive distinct candidates allows repeated use without reordering duplicates. Recurse with the same candidate index after choosing it; consider later indices for different candidates. Negative remaining sum is infeasible.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Target seven",
+          "code": "a=[2,3,6,7]\nn=len(a)\ndef f(start,left):\n    if left==0:return 1\n    if left<0:return 0\n    return sum(f(i,left-a[i]) for i in range(start,n))\nprint(f(0,7))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "[2,2,3] and [7]."
+        },
+        {
+          "label": "Impossible",
+          "code": "a=[4,6]\nn=len(a)\ndef f(start,left):\n    if left==0:return 1\n    if left<0:return 0\n    return sum(f(i,left-a[i]) for i in range(start,n))\nprint(f(0,5))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No positive combination sums to five."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "Exponential search in target/min candidate; O(target/min candidate) depth.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Target seven",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int start,int rem){if(rem==0)return 1;if(rem<0)return 0;int c=0;for(int i=start;i<n;i++)c+=f(a,n,i,rem-a[i]);return c;}\nint main(void){int a[4]={2,3,6,7};int n=4;\nprintf(\"%lld\\n\",(long long)(f(a,n,0,7)));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[2,2,3] and [7]."
+            },
+            {
+              "label": "Impossible",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int start,int rem){if(rem==0)return 1;if(rem<0)return 0;int c=0;for(int i=start;i<n;i++)c+=f(a,n,i,rem-a[i]);return c;}\nint main(void){int a[2]={4,6};int n=2;\nprintf(\"%lld\\n\",(long long)(f(a,n,0,5)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No positive combination sums to five."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "Exponential search in target/min candidate; O(target/min candidate) depth.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Target seven",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int start,int rem){if(rem==0)return 1;if(rem<0)return 0;int c=0;for(int i=start;i<n;i++)c+=f(a,n,i,rem-a[i]);return c;}\nint main(){std::vector<int> a={2,3,6,7};int n=(int)a.size();\nstd::cout<<(f(a,n,0,7))<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[2,2,3] and [7]."
+            },
+            {
+              "label": "Impossible",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int start,int rem){if(rem==0)return 1;if(rem<0)return 0;int c=0;for(int i=start;i<n;i++)c+=f(a,n,i,rem-a[i]);return c;}\nint main(){std::vector<int> a={4,6};int n=(int)a.size();\nstd::cout<<(f(a,n,0,5))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No positive combination sums to five."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "Exponential search in target/min candidate; O(target/min candidate) depth.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Target seven",
+              "code": "a=[2,3,6,7]\nn=len(a)\ndef f(start,left):\n    if left==0:return 1\n    if left<0:return 0\n    return sum(f(i,left-a[i]) for i in range(start,n))\nprint(f(0,7))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[2,2,3] and [7]."
+            },
+            {
+              "label": "Impossible",
+              "code": "a=[4,6]\nn=len(a)\ndef f(start,left):\n    if left==0:return 1\n    if left<0:return 0\n    return sum(f(i,left-a[i]) for i in range(start,n))\nprint(f(0,5))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No positive combination sums to five."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "Exponential search in target/min candidate; O(target/min candidate) depth.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Target seven",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int start,int rem){if(rem==0)return 1;if(rem<0)return 0;int c=0;for(int i=start;i<n;i++)c+=f(a,n,i,rem-a[i]);return c;}\npublic static void main(String[] args){int[] a={2,3,6,7};int n=a.length;\nSystem.out.println(f(a,n,0,7));\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "[2,2,3] and [7]."
+            },
+            {
+              "label": "Impossible",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int start,int rem){if(rem==0)return 1;if(rem<0)return 0;int c=0;for(int i=start;i<n;i++)c+=f(a,n,i,rem-a[i]);return c;}\npublic static void main(String[] args){int[] a={4,6};int n=a.length;\nSystem.out.println(f(a,n,0,5));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No positive combination sums to five."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.07.v3.practice",
+        "question": "Predict the exact output of \"Impossible\".",
+        "options": [
+          "2",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Keep choices in nondecreasing index order.",
+          "All candidates must be positive for progress."
+        ],
+        "explanation": "No positive combination sums to five."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.07.v3.check",
+        "question": "Why pass i rather than zero after choosing candidate i?",
+        "options": [
+          "It permits reuse but avoids reordering the same combination",
+          "It forbids repeated candidates",
+          "It forces every answer to contain all values",
+          "It makes negative candidates safe"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Keep choices in nondecreasing index order.",
+          "All candidates must be positive for progress."
+        ],
+        "explanation": "Combination sum with positive distinct candidates allows repeated use without reordering duplicates. Recurse with the same candidate index after choosing it; consider later indices for different candidates. Negative remaining sum is infeasible."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generate combinations for [2,3,5], target 8; reject nonpositive candidates."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.08.v3",
+    "planning_id": "expand.pattern.backtracking.08",
+    "title": "Grid word search",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Grid word search matches a sequence along orthogonal adjacent cells without reusing a cell. A visited bit mask belongs to the current path. This 2x2 fixture searches the encoded word [1,2,3].",
+    "concept_explanation": {
+      "title": "Grid word search",
+      "text": "Grid word search matches a sequence along orthogonal adjacent cells without reusing a cell. A visited bit mask belongs to the current path. This 2x2 fixture searches the encoded word [1,2,3]."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Grid word search",
+      "Search a longer word on a 3x3 grid; test a word requiring cell reuse."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,4,3]\nn=len(a)\nword=[1,2,3]\ndef f(i,k,mask):\n    if a[i]!=word[k] or mask>>i&1:return False\n    if k==2:return True\n    return any(f(j,k+1,mask|1<<i) for j in range(4) if abs(i//2-j//2)+abs(i%2-j%2)==1)\nprint(int(any(f(i,0,0) for i in range(4))))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Grid word search matches a sequence along orthogonal adjacent cells without reusing a cell. A visited bit mask belongs to the current path. This 2x2 fixture searches the encoded word [1,2,3].",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Path exists",
+          "code": "a=[1,2,4,3]\nn=len(a)\nword=[1,2,3]\ndef f(i,k,mask):\n    if a[i]!=word[k] or mask>>i&1:return False\n    if k==2:return True\n    return any(f(j,k+1,mask|1<<i) for j in range(4) if abs(i//2-j//2)+abs(i%2-j%2)==1)\nprint(int(any(f(i,0,0) for i in range(4))))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Top-left to top-right to bottom-right."
+        },
+        {
+          "label": "Diagonal only",
+          "code": "a=[1,4,3,2]\nn=len(a)\nword=[1,2,3]\ndef f(i,k,mask):\n    if a[i]!=word[k] or mask>>i&1:return False\n    if k==2:return True\n    return any(f(j,k+1,mask|1<<i) for j in range(4) if abs(i//2-j//2)+abs(i%2-j%2)==1)\nprint(int(any(f(i,0,0) for i in range(4))))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The first required step would be diagonal."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(R*C*4^L) loose bound, O(L) recursion depth.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Path exists",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int i,int k,int mask){int w[]={1,2,3};if(a[i]!=w[k]||(mask&(1<<i)))return 0;if(k==2)return 1;for(int j=0;j<4;j++)if(abs(i/2-j/2)+abs(i%2-j%2)==1&&f(a,j,k+1,mask|(1<<i)))return 1;return 0;}\nint main(void){int a[4]={1,2,4,3};int n=4;\nint ok=0;for(int i=0;i<4;i++)if(f(a,i,0,0))ok=1;printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Top-left to top-right to bottom-right."
+            },
+            {
+              "label": "Diagonal only",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int i,int k,int mask){int w[]={1,2,3};if(a[i]!=w[k]||(mask&(1<<i)))return 0;if(k==2)return 1;for(int j=0;j<4;j++)if(abs(i/2-j/2)+abs(i%2-j%2)==1&&f(a,j,k+1,mask|(1<<i)))return 1;return 0;}\nint main(void){int a[4]={1,4,3,2};int n=4;\nint ok=0;for(int i=0;i<4;i++)if(f(a,i,0,0))ok=1;printf(\"%lld\\n\",(long long)(ok));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The first required step would be diagonal."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(R*C*4^L) loose bound, O(L) recursion depth.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Path exists",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int i,int k,int mask){int w[]={1,2,3};if(a[i]!=w[k]||(mask&(1<<i)))return 0;if(k==2)return 1;for(int j=0;j<4;j++)if(std::abs(i/2-j/2)+std::abs(i%2-j%2)==1&&f(a,j,k+1,mask|(1<<i)))return 1;return 0;}\nint main(){std::vector<int> a={1,2,4,3};int n=(int)a.size();\nint ok=0;for(int i=0;i<4;i++)if(f(a,i,0,0))ok=1;std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Top-left to top-right to bottom-right."
+            },
+            {
+              "label": "Diagonal only",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int i,int k,int mask){int w[]={1,2,3};if(a[i]!=w[k]||(mask&(1<<i)))return 0;if(k==2)return 1;for(int j=0;j<4;j++)if(std::abs(i/2-j/2)+std::abs(i%2-j%2)==1&&f(a,j,k+1,mask|(1<<i)))return 1;return 0;}\nint main(){std::vector<int> a={1,4,3,2};int n=(int)a.size();\nint ok=0;for(int i=0;i<4;i++)if(f(a,i,0,0))ok=1;std::cout<<(ok)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The first required step would be diagonal."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(R*C*4^L) loose bound, O(L) recursion depth.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Path exists",
+              "code": "a=[1,2,4,3]\nn=len(a)\nword=[1,2,3]\ndef f(i,k,mask):\n    if a[i]!=word[k] or mask>>i&1:return False\n    if k==2:return True\n    return any(f(j,k+1,mask|1<<i) for j in range(4) if abs(i//2-j//2)+abs(i%2-j%2)==1)\nprint(int(any(f(i,0,0) for i in range(4))))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Top-left to top-right to bottom-right."
+            },
+            {
+              "label": "Diagonal only",
+              "code": "a=[1,4,3,2]\nn=len(a)\nword=[1,2,3]\ndef f(i,k,mask):\n    if a[i]!=word[k] or mask>>i&1:return False\n    if k==2:return True\n    return any(f(j,k+1,mask|1<<i) for j in range(4) if abs(i//2-j//2)+abs(i%2-j%2)==1)\nprint(int(any(f(i,0,0) for i in range(4))))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The first required step would be diagonal."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(R*C*4^L) loose bound, O(L) recursion depth.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Path exists",
+              "code": "import java.util.*;\npublic class Main{static boolean f(int[]a,int i,int k,int mask){int[] w={1,2,3};if(a[i]!=w[k]||(mask&(1<<i))!=0)return false;if(k==2)return true;for(int j=0;j<4;j++)if(Math.abs(i/2-j/2)+Math.abs(i%2-j%2)==1&&f(a,j,k+1,mask|(1<<i)))return true;return false;}\npublic static void main(String[] args){int[] a={1,2,4,3};int n=a.length;\nint ok=0;for(int i=0;i<4;i++)if(f(a,i,0,0))ok=1;System.out.println(ok);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Top-left to top-right to bottom-right."
+            },
+            {
+              "label": "Diagonal only",
+              "code": "import java.util.*;\npublic class Main{static boolean f(int[]a,int i,int k,int mask){int[] w={1,2,3};if(a[i]!=w[k]||(mask&(1<<i))!=0)return false;if(k==2)return true;for(int j=0;j<4;j++)if(Math.abs(i/2-j/2)+Math.abs(i%2-j%2)==1&&f(a,j,k+1,mask|(1<<i)))return true;return false;}\npublic static void main(String[] args){int[] a={1,4,3,2};int n=a.length;\nint ok=0;for(int i=0;i<4;i++)if(f(a,i,0,0))ok=1;System.out.println(ok);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The first required step would be diagonal."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.08.v3.practice",
+        "question": "Predict the exact output of \"Diagonal only\".",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The restriction applies within a single word path.",
+          "A mask copy makes restoration automatic."
+        ],
+        "explanation": "The first required step would be diagonal."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.08.v3.check",
+        "question": "Why is visited state path-local?",
+        "options": [
+          "No cell may appear in any solution ever",
+          "A different starting path may legally use the same cell",
+          "The grid is always acyclic",
+          "It makes every neighbor valid"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The restriction applies within a single word path.",
+          "A mask copy makes restoration automatic."
+        ],
+        "explanation": "Grid word search matches a sequence along orthogonal adjacent cells without reusing a cell. A visited bit mask belongs to the current path. This 2x2 fixture searches the encoded word [1,2,3]."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Search a longer word on a 3x3 grid; test a word requiring cell reuse."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.09.v3",
+    "planning_id": "expand.pattern.backtracking.09",
+    "title": "N queens",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "N queens places one queen per row. A column and two diagonal identifiers r-c and r+c must remain unused. Recursion chooses a column, marks constraints, explores next row and restores. Masks are passed by value in this small-n fixture.",
+    "concept_explanation": {
+      "title": "N queens",
+      "text": "N queens places one queen per row. A column and two diagonal identifiers r-c and r+c must remain unused. Recursion chooses a column, marks constraints, explores next row and restores. Masks are passed by value in this small-n fixture."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "N queens",
+      "Trace all failed placements for n=3 and enumerate boards for n=4."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4]\nn=len(a)\ndef f(n,r,cols,d1,d2):\n    if r==n:return 1\n    c=0\n    for j in range(n):\n        x,y,z=1<<j,1<<(r-j+n-1),1<<(r+j)\n        if not (cols&x or d1&y or d2&z):c+=f(n,r+1,cols|x,d1|y,d2|z)\n    return c\nprint(f(a[0],0,0,0,0))\n",
+      "expected_stdout": "2\n",
+      "explanation": "N queens places one queen per row. A column and two diagonal identifiers r-c and r+c must remain unused. Recursion chooses a column, marks constraints, explores next row and restores. Masks are passed by value in this small-n fixture.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Four queens",
+          "code": "a=[4]\nn=len(a)\ndef f(n,r,cols,d1,d2):\n    if r==n:return 1\n    c=0\n    for j in range(n):\n        x,y,z=1<<j,1<<(r-j+n-1),1<<(r+j)\n        if not (cols&x or d1&y or d2&z):c+=f(n,r+1,cols|x,d1|y,d2|z)\n    return c\nprint(f(a[0],0,0,0,0))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Two complete legal arrangements."
+        },
+        {
+          "label": "Three queens",
+          "code": "a=[3]\nn=len(a)\ndef f(n,r,cols,d1,d2):\n    if r==n:return 1\n    c=0\n    for j in range(n):\n        x,y,z=1<<j,1<<(r-j+n-1),1<<(r+j)\n        if not (cols&x or d1&y or d2&z):c+=f(n,r+1,cols|x,d1|y,d2|z)\n    return c\nprint(f(a[0],0,0,0,0))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No arrangement satisfies all attacks."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(n*n!) loose upper bound, O(n) recursion depth; masks require bounded n.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Four queens",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int n,int r,int c,int d,int e){if(r==n)return 1;int z=0;for(int j=0;j<n;j++){int x=1<<j,y=1<<(r-j+n-1),w=1<<(r+j);if(!(c&x)&&!(d&y)&&!(e&w))z+=f(n,r+1,c|x,d|y,e|w);}return z;}\nint main(void){int a[1]={4};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0],0,0,0,0)));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two complete legal arrangements."
+            },
+            {
+              "label": "Three queens",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int n,int r,int c,int d,int e){if(r==n)return 1;int z=0;for(int j=0;j<n;j++){int x=1<<j,y=1<<(r-j+n-1),w=1<<(r+j);if(!(c&x)&&!(d&y)&&!(e&w))z+=f(n,r+1,c|x,d|y,e|w);}return z;}\nint main(void){int a[1]={3};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0],0,0,0,0)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No arrangement satisfies all attacks."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(n*n!) loose upper bound, O(n) recursion depth; masks require bounded n.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Four queens",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int f(int n,int r,int c,int d,int e){if(r==n)return 1;int z=0;for(int j=0;j<n;j++){int x=1<<j,y=1<<(r-j+n-1),w=1<<(r+j);if(!(c&x)&&!(d&y)&&!(e&w))z+=f(n,r+1,c|x,d|y,e|w);}return z;}\nint main(){std::vector<int> a={4};int n=(int)a.size();\nstd::cout<<(f(a[0],0,0,0,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two complete legal arrangements."
+            },
+            {
+              "label": "Three queens",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int f(int n,int r,int c,int d,int e){if(r==n)return 1;int z=0;for(int j=0;j<n;j++){int x=1<<j,y=1<<(r-j+n-1),w=1<<(r+j);if(!(c&x)&&!(d&y)&&!(e&w))z+=f(n,r+1,c|x,d|y,e|w);}return z;}\nint main(){std::vector<int> a={3};int n=(int)a.size();\nstd::cout<<(f(a[0],0,0,0,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No arrangement satisfies all attacks."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(n*n!) loose upper bound, O(n) recursion depth; masks require bounded n.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Four queens",
+              "code": "a=[4]\nn=len(a)\ndef f(n,r,cols,d1,d2):\n    if r==n:return 1\n    c=0\n    for j in range(n):\n        x,y,z=1<<j,1<<(r-j+n-1),1<<(r+j)\n        if not (cols&x or d1&y or d2&z):c+=f(n,r+1,cols|x,d1|y,d2|z)\n    return c\nprint(f(a[0],0,0,0,0))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two complete legal arrangements."
+            },
+            {
+              "label": "Three queens",
+              "code": "a=[3]\nn=len(a)\ndef f(n,r,cols,d1,d2):\n    if r==n:return 1\n    c=0\n    for j in range(n):\n        x,y,z=1<<j,1<<(r-j+n-1),1<<(r+j)\n        if not (cols&x or d1&y or d2&z):c+=f(n,r+1,cols|x,d1|y,d2|z)\n    return c\nprint(f(a[0],0,0,0,0))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No arrangement satisfies all attacks."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(n*n!) loose upper bound, O(n) recursion depth; masks require bounded n.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Four queens",
+              "code": "import java.util.*;\npublic class Main{static int f(int n,int r,int c,int d,int e){if(r==n)return 1;int z=0;for(int j=0;j<n;j++){int x=1<<j,y=1<<(r-j+n-1),w=1<<(r+j);if((c&x)==0&&(d&y)==0&&(e&w)==0)z+=f(n,r+1,c|x,d|y,e|w);}return z;}\npublic static void main(String[] args){int[] a={4};int n=a.length;\nSystem.out.println(f(a[0],0,0,0,0));\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Two complete legal arrangements."
+            },
+            {
+              "label": "Three queens",
+              "code": "import java.util.*;\npublic class Main{static int f(int n,int r,int c,int d,int e){if(r==n)return 1;int z=0;for(int j=0;j<n;j++){int x=1<<j,y=1<<(r-j+n-1),w=1<<(r+j);if((c&x)==0&&(d&y)==0&&(e&w)==0)z+=f(n,r+1,c|x,d|y,e|w);}return z;}\npublic static void main(String[] args){int[] a={3};int n=a.length;\nSystem.out.println(f(a[0],0,0,0,0));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No arrangement satisfies all attacks."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.09.v3.practice",
+        "question": "Predict the exact output of \"Three queens\".",
+        "options": [
+          "2",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Same diagonals share a constant difference or sum.",
+          "Offset negative differences for bit masks."
+        ],
+        "explanation": "No arrangement satisfies all attacks."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.09.v3.check",
+        "question": "Which coordinates identify the diagonals?",
+        "options": [
+          "r*c and r/c",
+          "r only and c only",
+          "r-c and r+c",
+          "r+c twice"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Same diagonals share a constant difference or sum.",
+          "Offset negative differences for bit masks."
+        ],
+        "explanation": "N queens places one queen per row. A column and two diagonal identifiers r-c and r+c must remain unused. Recursion chooses a column, marks constraints, explores next row and restores. Masks are passed by value in this small-n fixture."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace all failed placements for n=3 and enumerate boards for n=4."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.10.v3",
+    "planning_id": "expand.pattern.backtracking.10",
+    "title": "Pruning conditions",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Pruning discards a subtree only when no descendant can satisfy the contract. For nonnegative subset-sum values, current sum above target cannot be repaired by including further values. The fixture counts matching subsets using this rule.",
+    "concept_explanation": {
+      "title": "Pruning conditions",
+      "text": "Pruning discards a subtree only when no descendant can satisfy the contract. For nonnegative subset-sum values, current sum above target cannot be repaired by including further values. The fixture counts matching subsets using this rule."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pruning conditions",
+      "Find a signed counterexample where this pruning loses a valid answer."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,4,7]\nn=len(a)\ndef f(i,s):\n    if s>6:return 0\n    if i==n:return int(s==6)\n    return f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Pruning discards a subtree only when no descendant can satisfy the contract. For nonnegative subset-sum values, current sum above target cannot be repaired by including further values. The fixture counts matching subsets using this rule.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Positive",
+          "code": "a=[2,4,7]\nn=len(a)\ndef f(i,s):\n    if s>6:return 0\n    if i==n:return int(s==6)\n    return f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Only 2+4 matches."
+        },
+        {
+          "label": "Zero target",
+          "code": "a=[1,2,3]\nn=len(a)\ndef f(i,s):\n    if s>0:return 0\n    if i==n:return int(s==0)\n    return f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Only empty selection matches."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(2^n) worst case, O(n) depth.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Positive",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int i,int s,int t){if(s>t)return 0;if(i==n)return s==t;return f(a,n,i+1,s,t)+f(a,n,i+1,s+a[i],t);}\nint main(void){int a[3]={2,4,7};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0,0,6)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only 2+4 matches."
+            },
+            {
+              "label": "Zero target",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(const int*a,int n,int i,int s,int t){if(s>t)return 0;if(i==n)return s==t;return f(a,n,i+1,s,t)+f(a,n,i+1,s+a[i],t);}\nint main(void){int a[3]={1,2,3};int n=3;\nprintf(\"%lld\\n\",(long long)(f(a,n,0,0,0)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only empty selection matches."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(2^n) worst case, O(n) depth.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Positive",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int i,int s,int t){if(s>t)return 0;if(i==n)return s==t;return f(a,n,i+1,s,t)+f(a,n,i+1,s+a[i],t);}\nint main(){std::vector<int> a={2,4,7};int n=(int)a.size();\nstd::cout<<(f(a,n,0,0,6))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only 2+4 matches."
+            },
+            {
+              "label": "Zero target",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nint f(const std::vector<int>&a,int n,int i,int s,int t){if(s>t)return 0;if(i==n)return s==t;return f(a,n,i+1,s,t)+f(a,n,i+1,s+a[i],t);}\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nstd::cout<<(f(a,n,0,0,0))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only empty selection matches."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(2^n) worst case, O(n) depth.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Positive",
+              "code": "a=[2,4,7]\nn=len(a)\ndef f(i,s):\n    if s>6:return 0\n    if i==n:return int(s==6)\n    return f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only 2+4 matches."
+            },
+            {
+              "label": "Zero target",
+              "code": "a=[1,2,3]\nn=len(a)\ndef f(i,s):\n    if s>0:return 0\n    if i==n:return int(s==0)\n    return f(i+1,s)+f(i+1,s+a[i])\nprint(f(0,0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only empty selection matches."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(2^n) worst case, O(n) depth.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Positive",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int i,int s,int t){if(s>t)return 0;if(i==n)return s==t?1:0;return f(a,n,i+1,s,t)+f(a,n,i+1,s+a[i],t);}\npublic static void main(String[] args){int[] a={2,4,7};int n=a.length;\nSystem.out.println(f(a,n,0,0,6));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only 2+4 matches."
+            },
+            {
+              "label": "Zero target",
+              "code": "import java.util.*;\npublic class Main{static int f(int[]a,int n,int i,int s,int t){if(s>t)return 0;if(i==n)return s==t?1:0;return f(a,n,i+1,s,t)+f(a,n,i+1,s+a[i],t);}\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nSystem.out.println(f(a,n,0,0,0));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only empty selection matches."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.10.v3.practice",
+        "question": "Predict the exact output of \"Zero target\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "1",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Future additions cannot reduce the current sum.",
+          "A negative value could repair an excessive sum."
+        ],
+        "explanation": "Only empty selection matches."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.10.v3.check",
+        "question": "When is sum>target a safe pruning condition?",
+        "options": [
+          "Remaining values may be arbitrary negative numbers",
+          "The input is unsorted",
+          "Every subset is nonempty",
+          "Remaining values are nonnegative"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Future additions cannot reduce the current sum.",
+          "A negative value could repair an excessive sum."
+        ],
+        "explanation": "Pruning discards a subtree only when no descendant can satisfy the contract. For nonnegative subset-sum values, current sum above target cannot be repaired by including further values. The fixture counts matching subsets using this rule."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find a signed counterexample where this pruning loses a valid answer."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.11.v3",
+    "planning_id": "expand.pattern.backtracking.11",
+    "title": "State restoration",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "State restoration is an invariant of backtracking: after exploring a child, the mutable state must exactly match its parent snapshot. This fixture mutates an array element, recurses, then restores it and verifies the original first element.",
+    "concept_explanation": {
+      "title": "State restoration",
+      "text": "State restoration is an invariant of backtracking: after exploring a child, the mutable state must exactly match its parent snapshot. This fixture mutates an array element, recurses, then restores it and verifies the original first element."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "State restoration",
+      "Create an early-return example and ensure restoration still happens."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[7,9]\nn=len(a)\ndef f(i):\n    if i==n:return\n    old=a[i];a[i]=-1;f(i+1);a[i]=old\nf(0);print(a[0])\n",
+      "expected_stdout": "7\n",
+      "explanation": "State restoration is an invariant of backtracking: after exploring a child, the mutable state must exactly match its parent snapshot. This fixture mutates an array element, recurses, then restores it and verifies the original first element.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two levels",
+          "code": "a=[7,9]\nn=len(a)\ndef f(i):\n    if i==n:return\n    old=a[i];a[i]=-1;f(i+1);a[i]=old\nf(0);print(a[0])\n",
+          "illustrative_output": "7\n",
+          "reasoning": "The original first value returns."
+        },
+        {
+          "label": "Three levels",
+          "code": "a=[4,1,2]\nn=len(a)\ndef f(i):\n    if i==n:return\n    old=a[i];a[i]=-1;f(i+1);a[i]=old\nf(0);print(a[0])\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Every nested mutation is undone."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "O(n) trace time, O(n) recursion depth.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two levels",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic void f(int*a,int n,int i){if(i==n)return;int old=a[i];a[i]=-1;f(a,n,i+1);a[i]=old;}\nint main(void){int a[2]={7,9};int n=2;\nf(a,n,0);printf(\"%lld\\n\",(long long)(a[0]));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The original first value returns."
+            },
+            {
+              "label": "Three levels",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic void f(int*a,int n,int i){if(i==n)return;int old=a[i];a[i]=-1;f(a,n,i+1);a[i]=old;}\nint main(void){int a[3]={4,1,2};int n=3;\nf(a,n,0);printf(\"%lld\\n\",(long long)(a[0]));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Every nested mutation is undone."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "O(n) trace time, O(n) recursion depth.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two levels",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nvoid f(std::vector<int>&a,int n,int i){if(i==n)return;int old=a[i];a[i]=-1;f(a,n,i+1);a[i]=old;}\nint main(){std::vector<int> a={7,9};int n=(int)a.size();\nf(a,n,0);std::cout<<(a[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The original first value returns."
+            },
+            {
+              "label": "Three levels",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nvoid f(std::vector<int>&a,int n,int i){if(i==n)return;int old=a[i];a[i]=-1;f(a,n,i+1);a[i]=old;}\nint main(){std::vector<int> a={4,1,2};int n=(int)a.size();\nf(a,n,0);std::cout<<(a[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Every nested mutation is undone."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "O(n) trace time, O(n) recursion depth.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two levels",
+              "code": "a=[7,9]\nn=len(a)\ndef f(i):\n    if i==n:return\n    old=a[i];a[i]=-1;f(i+1);a[i]=old\nf(0);print(a[0])\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The original first value returns."
+            },
+            {
+              "label": "Three levels",
+              "code": "a=[4,1,2]\nn=len(a)\ndef f(i):\n    if i==n:return\n    old=a[i];a[i]=-1;f(i+1);a[i]=old\nf(0);print(a[0])\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Every nested mutation is undone."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "O(n) trace time, O(n) recursion depth.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two levels",
+              "code": "import java.util.*;\npublic class Main{static void f(int[]a,int n,int i){if(i==n)return;int old=a[i];a[i]=-1;f(a,n,i+1);a[i]=old;}\npublic static void main(String[] args){int[] a={7,9};int n=a.length;\nf(a,n,0);System.out.println(a[0]);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "The original first value returns."
+            },
+            {
+              "label": "Three levels",
+              "code": "import java.util.*;\npublic class Main{static void f(int[]a,int n,int i){if(i==n)return;int old=a[i];a[i]=-1;f(a,n,i+1);a[i]=old;}\npublic static void main(String[] args){int[] a={4,1,2};int n=a.length;\nf(a,n,0);System.out.println(a[0]);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Every nested mutation is undone."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.11.v3.practice",
+        "question": "Predict the exact output of \"Three levels\".",
+        "options": [
+          "7",
+          "No output",
+          "An error occurs",
+          "4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Save the previous value before mutation.",
+          "Restore on every exit path."
+        ],
+        "explanation": "Every nested mutation is undone."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.11.v3.check",
+        "question": "What must be restored after exploration?",
+        "options": [
+          "Every mutable field changed by the choice",
+          "Only the final output size",
+          "Only the input length",
+          "Nothing if recursion is deep"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Save the previous value before mutation.",
+          "Restore on every exit path."
+        ],
+        "explanation": "State restoration is an invariant of backtracking: after exploring a child, the mutable state must exactly match its parent snapshot. This fixture mutates an array element, recurses, then restores it and verifies the original first element."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create an early-return example and ensure restoration still happens."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.backtracking.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.backtracking.12.v3",
+    "planning_id": "expand.pattern.backtracking.12",
+    "title": "Output-sensitive complexity",
+    "version": "1.0.0",
+    "skill_id": "dsa.backtracking",
+    "srs_concept_tag": "dsa.backtracking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Output-sensitive complexity must include the size of all emitted results. For all subsets of n positions, each position occurs in exactly half the subsets when n>0. Count emitted elements, not just leaves.",
+    "concept_explanation": {
+      "title": "Output-sensitive complexity",
+      "text": "Output-sensitive complexity must include the size of all emitted results. For all subsets of n positions, each position occurs in exactly half the subsets when n>0. Count emitted elements, not just leaves."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Output-sensitive complexity",
+      "Measure total output elements for permutations versus subsets."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3]\nn=len(a)\ndef f(n,size):return size if n==0 else f(n-1,size)+f(n-1,size+1)\nprint(f(a[0],0))\n",
+      "expected_stdout": "12\n",
+      "explanation": "Output-sensitive complexity must include the size of all emitted results. For all subsets of n positions, each position occurs in exactly half the subsets when n>0. Count emitted elements, not just leaves.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three positions",
+          "code": "a=[3]\nn=len(a)\ndef f(n,size):return size if n==0 else f(n-1,size)+f(n-1,size+1)\nprint(f(a[0],0))\n",
+          "illustrative_output": "12\n",
+          "reasoning": "Eight subsets contain twelve total element occurrences."
+        },
+        {
+          "label": "Zero",
+          "code": "a=[0]\nn=len(a)\ndef f(n,size):return size if n==0 else f(n-1,size)+f(n-1,size+1)\nprint(f(a[0],0))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The only subset is empty."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "library": "C17: explicit recursion parameters, bounded arrays and bit masks; pass mutable state by pointer.",
+          "complexity": "Theta(2^n) visits for counting; Theta(n*2^n) materialized subset elements.",
+          "pitfall": "Check state capacity; restore changes on every return path.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three positions",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int n,int s){return n==0?s:f(n-1,s)+f(n-1,s+1);}\nint main(void){int a[1]={3};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0],0)));\nreturn 0;}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Eight subsets contain twelve total element occurrences."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int f(int n,int s){return n==0?s:f(n-1,s)+f(n-1,s+1);}\nint main(void){int a[1]={0};int n=1;\nprintf(\"%lld\\n\",(long long)(f(a[0],0)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only subset is empty."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "library": "C++17: vector or bounded arrays, references, recursive functions and RAII for owned resources.",
+          "complexity": "Theta(2^n) visits for counting; Theta(n*2^n) materialized subset elements.",
+          "pitfall": "Don't retain references invalidated by vector growth.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three positions",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int f(int n,int s){return n==0?s:f(n-1,s)+f(n-1,s+1);}\nint main(){std::vector<int> a={3};int n=(int)a.size();\nstd::cout<<(f(a[0],0))<<\"\\n\";\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Eight subsets contain twelve total element occurrences."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int f(int n,int s){return n==0?s:f(n-1,s)+f(n-1,s+1);}\nint main(){std::vector<int> a={0};int n=(int)a.size();\nstd::cout<<(f(a[0],0))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only subset is empty."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "library": "Python: list append/pop, set membership, recursive functions; copy mutable paths when storing results.",
+          "complexity": "Theta(2^n) visits for counting; Theta(n*2^n) materialized subset elements.",
+          "pitfall": "Appending a mutable path to results without copying aliases the same object.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three positions",
+              "code": "a=[3]\nn=len(a)\ndef f(n,size):return size if n==0 else f(n-1,size)+f(n-1,size+1)\nprint(f(a[0],0))\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Eight subsets contain twelve total element occurrences."
+            },
+            {
+              "label": "Zero",
+              "code": "a=[0]\nn=len(a)\ndef f(n,size):return size if n==0 else f(n-1,size)+f(n-1,size+1)\nprint(f(a[0],0))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only subset is empty."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "library": "Java17: recursive static methods, int[]/boolean[] or ArrayList; distinguish shared mutable state from copies.",
+          "complexity": "Theta(2^n) visits for counting; Theta(n*2^n) materialized subset elements.",
+          "pitfall": "A shared list or array is not an independent snapshot.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three positions",
+              "code": "import java.util.*;\npublic class Main{static int f(int n,int s){return n==0?s:f(n-1,s)+f(n-1,s+1);}\npublic static void main(String[] args){int[] a={3};int n=a.length;\nSystem.out.println(f(a[0],0));\n}}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Eight subsets contain twelve total element occurrences."
+            },
+            {
+              "label": "Zero",
+              "code": "import java.util.*;\npublic class Main{static int f(int n,int s){return n==0?s:f(n-1,s)+f(n-1,s+1);}\npublic static void main(String[] args){int[] a={0};int n=a.length;\nSystem.out.println(f(a[0],0));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only subset is empty."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.12.v3.practice",
+        "question": "Predict the exact output of \"Zero\".",
+        "options": [
+          "0",
+          "12",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Count occurrences of one fixed input position.",
+          "Multiply by the number of positions."
+        ],
+        "explanation": "The only subset is empty."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.backtracking.12.v3.check",
+        "question": "Why is copying all subset contents Theta(n*2^n) for n>0?",
+        "options": [
+          "Every subset has size n",
+          "Each of n positions occurs in half of the 2^n subsets",
+          "All subsets share one stored output object",
+          "There are only n subsets"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count occurrences of one fixed input position.",
+          "Multiply by the number of positions."
+        ],
+        "explanation": "Output-sensitive complexity must include the size of all emitted results. For all subsets of n positions, each position occurs in exactly half the subsets when n>0. Count emitted elements, not just leaves."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Measure total output elements for permutations versus subsets."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]

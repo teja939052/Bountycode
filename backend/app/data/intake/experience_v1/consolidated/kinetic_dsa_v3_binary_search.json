@@ -1,0 +1,2329 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.01.v3",
+    "planning_id": "expand.pattern.binary-search.01",
+    "title": "Sorted search",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Binary search uses sortedness to discard half of the remaining candidates after comparing the midpoint. In a half-open interval [l,r), move l to m+1 when a[m] is smaller; otherwise move r to m. Check equality at the final lower bound.",
+    "concept_explanation": {
+      "title": "Sorted search",
+      "text": "Binary search uses sortedness to discard half of the remaining candidates after comparing the midpoint. In a half-open interval [l,r), move l to m+1 when a[m] is smaller; otherwise move r to m. Check equality at the final lower bound."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sorted search",
+      "Trace search for every target in and between [1,3,5,9]."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,5,9]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<5:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==5 else -1)\n",
+      "expected_stdout": "2\n",
+      "explanation": "Binary search uses sortedness to discard half of the remaining candidates after comparing the midpoint. In a half-open interval [l,r), move l to m+1 when a[m] is smaller; otherwise move r to m. Check equality at the final lower bound.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Present",
+          "code": "a=[1,3,5,9]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<5:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==5 else -1)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Index 2 equals the target."
+        },
+        {
+          "label": "Absent",
+          "code": "a=[1,3,5,9]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<4:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==4 else -1)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Insertion index 2 holds 5, not 4."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,5,9};int n=4;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<5)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l<n&&a[l]==5?l:-1));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Index 2 equals the target."
+            },
+            {
+              "label": "Absent",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,5,9};int n=4;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l<n&&a[l]==4?l:-1));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Insertion index 2 holds 5, not 4."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,5,9};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<5)l=m+1;else r=m;}std::cout<<(l<n&&a[l]==5?l:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Index 2 equals the target."
+            },
+            {
+              "label": "Absent",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,5,9};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;}std::cout<<(l<n&&a[l]==4?l:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Insertion index 2 holds 5, not 4."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "a=[1,3,5,9]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<5:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==5 else -1)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Index 2 equals the target."
+            },
+            {
+              "label": "Absent",
+              "code": "a=[1,3,5,9]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<4:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==4 else -1)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Insertion index 2 holds 5, not 4."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,5,9};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<5)l=m+1;else r=m;}System.out.println(l<n&&a[l]==5?l:-1);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Index 2 equals the target."
+            },
+            {
+              "label": "Absent",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,5,9};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;}System.out.println(l<n&&a[l]==4?l:-1);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Insertion index 2 holds 5, not 4."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.01.v3.practice",
+        "question": "Predict the exact output of \"Absent\".",
+        "options": [
+          "2",
+          "-1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare midpoint with target.",
+          "Use the ordering of every value on each side."
+        ],
+        "explanation": "Insertion index 2 holds 5, not 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.01.v3.check",
+        "question": "Why is sortedness required?",
+        "options": [
+          "It makes all values unique",
+          "It makes all indices positive",
+          "It proves which half cannot contain the target",
+          "It eliminates the equality check"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare midpoint with target.",
+          "Use the ordering of every value on each side."
+        ],
+        "explanation": "Binary search uses sortedness to discard half of the remaining candidates after comparing the midpoint. In a half-open interval [l,r), move l to m+1 when a[m] is smaller; otherwise move r to m. Check equality at the final lower bound."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace search for every target in and between [1,3,5,9]."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.02.v3",
+    "planning_id": "expand.pattern.binary-search.02",
+    "title": "Interval invariant",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A half-open lower-bound invariant maintains that all indices below l hold values smaller than target and all indices at or above r hold values at least target. Each midpoint update shrinks r-l. The final l equals the first feasible boundary.",
+    "concept_explanation": {
+      "title": "Interval invariant",
+      "text": "A half-open lower-bound invariant maintains that all indices below l hold values smaller than target and all indices at or above r hold values at least target. Each midpoint update shrinks r-l. The final l equals the first feasible boundary."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Interval invariant",
+      "Write down the invariant before and after every iteration."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,5,7]\nn=len(a)\nl,r=0,n;m=l+(r-l)//2\nif a[m]<6:l=m+1\nelse:r=m\nprint(l,r)\n",
+      "expected_stdout": "3 4\n",
+      "explanation": "A half-open lower-bound invariant maintains that all indices below l hold values smaller than target and all indices at or above r hold values at least target. Each midpoint update shrinks r-l. The final l equals the first feasible boundary.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "First midpoint too small",
+          "code": "a=[1,3,5,7]\nn=len(a)\nl,r=0,n;m=l+(r-l)//2\nif a[m]<6:l=m+1\nelse:r=m\nprint(l,r)\n",
+          "illustrative_output": "3 4\n",
+          "reasoning": "Midpoint index 2 has value 5, so left becomes 3."
+        },
+        {
+          "label": "First midpoint feasible",
+          "code": "a=[1,3,5,7]\nn=len(a)\nl,r=0,n;m=l+(r-l)//2\nif a[m]<4:l=m+1\nelse:r=m\nprint(l,r)\n",
+          "illustrative_output": "0 2\n",
+          "reasoning": "Value 5 is feasible, so right becomes 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(1) one-step trace; complete search O(log n).",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "First midpoint too small",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,5,7};int n=4;\nint l=0,r=n,m=l+(r-l)/2;if(a[m]<6)l=m+1;else r=m;printf(\"%lld %lld\\n\",(long long)(l),(long long)(r));\nreturn 0;}\n",
+              "illustrative_output": "3 4\n",
+              "reasoning": "Midpoint index 2 has value 5, so left becomes 3."
+            },
+            {
+              "label": "First midpoint feasible",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,5,7};int n=4;\nint l=0,r=n,m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;printf(\"%lld %lld\\n\",(long long)(l),(long long)(r));\nreturn 0;}\n",
+              "illustrative_output": "0 2\n",
+              "reasoning": "Value 5 is feasible, so right becomes 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(1) one-step trace; complete search O(log n).",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "First midpoint too small",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,5,7};int n=(int)a.size();\nint l=0,r=n,m=l+(r-l)/2;if(a[m]<6)l=m+1;else r=m;std::cout<<(l)<<\" \"<<(r)<<\"\\n\";\n}\n",
+              "illustrative_output": "3 4\n",
+              "reasoning": "Midpoint index 2 has value 5, so left becomes 3."
+            },
+            {
+              "label": "First midpoint feasible",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,5,7};int n=(int)a.size();\nint l=0,r=n,m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;std::cout<<(l)<<\" \"<<(r)<<\"\\n\";\n}\n",
+              "illustrative_output": "0 2\n",
+              "reasoning": "Value 5 is feasible, so right becomes 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(1) one-step trace; complete search O(log n).",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "First midpoint too small",
+              "code": "a=[1,3,5,7]\nn=len(a)\nl,r=0,n;m=l+(r-l)//2\nif a[m]<6:l=m+1\nelse:r=m\nprint(l,r)\n",
+              "illustrative_output": "3 4\n",
+              "reasoning": "Midpoint index 2 has value 5, so left becomes 3."
+            },
+            {
+              "label": "First midpoint feasible",
+              "code": "a=[1,3,5,7]\nn=len(a)\nl,r=0,n;m=l+(r-l)//2\nif a[m]<4:l=m+1\nelse:r=m\nprint(l,r)\n",
+              "illustrative_output": "0 2\n",
+              "reasoning": "Value 5 is feasible, so right becomes 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(1) one-step trace; complete search O(log n).",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "First midpoint too small",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,5,7};int n=a.length;\nint l=0,r=n,m=l+(r-l)/2;if(a[m]<6)l=m+1;else r=m;System.out.println((l)+\" \"+(r));\n}}\n",
+              "illustrative_output": "3 4\n",
+              "reasoning": "Midpoint index 2 has value 5, so left becomes 3."
+            },
+            {
+              "label": "First midpoint feasible",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,5,7};int n=a.length;\nint l=0,r=n,m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;System.out.println((l)+\" \"+(r));\n}}\n",
+              "illustrative_output": "0 2\n",
+              "reasoning": "Value 5 is feasible, so right becomes 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.02.v3.practice",
+        "question": "Predict the exact output of \"First midpoint feasible\".",
+        "options": [
+          "3 4",
+          "No output",
+          "0 2",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The midpoint may itself be the first feasible index.",
+          "The right boundary is exclusive for further candidates."
+        ],
+        "explanation": "Value 5 is feasible, so right becomes 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.02.v3.check",
+        "question": "When a[m] >= target, which update preserves the lower-bound invariant?",
+        "options": [
+          "r=m-1",
+          "l=m+1",
+          "l=m",
+          "r=m"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The midpoint may itself be the first feasible index.",
+          "The right boundary is exclusive for further candidates."
+        ],
+        "explanation": "A half-open lower-bound invariant maintains that all indices below l hold values smaller than target and all indices at or above r hold values at least target. Each midpoint update shrinks r-l. The final l equals the first feasible boundary."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write down the invariant before and after every iteration."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.03.v3",
+    "planning_id": "expand.pattern.binary-search.03",
+    "title": "First occurrence",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "First occurrence in sorted data is lower bound followed by equality verification. Merely finding any matching midpoint does not guarantee the earliest duplicate.",
+    "concept_explanation": {
+      "title": "First occurrence",
+      "text": "First occurrence in sorted data is lower bound followed by equality verification. Merely finding any matching midpoint does not guarantee the earliest duplicate."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "First occurrence",
+      "Compare first occurrence with a forward linear oracle."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,2,2,6]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<2:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==2 else -1)\n",
+      "expected_stdout": "1\n",
+      "explanation": "First occurrence in sorted data is lower bound followed by equality verification. Merely finding any matching midpoint does not guarantee the earliest duplicate.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated",
+          "code": "a=[1,2,2,2,6]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<2:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==2 else -1)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "First 2 is at index 1."
+        },
+        {
+          "label": "Missing",
+          "code": "a=[1,2,2,6]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<3:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==3 else -1)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Lower bound is 6, not 3."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,2,2,6};int n=5;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<2)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l<n&&a[l]==2?l:-1));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "First 2 is at index 1."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,2,6};int n=4;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<3)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l<n&&a[l]==3?l:-1));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Lower bound is 6, not 3."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,2,2,6};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<2)l=m+1;else r=m;}std::cout<<(l<n&&a[l]==2?l:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "First 2 is at index 1."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,2,6};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<3)l=m+1;else r=m;}std::cout<<(l<n&&a[l]==3?l:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Lower bound is 6, not 3."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "a=[1,2,2,2,6]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<2:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==2 else -1)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "First 2 is at index 1."
+            },
+            {
+              "label": "Missing",
+              "code": "a=[1,2,2,6]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<3:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==3 else -1)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Lower bound is 6, not 3."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,2,2,6};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<2)l=m+1;else r=m;}System.out.println(l<n&&a[l]==2?l:-1);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "First 2 is at index 1."
+            },
+            {
+              "label": "Missing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,2,6};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<3)l=m+1;else r=m;}System.out.println(l<n&&a[l]==3?l:-1);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Lower bound is 6, not 3."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.03.v3.practice",
+        "question": "Predict the exact output of \"Missing\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "-1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Continue searching the left boundary.",
+          "Use lower bound, then check equality."
+        ],
+        "explanation": "Lower bound is 6, not 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.03.v3.check",
+        "question": "Why not return immediately upon a matching midpoint?",
+        "options": [
+          "Earlier equal elements may exist",
+          "A match always means absence",
+          "The array is unsorted",
+          "The midpoint is never an index"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Continue searching the left boundary.",
+          "Use lower bound, then check equality."
+        ],
+        "explanation": "First occurrence in sorted data is lower bound followed by equality verification. Merely finding any matching midpoint does not guarantee the earliest duplicate."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare first occurrence with a forward linear oracle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.04.v3",
+    "planning_id": "expand.pattern.binary-search.04",
+    "title": "Last occurrence",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Last occurrence in sorted data is upper bound minus one, provided that index exists and equals the target. Upper bound returns the first strictly greater element.",
+    "concept_explanation": {
+      "title": "Last occurrence",
+      "text": "Last occurrence in sorted data is upper bound minus one, provided that index exists and equals the target. Upper bound returns the first strictly greater element."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Last occurrence",
+      "Test target equal to maximum, absent and all-equal arrays."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,2,2,6]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=2:l=m+1\n    else:r=m\nprint(l-1 if l>0 and a[l-1]==2 else -1)\n",
+      "expected_stdout": "3\n",
+      "explanation": "Last occurrence in sorted data is upper bound minus one, provided that index exists and equals the target. Upper bound returns the first strictly greater element.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated",
+          "code": "a=[1,2,2,2,6]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=2:l=m+1\n    else:r=m\nprint(l-1 if l>0 and a[l-1]==2 else -1)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "The upper bound is 4, so the last 2 is at 3."
+        },
+        {
+          "label": "Below minimum",
+          "code": "a=[1,2,2]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=0:l=m+1\n    else:r=m\nprint(l-1 if l>0 and a[l-1]==0 else -1)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Upper bound 0 means there is no preceding element."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,2,2,6};int n=5;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=2)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l>0&&a[l-1]==2?l-1:-1));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The upper bound is 4, so the last 2 is at 3."
+            },
+            {
+              "label": "Below minimum",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,2};int n=3;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=0)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l>0&&a[l-1]==0?l-1:-1));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Upper bound 0 means there is no preceding element."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,2,2,6};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=2)l=m+1;else r=m;}std::cout<<(l>0&&a[l-1]==2?l-1:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The upper bound is 4, so the last 2 is at 3."
+            },
+            {
+              "label": "Below minimum",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,2};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=0)l=m+1;else r=m;}std::cout<<(l>0&&a[l-1]==0?l-1:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Upper bound 0 means there is no preceding element."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "a=[1,2,2,2,6]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=2:l=m+1\n    else:r=m\nprint(l-1 if l>0 and a[l-1]==2 else -1)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The upper bound is 4, so the last 2 is at 3."
+            },
+            {
+              "label": "Below minimum",
+              "code": "a=[1,2,2]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=0:l=m+1\n    else:r=m\nprint(l-1 if l>0 and a[l-1]==0 else -1)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Upper bound 0 means there is no preceding element."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,2,2,6};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=2)l=m+1;else r=m;}System.out.println(l>0&&a[l-1]==2?l-1:-1);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The upper bound is 4, so the last 2 is at 3."
+            },
+            {
+              "label": "Below minimum",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,2};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=0)l=m+1;else r=m;}System.out.println(l>0&&a[l-1]==0?l-1:-1);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Upper bound 0 means there is no preceding element."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.04.v3.practice",
+        "question": "Predict the exact output of \"Below minimum\".",
+        "options": [
+          "-1",
+          "3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The last target precedes the first greater element.",
+          "Check l>0 before subtracting."
+        ],
+        "explanation": "Upper bound 0 means there is no preceding element."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.04.v3.check",
+        "question": "What boundary should be found before subtracting one?",
+        "options": [
+          "First index equal to target",
+          "First index strictly greater than target",
+          "First index below target",
+          "The midpoint of the array"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The last target precedes the first greater element.",
+          "Check l>0 before subtracting."
+        ],
+        "explanation": "Last occurrence in sorted data is upper bound minus one, provided that index exists and equals the target. Upper bound returns the first strictly greater element."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test target equal to maximum, absent and all-equal arrays."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.05.v3",
+    "planning_id": "expand.pattern.binary-search.05",
+    "title": "Lower bound",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Lower bound is the first index whose value is >= target, or n if every value is smaller. It is a boundary query, not an equality query.",
+    "concept_explanation": {
+      "title": "Lower bound",
+      "text": "Lower bound is the first index whose value is >= target, or n if every value is smaller. It is a boundary query, not an equality query."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Lower bound",
+      "Compare the manual algorithm with std::lower_bound or bisect_left."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<3:l=m+1\n    else:r=m\nprint(l)\n",
+      "expected_stdout": "1\n",
+      "explanation": "Lower bound is the first index whose value is >= target, or n if every value is smaller. It is a boundary query, not an equality query.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Interior",
+          "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<3:l=m+1\n    else:r=m\nprint(l)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The first value at least 3 is at index 1."
+        },
+        {
+          "label": "Beyond end",
+          "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<8:l=m+1\n    else:r=m\nprint(l)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "All four elements are below target."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,3,7};int n=4;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<3)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The first value at least 3 is at index 1."
+            },
+            {
+              "label": "Beyond end",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,3,7};int n=4;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<8)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four elements are below target."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,3,7};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<3)l=m+1;else r=m;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The first value at least 3 is at index 1."
+            },
+            {
+              "label": "Beyond end",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,3,7};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<8)l=m+1;else r=m;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four elements are below target."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<3:l=m+1\n    else:r=m\nprint(l)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The first value at least 3 is at index 1."
+            },
+            {
+              "label": "Beyond end",
+              "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<8:l=m+1\n    else:r=m\nprint(l)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four elements are below target."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,3,7};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<3)l=m+1;else r=m;}System.out.println(l);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The first value at least 3 is at index 1."
+            },
+            {
+              "label": "Beyond end",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,3,7};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<8)l=m+1;else r=m;}System.out.println(l);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "All four elements are below target."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.05.v3.practice",
+        "question": "Predict the exact output of \"Beyond end\".",
+        "options": [
+          "1",
+          "4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The legal insertion boundary may be just after the array.",
+          "It need not identify an existing element."
+        ],
+        "explanation": "All four elements are below target."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.05.v3.check",
+        "question": "What does lower_bound return if every element is smaller?",
+        "options": [
+          "-1",
+          "n-1",
+          "n",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The legal insertion boundary may be just after the array.",
+          "It need not identify an existing element."
+        ],
+        "explanation": "Lower bound is the first index whose value is >= target, or n if every value is smaller. It is a boundary query, not an equality query."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare the manual algorithm with std::lower_bound or bisect_left."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.06.v3",
+    "planning_id": "expand.pattern.binary-search.06",
+    "title": "Upper bound",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Upper bound returns the first index whose value is > target, or n. Equal elements are deliberately assigned to the discarded left prefix.",
+    "concept_explanation": {
+      "title": "Upper bound",
+      "text": "Upper bound returns the first index whose value is > target, or n. Equal elements are deliberately assigned to the discarded left prefix."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Upper bound",
+      "Compute multiplicity as upper_bound-lower_bound and test absence."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=3:l=m+1\n    else:r=m\nprint(l)\n",
+      "expected_stdout": "3\n",
+      "explanation": "Upper bound returns the first index whose value is > target, or n. Equal elements are deliberately assigned to the discarded left prefix.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Duplicates",
+          "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=3:l=m+1\n    else:r=m\nprint(l)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Index 3 holds the first value greater than 3."
+        },
+        {
+          "label": "Below minimum",
+          "code": "a=[1,3]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=0:l=m+1\n    else:r=m\nprint(l)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Index 0 is already greater."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,3,7};int n=4;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=3)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Index 3 holds the first value greater than 3."
+            },
+            {
+              "label": "Below minimum",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={1,3};int n=2;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=0)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Index 0 is already greater."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,3,7};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=3)l=m+1;else r=m;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Index 3 holds the first value greater than 3."
+            },
+            {
+              "label": "Below minimum",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=0)l=m+1;else r=m;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Index 0 is already greater."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Duplicates",
+              "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=3:l=m+1\n    else:r=m\nprint(l)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Index 3 holds the first value greater than 3."
+            },
+            {
+              "label": "Below minimum",
+              "code": "a=[1,3]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=0:l=m+1\n    else:r=m\nprint(l)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Index 0 is already greater."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Duplicates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,3,7};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=3)l=m+1;else r=m;}System.out.println(l);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Index 3 holds the first value greater than 3."
+            },
+            {
+              "label": "Below minimum",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<=0)l=m+1;else r=m;}System.out.println(l);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Index 0 is already greater."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.06.v3.practice",
+        "question": "Predict the exact output of \"Below minimum\".",
+        "options": [
+          "3",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The required element is strictly greater.",
+          "Equal values belong to the excluded prefix."
+        ],
+        "explanation": "Index 0 is already greater."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.06.v3.check",
+        "question": "Which comparison discards equal values to find upper bound?",
+        "options": [
+          "a[m] < target",
+          "a[m] > target",
+          "a[m] != target",
+          "a[m] <= target"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The required element is strictly greater.",
+          "Equal values belong to the excluded prefix."
+        ],
+        "explanation": "Upper bound returns the first index whose value is > target, or n. Equal elements are deliberately assigned to the discarded left prefix."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compute multiplicity as upper_bound-lower_bound and test absence."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.07.v3",
+    "planning_id": "expand.pattern.binary-search.07",
+    "title": "Insertion position",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "The lower-bound insertion position preserves ascending order when inserting before existing equals. For an empty array the position is zero; for a target above the maximum it is n.",
+    "concept_explanation": {
+      "title": "Insertion position",
+      "text": "The lower-bound insertion position preserves ascending order when inserting before existing equals. For an empty array the position is zero; for a target above the maximum it is n."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Insertion position",
+      "Insert at the returned index in a vector/list and compare search and insertion costs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,4,8]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<5:l=m+1\n    else:r=m\nprint(l)\n",
+      "expected_stdout": "2\n",
+      "explanation": "The lower-bound insertion position preserves ascending order when inserting before existing equals. For an empty array the position is zero; for a target above the maximum it is n.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Between values",
+          "code": "a=[2,4,8]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<5:l=m+1\n    else:r=m\nprint(l)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Inserting at 2 places 5 before 8."
+        },
+        {
+          "label": "Empty",
+          "code": "a=[]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<4:l=m+1\n    else:r=m\nprint(l)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The only legal insertion position is zero."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Between values",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,4,8};int n=3;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<5)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Inserting at 2 places 5 before 8."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=0;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only legal insertion position is zero."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Between values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,8};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<5)l=m+1;else r=m;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Inserting at 2 places 5 before 8."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only legal insertion position is zero."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Between values",
+              "code": "a=[2,4,8]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<5:l=m+1\n    else:r=m\nprint(l)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Inserting at 2 places 5 before 8."
+            },
+            {
+              "label": "Empty",
+              "code": "a=[]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<4:l=m+1\n    else:r=m\nprint(l)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only legal insertion position is zero."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Between values",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,8};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<5)l=m+1;else r=m;}System.out.println(l);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Inserting at 2 places 5 before 8."
+            },
+            {
+              "label": "Empty",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<4)l=m+1;else r=m;}System.out.println(l);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The only legal insertion position is zero."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.07.v3.practice",
+        "question": "Predict the exact output of \"Empty\".",
+        "options": [
+          "2",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Finding a position is not the same as moving storage.",
+          "Array-backed insertion may move a suffix."
+        ],
+        "explanation": "The only legal insertion position is zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.07.v3.check",
+        "question": "Does locating the insertion index make inserting into an array O(log n)?",
+        "options": [
+          "No, shifting elements may cost O(n)",
+          "Yes, all arrays shift in constant time",
+          "Only if values are positive",
+          "Insertion never shifts elements"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Finding a position is not the same as moving storage.",
+          "Array-backed insertion may move a suffix."
+        ],
+        "explanation": "The lower-bound insertion position preserves ascending order when inserting before existing equals. For an empty array the position is zero; for a target above the maximum it is n."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Insert at the returned index in a vector/list and compare search and insertion costs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.08.v3",
+    "planning_id": "expand.pattern.binary-search.08",
+    "title": "Rotated array",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A rotated ascending array with distinct values has at least one sorted half around a midpoint. Determine whether the target lies within that sorted half before discarding the other. Duplicate-heavy input needs a different policy.",
+    "concept_explanation": {
+      "title": "Rotated array",
+      "text": "A rotated ascending array with distinct values has at least one sorted half around a midpoint. Determine whether the target lies within that sorted half before discarding the other. Duplicate-heavy input needs a different policy."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Rotated array",
+      "Test every rotation of a short distinct sorted array against a linear oracle."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,5,6,7,0,1,2]\nn=len(a)\nl,r=0,n-1;ans=-1\nwhile l<=r:\n    m=l+(r-l)//2\n    if a[m]==0:ans=m;break\n    if a[l]<=a[m]:\n        if a[l]<=0<a[m]:r=m-1\n        else:l=m+1\n    else:\n        if a[m]<0<=a[r]:l=m+1\n        else:r=m-1\nprint(ans)\n",
+      "expected_stdout": "4\n",
+      "explanation": "A rotated ascending array with distinct values has at least one sorted half around a midpoint. Determine whether the target lies within that sorted half before discarding the other. Duplicate-heavy input needs a different policy.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Rotated",
+          "code": "a=[4,5,6,7,0,1,2]\nn=len(a)\nl,r=0,n-1;ans=-1\nwhile l<=r:\n    m=l+(r-l)//2\n    if a[m]==0:ans=m;break\n    if a[l]<=a[m]:\n        if a[l]<=0<a[m]:r=m-1\n        else:l=m+1\n    else:\n        if a[m]<0<=a[r]:l=m+1\n        else:r=m-1\nprint(ans)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Target 0 is at index 4."
+        },
+        {
+          "label": "Absent",
+          "code": "a=[4,5,6,7,0,1,2]\nn=len(a)\nl,r=0,n-1;ans=-1\nwhile l<=r:\n    m=l+(r-l)//2\n    if a[m]==3:ans=m;break\n    if a[l]<=a[m]:\n        if a[l]<=3<a[m]:r=m-1\n        else:l=m+1\n    else:\n        if a[m]<3<=a[r]:l=m+1\n        else:r=m-1\nprint(ans)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Neither remaining sorted half contains 3."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Rotated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[7]={4,5,6,7,0,1,2};int n=7;\nint l=0,r=n-1,ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==0){ans=m;break;}if(a[l]<=a[m]){if(a[l]<=0&&0<a[m])r=m-1;else l=m+1;}else{if(a[m]<0&&0<=a[r])l=m+1;else r=m-1;}}printf(\"%lld\\n\",(long long)(ans));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Target 0 is at index 4."
+            },
+            {
+              "label": "Absent",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[7]={4,5,6,7,0,1,2};int n=7;\nint l=0,r=n-1,ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==3){ans=m;break;}if(a[l]<=a[m]){if(a[l]<=3&&3<a[m])r=m-1;else l=m+1;}else{if(a[m]<3&&3<=a[r])l=m+1;else r=m-1;}}printf(\"%lld\\n\",(long long)(ans));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Neither remaining sorted half contains 3."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Rotated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,5,6,7,0,1,2};int n=(int)a.size();\nint l=0,r=n-1,ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==0){ans=m;break;}if(a[l]<=a[m]){if(a[l]<=0&&0<a[m])r=m-1;else l=m+1;}else{if(a[m]<0&&0<=a[r])l=m+1;else r=m-1;}}std::cout<<(ans)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Target 0 is at index 4."
+            },
+            {
+              "label": "Absent",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,5,6,7,0,1,2};int n=(int)a.size();\nint l=0,r=n-1,ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==3){ans=m;break;}if(a[l]<=a[m]){if(a[l]<=3&&3<a[m])r=m-1;else l=m+1;}else{if(a[m]<3&&3<=a[r])l=m+1;else r=m-1;}}std::cout<<(ans)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Neither remaining sorted half contains 3."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Rotated",
+              "code": "a=[4,5,6,7,0,1,2]\nn=len(a)\nl,r=0,n-1;ans=-1\nwhile l<=r:\n    m=l+(r-l)//2\n    if a[m]==0:ans=m;break\n    if a[l]<=a[m]:\n        if a[l]<=0<a[m]:r=m-1\n        else:l=m+1\n    else:\n        if a[m]<0<=a[r]:l=m+1\n        else:r=m-1\nprint(ans)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Target 0 is at index 4."
+            },
+            {
+              "label": "Absent",
+              "code": "a=[4,5,6,7,0,1,2]\nn=len(a)\nl,r=0,n-1;ans=-1\nwhile l<=r:\n    m=l+(r-l)//2\n    if a[m]==3:ans=m;break\n    if a[l]<=a[m]:\n        if a[l]<=3<a[m]:r=m-1\n        else:l=m+1\n    else:\n        if a[m]<3<=a[r]:l=m+1\n        else:r=m-1\nprint(ans)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Neither remaining sorted half contains 3."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Rotated",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,5,6,7,0,1,2};int n=a.length;\nint l=0,r=n-1,ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==0){ans=m;break;}if(a[l]<=a[m]){if(a[l]<=0&&0<a[m])r=m-1;else l=m+1;}else{if(a[m]<0&&0<=a[r])l=m+1;else r=m-1;}}System.out.println(ans);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Target 0 is at index 4."
+            },
+            {
+              "label": "Absent",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,5,6,7,0,1,2};int n=a.length;\nint l=0,r=n-1,ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==3){ans=m;break;}if(a[l]<=a[m]){if(a[l]<=3&&3<a[m])r=m-1;else l=m+1;}else{if(a[m]<3&&3<=a[r])l=m+1;else r=m-1;}}System.out.println(ans);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Neither remaining sorted half contains 3."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.08.v3.practice",
+        "question": "Predict the exact output of \"Absent\".",
+        "options": [
+          "-1",
+          "4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare the left endpoint with the midpoint.",
+          "Test target membership inside the sorted value range."
+        ],
+        "explanation": "Neither remaining sorted half contains 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.08.v3.check",
+        "question": "Which property allows logarithmic search in a distinct rotated sorted array?",
+        "options": [
+          "Both halves are always sorted globally",
+          "At least one half around midpoint is sorted",
+          "Every midpoint is the rotation point",
+          "The target is always in the right half"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare the left endpoint with the midpoint.",
+          "Test target membership inside the sorted value range."
+        ],
+        "explanation": "A rotated ascending array with distinct values has at least one sorted half around a midpoint. Determine whether the target lies within that sorted half before discarding the other. Duplicate-heavy input needs a different policy."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test every rotation of a short distinct sorted array against a linear oracle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.09.v3",
+    "planning_id": "expand.pattern.binary-search.09",
+    "title": "Peak search",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "In a nonempty mountain-shaped array with strictly increasing then strictly decreasing values (one side may be empty), compare a[m] with a[m+1]. If rising, the peak lies right; otherwise the peak is at m or left. This slope predicate is monotone.",
+    "concept_explanation": {
+      "title": "Peak search",
+      "text": "In a nonempty mountain-shaped array with strictly increasing then strictly decreasing values (one side may be empty), compare a[m] with a[m+1]. If rising, the peak lies right; otherwise the peak is at m or left. This slope predicate is monotone."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Peak search",
+      "Trace a decreasing array and a singleton; define plateau behavior separately."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,7,5,2]\nn=len(a)\nl,r=0,n-1\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<a[m+1]:l=m+1\n    else:r=m\nprint(l)\n",
+      "expected_stdout": "2\n",
+      "explanation": "In a nonempty mountain-shaped array with strictly increasing then strictly decreasing values (one side may be empty), compare a[m] with a[m+1]. If rising, the peak lies right; otherwise the peak is at m or left. This slope predicate is monotone.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mountain",
+          "code": "a=[1,3,7,5,2]\nn=len(a)\nl,r=0,n-1\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<a[m+1]:l=m+1\n    else:r=m\nprint(l)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Peak 7 is at index 2."
+        },
+        {
+          "label": "Increasing",
+          "code": "a=[1,2,3,4]\nn=len(a)\nl,r=0,n-1\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<a[m+1]:l=m+1\n    else:r=m\nprint(l)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "The peak is the last index."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mountain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,3,7,5,2};int n=5;\nint l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Peak 7 is at index 2."
+            },
+            {
+              "label": "Increasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,3,4};int n=4;\nint l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The peak is the last index."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mountain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,7,5,2};int n=(int)a.size();\nint l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Peak 7 is at index 2."
+            },
+            {
+              "label": "Increasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nint l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The peak is the last index."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mountain",
+              "code": "a=[1,3,7,5,2]\nn=len(a)\nl,r=0,n-1\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<a[m+1]:l=m+1\n    else:r=m\nprint(l)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Peak 7 is at index 2."
+            },
+            {
+              "label": "Increasing",
+              "code": "a=[1,2,3,4]\nn=len(a)\nl,r=0,n-1\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<a[m+1]:l=m+1\n    else:r=m\nprint(l)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The peak is the last index."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log n) comparisons on valid sorted input, O(1) auxiliary scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mountain",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,7,5,2};int n=a.length;\nint l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}System.out.println(l);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Peak 7 is at index 2."
+            },
+            {
+              "label": "Increasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nint l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}System.out.println(l);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The peak is the last index."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.09.v3.practice",
+        "question": "Predict the exact output of \"Increasing\".",
+        "options": [
+          "2",
+          "3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Integer midpoint rounds down.",
+          "The loop stops when l equals r."
+        ],
+        "explanation": "The peak is the last index."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.09.v3.check",
+        "question": "Why is m+1 a valid index while l<r?",
+        "options": [
+          "m always equals zero",
+          "r is outside the input",
+          "m is strictly less than r",
+          "The array has no endpoints"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Integer midpoint rounds down.",
+          "The loop stops when l equals r."
+        ],
+        "explanation": "In a nonempty mountain-shaped array with strictly increasing then strictly decreasing values (one side may be empty), compare a[m] with a[m+1]. If rising, the peak lies right; otherwise the peak is at m or left. This slope predicate is monotone."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a decreasing array and a singleton; define plateau behavior separately."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.10.v3",
+    "planning_id": "expand.pattern.binary-search.10",
+    "title": "Monotonic predicate",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Binary search can find a transition in any monotone Boolean predicate, not just sorted array values. For nonnegative x, x*x>=target is false then true. Search the first feasible integer on a known bounded domain.",
+    "concept_explanation": {
+      "title": "Monotonic predicate",
+      "text": "Binary search can find a transition in any monotone Boolean predicate, not just sorted array values. For nonnegative x, x*x>=target is false then true. Search the first feasible integer on a known bounded domain."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Monotonic predicate",
+      "Derive first feasible integer for x²>=target and define a safe upper bound."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l)//2\n    if m*m>=20:r=m\n    else:l=m+1\nprint(l)\n",
+      "expected_stdout": "5\n",
+      "explanation": "Binary search can find a transition in any monotone Boolean predicate, not just sorted array values. For nonnegative x, x*x>=target is false then true. Search the first feasible integer on a known bounded domain.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Target 20",
+          "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l)//2\n    if m*m>=20:r=m\n    else:l=m+1\nprint(l)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "4²<20 and 5²>=20."
+        },
+        {
+          "label": "Perfect square",
+          "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l)//2\n    if m*m>=16:r=m\n    else:l=m+1\nprint(l)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "4 is the first feasible integer."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log R) predicate evaluations for candidate range size R; O(1) scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Target 20",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=1;\nint l=0,r=100;while(l<r){int m=l+(r-l)/2;if((long long)m*m>=20)r=m;else l=m+1;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "4²<20 and 5²>=20."
+            },
+            {
+              "label": "Perfect square",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=1;\nint l=0,r=100;while(l<r){int m=l+(r-l)/2;if((long long)m*m>=16)r=m;else l=m+1;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "4 is the first feasible integer."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log R) predicate evaluations for candidate range size R; O(1) scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Target 20",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0};int n=(int)a.size();\nint l=0,r=100;while(l<r){int m=l+(r-l)/2;if((long long)m*m>=20)r=m;else l=m+1;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "4²<20 and 5²>=20."
+            },
+            {
+              "label": "Perfect square",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0};int n=(int)a.size();\nint l=0,r=100;while(l<r){int m=l+(r-l)/2;if((long long)m*m>=16)r=m;else l=m+1;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "4 is the first feasible integer."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log R) predicate evaluations for candidate range size R; O(1) scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Target 20",
+              "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l)//2\n    if m*m>=20:r=m\n    else:l=m+1\nprint(l)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "4²<20 and 5²>=20."
+            },
+            {
+              "label": "Perfect square",
+              "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l)//2\n    if m*m>=16:r=m\n    else:l=m+1\nprint(l)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "4 is the first feasible integer."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log R) predicate evaluations for candidate range size R; O(1) scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Target 20",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0};int n=a.length;\nint l=0,r=100;while(l<r){int m=l+(r-l)/2;if((long)m*m>=20)r=m;else l=m+1;}System.out.println(l);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "4²<20 and 5²>=20."
+            },
+            {
+              "label": "Perfect square",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0};int n=a.length;\nint l=0,r=100;while(l<r){int m=l+(r-l)/2;if((long)m*m>=16)r=m;else l=m+1;}System.out.println(l);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "4 is the first feasible integer."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.10.v3.practice",
+        "question": "Predict the exact output of \"Perfect square\".",
+        "options": [
+          "5",
+          "No output",
+          "4",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The transition separates two ordered regions.",
+          "Prove monotonicity before searching."
+        ],
+        "explanation": "4 is the first feasible integer."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.10.v3.check",
+        "question": "What property is necessary for first-true search?",
+        "options": [
+          "The predicate is random",
+          "Every candidate is true",
+          "The values are stored in an array",
+          "Once true, the predicate remains true at larger candidates"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The transition separates two ordered regions.",
+          "Prove monotonicity before searching."
+        ],
+        "explanation": "Binary search can find a transition in any monotone Boolean predicate, not just sorted array values. For nonnegative x, x*x>=target is false then true. Search the first feasible integer on a known bounded domain."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Derive first feasible integer for x²>=target and define a safe upper bound."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.11.v3",
+    "planning_id": "expand.pattern.binary-search.11",
+    "title": "Minimum feasible answer",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "To minimize a feasible capacity, prove that every larger capacity remains feasible. For positive work sizes and a day limit, simulate contiguous packing: start a new day when adding the next item exceeds capacity. Binary-search from maximum item to total sum.",
+    "concept_explanation": {
+      "title": "Minimum feasible answer",
+      "text": "To minimize a feasible capacity, prove that every larger capacity remains feasible. For positive work sizes and a day limit, simulate contiguous packing: start a new day when adding the next item exceeds capacity. Binary-search from maximum item to total sum."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Minimum feasible answer",
+      "Test one item, all items in one day and one item per day."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3,2,2,4]\nn=len(a)\nl,r=max(a),sum(a)\nwhile l<r:\n    m=l+(r-l)//2;days=1;s=0\n    for x in a:\n        if s+x>m:days+=1;s=0\n        s+=x\n    if days<=2:r=m\n    else:l=m+1\nprint(l)\n",
+      "expected_stdout": "6\n",
+      "explanation": "To minimize a feasible capacity, prove that every larger capacity remains feasible. For positive work sizes and a day limit, simulate contiguous packing: start a new day when adding the next item exceeds capacity. Binary-search from maximum item to total sum.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two days",
+          "code": "a=[3,2,2,4]\nn=len(a)\nl,r=max(a),sum(a)\nwhile l<r:\n    m=l+(r-l)//2;days=1;s=0\n    for x in a:\n        if s+x>m:days+=1;s=0\n        s+=x\n    if days<=2:r=m\n    else:l=m+1\nprint(l)\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Capacity 6 permits [3,2] and [2,4]."
+        },
+        {
+          "label": "One day",
+          "code": "a=[3,2,2,4]\nn=len(a)\nl,r=max(a),sum(a)\nwhile l<r:\n    m=l+(r-l)//2;days=1;s=0\n    for x in a:\n        if s+x>m:days+=1;s=0\n        s+=x\n    if days<=1:r=m\n    else:l=m+1\nprint(l)\n",
+          "illustrative_output": "11\n",
+          "reasoning": "All work must fit together."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(n log S) for total capacity bound S; O(1) scalar workspace. Bounded positive fixture; use wide sums generally.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two days",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,2,2,4};int n=4;\nint l=0,r=0;for(int i=0;i<n;i++){if(a[i]>l)l=a[i];r+=a[i];}while(l<r){int m=l+(r-l)/2,days=1,sum=0;for(int i=0;i<n;i++){if(sum+a[i]>m){days++;sum=0;}sum+=a[i];}if(days<=2)r=m;else l=m+1;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Capacity 6 permits [3,2] and [2,4]."
+            },
+            {
+              "label": "One day",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,2,2,4};int n=4;\nint l=0,r=0;for(int i=0;i<n;i++){if(a[i]>l)l=a[i];r+=a[i];}while(l<r){int m=l+(r-l)/2,days=1,sum=0;for(int i=0;i<n;i++){if(sum+a[i]>m){days++;sum=0;}sum+=a[i];}if(days<=1)r=m;else l=m+1;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "All work must fit together."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(n log S) for total capacity bound S; O(1) scalar workspace. Bounded positive fixture; use wide sums generally.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two days",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,2,2,4};int n=(int)a.size();\nint l=0,r=0;for(int i=0;i<n;i++){if(a[i]>l)l=a[i];r+=a[i];}while(l<r){int m=l+(r-l)/2,days=1,sum=0;for(int i=0;i<n;i++){if(sum+a[i]>m){days++;sum=0;}sum+=a[i];}if(days<=2)r=m;else l=m+1;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Capacity 6 permits [3,2] and [2,4]."
+            },
+            {
+              "label": "One day",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,2,2,4};int n=(int)a.size();\nint l=0,r=0;for(int i=0;i<n;i++){if(a[i]>l)l=a[i];r+=a[i];}while(l<r){int m=l+(r-l)/2,days=1,sum=0;for(int i=0;i<n;i++){if(sum+a[i]>m){days++;sum=0;}sum+=a[i];}if(days<=1)r=m;else l=m+1;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "All work must fit together."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(n log S) for total capacity bound S; O(1) scalar workspace. Bounded positive fixture; use wide sums generally.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two days",
+              "code": "a=[3,2,2,4]\nn=len(a)\nl,r=max(a),sum(a)\nwhile l<r:\n    m=l+(r-l)//2;days=1;s=0\n    for x in a:\n        if s+x>m:days+=1;s=0\n        s+=x\n    if days<=2:r=m\n    else:l=m+1\nprint(l)\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Capacity 6 permits [3,2] and [2,4]."
+            },
+            {
+              "label": "One day",
+              "code": "a=[3,2,2,4]\nn=len(a)\nl,r=max(a),sum(a)\nwhile l<r:\n    m=l+(r-l)//2;days=1;s=0\n    for x in a:\n        if s+x>m:days+=1;s=0\n        s+=x\n    if days<=1:r=m\n    else:l=m+1\nprint(l)\n",
+              "illustrative_output": "11\n",
+              "reasoning": "All work must fit together."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(n log S) for total capacity bound S; O(1) scalar workspace. Bounded positive fixture; use wide sums generally.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two days",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,2,2,4};int n=a.length;\nint l=0,r=0;for(int i=0;i<n;i++){if(a[i]>l)l=a[i];r+=a[i];}while(l<r){int m=l+(r-l)/2,days=1,sum=0;for(int i=0;i<n;i++){if(sum+a[i]>m){days++;sum=0;}sum+=a[i];}if(days<=2)r=m;else l=m+1;}System.out.println(l);\n}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Capacity 6 permits [3,2] and [2,4]."
+            },
+            {
+              "label": "One day",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,2,2,4};int n=a.length;\nint l=0,r=0;for(int i=0;i<n;i++){if(a[i]>l)l=a[i];r+=a[i];}while(l<r){int m=l+(r-l)/2,days=1,sum=0;for(int i=0;i<n;i++){if(sum+a[i]>m){days++;sum=0;}sum+=a[i];}if(days<=1)r=m;else l=m+1;}System.out.println(l);\n}}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "All work must fit together."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.11.v3.practice",
+        "question": "Predict the exact output of \"One day\".",
+        "options": [
+          "6",
+          "No output",
+          "An error occurs",
+          "11"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The constraint is an upper capacity bound.",
+          "Start from max item and end at total sum."
+        ],
+        "explanation": "All work must fit together."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.11.v3.check",
+        "question": "Why does feasibility remain true when capacity increases?",
+        "options": [
+          "Every packing valid at a smaller capacity remains valid",
+          "Work sizes become smaller",
+          "The number of items decreases",
+          "All capacities require equal days"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The constraint is an upper capacity bound.",
+          "Start from max item and end at total sum."
+        ],
+        "explanation": "To minimize a feasible capacity, prove that every larger capacity remains feasible. For positive work sizes and a day limit, simulate contiguous packing: start a new day when adding the next item exceeds capacity. Binary-search from maximum item to total sum."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test one item, all items in one day and one item per day."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.12.v3",
+    "planning_id": "expand.pattern.binary-search.12",
+    "title": "Maximum feasible answer",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "To maximize a feasible integer, maintain a true-then-false predicate. For nonnegative x with x*x<=target, use an upper midpoint l+(r-l+1)/2 so a feasible midpoint can become l without stalling.",
+    "concept_explanation": {
+      "title": "Maximum feasible answer",
+      "text": "To maximize a feasible integer, maintain a true-then-false predicate. For nonnegative x with x*x<=target, use an upper midpoint l+(r-l+1)/2 so a feasible midpoint can become l without stalling."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Maximum feasible answer",
+      "Derive last true for a monotone capacity or allocation problem."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l+1)//2\n    if m*m<=20:l=m\n    else:r=m-1\nprint(l)\n",
+      "expected_stdout": "4\n",
+      "explanation": "To maximize a feasible integer, maintain a true-then-false predicate. For nonnegative x with x*x<=target, use an upper midpoint l+(r-l+1)/2 so a feasible midpoint can become l without stalling.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Target 20",
+          "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l+1)//2\n    if m*m<=20:l=m\n    else:r=m-1\nprint(l)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "4²<=20 and 5²>20."
+        },
+        {
+          "label": "Perfect square",
+          "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l+1)//2\n    if m*m<=25:l=m\n    else:r=m-1\nprint(l)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "5 is the largest feasible integer."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(log R) predicate evaluations and O(1) scalar state.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Target 20",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=1;\nint l=0,r=100;while(l<r){int m=l+(r-l)/2+(r-l)%2;if((long long)m*m<=20)l=m;else r=m-1;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "4²<=20 and 5²>20."
+            },
+            {
+              "label": "Perfect square",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=1;\nint l=0,r=100;while(l<r){int m=l+(r-l)/2+(r-l)%2;if((long long)m*m<=25)l=m;else r=m-1;}printf(\"%lld\\n\",(long long)(l));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "5 is the largest feasible integer."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(log R) predicate evaluations and O(1) scalar state.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Target 20",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0};int n=(int)a.size();\nint l=0,r=100;while(l<r){int m=l+(r-l)/2+(r-l)%2;if((long long)m*m<=20)l=m;else r=m-1;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "4²<=20 and 5²>20."
+            },
+            {
+              "label": "Perfect square",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0};int n=(int)a.size();\nint l=0,r=100;while(l<r){int m=l+(r-l)/2+(r-l)%2;if((long long)m*m<=25)l=m;else r=m-1;}std::cout<<(l)<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "5 is the largest feasible integer."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(log R) predicate evaluations and O(1) scalar state.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Target 20",
+              "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l+1)//2\n    if m*m<=20:l=m\n    else:r=m-1\nprint(l)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "4²<=20 and 5²>20."
+            },
+            {
+              "label": "Perfect square",
+              "code": "a=[0]\nn=len(a)\nl,r=0,100\nwhile l<r:\n    m=l+(r-l+1)//2\n    if m*m<=25:l=m\n    else:r=m-1\nprint(l)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "5 is the largest feasible integer."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(log R) predicate evaluations and O(1) scalar state.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Target 20",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0};int n=a.length;\nint l=0,r=100;while(l<r){int m=l+(r-l)/2+(r-l)%2;if((long)m*m<=20)l=m;else r=m-1;}System.out.println(l);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "4²<=20 and 5²>20."
+            },
+            {
+              "label": "Perfect square",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0};int n=a.length;\nint l=0,r=100;while(l<r){int m=l+(r-l)/2+(r-l)%2;if((long)m*m<=25)l=m;else r=m-1;}System.out.println(l);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "5 is the largest feasible integer."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.12.v3.practice",
+        "question": "Predict the exact output of \"Perfect square\".",
+        "options": [
+          "5",
+          "4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A lower midpoint can equal l.",
+          "The interval must shrink on every iteration."
+        ],
+        "explanation": "5 is the largest feasible integer."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.12.v3.check",
+        "question": "Why use an upper midpoint when updating l=m?",
+        "options": [
+          "It always makes m equal r",
+          "It ensures progress when only two candidates remain",
+          "It avoids testing feasibility",
+          "It sorts candidate values"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A lower midpoint can equal l.",
+          "The interval must shrink on every iteration."
+        ],
+        "explanation": "To maximize a feasible integer, maintain a true-then-false predicate. For nonnegative x with x*x<=target, use an upper midpoint l+(r-l+1)/2 so a feasible midpoint can become l without stalling."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Derive last true for a monotone capacity or allocation problem."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.13.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.13.v3",
+    "planning_id": "expand.pattern.binary-search.13",
+    "title": "Overflow-safe midpoint",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For nonnegative indices within the signed-int range, l+(r-l)/2 avoids overflow that may occur in (l+r)/2. This does not guarantee safety for arbitrary signed endpoints whose difference is out of range.",
+    "concept_explanation": {
+      "title": "Overflow-safe midpoint",
+      "text": "For nonnegative indices within the signed-int range, l+(r-l)/2 avoids overflow that may occur in (l+r)/2. This does not guarantee safety for arbitrary signed endpoints whose difference is out of range."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Overflow-safe midpoint",
+      "Test midpoint at zero, INT_MAX and adjacent values; discuss arbitrary signed bounds."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1500000000,2000000000]\nn=len(a)\nl,r=a\nprint(l+(r-l)//2)\n",
+      "expected_stdout": "1750000000\n",
+      "explanation": "For nonnegative indices within the signed-int range, l+(r-l)/2 avoids overflow that may occur in (l+r)/2. This does not guarantee safety for arbitrary signed endpoints whose difference is out of range.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Large endpoints",
+          "code": "a=[1500000000,2000000000]\nn=len(a)\nl,r=a\nprint(l+(r-l)//2)\n",
+          "illustrative_output": "1750000000\n",
+          "reasoning": "The difference is representable while their sum is not signed-int safe."
+        },
+        {
+          "label": "Adjacent endpoints",
+          "code": "a=[2147483646,2147483647]\nn=len(a)\nl,r=a\nprint(l+(r-l)//2)\n",
+          "illustrative_output": "2147483646\n",
+          "reasoning": "Lower midpoint rounds toward the lower index."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "library": "C17: explicit signed indices and midpoint l+(r-l)/2; bsearch for ordinary exact-key lookup.",
+          "complexity": "O(1) scalar arithmetic.",
+          "pitfall": "Never dereference n or an absent -1 index.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Large endpoints",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={1500000000,2000000000};int n=2;\nint l=a[0],r=a[1];printf(\"%lld\\n\",(long long)(l+(r-l)/2));\nreturn 0;}\n",
+              "illustrative_output": "1750000000\n",
+              "reasoning": "The difference is representable while their sum is not signed-int safe."
+            },
+            {
+              "label": "Adjacent endpoints",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={2147483646,2147483647};int n=2;\nint l=a[0],r=a[1];printf(\"%lld\\n\",(long long)(l+(r-l)/2));\nreturn 0;}\n",
+              "illustrative_output": "2147483646\n",
+              "reasoning": "Lower midpoint rounds toward the lower index."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "library": "C++17: vector and lower_bound/upper_bound from algorithm; trace explicit boundaries first.",
+          "complexity": "O(1) scalar arithmetic.",
+          "pitfall": "Check an iterator against end before dereference.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Large endpoints",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1500000000,2000000000};int n=(int)a.size();\nint l=a[0],r=a[1];std::cout<<(l+(r-l)/2)<<\"\\n\";\n}\n",
+              "illustrative_output": "1750000000\n",
+              "reasoning": "The difference is representable while their sum is not signed-int safe."
+            },
+            {
+              "label": "Adjacent endpoints",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2147483646,2147483647};int n=(int)a.size();\nint l=a[0],r=a[1];std::cout<<(l+(r-l)/2)<<\"\\n\";\n}\n",
+              "illustrative_output": "2147483646\n",
+              "reasoning": "Lower midpoint rounds toward the lower index."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "library": "Python: list and bisect_left/bisect_right; use // for integral midpoint.",
+          "complexity": "O(1) scalar arithmetic.",
+          "pitfall": "bisect returns insertion position, not proof of equality.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Large endpoints",
+              "code": "a=[1500000000,2000000000]\nn=len(a)\nl,r=a\nprint(l+(r-l)//2)\n",
+              "illustrative_output": "1750000000\n",
+              "reasoning": "The difference is representable while their sum is not signed-int safe."
+            },
+            {
+              "label": "Adjacent endpoints",
+              "code": "a=[2147483646,2147483647]\nn=len(a)\nl,r=a\nprint(l+(r-l)//2)\n",
+              "illustrative_output": "2147483646\n",
+              "reasoning": "Lower midpoint rounds toward the lower index."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "library": "Java17: int[], Arrays.binarySearch for exact lookup; explicit bounds for first/last position.",
+          "complexity": "O(1) scalar arithmetic.",
+          "pitfall": "Arrays.binarySearch is not guaranteed to return first duplicate.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Large endpoints",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1500000000,2000000000};int n=a.length;\nint l=a[0],r=a[1];System.out.println(l+(r-l)/2);\n}}\n",
+              "illustrative_output": "1750000000\n",
+              "reasoning": "The difference is representable while their sum is not signed-int safe."
+            },
+            {
+              "label": "Adjacent endpoints",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2147483646,2147483647};int n=a.length;\nint l=a[0],r=a[1];System.out.println(l+(r-l)/2);\n}}\n",
+              "illustrative_output": "2147483646\n",
+              "reasoning": "Lower midpoint rounds toward the lower index."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.13.v3.practice",
+        "question": "Predict the exact output of \"Adjacent endpoints\".",
+        "options": [
+          "1750000000",
+          "2147483646",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The difference lies between zero and INT_MAX.",
+          "Adding half the difference cannot exceed r."
+        ],
+        "explanation": "Lower midpoint rounds toward the lower index."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.13.v3.check",
+        "question": "Which midpoint expression is safe for 0<=l<=r<=INT_MAX?",
+        "options": [
+          "(l+r)/2 always",
+          "l*r/2",
+          "l+(r-l)/2 with integer division",
+          "l-r/2"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The difference lies between zero and INT_MAX.",
+          "Adding half the difference cannot exceed r."
+        ],
+        "explanation": "For nonnegative indices within the signed-int range, l+(r-l)/2 avoids overflow that may occur in (l+r)/2. This does not guarantee safety for arbitrary signed endpoints whose difference is out of range."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test midpoint at zero, INT_MAX and adjacent values; discuss arbitrary signed bounds."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
