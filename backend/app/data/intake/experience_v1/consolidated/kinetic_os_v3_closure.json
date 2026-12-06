@@ -1,0 +1,4714 @@
+[
+  {
+    "slug": "kinetic.os.extension.014.v3",
+    "lesson_id": "kinetic.os.extension.014.v3",
+    "planning_id": "expand.os.014",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Process control block",
+    "domain": "os",
+    "description": "Kernel record holds saved registers, process state and resource references.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Process control block",
+      "Trace a small scenario demonstrating process control block; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Process control block",
+      "text": "Kernel record holds saved registers, process state and resource references."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A preempted task resumes using its saved program counter.",
+      "explanation": "Kernel record holds saved registers, process state and resource references."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.014.v3.practice",
+        "question": "Which record stores saved registers?",
+        "options": [
+          "zombie",
+          "PCB",
+          "ready",
+          "blocked"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Kernel record holds saved registers, process state and resource references."
+        ],
+        "explanation": "Kernel record holds saved registers, process state and resource references. Example: A preempted task resumes using its saved program counter."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.014.v3.check",
+        "question": "Where is scheduling state retained for a process?",
+        "options": [
+          "PCB",
+          "ready",
+          "blocked",
+          "zombie"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Kernel record holds saved registers, process state and resource references."
+        ],
+        "explanation": "Kernel record holds saved registers, process state and resource references. Example: A preempted task resumes using its saved program counter."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating process control block; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.015.v3",
+    "lesson_id": "kinetic.os.extension.015.v3",
+    "planning_id": "expand.os.015",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Ready versus waiting state",
+    "domain": "os",
+    "description": "A ready task can run but awaits CPU allocation.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Ready versus waiting state",
+      "Trace a small scenario demonstrating ready versus waiting state; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Ready versus waiting state",
+      "text": "A ready task can run but awaits CPU allocation."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A runnable task sits in the run queue.",
+      "explanation": "A ready task can run but awaits CPU allocation."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.015.v3.practice",
+        "question": "What state describes a task waiting only for CPU?",
+        "options": [
+          "ready",
+          "PCB",
+          "blocked",
+          "zombie"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A ready task can run but awaits CPU allocation."
+        ],
+        "explanation": "A ready task can run but awaits CPU allocation. Example: A runnable task sits in the run queue."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.015.v3.check",
+        "question": "A runnable process lacks a free core. What state?",
+        "options": [
+          "PCB",
+          "blocked",
+          "zombie",
+          "ready"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A ready task can run but awaits CPU allocation."
+        ],
+        "explanation": "A ready task can run but awaits CPU allocation. Example: A runnable task sits in the run queue."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating ready versus waiting state; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.016.v3",
+    "lesson_id": "kinetic.os.extension.016.v3",
+    "planning_id": "expand.os.016",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Blocking on an event",
+    "domain": "os",
+    "description": "A blocked task must await an event before progressing.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Blocking on an event",
+      "Trace a small scenario demonstrating blocking on an event; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Blocking on an event",
+      "text": "A blocked task must await an event before progressing."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A task sleeps during disk I/O.",
+      "explanation": "A blocked task must await an event before progressing."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.016.v3.practice",
+        "question": "What state describes a task waiting for I/O?",
+        "options": [
+          "PCB",
+          "ready",
+          "zombie",
+          "blocked"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A blocked task must await an event before progressing."
+        ],
+        "explanation": "A blocked task must await an event before progressing. Example: A task sleeps during disk I/O."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.016.v3.check",
+        "question": "What state is a task waiting for pipe input?",
+        "options": [
+          "ready",
+          "zombie",
+          "blocked",
+          "PCB"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A blocked task must await an event before progressing."
+        ],
+        "explanation": "A blocked task must await an event before progressing. Example: A task sleeps during disk I/O."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating blocking on an event; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.017.v3",
+    "lesson_id": "kinetic.os.extension.017.v3",
+    "planning_id": "expand.os.017",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Exited child awaiting collection",
+    "domain": "os",
+    "description": "A terminated Unix child retains an exit-status entry until collected.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exited child awaiting collection",
+      "Trace a small scenario demonstrating exited child awaiting collection; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Exited child awaiting collection",
+      "text": "A terminated Unix child retains an exit-status entry until collected."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A child exits before its parent calls wait.",
+      "explanation": "A terminated Unix child retains an exit-status entry until collected."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.017.v3.practice",
+        "question": "What is a terminated uncollected child called?",
+        "options": [
+          "ready",
+          "blocked",
+          "zombie",
+          "PCB"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A terminated Unix child retains an exit-status entry until collected."
+        ],
+        "explanation": "A terminated Unix child retains an exit-status entry until collected. Example: A child exits before its parent calls wait."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.017.v3.check",
+        "question": "Which process entry retains exit status without executing?",
+        "options": [
+          "blocked",
+          "zombie",
+          "PCB",
+          "ready"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A terminated Unix child retains an exit-status entry until collected."
+        ],
+        "explanation": "A terminated Unix child retains an exit-status entry until collected. Example: A child exits before its parent calls wait."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating exited child awaiting collection; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.018.v3",
+    "lesson_id": "kinetic.os.extension.018.v3",
+    "planning_id": "expand.os.018",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Create a child process",
+    "domain": "os",
+    "description": "Unix fork creates a child with a separate logical address space, often using copy-on-write.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Create a child process",
+      "Trace a small scenario demonstrating create a child process; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Create a child process",
+      "text": "Unix fork creates a child with a separate logical address space, often using copy-on-write."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Both processes resume with different return values.",
+      "explanation": "Unix fork creates a child with a separate logical address space, often using copy-on-write."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.018.v3.practice",
+        "question": "Which call creates a child by duplicating context?",
+        "options": [
+          "orphan",
+          "fork",
+          "exec",
+          "wait"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Unix fork creates a child with a separate logical address space, often using copy-on-write."
+        ],
+        "explanation": "Unix fork creates a child with a separate logical address space, often using copy-on-write. Example: Both processes resume with different return values."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.018.v3.check",
+        "question": "Which call returns zero in the newly created child?",
+        "options": [
+          "fork",
+          "exec",
+          "wait",
+          "orphan"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Unix fork creates a child with a separate logical address space, often using copy-on-write."
+        ],
+        "explanation": "Unix fork creates a child with a separate logical address space, often using copy-on-write. Example: Both processes resume with different return values."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating create a child process; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.019.v3",
+    "lesson_id": "kinetic.os.extension.019.v3",
+    "planning_id": "expand.os.019",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Replace process image",
+    "domain": "os",
+    "description": "Successful exec replaces the current program image and does not return to the old one.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Replace process image",
+      "Trace a small scenario demonstrating replace process image; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Replace process image",
+      "text": "Successful exec replaces the current program image and does not return to the old one."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A shell child loads a selected command.",
+      "explanation": "Successful exec replaces the current program image and does not return to the old one."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.019.v3.practice",
+        "question": "Which operation replaces the program without creating another process?",
+        "options": [
+          "exec",
+          "fork",
+          "wait",
+          "orphan"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Successful exec replaces the current program image and does not return to the old one."
+        ],
+        "explanation": "Successful exec replaces the current program image and does not return to the old one. Example: A shell child loads a selected command."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.019.v3.check",
+        "question": "Which operation loads a new executable into the current process?",
+        "options": [
+          "fork",
+          "wait",
+          "orphan",
+          "exec"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Successful exec replaces the current program image and does not return to the old one."
+        ],
+        "explanation": "Successful exec replaces the current program image and does not return to the old one. Example: A shell child loads a selected command."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating replace process image; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.020.v3",
+    "lesson_id": "kinetic.os.extension.020.v3",
+    "planning_id": "expand.os.020",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Collect child status",
+    "domain": "os",
+    "description": "The wait family collects child state changes and permits cleanup of terminated child metadata.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Collect child status",
+      "Trace a small scenario demonstrating collect child status; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Collect child status",
+      "text": "The wait family collects child state changes and permits cleanup of terminated child metadata."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A shell collects its completed child's exit status.",
+      "explanation": "The wait family collects child state changes and permits cleanup of terminated child metadata."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.020.v3.practice",
+        "question": "Which call family reaps an exited child?",
+        "options": [
+          "fork",
+          "exec",
+          "orphan",
+          "wait"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "The wait family collects child state changes and permits cleanup of terminated child metadata."
+        ],
+        "explanation": "The wait family collects child state changes and permits cleanup of terminated child metadata. Example: A shell collects its completed child's exit status."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.020.v3.check",
+        "question": "Which call retrieves termination status from a child?",
+        "options": [
+          "exec",
+          "orphan",
+          "wait",
+          "fork"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "The wait family collects child state changes and permits cleanup of terminated child metadata."
+        ],
+        "explanation": "The wait family collects child state changes and permits cleanup of terminated child metadata. Example: A shell collects its completed child's exit status."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating collect child status; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.021.v3",
+    "lesson_id": "kinetic.os.extension.021.v3",
+    "planning_id": "expand.os.021",
+    "version": "1.0.0",
+    "skill_id": "os.process_management",
+    "srs_concept_tag": "os.process_management",
+    "title": "Parent termination and reparenting",
+    "domain": "os",
+    "description": "A live child whose original parent terminates can be reparented under OS rules.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Parent termination and reparenting",
+      "Trace a small scenario demonstrating parent termination and reparenting; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Parent termination and reparenting",
+      "text": "A live child whose original parent terminates can be reparented under OS rules."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A background process survives its parent.",
+      "explanation": "A live child whose original parent terminates can be reparented under OS rules."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.021.v3.practice",
+        "question": "What is a running child whose parent exited called?",
+        "options": [
+          "exec",
+          "wait",
+          "orphan",
+          "fork"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A live child whose original parent terminates can be reparented under OS rules."
+        ],
+        "explanation": "A live child whose original parent terminates can be reparented under OS rules. Example: A background process survives its parent."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.021.v3.check",
+        "question": "Which term differs from zombie because the child still runs?",
+        "options": [
+          "wait",
+          "orphan",
+          "fork",
+          "exec"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A live child whose original parent terminates can be reparented under OS rules."
+        ],
+        "explanation": "A live child whose original parent terminates can be reparented under OS rules. Example: A background process survives its parent."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating parent termination and reparenting; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.022.v3",
+    "lesson_id": "kinetic.os.extension.022.v3",
+    "planning_id": "expand.os.022",
+    "version": "1.0.0",
+    "skill_id": "os.process_scheduling",
+    "srs_concept_tag": "os.process_scheduling",
+    "title": "Admission policy",
+    "domain": "os",
+    "description": "Admission limits new jobs entering an active workload based on available resources.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Admission policy",
+      "Trace a small scenario demonstrating admission policy; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Admission policy",
+      "text": "Admission limits new jobs entering an active workload based on available resources."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Batch jobs are admitted only while memory capacity permits.",
+      "explanation": "Admission limits new jobs entering an active workload based on available resources."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.022.v3.practice",
+        "question": "Which policy limits new jobs entering the active workload?",
+        "options": [
+          "aging",
+          "admission control",
+          "preemption",
+          "dispatch latency"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Admission limits new jobs entering an active workload based on available resources."
+        ],
+        "explanation": "Admission limits new jobs entering an active workload based on available resources. Example: Batch jobs are admitted only while memory capacity permits."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.022.v3.check",
+        "question": "Which policy decides entry rather than selecting a runnable task?",
+        "options": [
+          "admission control",
+          "preemption",
+          "dispatch latency",
+          "aging"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Admission limits new jobs entering an active workload based on available resources."
+        ],
+        "explanation": "Admission limits new jobs entering an active workload based on available resources. Example: Batch jobs are admitted only while memory capacity permits."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating admission policy; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.023.v3",
+    "lesson_id": "kinetic.os.extension.023.v3",
+    "planning_id": "expand.os.023",
+    "version": "1.0.0",
+    "skill_id": "os.process_scheduling",
+    "srs_concept_tag": "os.process_scheduling",
+    "title": "Timer-driven CPU interruption",
+    "domain": "os",
+    "description": "Preemption allows the scheduler to interrupt a running task.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Timer-driven CPU interruption",
+      "Trace a small scenario demonstrating timer-driven cpu interruption; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Timer-driven CPU interruption",
+      "text": "Preemption allows the scheduler to interrupt a running task."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A timer interrupt ends the current task's time slice.",
+      "explanation": "Preemption allows the scheduler to interrupt a running task."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.023.v3.practice",
+        "question": "What enables time slicing without voluntary yielding?",
+        "options": [
+          "preemption",
+          "admission control",
+          "dispatch latency",
+          "aging"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Preemption allows the scheduler to interrupt a running task."
+        ],
+        "explanation": "Preemption allows the scheduler to interrupt a running task. Example: A timer interrupt ends the current task's time slice."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.023.v3.check",
+        "question": "Which mechanism allows CPU reassignment before task completion?",
+        "options": [
+          "admission control",
+          "dispatch latency",
+          "aging",
+          "preemption"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Preemption allows the scheduler to interrupt a running task."
+        ],
+        "explanation": "Preemption allows the scheduler to interrupt a running task. Example: A timer interrupt ends the current task's time slice."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating timer-driven cpu interruption; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.024.v3",
+    "lesson_id": "kinetic.os.extension.024.v3",
+    "planning_id": "expand.os.024",
+    "version": "1.0.0",
+    "skill_id": "os.process_scheduling",
+    "srs_concept_tag": "os.process_scheduling",
+    "title": "Dispatch latency",
+    "domain": "os",
+    "description": "Dispatch latency measures the overhead of transferring execution to the selected task.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dispatch latency",
+      "Trace a small scenario demonstrating dispatch latency; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Dispatch latency",
+      "text": "Dispatch latency measures the overhead of transferring execution to the selected task."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Registers must be restored before the new task executes.",
+      "explanation": "Dispatch latency measures the overhead of transferring execution to the selected task."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.024.v3.practice",
+        "question": "What delay separates selection from execution?",
+        "options": [
+          "admission control",
+          "preemption",
+          "aging",
+          "dispatch latency"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Dispatch latency measures the overhead of transferring execution to the selected task."
+        ],
+        "explanation": "Dispatch latency measures the overhead of transferring execution to the selected task. Example: Registers must be restored before the new task executes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.024.v3.check",
+        "question": "Which latency measures dispatcher overhead?",
+        "options": [
+          "preemption",
+          "aging",
+          "dispatch latency",
+          "admission control"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Dispatch latency measures the overhead of transferring execution to the selected task."
+        ],
+        "explanation": "Dispatch latency measures the overhead of transferring execution to the selected task. Example: Registers must be restored before the new task executes."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating dispatch latency; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.025.v3",
+    "lesson_id": "kinetic.os.extension.025.v3",
+    "planning_id": "expand.os.025",
+    "version": "1.0.0",
+    "skill_id": "os.process_scheduling",
+    "srs_concept_tag": "os.process_scheduling",
+    "title": "Priority aging",
+    "domain": "os",
+    "description": "Increasing effective priority as waiting time grows reduces starvation.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Priority aging",
+      "Trace a small scenario demonstrating priority aging; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Priority aging",
+      "text": "Increasing effective priority as waiting time grows reduces starvation."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A long-waiting low-priority task gradually becomes eligible.",
+      "explanation": "Increasing effective priority as waiting time grows reduces starvation."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.025.v3.practice",
+        "question": "What technique raises priority with wait duration?",
+        "options": [
+          "preemption",
+          "dispatch latency",
+          "aging",
+          "admission control"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Increasing effective priority as waiting time grows reduces starvation."
+        ],
+        "explanation": "Increasing effective priority as waiting time grows reduces starvation. Example: A long-waiting low-priority task gradually becomes eligible."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.025.v3.check",
+        "question": "Which method mitigates starvation without abandoning priority scheduling?",
+        "options": [
+          "dispatch latency",
+          "aging",
+          "admission control",
+          "preemption"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Increasing effective priority as waiting time grows reduces starvation."
+        ],
+        "explanation": "Increasing effective priority as waiting time grows reduces starvation. Example: A long-waiting low-priority task gradually becomes eligible."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating priority aging; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.026.v3",
+    "lesson_id": "kinetic.os.extension.026.v3",
+    "planning_id": "expand.os.026",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Shortest remaining burst",
+    "domain": "os",
+    "description": "Preemptive shortest remaining time selects the smallest remaining CPU burst.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Shortest remaining burst",
+      "Trace a small scenario demonstrating shortest remaining burst; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Shortest remaining burst",
+      "text": "Preemptive shortest remaining time selects the smallest remaining CPU burst."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "An arriving 2-unit job interrupts a task with 8 remaining.",
+      "explanation": "Preemptive shortest remaining time selects the smallest remaining CPU burst."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.026.v3.practice",
+        "question": "Which algorithm preempts in favor of shorter remaining work?",
+        "options": [
+          "response time",
+          "SRTF",
+          "MLFQ",
+          "time quantum"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Preemptive shortest remaining time selects the smallest remaining CPU burst."
+        ],
+        "explanation": "Preemptive shortest remaining time selects the smallest remaining CPU burst. Example: An arriving 2-unit job interrupts a task with 8 remaining."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.026.v3.check",
+        "question": "Which algorithm chooses smallest remaining burst?",
+        "options": [
+          "SRTF",
+          "MLFQ",
+          "time quantum",
+          "response time"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Preemptive shortest remaining time selects the smallest remaining CPU burst."
+        ],
+        "explanation": "Preemptive shortest remaining time selects the smallest remaining CPU burst. Example: An arriving 2-unit job interrupts a task with 8 remaining."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating shortest remaining burst; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.027.v3",
+    "lesson_id": "kinetic.os.extension.027.v3",
+    "planning_id": "expand.os.027",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Feedback-based scheduling",
+    "domain": "os",
+    "description": "A feedback queue scheduler adjusts task priority according to observed behavior.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Feedback-based scheduling",
+      "Trace a small scenario demonstrating feedback-based scheduling; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Feedback-based scheduling",
+      "text": "A feedback queue scheduler adjusts task priority according to observed behavior."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "CPU-heavy jobs move down while interactive jobs may retain priority.",
+      "explanation": "A feedback queue scheduler adjusts task priority according to observed behavior."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.027.v3.practice",
+        "question": "Which algorithm uses several queues and behavioral feedback?",
+        "options": [
+          "MLFQ",
+          "SRTF",
+          "time quantum",
+          "response time"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A feedback queue scheduler adjusts task priority according to observed behavior."
+        ],
+        "explanation": "A feedback queue scheduler adjusts task priority according to observed behavior. Example: CPU-heavy jobs move down while interactive jobs may retain priority."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.027.v3.check",
+        "question": "Which scheduler changes queue based on observed CPU use?",
+        "options": [
+          "SRTF",
+          "time quantum",
+          "response time",
+          "MLFQ"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A feedback queue scheduler adjusts task priority according to observed behavior."
+        ],
+        "explanation": "A feedback queue scheduler adjusts task priority according to observed behavior. Example: CPU-heavy jobs move down while interactive jobs may retain priority."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating feedback-based scheduling; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.028.v3",
+    "lesson_id": "kinetic.os.extension.028.v3",
+    "planning_id": "expand.os.028",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Time quantum tradeoff",
+    "domain": "os",
+    "description": "Short slices increase switching overhead; long slices can harm responsiveness.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Time quantum tradeoff",
+      "Trace a small scenario demonstrating time quantum tradeoff; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Time quantum tradeoff",
+      "text": "Short slices increase switching overhead; long slices can harm responsiveness."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A 1ms slice switches more often than a 20ms slice.",
+      "explanation": "Short slices increase switching overhead; long slices can harm responsiveness."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.028.v3.practice",
+        "question": "Which parameter determines round-robin slice length?",
+        "options": [
+          "SRTF",
+          "MLFQ",
+          "response time",
+          "time quantum"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Short slices increase switching overhead; long slices can harm responsiveness."
+        ],
+        "explanation": "Short slices increase switching overhead; long slices can harm responsiveness. Example: A 1ms slice switches more often than a 20ms slice."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.028.v3.check",
+        "question": "What parameter balances responsiveness and switching cost?",
+        "options": [
+          "MLFQ",
+          "response time",
+          "time quantum",
+          "SRTF"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Short slices increase switching overhead; long slices can harm responsiveness."
+        ],
+        "explanation": "Short slices increase switching overhead; long slices can harm responsiveness. Example: A 1ms slice switches more often than a 20ms slice."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating time quantum tradeoff; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.029.v3",
+    "lesson_id": "kinetic.os.extension.029.v3",
+    "planning_id": "expand.os.029",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "First execution delay",
+    "domain": "os",
+    "description": "Response time is arrival to first execution, not completion.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "First execution delay",
+      "Trace a small scenario demonstrating first execution delay; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "First execution delay",
+      "text": "Response time is arrival to first execution, not completion."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Arrival 2, first run 5: delay 3.",
+      "explanation": "Response time is arrival to first execution, not completion."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.029.v3.practice",
+        "question": "Which metric measures arrival until first execution?",
+        "options": [
+          "MLFQ",
+          "time quantum",
+          "response time",
+          "SRTF"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Response time is arrival to first execution, not completion."
+        ],
+        "explanation": "Response time is arrival to first execution, not completion. Example: Arrival 2, first run 5: delay 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.029.v3.check",
+        "question": "Arrival 3, first execution 8: which metric equals 5?",
+        "options": [
+          "time quantum",
+          "response time",
+          "SRTF",
+          "MLFQ"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Response time is arrival to first execution, not completion."
+        ],
+        "explanation": "Response time is arrival to first execution, not completion. Example: Arrival 2, first run 5: delay 3."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating first execution delay; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.030.v3",
+    "lesson_id": "kinetic.os.extension.030.v3",
+    "planning_id": "expand.os.030",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Aggregate completion rate",
+    "domain": "os",
+    "description": "Throughput counts completed jobs per unit time.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Aggregate completion rate",
+      "Trace a small scenario demonstrating aggregate completion rate; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Aggregate completion rate",
+      "text": "Throughput counts completed jobs per unit time."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Ten jobs in two seconds gives five jobs per second.",
+      "explanation": "Throughput counts completed jobs per unit time."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.030.v3.practice",
+        "question": "Which metric measures completed jobs per second?",
+        "options": [
+          "rate-monotonic",
+          "throughput",
+          "CPU utilization",
+          "EDF"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Throughput counts completed jobs per unit time."
+        ],
+        "explanation": "Throughput counts completed jobs per unit time. Example: Ten jobs in two seconds gives five jobs per second."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.030.v3.check",
+        "question": "Which metric measures aggregate completion rather than individual delay?",
+        "options": [
+          "throughput",
+          "CPU utilization",
+          "EDF",
+          "rate-monotonic"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Throughput counts completed jobs per unit time."
+        ],
+        "explanation": "Throughput counts completed jobs per unit time. Example: Ten jobs in two seconds gives five jobs per second."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating aggregate completion rate; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.031.v3",
+    "lesson_id": "kinetic.os.extension.031.v3",
+    "planning_id": "expand.os.031",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Busy processor fraction",
+    "domain": "os",
+    "description": "Utilization is the busy fraction of observed processor time under the measurement convention.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Busy processor fraction",
+      "Trace a small scenario demonstrating busy processor fraction; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Busy processor fraction",
+      "text": "Utilization is the busy fraction of observed processor time under the measurement convention."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "80ms busy over 100ms gives 80 percent.",
+      "explanation": "Utilization is the busy fraction of observed processor time under the measurement convention."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.031.v3.practice",
+        "question": "Which metric divides busy time by total observation time?",
+        "options": [
+          "CPU utilization",
+          "throughput",
+          "EDF",
+          "rate-monotonic"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Utilization is the busy fraction of observed processor time under the measurement convention."
+        ],
+        "explanation": "Utilization is the busy fraction of observed processor time under the measurement convention. Example: 80ms busy over 100ms gives 80 percent."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.031.v3.check",
+        "question": "Which metric measures fraction of time processor is not idle?",
+        "options": [
+          "throughput",
+          "EDF",
+          "rate-monotonic",
+          "CPU utilization"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Utilization is the busy fraction of observed processor time under the measurement convention."
+        ],
+        "explanation": "Utilization is the busy fraction of observed processor time under the measurement convention. Example: 80ms busy over 100ms gives 80 percent."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating busy processor fraction; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.032.v3",
+    "lesson_id": "kinetic.os.extension.032.v3",
+    "planning_id": "expand.os.032",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Earliest deadline priority",
+    "domain": "os",
+    "description": "Earliest deadline first chooses eligible task with earliest absolute deadline.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Earliest deadline priority",
+      "Trace a small scenario demonstrating earliest deadline priority; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Earliest deadline priority",
+      "text": "Earliest deadline first chooses eligible task with earliest absolute deadline."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Task due at 12 precedes one due at 15.",
+      "explanation": "Earliest deadline first chooses eligible task with earliest absolute deadline."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.032.v3.practice",
+        "question": "Which scheduling policy prioritizes nearest absolute deadline?",
+        "options": [
+          "throughput",
+          "CPU utilization",
+          "rate-monotonic",
+          "EDF"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Earliest deadline first chooses eligible task with earliest absolute deadline."
+        ],
+        "explanation": "Earliest deadline first chooses eligible task with earliest absolute deadline. Example: Task due at 12 precedes one due at 15."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.032.v3.check",
+        "question": "Which dynamic policy ranks by absolute due time?",
+        "options": [
+          "CPU utilization",
+          "rate-monotonic",
+          "EDF",
+          "throughput"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Earliest deadline first chooses eligible task with earliest absolute deadline."
+        ],
+        "explanation": "Earliest deadline first chooses eligible task with earliest absolute deadline. Example: Task due at 12 precedes one due at 15."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating earliest deadline priority; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.033.v3",
+    "lesson_id": "kinetic.os.extension.033.v3",
+    "planning_id": "expand.os.033",
+    "version": "1.0.0",
+    "skill_id": "os.cpu_scheduling_algorithms",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms",
+    "title": "Periodic fixed priority",
+    "domain": "os",
+    "description": "Rate-monotonic assigns higher fixed priority to shorter-period periodic tasks under its model.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Periodic fixed priority",
+      "Trace a small scenario demonstrating periodic fixed priority; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Periodic fixed priority",
+      "text": "Rate-monotonic assigns higher fixed priority to shorter-period periodic tasks under its model."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Task every 10ms outranks one every 50ms.",
+      "explanation": "Rate-monotonic assigns higher fixed priority to shorter-period periodic tasks under its model."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.033.v3.practice",
+        "question": "Which fixed priority policy ranks shorter periods higher?",
+        "options": [
+          "CPU utilization",
+          "EDF",
+          "rate-monotonic",
+          "throughput"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Rate-monotonic assigns higher fixed priority to shorter-period periodic tasks under its model."
+        ],
+        "explanation": "Rate-monotonic assigns higher fixed priority to shorter-period periodic tasks under its model. Example: Task every 10ms outranks one every 50ms."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.033.v3.check",
+        "question": "Which real-time policy bases priority on recurrence period?",
+        "options": [
+          "EDF",
+          "rate-monotonic",
+          "throughput",
+          "CPU utilization"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Rate-monotonic assigns higher fixed priority to shorter-period periodic tasks under its model."
+        ],
+        "explanation": "Rate-monotonic assigns higher fixed priority to shorter-period periodic tasks under its model. Example: Task every 10ms outranks one every 50ms."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating periodic fixed priority; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.034.v3",
+    "lesson_id": "kinetic.os.extension.034.v3",
+    "planning_id": "expand.os.034",
+    "version": "1.0.0",
+    "skill_id": "os.deadlocks",
+    "srs_concept_tag": "os.deadlocks",
+    "title": "Exclusive resource condition",
+    "domain": "os",
+    "description": "Some resources permit only one holder at a time.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exclusive resource condition",
+      "Trace a small scenario demonstrating exclusive resource condition; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Exclusive resource condition",
+      "text": "Some resources permit only one holder at a time."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A lock permits one owner.",
+      "explanation": "Some resources permit only one holder at a time."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.034.v3.practice",
+        "question": "Which Coffman condition describes exclusive ownership?",
+        "options": [
+          "circular wait",
+          "mutual exclusion",
+          "hold and wait",
+          "no preemption"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Some resources permit only one holder at a time."
+        ],
+        "explanation": "Some resources permit only one holder at a time. Example: A lock permits one owner."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.034.v3.check",
+        "question": "Which condition rules out simultaneous resource sharing?",
+        "options": [
+          "mutual exclusion",
+          "hold and wait",
+          "no preemption",
+          "circular wait"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Some resources permit only one holder at a time."
+        ],
+        "explanation": "Some resources permit only one holder at a time. Example: A lock permits one owner."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating exclusive resource condition; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.035.v3",
+    "lesson_id": "kinetic.os.extension.035.v3",
+    "planning_id": "expand.os.035",
+    "version": "1.0.0",
+    "skill_id": "os.deadlocks",
+    "srs_concept_tag": "os.deadlocks",
+    "title": "Retaining resources while requesting more",
+    "domain": "os",
+    "description": "A task retains acquired resources while requesting additional resources.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Retaining resources while requesting more",
+      "Trace a small scenario demonstrating retaining resources while requesting more; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Retaining resources while requesting more",
+      "text": "A task retains acquired resources while requesting additional resources."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A holds X while waiting for Y.",
+      "explanation": "A task retains acquired resources while requesting additional resources."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.035.v3.practice",
+        "question": "Which condition describes holding one resource while requesting another?",
+        "options": [
+          "hold and wait",
+          "mutual exclusion",
+          "no preemption",
+          "circular wait"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A task retains acquired resources while requesting additional resources."
+        ],
+        "explanation": "A task retains acquired resources while requesting additional resources. Example: A holds X while waiting for Y."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.035.v3.check",
+        "question": "A task owns printer and waits for scanner. Which condition?",
+        "options": [
+          "mutual exclusion",
+          "no preemption",
+          "circular wait",
+          "hold and wait"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A task retains acquired resources while requesting additional resources."
+        ],
+        "explanation": "A task retains acquired resources while requesting additional resources. Example: A holds X while waiting for Y."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating retaining resources while requesting more; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.036.v3",
+    "lesson_id": "kinetic.os.extension.036.v3",
+    "planning_id": "expand.os.036",
+    "version": "1.0.0",
+    "skill_id": "os.deadlocks",
+    "srs_concept_tag": "os.deadlocks",
+    "title": "No forced resource release",
+    "domain": "os",
+    "description": "Resources cannot be forcibly reclaimed under the allocation protocol.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "No forced resource release",
+      "Trace a small scenario demonstrating no forced resource release; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "No forced resource release",
+      "text": "Resources cannot be forcibly reclaimed under the allocation protocol."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Only a lock's owner releases it.",
+      "explanation": "Resources cannot be forcibly reclaimed under the allocation protocol."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.036.v3.practice",
+        "question": "Which condition prevents involuntary resource reclamation?",
+        "options": [
+          "mutual exclusion",
+          "hold and wait",
+          "circular wait",
+          "no preemption"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Resources cannot be forcibly reclaimed under the allocation protocol."
+        ],
+        "explanation": "Resources cannot be forcibly reclaimed under the allocation protocol. Example: Only a lock's owner releases it."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.036.v3.check",
+        "question": "Which condition requires voluntary release?",
+        "options": [
+          "hold and wait",
+          "circular wait",
+          "no preemption",
+          "mutual exclusion"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Resources cannot be forcibly reclaimed under the allocation protocol."
+        ],
+        "explanation": "Resources cannot be forcibly reclaimed under the allocation protocol. Example: Only a lock's owner releases it."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating no forced resource release; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.037.v3",
+    "lesson_id": "kinetic.os.extension.037.v3",
+    "planning_id": "expand.os.037",
+    "version": "1.0.0",
+    "skill_id": "os.deadlocks",
+    "srs_concept_tag": "os.deadlocks",
+    "title": "Cyclic waiting",
+    "domain": "os",
+    "description": "A cycle of tasks each waits for a resource held by the next.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cyclic waiting",
+      "Trace a small scenario demonstrating cyclic waiting; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Cyclic waiting",
+      "text": "A cycle of tasks each waits for a resource held by the next."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A waits for B, B waits for A.",
+      "explanation": "A cycle of tasks each waits for a resource held by the next."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.037.v3.practice",
+        "question": "Which condition forms a cycle of waiting tasks?",
+        "options": [
+          "hold and wait",
+          "no preemption",
+          "circular wait",
+          "mutual exclusion"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A cycle of tasks each waits for a resource held by the next."
+        ],
+        "explanation": "A cycle of tasks each waits for a resource held by the next. Example: A waits for B, B waits for A."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.037.v3.check",
+        "question": "What describes A→B→C→A in a wait graph?",
+        "options": [
+          "no preemption",
+          "circular wait",
+          "mutual exclusion",
+          "hold and wait"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A cycle of tasks each waits for a resource held by the next."
+        ],
+        "explanation": "A cycle of tasks each waits for a resource held by the next. Example: A waits for B, B waits for A."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating cyclic waiting; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.038.v3",
+    "lesson_id": "kinetic.os.extension.038.v3",
+    "planning_id": "expand.os.038",
+    "version": "1.0.0",
+    "skill_id": "os.deadlocks",
+    "srs_concept_tag": "os.deadlocks",
+    "title": "Safe-state allocation",
+    "domain": "os",
+    "description": "Test whether a proposed allocation leaves a safe completion sequence using declared maximum demands.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Safe-state allocation",
+      "Trace a small scenario demonstrating safe-state allocation; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Safe-state allocation",
+      "text": "Test whether a proposed allocation leaves a safe completion sequence using declared maximum demands."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Reject a request that leaves no safe sequence.",
+      "explanation": "Test whether a proposed allocation leaves a safe completion sequence using declared maximum demands."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.038.v3.practice",
+        "question": "Which avoidance algorithm checks safe completion before allocating?",
+        "options": [
+          "deadlock recovery",
+          "Banker's algorithm",
+          "deadlock prevention",
+          "deadlock detection"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Test whether a proposed allocation leaves a safe completion sequence using declared maximum demands."
+        ],
+        "explanation": "Test whether a proposed allocation leaves a safe completion sequence using declared maximum demands. Example: Reject a request that leaves no safe sequence."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.038.v3.check",
+        "question": "Which technique uses declared maximum demands?",
+        "options": [
+          "Banker's algorithm",
+          "deadlock prevention",
+          "deadlock detection",
+          "deadlock recovery"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Test whether a proposed allocation leaves a safe completion sequence using declared maximum demands."
+        ],
+        "explanation": "Test whether a proposed allocation leaves a safe completion sequence using declared maximum demands. Example: Reject a request that leaves no safe sequence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating safe-state allocation; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.039.v3",
+    "lesson_id": "kinetic.os.extension.039.v3",
+    "planning_id": "expand.os.039",
+    "version": "1.0.0",
+    "skill_id": "os.deadlocks",
+    "srs_concept_tag": "os.deadlocks",
+    "title": "Mandatory lock ordering",
+    "domain": "os",
+    "description": "Consistent global acquisition order eliminates circular wait among covered locks.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Mandatory lock ordering",
+      "Trace a small scenario demonstrating mandatory lock ordering; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Mandatory lock ordering",
+      "text": "Consistent global acquisition order eliminates circular wait among covered locks."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Both tasks acquire X before Y.",
+      "explanation": "Consistent global acquisition order eliminates circular wait among covered locks."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.039.v3.practice",
+        "question": "Which strategy makes a necessary deadlock condition impossible?",
+        "options": [
+          "deadlock prevention",
+          "Banker's algorithm",
+          "deadlock detection",
+          "deadlock recovery"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Consistent global acquisition order eliminates circular wait among covered locks."
+        ],
+        "explanation": "Consistent global acquisition order eliminates circular wait among covered locks. Example: Both tasks acquire X before Y."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.039.v3.check",
+        "question": "Classify a mandatory global lock order as a deadlock strategy.",
+        "options": [
+          "Banker's algorithm",
+          "deadlock detection",
+          "deadlock recovery",
+          "deadlock prevention"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Consistent global acquisition order eliminates circular wait among covered locks."
+        ],
+        "explanation": "Consistent global acquisition order eliminates circular wait among covered locks. Example: Both tasks acquire X before Y."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating mandatory lock ordering; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.040.v3",
+    "lesson_id": "kinetic.os.extension.040.v3",
+    "planning_id": "expand.os.040",
+    "version": "1.0.0",
+    "skill_id": "os.deadlocks",
+    "srs_concept_tag": "os.deadlocks",
+    "title": "Find existing deadlocks",
+    "domain": "os",
+    "description": "Analyze current resource dependencies to identify existing deadlocks under the resource model.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Find existing deadlocks",
+      "Trace a small scenario demonstrating find existing deadlocks; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Find existing deadlocks",
+      "text": "Analyze current resource dependencies to identify existing deadlocks under the resource model."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Check a single-instance wait-for graph for cycles.",
+      "explanation": "Analyze current resource dependencies to identify existing deadlocks under the resource model."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.040.v3.practice",
+        "question": "Which strategy identifies deadlocks after they arise?",
+        "options": [
+          "Banker's algorithm",
+          "deadlock prevention",
+          "deadlock recovery",
+          "deadlock detection"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Analyze current resource dependencies to identify existing deadlocks under the resource model."
+        ],
+        "explanation": "Analyze current resource dependencies to identify existing deadlocks under the resource model. Example: Check a single-instance wait-for graph for cycles."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.040.v3.check",
+        "question": "Which strategy inspects existing wait dependencies?",
+        "options": [
+          "deadlock prevention",
+          "deadlock recovery",
+          "deadlock detection",
+          "Banker's algorithm"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Analyze current resource dependencies to identify existing deadlocks under the resource model."
+        ],
+        "explanation": "Analyze current resource dependencies to identify existing deadlocks under the resource model. Example: Check a single-instance wait-for graph for cycles."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating find existing deadlocks; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.041.v3",
+    "lesson_id": "kinetic.os.extension.041.v3",
+    "planning_id": "expand.os.041",
+    "version": "1.0.0",
+    "skill_id": "os.deadlocks",
+    "srs_concept_tag": "os.deadlocks",
+    "title": "Abort a deadlock participant",
+    "domain": "os",
+    "description": "Recover by aborting or rolling back a victim where supported.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Abort a deadlock participant",
+      "Trace a small scenario demonstrating abort a deadlock participant; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Abort a deadlock participant",
+      "text": "Recover by aborting or rolling back a victim where supported."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A database rolls back one deadlocked transaction.",
+      "explanation": "Recover by aborting or rolling back a victim where supported."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.041.v3.practice",
+        "question": "Which strategy releases locks by aborting a victim?",
+        "options": [
+          "deadlock prevention",
+          "deadlock detection",
+          "deadlock recovery",
+          "Banker's algorithm"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Recover by aborting or rolling back a victim where supported."
+        ],
+        "explanation": "Recover by aborting or rolling back a victim where supported. Example: A database rolls back one deadlocked transaction."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.041.v3.check",
+        "question": "Which phase follows detection when a participant is rolled back?",
+        "options": [
+          "deadlock detection",
+          "deadlock recovery",
+          "Banker's algorithm",
+          "deadlock prevention"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Recover by aborting or rolling back a victim where supported."
+        ],
+        "explanation": "Recover by aborting or rolling back a victim where supported. Example: A database rolls back one deadlocked transaction."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating abort a deadlock participant; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.042.v3",
+    "lesson_id": "kinetic.os.extension.042.v3",
+    "planning_id": "expand.os.042",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "Logical address translation",
+    "domain": "os",
+    "description": "Process-generated virtual addresses require translation to physical storage or a fault.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Logical address translation",
+      "Trace a small scenario demonstrating logical address translation; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Logical address translation",
+      "text": "Process-generated virtual addresses require translation to physical storage or a fault."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Two processes use address 4096 but map different frames.",
+      "explanation": "Process-generated virtual addresses require translation to physical storage or a fault."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.042.v3.practice",
+        "question": "Which address belongs to a process's logical address space?",
+        "options": [
+          "first fit",
+          "virtual address",
+          "internal fragmentation",
+          "external fragmentation"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Process-generated virtual addresses require translation to physical storage or a fault."
+        ],
+        "explanation": "Process-generated virtual addresses require translation to physical storage or a fault. Example: Two processes use address 4096 but map different frames."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.042.v3.check",
+        "question": "Which address needs translation before physical access?",
+        "options": [
+          "virtual address",
+          "internal fragmentation",
+          "external fragmentation",
+          "first fit"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Process-generated virtual addresses require translation to physical storage or a fault."
+        ],
+        "explanation": "Process-generated virtual addresses require translation to physical storage or a fault. Example: Two processes use address 4096 but map different frames."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating logical address translation; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.043.v3",
+    "lesson_id": "kinetic.os.extension.043.v3",
+    "planning_id": "expand.os.043",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "Unused allocation tail",
+    "domain": "os",
+    "description": "Unused space inside an allocated block arises from allocation granularity.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unused allocation tail",
+      "Trace a small scenario demonstrating unused allocation tail; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Unused allocation tail",
+      "text": "Unused space inside an allocated block arises from allocation granularity."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "4KiB allocated, 3KiB required.",
+      "explanation": "Unused space inside an allocated block arises from allocation granularity."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.043.v3.practice",
+        "question": "Which fragmentation wastes space inside a block?",
+        "options": [
+          "internal fragmentation",
+          "virtual address",
+          "external fragmentation",
+          "first fit"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Unused space inside an allocated block arises from allocation granularity."
+        ],
+        "explanation": "Unused space inside an allocated block arises from allocation granularity. Example: 4KiB allocated, 3KiB required."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.043.v3.check",
+        "question": "What is unused space within a fixed-size allocation called?",
+        "options": [
+          "virtual address",
+          "external fragmentation",
+          "first fit",
+          "internal fragmentation"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Unused space inside an allocated block arises from allocation granularity."
+        ],
+        "explanation": "Unused space inside an allocated block arises from allocation granularity. Example: 4KiB allocated, 3KiB required."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating unused allocation tail; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.044.v3",
+    "lesson_id": "kinetic.os.extension.044.v3",
+    "planning_id": "expand.os.044",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "Separated free holes",
+    "domain": "os",
+    "description": "Noncontiguous free holes can prevent a large contiguous allocation.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separated free holes",
+      "Trace a small scenario demonstrating separated free holes; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Separated free holes",
+      "text": "Noncontiguous free holes can prevent a large contiguous allocation."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Two separate 4KiB holes cannot satisfy contiguous 8KiB.",
+      "explanation": "Noncontiguous free holes can prevent a large contiguous allocation."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.044.v3.practice",
+        "question": "Which fragmentation involves separated free regions?",
+        "options": [
+          "virtual address",
+          "internal fragmentation",
+          "first fit",
+          "external fragmentation"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Noncontiguous free holes can prevent a large contiguous allocation."
+        ],
+        "explanation": "Noncontiguous free holes can prevent a large contiguous allocation. Example: Two separate 4KiB holes cannot satisfy contiguous 8KiB."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.044.v3.check",
+        "question": "What explains failure despite sufficient aggregate free space?",
+        "options": [
+          "internal fragmentation",
+          "first fit",
+          "external fragmentation",
+          "virtual address"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Noncontiguous free holes can prevent a large contiguous allocation."
+        ],
+        "explanation": "Noncontiguous free holes can prevent a large contiguous allocation. Example: Two separate 4KiB holes cannot satisfy contiguous 8KiB."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating separated free holes; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.045.v3",
+    "lesson_id": "kinetic.os.extension.045.v3",
+    "planning_id": "expand.os.045",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "First suitable region",
+    "domain": "os",
+    "description": "Choose first adequate hole in the defined search order.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "First suitable region",
+      "Trace a small scenario demonstrating first suitable region; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "First suitable region",
+      "text": "Choose first adequate hole in the defined search order."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Holes 8,12,5; request 5 selects 8.",
+      "explanation": "Choose first adequate hole in the defined search order."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.045.v3.practice",
+        "question": "Which policy picks first sufficient hole?",
+        "options": [
+          "internal fragmentation",
+          "external fragmentation",
+          "first fit",
+          "virtual address"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Choose first adequate hole in the defined search order."
+        ],
+        "explanation": "Choose first adequate hole in the defined search order. Example: Holes 8,12,5; request 5 selects 8."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.045.v3.check",
+        "question": "Which allocation stops at the first acceptable candidate?",
+        "options": [
+          "external fragmentation",
+          "first fit",
+          "virtual address",
+          "internal fragmentation"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Choose first adequate hole in the defined search order."
+        ],
+        "explanation": "Choose first adequate hole in the defined search order. Example: Holes 8,12,5; request 5 selects 8."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating first suitable region; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.046.v3",
+    "lesson_id": "kinetic.os.extension.046.v3",
+    "planning_id": "expand.os.046",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "Smallest sufficient region",
+    "domain": "os",
+    "description": "Select the smallest free block satisfying the request.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Smallest sufficient region",
+      "Trace a small scenario demonstrating smallest sufficient region; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Smallest sufficient region",
+      "text": "Select the smallest free block satisfying the request."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Holes 8,12,5; request 5 selects 5.",
+      "explanation": "Select the smallest free block satisfying the request."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.046.v3.practice",
+        "question": "Which policy picks smallest adequate hole?",
+        "options": [
+          "buddy allocation",
+          "best fit",
+          "worst fit",
+          "coalescing"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Select the smallest free block satisfying the request."
+        ],
+        "explanation": "Select the smallest free block satisfying the request. Example: Holes 8,12,5; request 5 selects 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.046.v3.check",
+        "question": "Which minimizes immediate leftover in selected block?",
+        "options": [
+          "best fit",
+          "worst fit",
+          "coalescing",
+          "buddy allocation"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Select the smallest free block satisfying the request."
+        ],
+        "explanation": "Select the smallest free block satisfying the request. Example: Holes 8,12,5; request 5 selects 5."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating smallest sufficient region; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.047.v3",
+    "lesson_id": "kinetic.os.extension.047.v3",
+    "planning_id": "expand.os.047",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "Largest sufficient region",
+    "domain": "os",
+    "description": "Select the largest sufficient free block.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Largest sufficient region",
+      "Trace a small scenario demonstrating largest sufficient region; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Largest sufficient region",
+      "text": "Select the largest sufficient free block."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Holes 8,12,5; request 5 selects 12.",
+      "explanation": "Select the largest sufficient free block."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.047.v3.practice",
+        "question": "Which policy chooses largest hole?",
+        "options": [
+          "worst fit",
+          "best fit",
+          "coalescing",
+          "buddy allocation"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Select the largest sufficient free block."
+        ],
+        "explanation": "Select the largest sufficient free block. Example: Holes 8,12,5; request 5 selects 12."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.047.v3.check",
+        "question": "Which leaves the largest immediate residual?",
+        "options": [
+          "best fit",
+          "coalescing",
+          "buddy allocation",
+          "worst fit"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Select the largest sufficient free block."
+        ],
+        "explanation": "Select the largest sufficient free block. Example: Holes 8,12,5; request 5 selects 12."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating largest sufficient region; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.048.v3",
+    "lesson_id": "kinetic.os.extension.048.v3",
+    "planning_id": "expand.os.048",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "Merge adjacent free blocks",
+    "domain": "os",
+    "description": "Merge physically adjacent free blocks into one contiguous region.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Merge adjacent free blocks",
+      "Trace a small scenario demonstrating merge adjacent free blocks; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Merge adjacent free blocks",
+      "text": "Merge physically adjacent free blocks into one contiguous region."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Neighboring free 4KiB blocks form 8KiB.",
+      "explanation": "Merge physically adjacent free blocks into one contiguous region."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.048.v3.practice",
+        "question": "What operation combines adjacent free holes?",
+        "options": [
+          "best fit",
+          "worst fit",
+          "buddy allocation",
+          "coalescing"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Merge physically adjacent free blocks into one contiguous region."
+        ],
+        "explanation": "Merge physically adjacent free blocks into one contiguous region. Example: Neighboring free 4KiB blocks form 8KiB."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.048.v3.check",
+        "question": "Which operation reduces adjacent-hole fragmentation without relocating live blocks?",
+        "options": [
+          "worst fit",
+          "buddy allocation",
+          "coalescing",
+          "best fit"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Merge physically adjacent free blocks into one contiguous region."
+        ],
+        "explanation": "Merge physically adjacent free blocks into one contiguous region. Example: Neighboring free 4KiB blocks form 8KiB."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating merge adjacent free blocks; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.049.v3",
+    "lesson_id": "kinetic.os.extension.049.v3",
+    "planning_id": "expand.os.049",
+    "version": "1.0.0",
+    "skill_id": "os.memory_management",
+    "srs_concept_tag": "os.memory_management",
+    "title": "Power-of-two buddy blocks",
+    "domain": "os",
+    "description": "Split power-of-two blocks and merge matching free buddies.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Power-of-two buddy blocks",
+      "Trace a small scenario demonstrating power-of-two buddy blocks; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Power-of-two buddy blocks",
+      "text": "Split power-of-two blocks and merge matching free buddies."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A 16-unit region splits into two 8-unit buddies.",
+      "explanation": "Split power-of-two blocks and merge matching free buddies."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.049.v3.practice",
+        "question": "Which allocator repeatedly halves power-of-two blocks?",
+        "options": [
+          "worst fit",
+          "coalescing",
+          "buddy allocation",
+          "best fit"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Split power-of-two blocks and merge matching free buddies."
+        ],
+        "explanation": "Split power-of-two blocks and merge matching free buddies. Example: A 16-unit region splits into two 8-unit buddies."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.049.v3.check",
+        "question": "Which allocation method merges matched free buddies?",
+        "options": [
+          "coalescing",
+          "buddy allocation",
+          "best fit",
+          "worst fit"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Split power-of-two blocks and merge matching free buddies."
+        ],
+        "explanation": "Split power-of-two blocks and merge matching free buddies. Example: A 16-unit region splits into two 8-unit buddies."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating power-of-two buddy blocks; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.050.v3",
+    "lesson_id": "kinetic.os.extension.050.v3",
+    "planning_id": "expand.os.050",
+    "version": "1.0.0",
+    "skill_id": "os.virtual_memory_paging",
+    "srs_concept_tag": "os.virtual_memory_paging",
+    "title": "Virtual page mapping",
+    "domain": "os",
+    "description": "Page tables record virtual-to-physical mappings and access status.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Virtual page mapping",
+      "Trace a small scenario demonstrating virtual page mapping; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Virtual page mapping",
+      "text": "Page tables record virtual-to-physical mappings and access status."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Page 5 maps to frame 12.",
+      "explanation": "Page tables record virtual-to-physical mappings and access status."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.050.v3.practice",
+        "question": "Which structure records page-to-frame mappings?",
+        "options": [
+          "demand paging",
+          "page table",
+          "TLB",
+          "page fault"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Page tables record virtual-to-physical mappings and access status."
+        ],
+        "explanation": "Page tables record virtual-to-physical mappings and access status. Example: Page 5 maps to frame 12."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.050.v3.check",
+        "question": "Which structure supplies address-translation mappings?",
+        "options": [
+          "page table",
+          "TLB",
+          "page fault",
+          "demand paging"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Page tables record virtual-to-physical mappings and access status."
+        ],
+        "explanation": "Page tables record virtual-to-physical mappings and access status. Example: Page 5 maps to frame 12."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating virtual page mapping; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.051.v3",
+    "lesson_id": "kinetic.os.extension.051.v3",
+    "planning_id": "expand.os.051",
+    "version": "1.0.0",
+    "skill_id": "os.virtual_memory_paging",
+    "srs_concept_tag": "os.virtual_memory_paging",
+    "title": "Translation cache",
+    "domain": "os",
+    "description": "A translation lookaside buffer caches recent address translations.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Translation cache",
+      "Trace a small scenario demonstrating translation cache; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Translation cache",
+      "text": "A translation lookaside buffer caches recent address translations."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Repeated page access uses cached translation.",
+      "explanation": "A translation lookaside buffer caches recent address translations."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.051.v3.practice",
+        "question": "Which cache accelerates virtual address translation?",
+        "options": [
+          "TLB",
+          "page table",
+          "page fault",
+          "demand paging"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A translation lookaside buffer caches recent address translations."
+        ],
+        "explanation": "A translation lookaside buffer caches recent address translations. Example: Repeated page access uses cached translation."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.051.v3.check",
+        "question": "Which hardware structure avoids repeated page-table walks?",
+        "options": [
+          "page table",
+          "page fault",
+          "demand paging",
+          "TLB"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A translation lookaside buffer caches recent address translations."
+        ],
+        "explanation": "A translation lookaside buffer caches recent address translations. Example: Repeated page access uses cached translation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating translation cache; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.052.v3",
+    "lesson_id": "kinetic.os.extension.052.v3",
+    "planning_id": "expand.os.052",
+    "version": "1.0.0",
+    "skill_id": "os.virtual_memory_paging",
+    "srs_concept_tag": "os.virtual_memory_paging",
+    "title": "Missing resident page",
+    "domain": "os",
+    "description": "An unresolved translation or access transfers control to the OS; valid nonresident pages may be populated.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Missing resident page",
+      "Trace a small scenario demonstrating missing resident page; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Missing resident page",
+      "text": "An unresolved translation or access transfers control to the OS; valid nonresident pages may be populated."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "An evicted valid page must be loaded again.",
+      "explanation": "An unresolved translation or access transfers control to the OS; valid nonresident pages may be populated."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.052.v3.practice",
+        "question": "What event occurs on access to a valid nonresident page?",
+        "options": [
+          "page table",
+          "TLB",
+          "demand paging",
+          "page fault"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "An unresolved translation or access transfers control to the OS; valid nonresident pages may be populated."
+        ],
+        "explanation": "An unresolved translation or access transfers control to the OS; valid nonresident pages may be populated. Example: An evicted valid page must be loaded again."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.052.v3.check",
+        "question": "Which exception lets OS resolve a missing mapping?",
+        "options": [
+          "TLB",
+          "demand paging",
+          "page fault",
+          "page table"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "An unresolved translation or access transfers control to the OS; valid nonresident pages may be populated."
+        ],
+        "explanation": "An unresolved translation or access transfers control to the OS; valid nonresident pages may be populated. Example: An evicted valid page must be loaded again."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating missing resident page; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.053.v3",
+    "lesson_id": "kinetic.os.extension.053.v3",
+    "planning_id": "expand.os.053",
+    "version": "1.0.0",
+    "skill_id": "os.virtual_memory_paging",
+    "srs_concept_tag": "os.virtual_memory_paging",
+    "title": "Lazy page population",
+    "domain": "os",
+    "description": "Populate pages when needed rather than loading everything initially.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Lazy page population",
+      "Trace a small scenario demonstrating lazy page population; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Lazy page population",
+      "text": "Populate pages when needed rather than loading everything initially."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Only touched program pages become resident.",
+      "explanation": "Populate pages when needed rather than loading everything initially."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.053.v3.practice",
+        "question": "Which policy loads pages on first access?",
+        "options": [
+          "TLB",
+          "page fault",
+          "demand paging",
+          "page table"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Populate pages when needed rather than loading everything initially."
+        ],
+        "explanation": "Populate pages when needed rather than loading everything initially. Example: Only touched program pages become resident."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.053.v3.check",
+        "question": "Which mechanism avoids loading all pages upfront?",
+        "options": [
+          "page fault",
+          "demand paging",
+          "page table",
+          "TLB"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Populate pages when needed rather than loading everything initially."
+        ],
+        "explanation": "Populate pages when needed rather than loading everything initially. Example: Only touched program pages become resident."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating lazy page population; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.054.v3",
+    "lesson_id": "kinetic.os.extension.054.v3",
+    "planning_id": "expand.os.054",
+    "version": "1.0.0",
+    "skill_id": "os.virtual_memory_paging",
+    "srs_concept_tag": "os.virtual_memory_paging",
+    "title": "Oldest last-use replacement",
+    "domain": "os",
+    "description": "LRU replaces the page with oldest last-use time; implementations may approximate it.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Oldest last-use replacement",
+      "Trace a small scenario demonstrating oldest last-use replacement; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Oldest last-use replacement",
+      "text": "LRU replaces the page with oldest last-use time; implementations may approximate it."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Last-use times 2,7,10: evict page used at 2.",
+      "explanation": "LRU replaces the page with oldest last-use time; implementations may approximate it."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.054.v3.practice",
+        "question": "Which replacement uses oldest last access?",
+        "options": [
+          "thrashing",
+          "LRU",
+          "clock algorithm",
+          "optimal replacement"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "LRU replaces the page with oldest last-use time; implementations may approximate it."
+        ],
+        "explanation": "LRU replaces the page with oldest last-use time; implementations may approximate it. Example: Last-use times 2,7,10: evict page used at 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.054.v3.check",
+        "question": "Which policy evicts the least recently touched page?",
+        "options": [
+          "LRU",
+          "clock algorithm",
+          "optimal replacement",
+          "thrashing"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "LRU replaces the page with oldest last-use time; implementations may approximate it."
+        ],
+        "explanation": "LRU replaces the page with oldest last-use time; implementations may approximate it. Example: Last-use times 2,7,10: evict page used at 2."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating oldest last-use replacement; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.055.v3",
+    "lesson_id": "kinetic.os.extension.055.v3",
+    "planning_id": "expand.os.055",
+    "version": "1.0.0",
+    "skill_id": "os.virtual_memory_paging",
+    "srs_concept_tag": "os.virtual_memory_paging",
+    "title": "Reference-bit second chance",
+    "domain": "os",
+    "description": "Scan circularly, clear set reference bits and choose a suitable unreferenced page.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reference-bit second chance",
+      "Trace a small scenario demonstrating reference-bit second chance; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Reference-bit second chance",
+      "text": "Scan circularly, clear set reference bits and choose a suitable unreferenced page."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A referenced candidate gets another chance.",
+      "explanation": "Scan circularly, clear set reference bits and choose a suitable unreferenced page."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.055.v3.practice",
+        "question": "Which replacement scans a circular list using reference bits?",
+        "options": [
+          "clock algorithm",
+          "LRU",
+          "optimal replacement",
+          "thrashing"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Scan circularly, clear set reference bits and choose a suitable unreferenced page."
+        ],
+        "explanation": "Scan circularly, clear set reference bits and choose a suitable unreferenced page. Example: A referenced candidate gets another chance."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.055.v3.check",
+        "question": "Which policy advances a hand while clearing reference bits?",
+        "options": [
+          "LRU",
+          "optimal replacement",
+          "thrashing",
+          "clock algorithm"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Scan circularly, clear set reference bits and choose a suitable unreferenced page."
+        ],
+        "explanation": "Scan circularly, clear set reference bits and choose a suitable unreferenced page. Example: A referenced candidate gets another chance."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating reference-bit second chance; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.056.v3",
+    "lesson_id": "kinetic.os.extension.056.v3",
+    "planning_id": "expand.os.056",
+    "version": "1.0.0",
+    "skill_id": "os.virtual_memory_paging",
+    "srs_concept_tag": "os.virtual_memory_paging",
+    "title": "Future-optimal benchmark",
+    "domain": "os",
+    "description": "Evict the page whose next access is farthest in future, a theoretical benchmark.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Future-optimal benchmark",
+      "Trace a small scenario demonstrating future-optimal benchmark; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Future-optimal benchmark",
+      "text": "Evict the page whose next access is farthest in future, a theoretical benchmark."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A page never used again is preferable to one used next.",
+      "explanation": "Evict the page whose next access is farthest in future, a theoretical benchmark."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.056.v3.practice",
+        "question": "Which policy requires future reference knowledge?",
+        "options": [
+          "LRU",
+          "clock algorithm",
+          "thrashing",
+          "optimal replacement"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Evict the page whose next access is farthest in future, a theoretical benchmark."
+        ],
+        "explanation": "Evict the page whose next access is farthest in future, a theoretical benchmark. Example: A page never used again is preferable to one used next."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.056.v3.check",
+        "question": "Which fixed-trace replacement benchmark minimizes faults?",
+        "options": [
+          "clock algorithm",
+          "thrashing",
+          "optimal replacement",
+          "LRU"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Evict the page whose next access is farthest in future, a theoretical benchmark."
+        ],
+        "explanation": "Evict the page whose next access is farthest in future, a theoretical benchmark. Example: A page never used again is preferable to one used next."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating future-optimal benchmark; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.057.v3",
+    "lesson_id": "kinetic.os.extension.057.v3",
+    "planning_id": "expand.os.057",
+    "version": "1.0.0",
+    "skill_id": "os.virtual_memory_paging",
+    "srs_concept_tag": "os.virtual_memory_paging",
+    "title": "Excessive page turnover",
+    "domain": "os",
+    "description": "Excessive paging consumes resources with little useful progress.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Excessive page turnover",
+      "Trace a small scenario demonstrating excessive page turnover; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Excessive page turnover",
+      "text": "Excessive paging consumes resources with little useful progress."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Active working sets exceed memory; pages repeatedly swap.",
+      "explanation": "Excessive paging consumes resources with little useful progress."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.057.v3.practice",
+        "question": "Which phenomenon involves excessive paging with little progress?",
+        "options": [
+          "clock algorithm",
+          "optimal replacement",
+          "thrashing",
+          "LRU"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Excessive paging consumes resources with little useful progress."
+        ],
+        "explanation": "Excessive paging consumes resources with little useful progress. Example: Active working sets exceed memory; pages repeatedly swap."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.057.v3.check",
+        "question": "Which memory-pressure condition can overwhelm useful CPU work?",
+        "options": [
+          "optimal replacement",
+          "thrashing",
+          "LRU",
+          "clock algorithm"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Excessive paging consumes resources with little useful progress."
+        ],
+        "explanation": "Excessive paging consumes resources with little useful progress. Example: Active working sets exceed memory; pages repeatedly swap."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating excessive page turnover; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.058.v3",
+    "lesson_id": "kinetic.os.extension.058.v3",
+    "planning_id": "expand.os.058",
+    "version": "1.0.0",
+    "skill_id": "os.concurrency_synchronization",
+    "srs_concept_tag": "os.concurrency_synchronization",
+    "title": "Indivisible update",
+    "domain": "os",
+    "description": "An atomic operation has indivisible observable effects under its memory model.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Indivisible update",
+      "Trace a small scenario demonstrating indivisible update; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Indivisible update",
+      "text": "An atomic operation has indivisible observable effects under its memory model."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Atomic fetch-add prevents lost counter increments.",
+      "explanation": "An atomic operation has indivisible observable effects under its memory model."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.058.v3.practice",
+        "question": "Which primitive prevents interleaving within a specified update?",
+        "options": [
+          "barrier",
+          "atomic operation",
+          "critical section",
+          "condition variable"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "An atomic operation has indivisible observable effects under its memory model."
+        ],
+        "explanation": "An atomic operation has indivisible observable effects under its memory model. Example: Atomic fetch-add prevents lost counter increments."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.058.v3.check",
+        "question": "Which operation supports indivisible increment?",
+        "options": [
+          "atomic operation",
+          "critical section",
+          "condition variable",
+          "barrier"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "An atomic operation has indivisible observable effects under its memory model."
+        ],
+        "explanation": "An atomic operation has indivisible observable effects under its memory model. Example: Atomic fetch-add prevents lost counter increments."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating indivisible update; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.059.v3",
+    "lesson_id": "kinetic.os.extension.059.v3",
+    "planning_id": "expand.os.059",
+    "version": "1.0.0",
+    "skill_id": "os.concurrency_synchronization",
+    "srs_concept_tag": "os.concurrency_synchronization",
+    "title": "Protected shared-state region",
+    "domain": "os",
+    "description": "A critical section accesses shared state requiring coordination to preserve invariants.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Protected shared-state region",
+      "Trace a small scenario demonstrating protected shared-state region; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Protected shared-state region",
+      "text": "A critical section accesses shared state requiring coordination to preserve invariants."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Update both fields of a queue under protection.",
+      "explanation": "A critical section accesses shared state requiring coordination to preserve invariants."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.059.v3.practice",
+        "question": "Which region requires controlled access to shared mutable state?",
+        "options": [
+          "critical section",
+          "atomic operation",
+          "condition variable",
+          "barrier"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A critical section accesses shared state requiring coordination to preserve invariants."
+        ],
+        "explanation": "A critical section accesses shared state requiring coordination to preserve invariants. Example: Update both fields of a queue under protection."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.059.v3.check",
+        "question": "What code region protects a shared invariant from conflicting execution?",
+        "options": [
+          "atomic operation",
+          "condition variable",
+          "barrier",
+          "critical section"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A critical section accesses shared state requiring coordination to preserve invariants."
+        ],
+        "explanation": "A critical section accesses shared state requiring coordination to preserve invariants. Example: Update both fields of a queue under protection."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating protected shared-state region; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.060.v3",
+    "lesson_id": "kinetic.os.extension.060.v3",
+    "planning_id": "expand.os.060",
+    "version": "1.0.0",
+    "skill_id": "os.concurrency_synchronization",
+    "srs_concept_tag": "os.concurrency_synchronization",
+    "title": "Predicate-based waiting",
+    "domain": "os",
+    "description": "Wait for a predicate using an associated mutex and recheck after wakeup.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Predicate-based waiting",
+      "Trace a small scenario demonstrating predicate-based waiting; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Predicate-based waiting",
+      "text": "Wait for a predicate using an associated mutex and recheck after wakeup."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Consumer waits while queue empty; producer notifies.",
+      "explanation": "Wait for a predicate using an associated mutex and recheck after wakeup."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.060.v3.practice",
+        "question": "Which primitive supports predicate waiting and notification?",
+        "options": [
+          "atomic operation",
+          "critical section",
+          "barrier",
+          "condition variable"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Wait for a predicate using an associated mutex and recheck after wakeup."
+        ],
+        "explanation": "Wait for a predicate using an associated mutex and recheck after wakeup. Example: Consumer waits while queue empty; producer notifies."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.060.v3.check",
+        "question": "What synchronization tool pairs a mutex with a predicate loop?",
+        "options": [
+          "critical section",
+          "barrier",
+          "condition variable",
+          "atomic operation"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Wait for a predicate using an associated mutex and recheck after wakeup."
+        ],
+        "explanation": "Wait for a predicate using an associated mutex and recheck after wakeup. Example: Consumer waits while queue empty; producer notifies."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating predicate-based waiting; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.061.v3",
+    "lesson_id": "kinetic.os.extension.061.v3",
+    "planning_id": "expand.os.061",
+    "version": "1.0.0",
+    "skill_id": "os.concurrency_synchronization",
+    "srs_concept_tag": "os.concurrency_synchronization",
+    "title": "Group rendezvous",
+    "domain": "os",
+    "description": "A barrier delays participants until the required group reaches a synchronization point.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Group rendezvous",
+      "Trace a small scenario demonstrating group rendezvous; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Group rendezvous",
+      "text": "A barrier delays participants until the required group reaches a synchronization point."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "All workers finish phase one before phase two.",
+      "explanation": "A barrier delays participants until the required group reaches a synchronization point."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.061.v3.practice",
+        "question": "Which primitive coordinates a group phase boundary?",
+        "options": [
+          "critical section",
+          "condition variable",
+          "barrier",
+          "atomic operation"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A barrier delays participants until the required group reaches a synchronization point."
+        ],
+        "explanation": "A barrier delays participants until the required group reaches a synchronization point. Example: All workers finish phase one before phase two."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.061.v3.check",
+        "question": "Which tool waits for every required worker at a checkpoint?",
+        "options": [
+          "condition variable",
+          "barrier",
+          "atomic operation",
+          "critical section"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A barrier delays participants until the required group reaches a synchronization point."
+        ],
+        "explanation": "A barrier delays participants until the required group reaches a synchronization point. Example: All workers finish phase one before phase two."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating group rendezvous; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.062.v3",
+    "lesson_id": "kinetic.os.extension.062.v3",
+    "planning_id": "expand.os.062",
+    "version": "1.0.0",
+    "skill_id": "os.semaphores_mutex",
+    "srs_concept_tag": "os.semaphores_mutex",
+    "title": "Owner-based exclusion",
+    "domain": "os",
+    "description": "Mutex provides exclusive ownership under common threading APIs.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Owner-based exclusion",
+      "Trace a small scenario demonstrating owner-based exclusion; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Owner-based exclusion",
+      "text": "Mutex provides exclusive ownership under common threading APIs."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A thread locks before updating shared state and unlocks afterward.",
+      "explanation": "Mutex provides exclusive ownership under common threading APIs."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.062.v3.practice",
+        "question": "Which primitive grants one owner exclusive access?",
+        "options": [
+          "read-write lock",
+          "mutex",
+          "counting semaphore",
+          "spinlock"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Mutex provides exclusive ownership under common threading APIs."
+        ],
+        "explanation": "Mutex provides exclusive ownership under common threading APIs. Example: A thread locks before updating shared state and unlocks afterward."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.062.v3.check",
+        "question": "Which lock is ordinarily released by the acquiring thread?",
+        "options": [
+          "mutex",
+          "counting semaphore",
+          "spinlock",
+          "read-write lock"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Mutex provides exclusive ownership under common threading APIs."
+        ],
+        "explanation": "Mutex provides exclusive ownership under common threading APIs. Example: A thread locks before updating shared state and unlocks afterward."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating owner-based exclusion; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.063.v3",
+    "lesson_id": "kinetic.os.extension.063.v3",
+    "planning_id": "expand.os.063",
+    "version": "1.0.0",
+    "skill_id": "os.semaphores_mutex",
+    "srs_concept_tag": "os.semaphores_mutex",
+    "title": "Resource pool permits",
+    "domain": "os",
+    "description": "Successful acquisition consumes a permit and release restores one.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Resource pool permits",
+      "Trace a small scenario demonstrating resource pool permits; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Resource pool permits",
+      "text": "Successful acquisition consumes a permit and release restores one."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Pool of three resources starts with three permits.",
+      "explanation": "Successful acquisition consumes a permit and release restores one."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.063.v3.practice",
+        "question": "Which primitive limits concurrent users to three?",
+        "options": [
+          "counting semaphore",
+          "mutex",
+          "spinlock",
+          "read-write lock"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Successful acquisition consumes a permit and release restores one."
+        ],
+        "explanation": "Successful acquisition consumes a permit and release restores one. Example: Pool of three resources starts with three permits."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.063.v3.check",
+        "question": "What tracks availability of a fixed-size pool?",
+        "options": [
+          "mutex",
+          "spinlock",
+          "read-write lock",
+          "counting semaphore"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Successful acquisition consumes a permit and release restores one."
+        ],
+        "explanation": "Successful acquisition consumes a permit and release restores one. Example: Pool of three resources starts with three permits."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating resource pool permits; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.064.v3",
+    "lesson_id": "kinetic.os.extension.064.v3",
+    "planning_id": "expand.os.064",
+    "version": "1.0.0",
+    "skill_id": "os.semaphores_mutex",
+    "srs_concept_tag": "os.semaphores_mutex",
+    "title": "Busy-wait lock",
+    "domain": "os",
+    "description": "Spinlocks repeatedly check availability rather than sleep.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Busy-wait lock",
+      "Trace a small scenario demonstrating busy-wait lock; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Busy-wait lock",
+      "text": "Spinlocks repeatedly check availability rather than sleep."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A thread spins briefly awaiting another core's release.",
+      "explanation": "Spinlocks repeatedly check availability rather than sleep."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.064.v3.practice",
+        "question": "Which lock polls repeatedly while waiting?",
+        "options": [
+          "mutex",
+          "counting semaphore",
+          "read-write lock",
+          "spinlock"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Spinlocks repeatedly check availability rather than sleep."
+        ],
+        "explanation": "Spinlocks repeatedly check availability rather than sleep. Example: A thread spins briefly awaiting another core's release."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.064.v3.check",
+        "question": "Which primitive uses CPU while waiting for release?",
+        "options": [
+          "counting semaphore",
+          "read-write lock",
+          "spinlock",
+          "mutex"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Spinlocks repeatedly check availability rather than sleep."
+        ],
+        "explanation": "Spinlocks repeatedly check availability rather than sleep. Example: A thread spins briefly awaiting another core's release."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating busy-wait lock; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.065.v3",
+    "lesson_id": "kinetic.os.extension.065.v3",
+    "planning_id": "expand.os.065",
+    "version": "1.0.0",
+    "skill_id": "os.semaphores_mutex",
+    "srs_concept_tag": "os.semaphores_mutex",
+    "title": "Multiple readers or exclusive writer",
+    "domain": "os",
+    "description": "Allows compatible readers or an exclusive writer under its policy.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Multiple readers or exclusive writer",
+      "Trace a small scenario demonstrating multiple readers or exclusive writer; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Multiple readers or exclusive writer",
+      "text": "Allows compatible readers or an exclusive writer under its policy."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Several readers inspect cache; writer excludes them.",
+      "explanation": "Allows compatible readers or an exclusive writer under its policy."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.065.v3.practice",
+        "question": "Which lock distinguishes shared read from exclusive write?",
+        "options": [
+          "counting semaphore",
+          "spinlock",
+          "read-write lock",
+          "mutex"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Allows compatible readers or an exclusive writer under its policy."
+        ],
+        "explanation": "Allows compatible readers or an exclusive writer under its policy. Example: Several readers inspect cache; writer excludes them."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.065.v3.check",
+        "question": "Which primitive permits simultaneous readers but excludes conflicting writes?",
+        "options": [
+          "spinlock",
+          "read-write lock",
+          "mutex",
+          "counting semaphore"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Allows compatible readers or an exclusive writer under its policy."
+        ],
+        "explanation": "Allows compatible readers or an exclusive writer under its policy. Example: Several readers inspect cache; writer excludes them."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating multiple readers or exclusive writer; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.066.v3",
+    "lesson_id": "kinetic.os.extension.066.v3",
+    "planning_id": "expand.os.066",
+    "version": "1.0.0",
+    "skill_id": "os.inter_process_communication",
+    "srs_concept_tag": "os.inter_process_communication",
+    "title": "Byte-stream IPC",
+    "domain": "os",
+    "description": "An ordinary Unix pipe transports a byte stream between read and write ends.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Byte-stream IPC",
+      "Trace a small scenario demonstrating byte-stream ipc; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Byte-stream IPC",
+      "text": "An ordinary Unix pipe transports a byte stream between read and write ends."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Shell connects one command's output to another's input.",
+      "explanation": "An ordinary Unix pipe transports a byte stream between read and write ends."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.066.v3.practice",
+        "question": "Which IPC connects stdout to stdin?",
+        "options": [
+          "signal",
+          "pipe",
+          "message queue",
+          "shared memory"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "An ordinary Unix pipe transports a byte stream between read and write ends."
+        ],
+        "explanation": "An ordinary Unix pipe transports a byte stream between read and write ends. Example: Shell connects one command's output to another's input."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.066.v3.check",
+        "question": "Which IPC has read and write ends for a byte stream?",
+        "options": [
+          "pipe",
+          "message queue",
+          "shared memory",
+          "signal"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "An ordinary Unix pipe transports a byte stream between read and write ends."
+        ],
+        "explanation": "An ordinary Unix pipe transports a byte stream between read and write ends. Example: Shell connects one command's output to another's input."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating byte-stream ipc; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.067.v3",
+    "lesson_id": "kinetic.os.extension.067.v3",
+    "planning_id": "expand.os.067",
+    "version": "1.0.0",
+    "skill_id": "os.inter_process_communication",
+    "srs_concept_tag": "os.inter_process_communication",
+    "title": "Discrete message IPC",
+    "domain": "os",
+    "description": "A message queue transports discrete messages under API capacity and ordering rules.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Discrete message IPC",
+      "Trace a small scenario demonstrating discrete message ipc; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Discrete message IPC",
+      "text": "A message queue transports discrete messages under API capacity and ordering rules."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Worker processes receive individual jobs.",
+      "explanation": "A message queue transports discrete messages under API capacity and ordering rules."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.067.v3.practice",
+        "question": "Which IPC queues discrete messages rather than shared bytes?",
+        "options": [
+          "message queue",
+          "pipe",
+          "shared memory",
+          "signal"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A message queue transports discrete messages under API capacity and ordering rules."
+        ],
+        "explanation": "A message queue transports discrete messages under API capacity and ordering rules. Example: Worker processes receive individual jobs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.067.v3.check",
+        "question": "Which mechanism supports enqueue and receive of messages?",
+        "options": [
+          "pipe",
+          "shared memory",
+          "signal",
+          "message queue"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A message queue transports discrete messages under API capacity and ordering rules."
+        ],
+        "explanation": "A message queue transports discrete messages under API capacity and ordering rules. Example: Worker processes receive individual jobs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating discrete message ipc; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.068.v3",
+    "lesson_id": "kinetic.os.extension.068.v3",
+    "planning_id": "expand.os.068",
+    "version": "1.0.0",
+    "skill_id": "os.inter_process_communication",
+    "srs_concept_tag": "os.inter_process_communication",
+    "title": "Common mapped memory",
+    "domain": "os",
+    "description": "Map a region in multiple processes; coordinate conflicting accesses.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Common mapped memory",
+      "Trace a small scenario demonstrating common mapped memory; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Common mapped memory",
+      "text": "Map a region in multiple processes; coordinate conflicting accesses."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Two processes use a shared mapped buffer.",
+      "explanation": "Map a region in multiple processes; coordinate conflicting accesses."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.068.v3.practice",
+        "question": "Which IPC allows direct access to common memory?",
+        "options": [
+          "pipe",
+          "message queue",
+          "signal",
+          "shared memory"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Map a region in multiple processes; coordinate conflicting accesses."
+        ],
+        "explanation": "Map a region in multiple processes; coordinate conflicting accesses. Example: Two processes use a shared mapped buffer."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.068.v3.check",
+        "question": "Which mechanism avoids per-message copying but requires synchronization?",
+        "options": [
+          "message queue",
+          "signal",
+          "shared memory",
+          "pipe"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Map a region in multiple processes; coordinate conflicting accesses."
+        ],
+        "explanation": "Map a region in multiple processes; coordinate conflicting accesses. Example: Two processes use a shared mapped buffer."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating common mapped memory; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.069.v3",
+    "lesson_id": "kinetic.os.extension.069.v3",
+    "planning_id": "expand.os.069",
+    "version": "1.0.0",
+    "skill_id": "os.inter_process_communication",
+    "srs_concept_tag": "os.inter_process_communication",
+    "title": "Asynchronous notification",
+    "domain": "os",
+    "description": "A Unix-like signal delivers event notification with restricted handler semantics.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Asynchronous notification",
+      "Trace a small scenario demonstrating asynchronous notification; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Asynchronous notification",
+      "text": "A Unix-like signal delivers event notification with restricted handler semantics."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "SIGTERM requests process termination.",
+      "explanation": "A Unix-like signal delivers event notification with restricted handler semantics."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.069.v3.practice",
+        "question": "Which IPC delivers asynchronous event notifications?",
+        "options": [
+          "message queue",
+          "shared memory",
+          "signal",
+          "pipe"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A Unix-like signal delivers event notification with restricted handler semantics."
+        ],
+        "explanation": "A Unix-like signal delivers event notification with restricted handler semantics. Example: SIGTERM requests process termination."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.069.v3.check",
+        "question": "Which mechanism can request termination without a data stream?",
+        "options": [
+          "shared memory",
+          "signal",
+          "pipe",
+          "message queue"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A Unix-like signal delivers event notification with restricted handler semantics."
+        ],
+        "explanation": "A Unix-like signal delivers event notification with restricted handler semantics. Example: SIGTERM requests process termination."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating asynchronous notification; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.070.v3",
+    "lesson_id": "kinetic.os.extension.070.v3",
+    "planning_id": "expand.os.070",
+    "version": "1.0.0",
+    "skill_id": "os.file_systems",
+    "srs_concept_tag": "os.file_systems",
+    "title": "File metadata object",
+    "domain": "os",
+    "description": "In inode-based filesystems, inode stores metadata and data references; directory entries map names to identifiers.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "File metadata object",
+      "Trace a small scenario demonstrating file metadata object; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "File metadata object",
+      "text": "In inode-based filesystems, inode stores metadata and data references; directory entries map names to identifiers."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Two hard links share an inode.",
+      "explanation": "In inode-based filesystems, inode stores metadata and data references; directory entries map names to identifiers."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.070.v3.practice",
+        "question": "What stores file metadata independent of a filename?",
+        "options": [
+          "journaling",
+          "inode",
+          "directory entry",
+          "symbolic link"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "In inode-based filesystems, inode stores metadata and data references; directory entries map names to identifiers."
+        ],
+        "explanation": "In inode-based filesystems, inode stores metadata and data references; directory entries map names to identifiers. Example: Two hard links share an inode."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.070.v3.check",
+        "question": "What object do two hard links share?",
+        "options": [
+          "inode",
+          "directory entry",
+          "symbolic link",
+          "journaling"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "In inode-based filesystems, inode stores metadata and data references; directory entries map names to identifiers."
+        ],
+        "explanation": "In inode-based filesystems, inode stores metadata and data references; directory entries map names to identifiers. Example: Two hard links share an inode."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating file metadata object; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.071.v3",
+    "lesson_id": "kinetic.os.extension.071.v3",
+    "planning_id": "expand.os.071",
+    "version": "1.0.0",
+    "skill_id": "os.file_systems",
+    "srs_concept_tag": "os.file_systems",
+    "title": "Name mapping record",
+    "domain": "os",
+    "description": "A directory entry maps a name within a directory to a file identifier.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Name mapping record",
+      "Trace a small scenario demonstrating name mapping record; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Name mapping record",
+      "text": "A directory entry maps a name within a directory to a file identifier."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Rename changes a name mapping.",
+      "explanation": "A directory entry maps a name within a directory to a file identifier."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.071.v3.practice",
+        "question": "Which record connects a path component to file identity?",
+        "options": [
+          "directory entry",
+          "inode",
+          "symbolic link",
+          "journaling"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A directory entry maps a name within a directory to a file identifier."
+        ],
+        "explanation": "A directory entry maps a name within a directory to a file identifier. Example: Rename changes a name mapping."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.071.v3.check",
+        "question": "Which record is added for a hard-link name?",
+        "options": [
+          "inode",
+          "symbolic link",
+          "journaling",
+          "directory entry"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A directory entry maps a name within a directory to a file identifier."
+        ],
+        "explanation": "A directory entry maps a name within a directory to a file identifier. Example: Rename changes a name mapping."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating name mapping record; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.072.v3",
+    "lesson_id": "kinetic.os.extension.072.v3",
+    "planning_id": "expand.os.072",
+    "version": "1.0.0",
+    "skill_id": "os.file_systems",
+    "srs_concept_tag": "os.file_systems",
+    "title": "Path-based symbolic reference",
+    "domain": "os",
+    "description": "Stores a pathname and may dangle if the target disappears.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Path-based symbolic reference",
+      "Trace a small scenario demonstrating path-based symbolic reference; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Path-based symbolic reference",
+      "text": "Stores a pathname and may dangle if the target disappears."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A path reference's target is deleted.",
+      "explanation": "Stores a pathname and may dangle if the target disappears."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.072.v3.practice",
+        "question": "Which link can point to a nonexistent pathname?",
+        "options": [
+          "inode",
+          "directory entry",
+          "journaling",
+          "symbolic link"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Stores a pathname and may dangle if the target disappears."
+        ],
+        "explanation": "Stores a pathname and may dangle if the target disappears. Example: A path reference's target is deleted."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.072.v3.check",
+        "question": "Which link resolves through stored path text?",
+        "options": [
+          "directory entry",
+          "journaling",
+          "symbolic link",
+          "inode"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Stores a pathname and may dangle if the target disappears."
+        ],
+        "explanation": "Stores a pathname and may dangle if the target disappears. Example: A path reference's target is deleted."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating path-based symbolic reference; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.073.v3",
+    "lesson_id": "kinetic.os.extension.073.v3",
+    "planning_id": "expand.os.073",
+    "version": "1.0.0",
+    "skill_id": "os.file_systems",
+    "srs_concept_tag": "os.file_systems",
+    "title": "Filesystem recovery log",
+    "domain": "os",
+    "description": "Records recovery-relevant changes to improve crash consistency; guarantees depend on mode.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Filesystem recovery log",
+      "Trace a small scenario demonstrating filesystem recovery log; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Filesystem recovery log",
+      "text": "Records recovery-relevant changes to improve crash consistency; guarantees depend on mode."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Filesystem replays committed metadata changes after crash.",
+      "explanation": "Records recovery-relevant changes to improve crash consistency; guarantees depend on mode."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.073.v3.practice",
+        "question": "Which technique logs filesystem changes for recovery?",
+        "options": [
+          "directory entry",
+          "symbolic link",
+          "journaling",
+          "inode"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Records recovery-relevant changes to improve crash consistency; guarantees depend on mode."
+        ],
+        "explanation": "Records recovery-relevant changes to improve crash consistency; guarantees depend on mode. Example: Filesystem replays committed metadata changes after crash."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.073.v3.check",
+        "question": "What mechanism helps restore metadata consistency?",
+        "options": [
+          "symbolic link",
+          "journaling",
+          "inode",
+          "directory entry"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "Records recovery-relevant changes to improve crash consistency; guarantees depend on mode."
+        ],
+        "explanation": "Records recovery-relevant changes to improve crash consistency; guarantees depend on mode. Example: Filesystem replays committed metadata changes after crash."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating filesystem recovery log; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.074.v3",
+    "lesson_id": "kinetic.os.extension.074.v3",
+    "planning_id": "expand.os.074",
+    "version": "1.0.0",
+    "skill_id": "os.virtualization",
+    "srs_concept_tag": "os.virtualization",
+    "title": "Separate guest kernel",
+    "domain": "os",
+    "description": "A hypervisor presents virtual hardware for a guest operating system.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate guest kernel",
+      "Trace a small scenario demonstrating separate guest kernel; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Separate guest kernel",
+      "text": "A hypervisor presents virtual hardware for a guest operating system."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "A Linux guest boots its own kernel.",
+      "explanation": "A hypervisor presents virtual hardware for a guest operating system."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.074.v3.practice",
+        "question": "Which isolation model runs a separate guest kernel?",
+        "options": [
+          "mutex",
+          "virtual machine",
+          "container",
+          "page table"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A hypervisor presents virtual hardware for a guest operating system."
+        ],
+        "explanation": "A hypervisor presents virtual hardware for a guest operating system. Example: A Linux guest boots its own kernel."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.074.v3.check",
+        "question": "Which model presents virtual hardware to a guest OS?",
+        "options": [
+          "virtual machine",
+          "container",
+          "page table",
+          "mutex"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A hypervisor presents virtual hardware for a guest operating system."
+        ],
+        "explanation": "A hypervisor presents virtual hardware for a guest operating system. Example: A Linux guest boots its own kernel."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating separate guest kernel; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.os.extension.075.v3",
+    "lesson_id": "kinetic.os.extension.075.v3",
+    "planning_id": "expand.os.075",
+    "version": "1.0.0",
+    "skill_id": "os.virtualization",
+    "srs_concept_tag": "os.virtualization",
+    "title": "Shared host kernel",
+    "domain": "os",
+    "description": "A conventional OS container isolates processes and resources while sharing the host kernel.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Shared host kernel",
+      "Trace a small scenario demonstrating shared host kernel; alter one relevant assumption and explain the resulting behavior."
+    ],
+    "concept_explanation": {
+      "title": "Shared host kernel",
+      "text": "A conventional OS container isolates processes and resources while sharing the host kernel."
+    },
+    "worked_example": {
+      "title": "Trace the operating system",
+      "problem": "Two Linux containers run distinct user spaces on one kernel.",
+      "explanation": "A conventional OS container isolates processes and resources while sharing the host kernel."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.extension.075.v3.practice",
+        "question": "Which isolation model shares host kernel?",
+        "options": [
+          "container",
+          "virtual machine",
+          "page table",
+          "mutex"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A conventional OS container isolates processes and resources while sharing the host kernel."
+        ],
+        "explanation": "A conventional OS container isolates processes and resources while sharing the host kernel. Example: Two Linux containers run distinct user spaces on one kernel."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.extension.075.v3.check",
+        "question": "Which approach normally avoids booting a separate guest kernel?",
+        "options": [
+          "virtual machine",
+          "page table",
+          "mutex",
+          "container"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the relevant resource or execution state.",
+          "A conventional OS container isolates processes and resources while sharing the host kernel."
+        ],
+        "explanation": "A conventional OS container isolates processes and resources while sharing the host kernel. Example: Two Linux containers run distinct user spaces on one kernel."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a small scenario demonstrating shared host kernel; alter one relevant assumption and explain the resulting behavior."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OS instruction",
+      "note": "No employer attribution."
+    },
+    "review_state": "unverified"
+  }
+]
