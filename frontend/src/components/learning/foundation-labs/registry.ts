@@ -21,10 +21,12 @@ import {pseudocodeLabs} from "./pseudocodeLabs";
 import {cMemoryLabs} from "./cMemoryLabs";
 import {pythonObjectLabs} from "./pythonObjectLabs";
 import {patternClosureLabs,patternClosureBindings} from "./patternClosureLabs";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs].map(d=>[d.id,d]));
+import {morePatternLabs,morePatternBindings} from "./patternClosureLabsMore";
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  ...patternClosureBindings,
+ ...morePatternBindings,
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
  "c.control_flow.if_else.01":"branching","python.control_flow.if_else.01":"branching",
  "c.loops.for.02":"loops","c.arrays.declaration.02":"arrays","python.collections.lists.01":"arrays",
