@@ -110,12 +110,29 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                         task=next(x for x in plan["missions"] if x["id"]==plan["next_action_id"])
                         assert task["kind"]=="lesson" and task["content_id"] in SLUGS
                         slug=task["content_id"]
+                        launch={"action_id":task["id"],"version":task["version"],"budget_minutes":120}
+                        started=await client.post("/api/v1/study/missions/start",json=launch)
+                        assert started.status_code==200,started.text
+                        mission=started.json()
+                        assert (await client.post("/api/v1/study/missions/start",json=launch)).json()==mission
+                        active=await today()
+                        assert active["next_action_id"]==task["id"]
+                        assert active["accounted_minutes"]==task["estimated_minutes"]
+                        assert next(x for x in active["missions"] if x["id"]==task["id"])["status"]=="in_progress"
+                        endpoint="/api/v1/study/missions/"+mission["mission_id"]
+                        position={"revision":0,"step_index":0,"phase":"learn"}
+                        saved_position=await client.put(endpoint+"/bookmark",json=position)
+                        assert saved_position.status_code==200,saved_position.text
+                        assert (await client.put(endpoint+"/bookmark",json=position)).json()==saved_position.json()
+                        assert (await client.get(endpoint)).json()["revision"]==1
                         raw=LESSON_REGISTRY[slug]
                         dto=await client.get("/api/v1/lessons/"+slug)
                         assert dto.status_code==200 and "correct_index" not in dto.json()["assessment"]["questions"][0]
                         graded=await client.post("/api/v1/lessons/formative-check",json={"lesson_id":slug,
                             "answers":{str(i):q["correct_index"] for i,q in enumerate(raw["assessment"])}})
                         assert graded.status_code==200 and graded.json()["formative_progress_saved"] is True
+                        assert (await client.get(endpoint)).status_code==409
+                        assert (await today())["accounted_minutes"]==task["estimated_minutes"]
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
                         plan=await today()
                         assert plan["accounted_minutes"]==task["estimated_minutes"]

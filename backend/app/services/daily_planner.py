@@ -295,21 +295,23 @@ class DailyPlanner:
             eligible_catalog_count=len(snapshot["records"]),
         )
 
-    async def load_snapshot(self, user_id: str) -> dict:
+    async def load_snapshot(self, user_id: str, *, session=None) -> dict:
         """One database/evidence snapshot for all seven forecast days."""
+        if session is None:
+            async with get_session_factory()() as owned:
+                return await self.load_snapshot(user_id, session=owned)
         # ── Server-owned user context ──────────────────────────────────
-        async with get_session_factory()() as session:
-            user_repo = UserRepository(session)
-            profile_repo = UserProfileRepository(session)
-            user = await user_repo.get_by_id(UUID(user_id))
-            if not user:
-                raise ValueError(f"user_not_found: {user_id}")
-            profile = await profile_repo.get_by_user_id(user.id)
-            preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
-            legacy_target = (profile.target_company, profile.target_role) if profile and profile.target_company else None
+        user_repo = UserRepository(session)
+        profile_repo = UserProfileRepository(session)
+        user = await user_repo.get_by_id(UUID(user_id))
+        if not user:
+            raise ValueError(f"user_not_found: {user_id}")
+        profile = await profile_repo.get_by_user_id(user.id)
+        preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
+        legacy_target = (profile.target_company, profile.target_role) if profile and profile.target_company else None
 
         # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
-        skills = await get_user_skills(user_id)
+        skills = await get_user_skills(user_id, session=session)
         # Use the canonical skill name, not its PostgreSQL UUID, for the graph.
         skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".", 1)[0]}
                   for s in skills if is_canonical(s.get("name", ""))]
@@ -327,16 +329,15 @@ class DailyPlanner:
 
         records = self._build_catalog_records(skills, preferences=preferences)
         # One release snapshot per request, not per forecast day. Only installed skills can collect evidence.
-        async with get_session_factory()() as session:
-            installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
-            records = [r for r in records if r.skill_id in installed]
-            history_rows = (await session.execute(select(LearningSession).where(
-                LearningSession.user_id == UUID(user_id), LearningSession.completed.is_(True),
-                LearningSession.state.in_([FORMATIVE_LESSON_STATE, "formative_practice"])
-            ))).scalars().all()
-            reservations = (await session.execute(select(LearningSession).where(LearningSession.user_id == UUID(user_id), LearningSession.state == RESERVATION_STATE, LearningSession.completed.is_(False), LearningSession.simulation_states["date"].astext == datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()).order_by(LearningSession.created_at, LearningSession.id))).scalars().all()
-            questions = await released_questions(session=session)
-            checks = await assessment_catalog(session, UUID(user_id))
+        installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
+        records = [r for r in records if r.skill_id in installed]
+        history_rows = (await session.execute(select(LearningSession).where(
+            LearningSession.user_id == UUID(user_id), LearningSession.completed.is_(True),
+            LearningSession.state.in_([FORMATIVE_LESSON_STATE, "formative_practice"])
+        ))).scalars().all()
+        reservations = (await session.execute(select(LearningSession).where(LearningSession.user_id == UUID(user_id), LearningSession.state == RESERVATION_STATE, LearningSession.completed.is_(False), LearningSession.simulation_states["date"].astext == datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()).order_by(LearningSession.created_at, LearningSession.id))).scalars().all()
+        questions = await released_questions(session=session)
+        checks = await assessment_catalog(session, UUID(user_id))
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
         return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "reservations": reservations}
 

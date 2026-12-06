@@ -490,9 +490,11 @@ export default function LessonPlayer() {
       const result = await api.lessons.formativeCheck({
         lesson_id: lessonSlug,
         answers: assessmentAnswers,
+        mission_id:reservationRef.current?.mission_id,
+        mission_version:reservationRef.current?.version,
       });
       setAssessmentResult(result);
-      if(result.formative_progress_saved)reservationRef.current=null;
+      if(result.formative_progress_saved)await queryClient.invalidateQueries({queryKey:["study"]});
       setAssessmentError(result.passed
         ? "Knowledge check passed. Verified completion and mastery are not recorded by this check."
         : "Review the explanations and retry the knowledge check.");
@@ -501,7 +503,7 @@ export default function LessonPlayer() {
     } finally {
       setSaving(false);
     }
-  }, [lesson, lessonSlug, assessmentAnswers, saving]);
+  }, [lesson, lessonSlug, assessmentAnswers, saving,queryClient]);
 
     const handleRepairAndRetest = useCallback(async () => {
       if (!lesson) return;
