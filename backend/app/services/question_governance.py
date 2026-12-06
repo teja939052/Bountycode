@@ -35,6 +35,7 @@ BANK_OWNERSHIP: List[Dict[str, str]] = [
     {"bank": "app/data/interview_practice_bank.json",       "owner": "question_store", "trust": "TRUSTED"},
     {"bank": "app/data/india_placement_depth.json",         "owner": "question_store", "trust": "TRUSTED"},
     # Named operator may register this draft bank; database review gates still apply.
+    {"bank":"app/data/releases/company_bank_candidates.json","owner":"question_store","trust":"UNVERIFIED","release_candidate":"yes"},
     {"bank": "app/data/releases/foundation_review_candidates.json", "owner": "question_store", "trust": "UNVERIFIED", "release_candidate": "yes"},
     # Isolated unverified banks (not loaded by default; admin/candidate mode only).
     {"bank": "app/data/questions_bank.json",                "owner": "question_store", "trust": "UNVERIFIED"},
