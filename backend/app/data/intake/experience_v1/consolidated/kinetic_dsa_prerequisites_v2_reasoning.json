@@ -288,7 +288,7 @@
     "srs_concept_tag": "dsa.graph",
     "domain": "dsa",
     "language": "python",
-    "description": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost.",
+    "description": "A weighted adjacency entry stores a destination vertex and an independent weight.",
     "difficulty": "beginner",
     "est_minutes": 11,
     "xp_reward": 0,
@@ -298,76 +298,162 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Represent weighted edges without confusing vertex labels",
-      "Represent three directed weighted edges."
+      "Represent three directed edges, including a negative weight; distinguish a valid weighted graph from the stricter assumptions of Dijkstra's algorithm."
     ],
     "concept_explanation": {
       "title": "Represent weighted edges without confusing vertex labels",
-      "text": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs."
+      "text": "A weighted adjacency entry stores a destination vertex and an independent weight. The vertex ID is an identifier, not a cost. Keep the two fields named or consistently ordered, and choose a numeric type wide enough for accumulated costs."
     },
     "worked_example": {
-      "title": "Explore the mechanism",
-      "problem": "Compare the two cases and predict before revealing.",
-      "code": "g={0:[(1,7),(2,3)]}\nprint([v for v,w in g[0]])\n",
-      "expected_stdout": "[1, 2]\n",
-      "explanation": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs.",
+      "title": "Explore the operation, then implement it",
+      "problem": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+      "code": "e=[(1,7),(2,3)]\nprint(*(v for v,w in e))\n",
+      "expected_stdout": "1 2\n",
+      "explanation": "A weighted adjacency entry stores a destination vertex and an independent weight. The vertex ID is an identifier, not a cost. Keep the two fields named or consistently ordered, and choose a numeric type wide enough for accumulated costs.",
       "compile_standard": "python3",
       "teaching_cases": [
         {
-          "label": "Case A",
-          "code": "g={0:[(1,7),(2,3)]}\nprint([v for v,w in g[0]])\n",
-          "illustrative_output": "[1, 2]\n",
-          "reasoning": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs. Case A yields \"[1, 2]\"."
+          "label": "Inspect destinations",
+          "code": "e=[(1,7),(2,3)]\nprint(*(v for v,w in e))\n",
+          "illustrative_output": "1 2\n",
+          "reasoning": "Read the destination field of each outgoing edge."
         },
         {
-          "label": "Case B",
-          "code": "g={0:[(1,7),(2,3)]}\nprint(sum(w for v,w in g[0]))\n",
+          "label": "Sum weights",
+          "code": "e=[(1,7),(2,3)]\nprint(sum(w for v,w in e))\n",
           "illustrative_output": "10\n",
-          "reasoning": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs. Case B yields \"10\"."
+          "reasoning": "The weights 7 and 3 sum to 10; vertex labels do not enter this sum."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "A struct with named fields makes the two roles explicit. Store an array of edges for each vertex or use offsets into a shared edge buffer.",
+          "library": "struct Edge { int to; int weight; }; arrays and explicit lengths.",
+          "complexity": "O(outdegree) iteration; O(E+V) adjacency-list storage.",
+          "pitfall": "Never confuse a vertex ID with a weight or assume all weights are nonnegative.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Inspect destinations",
+              "code": "#include <stdio.h>\n\nstruct Edge{int to,weight;};\nint main(void){\nstruct Edge e[]={{1,7},{2,3}};printf(\"%d %d\\n\",e[0].to,e[1].to);\nreturn 0;\n}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "Read the destination field of each outgoing edge."
+            },
+            {
+              "label": "Sum weights",
+              "code": "#include <stdio.h>\n\nstruct Edge{int to,weight;};\nint main(void){\nstruct Edge e[]={{1,7},{2,3}};int sum=0;for(size_t i=0;i<2;i++)sum+=e[i].weight;printf(\"%d\\n\",sum);\nreturn 0;\n}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "The weights 7 and 3 sum to 10; vertex labels do not enter this sum."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "A struct with named fields inside vector<Edge> represents outgoing edges. A vector of these vectors is an adjacency list.",
+          "library": "<vector>; struct Edge; range-based for.",
+          "complexity": "O(outdegree) iteration; O(V+E) storage.",
+          "pitfall": "If using pair instead, document which element represents the weight.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Inspect destinations",
+              "code": "#include <iostream>\n#include <vector>\nstruct Edge{int to;int weight;};\nint main(){\nstd::vector<Edge> e={{1,7},{2,3}};std::cout<<e[0].to<<\" \"<<e[1].to<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "Read the destination field of each outgoing edge."
+            },
+            {
+              "label": "Sum weights",
+              "code": "#include <iostream>\n#include <vector>\nstruct Edge{int to;int weight;};\nint main(){\nstd::vector<Edge> e={{1,7},{2,3}};int sum=0;for(const auto& a:e)sum+=a.weight;std::cout<<sum<<\"\\n\";\n}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "The weights 7 and 3 sum to 10; vertex labels do not enter this sum."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Each outgoing edge can be a tuple (destination,weight) in a list. For larger code use a named record or dataclass if clarity benefits.",
+          "library": "list of tuples; tuple unpacking; sum.",
+          "complexity": "O(outdegree) iteration; O(V+E) adjacency entries.",
+          "pitfall": "Unpack in the declared order; avoid mixing labels with distances.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Inspect destinations",
+              "code": "e=[(1,7),(2,3)]\nprint(*(v for v,w in e))\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "Read the destination field of each outgoing edge."
+            },
+            {
+              "label": "Sum weights",
+              "code": "e=[(1,7),(2,3)]\nprint(sum(w for v,w in e))\n",
+              "illustrative_output": "10\n",
+              "reasoning": "The weights 7 and 3 sum to 10; vertex labels do not enter this sum."
+            }
+          ]
+        },
+        "java": {
+          "overview": "A Java record provides named accessors for the destination and weight. List<Edge> stores outgoing edges without untyped pairs.",
+          "library": "record Edge(int to,int weight); List<Edge>; accessors to(), weight().",
+          "complexity": "O(outdegree) iteration; O(V+E) adjacency entries.",
+          "pitfall": "Record components are not automatically a shortest-path distance; accumulate explicitly.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Inspect destinations",
+              "code": "import java.util.*;\npublic class Main {\nrecord Edge(int to,int weight){}\npublic static void main(String[] args){\nList<Edge> e=List.of(new Edge(1,7),new Edge(2,3));System.out.println(e.get(0).to()+\" \"+e.get(1).to());\n}\n}\n",
+              "illustrative_output": "1 2\n",
+              "reasoning": "Read the destination field of each outgoing edge."
+            },
+            {
+              "label": "Sum weights",
+              "code": "import java.util.*;\npublic class Main {\nrecord Edge(int to,int weight){}\npublic static void main(String[] args){\nList<Edge> e=List.of(new Edge(1,7),new Edge(2,3));int sum=0;for(Edge a:e)sum+=a.weight();System.out.println(sum);\n}\n}\n",
+              "illustrative_output": "10\n",
+              "reasoning": "The weights 7 and 3 sum to 10; vertex labels do not enter this sum."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
         "id": "kinetic.dsa.prereq.37.v2.practice",
-        "question": "Predict Case B's exact output.",
+        "question": "What is the output of the \"Sum weights\" example?",
         "options": [
-          "[1, 2]",
-          "None",
-          "An exception is raised",
-          "10"
+          "1 2",
+          "10",
+          "No output",
+          "An error occurs"
         ],
-        "correct_index": 3,
+        "correct_index": 1,
         "hints": [
-          "Read the second tuple component.",
-          "Track the changed input and quantity being printed."
+          "The contract defines the tuple's field order.",
+          "Use the weight field rather than the vertex ID."
         ],
-        "explanation": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs."
+        "explanation": "The weights 7 and 3 sum to 10; vertex labels do not enter this sum."
       }
     ],
     "assessment": [
       {
         "id": "kinetic.dsa.prereq.37.v2.check",
-        "question": "What is the weight of (7,2) under this convention?",
+        "question": "What is the weight of an adjacency record (neighbor,weight)=(7,2)?",
         "options": [
-          "2",
           "7",
           "9",
+          "2",
           "0"
         ],
-        "correct_index": 0,
+        "correct_index": 2,
         "hints": [
-          "Read the second tuple component.",
-          "Apply the definition to this situation."
+          "The contract defines the tuple's field order.",
+          "Use the weight field rather than the vertex ID."
         ],
-        "explanation": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs."
+        "explanation": "A weighted adjacency entry stores a destination vertex and an independent weight. The vertex ID is an identifier, not a cost. Keep the two fields named or consistently ordered, and choose a numeric type wide enough for accumulated costs."
       }
     ],
     "transfer_task": {
-      "title": "Apply independently",
-      "problem": "Represent three directed weighted edges."
+      "title": "Apply independently in your chosen language",
+      "problem": "Represent three directed edges, including a negative weight; distinguish a valid weighted graph from the stricter assumptions of Dijkstra's algorithm."
     },
     "source_provenance": {
-      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+      "source": "Original multilingual DSA instruction; no employer attribution"
     },
     "review_state": "unverified"
   },
@@ -474,7 +560,7 @@
     "srs_concept_tag": "dsa.graph",
     "domain": "dsa",
     "language": "python",
-    "description": "A declared vertex with no incident edges must still be represented.",
+    "description": "Build adjacency storage from the declared vertex count, not only from edges.",
     "difficulty": "beginner",
     "est_minutes": 11,
     "xp_reward": 0,
@@ -484,76 +570,162 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Preserve isolated vertices in graph construction",
-      "Represent two connected pairs and one isolated vertex."
+      "Create a five-vertex graph with edges (0,1) and (2,3). List every component, including vertex 4."
     ],
     "concept_explanation": {
       "title": "Preserve isolated vertices in graph construction",
-      "text": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it."
+      "text": "Build adjacency storage from the declared vertex count, not only from edges. An isolated vertex still exists and must be reachable from itself. In an undirected graph each ordinary edge contributes one adjacency entry at each endpoint."
     },
     "worked_example": {
-      "title": "Explore the mechanism",
-      "problem": "Compare the two cases and predict before revealing.",
-      "code": "g=[[] for _ in range(3)]\ng[0].append(1);g[1].append(0)\nprint(g)\n",
-      "expected_stdout": "[[1], [0], []]\n",
-      "explanation": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it.",
+      "title": "Explore the operation, then implement it",
+      "problem": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+      "code": "g=[[] for _ in range(3)]\ng[0].append(1);g[1].append(0)\nprint(len(g),len(g[-1]))\n",
+      "expected_stdout": "3 0\n",
+      "explanation": "Build adjacency storage from the declared vertex count, not only from edges. An isolated vertex still exists and must be reachable from itself. In an undirected graph each ordinary edge contributes one adjacency entry at each endpoint.",
       "compile_standard": "python3",
       "teaching_cases": [
         {
-          "label": "Case A",
-          "code": "g=[[] for _ in range(3)]\ng[0].append(1);g[1].append(0)\nprint(g)\n",
-          "illustrative_output": "[[1], [0], []]\n",
-          "reasoning": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it. Case A yields \"[[1], [0], []]\"."
+          "label": "One edge, three vertices",
+          "code": "g=[[] for _ in range(3)]\ng[0].append(1);g[1].append(0)\nprint(len(g),len(g[-1]))\n",
+          "illustrative_output": "3 0\n",
+          "reasoning": "Three vertex containers exist, and vertex 2 has zero neighbors."
         },
         {
-          "label": "Case B",
-          "code": "g=[[] for _ in range(2)]\nprint(g)\n",
-          "illustrative_output": "[[], []]\n",
-          "reasoning": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it. Case B yields \"[[], []]\"."
+          "label": "No edges, two vertices",
+          "code": "g=[[] for _ in range(2)]\nprint(len(g),len(g[-1]))\n",
+          "illustrative_output": "2 0\n",
+          "reasoning": "Both vertex containers exist despite the absence of edges."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "A degree array can be initialized for every vertex before reading edges. It is a first step toward allocating adjacency arrays; this example records degree, not actual neighbor lists.",
+          "library": "calloc/free from <stdlib.h>; explicit vertex count and checked endpoint indices.",
+          "complexity": "O(V+E) degree counting; O(V) degree storage.",
+          "pitfall": "Do not confuse a degree array with a complete graph representation.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "One edge, three vertices",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){\nint n=3;int *deg=calloc((size_t)n,sizeof *deg);if(!deg)return 1;deg[0]++;deg[1]++;printf(\"%d %d\\n\",n,deg[n-1]);free(deg);\nreturn 0;\n}\n",
+              "illustrative_output": "3 0\n",
+              "reasoning": "Three vertex containers exist, and vertex 2 has zero neighbors."
+            },
+            {
+              "label": "No edges, two vertices",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){\nint n=2;int *deg=calloc((size_t)n,sizeof *deg);if(!deg)return 1;printf(\"%d %d\\n\",n,deg[n-1]);free(deg);\nreturn 0;\n}\n",
+              "illustrative_output": "2 0\n",
+              "reasoning": "Both vertex containers exist despite the absence of edges."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "Create vector<vector<int>> with V empty lists before adding edges. Isolated vertices retain their empty lists.",
+          "library": "<vector>; outer vector length V; push_back neighbors.",
+          "complexity": "O(V+E) construction and storage.",
+          "pitfall": "Do not build vertices only by encountering edge endpoints.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "One edge, three vertices",
+              "code": "#include <iostream>\n#include <vector>\n\nint main(){\nstd::vector<std::vector<int>> g(3);g[0].push_back(1);g[1].push_back(0);std::cout<<g.size()<<\" \"<<g.back().size()<<\"\\n\";\n}\n",
+              "illustrative_output": "3 0\n",
+              "reasoning": "Three vertex containers exist, and vertex 2 has zero neighbors."
+            },
+            {
+              "label": "No edges, two vertices",
+              "code": "#include <iostream>\n#include <vector>\n\nint main(){\nstd::vector<std::vector<int>> g(2);std::cout<<g.size()<<\" \"<<g.back().size()<<\"\\n\";\n}\n",
+              "illustrative_output": "2 0\n",
+              "reasoning": "Both vertex containers exist despite the absence of edges."
+            }
+          ]
+        },
+        "python": {
+          "overview": "A list comprehension creates separate empty neighbor lists, one for each vertex. Avoid multiplying a list containing one mutable inner list.",
+          "library": "list of lists; append neighbors.",
+          "complexity": "O(V+E) construction and storage.",
+          "pitfall": "[[]]*V aliases every inner list.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "One edge, three vertices",
+              "code": "g=[[] for _ in range(3)]\ng[0].append(1);g[1].append(0)\nprint(len(g),len(g[-1]))\n",
+              "illustrative_output": "3 0\n",
+              "reasoning": "Three vertex containers exist, and vertex 2 has zero neighbors."
+            },
+            {
+              "label": "No edges, two vertices",
+              "code": "g=[[] for _ in range(2)]\nprint(len(g),len(g[-1]))\n",
+              "illustrative_output": "2 0\n",
+              "reasoning": "Both vertex containers exist despite the absence of edges."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Create an ArrayList of separate ArrayList<Integer> neighbor collections. Each declared vertex receives its own list.",
+          "library": "List<List<Integer>>, ArrayList, add, get.",
+          "complexity": "O(V+E) construction and storage.",
+          "pitfall": "Do not reuse one mutable neighbor list for every vertex.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "One edge, three vertices",
+              "code": "import java.util.*;\npublic class Main {\n\npublic static void main(String[] args){\nList<List<Integer>> g=new ArrayList<>();for(int i=0;i<3;i++)g.add(new ArrayList<>());g.get(0).add(1);g.get(1).add(0);System.out.println(g.size()+\" \"+g.get(g.size()-1).size());\n}\n}\n",
+              "illustrative_output": "3 0\n",
+              "reasoning": "Three vertex containers exist, and vertex 2 has zero neighbors."
+            },
+            {
+              "label": "No edges, two vertices",
+              "code": "import java.util.*;\npublic class Main {\n\npublic static void main(String[] args){\nList<List<Integer>> g=new ArrayList<>();for(int i=0;i<2;i++)g.add(new ArrayList<>());System.out.println(g.size()+\" \"+g.get(g.size()-1).size());\n}\n}\n",
+              "illustrative_output": "2 0\n",
+              "reasoning": "Both vertex containers exist despite the absence of edges."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
         "id": "kinetic.dsa.prereq.39.v2.practice",
-        "question": "Predict Case B's exact output.",
+        "question": "What is the output of the \"No edges, two vertices\" example?",
         "options": [
-          "[[1], [0], []]",
-          "[[], []]",
-          "None",
-          "An exception is raised"
+          "3 0",
+          "No output",
+          "An error occurs",
+          "2 0"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "hints": [
-          "Each isolated vertex is a separate component.",
-          "Track the changed input and quantity being printed."
+          "Start from every declared vertex.",
+          "Each vertex with no incident edges is its own component."
         ],
-        "explanation": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it."
+        "explanation": "Both vertex containers exist despite the absence of edges."
       }
     ],
     "assessment": [
       {
         "id": "kinetic.dsa.prereq.39.v2.check",
-        "question": "How many components does an edgeless graph of four vertices have?",
+        "question": "How many connected components does an edgeless undirected graph of four vertices have?",
         "options": [
+          "4",
           "0",
           "1",
-          "4",
           "8"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
-          "Each isolated vertex is a separate component.",
-          "Apply the definition to this situation."
+          "Start from every declared vertex.",
+          "Each vertex with no incident edges is its own component."
         ],
-        "explanation": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it."
+        "explanation": "Build adjacency storage from the declared vertex count, not only from edges. An isolated vertex still exists and must be reachable from itself. In an undirected graph each ordinary edge contributes one adjacency entry at each endpoint."
       }
     ],
     "transfer_task": {
-      "title": "Apply independently",
-      "problem": "Represent two connected pairs and one isolated vertex."
+      "title": "Apply independently in your chosen language",
+      "problem": "Create a five-vertex graph with edges (0,1) and (2,3). List every component, including vertex 4."
     },
     "source_provenance": {
-      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+      "source": "Original multilingual DSA instruction; no employer attribution"
     },
     "review_state": "unverified"
   },
@@ -1311,7 +1483,7 @@
     "srs_concept_tag": "dsa.arrays",
     "domain": "dsa",
     "language": "python",
-    "description": "Some problem contracts permit in-place edits; others require the input to remain unchanged.",
+    "description": "The problem contract determines whether an algorithm may mutate its input.",
     "difficulty": "beginner",
     "est_minutes": 11,
     "xp_reward": 0,
@@ -1321,76 +1493,162 @@
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Preserve input when mutation is forbidden",
-      "Sort values while preserving the original input."
+      "Write a function that returns a sorted copy of [3,1,2] and verify the original stays unchanged, including empty and duplicate-heavy inputs."
     ],
     "concept_explanation": {
       "title": "Preserve input when mutation is forbidden",
-      "text": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container."
+      "text": "The problem contract determines whether an algorithm may mutate its input. To return sorted data without changing the caller's original array, create independent storage first, then sort the copy. A shallow copy is adequate for primitive or immutable scalar elements."
     },
     "worked_example": {
-      "title": "Explore the mechanism",
-      "problem": "Compare the two cases and predict before revealing.",
-      "code": "a=[3,1,2];b=sorted(a)\nprint(a,b)\n",
-      "expected_stdout": "[3, 1, 2] [1, 2, 3]\n",
-      "explanation": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container.",
+      "title": "Explore the operation, then implement it",
+      "problem": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+      "code": "a=[3,1,2]\ntarget=sorted(a)\nprint(a[0],target[0])\n",
+      "expected_stdout": "3 1\n",
+      "explanation": "The problem contract determines whether an algorithm may mutate its input. To return sorted data without changing the caller's original array, create independent storage first, then sort the copy. A shallow copy is adequate for primitive or immutable scalar elements.",
       "compile_standard": "python3",
       "teaching_cases": [
         {
-          "label": "Case A",
-          "code": "a=[3,1,2];b=sorted(a)\nprint(a,b)\n",
-          "illustrative_output": "[3, 1, 2] [1, 2, 3]\n",
-          "reasoning": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container. Case A yields \"[3, 1, 2] [1, 2, 3]\"."
+          "label": "Sort an independent copy",
+          "code": "a=[3,1,2]\ntarget=sorted(a)\nprint(a[0],target[0])\n",
+          "illustrative_output": "3 1\n",
+          "reasoning": "The original first value is 3; the sorted copy begins at 1."
         },
         {
-          "label": "Case B",
-          "code": "a=[3,1,2];a.sort()\nprint(a)\n",
-          "illustrative_output": "[1, 2, 3]\n",
-          "reasoning": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container. Case B yields \"[1, 2, 3]\"."
+          "label": "Sort the original directly",
+          "code": "a=[3,1,2]\na.sort();target=a\nprint(a[0],target[0])\n",
+          "illustrative_output": "1 1\n",
+          "reasoning": "The original first value changes to 1 because the sort mutates it."
         }
-      ]
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Copy the array into a separate buffer using memcpy for int elements, then call qsort with a comparator. The original pointer and buffer must remain distinct.",
+          "library": "<string.h> memcpy; <stdlib.h> qsort; safe comparator (a>b)-(a<b).",
+          "complexity": "O(n) copy storage; qsort complexity is implementation-dependent (commonly O(n log n)).",
+          "pitfall": "Do not subtract arbitrary int values in a comparator; subtraction can overflow.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Sort an independent copy",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int cmp(const void *p,const void *q){int a=*(const int*)p,b=*(const int*)q;return (a>b)-(a<b);}\nint main(void){\nint a[]={3,1,2},b[3];memcpy(b,a,sizeof a);int *target=b;qsort(target,3,sizeof *target,cmp);printf(\"%d %d\\n\",a[0],target[0]);\nreturn 0;\n}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "The original first value is 3; the sorted copy begins at 1."
+            },
+            {
+              "label": "Sort the original directly",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int cmp(const void *p,const void *q){int a=*(const int*)p,b=*(const int*)q;return (a>b)-(a<b);}\nint main(void){\nint a[]={3,1,2},b[3];memcpy(b,a,sizeof a);int *target=a;qsort(target,3,sizeof *target,cmp);printf(\"%d %d\\n\",a[0],target[0]);\nreturn 0;\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "The original first value changes to 1 because the sort mutates it."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "A vector copy creates independent storage for its elements. std::sort modifies the selected vector; a reference instead of a copy would alias it.",
+          "library": "<vector>, <algorithm>; vector copy; std::sort.",
+          "complexity": "O(n) copying and O(n log n) comparisons for std::sort.",
+          "pitfall": "auto& b=a is a reference, not an independent vector.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Sort an independent copy",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main(){\nstd::vector<int> a={3,1,2},b=a;auto& target=b;std::sort(target.begin(),target.end());std::cout<<a[0]<<\" \"<<target[0]<<\"\\n\";\n}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "The original first value is 3; the sorted copy begins at 1."
+            },
+            {
+              "label": "Sort the original directly",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint main(){\nstd::vector<int> a={3,1,2},b=a;auto& target=a;std::sort(target.begin(),target.end());std::cout<<a[0]<<\" \"<<target[0]<<\"\\n\";\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "The original first value changes to 1 because the sort mutates it."
+            }
+          ]
+        },
+        "python": {
+          "overview": "sorted returns a new list. list.sort mutates the existing list and returns None. Scalar values need no deep copy.",
+          "library": "sorted(iterable); list.sort().",
+          "complexity": "O(n) output storage; O(n log n) worst-case sorting comparisons for typical Python sort.",
+          "pitfall": "Do not write b=a.sort() expecting b to be the sorted list.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Sort an independent copy",
+              "code": "a=[3,1,2]\ntarget=sorted(a)\nprint(a[0],target[0])\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "The original first value is 3; the sorted copy begins at 1."
+            },
+            {
+              "label": "Sort the original directly",
+              "code": "a=[3,1,2]\na.sort();target=a\nprint(a[0],target[0])\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "The original first value changes to 1 because the sort mutates it."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Arrays.copyOf or clone creates a separate primitive array. Arrays.sort mutates the selected array. Object-array copies preserve referenced objects.",
+          "library": "java.util.Arrays; copyOf, sort.",
+          "complexity": "O(n) copy storage; primitive sort O(n log n) typical and bounded by its implementation.",
+          "pitfall": "int[] b=a shares the array; it is not a copy.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Sort an independent copy",
+              "code": "import java.util.*;\npublic class Main {\n\npublic static void main(String[] args){\nint[] a={3,1,2},b=Arrays.copyOf(a,a.length);int[] target=b;Arrays.sort(target);System.out.println(a[0]+\" \"+target[0]);\n}\n}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "The original first value is 3; the sorted copy begins at 1."
+            },
+            {
+              "label": "Sort the original directly",
+              "code": "import java.util.*;\npublic class Main {\n\npublic static void main(String[] args){\nint[] a={3,1,2},b=Arrays.copyOf(a,a.length);int[] target=a;Arrays.sort(target);System.out.println(a[0]+\" \"+target[0]);\n}\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "The original first value changes to 1 because the sort mutates it."
+            }
+          ]
+        }
+      }
     },
     "interactive_practice": [
       {
         "id": "kinetic.dsa.prereq.48.v2.practice",
-        "question": "Predict Case B's exact output.",
+        "question": "What is the output of the \"Sort the original directly\" example?",
         "options": [
-          "[3, 1, 2] [1, 2, 3]",
-          "None",
-          "[1, 2, 3]",
-          "An exception is raised"
+          "1 1",
+          "3 1",
+          "No output",
+          "An error occurs"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "hints": [
-          "Distinguish a returned copy from an in-place operation.",
-          "Track the changed input and quantity being printed."
+          "Check whether the second variable owns separate storage.",
+          "In-place sorting changes the receiver."
         ],
-        "explanation": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container."
+        "explanation": "The original first value changes to 1 because the sort mutates it."
       }
     ],
     "assessment": [
       {
         "id": "kinetic.dsa.prereq.48.v2.check",
-        "question": "Which operation returns a sorted list without rearranging a?",
+        "question": "What strategy preserves the original sequence while returning sorted scalar values?",
         "options": [
-          "a.sort()",
-          "a.reverse()",
-          "a.clear()",
-          "sorted(a)"
+          "Sort the original in place",
+          "Copy the input and sort the copy",
+          "Alias the same storage then sort",
+          "Discard the original"
         ],
-        "correct_index": 3,
+        "correct_index": 1,
         "hints": [
-          "Distinguish a returned copy from an in-place operation.",
-          "Apply the definition to this situation."
+          "Check whether the second variable owns separate storage.",
+          "In-place sorting changes the receiver."
         ],
-        "explanation": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container."
+        "explanation": "The problem contract determines whether an algorithm may mutate its input. To return sorted data without changing the caller's original array, create independent storage first, then sort the copy. A shallow copy is adequate for primitive or immutable scalar elements."
       }
     ],
     "transfer_task": {
-      "title": "Apply independently",
-      "problem": "Sort values while preserving the original input."
+      "title": "Apply independently in your chosen language",
+      "problem": "Write a function that returns a sorted copy of [3,1,2] and verify the original stays unchanged, including empty and duplicate-heavy inputs."
     },
     "source_provenance": {
-      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+      "source": "Original multilingual DSA instruction; no employer attribution"
     },
     "review_state": "unverified"
   },
