@@ -28,7 +28,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nint twice(int x);\nint twice(int x) { return 2*x; }\nint main(void) {\n    printf(\"%d\\n\", twice(6));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Find the definition called by main. Expected stdout: 12.",
       "expected_stdout": "12\n",
       "compile_standard": "c17"
@@ -63,7 +63,7 @@
         ],
         "correct_index": 3,
         "hints": [
-          "The declaration supplies a type, not executable implementation.",
+          "Distinguish the information needed for type checking from the implementation needed at link time.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The declaration supplies a type, not executable implementation."
@@ -107,7 +107,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    printf(\"%d\\n\", 7);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Read the printf argument, not the return statement. Expected stdout: 7.",
       "expected_stdout": "7\n",
       "compile_standard": "c17"
@@ -142,7 +142,7 @@
         ],
         "correct_index": 3,
         "hints": [
-          "The exit status is distinct from stdout.",
+          "Think about the process status separately from displayed text.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The exit status is distinct from stdout."
@@ -186,7 +186,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nint add(int, int);\nint add(int a,int b){ return a+b; }\nint main(void) {\n    printf(\"%d\\n\", add(3,8));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Bind both arguments to the declared parameters. Expected stdout: 11.",
       "expected_stdout": "11\n",
       "compile_standard": "c17"
@@ -221,7 +221,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "The header communicates the interface; the single definition is linked.",
+          "Identify which information both translation units need to share.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The header communicates the interface; the single definition is linked."
@@ -265,7 +265,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int helper(int x){return x+1;}\nint public_result(int x){return helper(x)*2;}\nint main(void) {\n    printf(\"%d\\n\", public_result(4));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Evaluate the private helper before multiplying. Expected stdout: 10.",
       "expected_stdout": "10\n",
       "compile_standard": "c17"
@@ -300,7 +300,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "The name is not externally linked across translation units.",
+          "Ask whether the name must be accessible from another translation unit.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The name is not externally linked across translation units."
@@ -344,7 +344,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a=7,b=2; double ratio=(double)a/b; printf(\"%.1f\\n\",ratio);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Convert before dividing so the division is floating-point. Expected stdout: 3.5.",
       "expected_stdout": "3.5\n",
       "compile_standard": "c17"
@@ -379,7 +379,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "Warnings expose some issues; tests and reasoning remain necessary.",
+          "Consider what compiler diagnostics do and do not prove.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Warnings expose some issues; tests and reasoning remain necessary."
@@ -423,7 +423,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int valid=1; if(!valid) return EXIT_FAILURE; puts(\"ok\");\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "The failure branch is skipped. Expected stdout: ok.",
       "expected_stdout": "ok\n",
       "compile_standard": "c17"
@@ -458,7 +458,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "EXIT_FAILURE communicates unsuccessful termination to the host environment.",
+          "Find the macro expressing the unsuccessful case, not a stream or pointer marker.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "EXIT_FAILURE communicates unsuccessful termination to the host environment."
@@ -502,7 +502,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    unsigned char x=200; printf(\"%u\\n\",(unsigned)x);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Unsigned char can represent 200 on conforming implementations. Expected stdout: 200.",
       "expected_stdout": "200\n",
       "compile_standard": "c17"
@@ -537,7 +537,7 @@
         ],
         "correct_index": 2,
         "hints": [
-          "INT_MAX describes the implementation's actual int range.",
+          "Look for a standard header that exposes integer range limits.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "INT_MAX describes the implementation's actual int range."
@@ -581,7 +581,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    double d=-3.75; int n=(int)d; printf(\"%d\\n\",n);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Truncate toward zero, not toward negative infinity. Expected stdout: -3.",
       "expected_stdout": "-3\n",
       "compile_standard": "c17"
@@ -616,7 +616,7 @@
         ],
         "correct_index": 2,
         "hints": [
-          "Out-of-range floating-to-integer conversion is not a portable numeric result.",
+          "Check whether the destination type can represent the mathematical result.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Out-of-range floating-to-integer conversion is not a portable numeric result."
@@ -660,7 +660,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a=9,b=4; printf(\"%d %d\\n\",a-b,a>b);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Compute the difference and comparison separately. Expected stdout: 5 1.",
       "expected_stdout": "5 1\n",
       "compile_standard": "c17"
@@ -695,7 +695,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "C relational expressions produce an int truth value.",
+          "Identify the result type specified for a comparison in C.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "C relational expressions produce an int truth value."
@@ -739,7 +739,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=2+3*4; int y=(2+3)*4; printf(\"%d %d\\n\",x,y);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Evaluate multiplication first in x and grouped addition first in y. Expected stdout: 14 20.",
       "expected_stdout": "14 20\n",
       "compile_standard": "c17"
@@ -774,7 +774,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "Grouping and evaluation sequencing are distinct rules.",
+          "Distinguish grouping of operations from their sequencing.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Grouping and evaluation sequencing are distinct rules."
@@ -818,7 +818,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    unsigned x=UINT_MAX; x+=1u; printf(\"%u\\n\",x);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "The successor of the maximum unsigned value is zero modulo the range. Expected stdout: 0.",
       "expected_stdout": "0\n",
       "compile_standard": "c17"
@@ -853,7 +853,7 @@
         ],
         "correct_index": 2,
         "hints": [
-          "A signed overflowing addition is already invalid before a later conversion.",
+          "Check whether the addition is signed and whether its mathematical result fits.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "A signed overflowing addition is already invalid before a later conversion."
@@ -897,7 +897,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a=-7,b=3; printf(\"%d %d\\n\",a/b,a%b);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Truncate −2.333 toward zero, then recover remainder. Expected stdout: -2 -1.",
       "expected_stdout": "-2 -1\n",
       "compile_standard": "c17"
@@ -932,7 +932,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "Quotient times divisor plus remainder reconstructs a.",
+          "Start from the quotient and remainder identity.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Quotient times divisor plus remainder reconstructs a."
@@ -976,7 +976,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    long long a=2000000LL; long long product=a*2000; printf(\"%lld\\n\",product);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Multiply the two operands in long long arithmetic. Expected stdout: 4000000000.",
       "expected_stdout": "4000000000\n",
       "compile_standard": "c17"
@@ -1011,7 +1011,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "The intermediate expression must have sufficient range.",
+          "Determine the type of the intermediate expression before assignment.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The intermediate expression must have sufficient range."
@@ -1054,10 +1054,10 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    double x=1.25; printf(\"%.1f %.2f\\n\",x,x);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
-      "explanation": "The first format displays one fractional digit under default round-to-nearest; the second uses two. Expected stdout: 1.2 1.25.",
-      "expected_stdout": "1.2 1.25\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    double x=1.26; printf(\"%.1f %.2f\\n\",x,x);\n    return 0;\n}\n",
+      "problem": "Read the program, predict its output, then compile and compare.",
+      "explanation": "The first format displays one fractional digit; the second uses two. Expected stdout: 1.3 1.26.",
+      "expected_stdout": "1.3 1.26\n",
       "compile_standard": "c17"
     },
     "interactive_practice": [
@@ -1066,16 +1066,16 @@
         "question": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
         "options": [
           "1.3 1.3",
-          "1.25 1.25",
+          "1.26 1.26",
           "1.2 1.2",
-          "1.2 1.25"
+          "1.3 1.26"
         ],
         "correct_index": 3,
         "hints": [
-          "The first format displays one fractional digit under default round-to-nearest; the second uses two.",
-          "Trace the executed statements in main and any called functions."
+          "Inspect the requested digits after the decimal point.",
+          "Round the displayed value to the specified precision."
         ],
-        "explanation": "The first format displays one fractional digit under default round-to-nearest; the second uses two. Output: 1.2 1.25."
+        "explanation": "The first format displays 1.3; the second displays 1.26."
       }
     ],
     "assessment": [
@@ -1090,7 +1090,7 @@
         ],
         "correct_index": 3,
         "hints": [
-          "Formatting reads the value and produces text.",
+          "Distinguish the representation sent to stdout from the stored value.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Formatting reads the value and produces text."
@@ -1134,7 +1134,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char ch='7'; int d=ch-'0'; printf(\"%d\\n\",d+2);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Convert the character digit to the integer seven first. Expected stdout: 9.",
       "expected_stdout": "9\n",
       "compile_standard": "c17"
@@ -1169,7 +1169,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "Only a decimal digit meets this conversion contract.",
+          "Consider which character range the digit subtraction contract accepts.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Only a decimal digit meets this conversion contract."
@@ -1213,7 +1213,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    bool ready=5; bool empty=0; printf(\"%d %d\\n\",(int)ready,(int)empty);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "A Boolean conversion normalizes nonzero to one. Expected stdout: 1 0.",
       "expected_stdout": "1 0\n",
       "compile_standard": "c17"
@@ -1248,7 +1248,7 @@
         ],
         "correct_index": 2,
         "hints": [
-          "Zero converts to false.",
+          "Apply C's zero versus nonzero rule.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Zero converts to false."
@@ -1292,7 +1292,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a=0,b=0; int n=sscanf(\"12 5\",\"%d %d\",&a,&b); if(n==2) printf(\"%d\\n\",a+b);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Both conversions succeed, then add the two values. Expected stdout: 17.",
       "expected_stdout": "17\n",
       "compile_standard": "c17"
@@ -1327,7 +1327,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "The conversion stores into an int object via its address.",
+          "Which type describes the address of an integer object?",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The conversion stores into an int object via its address."
@@ -1371,7 +1371,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=7; double x=2.5; printf(\"%d %.2f\\n\",n,x);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Read the format string left to right. Expected stdout: 7 2.50.",
       "expected_stdout": "7 2.50\n",
       "compile_standard": "c17"
@@ -1406,7 +1406,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "%zu matches size_t.",
+          "Match the size type with its length modifier and unsigned conversion.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "%zu matches size_t."
@@ -1450,7 +1450,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a=0,b=0; int n=sscanf(\"9 x\",\"%d %d\",&a,&b); printf(\"%d %d\\n\",n,a);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "The first integer parses; the second token cannot match %d. Expected stdout: 1 9.",
       "expected_stdout": "1 9\n",
       "compile_standard": "c17"
@@ -1485,7 +1485,7 @@
         ],
         "correct_index": 2,
         "hints": [
-          "Only the first assignment succeeded.",
+          "Compare the returned assignment count with the number of required fields.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Only the first assignment succeeded."
@@ -1529,7 +1529,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    FILE *f=tmpfile(); if(!f) return EXIT_FAILURE; fputs(\"abc\\n\",f); rewind(f); char buf[8]; if(fgets(buf,sizeof buf,f)) printf(\"%zu\\n\",strlen(buf)); fclose(f);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "The newline fits and counts as a string character. Expected stdout: 4.",
       "expected_stdout": "4\n",
       "compile_standard": "c17"
@@ -1564,7 +1564,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "The function reserves space for the terminator.",
+          "Think about the capacity available for characters plus the terminating byte.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The function reserves space for the terminator."
@@ -1608,7 +1608,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    const char *s=\"42x\"; char *end; errno=0; long n=strtol(s,&end,10); printf(\"%ld %c\\n\",n,*end);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Parsing stops before the first nonnumeric character. Expected stdout: 42 x.",
       "expected_stdout": "42 x\n",
       "compile_standard": "c17"
@@ -1643,7 +1643,7 @@
         ],
         "correct_index": 3,
         "hints": [
-          "If no digits are converted, end equals the starting pointer.",
+          "Compare the end pointer with the start of the source text.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "If no digits are converted, end equals the starting pointer."
@@ -1687,7 +1687,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    size_t count=5; long long total=12345678901LL; printf(\"%zu %lld\\n\",count,total);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Match each specifier with its declared argument type. Expected stdout: 5 12345678901.",
       "expected_stdout": "5 12345678901\n",
       "compile_standard": "c17"
@@ -1722,7 +1722,7 @@
         ],
         "correct_index": 3,
         "hints": [
-          "Format conversions impose argument-type requirements.",
+          "Consider the type expected by a variadic format conversion.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "Format conversions impose argument-type requirements."
@@ -1766,7 +1766,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=4; if(n==4){n+=3;}else{n-=1;} printf(\"%d\\n\",n);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "The equality succeeds, so execute only the first branch. Expected stdout: 7.",
       "expected_stdout": "7\n",
       "compile_standard": "c17"
@@ -1801,7 +1801,7 @@
         ],
         "correct_index": 2,
         "hints": [
-          "The assignment produces the assigned value; four is nonzero.",
+          "Distinguish = from == and then evaluate the condition.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The assignment produces the assigned value; four is nonzero."
@@ -1845,7 +1845,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int mode=2; switch(mode){case 1: puts(\"A\"); break; case 2: puts(\"B\"); break; default: puts(\"other\");}\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Enter the matching case and stop at break. Expected stdout: B.",
       "expected_stdout": "B\n",
       "compile_standard": "c17"
@@ -1880,7 +1880,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "The controlling expression must have integer type.",
+          "Consider the permitted type of a switch controlling expression.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The controlling expression must have integer type."
@@ -1924,7 +1924,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int s=0; for(int i=0;i<4;i++){s+=i;} printf(\"%d\\n\",s);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "List visited indices 0,1,2,3. Expected stdout: 6.",
       "expected_stdout": "6\n",
       "compile_standard": "c17"
@@ -1959,7 +1959,7 @@
         ],
         "correct_index": 0,
         "hints": [
-          "n is the excluded endpoint.",
+          "Identify the first index that is outside the array.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "n is the excluded endpoint."
@@ -2003,7 +2003,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=13,c=0; while(n>1){n/=2;c++;} printf(\"%d %d\\n\",n,c);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace integer halving 13→6→3→1. Expected stdout: 1 3.",
       "expected_stdout": "1 3\n",
       "compile_standard": "c17"
@@ -2038,7 +2038,7 @@
         ],
         "correct_index": 2,
         "hints": [
-          "The first condition is false.",
+          "Evaluate the initial loop condition before counting visits.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The first condition is false."
@@ -2082,7 +2082,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=0; do{n+=2;}while(n<0); printf(\"%d\\n\",n);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "The first update happens even though the following test fails. Expected stdout: 2.",
       "expected_stdout": "2\n",
       "compile_standard": "c17"
@@ -2117,7 +2117,7 @@
         ],
         "correct_index": 3,
         "hints": [
-          "do-while is a post-test loop.",
+          "Locate the continuation condition relative to the body.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "do-while is a post-test loop."
@@ -2161,7 +2161,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int s=0; for(int i=1;i<=5;i++){if(i==2)continue;if(i==4)break;s+=i;} printf(\"%d\\n\",s);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Only i=1 and i=3 reach the addition. Expected stdout: 4.",
       "expected_stdout": "4\n",
       "compile_standard": "c17"
@@ -2196,7 +2196,7 @@
         ],
         "correct_index": 1,
         "hints": [
-          "The loop proceeds to the next iteration mechanism.",
+          "Locate the for loop's iteration expression after a skipped body.",
           "Apply the stated C17 contract to the alternatives."
         ],
         "explanation": "The loop proceeds to the next iteration mechanism."
