@@ -478,6 +478,21 @@ class PostgresLearningService:
                 except Exception as exc:
                     logger.warning("Auto-diagnosis failed for %s: %s", user_id, exc)
 
+            # Derive review context from the owned assessment session, never client flags.
+            from app.services.retrieval_policy import family, delayed_eligible, distractor_diagnosis
+            question_family = family(released) if eligible else None
+            misconception_candidate = distractor_diagnosis(released, submitted_answer, passed) if independent and activity_type == "assessment" else None
+            retention_verified = False
+            if independent and passed and activity_type == "assessment":
+                from app.models.learning import LearningSession
+                from app.services.evidence_aggregate import independent_rows
+                bound = await session.get(LearningSession, assessment_session_id)
+                review_id = (bound.simulation_states or {}).get("review_card_id") if bound and bound.user_id == user_id and bound.state == "independent_assessment" and bound.lesson_id == "released-assessment:" + question_id else None
+                if review_id:
+                    card = await self.review_card_repo.get_by_user_and_problem(user_id, str(skill_uuid))
+                    if card and str(card.id) == review_id:
+                        retention_verified = delayed_eligible(released, await independent_rows(session, user_id, skill_uuid), card.next_review, datetime.now(timezone.utc))
+
             # 3. Create attempt record
             evidence_type = ("independent" if independent else "assisted") if eligible else "unverified"
             attempt = await self.attempt_repo.create({
@@ -505,6 +520,9 @@ class PostgresLearningService:
                     "difficulty": released.get("difficulty") if eligible else None,
                     "trust_status": "TRUSTED" if eligible else "UNVERIFIED",
                     "server_graded": eligible,
+                    "question_family": question_family,
+                    "retention_verified": retention_verified,
+                    "misconception_candidate": misconception_candidate,
                     "verification_version": activity_data.get("verification_version"),
                     "source_bank": activity_data.get("source_bank"),
                     "assessment_session_id": str(assessment_session_id),
@@ -526,6 +544,8 @@ class PostgresLearningService:
                     "hints_used": hints_used,
                     "attempt_number": attempt_number,
                     "diagnosis_codes": diagnosis_codes,
+                    "misconception_candidate": misconception_candidate,
+                    "retention_verified": retention_verified,
                     "repair_id": None,  # set below if repair opens
                     "question_id": question_id,
                 },
@@ -766,6 +786,8 @@ class PostgresLearningService:
             "mastery_before": mastery_before,
             "mastery_after": mastery_after,
             "diagnosis_codes": diagnosis_codes,
+            "misconception_candidate": misconception_candidate,
+            "retention_verified": retention_verified,
             "repair_id": str(repair_id) if repair_id else None,
             "event_id": str(attempt.id),
             "fingerprint": fingerprint,
