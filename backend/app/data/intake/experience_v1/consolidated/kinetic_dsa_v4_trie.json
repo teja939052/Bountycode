@@ -1846,13 +1846,13 @@
           "teaching_cases": [
             {
               "label": "Repeated",
-              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,1,2,1};int n=5;\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)z[z]);}putchar(10);\nreturn 0;}\n",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,1,2,1};int n=5;\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int k=0;k<n;k++){if(k)putchar(32);printf(\"%lld\",(long long)z[k]);}putchar(10);\nreturn 0;}\n",
               "illustrative_output": "0 0 3 0 1\n",
               "reasoning": "Suffix at 2 matches three symbols."
             },
             {
               "label": "Constant",
-              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={3,3,3};int n=3;\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)z[z]);}putchar(10);\nreturn 0;}\n",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={3,3,3};int n=3;\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int k=0;k<n;k++){if(k)putchar(32);printf(\"%lld\",(long long)z[k]);}putchar(10);\nreturn 0;}\n",
               "illustrative_output": "0 2 1\n",
               "reasoning": "Every suffix matches its full remaining length."
             }
@@ -1867,13 +1867,13 @@
           "teaching_cases": [
             {
               "label": "Repeated",
-              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,2,1};int n=(int)a.size();\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<z[z];}std::cout<<\"\\n\";\n}\n",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,2,1};int n=(int)a.size();\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int k=0;k<n;k++){if(k)std::cout<<\" \";std::cout<<z[k];}std::cout<<\"\\n\";\n}\n",
               "illustrative_output": "0 0 3 0 1\n",
               "reasoning": "Suffix at 2 matches three symbols."
             },
             {
               "label": "Constant",
-              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,3,3};int n=(int)a.size();\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<z[z];}std::cout<<\"\\n\";\n}\n",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,3,3};int n=(int)a.size();\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int k=0;k<n;k++){if(k)std::cout<<\" \";std::cout<<z[k];}std::cout<<\"\\n\";\n}\n",
               "illustrative_output": "0 2 1\n",
               "reasoning": "Every suffix matches its full remaining length."
             }
@@ -1909,13 +1909,13 @@
           "teaching_cases": [
             {
               "label": "Repeated",
-              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,2,1};int n=a.length;\nint[] z=new int[32];int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(z[z]);}System.out.println();\n}}\n",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,2,1};int n=a.length;\nint[] z=new int[32];int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int k=0;k<n;k++){if(k>0)System.out.print(\" \");System.out.print(z[k]);}System.out.println();\n}}\n",
               "illustrative_output": "0 0 3 0 1\n",
               "reasoning": "Suffix at 2 matches three symbols."
             },
             {
               "label": "Constant",
-              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,3,3};int n=a.length;\nint[] z=new int[32];int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(z[z]);}System.out.println();\n}}\n",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,3,3};int n=a.length;\nint[] z=new int[32];int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int k=0;k<n;k++){if(k>0)System.out.print(\" \");System.out.print(z[k]);}System.out.println();\n}}\n",
               "illustrative_output": "0 2 1\n",
               "reasoning": "Every suffix matches its full remaining length."
             }
