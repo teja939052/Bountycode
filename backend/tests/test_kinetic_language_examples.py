@@ -1,4 +1,4 @@
-"""Execute the authored C/C++/Python examples, never student-supplied code."""
+"""Execute the authored C/C++/Python/Java examples, never student-supplied code."""
 import json
 import os
 import shutil
@@ -32,6 +32,22 @@ def test_language_worked_example(slug, index, code, expected, tmp_path):
         result = subprocess.run([sys.executable, "-I", str(source)], capture_output=True,
                                 text=True, timeout=5, cwd=tmp_path,
                                 env={**os.environ, "LC_ALL": "C"})
+        assert result.returncode == 0, result.stderr
+        assert result.stdout == expected
+        assert not result.stderr
+        return
+    if row["language"] == "java":
+        javac = shutil.which("javac")
+        java = shutil.which("java")
+        assert javac and java, "JDK 17 is required for authored Java verification"
+        source = tmp_path / "Main.java"
+        source.write_text(code, encoding="utf-8")
+        built = subprocess.run([javac, "--release", "17", "-encoding", "UTF-8", "-d", str(tmp_path), str(source)],
+                               capture_output=True, text=True, timeout=20, cwd=tmp_path)
+        assert built.returncode == 0, built.stderr
+        result = subprocess.run([java, "-ea", "-cp", str(tmp_path), "Main"], capture_output=True,
+                                text=True, timeout=5, cwd=tmp_path,
+                                env={**os.environ, "LC_ALL": "C.UTF-8"})
         assert result.returncode == 0, result.stderr
         assert result.stdout == expected
         assert not result.stderr
