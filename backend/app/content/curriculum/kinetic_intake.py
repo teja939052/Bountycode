@@ -56,6 +56,20 @@ DRAFT_FILES = (
     INTAKE / "kinetic_dsa_v4_dp.json",
     INTAKE / "kinetic_dsa_v4_matrix_bits.json",
     INTAKE / "kinetic_dsa_v4_range_search_sort.json",
+    INTAKE / "kinetic_quant_v2_foundations.json",
+    INTAKE / "kinetic_reasoning_v2_foundations.json",
+    INTAKE / "kinetic_verbal_v2_foundations.json",
+    INTAKE / "kinetic_interview_v2_foundations.json",
+    INTAKE / "kinetic_dbms_v2_foundations.json",
+    INTAKE / "kinetic_os_v2_foundations.json",
+    INTAKE / "kinetic_cn_v2_foundations.json",
+    INTAKE / "kinetic_sql_v2_foundations.json",
+    INTAKE / "kinetic_oop_v2_foundations.json",
+    INTAKE / "kinetic_git_se_v2_foundations.json",
+    INTAKE / "kinetic_reasoning_v2_extension.json",
+    INTAKE / "kinetic_verbal_v2_extension.json",
+    INTAKE / "kinetic_quant_v2_extension.json",
+    INTAKE / "kinetic_interview_v2_extension.json",
 )
 
 def load_kinetic_intake():
