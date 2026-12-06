@@ -28,7 +28,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=0; printf(\"%d\\n\",n!=0 && 12/n>2);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 0.",
       "expected_stdout": "0\n",
       "compile_standard": "c17"
@@ -36,24 +36,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.control.01.v2.practice",
-        "question": "For n=3, what does the condition produce?",
-        "options": [
-          "0",
-          "1",
-          "4",
-          "12"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "Check nonzero, then evaluate 12/3>2.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The divisor is nonzero and the quotient exceeds two."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.control.01.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -67,6 +49,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.01.v2.check",
+        "question": "For n=3, what does the condition produce?",
+        "options": [
+          "0",
+          "1",
+          "4",
+          "12"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Check nonzero, then evaluate 12/3>2.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The divisor is nonzero and the quotient exceeds two."
       }
     ],
     "transfer_task": {
@@ -107,7 +107,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=3; int a=x++; int b=++x; printf(\"%d %d %d\\n\",a,b,x);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 3 5 5.",
       "expected_stdout": "3 5 5\n",
       "compile_standard": "c17"
@@ -115,24 +115,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.control.02.v2.practice",
-        "question": "Starting x=8, execute int y=++x;. What is y?",
-        "options": [
-          "9",
-          "10",
-          "7",
-          "8"
-        ],
-        "correct_index": 0,
-        "hints": [
-          "Prefix increments before producing its value.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The new x and y are both nine."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.control.02.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -146,6 +128,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 3 5 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.02.v2.check",
+        "question": "Starting x=8, execute int y=++x;. What is y?",
+        "options": [
+          "9",
+          "10",
+          "7",
+          "8"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Prefix increments before producing its value.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The new x and y are both nine."
       }
     ],
     "transfer_task": {
@@ -186,7 +186,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=1,s=0; switch(n){case 1:s+=2; /* fall through */ case 2:s+=3;break;default:s=9;} printf(\"%d\\n\",s);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 5.",
       "expected_stdout": "5\n",
       "compile_standard": "c17"
@@ -194,24 +194,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.control.03.v2.practice",
-        "question": "What does the same switch produce for n=2?",
-        "options": [
-          "5",
-          "9",
-          "2",
-          "3"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "Enter directly at case two.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Only the addition of three runs."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.control.03.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "-1",
@@ -225,6 +207,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.03.v2.check",
+        "question": "What does the same switch produce for n=2?",
+        "options": [
+          "5",
+          "9",
+          "2",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Enter directly at case two.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Only the addition of three runs."
       }
     ],
     "transfer_task": {
@@ -265,7 +265,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int count=0; for(int i=0;i<4;i++)for(int j=0;j<i;j++)count++; printf(\"%d\\n\",count);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 6.",
       "expected_stdout": "6\n",
       "compile_standard": "c17"
@@ -273,24 +273,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.control.04.v2.practice",
-        "question": "For the same loops with i<5, how many visits?",
-        "options": [
-          "25",
-          "5",
-          "10",
-          "15"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "Sum 0+1+2+3+4.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Ten inner visits occur."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.control.04.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "6",
@@ -304,6 +286,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 6."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.04.v2.check",
+        "question": "For the same loops with i<5, how many visits?",
+        "options": [
+          "25",
+          "5",
+          "10",
+          "15"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Sum 0+1+2+3+4.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Ten inner visits occur."
       }
     ],
     "transfer_task": {
@@ -344,7 +344,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=3,c=0; while(n>0){--n;c++;} printf(\"%d %d\\n\",n,c);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 0 3.",
       "expected_stdout": "0 3\n",
       "compile_standard": "c17"
@@ -352,24 +352,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.control.05.v2.practice",
-        "question": "If initial n=0, how many body visits?",
-        "options": [
-          "0",
-          "1",
-          "3",
-          "Infinite"
-        ],
-        "correct_index": 0,
-        "hints": [
-          "The test happens before the body.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Zero is not greater than zero."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.control.05.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -383,6 +365,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 0 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.05.v2.check",
+        "question": "If initial n=0, how many body visits?",
+        "options": [
+          "0",
+          "1",
+          "3",
+          "Infinite"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The test happens before the body.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Zero is not greater than zero."
       }
     ],
     "transfer_task": {
@@ -423,7 +423,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int area(int w,int h){return w*h;}\nint main(void) {\n    printf(\"%d\\n\",area(4,6));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 24.",
       "expected_stdout": "24\n",
       "compile_standard": "c17"
@@ -431,24 +431,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.017.v2.practice",
-        "question": "What does area(2,9) return?",
-        "options": [
-          "18",
-          "29",
-          "2",
-          "11"
-        ],
-        "correct_index": 0,
-        "hints": [
-          "Multiply the two bound arguments.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Two times nine is eighteen."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.017.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -462,6 +444,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 24."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.017.v2.check",
+        "question": "What does area(2,9) return?",
+        "options": [
+          "18",
+          "29",
+          "2",
+          "11"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Multiply the two bound arguments.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Two times nine is eighteen."
       }
     ],
     "transfer_task": {
@@ -502,7 +502,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int value(void);\nstatic int value(void){return 13;}\nint main(void) {\n    printf(\"%d\\n\",value());\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 13.",
       "expected_stdout": "13\n",
       "compile_standard": "c17"
@@ -510,24 +510,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.018.v2.practice",
-        "question": "Which declaration specifies a function taking no arguments in C17?",
-        "options": [
-          "void f(int);",
-          "int f(int);",
-          "int f();",
-          "int f(void);"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "The parameter list must explicitly specify no parameters.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "(void) establishes that contract."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.018.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "-1",
@@ -541,6 +523,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 13."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.018.v2.check",
+        "question": "Which declaration specifies a function taking no arguments in C17?",
+        "options": [
+          "void f(int);",
+          "int f(int);",
+          "int f();",
+          "int f(void);"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The parameter list must explicitly specify no parameters.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "(void) establishes that contract."
       }
     ],
     "transfer_task": {
@@ -581,7 +581,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int sum(int n){return n==0?0:n+sum(n-1);}\nint main(void) {\n    printf(\"%d\\n\",sum(4));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 10.",
       "expected_stdout": "10\n",
       "compile_standard": "c17"
@@ -589,24 +589,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.019.v2.practice",
-        "question": "How many calls including the base call for sum(3)?",
-        "options": [
-          "6",
-          "3",
-          "4",
-          "5"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "List arguments 3,2,1,0.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "There are four invocations."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.019.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "10",
@@ -620,6 +602,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 10."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.019.v2.check",
+        "question": "How many calls including the base call for sum(3)?",
+        "options": [
+          "6",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "List arguments 3,2,1,0.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "There are four invocations."
       }
     ],
     "transfer_task": {
@@ -660,7 +660,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=8; {int x=2; printf(\"%d \",x);} printf(\"%d\\n\",x);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 2 8.",
       "expected_stdout": "2 8\n",
       "compile_standard": "c17"
@@ -668,24 +668,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.020.v2.practice",
-        "question": "What prints outside the block if the inner declaration becomes x=2;?",
-        "options": [
-          "8",
-          "2",
-          "0",
-          "Undefined"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "Without int, assignment targets the outer object.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The outer value changes to two."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.020.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -699,6 +681,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 2 8."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.020.v2.check",
+        "question": "What prints outside the block if the inner declaration becomes x=2;?",
+        "options": [
+          "8",
+          "2",
+          "0",
+          "Undefined"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Without int, assignment targets the outer object.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The outer value changes to two."
       }
     ],
     "transfer_task": {
@@ -739,7 +739,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int next(void){static int x=0;return ++x;}\nint main(void) {\n    int a=next(); int b=next(); printf(\"%d %d\\n\",a,b);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 1 2.",
       "expected_stdout": "1 2\n",
       "compile_standard": "c17"
@@ -747,24 +747,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.021.v2.practice",
-        "question": "If x is an automatic local initialized to zero on each call, output?",
-        "options": [
-          "0 1",
-          "1 1",
-          "2 2",
-          "1 2"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "Each call creates and initializes a new local.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Both calls return one."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.021.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -778,6 +760,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 1 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.021.v2.check",
+        "question": "If x is an automatic local initialized to zero on each call, output?",
+        "options": [
+          "0 1",
+          "1 1",
+          "2 2",
+          "1 2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each call creates and initializes a new local.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Both calls return one."
       }
     ],
     "transfer_task": {
@@ -818,7 +818,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int f(int x){x+=5;return x;}\nint main(void) {\n    int n=2; int result=f(n); printf(\"%d %d\\n\",n,result);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 2 7.",
       "expected_stdout": "2 7\n",
       "compile_standard": "c17"
@@ -826,24 +826,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.functions.01.v2.practice",
-        "question": "If n=9 and the result is ignored, what remains in n?",
-        "options": [
-          "5",
-          "0",
-          "14",
-          "9"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "The callee modifies a copy.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The caller's n remains nine."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.functions.01.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "-1",
@@ -857,6 +839,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 2 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.functions.01.v2.check",
+        "question": "If n=9 and the result is ignored, what remains in n?",
+        "options": [
+          "5",
+          "0",
+          "14",
+          "9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The callee modifies a copy.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The caller's n remains nine."
       }
     ],
     "transfer_task": {
@@ -897,7 +897,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int split(int n,int *out){if(!out)return 0;*out=n/2;return 1;}\nint main(void) {\n    int q=0; int ok=split(9,&q); printf(\"%d %d\\n\",ok,q);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 1 4.",
       "expected_stdout": "1 4\n",
       "compile_standard": "c17"
@@ -905,24 +905,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.functions.02.v2.practice",
-        "question": "What status does split(9,NULL) return?",
-        "options": [
-          "9",
-          "0",
-          "1",
-          "4"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "The null check executes before dereferencing.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The function reports failure."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.functions.02.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1 4",
@@ -936,6 +918,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 1 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.functions.02.v2.check",
+        "question": "What status does split(9,NULL) return?",
+        "options": [
+          "9",
+          "0",
+          "1",
+          "4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The null check executes before dereferencing.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The function reports failure."
       }
     ],
     "transfer_task": {
@@ -976,7 +976,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int visits(void){static int n=10;n+=2;return n;}\nint main(void) {\n    int a=visits(); int b=visits(); printf(\"%d %d\\n\",a,b);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 12 14.",
       "expected_stdout": "12 14\n",
       "compile_standard": "c17"
@@ -984,24 +984,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.functions.03.v2.practice",
-        "question": "What is the third return in this process?",
-        "options": [
-          "10",
-          "12",
-          "14",
-          "16"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "The static value survives the first two calls.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The next increment produces sixteen."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.functions.03.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -1015,6 +997,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 12 14."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.functions.03.v2.check",
+        "question": "What is the third return in this process?",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "16"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The static value survives the first two calls.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The next increment produces sixteen."
       }
     ],
     "transfer_task": {
@@ -1055,7 +1055,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int f(int n){if(n==0)return 1;int local=n+1;return local*f(n-1);}\nint main(void) {\n    printf(\"%d\\n\",f(3));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 24.",
       "expected_stdout": "24\n",
       "compile_standard": "c17"
@@ -1063,24 +1063,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.functions.04.v2.practice",
-        "question": "What does f(2) return?",
-        "options": [
-          "3",
-          "6",
-          "9",
-          "2"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "The base is one; multiply by two then three.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The product is six."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.functions.04.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -1094,6 +1076,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 24."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.functions.04.v2.check",
+        "question": "What does f(2) return?",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The base is one; multiply by two then three.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The product is six."
       }
     ],
     "transfer_task": {
@@ -1134,7 +1134,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[4]={2,5}; a[2]=a[0]+a[1]; printf(\"%d %d\\n\",a[2],a[3]);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7 0.",
       "expected_stdout": "7 0\n",
       "compile_standard": "c17"
@@ -1142,24 +1142,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.022.v2.practice",
-        "question": "What is the final valid index of a[4]?",
-        "options": [
-          "4",
-          "5",
-          "0",
-          "3"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "Indices start at zero.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The last index is length minus one."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.022.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "-1",
@@ -1173,6 +1155,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 7 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.022.v2.check",
+        "question": "What is the final valid index of a[4]?",
+        "options": [
+          "4",
+          "5",
+          "0",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Indices start at zero.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The last index is length minus one."
       }
     ],
     "transfer_task": {
@@ -1213,7 +1213,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int m[2][3]={{1,2,3},{4,5,6}}; printf(\"%d\\n\",m[1][2]);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 6.",
       "expected_stdout": "6\n",
       "compile_standard": "c17"
@@ -1221,24 +1221,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.023.v2.practice",
-        "question": "Which coordinate holds 2?",
-        "options": [
-          "[2][0]",
-          "[1][0]",
-          "[0][1]",
-          "[1][1]"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "Find the first row and second column.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Row zero, column one holds two."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.023.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "6",
@@ -1252,6 +1234,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 6."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.023.v2.check",
+        "question": "Which coordinate holds 2?",
+        "options": [
+          "[2][0]",
+          "[1][0]",
+          "[0][1]",
+          "[1][1]"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Find the first row and second column.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Row zero, column one holds two."
       }
     ],
     "transfer_task": {
@@ -1292,7 +1292,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char s[]=\"code\"; printf(\"%zu %zu\\n\",strlen(s),sizeof s);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 4 5.",
       "expected_stdout": "4 5\n",
       "compile_standard": "c17"
@@ -1300,24 +1300,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.024.v2.practice",
-        "question": "How many char slots are needed to store \"exam\" as a string?",
-        "options": [
-          "3",
-          "4",
-          "5",
-          "8"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "Reserve one extra slot for the terminator.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Four letters plus one null character require five slots."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.024.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -1331,6 +1313,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 4 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.024.v2.check",
+        "question": "How many char slots are needed to store \"exam\" as a string?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "8"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Reserve one extra slot for the terminator.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Four letters plus one null character require five slots."
       }
     ],
     "transfer_task": {
@@ -1371,7 +1371,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={3,8,1,9}; printf(\"%zu\\n\",sizeof a/sizeof a[0]);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 4.",
       "expected_stdout": "4\n",
       "compile_standard": "c17"
@@ -1379,24 +1379,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.arrays.01.v2.practice",
-        "question": "Why is sizeof parameter / sizeof parameter[0] wrong for int parameter[]?",
-        "options": [
-          "C arrays always have one element",
-          "sizeof returns a string",
-          "The array is copied",
-          "The parameter is an int*"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "Look at the adjusted parameter type.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The size of a pointer does not encode the number of elements."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.arrays.01.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -1410,6 +1392,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.01.v2.check",
+        "question": "Why is sizeof parameter / sizeof parameter[0] wrong for int parameter[]?",
+        "options": [
+          "C arrays always have one element",
+          "sizeof returns a string",
+          "The array is copied",
+          "The parameter is an int*"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Look at the adjusted parameter type.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The size of a pointer does not encode the number of elements."
       }
     ],
     "transfer_task": {
@@ -1450,7 +1450,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int total(const int *a,size_t n){int s=0;for(size_t i=0;i<n;i++)s+=a[i];return s;}\nint main(void) {\n    int a[]={4,7,9}; printf(\"%d\\n\",total(a,2));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 11.",
       "expected_stdout": "11\n",
       "compile_standard": "c17"
@@ -1458,24 +1458,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.arrays.02.v2.practice",
-        "question": "What does total(a,0) return?",
-        "options": [
-          "20",
-          "Error always",
-          "0",
-          "4"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "The loop has zero visits.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The sum identity remains zero."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.arrays.02.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "-1",
@@ -1489,6 +1471,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 11."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.02.v2.check",
+        "question": "What does total(a,0) return?",
+        "options": [
+          "20",
+          "Error always",
+          "0",
+          "4"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The loop has zero visits.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The sum identity remains zero."
       }
     ],
     "transfer_task": {
@@ -1529,7 +1529,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={4,8,4,4},first=-1,last=-1; for(int i=0;i<4;i++)if(a[i]==4){if(first==-1)first=i;last=i;} printf(\"%d %d\\n\",first,last);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 0 3.",
       "expected_stdout": "0 3\n",
       "compile_standard": "c17"
@@ -1537,24 +1537,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.arrays.03.v2.practice",
-        "question": "For target 8, what is the pair?",
-        "options": [
-          "-1 -1",
-          "0 3",
-          "1 1",
-          "1 3"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "Only index one matches.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "First and last coincide."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.arrays.03.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0 3",
@@ -1568,6 +1550,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 0 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.03.v2.check",
+        "question": "For target 8, what is the pair?",
+        "options": [
+          "-1 -1",
+          "0 3",
+          "1 1",
+          "1 3"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Only index one matches.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "First and last coincide."
       }
     ],
     "transfer_task": {
@@ -1608,7 +1608,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[4]={2,4,6}; for(int j=3;j>1;j--)a[j]=a[j-1]; a[1]=9; printf(\"%d %d %d %d\\n\",a[0],a[1],a[2],a[3]);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 2 9 4 6.",
       "expected_stdout": "2 9 4 6\n",
       "compile_standard": "c17"
@@ -1616,24 +1616,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.arrays.04.v2.practice",
-        "question": "How many existing elements move when inserting at logical length?",
-        "options": [
-          "0",
-          "1",
-          "length",
-          "length+1"
-        ],
-        "correct_index": 0,
-        "hints": [
-          "Appending needs no suffix shift if capacity exists.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The new slot is already at the end."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.arrays.04.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -1647,6 +1629,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 2 9 4 6."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.04.v2.check",
+        "question": "How many existing elements move when inserting at logical length?",
+        "options": [
+          "0",
+          "1",
+          "length",
+          "length+1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Appending needs no suffix shift if capacity exists.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The new slot is already at the end."
       }
     ],
     "transfer_task": {
@@ -1687,7 +1687,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={1,2,3,0}; memmove(a+1,a,3*sizeof a[0]); printf(\"%d %d %d %d\\n\",a[0],a[1],a[2],a[3]);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 1 1 2 3.",
       "expected_stdout": "1 1 2 3\n",
       "compile_standard": "c17"
@@ -1695,24 +1695,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.arrays.05.v2.practice",
-        "question": "Which routine is appropriate for overlapping regions?",
-        "options": [
-          "memmove",
-          "strlen",
-          "strcmp",
-          "memcpy"
-        ],
-        "correct_index": 0,
-        "hints": [
-          "The copy must preserve source bytes despite overlap.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "memmove has the required overlap semantics."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.arrays.05.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -1726,6 +1708,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 1 1 2 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.05.v2.check",
+        "question": "Which routine is appropriate for overlapping regions?",
+        "options": [
+          "memmove",
+          "strlen",
+          "strcmp",
+          "memcpy"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The copy must preserve source bytes despite overlap.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "memmove has the required overlap semantics."
       }
     ],
     "transfer_task": {
@@ -1766,7 +1766,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char a[]=\"cat\",b[]=\"cat\"; printf(\"%d\\n\",strcmp(a,b)==0);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 1.",
       "expected_stdout": "1\n",
       "compile_standard": "c17"
@@ -1774,24 +1774,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.arrays.06.v2.practice",
-        "question": "Which condition tests content equality?",
-        "options": [
-          "strlen(a)==strlen(b) always",
-          "sizeof a==sizeof b",
-          "a==b",
-          "strcmp(a,b)==0"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "Use the comparison function's zero result.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Equal contents produce zero from strcmp."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.arrays.06.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "Undefined behavior for this valid example",
@@ -1805,6 +1787,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.06.v2.check",
+        "question": "Which condition tests content equality?",
+        "options": [
+          "strlen(a)==strlen(b) always",
+          "sizeof a==sizeof b",
+          "a==b",
+          "strcmp(a,b)==0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Use the comparison function's zero result.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Equal contents produce zero from strcmp."
       }
     ],
     "transfer_task": {
@@ -1845,7 +1845,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char dest[8]=\"ab\"; const char *src=\"cd\"; if(strlen(src)<sizeof dest-strlen(dest))strcat(dest,src); puts(dest);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: abcd.",
       "expected_stdout": "abcd\n",
       "compile_standard": "c17"
@@ -1853,24 +1853,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.arrays.07.v2.practice",
-        "question": "What minimum capacity stores \"abc\" plus \"de\" as a string?",
-        "options": [
-          "7",
-          "4",
-          "5",
-          "6"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "Count five characters and one terminator.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Six char slots are required."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.arrays.07.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "abcd",
@@ -1884,6 +1866,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: abcd."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.07.v2.check",
+        "question": "What minimum capacity stores \"abc\" plus \"de\" as a string?",
+        "options": [
+          "7",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Count five characters and one terminator.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Six char slots are required."
       }
     ],
     "transfer_task": {
@@ -1924,7 +1924,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=7; int *p=&n; printf(\"%d\\n\",*p);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
       "expected_stdout": "7\n",
       "compile_standard": "c17"
@@ -1932,24 +1932,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.026.v2.practice",
-        "question": "What is the type of &n when n is int?",
-        "options": [
-          "int",
-          "int*",
-          "char*",
-          "void"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "Address-of produces a pointer to the object type.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "&n has type int*."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.026.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -1963,6 +1945,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.026.v2.check",
+        "question": "What is the type of &n when n is int?",
+        "options": [
+          "int",
+          "int*",
+          "char*",
+          "void"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Address-of produces a pointer to the object type.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "&n has type int*."
       }
     ],
     "transfer_task": {
@@ -2003,7 +2003,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=4; int *p=&n; *p+=6; printf(\"%d\\n\",n);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 10.",
       "expected_stdout": "10\n",
       "compile_standard": "c17"
@@ -2011,24 +2011,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.027.v2.practice",
-        "question": "What does p=&n establish?",
-        "options": [
-          "p points to n",
-          "n becomes a pointer",
-          "p becomes null",
-          "p stores a copy of n"
-        ],
-        "correct_index": 0,
-        "hints": [
-          "Address and value are different.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The pointer designates n."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.027.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -2042,6 +2024,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 10."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.027.v2.check",
+        "question": "What does p=&n establish?",
+        "options": [
+          "p points to n",
+          "n becomes a pointer",
+          "p becomes null",
+          "p stores a copy of n"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Address and value are different.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The pointer designates n."
       }
     ],
     "transfer_task": {
@@ -2082,7 +2082,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={3,8,5}; int *p=a; p+=2; printf(\"%d\\n\",*p);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 5.",
       "expected_stdout": "5\n",
       "compile_standard": "c17"
@@ -2090,24 +2090,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.028.v2.practice",
-        "question": "What does *(a+1) yield for the example?",
-        "options": [
-          "5",
-          "1",
-          "3",
-          "8"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "Advance by one element from the start.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Index one holds eight."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.028.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "-1",
@@ -2121,6 +2103,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.028.v2.check",
+        "question": "What does *(a+1) yield for the example?",
+        "options": [
+          "5",
+          "1",
+          "3",
+          "8"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Advance by one element from the start.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Index one holds eight."
       }
     ],
     "transfer_task": {
@@ -2161,7 +2161,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={7,2,4}; int *p=a; printf(\"%d %d\\n\",p[0],*(p+2));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7 4.",
       "expected_stdout": "7 4\n",
       "compile_standard": "c17"
@@ -2169,24 +2169,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.029.v2.practice",
-        "question": "Which expression gives the complete array size in its declaration scope?",
-        "options": [
-          "strlen(a)",
-          "sizeof p",
-          "sizeof a",
-          "sizeof *p"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "sizeof does not decay its array operand.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "sizeof a measures all three elements."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.029.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "7 4",
@@ -2200,6 +2182,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 7 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.029.v2.check",
+        "question": "Which expression gives the complete array size in its declaration scope?",
+        "options": [
+          "strlen(a)",
+          "sizeof p",
+          "sizeof a",
+          "sizeof *p"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "sizeof does not decay its array operand.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "sizeof a measures all three elements."
       }
     ],
     "transfer_task": {
@@ -2240,7 +2240,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic void increment(int *p){++*p;}\nint main(void) {\n    int n=6; increment(&n); printf(\"%d\\n\",n);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
       "expected_stdout": "7\n",
       "compile_standard": "c17"
@@ -2248,24 +2248,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.030.v2.practice",
-        "question": "Which call supplies a pointer to integer n?",
-        "options": [
-          "increment(n)",
-          "increment(&n)",
-          "increment(*n)",
-          "increment(sizeof n)"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "Use address-of to obtain int*.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "&n identifies the object to update."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.030.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -2279,6 +2261,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 7."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.030.v2.check",
+        "question": "Which call supplies a pointer to integer n?",
+        "options": [
+          "increment(n)",
+          "increment(&n)",
+          "increment(*n)",
+          "increment(sizeof n)"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use address-of to obtain int*.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "&n identifies the object to update."
       }
     ],
     "transfer_task": {
@@ -2319,7 +2319,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=3; int *p=&x; int **pp=&p; **pp=8; printf(\"%d\\n\",x);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 8.",
       "expected_stdout": "8\n",
       "compile_standard": "c17"
@@ -2327,24 +2327,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.031.v2.practice",
-        "question": "What is *pp in this example?",
-        "options": [
-          "The integer x itself",
-          "Always NULL",
-          "The address of pp",
-          "The pointer p's stored value"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "Dereference exactly one level.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "It is the int* pointing at x."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.031.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -2358,6 +2340,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 8."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.031.v2.check",
+        "question": "What is *pp in this example?",
+        "options": [
+          "The integer x itself",
+          "Always NULL",
+          "The address of pp",
+          "The pointer p's stored value"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Dereference exactly one level.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "It is the int* pointing at x."
       }
     ],
     "transfer_task": {
@@ -2398,7 +2398,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=4,y=9; const int *p=&x; p=&y; printf(\"%d\\n\",*p);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 9.",
       "expected_stdout": "9\n",
       "compile_standard": "c17"
@@ -2406,24 +2406,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.032.v2.practice",
-        "question": "Which declaration fixes the pointer but allows mutation of its int target?",
-        "options": [
-          "const int *const p",
-          "int p",
-          "const int *p",
-          "int *const p"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "The const after * qualifies the pointer.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "int *const p cannot be reassigned."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.032.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "-1",
@@ -2437,6 +2419,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 9."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.032.v2.check",
+        "question": "Which declaration fixes the pointer but allows mutation of its int target?",
+        "options": [
+          "const int *const p",
+          "int p",
+          "const int *p",
+          "int *const p"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The const after * qualifies the pointer.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "int *const p cannot be reassigned."
       }
     ],
     "transfer_task": {
@@ -2477,7 +2477,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int square(int x){return x*x;}\nstatic int apply(int (*f)(int),int x){return f(x);}\nint main(void) {\n    printf(\"%d\\n\",apply(square,5));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 25.",
       "expected_stdout": "25\n",
       "compile_standard": "c17"
@@ -2485,24 +2485,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.033.v2.practice",
-        "question": "What parameter type accepts a function taking int and returning int?",
-        "options": [
-          "void *f always",
-          "int *f",
-          "int (*f)(int)",
-          "int f"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "Parentheses bind * to the parameter name.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The declared pointer targets a matching function type."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.033.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "25",
@@ -2516,6 +2498,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 25."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.033.v2.check",
+        "question": "What parameter type accepts a function taking int and returning int?",
+        "options": [
+          "void *f always",
+          "int *f",
+          "int (*f)(int)",
+          "int f"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Parentheses bind * to the parameter name.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The declared pointer targets a matching function type."
       }
     ],
     "transfer_task": {
@@ -2556,7 +2556,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int read_or(const int *p,int fallback){return p?*p:fallback;}\nint main(void) {\n    printf(\"%d\\n\",read_or(NULL,-1));\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: -1.",
       "expected_stdout": "-1\n",
       "compile_standard": "c17"
@@ -2564,24 +2564,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.pointers.01.v2.practice",
-        "question": "What happens when a valid pointer to 8 is passed?",
-        "options": [
-          "-1",
-          "0",
-          "8",
-          "Error"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "The true conditional operand reads the object.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "It returns eight."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.pointers.01.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -2595,6 +2577,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: -1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.01.v2.check",
+        "question": "What happens when a valid pointer to 8 is passed?",
+        "options": [
+          "-1",
+          "0",
+          "8",
+          "Error"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The true conditional operand reads the object.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "It returns eight."
       }
     ],
     "transfer_task": {
@@ -2635,7 +2635,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={2,4,6}; int s=0; for(int *p=a;p!=a+3;p++)s+=*p; printf(\"%d\\n\",s);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 12.",
       "expected_stdout": "12\n",
       "compile_standard": "c17"
@@ -2643,24 +2643,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.pointers.02.v2.practice",
-        "question": "Which expression is safe to form but not dereference?",
-        "options": [
-          "a+2",
-          "a+3",
-          "a+0",
-          "a+1"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "The array has three elements.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "a+3 is the one-past pointer."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.pointers.02.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "1",
@@ -2674,6 +2656,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 12."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.02.v2.check",
+        "question": "Which expression is safe to form but not dereference?",
+        "options": [
+          "a+2",
+          "a+3",
+          "a+0",
+          "a+1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The array has three elements.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "a+3 is the one-past pointer."
       }
     ],
     "transfer_task": {
@@ -2714,7 +2714,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int m[2][3]={{1,2,3},{4,5,6}}; int (*p)[3]=m; printf(\"%d\\n\",p[1][1]);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 5.",
       "expected_stdout": "5\n",
       "compile_standard": "c17"
@@ -2722,24 +2722,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.pointers.03.v2.practice",
-        "question": "What does p+1 designate?",
-        "options": [
-          "The last column",
-          "An unrelated allocation",
-          "The next single int",
-          "The next row of three ints"
-        ],
-        "correct_index": 3,
-        "hints": [
-          "The pointed-to type is an array of three ints.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "Advancing one pointer step reaches row one."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.pointers.03.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "-1",
@@ -2753,6 +2735,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.03.v2.check",
+        "question": "What does p+1 designate?",
+        "options": [
+          "The last column",
+          "An unrelated allocation",
+          "The next single int",
+          "The next row of three ints"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The pointed-to type is an array of three ints.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Advancing one pointer step reaches row one."
       }
     ],
     "transfer_task": {
@@ -2793,7 +2793,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={1,2,3,4}; int *p=a+1,*q=a+3; printf(\"%td %d\\n\",q-p,p<q);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 2 1.",
       "expected_stdout": "2 1\n",
       "compile_standard": "c17"
@@ -2801,24 +2801,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.pointers.04.v2.practice",
-        "question": "What does q-p count?",
-        "options": [
-          "Always one",
-          "Bytes",
-          "Elements between positions",
-          "The value of q"
-        ],
-        "correct_index": 2,
-        "hints": [
-          "Pointer subtraction within an array uses element units.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The difference is two elements."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.pointers.04.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "2 1",
@@ -2832,6 +2814,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 2 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.04.v2.check",
+        "question": "What does q-p count?",
+        "options": [
+          "Always one",
+          "Bytes",
+          "Elements between positions",
+          "The value of q"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Pointer subtraction within an array uses element units.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The difference is two elements."
       }
     ],
     "transfer_task": {
@@ -2872,7 +2872,7 @@
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic void select_value(int **out,int *target){*out=target;}\nint main(void) {\n    int a=2,b=9; int *p=&a; select_value(&p,&b); printf(\"%d\\n\",*p);\n    return 0;\n}\n",
-      "problem": "Predict stdout before compiling.",
+      "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 9.",
       "expected_stdout": "9\n",
       "compile_standard": "c17"
@@ -2880,24 +2880,6 @@
     "interactive_practice": [
       {
         "id": "kinetic.c.pointers.05.v2.practice",
-        "question": "If select_value instead accepted int *out and assigned out=target, what would caller p still point to?",
-        "options": [
-          "b",
-          "a",
-          "NULL",
-          "Both"
-        ],
-        "correct_index": 1,
-        "hints": [
-          "Reassignment would affect only the copied parameter.",
-          "Apply the contract to the changed example, not just the original output."
-        ],
-        "explanation": "The caller's pointer would remain unchanged."
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.c.pointers.05.v2.check",
         "question": "Which output matches the worked program?",
         "options": [
           "0",
@@ -2911,6 +2893,24 @@
           "Trace the state immediately before the output statement."
         ],
         "explanation": "Expected stdout: 9."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.05.v2.check",
+        "question": "If select_value instead accepted int *out and assigned out=target, what would caller p still point to?",
+        "options": [
+          "b",
+          "a",
+          "NULL",
+          "Both"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Reassignment would affect only the copied parameter.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The caller's pointer would remain unchanged."
       }
     ],
     "transfer_task": {
