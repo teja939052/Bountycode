@@ -72,9 +72,11 @@ async def test_actual_weekly_kernel_reuses_snapshot(monkeypatch):
     monkeypatch.setattr(dp,"get_lesson_dict",lambda slug: {"title":"Variables"})
     result = await dp.get_weekly_plan("student",date(2026,12,7))
     assert loader.await_count == 1
-    assert [d["scheduled_minutes"] for d in result] == [15,15,15,15,15,0,0]
+    assert [d["scheduled_minutes"] for d in result] == [15,0,0,0,0,0,0]
     assert result[0]["next_action_id"] == rec.action_id
     assert result[0]["missions"][0]["to"] == "/lessons/fixture"
+    assert result[1]["status"] == "awaiting_progress"
+    assert result[1]["forecast_only"] is True
     assert result[-1]["status"] == "rest_day"
 
 
