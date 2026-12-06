@@ -162,6 +162,24 @@ def hybrid():
     return {"patterns":sorted(result,key=lambda g:(-len(g["companies"]),-g["questions"],g["domain"],g["pattern"]))[:40],
             "inventory":status,"basis":"Distinct company source associations in the curated bank, not measured employer exam frequency."}
 
+def public_datasets(raw,doc):
+    datasets=doc.get("datasets")
+    if not isinstance(datasets,dict):return []
+    ids=strings(raw.get("dataset_ids"))+strings(raw.get("dataset_id"))
+    result=[]
+    for dataset_id in dict.fromkeys(ids):
+        data=datasets.get(dataset_id)
+        if not isinstance(data,dict):continue
+        selected={k:data[k] for k in ("title","description","assumptions","columns","rows",
+            "holes_kb","requests_kb","references","cylinder_range","start","requests","initial_direction") if k in data}
+        tables=data.get("tables")
+        if isinstance(tables,dict):
+            names=strings(raw.get("referenced_tables"))
+            selected["tables"]={name:{k:table[k] for k in ("ddl","columns","rows","types") if k in table}
+                for name,table in tables.items() if isinstance(table,dict) and (not names or name in names)}
+        result.append({"id":dataset_id,**selected})
+    return result
+
 def question(item_id):
     found=inventory()[0].get(item_id)
     if found is None:return None
@@ -176,6 +194,7 @@ def question(item_id):
             "code":plain(raw.get("question_code") or raw.get("code_snippet") or raw.get("starter_code") or raw.get("code")),
             "options":options(raw),"hints":strings(raw.get("hints")),"examples":examples,
             "dataset_ids":strings(raw.get("dataset_ids"))+strings(raw.get("dataset_id")),
+            "datasets":public_datasets(raw,doc),
             "reference_available":True}
 
 def first_present(raw,*keys):
