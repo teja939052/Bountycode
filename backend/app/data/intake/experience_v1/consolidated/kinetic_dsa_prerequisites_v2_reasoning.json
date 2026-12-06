@@ -599,21 +599,21 @@
       ],
       "language_lenses": {
         "c": {
-          "overview": "A degree array can be initialized for every vertex before reading edges. It is a first step toward allocating adjacency arrays; this example records degree, not actual neighbor lists.",
-          "library": "calloc/free from <stdlib.h>; explicit vertex count and checked endpoint indices.",
-          "complexity": "O(V+E) degree counting; O(V) degree storage.",
-          "pitfall": "Do not confuse a degree array with a complete graph representation.",
+          "overview": "C17 has no standard adjacency-list container. Use one head index per declared vertex and arrays of edge records containing destination and next-edge index. A head of -1 represents an empty list.",
+          "library": "Explicit head[V], to[E], next[E] arrays; allocate for the directed-edge entry count and initialize every head.",
+          "complexity": "O(V+E) initialization and edge storage; O(outdegree) to enumerate a vertex's neighbors.",
+          "pitfall": "Validate endpoints and edge capacity before insertion. For undirected edges, reserve two directed entries.",
           "compile_standard": "c17",
           "teaching_cases": [
             {
               "label": "One edge, three vertices",
-              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){\nint n=3;int *deg=calloc((size_t)n,sizeof *deg);if(!deg)return 1;deg[0]++;deg[1]++;printf(\"%d %d\\n\",n,deg[n-1]);free(deg);\nreturn 0;\n}\n",
+              "code": "#include <stdio.h>\nstruct Edge{int to,next;};\nstatic void add(int *head,struct Edge *edges,int *used,int u,int v){int i=(*used)++;edges[i]=(struct Edge){v,head[u]};head[u]=i;}\nint main(void){int head[3];struct Edge edges[2];int used=0;\nfor(int i=0;i<3;i++)head[i]=-1;\nadd(head,edges,&used,0,1);add(head,edges,&used,1,0);\nint degree=0;for(int i=head[2];i!=-1;i=edges[i].next)++degree;\nprintf(\"%d %d\\n\",3,degree);return 0;}\n",
               "illustrative_output": "3 0\n",
               "reasoning": "Three vertex containers exist, and vertex 2 has zero neighbors."
             },
             {
               "label": "No edges, two vertices",
-              "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void){\nint n=2;int *deg=calloc((size_t)n,sizeof *deg);if(!deg)return 1;printf(\"%d %d\\n\",n,deg[n-1]);free(deg);\nreturn 0;\n}\n",
+              "code": "#include <stdio.h>\nstruct Edge{int to,next;};\nstatic void add(int *head,struct Edge *edges,int *used,int u,int v){int i=(*used)++;edges[i]=(struct Edge){v,head[u]};head[u]=i;}\nint main(void){int head[2];struct Edge edges[2];int used=0;\nfor(int i=0;i<2;i++)head[i]=-1;\n/* No edges in this case. */\nint degree=0;for(int i=head[1];i!=-1;i=edges[i].next)++degree;\nprintf(\"%d %d\\n\",2,degree);return 0;}\n",
               "illustrative_output": "2 0\n",
               "reasoning": "Both vertex containers exist despite the absence of edges."
             }
