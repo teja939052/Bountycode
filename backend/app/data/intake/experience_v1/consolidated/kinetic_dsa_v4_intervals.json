@@ -1193,13 +1193,13 @@
           "teaching_cases": [
             {
               "label": "Mixed events",
-              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,4,2,4};int n=a.length;\nint[] t=new int[32];int[] d=new int[32];for(int i=0;i<n;i++){t[i]=a[i];d[i]=i%2?-1:1;}for(int i=1;i<n;i++){int x=t[i],y=d[i],j=i-1;while(j>=0&&(t[j]>x||(t[j]==x&&d[j]>y))){t[j+1]=t[j];d[j+1]=d[j];j--;}t[j+1]=x;d[j+1]=y;}int c=0;for(int i=0;i<n;i++){c+=d[i];a[i]=c;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,4,2,4};int n=a.length;\nint[] t=new int[32];int[] d=new int[32];for(int i=0;i<n;i++){t[i]=a[i];d[i]=i%2!=0?-1:1;}for(int i=1;i<n;i++){int x=t[i],y=d[i],j=i-1;while(j>=0&&(t[j]>x||(t[j]==x&&d[j]>y))){t[j+1]=t[j];d[j+1]=d[j];j--;}t[j+1]=x;d[j+1]=y;}int c=0;for(int i=0;i<n;i++){c+=d[i];a[i]=c;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
               "illustrative_output": "1 2 1 0\n",
               "reasoning": "The active count rises twice then falls twice."
             },
             {
               "label": "Shared boundary",
-              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,2,3};int n=a.length;\nint[] t=new int[32];int[] d=new int[32];for(int i=0;i<n;i++){t[i]=a[i];d[i]=i%2?-1:1;}for(int i=1;i<n;i++){int x=t[i],y=d[i],j=i-1;while(j>=0&&(t[j]>x||(t[j]==x&&d[j]>y))){t[j+1]=t[j];d[j+1]=d[j];j--;}t[j+1]=x;d[j+1]=y;}int c=0;for(int i=0;i<n;i++){c+=d[i];a[i]=c;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,2,3};int n=a.length;\nint[] t=new int[32];int[] d=new int[32];for(int i=0;i<n;i++){t[i]=a[i];d[i]=i%2!=0?-1:1;}for(int i=1;i<n;i++){int x=t[i],y=d[i],j=i-1;while(j>=0&&(t[j]>x||(t[j]==x&&d[j]>y))){t[j+1]=t[j];d[j+1]=d[j];j--;}t[j+1]=x;d[j+1]=y;}int c=0;for(int i=0;i<n;i++){c+=d[i];a[i]=c;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
               "illustrative_output": "1 0 1 0\n",
               "reasoning": "End at 2 is processed before start at 2."
             }
