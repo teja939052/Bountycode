@@ -3360,9 +3360,9 @@
     "expanded_foundation_units_planned": 127,
     "expanded_foundation_drafts": 127,
     "legacy_cross_subject_drafts": 46,
-    "combined_intake_drafts": 1149,
+    "combined_intake_drafts": 1299,
     "pattern_subskills_planned": 276,
-    "note": "1149 intake drafts; not deduplicated global completion or release coverage. 276 of the locked 330 pattern-unit allocation are drafted; 54 remain to be scoped and authored. All 22 original groups have authored units. Reconcile semantic overlap, language-specific optimal implementations, CI and review before release.",
+    "note": "1299 registered intake drafts after Batch 08. DSA 276/330 pattern units (54 pending) plus 90 prerequisites; 56 prerequisite units still need four-language enrichment. Cross-subject counts are draft inventory, not reviewed/released completion. No employer provenance is asserted.",
     "ct_units_planned": 90,
     "ct_units_authored": 90,
     "ct_v2_intake_drafts": 88,
@@ -3384,7 +3384,8 @@
     "dsa_prerequisite_units_authored": 90,
     "dsa_prerequisite_four_language_lessons": 34,
     "pattern_subskills_authored": 276,
-    "dsa_pattern_four_language_lessons": 276
+    "dsa_pattern_four_language_lessons": 276,
+    "placement_batch_08_authored": 150
   },
   "computational_thinking": {
     "status": "DRAFT_AUTHORED",
@@ -4249,7 +4250,7 @@
     "repair": "Owned PostgreSQL obligations; POST /api/v1/repair/missions/{id}/follow-up binds an independent unused released check to an open owned mission. Canonical assessment evidence only; misconception-specific verified retest and automatic repair closure remain blocked.",
     "database": "Isolated PostgreSQL test schema only; live Supabase deployment and migration validation are separate release gates.",
     "batch_acceptance": {
-      "target_new_units": 100,
+      "target_new_units": 150,
       "counts": "Report newly authored, structurally validated, API/isolated PostgreSQL tested, human-reviewed and released separately.",
       "checks": [
         "Distinct objectives and canonical IDs; reconcile previous material",
@@ -7575,6 +7576,197 @@
       "compiler_examples": 1200,
       "teaching_cases": 1200,
       "verification": "134 original planned pattern outcomes and 16 additional outcomes within the locked 330-pattern-unit allocation. All 150 IDs, plan mapping, draft boundary, four-language expected-output parity and formative answer contracts checked statically. Compiler/API integration and editorial review pending. Bounded reference examples do not all implement the optimal algorithm in every language."
+    },
+    {
+      "batch_id": "placement-batch-08",
+      "target_new_units": 150,
+      "baseline_intake": 1149,
+      "new_units": 150,
+      "by_domain": {
+        "quant": 32,
+        "reasoning": 23,
+        "verbal": 18,
+        "interview": 17,
+        "dbms": 10,
+        "os": 10,
+        "cn": 10,
+        "sql": 10,
+        "oop": 10,
+        "git_se": 10
+      },
+      "files": [
+        "kinetic_quant_v2_foundations.json",
+        "kinetic_reasoning_v2_foundations.json",
+        "kinetic_verbal_v2_foundations.json",
+        "kinetic_interview_v2_foundations.json",
+        "kinetic_dbms_v2_foundations.json",
+        "kinetic_os_v2_foundations.json",
+        "kinetic_cn_v2_foundations.json",
+        "kinetic_sql_v2_foundations.json",
+        "kinetic_oop_v2_foundations.json",
+        "kinetic_git_se_v2_foundations.json",
+        "kinetic_reasoning_v2_extension.json",
+        "kinetic_verbal_v2_extension.json",
+        "kinetic_quant_v2_extension.json",
+        "kinetic_interview_v2_extension.json"
+      ],
+      "lesson_ids": [
+        "kinetic.quant.001.v2",
+        "kinetic.quant.002.v2",
+        "kinetic.quant.003.v2",
+        "kinetic.quant.004.v2",
+        "kinetic.quant.005.v2",
+        "kinetic.quant.006.v2",
+        "kinetic.quant.008.v2",
+        "kinetic.quant.009.v2",
+        "kinetic.quant.010.v2",
+        "kinetic.quant.011.v2",
+        "kinetic.quant.012.v2",
+        "kinetic.quant.013.v2",
+        "kinetic.quant.014.v2",
+        "kinetic.quant.015.v2",
+        "kinetic.quant.017.v2",
+        "kinetic.quant.018.v2",
+        "kinetic.quant.019.v2",
+        "kinetic.quant.020.v2",
+        "kinetic.quant.021.v2",
+        "kinetic.quant.022.v2",
+        "kinetic.reasoning.001.v2",
+        "kinetic.reasoning.002.v2",
+        "kinetic.reasoning.003.v2",
+        "kinetic.reasoning.004.v2",
+        "kinetic.reasoning.005.v2",
+        "kinetic.reasoning.007.v2",
+        "kinetic.reasoning.008.v2",
+        "kinetic.reasoning.009.v2",
+        "kinetic.reasoning.010.v2",
+        "kinetic.reasoning.011.v2",
+        "kinetic.reasoning.012.v2",
+        "kinetic.reasoning.014.v2",
+        "kinetic.reasoning.015.v2",
+        "kinetic.reasoning.016.v2",
+        "kinetic.reasoning.018.v2",
+        "kinetic.verbal.002.v2",
+        "kinetic.verbal.003.v2",
+        "kinetic.verbal.004.v2",
+        "kinetic.verbal.005.v2",
+        "kinetic.verbal.006.v2",
+        "kinetic.verbal.007.v2",
+        "kinetic.verbal.008.v2",
+        "kinetic.verbal.009.v2",
+        "kinetic.verbal.010.v2",
+        "kinetic.verbal.011.v2",
+        "kinetic.verbal.012.v2",
+        "kinetic.verbal.013.v2",
+        "kinetic.verbal.014.v2",
+        "kinetic.verbal.015.v2",
+        "kinetic.verbal.016.v2",
+        "kinetic.interview.001.v2",
+        "kinetic.interview.002.v2",
+        "kinetic.interview.003.v2",
+        "kinetic.interview.005.v2",
+        "kinetic.interview.006.v2",
+        "kinetic.interview.008.v2",
+        "kinetic.interview.009.v2",
+        "kinetic.interview.010.v2",
+        "kinetic.interview.011.v2",
+        "kinetic.interview.016.v2",
+        "kinetic.interview.018.v2",
+        "kinetic.interview.019.v2",
+        "kinetic.dbms.001.v2",
+        "kinetic.dbms.003.v2",
+        "kinetic.dbms.005.v2",
+        "kinetic.dbms.006.v2",
+        "kinetic.dbms.007.v2",
+        "kinetic.dbms.008.v2",
+        "kinetic.dbms.009.v2",
+        "kinetic.dbms.010.v2",
+        "kinetic.dbms.011.v2",
+        "kinetic.dbms.012.v2",
+        "kinetic.os.001.v2",
+        "kinetic.os.002.v2",
+        "kinetic.os.003.v2",
+        "kinetic.os.004.v2",
+        "kinetic.os.006.v2",
+        "kinetic.os.007.v2",
+        "kinetic.os.008.v2",
+        "kinetic.os.009.v2",
+        "kinetic.os.010.v2",
+        "kinetic.os.011.v2",
+        "kinetic.cn.001.v2",
+        "kinetic.cn.002.v2",
+        "kinetic.cn.003.v2",
+        "kinetic.cn.004.v2",
+        "kinetic.cn.005.v2",
+        "kinetic.cn.006.v2",
+        "kinetic.cn.007.v2",
+        "kinetic.cn.009.v2",
+        "kinetic.cn.010.v2",
+        "kinetic.cn.011.v2",
+        "kinetic.sql.001.v2",
+        "kinetic.sql.002.v2",
+        "kinetic.sql.003.v2",
+        "kinetic.sql.005.v2",
+        "kinetic.sql.006.v2",
+        "kinetic.sql.007.v2",
+        "kinetic.sql.009.v2",
+        "kinetic.sql.011.v2",
+        "kinetic.sql.012.v2",
+        "kinetic.sql.013.v2",
+        "kinetic.oop.001.v2",
+        "kinetic.oop.002.v2",
+        "kinetic.oop.003.v2",
+        "kinetic.oop.004.v2",
+        "kinetic.oop.005.v2",
+        "kinetic.oop.006.v2",
+        "kinetic.oop.007.v2",
+        "kinetic.oop.008.v2",
+        "kinetic.oop.009.v2",
+        "kinetic.oop.010.v2",
+        "kinetic.git_se.001.v2",
+        "kinetic.git_se.003.v2",
+        "kinetic.git_se.004.v2",
+        "kinetic.git_se.005.v2",
+        "kinetic.git_se.006.v2",
+        "kinetic.git_se.007.v2",
+        "kinetic.git_se.008.v2",
+        "kinetic.git_se.009.v2",
+        "kinetic.git_se.010.v2",
+        "kinetic.git_se.011.v2",
+        "kinetic.reasoning.017.v2",
+        "kinetic.reasoning.019.v2",
+        "kinetic.reasoning.020.v2",
+        "kinetic.reasoning.021.v2",
+        "kinetic.reasoning.022.v2",
+        "kinetic.reasoning.023.v2",
+        "kinetic.reasoning.024.v2",
+        "kinetic.reasoning.025.v2",
+        "kinetic.verbal.018.v2",
+        "kinetic.verbal.019.v2",
+        "kinetic.verbal.020.v2",
+        "kinetic.quant.023.v2",
+        "kinetic.quant.024.v2",
+        "kinetic.quant.025.v2",
+        "kinetic.quant.026.v2",
+        "kinetic.quant.027.v2",
+        "kinetic.quant.028.v2",
+        "kinetic.quant.029.v2",
+        "kinetic.quant.030.v2",
+        "kinetic.quant.031.v2",
+        "kinetic.quant.032.v2",
+        "kinetic.quant.033.v2",
+        "kinetic.quant.034.v2",
+        "kinetic.interview.012.v2",
+        "kinetic.interview.013.v2",
+        "kinetic.interview.014.v2",
+        "kinetic.interview.015.v2",
+        "kinetic.interview.017.v2"
+      ],
+      "status": "DRAFT_AUTHORED_PENDING_CI_AND_REVIEW",
+      "compiler_examples": 0,
+      "teaching_cases": 0,
+      "formative_questions": 300,
+      "verification": "Static IDs, canonical skills, question structure, original planning mapping and draft release boundary checked; runtime API, UI, independent answer review and publication pending. Worked-example practice is guided; separate check and transfer prompt do not constitute released independent assessment."
     }
   ],
   "python_language": {
@@ -9945,5 +10137,1285 @@
     "four_language_enriched_dsa_lessons": 310,
     "language_cases": 2480,
     "not_new_units": true
+  },
+  "placement_subjects": {
+    "status": "PARTIAL_DRAFT_AUTHORED",
+    "note": "New cross-subject lessons use original audit IDs when available. OOP expands the approved target. Counts include existing cross-subject drafts once; semantic reconciliation and review are still required.",
+    "subjects": [
+      {
+        "domain": "quant",
+        "target_units": 150,
+        "authored_units": 34,
+        "units": [
+          {
+            "planning_id": "plan.quant.016",
+            "title": "Weighted average",
+            "draft_lesson_id": "kinetic.quant.016.v1",
+            "teaching_mode": "interactive_lab",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.007",
+            "title": "Successive percentages",
+            "draft_lesson_id": "kinetic.quant.007.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.001",
+            "title": "Number systems",
+            "draft_lesson_id": "kinetic.quant.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.002",
+            "title": "Divisibility",
+            "draft_lesson_id": "kinetic.quant.002.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.003",
+            "title": "HCF LCM",
+            "draft_lesson_id": "kinetic.quant.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.004",
+            "title": "Fractions",
+            "draft_lesson_id": "kinetic.quant.004.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.005",
+            "title": "Decimals",
+            "draft_lesson_id": "kinetic.quant.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.006",
+            "title": "Percentages",
+            "draft_lesson_id": "kinetic.quant.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.008",
+            "title": "Profit loss",
+            "draft_lesson_id": "kinetic.quant.008.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.009",
+            "title": "Discount",
+            "draft_lesson_id": "kinetic.quant.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.010",
+            "title": "Simple interest",
+            "draft_lesson_id": "kinetic.quant.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.011",
+            "title": "Compound interest",
+            "draft_lesson_id": "kinetic.quant.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.012",
+            "title": "Ratio",
+            "draft_lesson_id": "kinetic.quant.012.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.013",
+            "title": "Proportion",
+            "draft_lesson_id": "kinetic.quant.013.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.014",
+            "title": "Partnership",
+            "draft_lesson_id": "kinetic.quant.014.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.015",
+            "title": "Averages",
+            "draft_lesson_id": "kinetic.quant.015.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.017",
+            "title": "Mixtures",
+            "draft_lesson_id": "kinetic.quant.017.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.018",
+            "title": "Alligation",
+            "draft_lesson_id": "kinetic.quant.018.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.019",
+            "title": "Time work",
+            "draft_lesson_id": "kinetic.quant.019.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.020",
+            "title": "Pipes cisterns",
+            "draft_lesson_id": "kinetic.quant.020.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.021",
+            "title": "Speed distance time",
+            "draft_lesson_id": "kinetic.quant.021.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.022",
+            "title": "Trains",
+            "draft_lesson_id": "kinetic.quant.022.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.023",
+            "title": "Boats streams",
+            "draft_lesson_id": "kinetic.quant.023.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.024",
+            "title": "Relative speed",
+            "draft_lesson_id": "kinetic.quant.024.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.025",
+            "title": "Ages",
+            "draft_lesson_id": "kinetic.quant.025.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.026",
+            "title": "Linear equations",
+            "draft_lesson_id": "kinetic.quant.026.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.027",
+            "title": "Quadratic equations",
+            "draft_lesson_id": "kinetic.quant.027.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.028",
+            "title": "Sequences",
+            "draft_lesson_id": "kinetic.quant.028.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.029",
+            "title": "Arithmetic progression",
+            "draft_lesson_id": "kinetic.quant.029.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.030",
+            "title": "Geometric progression",
+            "draft_lesson_id": "kinetic.quant.030.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.031",
+            "title": "Permutations",
+            "draft_lesson_id": "kinetic.quant.031.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.032",
+            "title": "Combinations",
+            "draft_lesson_id": "kinetic.quant.032.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.033",
+            "title": "Probability",
+            "draft_lesson_id": "kinetic.quant.033.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.quant.034",
+            "title": "Conditional probability",
+            "draft_lesson_id": "kinetic.quant.034.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "reasoning",
+        "target_units": 100,
+        "authored_units": 25,
+        "units": [
+          {
+            "planning_id": "plan.reasoning.013",
+            "title": "Syllogisms",
+            "draft_lesson_id": "kinetic.reasoning.013.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.006",
+            "title": "Directions",
+            "draft_lesson_id": "kinetic.reasoning.006.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.001",
+            "title": "Number series",
+            "draft_lesson_id": "kinetic.reasoning.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.002",
+            "title": "Letter series",
+            "draft_lesson_id": "kinetic.reasoning.002.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.003",
+            "title": "Analogies",
+            "draft_lesson_id": "kinetic.reasoning.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.004",
+            "title": "Classification",
+            "draft_lesson_id": "kinetic.reasoning.004.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.005",
+            "title": "Coding decoding",
+            "draft_lesson_id": "kinetic.reasoning.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.007",
+            "title": "Blood relations",
+            "draft_lesson_id": "kinetic.reasoning.007.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.008",
+            "title": "Ranking",
+            "draft_lesson_id": "kinetic.reasoning.008.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.009",
+            "title": "Linear seating",
+            "draft_lesson_id": "kinetic.reasoning.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.010",
+            "title": "Circular seating",
+            "draft_lesson_id": "kinetic.reasoning.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.011",
+            "title": "Floor puzzles",
+            "draft_lesson_id": "kinetic.reasoning.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.012",
+            "title": "Scheduling",
+            "draft_lesson_id": "kinetic.reasoning.012.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.014",
+            "title": "Venn diagrams",
+            "draft_lesson_id": "kinetic.reasoning.014.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.015",
+            "title": "Statement assumptions",
+            "draft_lesson_id": "kinetic.reasoning.015.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.016",
+            "title": "Statement conclusions",
+            "draft_lesson_id": "kinetic.reasoning.016.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.018",
+            "title": "Data sufficiency",
+            "draft_lesson_id": "kinetic.reasoning.018.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.017",
+            "title": "Cause effect",
+            "draft_lesson_id": "kinetic.reasoning.017.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.019",
+            "title": "Input output",
+            "draft_lesson_id": "kinetic.reasoning.019.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.020",
+            "title": "Clocks",
+            "draft_lesson_id": "kinetic.reasoning.020.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.021",
+            "title": "Calendars",
+            "draft_lesson_id": "kinetic.reasoning.021.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.022",
+            "title": "Cubes",
+            "draft_lesson_id": "kinetic.reasoning.022.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.023",
+            "title": "Dice",
+            "draft_lesson_id": "kinetic.reasoning.023.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.024",
+            "title": "Pattern completion",
+            "draft_lesson_id": "kinetic.reasoning.024.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.reasoning.025",
+            "title": "Critical reasoning",
+            "draft_lesson_id": "kinetic.reasoning.025.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "verbal",
+        "target_units": 80,
+        "authored_units": 20,
+        "units": [
+          {
+            "planning_id": "plan.verbal.001",
+            "title": "Subject verb agreement",
+            "draft_lesson_id": "kinetic.verbal.001.v1",
+            "teaching_mode": "interactive_lab",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.017",
+            "title": "Paragraph ordering",
+            "draft_lesson_id": "kinetic.verbal.017.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.002",
+            "title": "Tenses",
+            "draft_lesson_id": "kinetic.verbal.002.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.003",
+            "title": "Articles",
+            "draft_lesson_id": "kinetic.verbal.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.004",
+            "title": "Prepositions",
+            "draft_lesson_id": "kinetic.verbal.004.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.005",
+            "title": "Pronouns",
+            "draft_lesson_id": "kinetic.verbal.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.006",
+            "title": "Modifiers",
+            "draft_lesson_id": "kinetic.verbal.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.007",
+            "title": "Parallelism",
+            "draft_lesson_id": "kinetic.verbal.007.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.008",
+            "title": "Sentence correction",
+            "draft_lesson_id": "kinetic.verbal.008.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.009",
+            "title": "Vocabulary in context",
+            "draft_lesson_id": "kinetic.verbal.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.010",
+            "title": "Synonyms",
+            "draft_lesson_id": "kinetic.verbal.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.011",
+            "title": "Antonyms",
+            "draft_lesson_id": "kinetic.verbal.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.012",
+            "title": "Cloze tests",
+            "draft_lesson_id": "kinetic.verbal.012.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.013",
+            "title": "Reading comprehension",
+            "draft_lesson_id": "kinetic.verbal.013.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.014",
+            "title": "Main idea",
+            "draft_lesson_id": "kinetic.verbal.014.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.015",
+            "title": "Inference",
+            "draft_lesson_id": "kinetic.verbal.015.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.016",
+            "title": "Tone",
+            "draft_lesson_id": "kinetic.verbal.016.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.018",
+            "title": "Sentence completion",
+            "draft_lesson_id": "kinetic.verbal.018.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.019",
+            "title": "Critical reading",
+            "draft_lesson_id": "kinetic.verbal.019.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.verbal.020",
+            "title": "Business communication",
+            "draft_lesson_id": "kinetic.verbal.020.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "interview",
+        "target_units": 70,
+        "authored_units": 19,
+        "units": [
+          {
+            "planning_id": "plan.interview.007",
+            "title": "Clarifying constraints",
+            "draft_lesson_id": "kinetic.interview.007.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.004",
+            "title": "STAR responses",
+            "draft_lesson_id": "kinetic.interview.004.v1",
+            "teaching_mode": "concise_explanation",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.001",
+            "title": "Self introduction",
+            "draft_lesson_id": "kinetic.interview.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.002",
+            "title": "Resume evidence",
+            "draft_lesson_id": "kinetic.interview.002.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.003",
+            "title": "Project explanation",
+            "draft_lesson_id": "kinetic.interview.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.005",
+            "title": "Behavioral questions",
+            "draft_lesson_id": "kinetic.interview.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.006",
+            "title": "Technical communication",
+            "draft_lesson_id": "kinetic.interview.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.008",
+            "title": "Think aloud",
+            "draft_lesson_id": "kinetic.interview.008.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.009",
+            "title": "Complexity explanation",
+            "draft_lesson_id": "kinetic.interview.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.010",
+            "title": "Testing aloud",
+            "draft_lesson_id": "kinetic.interview.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.011",
+            "title": "Debugging interview",
+            "draft_lesson_id": "kinetic.interview.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.016",
+            "title": "HR questions",
+            "draft_lesson_id": "kinetic.interview.016.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.018",
+            "title": "Group discussion",
+            "draft_lesson_id": "kinetic.interview.018.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.019",
+            "title": "Communication practice",
+            "draft_lesson_id": "kinetic.interview.019.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.012",
+            "title": "SQL interview",
+            "draft_lesson_id": "kinetic.interview.012.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.013",
+            "title": "OOP interview",
+            "draft_lesson_id": "kinetic.interview.013.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.014",
+            "title": "OS interview",
+            "draft_lesson_id": "kinetic.interview.014.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.015",
+            "title": "Networking interview",
+            "draft_lesson_id": "kinetic.interview.015.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.interview.017",
+            "title": "Mock interview",
+            "draft_lesson_id": "kinetic.interview.017.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "dbms",
+        "target_units": 75,
+        "authored_units": 13,
+        "units": [
+          {
+            "planning_id": "plan.dbms.004",
+            "title": "Functional dependencies",
+            "draft_lesson_id": "kinetic.dbms.004.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.014",
+            "title": "Dirty reads",
+            "draft_lesson_id": "kinetic.dbms.014.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.002",
+            "title": "Keys",
+            "draft_lesson_id": "kinetic.dbms.002.v1",
+            "teaching_mode": "concise_explanation",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.001",
+            "title": "Relational model",
+            "draft_lesson_id": "kinetic.dbms.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.003",
+            "title": "Foreign keys",
+            "draft_lesson_id": "kinetic.dbms.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.005",
+            "title": "Normalization 1NF",
+            "draft_lesson_id": "kinetic.dbms.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.006",
+            "title": "Normalization 2NF",
+            "draft_lesson_id": "kinetic.dbms.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.007",
+            "title": "Normalization 3NF",
+            "draft_lesson_id": "kinetic.dbms.007.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.008",
+            "title": "BCNF",
+            "draft_lesson_id": "kinetic.dbms.008.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.009",
+            "title": "Lossless decomposition",
+            "draft_lesson_id": "kinetic.dbms.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.010",
+            "title": "Dependency preservation",
+            "draft_lesson_id": "kinetic.dbms.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.011",
+            "title": "ER modeling",
+            "draft_lesson_id": "kinetic.dbms.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.dbms.012",
+            "title": "ACID",
+            "draft_lesson_id": "kinetic.dbms.012.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "os",
+        "target_units": 75,
+        "authored_units": 13,
+        "units": [
+          {
+            "planning_id": "plan.os.005",
+            "title": "Scheduling FCFS",
+            "draft_lesson_id": "kinetic.os.005.v1",
+            "teaching_mode": "interactive_lab",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.022",
+            "title": "Page replacement FIFO",
+            "draft_lesson_id": "kinetic.os.022.v1",
+            "teaching_mode": "interactive_lab",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.014",
+            "title": "Race conditions",
+            "draft_lesson_id": "kinetic.os.014.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.001",
+            "title": "Processes",
+            "draft_lesson_id": "kinetic.os.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.002",
+            "title": "Threads",
+            "draft_lesson_id": "kinetic.os.002.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.003",
+            "title": "Context switching",
+            "draft_lesson_id": "kinetic.os.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.004",
+            "title": "System calls",
+            "draft_lesson_id": "kinetic.os.004.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.006",
+            "title": "Scheduling SJF",
+            "draft_lesson_id": "kinetic.os.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.007",
+            "title": "Round robin",
+            "draft_lesson_id": "kinetic.os.007.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.008",
+            "title": "Priority scheduling",
+            "draft_lesson_id": "kinetic.os.008.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.009",
+            "title": "Waiting time",
+            "draft_lesson_id": "kinetic.os.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.010",
+            "title": "Turnaround time",
+            "draft_lesson_id": "kinetic.os.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.os.011",
+            "title": "Synchronization",
+            "draft_lesson_id": "kinetic.os.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "cn",
+        "target_units": 65,
+        "authored_units": 13,
+        "units": [
+          {
+            "planning_id": "plan.cn.008",
+            "title": "CIDR",
+            "draft_lesson_id": "kinetic.cn.008.v1",
+            "teaching_mode": "interactive_lab",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.016",
+            "title": "TCP reliability",
+            "draft_lesson_id": "kinetic.cn.016.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.012",
+            "title": "DNS",
+            "draft_lesson_id": "kinetic.cn.012.v1",
+            "teaching_mode": "concise_explanation",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.001",
+            "title": "OSI model",
+            "draft_lesson_id": "kinetic.cn.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.002",
+            "title": "TCP IP model",
+            "draft_lesson_id": "kinetic.cn.002.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.003",
+            "title": "Ethernet",
+            "draft_lesson_id": "kinetic.cn.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.004",
+            "title": "MAC addresses",
+            "draft_lesson_id": "kinetic.cn.004.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.005",
+            "title": "ARP",
+            "draft_lesson_id": "kinetic.cn.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.006",
+            "title": "IPv4",
+            "draft_lesson_id": "kinetic.cn.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.007",
+            "title": "Subnetting",
+            "draft_lesson_id": "kinetic.cn.007.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.009",
+            "title": "IPv6",
+            "draft_lesson_id": "kinetic.cn.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.010",
+            "title": "Routing",
+            "draft_lesson_id": "kinetic.cn.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.cn.011",
+            "title": "Switching",
+            "draft_lesson_id": "kinetic.cn.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "sql",
+        "target_units": 90,
+        "authored_units": 13,
+        "units": [
+          {
+            "planning_id": "plan.sql.004",
+            "title": "Three valued logic",
+            "draft_lesson_id": "kinetic.sql.004.v1",
+            "teaching_mode": "interactive_lab",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.008",
+            "title": "HAVING",
+            "draft_lesson_id": "kinetic.sql.008.v1",
+            "teaching_mode": "interactive_lab",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.010",
+            "title": "INNER JOIN",
+            "draft_lesson_id": "kinetic.sql.010.v1",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.001",
+            "title": "SELECT",
+            "draft_lesson_id": "kinetic.sql.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.002",
+            "title": "WHERE",
+            "draft_lesson_id": "kinetic.sql.002.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.003",
+            "title": "NULL",
+            "draft_lesson_id": "kinetic.sql.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.005",
+            "title": "ORDER BY",
+            "draft_lesson_id": "kinetic.sql.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.006",
+            "title": "DISTINCT",
+            "draft_lesson_id": "kinetic.sql.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.007",
+            "title": "GROUP BY",
+            "draft_lesson_id": "kinetic.sql.007.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.009",
+            "title": "Aggregate functions",
+            "draft_lesson_id": "kinetic.sql.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.011",
+            "title": "LEFT JOIN",
+            "draft_lesson_id": "kinetic.sql.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.012",
+            "title": "RIGHT JOIN",
+            "draft_lesson_id": "kinetic.sql.012.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.sql.013",
+            "title": "FULL JOIN",
+            "draft_lesson_id": "kinetic.sql.013.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "oop",
+        "target_units": 50,
+        "authored_units": 10,
+        "units": [
+          {
+            "planning_id": "expand.oop.001",
+            "title": "Class and object",
+            "draft_lesson_id": "kinetic.oop.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.002",
+            "title": "Encapsulation and invariants",
+            "draft_lesson_id": "kinetic.oop.002.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.003",
+            "title": "Abstraction through interfaces",
+            "draft_lesson_id": "kinetic.oop.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.004",
+            "title": "Construction and initialization",
+            "draft_lesson_id": "kinetic.oop.004.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.005",
+            "title": "Inheritance and substitution",
+            "draft_lesson_id": "kinetic.oop.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.006",
+            "title": "Runtime polymorphism",
+            "draft_lesson_id": "kinetic.oop.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.007",
+            "title": "Overloading versus overriding",
+            "draft_lesson_id": "kinetic.oop.007.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.008",
+            "title": "Composition and dependency delegation",
+            "draft_lesson_id": "kinetic.oop.008.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.009",
+            "title": "Identity equality and hashing",
+            "draft_lesson_id": "kinetic.oop.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "expand.oop.010",
+            "title": "Object lifetime and resource ownership",
+            "draft_lesson_id": "kinetic.oop.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      },
+      {
+        "domain": "git_se",
+        "target_units": 55,
+        "authored_units": 12,
+        "units": [
+          {
+            "planning_id": "plan.git_se.002",
+            "title": "Staging",
+            "draft_lesson_id": "kinetic.git_se.002.v1",
+            "teaching_mode": "interactive_lab",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.014",
+            "title": "Unit tests",
+            "draft_lesson_id": "kinetic.git_se.014.v1",
+            "teaching_mode": "concise_explanation",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.001",
+            "title": "Git working tree",
+            "draft_lesson_id": "kinetic.git_se.001.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.003",
+            "title": "Commits",
+            "draft_lesson_id": "kinetic.git_se.003.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.004",
+            "title": "Branches",
+            "draft_lesson_id": "kinetic.git_se.004.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.005",
+            "title": "Merge",
+            "draft_lesson_id": "kinetic.git_se.005.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.006",
+            "title": "Rebase",
+            "draft_lesson_id": "kinetic.git_se.006.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.007",
+            "title": "Conflicts",
+            "draft_lesson_id": "kinetic.git_se.007.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.008",
+            "title": "Remote tracking",
+            "draft_lesson_id": "kinetic.git_se.008.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.009",
+            "title": "Pull requests",
+            "draft_lesson_id": "kinetic.git_se.009.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.010",
+            "title": "Revert",
+            "draft_lesson_id": "kinetic.git_se.010.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          },
+          {
+            "planning_id": "plan.git_se.011",
+            "title": "Reset",
+            "draft_lesson_id": "kinetic.git_se.011.v2",
+            "teaching_mode": "worked_example",
+            "status": "DRAFT_AUTHORED"
+          }
+        ]
+      }
+    ]
   }
 }
