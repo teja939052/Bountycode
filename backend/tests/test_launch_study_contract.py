@@ -139,3 +139,32 @@ async def test_reference_missions_do_not_fabricate_mastery(monkeypatch):
     assert done["next_action_id"] is None
     assert not dp.reference_fallback(inventory,set(),scope=set(),language="python",companies=set(),excluded=set(),remaining=10)
     assert not dp.reference_fallback(inventory,set(),scope=None,language="python",companies=set(),excluded={"reference:"+item["id"]},remaining=10)
+async def test_evidence_uses_owned_canonical_records(monkeypatch):
+    from uuid import uuid4
+    from app.services import skill_assessment, skill_taxonomy, evidence_aggregate
+    from app.repositories.learning import ReviewCardRepository
+    uid = uuid4()
+    repair = SimpleNamespace(id=uuid4(), title="Review loops", status="open", estimated_minutes=10)
+    fetch = AsyncMock(return_value=[
+        {"id": "database-id", "skill_id": "database-id", "name": "python.loops", "domain": "old"},
+        {"name": "legacy-unmapped"},
+    ])
+    independent = AsyncMock(return_value=[object(), object()])
+    due = AsyncMock(return_value=3)
+    monkeypatch.setattr(skill_assessment, "get_user_skills", fetch)
+    monkeypatch.setattr(skill_taxonomy, "is_canonical", lambda name: name == "python.loops")
+    monkeypatch.setattr(evidence_aggregate, "independent_rows", independent)
+    monkeypatch.setattr(ReviewCardRepository, "count_due", due)
+    session = AsyncMock()
+    session.execute.return_value = SimpleNamespace(all=lambda: [(repair, "python.loops")])
+    context = AsyncMock()
+    context.__aenter__.return_value = session
+    monkeypatch.setattr(study, "get_session_factory", lambda: lambda: context)
+    result = await study.get_study_evidence(user={"id": str(uid)})
+    assert result["skills"] == [{"id":"database-id","skill_id":"python.loops","name":"python.loops","domain":"python"}]
+    assert result["independent_attempts"] == 2
+    assert result["reviews_due"] == 3
+    assert result["completed_missions"] is None
+    assert result["repairs"][0]["mission_id"] == str(repair.id)
+    independent.assert_awaited_once_with(session, uid)
+    due.assert_awaited_once_with(uid)
