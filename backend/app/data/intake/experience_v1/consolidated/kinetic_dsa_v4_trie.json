@@ -1,0 +1,1971 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.trie.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.01.v3",
+    "planning_id": "expand.pattern.trie.01",
+    "title": "Prefix tree",
+    "version": "1.0.0",
+    "skill_id": "dsa.tries",
+    "srs_concept_tag": "dsa.tries",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A trie shares one path for every common prefix. The root represents the empty prefix; each child edge represents one symbol. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+    "concept_explanation": {
+      "title": "Prefix tree",
+      "text": "A trie shares one path for every common prefix. The root represents the empty prefix; each child edge represents one symbol. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prefix tree",
+      "Draw tries for 12,123,13 and count nodes."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[12,13]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(len(ch))\n",
+      "expected_stdout": "4\n",
+      "explanation": "A trie shares one path for every common prefix. The root represents the empty prefix; each child edge represents one symbol. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Shared prefix",
+          "code": "a=[12,13]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(len(ch))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Root, prefix 1, and two leaf nodes."
+        },
+        {
+          "label": "No shared first symbol",
+          "code": "a=[12,23]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(len(ch))\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Two separate two-edge paths share only root."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(total symbols) build time and nodes for fixed alphabet.",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Shared prefix",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={12,13};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);printf(\"%lld\\n\",(long long)(used));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Root, prefix 1, and two leaf nodes."
+            },
+            {
+              "label": "No shared first symbol",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={12,23};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);printf(\"%lld\\n\",(long long)(used));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Two separate two-edge paths share only root."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(total symbols) build time and nodes for fixed alphabet.",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Shared prefix",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12,13};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);std::cout<<(used)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Root, prefix 1, and two leaf nodes."
+            },
+            {
+              "label": "No shared first symbol",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12,23};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);std::cout<<(used)<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Two separate two-edge paths share only root."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(total symbols) build time and nodes for fixed alphabet.",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Shared prefix",
+              "code": "a=[12,13]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(len(ch))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Root, prefix 1, and two leaf nodes."
+            },
+            {
+              "label": "No shared first symbol",
+              "code": "a=[12,23]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(len(ch))\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Two separate two-edge paths share only root."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(total symbols) build time and nodes for fixed alphabet.",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Shared prefix",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12,13};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);System.out.println(used);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Root, prefix 1, and two leaf nodes."
+            },
+            {
+              "label": "No shared first symbol",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12,23};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);System.out.println(used);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Two separate two-edge paths share only root."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.01.v3.practice",
+        "question": "Predict the exact output of \"No shared first symbol\".",
+        "options": [
+          "4",
+          "5",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count edges for shared initial symbols.",
+          "Root is counted once."
+        ],
+        "explanation": "Two separate two-edge paths share only root."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.01.v3.check",
+        "question": "Why can words share storage in a trie?",
+        "options": [
+          "Every word has the same length",
+          "All words become one key",
+          "Common prefixes reuse the same nodes",
+          "Suffixes are always merged"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Count edges for shared initial symbols.",
+          "Root is counted once."
+        ],
+        "explanation": "A trie shares one path for every common prefix. The root represents the empty prefix; each child edge represents one symbol. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw tries for 12,123,13 and count nodes."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.02.v3",
+    "planning_id": "expand.pattern.trie.02",
+    "title": "Insert word",
+    "version": "1.0.0",
+    "skill_id": "dsa.tries",
+    "srs_concept_tag": "dsa.tries",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Insertion traverses the word, creates only absent edges, and marks the terminal node. Inserting an already stored word does not add another terminal under set semantics. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+    "concept_explanation": {
+      "title": "Insert word",
+      "text": "Insertion traverses the word, creates only absent edges, and marks the terminal node. Inserting an already stored word does not add another terminal under set semantics. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Insert word",
+      "Support multiplicity instead of set semantics with a terminal count."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[12]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\ninsert(123);print(count(0))\n",
+      "expected_stdout": "2\n",
+      "explanation": "Insertion traverses the word, creates only absent edges, and marks the terminal node. Inserting an already stored word does not add another terminal under set semantics. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "New extension",
+          "code": "a=[12]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\ninsert(123);print(count(0))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "12 and 123 are both stored."
+        },
+        {
+          "label": "Duplicate",
+          "code": "a=[12]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\ninsert(12);print(count(0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Only one terminal remains."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(L) insertion; count fixture visits all nodes.",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "New extension",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[1]={12};int n=1;\nfor(int i=0;i<n;i++)insert(a[i]);insert(123);printf(\"%lld\\n\",(long long)(count(0)));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "12 and 123 are both stored."
+            },
+            {
+              "label": "Duplicate",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[1]={12};int n=1;\nfor(int i=0;i<n;i++)insert(a[i]);insert(12);printf(\"%lld\\n\",(long long)(count(0)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only one terminal remains."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(L) insertion; count fixture visits all nodes.",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "New extension",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);insert(123);std::cout<<(count(0))<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "12 and 123 are both stored."
+            },
+            {
+              "label": "Duplicate",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);insert(12);std::cout<<(count(0))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only one terminal remains."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(L) insertion; count fixture visits all nodes.",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "New extension",
+              "code": "a=[12]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\ninsert(123);print(count(0))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "12 and 123 are both stored."
+            },
+            {
+              "label": "Duplicate",
+              "code": "a=[12]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\ninsert(12);print(count(0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only one terminal remains."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(L) insertion; count fixture visits all nodes.",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "New extension",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);insert(123);System.out.println(count(0));\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "12 and 123 are both stored."
+            },
+            {
+              "label": "Duplicate",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);insert(12);System.out.println(count(0));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Only one terminal remains."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.02.v3.practice",
+        "question": "Predict the exact output of \"Duplicate\".",
+        "options": [
+          "2",
+          "No output",
+          "1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Follow existing prefix nodes.",
+          "Mark the last node terminal."
+        ],
+        "explanation": "Only one terminal remains."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.02.v3.check",
+        "question": "When is a new node allocated?",
+        "options": [
+          "For every symbol regardless of path",
+          "Only at the root",
+          "Only on duplicate insertion",
+          "When the required child edge is missing"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Follow existing prefix nodes.",
+          "Mark the last node terminal."
+        ],
+        "explanation": "Insertion traverses the word, creates only absent edges, and marks the terminal node. Inserting an already stored word does not add another terminal under set semantics. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Support multiplicity instead of set semantics with a terminal count."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.03.v3",
+    "planning_id": "expand.pattern.trie.03",
+    "title": "Exact search",
+    "version": "1.0.0",
+    "skill_id": "dsa.tries",
+    "srs_concept_tag": "dsa.tries",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Exact lookup must find the complete path and a terminal marker at its end. A path that exists only because a longer word was inserted is not an exact match. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+    "concept_explanation": {
+      "title": "Exact search",
+      "text": "Exact lookup must find the complete path and a terminal marker at its end. A path that exists only because a longer word was inserted is not an exact match. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exact search",
+      "Test missing word, stored prefix, and extension of a word."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(123);print(int(p>=0 and end[p]))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Exact lookup must find the complete path and a terminal marker at its end. A path that exists only because a longer word was inserted is not an exact match. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Stored word",
+          "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(123);print(int(p>=0 and end[p]))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "The terminal exists."
+        },
+        {
+          "label": "Prefix only",
+          "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(int(p>=0 and end[p]))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "12 is a path but not a terminal."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(L) lookup with fixed alphabet.",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Stored word",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={123,21};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(123,0);printf(\"%lld\\n\",(long long)(p>=0&&end[p]?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The terminal exists."
+            },
+            {
+              "label": "Prefix only",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={123,21};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0);printf(\"%lld\\n\",(long long)(p>=0&&end[p]?1:0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "12 is a path but not a terminal."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(L) lookup with fixed alphabet.",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Stored word",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={123,21};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(123,0);std::cout<<(p>=0&&end[p]?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The terminal exists."
+            },
+            {
+              "label": "Prefix only",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={123,21};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0);std::cout<<(p>=0&&end[p]?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "12 is a path but not a terminal."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(L) lookup with fixed alphabet.",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Stored word",
+              "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(123);print(int(p>=0 and end[p]))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The terminal exists."
+            },
+            {
+              "label": "Prefix only",
+              "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(int(p>=0 and end[p]))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "12 is a path but not a terminal."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(L) lookup with fixed alphabet.",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Stored word",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={123,21};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(123,false);System.out.println(p>=0&&end[p]!=0?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "The terminal exists."
+            },
+            {
+              "label": "Prefix only",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={123,21};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,false);System.out.println(p>=0&&end[p]!=0?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "12 is a path but not a terminal."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.03.v3.practice",
+        "question": "Predict the exact output of \"Prefix only\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Find all symbols.",
+          "Check terminal separately."
+        ],
+        "explanation": "12 is a path but not a terminal."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.03.v3.check",
+        "question": "What establishes an exact match?",
+        "options": [
+          "Complete path and terminal flag",
+          "Any prefix path",
+          "Root exists",
+          "Only first symbol matches"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Find all symbols.",
+          "Check terminal separately."
+        ],
+        "explanation": "Exact lookup must find the complete path and a terminal marker at its end. A path that exists only because a longer word was inserted is not an exact match. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test missing word, stored prefix, and extension of a word."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.04.v3",
+    "planning_id": "expand.pattern.trie.04",
+    "title": "Prefix search",
+    "version": "1.0.0",
+    "skill_id": "dsa.tries",
+    "srs_concept_tag": "dsa.tries",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Prefix lookup requires only a path for the requested symbols, not a terminal flag. It answers whether some stored word begins with that prefix. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+    "concept_explanation": {
+      "title": "Prefix search",
+      "text": "Prefix lookup requires only a path for the requested symbols, not a terminal flag. It answers whether some stored word begins with that prefix. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prefix search",
+      "Compare prefix and exact queries for every prefix of 123."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(int(path(12)>=0))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Prefix lookup requires only a path for the requested symbols, not a terminal flag. It answers whether some stored word begins with that prefix. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Prefix exists",
+          "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(int(path(12)>=0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "123 starts with 12."
+        },
+        {
+          "label": "Missing prefix",
+          "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(int(path(13)>=0))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No edge follows 1 with 3."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(L) prefix lookup.",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Prefix exists",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={123,21};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);printf(\"%lld\\n\",(long long)(path(12,0)>=0?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "123 starts with 12."
+            },
+            {
+              "label": "Missing prefix",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={123,21};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);printf(\"%lld\\n\",(long long)(path(13,0)>=0?1:0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge follows 1 with 3."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(L) prefix lookup.",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Prefix exists",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={123,21};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);std::cout<<(path(12,0)>=0?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "123 starts with 12."
+            },
+            {
+              "label": "Missing prefix",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={123,21};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);std::cout<<(path(13,0)>=0?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge follows 1 with 3."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(L) prefix lookup.",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Prefix exists",
+              "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(int(path(12)>=0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "123 starts with 12."
+            },
+            {
+              "label": "Missing prefix",
+              "code": "a=[123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\nprint(int(path(13)>=0))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge follows 1 with 3."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(L) prefix lookup.",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Prefix exists",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={123,21};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);System.out.println(path(12,false)>=0?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "123 starts with 12."
+            },
+            {
+              "label": "Missing prefix",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={123,21};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);System.out.println(path(13,false)>=0?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No edge follows 1 with 3."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.04.v3.practice",
+        "question": "Predict the exact output of \"Missing prefix\".",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Prefix may be shorter than stored words.",
+          "Exact search adds a terminal test."
+        ],
+        "explanation": "No edge follows 1 with 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.04.v3.check",
+        "question": "Must a prefix-search result end at a terminal node?",
+        "options": [
+          "Yes always",
+          "No, any complete prefix path suffices",
+          "Only if path length is one",
+          "Only if trie has one word"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Prefix may be shorter than stored words.",
+          "Exact search adds a terminal test."
+        ],
+        "explanation": "Prefix lookup requires only a path for the requested symbols, not a terminal flag. It answers whether some stored word begins with that prefix. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare prefix and exact queries for every prefix of 123."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.05.v3",
+    "planning_id": "expand.pattern.trie.05",
+    "title": "End marker",
+    "version": "1.0.0",
+    "skill_id": "dsa.tries",
+    "srs_concept_tag": "dsa.tries",
+    "domain": "dsa",
+    "language": "python",
+    "description": "The terminal marker is independent of child existence. A word can end at an internal node when it is also a prefix of a longer stored word. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+    "concept_explanation": {
+      "title": "End marker",
+      "text": "The terminal marker is independent of child existence. A word can end at an internal node when it is also a prefix of a longer stored word. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "End marker",
+      "Represent a word that is a prefix of two other words."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(int(end[p]),len(ch[p]))\n",
+      "expected_stdout": "1 1\n",
+      "explanation": "The terminal marker is independent of child existence. A word can end at an internal node when it is also a prefix of a longer stored word. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Both stored",
+          "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(int(end[p]),len(ch[p]))\n",
+          "illustrative_output": "1 1\n",
+          "reasoning": "12 is terminal and has a child."
+        },
+        {
+          "label": "Only extension",
+          "code": "a=[123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(int(end[p]),len(ch[p]))\n",
+          "illustrative_output": "0 1\n",
+          "reasoning": "12 is not terminal but still has a child."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(L) path plus fixed alphabet inspection.",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Both stored",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={12,123};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0),c=0;for(int i=0;i<3;i++)if(ch[p][i])c++;printf(\"%lld %lld\\n\",(long long)(end[p]),(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "12 is terminal and has a child."
+            },
+            {
+              "label": "Only extension",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[1]={123};int n=1;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0),c=0;for(int i=0;i<3;i++)if(ch[p][i])c++;printf(\"%lld %lld\\n\",(long long)(end[p]),(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "12 is not terminal but still has a child."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(L) path plus fixed alphabet inspection.",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Both stored",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12,123};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0),c=0;for(int i=0;i<3;i++)if(ch[p][i])c++;std::cout<<(end[p])<<\" \"<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "12 is terminal and has a child."
+            },
+            {
+              "label": "Only extension",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={123};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0),c=0;for(int i=0;i<3;i++)if(ch[p][i])c++;std::cout<<(end[p])<<\" \"<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "12 is not terminal but still has a child."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(L) path plus fixed alphabet inspection.",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Both stored",
+              "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(int(end[p]),len(ch[p]))\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "12 is terminal and has a child."
+            },
+            {
+              "label": "Only extension",
+              "code": "a=[123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(int(end[p]),len(ch[p]))\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "12 is not terminal but still has a child."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(L) path plus fixed alphabet inspection.",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Both stored",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12,123};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,false),c=0;for(int v:ch[p])if(v!=0)c++;System.out.println((end[p])+\" \"+(c));\n}}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "12 is terminal and has a child."
+            },
+            {
+              "label": "Only extension",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={123};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,false),c=0;for(int v:ch[p])if(v!=0)c++;System.out.println((end[p])+\" \"+(c));\n}}\n",
+              "illustrative_output": "0 1\n",
+              "reasoning": "12 is not terminal but still has a child."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.05.v3.practice",
+        "question": "Predict the exact output of \"Only extension\".",
+        "options": [
+          "1 1",
+          "0 1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Children and terminal flag are separate.",
+          "12 and 123 may both exist."
+        ],
+        "explanation": "12 is not terminal but still has a child."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.05.v3.check",
+        "question": "Can an internal trie node represent a complete word?",
+        "options": [
+          "No, only leaves can be words",
+          "Only root can be a word",
+          "Yes, if its terminal marker is set",
+          "Only nodes with three children"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Children and terminal flag are separate.",
+          "12 and 123 may both exist."
+        ],
+        "explanation": "The terminal marker is independent of child existence. A word can end at an internal node when it is also a prefix of a longer stored word. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Represent a word that is a prefix of two other words."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.06.v3",
+    "planning_id": "expand.pattern.trie.06",
+    "title": "Delete word",
+    "version": "1.0.0",
+    "skill_id": "dsa.tries",
+    "srs_concept_tag": "dsa.tries",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Logical deletion clears the terminal flag without destroying shared prefixes. A physical pruning implementation may remove a node only if it is nonterminal and has no children. This fixture uses logical deletion. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+    "concept_explanation": {
+      "title": "Delete word",
+      "text": "Logical deletion clears the terminal flag without destroying shared prefixes. A physical pruning implementation may remove a node only if it is nonterminal and has no children. This fixture uses logical deletion. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Delete word",
+      "Implement bottom-up pruning and test deletion of a shared prefix."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12)\nif p>=0:end[p]=False\nprint(count(0))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Logical deletion clears the terminal flag without destroying shared prefixes. A physical pruning implementation may remove a node only if it is nonterminal and has no children. This fixture uses logical deletion. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Delete prefix word",
+          "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12)\nif p>=0:end[p]=False\nprint(count(0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "123 remains stored."
+        },
+        {
+          "label": "Delete absent",
+          "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(13)\nif p>=0:end[p]=False\nprint(count(0))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "No stored word changes."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(L) logical deletion; count fixture O(nodes).",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Delete prefix word",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={12,123};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0);if(p>=0)end[p]=0;printf(\"%lld\\n\",(long long)(count(0)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "123 remains stored."
+            },
+            {
+              "label": "Delete absent",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[2]={12,123};int n=2;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(13,0);if(p>=0)end[p]=0;printf(\"%lld\\n\",(long long)(count(0)));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "No stored word changes."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(L) logical deletion; count fixture O(nodes).",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Delete prefix word",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12,123};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0);if(p>=0)end[p]=0;std::cout<<(count(0))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "123 remains stored."
+            },
+            {
+              "label": "Delete absent",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12,123};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(13,0);if(p>=0)end[p]=0;std::cout<<(count(0))<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "No stored word changes."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(L) logical deletion; count fixture O(nodes).",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Delete prefix word",
+              "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12)\nif p>=0:end[p]=False\nprint(count(0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "123 remains stored."
+            },
+            {
+              "label": "Delete absent",
+              "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(13)\nif p>=0:end[p]=False\nprint(count(0))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "No stored word changes."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(L) logical deletion; count fixture O(nodes).",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Delete prefix word",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12,123};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,false);if(p>=0)end[p]=0;System.out.println(count(0));\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "123 remains stored."
+            },
+            {
+              "label": "Delete absent",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12,123};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(13,false);if(p>=0)end[p]=0;System.out.println(count(0));\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "No stored word changes."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.06.v3.practice",
+        "question": "Predict the exact output of \"Delete absent\".",
+        "options": [
+          "1",
+          "No output",
+          "2",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Longer words may share this path.",
+          "Clear terminal first."
+        ],
+        "explanation": "No stored word changes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.06.v3.check",
+        "question": "When is physical pruning of a node safe?",
+        "options": [
+          "Whenever a prefix word is deleted",
+          "Whenever it has one child",
+          "Every time search misses",
+          "When it is nonterminal and has no child"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Longer words may share this path.",
+          "Clear terminal first."
+        ],
+        "explanation": "Logical deletion clears the terminal flag without destroying shared prefixes. A physical pruning implementation may remove a node only if it is nonterminal and has no children. This fixture uses logical deletion. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement bottom-up pruning and test deletion of a shared prefix."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.07.v3",
+    "planning_id": "expand.pattern.trie.07",
+    "title": "Autocomplete",
+    "version": "1.0.0",
+    "skill_id": "dsa.tries",
+    "srs_concept_tag": "dsa.tries",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Autocomplete first locates the prefix node, then traverses descendants to enumerate terminal completions. Counting terminals in that subtree gives the number of matches; producing actual words additionally costs their output size. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+    "concept_explanation": {
+      "title": "Autocomplete",
+      "text": "Autocomplete first locates the prefix node, then traverses descendants to enumerate terminal completions. Counting terminals in that subtree gives the number of matches; producing actual words additionally costs their output size. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Autocomplete",
+      "Emit lexicographically ordered completions with an explicit limit."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[12,123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(count(p) if p>=0 else 0)\n",
+      "expected_stdout": "2\n",
+      "explanation": "Autocomplete first locates the prefix node, then traverses descendants to enumerate terminal completions. Counting terminals in that subtree gives the number of matches; producing actual words additionally costs their output size. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two completions",
+          "code": "a=[12,123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(count(p) if p>=0 else 0)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "12 and 123 match."
+        },
+        {
+          "label": "Missing",
+          "code": "a=[12,123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(31);print(count(p) if p>=0 else 0)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No prefix subtree exists."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(L+visited subtree nodes), plus emitted word characters.",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two completions",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[3]={12,123,21};int n=3;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0);printf(\"%lld\\n\",(long long)(p>=0?count(p):0));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "12 and 123 match."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(void){int a[3]={12,123,21};int n=3;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(31,0);printf(\"%lld\\n\",(long long)(p>=0?count(p):0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No prefix subtree exists."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(L+visited subtree nodes), plus emitted word characters.",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two completions",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12,123,21};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,0);std::cout<<(p>=0?count(p):0)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "12 and 123 match."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\nstatic int ch[64][3],end[64],used=1;\nstatic int digits(int x,int*d){int n=0;while(x){d[n++]=x%10-1;x/=10;}return n;}\nstatic int path(int x,int add){int d[16],n=digits(x,d),p=0;for(int i=n-1;i>=0;i--){int v=d[i];if(!ch[p][v]){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,1)]=1;}\nstatic int count(int p){int c=end[p];for(int i=0;i<3;i++)if(ch[p][i])c+=count(ch[p][i]);return c;}\nint main(){std::vector<int> a={12,123,21};int n=(int)a.size();\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(31,0);std::cout<<(p>=0?count(p):0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No prefix subtree exists."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(L+visited subtree nodes), plus emitted word characters.",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two completions",
+              "code": "a=[12,123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(count(p) if p>=0 else 0)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "12 and 123 match."
+            },
+            {
+              "label": "Missing",
+              "code": "a=[12,123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(31);print(count(p) if p>=0 else 0)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No prefix subtree exists."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(L+visited subtree nodes), plus emitted word characters.",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two completions",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12,123,21};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(12,false);System.out.println(p>=0?count(p):0);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "12 and 123 match."
+            },
+            {
+              "label": "Missing",
+              "code": "import java.util.*;\npublic class Main{static int[][] ch=new int[64][3];static int[] end=new int[64];static int used=1;\nstatic int path(int x,boolean add){String s=Integer.toString(x);int p=0;for(int i=0;i<s.length();i++){int v=s.charAt(i)-'1';if(ch[p][v]==0){if(!add)return -1;ch[p][v]=used++;}p=ch[p][v];}return p;}\nstatic void insert(int x){end[path(x,true)]=1;}static int count(int p){int c=end[p];for(int v:ch[p])if(v!=0)c+=count(v);return c;}\npublic static void main(String[] args){int[] a={12,123,21};int n=a.length;\nfor(int i=0;i<n;i++)insert(a[i]);int p=path(31,false);System.out.println(p>=0?count(p):0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No prefix subtree exists."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.07.v3.practice",
+        "question": "Predict the exact output of \"Missing\".",
+        "options": [
+          "2",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Find prefix path first.",
+          "Only descendants can extend it."
+        ],
+        "explanation": "No prefix subtree exists."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.07.v3.check",
+        "question": "Where should completion traversal start?",
+        "options": [
+          "At the node representing the requested prefix",
+          "Always root regardless of prefix",
+          "At an arbitrary leaf",
+          "At the longest stored word"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Find prefix path first.",
+          "Only descendants can extend it."
+        ],
+        "explanation": "Autocomplete first locates the prefix node, then traverses descendants to enumerate terminal completions. Counting terminals in that subtree gives the number of matches; producing actual words additionally costs their output size. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Emit lexicographically ordered completions with an explicit limit."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.08.v3",
+    "planning_id": "expand.pattern.trie.08",
+    "title": "Naive matching",
+    "version": "1.0.0",
+    "skill_id": "dsa.strings",
+    "srs_concept_tag": "dsa.strings",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Naive pattern matching tests each possible start and compares pattern symbols until a mismatch. This fixture uses a two-symbol pattern [ARG,ARG2], counting overlapping matches.",
+    "concept_explanation": {
+      "title": "Naive matching",
+      "text": "Naive pattern matching tests each possible start and compares pattern symbols until a mismatch. This fixture uses a two-symbol pattern [ARG,ARG2], counting overlapping matches."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Naive matching",
+      "Generalize to arbitrary pattern length, including empty pattern policy."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,1,1]\nn=len(a)\nprint(sum(a[i]==1 and a[i+1]==1 for i in range(n-1)))\n",
+      "expected_stdout": "2\n",
+      "explanation": "Naive pattern matching tests each possible start and compares pattern symbols until a mismatch. This fixture uses a two-symbol pattern [ARG,ARG2], counting overlapping matches.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Overlaps",
+          "code": "a=[1,1,1]\nn=len(a)\nprint(sum(a[i]==1 and a[i+1]==1 for i in range(n-1)))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Starts 0 and 1 both match."
+        },
+        {
+          "label": "Missing",
+          "code": "a=[1,2,1]\nn=len(a)\nprint(sum(a[i]==2 and a[i+1]==2 for i in range(n-1)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No [2,2] occurs."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(n*m) general naive matching, O(1) state.",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Overlaps",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,1,1};int n=3;\nint c=0;for(int i=0;i+1<n;i++)if(a[i]==1&&a[i+1]==1)c++;printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Starts 0 and 1 both match."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,1};int n=3;\nint c=0;for(int i=0;i+1<n;i++)if(a[i]==2&&a[i+1]==2)c++;printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No [2,2] occurs."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(n*m) general naive matching, O(1) state.",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Overlaps",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,1,1};int n=(int)a.size();\nint c=0;for(int i=0;i+1<n;i++)if(a[i]==1&&a[i+1]==1)c++;std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Starts 0 and 1 both match."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1};int n=(int)a.size();\nint c=0;for(int i=0;i+1<n;i++)if(a[i]==2&&a[i+1]==2)c++;std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No [2,2] occurs."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(n*m) general naive matching, O(1) state.",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Overlaps",
+              "code": "a=[1,1,1]\nn=len(a)\nprint(sum(a[i]==1 and a[i+1]==1 for i in range(n-1)))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Starts 0 and 1 both match."
+            },
+            {
+              "label": "Missing",
+              "code": "a=[1,2,1]\nn=len(a)\nprint(sum(a[i]==2 and a[i+1]==2 for i in range(n-1)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No [2,2] occurs."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(n*m) general naive matching, O(1) state.",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Overlaps",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,1,1};int n=a.length;\nint c=0;for(int i=0;i+1<n;i++)if(a[i]==1&&a[i+1]==1)c++;System.out.println(c);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Starts 0 and 1 both match."
+            },
+            {
+              "label": "Missing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1};int n=a.length;\nint c=0;for(int i=0;i+1<n;i++)if(a[i]==2&&a[i+1]==2)c++;System.out.println(c);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No [2,2] occurs."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.08.v3.practice",
+        "question": "Predict the exact output of \"Missing\".",
+        "options": [
+          "0",
+          "2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The complete pattern must fit.",
+          "Overlapping matches may be valid."
+        ],
+        "explanation": "No [2,2] occurs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.08.v3.check",
+        "question": "Which starts must be considered for pattern length m?",
+        "options": [
+          "0 through n inclusive",
+          "0 through n-m inclusive",
+          "Only nonoverlapping starts",
+          "Only starts divisible by m"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The complete pattern must fit.",
+          "Overlapping matches may be valid."
+        ],
+        "explanation": "Naive pattern matching tests each possible start and compares pattern symbols until a mismatch. This fixture uses a two-symbol pattern [ARG,ARG2], counting overlapping matches."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generalize to arbitrary pattern length, including empty pattern policy."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.09.v3",
+    "planning_id": "expand.pattern.trie.09",
+    "title": "KMP prefix function",
+    "version": "1.0.0",
+    "skill_id": "dsa.strings",
+    "srs_concept_tag": "dsa.strings",
+    "domain": "dsa",
+    "language": "python",
+    "description": "KMP prefix function pi[i] is the longest proper prefix of pattern[0:i+1] that is also a suffix. On mismatch, fall back to pi[j-1] rather than restarting from zero; this reuses known border information.",
+    "concept_explanation": {
+      "title": "KMP prefix function",
+      "text": "KMP prefix function pi[i] is the longest proper prefix of pattern[0:i+1] that is also a suffix. On mismatch, fall back to pi[j-1] rather than restarting from zero; this reuses known border information."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "KMP prefix function",
+      "Use the prefix function to search a text with overlapping matches."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,1,2,1]\nn=len(a)\np=[0]*n\nfor i in range(1,n):\n    j=p[i-1]\n    while j and a[i]!=a[j]:j=p[j-1]\n    if a[i]==a[j]:j+=1\n    p[i]=j\nprint(*p)\n",
+      "expected_stdout": "0 0 1 2 3\n",
+      "explanation": "KMP prefix function pi[i] is the longest proper prefix of pattern[0:i+1] that is also a suffix. On mismatch, fall back to pi[j-1] rather than restarting from zero; this reuses known border information.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated pattern",
+          "code": "a=[1,2,1,2,1]\nn=len(a)\np=[0]*n\nfor i in range(1,n):\n    j=p[i-1]\n    while j and a[i]!=a[j]:j=p[j-1]\n    if a[i]==a[j]:j+=1\n    p[i]=j\nprint(*p)\n",
+          "illustrative_output": "0 0 1 2 3\n",
+          "reasoning": "Borders grow to lengths 1,2,3."
+        },
+        {
+          "label": "Constant symbols",
+          "code": "a=[2,2,2]\nn=len(a)\np=[0]*n\nfor i in range(1,n):\n    j=p[i-1]\n    while j and a[i]!=a[j]:j=p[j-1]\n    if a[i]==a[j]:j+=1\n    p[i]=j\nprint(*p)\n",
+          "illustrative_output": "0 1 2\n",
+          "reasoning": "Every longer prefix has one shorter border."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "int array for prefix lengths",
+          "library": "int array for prefix lengths",
+          "complexity": "O(m) prefix construction and O(m) storage.",
+          "pitfall": "Check j>0 before fallback.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated pattern",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,1,2,1};int n=5;\nint p[32]={0};for(int i=1;i<n;i++){int j=p[i-1];while(j>0&&a[i]!=a[j])j=p[j-1];if(a[i]==a[j])j++;p[i]=j;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)p[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 0 1 2 3\n",
+              "reasoning": "Borders grow to lengths 1,2,3."
+            },
+            {
+              "label": "Constant symbols",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,2};int n=3;\nint p[32]={0};for(int i=1;i<n;i++){int j=p[i-1];while(j>0&&a[i]!=a[j])j=p[j-1];if(a[i]==a[j])j++;p[i]=j;}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)p[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 1 2\n",
+              "reasoning": "Every longer prefix has one shorter border."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector<int> for prefix lengths",
+          "library": "vector<int> for prefix lengths",
+          "complexity": "O(m) prefix construction and O(m) storage.",
+          "pitfall": "Do not confuse prefix length and index.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated pattern",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,2,1};int n=(int)a.size();\nint p[32]={0};for(int i=1;i<n;i++){int j=p[i-1];while(j>0&&a[i]!=a[j])j=p[j-1];if(a[i]==a[j])j++;p[i]=j;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<p[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 0 1 2 3\n",
+              "reasoning": "Borders grow to lengths 1,2,3."
+            },
+            {
+              "label": "Constant symbols",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,2};int n=(int)a.size();\nint p[32]={0};for(int i=1;i<n;i++){int j=p[i-1];while(j>0&&a[i]!=a[j])j=p[j-1];if(a[i]==a[j])j++;p[i]=j;}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<p[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 1 2\n",
+              "reasoning": "Every longer prefix has one shorter border."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list for prefix lengths",
+          "library": "list for prefix lengths",
+          "complexity": "O(m) prefix construction and O(m) storage.",
+          "pitfall": "A border must be proper.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated pattern",
+              "code": "a=[1,2,1,2,1]\nn=len(a)\np=[0]*n\nfor i in range(1,n):\n    j=p[i-1]\n    while j and a[i]!=a[j]:j=p[j-1]\n    if a[i]==a[j]:j+=1\n    p[i]=j\nprint(*p)\n",
+              "illustrative_output": "0 0 1 2 3\n",
+              "reasoning": "Borders grow to lengths 1,2,3."
+            },
+            {
+              "label": "Constant symbols",
+              "code": "a=[2,2,2]\nn=len(a)\np=[0]*n\nfor i in range(1,n):\n    j=p[i-1]\n    while j and a[i]!=a[j]:j=p[j-1]\n    if a[i]==a[j]:j+=1\n    p[i]=j\nprint(*p)\n",
+              "illustrative_output": "0 1 2\n",
+              "reasoning": "Every longer prefix has one shorter border."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] for prefix lengths",
+          "library": "int[] for prefix lengths",
+          "complexity": "O(m) prefix construction and O(m) storage.",
+          "pitfall": "Avoid indexing p[-1].",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated pattern",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,2,1};int n=a.length;\nint[] p=new int[32];for(int i=1;i<n;i++){int j=p[i-1];while(j>0&&a[i]!=a[j])j=p[j-1];if(a[i]==a[j])j++;p[i]=j;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(p[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 0 1 2 3\n",
+              "reasoning": "Borders grow to lengths 1,2,3."
+            },
+            {
+              "label": "Constant symbols",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,2};int n=a.length;\nint[] p=new int[32];for(int i=1;i<n;i++){int j=p[i-1];while(j>0&&a[i]!=a[j])j=p[j-1];if(a[i]==a[j])j++;p[i]=j;}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(p[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 1 2\n",
+              "reasoning": "Every longer prefix has one shorter border."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.09.v3.practice",
+        "question": "Predict the exact output of \"Constant symbols\".",
+        "options": [
+          "0 0 1 2 3",
+          "0 1 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Proper excludes the full prefix.",
+          "Fallback follows earlier borders."
+        ],
+        "explanation": "Every longer prefix has one shorter border."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.09.v3.check",
+        "question": "What does pi[i] measure?",
+        "options": [
+          "Number of repeated symbols anywhere",
+          "Longest complete suffix only",
+          "Longest proper prefix also a suffix of prefix ending at i",
+          "The first mismatch index"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Proper excludes the full prefix.",
+          "Fallback follows earlier borders."
+        ],
+        "explanation": "KMP prefix function pi[i] is the longest proper prefix of pattern[0:i+1] that is also a suffix. On mismatch, fall back to pi[j-1] rather than restarting from zero; this reuses known border information."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use the prefix function to search a text with overlapping matches."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.10.v3",
+    "planning_id": "expand.pattern.trie.10",
+    "title": "Rolling hash collisions",
+    "version": "1.0.0",
+    "skill_id": "dsa.string_hashing",
+    "srs_concept_tag": "dsa.string_hashing",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Rolling hashes can collide: different windows may share the same residue. Here two-digit keys use base 10 modulo 7. A hash hit is only a candidate; exact comparison eliminates false matches.",
+    "concept_explanation": {
+      "title": "Rolling hash collisions",
+      "text": "Rolling hashes can collide: different windows may share the same residue. Here two-digit keys use base 10 modulo 7. A hash hit is only a candidate; exact comparison eliminates false matches."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Rolling hash collisions",
+      "Implement rolling update and verify collisions with a small modulus."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,1,9]\nn=len(a)\nx,y=a[:2],a[2:];print(int((10*x[0]+x[1])%7==(10*y[0]+y[1])%7),int(x==y))\n",
+      "expected_stdout": "1 0\n",
+      "explanation": "Rolling hashes can collide: different windows may share the same residue. Here two-digit keys use base 10 modulo 7. A hash hit is only a candidate; exact comparison eliminates false matches.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Collision",
+          "code": "a=[1,2,1,9]\nn=len(a)\nx,y=a[:2],a[2:];print(int((10*x[0]+x[1])%7==(10*y[0]+y[1])%7),int(x==y))\n",
+          "illustrative_output": "1 0\n",
+          "reasoning": "12 and 19 both hash to 5 but differ."
+        },
+        {
+          "label": "Equal",
+          "code": "a=[2,3,2,3]\nn=len(a)\nx,y=a[:2],a[2:];print(int((10*x[0]+x[1])%7==(10*y[0]+y[1])%7),int(x==y))\n",
+          "illustrative_output": "1 1\n",
+          "reasoning": "Both hashes and values match."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(1) fixed window hash/verification; general verification O(m).",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Collision",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,1,9};int n=4;\nint h1=(10*a[0]+a[1])%7,h2=(10*a[2]+a[3])%7;printf(\"%lld %lld\\n\",(long long)(h1==h2?1:0),(long long)(a[0]==a[2]&&a[1]==a[3]?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1 0\n",
+              "reasoning": "12 and 19 both hash to 5 but differ."
+            },
+            {
+              "label": "Equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,3,2,3};int n=4;\nint h1=(10*a[0]+a[1])%7,h2=(10*a[2]+a[3])%7;printf(\"%lld %lld\\n\",(long long)(h1==h2?1:0),(long long)(a[0]==a[2]&&a[1]==a[3]?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both hashes and values match."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(1) fixed window hash/verification; general verification O(m).",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Collision",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,9};int n=(int)a.size();\nint h1=(10*a[0]+a[1])%7,h2=(10*a[2]+a[3])%7;std::cout<<(h1==h2?1:0)<<\" \"<<(a[0]==a[2]&&a[1]==a[3]?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1 0\n",
+              "reasoning": "12 and 19 both hash to 5 but differ."
+            },
+            {
+              "label": "Equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,3,2,3};int n=(int)a.size();\nint h1=(10*a[0]+a[1])%7,h2=(10*a[2]+a[3])%7;std::cout<<(h1==h2?1:0)<<\" \"<<(a[0]==a[2]&&a[1]==a[3]?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both hashes and values match."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(1) fixed window hash/verification; general verification O(m).",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Collision",
+              "code": "a=[1,2,1,9]\nn=len(a)\nx,y=a[:2],a[2:];print(int((10*x[0]+x[1])%7==(10*y[0]+y[1])%7),int(x==y))\n",
+              "illustrative_output": "1 0\n",
+              "reasoning": "12 and 19 both hash to 5 but differ."
+            },
+            {
+              "label": "Equal",
+              "code": "a=[2,3,2,3]\nn=len(a)\nx,y=a[:2],a[2:];print(int((10*x[0]+x[1])%7==(10*y[0]+y[1])%7),int(x==y))\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both hashes and values match."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(1) fixed window hash/verification; general verification O(m).",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Collision",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,9};int n=a.length;\nint h1=(10*a[0]+a[1])%7,h2=(10*a[2]+a[3])%7;System.out.println((h1==h2?1:0)+\" \"+(a[0]==a[2]&&a[1]==a[3]?1:0));\n}}\n",
+              "illustrative_output": "1 0\n",
+              "reasoning": "12 and 19 both hash to 5 but differ."
+            },
+            {
+              "label": "Equal",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,3,2,3};int n=a.length;\nint h1=(10*a[0]+a[1])%7,h2=(10*a[2]+a[3])%7;System.out.println((h1==h2?1:0)+\" \"+(a[0]==a[2]&&a[1]==a[3]?1:0));\n}}\n",
+              "illustrative_output": "1 1\n",
+              "reasoning": "Both hashes and values match."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.10.v3.practice",
+        "question": "Predict the exact output of \"Equal\".",
+        "options": [
+          "1 0",
+          "No output",
+          "1 1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A modular hash compresses many possible values.",
+          "Different values can share a residue."
+        ],
+        "explanation": "Both hashes and values match."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.10.v3.check",
+        "question": "What should follow a hash equality in exact pattern search?",
+        "options": [
+          "Declare a guaranteed match",
+          "Delete the window",
+          "Assume hashes never collide",
+          "Verify the actual symbols"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A modular hash compresses many possible values.",
+          "Different values can share a residue."
+        ],
+        "explanation": "Rolling hashes can collide: different windows may share the same residue. Here two-digit keys use base 10 modulo 7. A hash hit is only a candidate; exact comparison eliminates false matches."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement rolling update and verify collisions with a small modulus."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.trie.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.trie.11.v3",
+    "planning_id": "expand.pattern.trie.11",
+    "title": "Z function",
+    "version": "1.0.0",
+    "skill_id": "dsa.strings",
+    "srs_concept_tag": "dsa.strings",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Z[i] is the longest prefix of the whole sequence matching the suffix beginning at i. Maintain [l,r) as a matched prefix window; reuse Z[i-l] within it, then extend by direct comparisons.",
+    "concept_explanation": {
+      "title": "Z function",
+      "text": "Z[i] is the longest prefix of the whole sequence matching the suffix beginning at i. Maintain [l,r) as a matched prefix window; reuse Z[i-l] within it, then extend by direct comparisons."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Z function",
+      "Use a unique separator to combine pattern and text for Z-based search."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,1,2,1]\nn=len(a)\nz=[0]*n;l=r=0\nfor i in range(1,n):\n    if i<r:z[i]=min(r-i,z[i-l])\n    while i+z[i]<n and a[z[i]]==a[i+z[i]]:z[i]+=1\n    if i+z[i]>r:l,r=i,i+z[i]\nprint(*z)\n",
+      "expected_stdout": "0 0 3 0 1\n",
+      "explanation": "Z[i] is the longest prefix of the whole sequence matching the suffix beginning at i. Maintain [l,r) as a matched prefix window; reuse Z[i-l] within it, then extend by direct comparisons.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated",
+          "code": "a=[1,2,1,2,1]\nn=len(a)\nz=[0]*n;l=r=0\nfor i in range(1,n):\n    if i<r:z[i]=min(r-i,z[i-l])\n    while i+z[i]<n and a[z[i]]==a[i+z[i]]:z[i]+=1\n    if i+z[i]>r:l,r=i,i+z[i]\nprint(*z)\n",
+          "illustrative_output": "0 0 3 0 1\n",
+          "reasoning": "Suffix at 2 matches three symbols."
+        },
+        {
+          "label": "Constant",
+          "code": "a=[3,3,3]\nn=len(a)\nz=[0]*n;l=r=0\nfor i in range(1,n):\n    if i<r:z[i]=min(r-i,z[i-l])\n    while i+z[i]<n and a[z[i]]==a[i+z[i]]:z[i]+=1\n    if i+z[i]>r:l,r=i,i+z[i]\nprint(*z)\n",
+          "illustrative_output": "0 2 1\n",
+          "reasoning": "Every suffix matches its full remaining length."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "library": "C17: explicit bounded trie node arena with child indices and terminal flags; no standard trie.",
+          "complexity": "O(n) time and O(n) Z storage.",
+          "pitfall": "Check symbol bounds and node capacity before insertion.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,2,1,2,1};int n=5;\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)z[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 0 3 0 1\n",
+              "reasoning": "Suffix at 2 matches three symbols."
+            },
+            {
+              "label": "Constant",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={3,3,3};int n=3;\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)z[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 2 1\n",
+              "reasoning": "Every suffix matches its full remaining length."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "library": "C++17: trie node arrays or class-owned children; std::string/vector for symbols, explicit ownership for dynamic nodes.",
+          "complexity": "O(n) time and O(n) Z storage.",
+          "pitfall": "Avoid dangling references after growing a vector of nodes.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,1,2,1};int n=(int)a.size();\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<z[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 0 3 0 1\n",
+              "reasoning": "Suffix at 2 matches three symbols."
+            },
+            {
+              "label": "Constant",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,3,3};int n=(int)a.size();\nint z[32]={0};int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<z[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 2 1\n",
+              "reasoning": "Every suffix matches its full remaining length."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "library": "Python: dict-based trie or bounded child table; strings are Unicode code points.",
+          "complexity": "O(n) time and O(n) Z storage.",
+          "pitfall": "A prefix path is not necessarily a stored word.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "a=[1,2,1,2,1]\nn=len(a)\nz=[0]*n;l=r=0\nfor i in range(1,n):\n    if i<r:z[i]=min(r-i,z[i-l])\n    while i+z[i]<n and a[z[i]]==a[i+z[i]]:z[i]+=1\n    if i+z[i]>r:l,r=i,i+z[i]\nprint(*z)\n",
+              "illustrative_output": "0 0 3 0 1\n",
+              "reasoning": "Suffix at 2 matches three symbols."
+            },
+            {
+              "label": "Constant",
+              "code": "a=[3,3,3]\nn=len(a)\nz=[0]*n;l=r=0\nfor i in range(1,n):\n    if i<r:z[i]=min(r-i,z[i-l])\n    while i+z[i]<n and a[z[i]]==a[i+z[i]]:z[i]+=1\n    if i+z[i]>r:l,r=i,i+z[i]\nprint(*z)\n",
+              "illustrative_output": "0 2 1\n",
+              "reasoning": "Every suffix matches its full remaining length."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "library": "Java17: trie nodes with arrays/maps; String uses UTF-16 code units; define symbol encoding.",
+          "complexity": "O(n) time and O(n) Z storage.",
+          "pitfall": "Distinguish end-of-word from absence of children.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,1,2,1};int n=a.length;\nint[] z=new int[32];int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(z[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 0 3 0 1\n",
+              "reasoning": "Suffix at 2 matches three symbols."
+            },
+            {
+              "label": "Constant",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,3,3};int n=a.length;\nint[] z=new int[32];int l=0,r=0;for(int i=1;i<n;i++){if(i<r)z[i]=r-i<z[i-l]?r-i:z[i-l];while(i+z[i]<n&&a[z[i]]==a[i+z[i]])z[i]++;if(i+z[i]>r){l=i;r=i+z[i];}}for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(z[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 2 1\n",
+              "reasoning": "Every suffix matches its full remaining length."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.trie.11.v3.practice",
+        "question": "Predict the exact output of \"Constant\".",
+        "options": [
+          "0 0 3 0 1",
+          "No output",
+          "An error occurs",
+          "0 2 1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare against position zero.",
+          "Reuse the known match window."
+        ],
+        "explanation": "Every suffix matches its full remaining length."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.trie.11.v3.check",
+        "question": "What does Z[i] represent?",
+        "options": [
+          "Length of longest prefix match starting at i",
+          "Length of longest suffix ending at i",
+          "Count of distinct symbols",
+          "Number of trie nodes"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare against position zero.",
+          "Reuse the known match window."
+        ],
+        "explanation": "Z[i] is the longest prefix of the whole sequence matching the suffix beginning at i. Maintain [l,r) as a matched prefix window; reuse Z[i-l] within it, then extend by direct comparisons."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a unique separator to combine pattern and text for Z-based search."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
