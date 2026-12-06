@@ -2923,5 +2923,1430 @@
       "source": "original authored computational thinking curriculum"
     },
     "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.02.v2",
+    "slug": "kinetic.ct.justify.02.v2",
+    "planning_id": "plan.ct.031",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Correctness",
+    "domain": "ct",
+    "description": "Correctness means that for every input satisfying the preconditions, the algorithm terminates and returns an output satisfying the contract.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Correctness",
+      "Prove a first-positive search returns the earliest positive element."
+    ],
+    "concept_explanation": {
+      "title": "Correctness",
+      "text": "Correctness means that for every input satisfying the preconditions, the algorithm terminates and returns an output satisfying the contract. Testing can find violations but cannot by itself prove a universal property over an unbounded domain."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A first-index scan checks elements from left to right. Before each iteration, every earlier index has been rejected.",
+      "explanation": "Returning on a match proves first occurrence. Exhaustion proves absence; the index increases until length."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.02.v2.practice",
+        "question": "Which fact justifies first occurrence?",
+        "options": [
+          "The loop uses an integer",
+          "All earlier positions were rejected",
+          "The array is sorted",
+          "The result is nonnegative"
+        ],
+        "correct_index": 1,
+        "explanation": "Earlier matches cannot have been skipped.",
+        "hints": [
+          "Connect the order to the contract.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.02.v2.check",
+        "question": "If the scan skips the last index, which contract case can fail?",
+        "options": [
+          "Target at last index only",
+          "Empty input only",
+          "All duplicates always",
+          "Target first"
+        ],
+        "correct_index": 0,
+        "explanation": "The scan could incorrectly report absence.",
+        "hints": [
+          "Choose a match in the unvisited region.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Prove a first-positive search returns the earliest positive element."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.03.v2",
+    "slug": "kinetic.ct.justify.03.v2",
+    "planning_id": "expand.ct.justify.03",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Distinguish necessity from sufficiency",
+    "domain": "ct",
+    "description": "A necessary condition must hold for every valid answer, but satisfying it may not be enough.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish necessity from sufficiency",
+      "Identify a necessary condition for a valid pair sum and show why it alone may not suffice."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish necessity from sufficiency",
+      "text": "A necessary condition must hold for every valid answer, but satisfying it may not be enough. A sufficient condition guarantees the desired property. When simplifying an algorithm, check which direction of implication is actually established."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "For integers, divisibility by 6 requires divisibility by 2. Divisibility by 2 alone does not guarantee divisibility by 6.",
+      "explanation": "Eight is even but not divisible by six. Divisibility by both 2 and 3 is sufficient and necessary here."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.03.v2.practice",
+        "question": "Which value disproves the converse?",
+        "options": [
+          "12",
+          "8",
+          "18",
+          "6"
+        ],
+        "correct_index": 1,
+        "explanation": "Eight is divisible by two but not by three.",
+        "hints": [
+          "Find an even integer not divisible by six.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.03.v2.check",
+        "question": "Which test is necessary and sufficient for divisibility by 6?",
+        "options": [
+          "Divisible by both 2 and 3",
+          "Positive only",
+          "Even only",
+          "Divisible by 3 only"
+        ],
+        "correct_index": 0,
+        "explanation": "A multiple of both is a multiple of six.",
+        "hints": [
+          "Use the two relatively prime factors.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Identify a necessary condition for a valid pair sum and show why it alone may not suffice."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.04.v2",
+    "slug": "kinetic.ct.justify.04.v2",
+    "planning_id": "expand.ct.justify.04",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Prove no candidate was skipped",
+    "domain": "ct",
+    "description": "A coverage proof establishes that every candidate required by the contract is considered or safely eliminated.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prove no candidate was skipped",
+      "Prove coverage of all length-k contiguous windows for 1≤k≤n."
+    ],
+    "concept_explanation": {
+      "title": "Prove no candidate was skipped",
+      "text": "A coverage proof establishes that every candidate required by the contract is considered or safely eliminated. For enumeration, show that every candidate maps to a visited iteration. For optimized search, show why removed candidates cannot satisfy the condition."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "For unordered distinct index pairs, iterate i from 0 to n−1 and j from i+1 to n−1.",
+      "explanation": "For any distinct indices, exactly one is smaller. The canonical order puts them in one iteration."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.04.v2.practice",
+        "question": "Which pair is visited for i=1,j=3?",
+        "options": [
+          "(1,1)",
+          "Neither",
+          "(3,1) only",
+          "(1,3)"
+        ],
+        "correct_index": 3,
+        "explanation": "The pair satisfies i<j.",
+        "hints": [
+          "Use the smaller index first.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.04.v2.check",
+        "question": "Why can no valid unordered distinct pair be missed?",
+        "options": [
+          "The loop runs twice",
+          "Every pair has a unique smaller index",
+          "All values are equal",
+          "The array is sorted"
+        ],
+        "correct_index": 1,
+        "explanation": "Its smaller and larger indices select a unique iteration.",
+        "hints": [
+          "Every distinct pair can be ordered.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Prove coverage of all length-k contiguous windows for 1≤k≤n."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.05.v2",
+    "slug": "kinetic.ct.justify.05.v2",
+    "planning_id": "expand.ct.justify.05",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Prove a returned answer is feasible",
+    "domain": "ct",
+    "description": "A feasible answer satisfies the stated constraints.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prove a returned answer is feasible",
+      "Verify the feasibility of a proposed schedule against all resource and ordering constraints."
+    ],
+    "concept_explanation": {
+      "title": "Prove a returned answer is feasible",
+      "text": "A feasible answer satisfies the stated constraints. Feasibility is not necessarily optimality. Verify the candidate against every required condition, including uniqueness, bounds, and the required relation."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Pair-sum task requires distinct valid indices summing to 8. For [4,1,7], candidate (0,0) sums to 8 but repeats an index.",
+      "explanation": "The candidate fails the distinctness requirement. Pair (1,2) is feasible."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.05.v2.practice",
+        "question": "Which candidate is feasible?",
+        "options": [
+          "(1,3)",
+          "(0,0)",
+          "(0,1)",
+          "(1,2)"
+        ],
+        "correct_index": 3,
+        "explanation": "1+7=8 at distinct valid indices.",
+        "hints": [
+          "Check both index validity and sum.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.05.v2.check",
+        "question": "Does finding a feasible pair prove it is the lexicographically first pair?",
+        "options": [
+          "Yes always",
+          "No",
+          "Only for positive numbers",
+          "Only if n=3"
+        ],
+        "correct_index": 1,
+        "explanation": "Feasibility alone does not establish tie order.",
+        "hints": [
+          "A separate optimality condition may remain.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Verify the feasibility of a proposed schedule against all resource and ordering constraints."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.06.v2",
+    "slug": "kinetic.ct.justify.06.v2",
+    "planning_id": "expand.ct.justify.06",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Prove a returned answer is optimal",
+    "domain": "ct",
+    "description": "Optimality means no other feasible answer is better under the objective.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prove a returned answer is optimal",
+      "Distinguish a feasible path from a shortest path in a weighted graph."
+    ],
+    "concept_explanation": {
+      "title": "Prove a returned answer is optimal",
+      "text": "Optimality means no other feasible answer is better under the objective. A proof can use complete enumeration, a bound attained by the answer, or a structural argument. Showing an answer works is not enough."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Find maximum of [4,9,2]. Maintain the maximum of the processed prefix.",
+      "explanation": "After scanning every element, the invariant implies no element exceeds 9. Since 9 occurs in the input, it is optimal."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.06.v2.practice",
+        "question": "Which claim proves optimality of the returned maximum?",
+        "options": [
+          "It appears once",
+          "No input element exceeds it and it is an input element",
+          "It is positive",
+          "It was visited second"
+        ],
+        "correct_index": 1,
+        "explanation": "No feasible value is larger.",
+        "hints": [
+          "Need both an upper bound and an attained candidate.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.06.v2.check",
+        "question": "Which statement alone is insufficient?",
+        "options": [
+          "The result is an element of the input",
+          "No element exceeds the returned element",
+          "The result is both feasible and maximal",
+          "All inputs have been compared under the invariant"
+        ],
+        "correct_index": 0,
+        "explanation": "Membership alone does not prove maximum.",
+        "hints": [
+          "An arbitrary element is feasible but may be smaller.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Distinguish a feasible path from a shortest path in a weighted graph."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.07.v2",
+    "slug": "kinetic.ct.justify.07.v2",
+    "planning_id": "expand.ct.justify.07",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Use an exchange argument",
+    "domain": "ct",
+    "description": "An exchange argument transforms some optimal solution to include a proposed greedy choice without worsening its objective.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use an exchange argument",
+      "Explain the exchange argument for earliest-finish scheduling under the unweighted objective."
+    ],
+    "concept_explanation": {
+      "title": "Use an exchange argument",
+      "text": "An exchange argument transforms some optimal solution to include a proposed greedy choice without worsening its objective. Then the remaining task can be handled similarly. State the assumptions; not every greedy rule admits this exchange."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Unweighted interval scheduling with nonoverlap when next start≥previous end. Choose the interval with earliest finish.",
+      "explanation": "Replace the first interval in an optimal schedule with the earliest-finishing interval. Its finish is no later, so the remaining chosen intervals still fit."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.07.v2.practice",
+        "question": "Which property makes the replacement safe?",
+        "options": [
+          "Finish is no later than the original first interval",
+          "Largest duration",
+          "Highest weight",
+          "Earliest start always"
+        ],
+        "correct_index": 0,
+        "explanation": "An earlier finish preserves space for later intervals.",
+        "hints": [
+          "Think about availability for subsequent intervals.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.07.v2.check",
+        "question": "Does this prove optimal total weight for weighted intervals?",
+        "options": [
+          "Only when weights are negative",
+          "Only for adjacent intervals",
+          "Yes",
+          "No"
+        ],
+        "correct_index": 3,
+        "explanation": "Replacing a high-weight interval could reduce total weight.",
+        "hints": [
+          "The objective changed.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Explain the exchange argument for earliest-finish scheduling under the unweighted objective."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.08.v2",
+    "slug": "kinetic.ct.justify.08.v2",
+    "planning_id": "expand.ct.justify.08",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Prove by induction on processed items",
+    "domain": "ct",
+    "description": "Induction on processed items establishes an invariant.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prove by induction on processed items",
+      "Prove by induction that a counter equals the number of qualifying elements processed."
+    ],
+    "concept_explanation": {
+      "title": "Prove by induction on processed items",
+      "text": "Induction on processed items establishes an invariant. Prove it at the initial state, assume it before an iteration, and show the update preserves it. Finally connect it to the required result at termination."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A running sum starts at 0. After i items, total equals their sum.",
+      "explanation": "Base: empty prefix sums to zero. Step: adding the next value extends the prefix sum by exactly that value."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.08.v2.practice",
+        "question": "What is the base case?",
+        "options": [
+          "After sorting",
+          "Only the maximum element",
+          "After all items",
+          "Before processing any items"
+        ],
+        "correct_index": 3,
+        "explanation": "The empty prefix has sum zero.",
+        "hints": [
+          "Start before the first update.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.08.v2.check",
+        "question": "What must the induction step establish?",
+        "options": [
+          "That no tests are needed",
+          "That the loop runs quickly",
+          "That the invariant remains true after processing the next item",
+          "That inputs are positive"
+        ],
+        "correct_index": 2,
+        "explanation": "Adding the next value preserves the sum property.",
+        "hints": [
+          "Assume the previous invariant, then analyze the update.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Prove by induction that a counter equals the number of qualifying elements processed."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.09.v2",
+    "slug": "kinetic.ct.justify.09.v2",
+    "planning_id": "expand.ct.justify.09",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Separate termination from correctness",
+    "domain": "ct",
+    "description": "Termination and partial correctness are distinct.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate termination from correctness",
+      "Give separate termination and correctness arguments for a bounded search."
+    ],
+    "concept_explanation": {
+      "title": "Separate termination from correctness",
+      "text": "Termination and partial correctness are distinct. Partial correctness says that if the algorithm finishes, its output meets the contract. Total correctness also requires that it finishes for all allowed inputs. A decreasing measure can prove progress but not necessarily the result."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "n=5; while n>0: n-=1; return 99. Intended output: zero.",
+      "explanation": "The loop terminates, but the return value violates the contract."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.09.v2.practice",
+        "question": "Which property holds for this example?",
+        "options": [
+          "Neither",
+          "Correct result only",
+          "Termination only",
+          "Both"
+        ],
+        "correct_index": 2,
+        "explanation": "The loop reaches zero but returns 99.",
+        "hints": [
+          "Check stopping and returned value separately.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.09.v2.check",
+        "question": "Which additional claim is required for total correctness?",
+        "options": [
+          "Variable names are short",
+          "The output meets the contract at termination",
+          "The code uses recursion",
+          "The program has no comments"
+        ],
+        "correct_index": 1,
+        "explanation": "The result must also be correct.",
+        "hints": [
+          "Finishing is not enough.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Give separate termination and correctness arguments for a bounded search."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.justify.10.v2",
+    "slug": "kinetic.ct.justify.10.v2",
+    "planning_id": "expand.ct.justify.10",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Identify a broken invariant",
+    "domain": "ct",
+    "description": "A broken invariant is a claim that stops being true at some execution point.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Identify a broken invariant",
+      "Locate the first broken state in a maximum scan initialized incorrectly."
+    ],
+    "concept_explanation": {
+      "title": "Identify a broken invariant",
+      "text": "A broken invariant is a claim that stops being true at some execution point. Find the first failing transition, then inspect why the update or initialization is inconsistent with the intended meaning. Later wrong states may merely be consequences."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A sum loop incorrectly resets total to zero before every addition. Input [3,1,4].",
+      "explanation": "After two values, total is 1 instead of 4; the processed-prefix invariant first breaks at the second iteration."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.justify.10.v2.practice",
+        "question": "At which processed-item count does the invariant first fail?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "After two items, the reset loses three.",
+        "hints": [
+          "Compare actual and expected prefixes in order.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.justify.10.v2.check",
+        "question": "Which repair preserves the invariant?",
+        "options": [
+          "Initialize once before the loop",
+          "Skip all values after the first",
+          "Replace addition with assignment",
+          "Reset on every iteration"
+        ],
+        "correct_index": 0,
+        "explanation": "Initialize only once.",
+        "hints": [
+          "Retain previously accumulated state.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Locate the first broken state in a maximum scan initialized incorrectly."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.01.v2",
+    "slug": "kinetic.ct.measure.01.v2",
+    "planning_id": "plan.ct.034",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Tradeoffs",
+    "domain": "ct",
+    "description": "A tradeoff compares approaches under the actual requirements.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Tradeoffs",
+      "Compare a set-based membership solution with repeated scanning for a memory-limited workload."
+    ],
+    "concept_explanation": {
+      "title": "Tradeoffs",
+      "text": "A tradeoff compares approaches under the actual requirements. Preprocessing, memory use, mutability and query count affect the choice. Avoid declaring a single algorithm best without stating its workload."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Search many targets in a static unsorted collection. Repeated scans cost O(qn); sorting once and binary searching costs O(n log n + q log n) under comparison sorting.",
+      "explanation": "For one search, sorting may be unnecessary. For many queries, preprocessing may be worthwhile if allowed."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.01.v2.practice",
+        "question": "Which workload favors reuse of preprocessing?",
+        "options": [
+          "Many queries on unchanged data",
+          "Data changes after every comparison",
+          "No queries",
+          "One small query"
+        ],
+        "correct_index": 0,
+        "explanation": "Many queries can share preprocessing.",
+        "hints": [
+          "Think about amortizing setup work.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.01.v2.check",
+        "question": "What requirement can make sorting original data invalid?",
+        "options": [
+          "Input has ten values",
+          "Output is Boolean",
+          "Need original order unchanged",
+          "Target is an integer"
+        ],
+        "correct_index": 2,
+        "explanation": "Read-only original order may require a copy.",
+        "hints": [
+          "Sorting changes order.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare a set-based membership solution with repeated scanning for a memory-limited workload."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.02.v2",
+    "slug": "kinetic.ct.measure.02.v2",
+    "planning_id": "expand.ct.measure.02",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Estimate work at stated constraints",
+    "domain": "ct",
+    "description": "Estimate operation counts at the stated input limit before optimizing.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Estimate work at stated constraints",
+      "Estimate full scan, all pairs and repeated halving counts for n=10,000."
+    ],
+    "concept_explanation": {
+      "title": "Estimate work at stated constraints",
+      "text": "Estimate operation counts at the stated input limit before optimizing. This is not a wall-clock promise; language, hardware, constants and operations matter. The estimate helps reject clearly expensive candidate spaces."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "n=1000. Distinct unordered pair enumeration visits 499,500 pairs; a full scan visits 1000 items.",
+      "explanation": "The pair count is n(n−1)/2, not n."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.02.v2.practice",
+        "question": "Pairs for n=100?",
+        "options": [
+          "4950",
+          "10000",
+          "100",
+          "9900"
+        ],
+        "correct_index": 0,
+        "explanation": "100×99/2=4950.",
+        "hints": [
+          "Use the triangular formula.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.02.v2.check",
+        "question": "Can this count alone prove a specific execution time?",
+        "options": [
+          "Only when n=100",
+          "Yes",
+          "No",
+          "Only in C"
+        ],
+        "correct_index": 2,
+        "explanation": "It estimates work, not exact seconds.",
+        "hints": [
+          "Operation costs and environment vary.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Estimate full scan, all pairs and repeated halving counts for n=10,000."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.03.v2",
+    "slug": "kinetic.ct.measure.03.v2",
+    "planning_id": "expand.ct.measure.03",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Compare worst-case versus typical behavior",
+    "domain": "ct",
+    "description": "Worst-case analysis bounds work over the allowed inputs of a given size.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compare worst-case versus typical behavior",
+      "Compare worst-case and best-case work for scanning until a negative number appears."
+    ],
+    "concept_explanation": {
+      "title": "Compare worst-case versus typical behavior",
+      "text": "Worst-case analysis bounds work over the allowed inputs of a given size. Typical behavior depends on an input distribution or observations. An early stop may improve some inputs without improving the worst-case bound."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Linear first-match search on n values stops at the first match. An absent target needs n comparisons.",
+      "explanation": "A first-position match takes one comparison, but the worst case is linear."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.03.v2.practice",
+        "question": "Which input can force worst-case comparisons?",
+        "options": [
+          "All values match",
+          "First position matches",
+          "Target absent",
+          "Length zero with n fixed positive"
+        ],
+        "correct_index": 2,
+        "explanation": "No match causes a full scan.",
+        "hints": [
+          "Consider exhaustion.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.03.v2.check",
+        "question": "Does early return make worst-case search O(1)?",
+        "options": [
+          "Yes",
+          "No",
+          "Only in Python",
+          "Only with duplicate values"
+        ],
+        "correct_index": 1,
+        "explanation": "The worst case still grows with n.",
+        "hints": [
+          "The full scan remains possible.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare worst-case and best-case work for scanning until a negative number appears."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.04.v2",
+    "slug": "kinetic.ct.measure.04.v2",
+    "planning_id": "expand.ct.measure.04",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Count independent nested operations",
+    "domain": "ct",
+    "description": "Independent nested bounds multiply the number of inner-body executions.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count independent nested operations",
+      "Count visits for comparing every element of one list with every element of another."
+    ],
+    "concept_explanation": {
+      "title": "Count independent nested operations",
+      "text": "Independent nested bounds multiply the number of inner-body executions. If the outer loop runs n times and the inner loop runs m times on every outer iteration, the body runs nm times. Separate loop overhead if exact counting is required."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "For 8 rows and 5 columns, inspect every rectangular coordinate.",
+      "explanation": "There are 40 inner visits."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.04.v2.practice",
+        "question": "How many visits for 6×7?",
+        "options": [
+          "13",
+          "42",
+          "36",
+          "49"
+        ],
+        "correct_index": 1,
+        "explanation": "6×7=42.",
+        "hints": [
+          "Multiply independent dimensions.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.04.v2.check",
+        "question": "If both dimensions grow as n, which asymptotic count applies?",
+        "options": [
+          "Θ(n²)",
+          "Θ(log n)",
+          "Θ(1)",
+          "Θ(n)"
+        ],
+        "correct_index": 0,
+        "explanation": "Their product is quadratic.",
+        "hints": [
+          "Both bounds depend linearly on n.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Count visits for comparing every element of one list with every element of another."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.05.v2",
+    "slug": "kinetic.ct.measure.05.v2",
+    "planning_id": "expand.ct.measure.05",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Count dependent nested operations",
+    "domain": "ct",
+    "description": "Dependent bounds require summing the work of each outer iteration.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count dependent nested operations",
+      "Compare dependent loops using j<i, j≤i and j>i."
+    ],
+    "concept_explanation": {
+      "title": "Count dependent nested operations",
+      "text": "Dependent bounds require summing the work of each outer iteration. They do not automatically yield n² exact visits. Use a count expression that matches the actual inner limits."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "For i=0..n−1 and j=0..i inclusive, the inner counts are 1,2,...,n.",
+      "explanation": "Total is n(n+1)/2; its growth remains quadratic."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.05.v2.practice",
+        "question": "How many visits for n=4?",
+        "options": [
+          "6",
+          "10",
+          "16",
+          "4"
+        ],
+        "correct_index": 1,
+        "explanation": "The total is ten.",
+        "hints": [
+          "Add 1+2+3+4.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.05.v2.check",
+        "question": "Which asymptotic growth describes this count?",
+        "options": [
+          "Θ(log n)",
+          "Θ(n³)",
+          "Θ(n)",
+          "Θ(n²)"
+        ],
+        "correct_index": 3,
+        "explanation": "Constant factors do not change the growth class.",
+        "hints": [
+          "The leading term is n²/2.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare dependent loops using j<i, j≤i and j>i."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.06.v2",
+    "slug": "kinetic.ct.measure.06.v2",
+    "planning_id": "expand.ct.measure.06",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Recognize logarithmic shrinkage",
+    "domain": "ct",
+    "description": "Logarithmic growth appears when an operation repeatedly reduces the remaining size by a constant factor greater than one.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize logarithmic shrinkage",
+      "Explain why binary search shrinks its candidate interval logarithmically."
+    ],
+    "concept_explanation": {
+      "title": "Recognize logarithmic shrinkage",
+      "text": "Logarithmic growth appears when an operation repeatedly reduces the remaining size by a constant factor greater than one. State what shrinks and verify that the shrink occurs every iteration."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "While n>1, replace n with floor(n/2). Start n=16.",
+      "explanation": "16→8→4→2→1, four updates."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.06.v2.practice",
+        "question": "How many updates for n=32?",
+        "options": [
+          "16",
+          "32",
+          "4",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "32=2⁵.",
+        "hints": [
+          "Count repeated halvings to one.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.06.v2.check",
+        "question": "What changes if each update subtracts one instead?",
+        "options": [
+          "Quadratic always",
+          "Still logarithmic",
+          "Linear number of updates",
+          "No termination"
+        ],
+        "correct_index": 2,
+        "explanation": "There are n−1 updates.",
+        "hints": [
+          "The remaining size now falls by a constant amount.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Explain why binary search shrinks its candidate interval logarithmically."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.07.v2",
+    "slug": "kinetic.ct.measure.07.v2",
+    "planning_id": "expand.ct.measure.07",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Recognize exponential branching",
+    "domain": "ct",
+    "description": "Exponential branching occurs when many independent choices combine.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize exponential branching",
+      "Draw a decision tree for choosing or skipping four positions."
+    ],
+    "concept_explanation": {
+      "title": "Recognize exponential branching",
+      "text": "Exponential branching occurs when many independent choices combine. Enumerating every subset of n distinct positions produces 2ⁿ outputs because each position can be selected or omitted. Pruning may reduce actual work but does not automatically eliminate worst-case exponential growth."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Three positions each have two choices. The subset tree has eight leaves.",
+      "explanation": "Doubling the number of choices at each additional position doubles the output count."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.07.v2.practice",
+        "question": "Subsets of four distinct positions?",
+        "options": [
+          "24",
+          "4",
+          "8",
+          "16"
+        ],
+        "correct_index": 3,
+        "explanation": "2⁴=16.",
+        "hints": [
+          "Each position has two inclusion choices.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.07.v2.check",
+        "question": "If all subsets must be output explicitly, can the number of outputs be polynomial in n?",
+        "options": [
+          "Always",
+          "No",
+          "Only when n is odd",
+          "Only for sorted input"
+        ],
+        "correct_index": 1,
+        "explanation": "There are exponentially many subsets.",
+        "hints": [
+          "Count the requested output objects.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Draw a decision tree for choosing or skipping four positions."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.08.v2",
+    "slug": "kinetic.ct.measure.08.v2",
+    "planning_id": "expand.ct.measure.08",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Separate preprocessing and query cost",
+    "domain": "ct",
+    "description": "Separate one-time preprocessing cost from per-query cost.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate preprocessing and query cost",
+      "Compare rebuilding a summary after every update with a data structure designed for updates."
+    ],
+    "concept_explanation": {
+      "title": "Separate preprocessing and query cost",
+      "text": "Separate one-time preprocessing cost from per-query cost. The total for q queries is setup plus q times query cost, when each query has the same bound and data remains valid. Include update costs if the data changes."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Build prefix sums in Θ(n); answer each valid range sum in Θ(1).",
+      "explanation": "For q queries on static input, total work is Θ(n+q), versus Θ(qn) worst-case for separate scans."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.08.v2.practice",
+        "question": "Total asymptotic cost for n preprocessing and q constant-time queries?",
+        "options": [
+          "Θ(nq)",
+          "Θ(n+q)",
+          "Θ(q²)",
+          "Θ(log n)"
+        ],
+        "correct_index": 1,
+        "explanation": "Each query contributes constant work.",
+        "hints": [
+          "Add setup to query work.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.08.v2.check",
+        "question": "If the input changes, what must be checked?",
+        "options": [
+          "Only the variable name",
+          "Whether q is odd",
+          "Nothing",
+          "Whether preprocessing remains valid"
+        ],
+        "correct_index": 3,
+        "explanation": "Updates can invalidate prefix sums.",
+        "hints": [
+          "The summary depends on the original array.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare rebuilding a summary after every update with a data structure designed for updates."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.09.v2",
+    "slug": "kinetic.ct.measure.09.v2",
+    "planning_id": "expand.ct.measure.09",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Account for output size",
+    "domain": "ct",
+    "description": "An algorithm cannot explicitly output many items without doing the work of producing them.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Account for output size",
+      "Analyze the difference between counting all matching substrings and returning every matching position."
+    ],
+    "concept_explanation": {
+      "title": "Account for output size",
+      "text": "An algorithm cannot explicitly output many items without doing the work of producing them. Output-sensitive analysis expresses complexity in terms of result size as well as input size. Distinguish reporting from counting."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "All unordered index pairs of n positions must be returned. There are n(n−1)/2 pairs.",
+      "explanation": "Even an ideal enumeration must emit every requested pair. Counting only could instead use the formula."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.09.v2.practice",
+        "question": "If n=10, how many pairs are output?",
+        "options": [
+          "20",
+          "45",
+          "100",
+          "10"
+        ],
+        "correct_index": 1,
+        "explanation": "10×9/2=45.",
+        "hints": [
+          "Use n(n−1)/2.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.09.v2.check",
+        "question": "Which task can use the count formula without listing pairs?",
+        "options": [
+          "Print every pair twice",
+          "Return every pair in a list",
+          "Return all pairs explicitly",
+          "Count pairs only"
+        ],
+        "correct_index": 3,
+        "explanation": "A scalar count is enough for the counting task.",
+        "hints": [
+          "The output contract matters.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Analyze the difference between counting all matching substrings and returning every matching position."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.measure.10.v2",
+    "slug": "kinetic.ct.measure.10.v2",
+    "planning_id": "expand.ct.measure.10",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Balance time versus extra storage",
+    "domain": "ct",
+    "description": "Extra storage can reduce repeated work but consumes memory.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Balance time versus extra storage",
+      "Compare three duplicate-detection approaches under time, memory and read-only constraints."
+    ],
+    "concept_explanation": {
+      "title": "Balance time versus extra storage",
+      "text": "Extra storage can reduce repeated work but consumes memory. Compare algorithms with input size, output storage, and temporary state clearly separated. A hash set may trade expected lookup speed for memory; a sort-based approach has different cost and mutability assumptions."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Detect duplicates in an unsorted array. A set scan stores seen keys; a permitted sort may bring duplicates together.",
+      "explanation": "The set may use Θ(n) extra key storage. Sorting cost and space depend on the chosen sorting implementation."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.measure.10.v2.practice",
+        "question": "What extra state does the set approach retain?",
+        "options": [
+          "Only the first value",
+          "No data",
+          "Only array length",
+          "Previously seen keys"
+        ],
+        "correct_index": 3,
+        "explanation": "A set stores the seen keys.",
+        "hints": [
+          "Membership needs a representation of earlier distinct keys.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.measure.10.v2.check",
+        "question": "Which question matters when choosing a sorting alternative?",
+        "options": [
+          "Does the program have comments?",
+          "May the input order change?",
+          "What is the editor color?",
+          "Is the variable named x?"
+        ],
+        "correct_index": 1,
+        "explanation": "Mutability constraints affect feasibility.",
+        "hints": [
+          "Sorting can change original positions.",
+          "Reconstruct the argument using the stated assumptions and a concrete case."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare three duplicate-detection approaches under time, memory and read-only constraints."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
   }
 ]
