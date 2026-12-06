@@ -1,7 +1,7 @@
 from app.content import lesson_access as access
 
 def test_release_requires_all_fields(monkeypatch):
-    monkeypatch.setattr(access,"is_canonical",lambda s:s=="coding.variables")
+    monkeypatch.setattr(access,"graph_skill_id",lambda s:s if s=="coding.variables" else None)
     raw={"lesson_id":"lesson","trust_status":"TRUSTED","serving_status":"PUBLISHED",
          "version":"1","skill_id":"coding.variables"}
     assert access.lesson_available(raw,"lesson")
