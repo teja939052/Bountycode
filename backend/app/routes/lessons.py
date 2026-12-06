@@ -7,6 +7,11 @@ Answer keys never leave the server: every response passes through
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, StrictInt
 from typing import Optional, Dict
+from uuid import UUID
+from app.database import get_session
+from app.content.curriculum.registry import get_lesson_dict
+from app.content.lesson_access import lesson_available
+from app.services.lesson_learning_context import read_context
 from app.middleware.auth import get_current_user
 from app.content.curriculum_quarantine import is_servable
 from app.services.lesson_service import (
@@ -73,6 +78,17 @@ async def get_next_lesson(user=Depends(get_current_user)):
     if not lesson or not is_servable(lesson.get("slug") or lesson.get("id") or ""):
         return {"lesson": None, "message": "No eligible next lesson available."}
     return {"lesson": await sanitize_lesson(lesson)}
+
+
+@router.get("/{lesson_id}/learning-context")
+async def lesson_learning_context(lesson_id: str, user=Depends(get_current_user), session=Depends(get_session)):
+    """Actual learner state and currently eligible independent checks; no writes."""
+    lesson = await get_public_lesson(lesson_id) if is_servable(lesson_id) else None
+    if not lesson:
+        raise HTTPException(404, "Lesson not available")
+    raw = get_lesson_dict(lesson_id)
+    return await read_context(session, UUID(str(user["id"])), lesson.get("skill_id"),
+                              released=lesson_available(raw, lesson_id, preview=False))
 
 
 @router.get("/{lesson_id}")
