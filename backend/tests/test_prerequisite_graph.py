@@ -121,3 +121,28 @@ def test_prerequisite_evidence_ignores_events_without_question_identity():
     ])
 
     assert evidence == {}
+
+
+def test_normalized_graph_has_only_canonical_nodes_and_edges():
+    from app.services.skill_taxonomy import is_canonical, graph_skill_id
+    assert all(is_canonical(k) for k in SKILL_PREREQUISITES)
+    assert all(is_canonical(p) and p in SKILL_PREREQUISITES
+               for v in SKILL_PREREQUISITES.values() for p in v["prerequisites"])
+    assert graph_skill_id("dsa.dynamic_programming") == "dsa.dp"
+    assert graph_skill_id("dsa.prefix_sums") == "dsa.prefix_sum"
+    assert graph_skill_id("python.variables") == "python.variables"
+    assert graph_skill_id("c.variables") == "c.variables"
+    assert graph_skill_id("wrong.variables") is None
+
+
+def test_duplicate_graph_definitions_preserve_dependencies():
+    assert {"coding.conditions", "coding.functions"} <= set(SKILL_PREREQUISITES["dsa.recursion"]["prerequisites"])
+    assert {"coding.arrays", "coding.loops", "coding.variables"} <= set(SKILL_PREREQUISITES["dsa.arrays"]["prerequisites"])
+    assert {"dsa.arrays", "dsa.invariants", "dsa.recursion", "dsa.complexity"} <= set(SKILL_PREREQUISITES["dsa.dp"]["prerequisites"])
+
+
+def test_level_without_independent_evidence_cannot_unlock_planner():
+    from app.services.daily_planner import DailyPlanner
+    planner = DailyPlanner()
+    assert planner._mastery_levels([{"skill_id":"coding.variables","mastery_level":"level_5","distinct_questions":0}]) == {"coding.variables":0}
+    assert planner._mastery_levels([{"skill_id":"coding.variables","mastery_level":"level_3","distinct_questions":6}]) == {"coding.variables":3}
