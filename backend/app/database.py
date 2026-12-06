@@ -46,7 +46,10 @@ def _build_database_url() -> str:
     If using Supabase transaction pooler (port 6543), set statement_cache_size=0.
     """
     if SUPABASE_DB_URL:
-        return SUPABASE_DB_URL
+        url = SUPABASE_DB_URL.strip()
+        if url.startswith("postgresql://"):
+            url = "postgresql+asyncpg://" + url[len("postgresql://"):]
+        return url
     return "postgresql+asyncpg://postgres:postgres@localhost:5432/bountycode"
 
 
@@ -56,8 +59,10 @@ def get_engine() -> AsyncEngine:
     if _engine is None:
         database_url = _build_database_url()
         pool_kwargs = {}
+        if "supabase.com" in database_url or "supabase.co" in database_url:
+            pool_kwargs["connect_args"] = {"ssl": "require"}
         if ":6543" in database_url:
-            pool_kwargs["connect_args"] = {"statement_cache_size": 0, "prepared_statement_cache_size": 0}
+            pool_kwargs.setdefault("connect_args", {}).update({"statement_cache_size": 0, "prepared_statement_cache_size": 0})
             logger.info(
                 "Detected Supabase transaction pooler — disabling prepared statement cache"
             )
@@ -65,8 +70,8 @@ def get_engine() -> AsyncEngine:
         _engine = create_async_engine(
             database_url,
             echo=False,
-            pool_size=20,
-            max_overflow=10,
+            pool_size=5,
+            max_overflow=5,
             pool_timeout=30,
             pool_recycle=1800,
             **pool_kwargs,
