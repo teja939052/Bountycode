@@ -835,13 +835,13 @@
           "teaching_cases": [
             {
               "label": "Repeated largest",
-              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8,8,2,5};int n=a.length;\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(!has||x>second)){second=x;has=1;}}System.out.println(has?second:0);\n}}\n",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8,8,2,5};int n=a.length;\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(has==0||x>second)){second=x;has=1;}}System.out.println(has!=0?second:0);\n}}\n",
               "illustrative_output": "5\n",
               "reasoning": "The distinct second maximum is 5."
             },
             {
               "label": "Negative values",
-              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={-4,-2,-2,-7};int n=a.length;\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(!has||x>second)){second=x;has=1;}}System.out.println(has?second:0);\n}}\n",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={-4,-2,-2,-7};int n=a.length;\nint hi=a[0],second=0,has=0;for(int i=1;i<n;i++){int x=a[i];if(x>hi){second=hi;has=1;hi=x;}else if(x<hi&&(has==0||x>second)){second=x;has=1;}}System.out.println(has!=0?second:0);\n}}\n",
               "illustrative_output": "-4\n",
               "reasoning": "-4 is the second distinct value."
             }
