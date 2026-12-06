@@ -35,14 +35,14 @@ async def _seen(session, uid):
     ))).scalars().all()
     return set(encounters) | {p.removeprefix("released-practice:") for p in practice}
 
-async def catalog(session, uid):
+async def catalog(session, uid, skill_id=None):
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
     active = {r.simulation_states.get("skill_id"): r.lesson_id.removeprefix(PREFIX)
               for r in rows if not r.completed}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
     groups = {}
-    for q in await reserved_assessment_items(session):
+    for q in await reserved_assessment_items(session, skill_id):
         skill = q["skill_id"]
         if skill not in installed or not is_canonical(skill):
             continue
