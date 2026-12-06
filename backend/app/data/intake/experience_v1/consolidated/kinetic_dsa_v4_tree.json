@@ -1,0 +1,2150 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.tree.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.01.v3",
+    "planning_id": "expand.pattern.tree.01",
+    "title": "Root and child",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A binary node has at most two named child references. The root has no parent; missing children are null rather than a numeric value. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Root and child",
+      "text": "A binary node has at most two named child references. The root has no parent; missing children are null rather than a numeric value. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Root and child",
+      "Draw a root with only a right child."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nprint(root.v,int(root.l is not None)+int(root.r is not None))\n",
+      "expected_stdout": "4 2\n",
+      "explanation": "A binary node has at most two named child references. The root has no parent; missing children are null rather than a numeric value. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two children",
+          "code": "a=[4,2,6]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nprint(root.v,int(root.l is not None)+int(root.r is not None))\n",
+          "illustrative_output": "4 2\n",
+          "reasoning": "Root 4 has two children."
+        },
+        {
+          "label": "One child",
+          "code": "a=[7,-99,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nprint(root.v,int(root.l is not None)+int(root.r is not None))\n",
+          "illustrative_output": "7 1\n",
+          "reasoning": "Only the right child exists."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(1) root inspection.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two children",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;\nint main(void){int a[3]={4,2,6};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld %lld\\n\",(long long)(root->v),(long long)((root->l!=NULL)+(root->r!=NULL)));\nreturn 0;}\n",
+              "illustrative_output": "4 2\n",
+              "reasoning": "Root 4 has two children."
+            },
+            {
+              "label": "One child",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;\nint main(void){int a[3]={7,-99,9};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld %lld\\n\",(long long)(root->v),(long long)((root->l!=NULL)+(root->r!=NULL)));\nreturn 0;}\n",
+              "illustrative_output": "7 1\n",
+              "reasoning": "Only the right child exists."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(1) root inspection.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two children",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;\nint main(){std::vector<int> a={4,2,6};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(root->v)<<\" \"<<((root->l!=NULL)+(root->r!=NULL))<<\"\\n\";\n}\n",
+              "illustrative_output": "4 2\n",
+              "reasoning": "Root 4 has two children."
+            },
+            {
+              "label": "One child",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;\nint main(){std::vector<int> a={7,-99,9};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(root->v)<<\" \"<<((root->l!=NULL)+(root->r!=NULL))<<\"\\n\";\n}\n",
+              "illustrative_output": "7 1\n",
+              "reasoning": "Only the right child exists."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(1) root inspection.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two children",
+              "code": "a=[4,2,6]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nprint(root.v,int(root.l is not None)+int(root.r is not None))\n",
+              "illustrative_output": "4 2\n",
+              "reasoning": "Root 4 has two children."
+            },
+            {
+              "label": "One child",
+              "code": "a=[7,-99,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nprint(root.v,int(root.l is not None)+int(root.r is not None))\n",
+              "illustrative_output": "7 1\n",
+              "reasoning": "Only the right child exists."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(1) root inspection.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two children",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}\npublic static void main(String[] args){int[] a={4,2,6};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println((root.v)+\" \"+((root.l!=null?1:0)+(root.r!=null?1:0)));\n}}\n",
+              "illustrative_output": "4 2\n",
+              "reasoning": "Root 4 has two children."
+            },
+            {
+              "label": "One child",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}\npublic static void main(String[] args){int[] a={7,-99,9};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println((root.v)+\" \"+((root.l!=null?1:0)+(root.r!=null?1:0)));\n}}\n",
+              "illustrative_output": "7 1\n",
+              "reasoning": "Only the right child exists."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.01.v3.practice",
+        "question": "Predict the exact output of \"One child\".",
+        "options": [
+          "4 2",
+          "7 1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Separate links from payload.",
+          "Zero can be a valid value."
+        ],
+        "explanation": "Only the right child exists."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.01.v3.check",
+        "question": "What marks an absent child?",
+        "options": [
+          "Payload zero",
+          "Root value",
+          "Null reference or pointer",
+          "Duplicate value"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Separate links from payload.",
+          "Zero can be a valid value."
+        ],
+        "explanation": "A binary node has at most two named child references. The root has no parent; missing children are null rather than a numeric value. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw a root with only a right child."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.02.v3",
+    "planning_id": "expand.pattern.tree.02",
+    "title": "Height depth",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Depth counts edges from the root; height in nodes is 1+max(child heights), with empty height zero. A leaf height is one. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Height depth",
+      "text": "Depth counts edges from the root; height in nodes is 1+max(child heights), with empty height zero. A leaf height is one. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Height depth",
+      "Compute node depths and convert height to edge convention."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+      "expected_stdout": "3\n",
+      "explanation": "Depth counts edges from the root; height in nodes is 1+max(child heights), with empty height zero. A leaf height is one. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Full",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Longest path contains three nodes."
+        },
+        {
+          "label": "Empty",
+          "code": "a=[]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No nodes exist."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int h(Node*p){if(!p)return 0;int l=h(p->l),r=h(p->r);return 1+(l>r?l:r);}\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(h(root)));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Longest path contains three nodes."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int h(Node*p){if(!p)return 0;int l=h(p->l),r=h(p->r);return 1+(l>r?l:r);}\nint main(void){int a[1]={0};int n=0;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(h(root)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nodes exist."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int h(Node*p){if(!p)return 0;int l=h(p->l),r=h(p->r);return 1+(l>r?l:r);}\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(h(root))<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Longest path contains three nodes."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int h(Node*p){if(!p)return 0;int l=h(p->l),r=h(p->r);return 1+(l>r?l:r);}\nint main(){std::vector<int> a={};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(h(root))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nodes exist."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Longest path contains three nodes."
+            },
+            {
+              "label": "Empty",
+              "code": "a=[]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nodes exist."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static int h(Node p){return p==null?0:1+Math.max(h(p.l),h(p.r));}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(h(root));\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Longest path contains three nodes."
+            },
+            {
+              "label": "Empty",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static int h(Node p){return p==null?0:1+Math.max(h(p.l),h(p.r));}\npublic static void main(String[] args){int[] a={};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(h(root));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No nodes exist."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.02.v3.practice",
+        "question": "Predict the exact output of \"Empty\".",
+        "options": [
+          "3",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Null height is zero.",
+          "Add the current node."
+        ],
+        "explanation": "No nodes exist."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.02.v3.check",
+        "question": "What is leaf height in this convention?",
+        "options": [
+          "0",
+          "2",
+          "Its value",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Null height is zero.",
+          "Add the current node."
+        ],
+        "explanation": "Depth counts edges from the root; height in nodes is 1+max(child heights), with empty height zero. A leaf height is one. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compute node depths and convert height to edge convention."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.03.v3",
+    "planning_id": "expand.pattern.tree.03",
+    "title": "Preorder",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Preorder visits each node in root, left, right order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Preorder",
+      "text": "Preorder visits each node in root, left, right order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Preorder",
+      "Trace a right-only chain and implement iterative traversal."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+      "expected_stdout": "4 2 1 3 6 5 7\n",
+      "explanation": "Preorder visits each node in root, left, right order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Full",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+          "illustrative_output": "4 2 1 3 6 5 7\n",
+          "reasoning": "Apply root, left, right to every subtree."
+        },
+        {
+          "label": "Sparse",
+          "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+          "illustrative_output": "8 3 4 9\n",
+          "reasoning": "Skip absent child links."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;out[(*k)++]=p->v;f(p->l,out,k);f(p->r,out,k);}\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "4 2 1 3 6 5 7\n",
+              "reasoning": "Apply root, left, right to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;out[(*k)++]=p->v;f(p->l,out,k);f(p->r,out,k);}\nint main(void){int a[5]={8,3,9,-99,4};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "8 3 4 9\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;out[(*k)++]=p->v;f(p->l,out,k);f(p->r,out,k);}\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "4 2 1 3 6 5 7\n",
+              "reasoning": "Apply root, left, right to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;out[(*k)++]=p->v;f(p->l,out,k);f(p->r,out,k);}\nint main(){std::vector<int> a={8,3,9,-99,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "8 3 4 9\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+              "illustrative_output": "4 2 1 3 6 5 7\n",
+              "reasoning": "Apply root, left, right to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+              "illustrative_output": "8 3 4 9\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static void f(Node p,int[]out,int[]k){if(p==null)return;out[k[0]++]=p.v;f(p.l,out,k);f(p.r,out,k);}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] out=new int[n];int[] k={0};f(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "4 2 1 3 6 5 7\n",
+              "reasoning": "Apply root, left, right to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static void f(Node p,int[]out,int[]k){if(p==null)return;out[k[0]++]=p.v;f(p.l,out,k);f(p.r,out,k);}\npublic static void main(String[] args){int[] a={8,3,9,-99,4};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] out=new int[n];int[] k={0};f(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "8 3 4 9\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.03.v3.practice",
+        "question": "Predict the exact output of \"Sparse\".",
+        "options": [
+          "4 2 1 3 6 5 7",
+          "No output",
+          "An error occurs",
+          "8 3 4 9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the root's position relative to children.",
+          "Apply the order recursively."
+        ],
+        "explanation": "Skip absent child links."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.03.v3.check",
+        "question": "What is the traversal order?",
+        "options": [
+          "root, left, right",
+          "right, root, left",
+          "root, right, left",
+          "right, left, root"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the root's position relative to children.",
+          "Apply the order recursively."
+        ],
+        "explanation": "Preorder visits each node in root, left, right order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a right-only chain and implement iterative traversal."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.04.v3",
+    "planning_id": "expand.pattern.tree.04",
+    "title": "Inorder",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Inorder visits each node in left, root, right order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Inorder",
+      "text": "Inorder visits each node in left, root, right order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inorder",
+      "Trace a right-only chain and implement iterative traversal."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);out.append(p.v);f(p.r)\nf(root);print(*out)\n",
+      "expected_stdout": "1 2 3 4 5 6 7\n",
+      "explanation": "Inorder visits each node in left, root, right order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Full",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);out.append(p.v);f(p.r)\nf(root);print(*out)\n",
+          "illustrative_output": "1 2 3 4 5 6 7\n",
+          "reasoning": "Apply left, root, right to every subtree."
+        },
+        {
+          "label": "Sparse",
+          "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);out.append(p.v);f(p.r)\nf(root);print(*out)\n",
+          "illustrative_output": "3 4 8 9\n",
+          "reasoning": "Skip absent child links."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;f(p->l,out,k);out[(*k)++]=p->v;f(p->r,out,k);}\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 4 5 6 7\n",
+              "reasoning": "Apply left, root, right to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;f(p->l,out,k);out[(*k)++]=p->v;f(p->r,out,k);}\nint main(void){int a[5]={8,3,9,-99,4};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 4 8 9\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;f(p->l,out,k);out[(*k)++]=p->v;f(p->r,out,k);}\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 4 5 6 7\n",
+              "reasoning": "Apply left, root, right to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;f(p->l,out,k);out[(*k)++]=p->v;f(p->r,out,k);}\nint main(){std::vector<int> a={8,3,9,-99,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 4 8 9\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);out.append(p.v);f(p.r)\nf(root);print(*out)\n",
+              "illustrative_output": "1 2 3 4 5 6 7\n",
+              "reasoning": "Apply left, root, right to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);out.append(p.v);f(p.r)\nf(root);print(*out)\n",
+              "illustrative_output": "3 4 8 9\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static void f(Node p,int[]out,int[]k){if(p==null)return;f(p.l,out,k);out[k[0]++]=p.v;f(p.r,out,k);}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] out=new int[n];int[] k={0};f(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 4 5 6 7\n",
+              "reasoning": "Apply left, root, right to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static void f(Node p,int[]out,int[]k){if(p==null)return;f(p.l,out,k);out[k[0]++]=p.v;f(p.r,out,k);}\npublic static void main(String[] args){int[] a={8,3,9,-99,4};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] out=new int[n];int[] k={0};f(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 4 8 9\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.04.v3.practice",
+        "question": "Predict the exact output of \"Sparse\".",
+        "options": [
+          "3 4 8 9",
+          "1 2 3 4 5 6 7",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the root's position relative to children.",
+          "Apply the order recursively."
+        ],
+        "explanation": "Skip absent child links."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.04.v3.check",
+        "question": "What is the traversal order?",
+        "options": [
+          "right, root, left",
+          "left, root, right",
+          "root, right, left",
+          "right, left, root"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the root's position relative to children.",
+          "Apply the order recursively."
+        ],
+        "explanation": "Inorder visits each node in left, root, right order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a right-only chain and implement iterative traversal."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.05.v3",
+    "planning_id": "expand.pattern.tree.05",
+    "title": "Postorder",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Postorder visits each node in left, right, root order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Postorder",
+      "text": "Postorder visits each node in left, right, root order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Postorder",
+      "Trace a right-only chain and implement iterative traversal."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);f(p.r);out.append(p.v)\nf(root);print(*out)\n",
+      "expected_stdout": "1 3 2 5 7 6 4\n",
+      "explanation": "Postorder visits each node in left, right, root order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Full",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);f(p.r);out.append(p.v)\nf(root);print(*out)\n",
+          "illustrative_output": "1 3 2 5 7 6 4\n",
+          "reasoning": "Apply left, right, root to every subtree."
+        },
+        {
+          "label": "Sparse",
+          "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);f(p.r);out.append(p.v)\nf(root);print(*out)\n",
+          "illustrative_output": "4 3 9 8\n",
+          "reasoning": "Skip absent child links."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;f(p->l,out,k);f(p->r,out,k);out[(*k)++]=p->v;}\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 3 2 5 7 6 4\n",
+              "reasoning": "Apply left, right, root to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;f(p->l,out,k);f(p->r,out,k);out[(*k)++]=p->v;}\nint main(void){int a[5]={8,3,9,-99,4};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "4 3 9 8\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;f(p->l,out,k);f(p->r,out,k);out[(*k)++]=p->v;}\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 3 2 5 7 6 4\n",
+              "reasoning": "Apply left, right, root to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p)return;f(p->l,out,k);f(p->r,out,k);out[(*k)++]=p->v;}\nint main(){std::vector<int> a={8,3,9,-99,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[32]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "4 3 9 8\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);f(p.r);out.append(p.v)\nf(root);print(*out)\n",
+              "illustrative_output": "1 3 2 5 7 6 4\n",
+              "reasoning": "Apply left, right, root to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is not None:f(p.l);f(p.r);out.append(p.v)\nf(root);print(*out)\n",
+              "illustrative_output": "4 3 9 8\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static void f(Node p,int[]out,int[]k){if(p==null)return;f(p.l,out,k);f(p.r,out,k);out[k[0]++]=p.v;}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] out=new int[n];int[] k={0};f(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 3 2 5 7 6 4\n",
+              "reasoning": "Apply left, right, root to every subtree."
+            },
+            {
+              "label": "Sparse",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static void f(Node p,int[]out,int[]k){if(p==null)return;f(p.l,out,k);f(p.r,out,k);out[k[0]++]=p.v;}\npublic static void main(String[] args){int[] a={8,3,9,-99,4};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] out=new int[n];int[] k={0};f(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "4 3 9 8\n",
+              "reasoning": "Skip absent child links."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.05.v3.practice",
+        "question": "Predict the exact output of \"Sparse\".",
+        "options": [
+          "1 3 2 5 7 6 4",
+          "4 3 9 8",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the root's position relative to children.",
+          "Apply the order recursively."
+        ],
+        "explanation": "Skip absent child links."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.05.v3.check",
+        "question": "What is the traversal order?",
+        "options": [
+          "right, root, left",
+          "root, right, left",
+          "left, right, root",
+          "right, left, root"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the root's position relative to children.",
+          "Apply the order recursively."
+        ],
+        "explanation": "Postorder visits each node in left, right, root order, recursively applying the same rule to both child subtrees. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a right-only chain and implement iterative traversal."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.06.v3",
+    "planning_id": "expand.pattern.tree.06",
+    "title": "Level order",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Level order uses FIFO: emit a node and enqueue its existing children. This processes all nodes at a depth before the next depth. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Level order",
+      "text": "Level order uses FIFO: emit a node and enqueue its existing children. This processes all nodes at a depth before the next depth. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Level order",
+      "Emit separate levels using a queue-size snapshot."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nfrom collections import deque\nq=deque([root]);out=[]\nwhile q:\n    p=q.popleft();out.append(p.v)\n    if p.l:q.append(p.l)\n    if p.r:q.append(p.r)\nprint(*out)\n",
+      "expected_stdout": "4 2 6 1 3 5 7\n",
+      "explanation": "Level order uses FIFO: emit a node and enqueue its existing children. This processes all nodes at a depth before the next depth. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Full",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nfrom collections import deque\nq=deque([root]);out=[]\nwhile q:\n    p=q.popleft();out.append(p.v)\n    if p.l:q.append(p.l)\n    if p.r:q.append(p.r)\nprint(*out)\n",
+          "illustrative_output": "4 2 6 1 3 5 7\n",
+          "reasoning": "Depth order."
+        },
+        {
+          "label": "Sparse",
+          "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nfrom collections import deque\nq=deque([root]);out=[]\nwhile q:\n    p=q.popleft();out.append(p.v)\n    if p.l:q.append(p.l)\n    if p.r:q.append(p.r)\nprint(*out)\n",
+          "illustrative_output": "8 3 9 4\n",
+          "reasoning": "Null is skipped."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) time, O(width) active queue, O(n) output.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;Node*q[32];int out[32]={0};int h=0,t=0,k=0;q[t++]=root;while(h<t){Node*p=q[h++];out[k++]=p->v;if(p->l)q[t++]=p->l;if(p->r)q[t++]=p->r;}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "4 2 6 1 3 5 7\n",
+              "reasoning": "Depth order."
+            },
+            {
+              "label": "Sparse",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;\nint main(void){int a[5]={8,3,9,-99,4};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;Node*q[32];int out[32]={0};int h=0,t=0,k=0;q[t++]=root;while(h<t){Node*p=q[h++];out[k++]=p->v;if(p->l)q[t++]=p->l;if(p->r)q[t++]=p->r;}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "8 3 9 4\n",
+              "reasoning": "Null is skipped."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) time, O(width) active queue, O(n) output.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;Node*q[32];int out[32]={0};int h=0,t=0,k=0;q[t++]=root;while(h<t){Node*p=q[h++];out[k++]=p->v;if(p->l)q[t++]=p->l;if(p->r)q[t++]=p->r;}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "4 2 6 1 3 5 7\n",
+              "reasoning": "Depth order."
+            },
+            {
+              "label": "Sparse",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;\nint main(){std::vector<int> a={8,3,9,-99,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;Node*q[32];int out[32]={0};int h=0,t=0,k=0;q[t++]=root;while(h<t){Node*p=q[h++];out[k++]=p->v;if(p->l)q[t++]=p->l;if(p->r)q[t++]=p->r;}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "8 3 9 4\n",
+              "reasoning": "Null is skipped."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) time, O(width) active queue, O(n) output.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nfrom collections import deque\nq=deque([root]);out=[]\nwhile q:\n    p=q.popleft();out.append(p.v)\n    if p.l:q.append(p.l)\n    if p.r:q.append(p.r)\nprint(*out)\n",
+              "illustrative_output": "4 2 6 1 3 5 7\n",
+              "reasoning": "Depth order."
+            },
+            {
+              "label": "Sparse",
+              "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nfrom collections import deque\nq=deque([root]);out=[]\nwhile q:\n    p=q.popleft();out.append(p.v)\n    if p.l:q.append(p.l)\n    if p.r:q.append(p.r)\nprint(*out)\n",
+              "illustrative_output": "8 3 9 4\n",
+              "reasoning": "Null is skipped."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) time, O(width) active queue, O(n) output.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;Queue<Node> q=new ArrayDeque<>();q.add(root);int[] out=new int[n];int k=0;while(!q.isEmpty()){Node p=q.remove();out[k++]=p.v;if(p.l!=null)q.add(p.l);if(p.r!=null)q.add(p.r);}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "4 2 6 1 3 5 7\n",
+              "reasoning": "Depth order."
+            },
+            {
+              "label": "Sparse",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}\npublic static void main(String[] args){int[] a={8,3,9,-99,4};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;Queue<Node> q=new ArrayDeque<>();q.add(root);int[] out=new int[n];int k=0;while(!q.isEmpty()){Node p=q.remove();out[k++]=p.v;if(p.l!=null)q.add(p.l);if(p.r!=null)q.add(p.r);}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "8 3 9 4\n",
+              "reasoning": "Null is skipped."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.06.v3.practice",
+        "question": "Predict the exact output of \"Sparse\".",
+        "options": [
+          "4 2 6 1 3 5 7",
+          "No output",
+          "8 3 9 4",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Children are one depth deeper.",
+          "Queue stores the frontier."
+        ],
+        "explanation": "Null is skipped."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.06.v3.check",
+        "question": "Why use FIFO?",
+        "options": [
+          "It sorts values",
+          "It visits only leaves",
+          "It removes duplicates",
+          "Earlier-depth nodes precede newly enqueued children"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Children are one depth deeper.",
+          "Queue stores the frontier."
+        ],
+        "explanation": "Level order uses FIFO: emit a node and enqueue its existing children. This processes all nodes at a depth before the next depth. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Emit separate levels using a queue-size snapshot."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.07.v3",
+    "planning_id": "expand.pattern.tree.07",
+    "title": "Recursive return values",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A recursive subtree function returns a local summary. Node count is 1 plus both child counts; null returns zero. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Recursive return values",
+      "text": "A recursive subtree function returns a local summary. Node count is 1 plus both child counts; null returns zero. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive return values",
+      "Return node count and sum together."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):return 0 if p is None else 1+f(p.l)+f(p.r)\nprint(f(root))\n",
+      "expected_stdout": "4\n",
+      "explanation": "A recursive subtree function returns a local summary. Node count is 1 plus both child counts; null returns zero. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Sparse",
+          "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):return 0 if p is None else 1+f(p.l)+f(p.r)\nprint(f(root))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Four actual nodes."
+        },
+        {
+          "label": "Empty",
+          "code": "a=[]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):return 0 if p is None else 1+f(p.l)+f(p.r)\nprint(f(root))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Null contributes zero."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Sparse",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p){return p?1+f(p->l)+f(p->r):0;}\nint main(void){int a[5]={8,3,9,-99,4};int n=5;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(f(root)));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Four actual nodes."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p){return p?1+f(p->l)+f(p->r):0;}\nint main(void){int a[1]={0};int n=0;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(f(root)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Null contributes zero."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Sparse",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p){return p?1+f(p->l)+f(p->r):0;}\nint main(){std::vector<int> a={8,3,9,-99,4};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(f(root))<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Four actual nodes."
+            },
+            {
+              "label": "Empty",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p){return p?1+f(p->l)+f(p->r):0;}\nint main(){std::vector<int> a={};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(f(root))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Null contributes zero."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Sparse",
+              "code": "a=[8,3,9,-99,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):return 0 if p is None else 1+f(p.l)+f(p.r)\nprint(f(root))\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Four actual nodes."
+            },
+            {
+              "label": "Empty",
+              "code": "a=[]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):return 0 if p is None else 1+f(p.l)+f(p.r)\nprint(f(root))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Null contributes zero."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Sparse",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static int f(Node p){return p==null?0:1+f(p.l)+f(p.r);}\npublic static void main(String[] args){int[] a={8,3,9,-99,4};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(f(root));\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Four actual nodes."
+            },
+            {
+              "label": "Empty",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static int f(Node p){return p==null?0:1+f(p.l)+f(p.r);}\npublic static void main(String[] args){int[] a={};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(f(root));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Null contributes zero."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.07.v3.practice",
+        "question": "Predict the exact output of \"Empty\".",
+        "options": [
+          "4",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "State a subtree contract.",
+          "Combine child results."
+        ],
+        "explanation": "Null contributes zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.07.v3.check",
+        "question": "What does a return value represent?",
+        "options": [
+          "Node count of the current subtree",
+          "Global maximum depth",
+          "Current payload",
+          "Immediate children only"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "State a subtree contract.",
+          "Combine child results."
+        ],
+        "explanation": "A recursive subtree function returns a local summary. Node count is 1 plus both child counts; null returns zero. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return node count and sum together."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.08.v3",
+    "planning_id": "expand.pattern.tree.08",
+    "title": "Path sum",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A root-to-leaf sum subtracts each node from remaining target. Equality is sufficient only at a leaf, not at an internal prefix. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Path sum",
+      "text": "A root-to-leaf sum subtracts each node from remaining target. Equality is sufficient only at a leaf, not at an internal prefix. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Path sum",
+      "Return a matching path with signed values."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,3,8,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,k):\n    if p is None:return False\n    if p.l is None and p.r is None:return p.v==k\n    return f(p.l,k-p.v) or f(p.r,k-p.v)\nprint(int(f(root,10)))\n",
+      "expected_stdout": "1\n",
+      "explanation": "A root-to-leaf sum subtracts each node from remaining target. Equality is sufficient only at a leaf, not at an internal prefix. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Exists",
+          "code": "a=[5,3,8,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,k):\n    if p is None:return False\n    if p.l is None and p.r is None:return p.v==k\n    return f(p.l,k-p.v) or f(p.r,k-p.v)\nprint(int(f(root,10)))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "5+3+2=10."
+        },
+        {
+          "label": "Internal prefix",
+          "code": "a=[5,3,8,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,k):\n    if p is None:return False\n    if p.l is None and p.r is None:return p.v==k\n    return f(p.l,k-p.v) or f(p.r,k-p.v)\nprint(int(f(root,8)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "5+3 is not a complete path."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Exists",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p,int k){if(!p)return 0;if(!p->l&&!p->r)return p->v==k;return f(p->l,k-p->v)||f(p->r,k-p->v);}\nint main(void){int a[4]={5,3,8,2};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(f(root,10)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "5+3+2=10."
+            },
+            {
+              "label": "Internal prefix",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p,int k){if(!p)return 0;if(!p->l&&!p->r)return p->v==k;return f(p->l,k-p->v)||f(p->r,k-p->v);}\nint main(void){int a[4]={5,3,8,2};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(f(root,8)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "5+3 is not a complete path."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Exists",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p,int k){if(!p)return 0;if(!p->l&&!p->r)return p->v==k;return f(p->l,k-p->v)||f(p->r,k-p->v);}\nint main(){std::vector<int> a={5,3,8,2};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(f(root,10))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "5+3+2=10."
+            },
+            {
+              "label": "Internal prefix",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p,int k){if(!p)return 0;if(!p->l&&!p->r)return p->v==k;return f(p->l,k-p->v)||f(p->r,k-p->v);}\nint main(){std::vector<int> a={5,3,8,2};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(f(root,8))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "5+3 is not a complete path."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Exists",
+              "code": "a=[5,3,8,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,k):\n    if p is None:return False\n    if p.l is None and p.r is None:return p.v==k\n    return f(p.l,k-p.v) or f(p.r,k-p.v)\nprint(int(f(root,10)))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "5+3+2=10."
+            },
+            {
+              "label": "Internal prefix",
+              "code": "a=[5,3,8,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,k):\n    if p is None:return False\n    if p.l is None and p.r is None:return p.v==k\n    return f(p.l,k-p.v) or f(p.r,k-p.v)\nprint(int(f(root,8)))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "5+3 is not a complete path."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Exists",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static boolean f(Node p,int k){if(p==null)return false;if(p.l==null&&p.r==null)return p.v==k;return f(p.l,k-p.v)||f(p.r,k-p.v);}\npublic static void main(String[] args){int[] a={5,3,8,2};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(f(root,10)?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "5+3+2=10."
+            },
+            {
+              "label": "Internal prefix",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static boolean f(Node p,int k){if(p==null)return false;if(p.l==null&&p.r==null)return p.v==k;return f(p.l,k-p.v)||f(p.r,k-p.v);}\npublic static void main(String[] args){int[] a={5,3,8,2};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(f(root,8)?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "5+3 is not a complete path."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.08.v3.practice",
+        "question": "Predict the exact output of \"Internal prefix\".",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Path must end at leaf.",
+          "Check both child links."
+        ],
+        "explanation": "5+3 is not a complete path."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.08.v3.check",
+        "question": "When does equality establish a match?",
+        "options": [
+          "At every internal node",
+          "At a leaf",
+          "Only at root",
+          "Only after visiting every path"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Path must end at leaf.",
+          "Check both child links."
+        ],
+        "explanation": "A root-to-leaf sum subtracts each node from remaining target. Equality is sufficient only at a leaf, not at an internal prefix. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return a matching path with signed values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.09.v3",
+    "planning_id": "expand.pattern.tree.09",
+    "title": "Diameter",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Diameter in edges is the longest path between any two nodes. At each node, left height plus right height in nodes gives the through-node candidate. Return height while tracking the global best. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Diameter",
+      "text": "Diameter in edges is the longest path between any two nodes. At each node, left height plus right height in nodes gives the through-node candidate. Return height while tracking the global best. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Diameter",
+      "Compare diameter with all pair path lengths on small trees."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nbest=0\ndef f(p):\n    global best\n    if p is None:return 0\n    l,r=f(p.l),f(p.r);best=max(best,l+r);return 1+max(l,r)\nf(root);print(best)\n",
+      "expected_stdout": "4\n",
+      "explanation": "Diameter in edges is the longest path between any two nodes. At each node, left height plus right height in nodes gives the through-node candidate. Return height while tracking the global best. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Full",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nbest=0\ndef f(p):\n    global best\n    if p is None:return 0\n    l,r=f(p.l),f(p.r);best=max(best,l+r);return 1+max(l,r)\nf(root);print(best)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Leaf-to-leaf path has four edges."
+        },
+        {
+          "label": "Chain",
+          "code": "a=[1,2,-99,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nbest=0\ndef f(p):\n    global best\n    if p is None:return 0\n    l,r=f(p.l),f(p.r);best=max(best,l+r);return 1+max(l,r)\nf(root);print(best)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Longest chain has two edges."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p,int*b){if(!p)return 0;int l=f(p->l,b),r=f(p->r,b);if(l+r>*b)*b=l+r;return 1+(l>r?l:r);}\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int best=0;f(root,&best);printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Leaf-to-leaf path has four edges."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p,int*b){if(!p)return 0;int l=f(p->l,b),r=f(p->r,b);if(l+r>*b)*b=l+r;return 1+(l>r?l:r);}\nint main(void){int a[4]={1,2,-99,3};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int best=0;f(root,&best);printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Longest chain has two edges."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p,int*b){if(!p)return 0;int l=f(p->l,b),r=f(p->r,b);if(l+r>*b)*b=l+r;return 1+(l>r?l:r);}\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int best=0;f(root,&best);std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Leaf-to-leaf path has four edges."
+            },
+            {
+              "label": "Chain",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p,int*b){if(!p)return 0;int l=f(p->l,b),r=f(p->r,b);if(l+r>*b)*b=l+r;return 1+(l>r?l:r);}\nint main(){std::vector<int> a={1,2,-99,3};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int best=0;f(root,&best);std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Longest chain has two edges."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nbest=0\ndef f(p):\n    global best\n    if p is None:return 0\n    l,r=f(p.l),f(p.r);best=max(best,l+r);return 1+max(l,r)\nf(root);print(best)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Leaf-to-leaf path has four edges."
+            },
+            {
+              "label": "Chain",
+              "code": "a=[1,2,-99,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nbest=0\ndef f(p):\n    global best\n    if p is None:return 0\n    l,r=f(p.l),f(p.r);best=max(best,l+r);return 1+max(l,r)\nf(root);print(best)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Longest chain has two edges."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Full",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static int f(Node p,int[]b){if(p==null)return 0;int l=f(p.l,b),r=f(p.r,b);b[0]=Math.max(b[0],l+r);return 1+Math.max(l,r);}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] best={0};f(root,best);System.out.println(best[0]);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Leaf-to-leaf path has four edges."
+            },
+            {
+              "label": "Chain",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static int f(Node p,int[]b){if(p==null)return 0;int l=f(p.l,b),r=f(p.r,b);b[0]=Math.max(b[0],l+r);return 1+Math.max(l,r);}\npublic static void main(String[] args){int[] a={1,2,-99,3};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] best={0};f(root,best);System.out.println(best[0]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Longest chain has two edges."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.09.v3.practice",
+        "question": "Predict the exact output of \"Chain\".",
+        "options": [
+          "4",
+          "2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Join two child branches for a through-node path.",
+          "Maximize over all centers."
+        ],
+        "explanation": "Longest chain has two edges."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.09.v3.check",
+        "question": "Why track diameter separately from returned height?",
+        "options": [
+          "They are identical",
+          "Every leaf returns total diameter",
+          "Best diameter may be centered at a different node",
+          "Height is always zero"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Join two child branches for a through-node path.",
+          "Maximize over all centers."
+        ],
+        "explanation": "Diameter in edges is the longest path between any two nodes. At each node, left height plus right height in nodes gives the through-node candidate. Return height while tracking the global best. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare diameter with all pair path lengths on small trees."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.10.v3",
+    "planning_id": "expand.pattern.tree.10",
+    "title": "Lowest common ancestor",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "LCA of two present node identities is the deepest node containing both. If both child searches return candidates, return current; if current is either target return current. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Lowest common ancestor",
+      "text": "LCA of two present node identities is the deepest node containing both. If both child searches return candidates, return current; if current is either target return current. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Lowest common ancestor",
+      "Handle missing target identities explicitly."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,x,y):\n    if p is None or p is x or p is y:return p\n    l,r=f(p.l,x,y),f(p.r,x,y)\n    return p if l is not None and r is not None else l or r\nprint(f(root,pool[3],pool[6]).v)\n",
+      "expected_stdout": "4\n",
+      "explanation": "LCA of two present node identities is the deepest node containing both. If both child searches return candidates, return current; if current is either target return current. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Separate branches",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,x,y):\n    if p is None or p is x or p is y:return p\n    l,r=f(p.l,x,y),f(p.r,x,y)\n    return p if l is not None and r is not None else l or r\nprint(f(root,pool[3],pool[6]).v)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Indices 3 and 6 split at root."
+        },
+        {
+          "label": "Same branch",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,x,y):\n    if p is None or p is x or p is y:return p\n    l,r=f(p.l,x,y),f(p.r,x,y)\n    return p if l is not None and r is not None else l or r\nprint(f(root,pool[3],pool[4]).v)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Indices 3 and 4 split at node 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. Fixtures guarantee both targets present.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Separate branches",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*f(Node*p,Node*x,Node*y){if(!p||p==x||p==y)return p;Node*l=f(p->l,x,y),*r=f(p->r,x,y);return l&&r?p:l?l:r;}\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(f(root,&pool[3],&pool[6])->v));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Indices 3 and 6 split at root."
+            },
+            {
+              "label": "Same branch",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*f(Node*p,Node*x,Node*y){if(!p||p==x||p==y)return p;Node*l=f(p->l,x,y),*r=f(p->r,x,y);return l&&r?p:l?l:r;}\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(f(root,&pool[3],&pool[4])->v));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Indices 3 and 4 split at node 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. Fixtures guarantee both targets present.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Separate branches",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*f(Node*p,Node*x,Node*y){if(!p||p==x||p==y)return p;Node*l=f(p->l,x,y),*r=f(p->r,x,y);return l&&r?p:l?l:r;}\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(f(root,&pool[3],&pool[6])->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Indices 3 and 6 split at root."
+            },
+            {
+              "label": "Same branch",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*f(Node*p,Node*x,Node*y){if(!p||p==x||p==y)return p;Node*l=f(p->l,x,y),*r=f(p->r,x,y);return l&&r?p:l?l:r;}\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(f(root,&pool[3],&pool[4])->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Indices 3 and 4 split at node 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. Fixtures guarantee both targets present.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Separate branches",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,x,y):\n    if p is None or p is x or p is y:return p\n    l,r=f(p.l,x,y),f(p.r,x,y)\n    return p if l is not None and r is not None else l or r\nprint(f(root,pool[3],pool[6]).v)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Indices 3 and 6 split at root."
+            },
+            {
+              "label": "Same branch",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p,x,y):\n    if p is None or p is x or p is y:return p\n    l,r=f(p.l,x,y),f(p.r,x,y)\n    return p if l is not None and r is not None else l or r\nprint(f(root,pool[3],pool[4]).v)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Indices 3 and 4 split at node 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. Fixtures guarantee both targets present.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Separate branches",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static Node f(Node p,Node x,Node y){if(p==null||p==x||p==y)return p;Node l=f(p.l,x,y),r=f(p.r,x,y);return l!=null&&r!=null?p:l!=null?l:r;}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(f(root,pool[3],pool[6]).v);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Indices 3 and 6 split at root."
+            },
+            {
+              "label": "Same branch",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static Node f(Node p,Node x,Node y){if(p==null||p==x||p==y)return p;Node l=f(p.l,x,y),r=f(p.r,x,y);return l!=null&&r!=null?p:l!=null?l:r;}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(f(root,pool[3],pool[4]).v);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Indices 3 and 4 split at node 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.10.v3.practice",
+        "question": "Predict the exact output of \"Same branch\".",
+        "options": [
+          "4",
+          "No output",
+          "2",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The targets lie in separate branches.",
+          "No deeper node contains both."
+        ],
+        "explanation": "Indices 3 and 4 split at node 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.10.v3.check",
+        "question": "What does a nonnull candidate from both children imply?",
+        "options": [
+          "Targets are missing",
+          "Tree is sorted",
+          "Targets are identical",
+          "Current node is the LCA"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The targets lie in separate branches.",
+          "No deeper node contains both."
+        ],
+        "explanation": "LCA of two present node identities is the deepest node containing both. If both child searches return candidates, return current; if current is either target return current. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Handle missing target identities explicitly."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.11.v3",
+    "planning_id": "expand.pattern.tree.11",
+    "title": "Balanced tree",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Height balance requires every node's child heights to differ by at most one. Return -1 on imbalance and propagate it; otherwise return height. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Balanced tree",
+      "text": "Height balance requires every node's child heights to differ by at most one. Return -1 on imbalance and propagate it; otherwise return height. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Balanced tree",
+      "Construct a balanced root with an unbalanced descendant."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):\n    if p is None:return 0\n    l,r=f(p.l),f(p.r)\n    return -1 if l<0 or r<0 or abs(l-r)>1 else 1+max(l,r)\nprint(int(f(root)>=0))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Height balance requires every node's child heights to differ by at most one. Return -1 on imbalance and propagate it; otherwise return height. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Balanced",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):\n    if p is None:return 0\n    l,r=f(p.l),f(p.r)\n    return -1 if l<0 or r<0 or abs(l-r)>1 else 1+max(l,r)\nprint(int(f(root)>=0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "All differences are at most one."
+        },
+        {
+          "label": "Unbalanced",
+          "code": "a=[1,2,-99,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):\n    if p is None:return 0\n    l,r=f(p.l),f(p.r)\n    return -1 if l<0 or r<0 or abs(l-r)>1 else 1+max(l,r)\nprint(int(f(root)>=0))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Root has left height two, right zero."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Balanced",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p){if(!p)return 0;int l=f(p->l),r=f(p->r);return l<0||r<0||abs(l-r)>1?-1:1+(l>r?l:r);}\nint main(void){int a[7]={4,2,6,1,3,5,7};int n=7;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(f(root)>=0?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "All differences are at most one."
+            },
+            {
+              "label": "Unbalanced",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p){if(!p)return 0;int l=f(p->l),r=f(p->r);return l<0||r<0||abs(l-r)>1?-1:1+(l>r?l:r);}\nint main(void){int a[4]={1,2,-99,3};int n=4;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;printf(\"%lld\\n\",(long long)(f(root)>=0?1:0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Root has left height two, right zero."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Balanced",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p){if(!p)return 0;int l=f(p->l),r=f(p->r);return l<0||r<0||abs(l-r)>1?-1:1+(l>r?l:r);}\nint main(){std::vector<int> a={4,2,6,1,3,5,7};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(f(root)>=0?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "All differences are at most one."
+            },
+            {
+              "label": "Unbalanced",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static int f(Node*p){if(!p)return 0;int l=f(p->l),r=f(p->r);return l<0||r<0||abs(l-r)>1?-1:1+(l>r?l:r);}\nint main(){std::vector<int> a={1,2,-99,3};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;std::cout<<(f(root)>=0?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Root has left height two, right zero."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Balanced",
+              "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):\n    if p is None:return 0\n    l,r=f(p.l),f(p.r)\n    return -1 if l<0 or r<0 or abs(l-r)>1 else 1+max(l,r)\nprint(int(f(root)>=0))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "All differences are at most one."
+            },
+            {
+              "label": "Unbalanced",
+              "code": "a=[1,2,-99,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef f(p):\n    if p is None:return 0\n    l,r=f(p.l),f(p.r)\n    return -1 if l<0 or r<0 or abs(l-r)>1 else 1+max(l,r)\nprint(int(f(root)>=0))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Root has left height two, right zero."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Balanced",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static int f(Node p){if(p==null)return 0;int l=f(p.l),r=f(p.r);return l<0||r<0||Math.abs(l-r)>1?-1:1+Math.max(l,r);}\npublic static void main(String[] args){int[] a={4,2,6,1,3,5,7};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(f(root)>=0?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "All differences are at most one."
+            },
+            {
+              "label": "Unbalanced",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static int f(Node p){if(p==null)return 0;int l=f(p.l),r=f(p.r);return l<0||r<0||Math.abs(l-r)>1?-1:1+Math.max(l,r);}\npublic static void main(String[] args){int[] a={1,2,-99,3};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;System.out.println(f(root)>=0?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Root has left height two, right zero."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.11.v3.practice",
+        "question": "Predict the exact output of \"Unbalanced\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A descendant may be unbalanced.",
+          "Check both child results."
+        ],
+        "explanation": "Root has left height two, right zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.11.v3.check",
+        "question": "Why propagate failure?",
+        "options": [
+          "Every subtree must be balanced",
+          "Only root matters",
+          "Failure is a valid leaf height",
+          "It removes nodes"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A descendant may be unbalanced.",
+          "Check both child results."
+        ],
+        "explanation": "Height balance requires every node's child heights to differ by at most one. Return -1 on imbalance and propagate it; otherwise return height. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct a balanced root with an unbalanced descendant."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.tree.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.tree.12.v3",
+    "planning_id": "expand.pattern.tree.12",
+    "title": "Serialization",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Preorder serialization with explicit null markers preserves values and shape. Emit current value then both children; null emits -99, reserved by this fixture's encoding. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+    "concept_explanation": {
+      "title": "Serialization",
+      "text": "Preorder serialization with explicit null markers preserves values and shape. Emit current value then both children; null emits -99, reserved by this fixture's encoding. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Serialization",
+      "Implement decoder and round-trip malformed-input checks."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is None:out.append(-99);return\n    out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+      "expected_stdout": "1 2 -99 -99 -99\n",
+      "explanation": "Preorder serialization with explicit null markers preserves values and shape. Emit current value then both children; null emits -99, reserved by this fixture's encoding. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Left child",
+          "code": "a=[1,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is None:out.append(-99);return\n    out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+          "illustrative_output": "1 2 -99 -99 -99\n",
+          "reasoning": "Left subtree is present."
+        },
+        {
+          "label": "Right child",
+          "code": "a=[1,-99,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is None:out.append(-99);return\n    out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+          "illustrative_output": "1 -99 2 -99 -99\n",
+          "reasoning": "Right subtree is present."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "library": "C: Node struct, left/right pointers and bounded local arena. NULL means no child.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Check NULL and pointer lifetime; -99 is reserved in these fixtures.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Left child",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p){out[(*k)++]=-99;return;}out[(*k)++]=p->v;f(p->l,out,k);f(p->r,out,k);}\nint main(void){int a[2]={1,2};int n=2;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[64]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 -99 -99 -99\n",
+              "reasoning": "Left subtree is present."
+            },
+            {
+              "label": "Right child",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p){out[(*k)++]=-99;return;}out[(*k)++]=p->v;f(p->l,out,k);f(p->r,out,k);}\nint main(void){int a[3]={1,-99,2};int n=3;\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[64]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 -99 2 -99 -99\n",
+              "reasoning": "Right subtree is present."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "library": "C++: Node struct, non-owning pointers to a local arena; RAII for dynamic ownership.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Do not retain pointers after arena lifetime.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Left child",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p){out[(*k)++]=-99;return;}out[(*k)++]=p->v;f(p->l,out,k);f(p->r,out,k);}\nint main(){std::vector<int> a={1,2};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[64]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 -99 -99 -99\n",
+              "reasoning": "Left subtree is present."
+            },
+            {
+              "label": "Right child",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static void f(Node*p,int*out,int*k){if(!p){out[(*k)++]=-99;return;}out[(*k)++]=p->v;f(p->l,out,k);f(p->r,out,k);}\nint main(){std::vector<int> a={1,-99,2};int n=(int)a.size();\nNode pool[32];for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=NULL;pool[i].r=NULL;}for(int i=0;i<n;i++)if(a[i]!=-99){if(2*i+1<n&&a[2*i+1]!=-99)pool[i].l=&pool[2*i+1];if(2*i+2<n&&a[2*i+2]!=-99)pool[i].r=&pool[2*i+2];}Node* root=n&&a[0]!=-99?&pool[0]:NULL;int out[64]={0};int k=0;f(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 -99 2 -99 -99\n",
+              "reasoning": "Right subtree is present."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects, references, None and deque for BFS.",
+          "library": "Python: Node objects, references, None and deque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Node identity differs from payload equality; recursion has a limit.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Left child",
+              "code": "a=[1,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is None:out.append(-99);return\n    out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+              "illustrative_output": "1 2 -99 -99 -99\n",
+              "reasoning": "Left subtree is present."
+            },
+            {
+              "label": "Right child",
+              "code": "a=[1,-99,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\nout=[]\ndef f(p):\n    if p is None:out.append(-99);return\n    out.append(p.v);f(p.l);f(p.r)\nf(root);print(*out)\n",
+              "illustrative_output": "1 -99 2 -99 -99\n",
+              "reasoning": "Right subtree is present."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "library": "Java: Node class, references, null and ArrayDeque for BFS.",
+          "complexity": "O(n) visits, O(h) recursive frames for height h. O(n) output.",
+          "pitfall": "Never enqueue null into ArrayDeque.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Left child",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static void f(Node p,int[]out,int[]k){if(p==null){out[k[0]++]=-99;return;}out[k[0]++]=p.v;f(p.l,out,k);f(p.r,out,k);}\npublic static void main(String[] args){int[] a={1,2};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] out=new int[2*n+1];int[] k={0};f(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 -99 -99 -99\n",
+              "reasoning": "Left subtree is present."
+            },
+            {
+              "label": "Right child",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int x){v=x;}}static void f(Node p,int[]out,int[]k){if(p==null){out[k[0]++]=-99;return;}out[k[0]++]=p.v;f(p.l,out,k);f(p.r,out,k);}\npublic static void main(String[] args){int[] a={1,-99,2};int n=a.length;\nNode[] pool=new Node[n];for(int i=0;i<n;i++)if(a[i]!=-99)pool[i]=new Node(a[i]);for(int i=0;i<n;i++)if(pool[i]!=null){if(2*i+1<n)pool[i].l=pool[2*i+1];if(2*i+2<n)pool[i].r=pool[2*i+2];}Node root=n>0?pool[0]:null;int[] out=new int[2*n+1];int[] k={0};f(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 -99 2 -99 -99\n",
+              "reasoning": "Right subtree is present."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.tree.12.v3.practice",
+        "question": "Predict the exact output of \"Right child\".",
+        "options": [
+          "1 -99 2 -99 -99",
+          "1 2 -99 -99 -99",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Left-only and right-only shapes can share preorder values.",
+          "Null tells a decoder where a subtree ends."
+        ],
+        "explanation": "Right subtree is present."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.tree.12.v3.check",
+        "question": "Why include null markers?",
+        "options": [
+          "Every value is unique",
+          "Values alone can describe distinct shapes",
+          "It always shortens output",
+          "It creates a BST"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Left-only and right-only shapes can share preorder values.",
+          "Null tells a decoder where a subtree ends."
+        ],
+        "explanation": "Preorder serialization with explicit null markers preserves values and shape. Emit current value then both children; null emits -99, reserved by this fixture's encoding. Input fixtures build linked nodes from complete-array position labels; -99 marks absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement decoder and round-trip malformed-input checks."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
