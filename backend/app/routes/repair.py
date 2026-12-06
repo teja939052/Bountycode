@@ -25,6 +25,25 @@ async def list_repair_missions(user=Depends(get_current_user), session=Depends(g
     ], "verified_retest_enabled": False}
 
 
+@router.post("/missions/{mission_id}/follow-up")
+async def start_repair_followup(mission_id: UUID, user=Depends(get_current_user), session=Depends(get_session)):
+    """Start or resume a fresh independent check linked to an owned repair obligation.
+
+    This is evidence of a follow-up, not a repair-specific misconception retest
+    or authorization to close the mission.
+    """
+    from app.services import released_assessment
+    uid = UUID(str(user["id"]))
+    skill_name = (await session.execute(
+        select(Skill.name).join(RepairMission, RepairMission.skill_id == Skill.id)
+        .where(RepairMission.id == mission_id, RepairMission.user_id == uid,
+               RepairMission.status.in_(["open", "in_progress"]))
+    )).scalar_one_or_none()
+    if skill_name is None:
+        raise HTTPException(404, "Open repair mission not found")
+    return await released_assessment.start(session, uid, skill_name, repair_mission_id=mission_id)
+
+
 @router.post("/missions/{mission_id}/complete")
 async def complete_repair_mission(mission_id: UUID, user=Depends(get_current_user), session=Depends(get_session)):
     mission = (await session.execute(select(RepairMission).where(
