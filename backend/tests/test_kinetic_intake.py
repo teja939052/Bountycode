@@ -59,9 +59,10 @@ def test_draft_curriculum_identity_and_release_boundary():
             else:
                 expected[pid] = {"topic": unit["title"], "domain": domain}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 449
+    assert len(lessons) >= 549
     assert len(language_units["c"]) == 100
-    assert len(language_units["cpp"]) >= 4
+    assert len(language_units["cpp"]) == 120
+    assert sum(u["status"] == "DRAFT_AUTHORED" for u in language_units["cpp"]) >= 108
     for units in language_units.values():
         for unit in units:
             if unit["status"] == "DRAFT_AUTHORED":
@@ -81,6 +82,24 @@ def test_draft_curriculum_identity_and_release_boundary():
         public = public_lesson_content(adapt_for_lesson_player(row, slug))
         assert public["language"] == row["language"]
         assert any(step.get("code") == example["code"] for step in public["steps"])
+    batch2 = expansion["production_batches"][1]
+    assert batch2["target_new_units"] == batch2["new_units"] == 100
+    assert len(set(batch2["lesson_ids"])) == len(batch2["lesson_ids"]) == 100
+    assert not (set(batch["lesson_ids"]) & set(batch2["lesson_ids"]))
+    for slug in batch2["lesson_ids"]:
+        row = lessons[slug]
+        assert row["domain"] == row["language"] == "cpp"
+        example = row["worked_example"]
+        cases = example["teaching_cases"]
+        assert len(cases) == 2
+        assert cases[0]["code"] != cases[1]["code"]
+        assert example["compile_standard"] in {"c++17", "c++20"}
+        public = public_lesson_content(adapt_for_lesson_player(row, slug))
+        step = next(s for s in public["steps"] if "teaching_cases" in s)
+        assert step["step_type"] == "explain"
+        assert step["teaching_cases"] == cases
+        assert all(set(case) == {"label", "code", "illustrative_output", "reasoning"} for case in cases)
+        assert all("teaching_cases" not in q for q in public["assessment"]["questions"])
     pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
     assert len(pseudo_authored) == 90
