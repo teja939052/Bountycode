@@ -30,6 +30,7 @@ from app.services.candidate_catalog import (
 )
 from app.services.preparation_schedule import Target, ExistingMission
 from app.services.adaptive_action_planner import score_action
+from app.services.learning_preference_fit import preference_fit
 from app.data.company_blueprints import get_blueprint
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content.curriculum_quarantine import is_servable
@@ -232,7 +233,7 @@ class DailyPlanner:
         language = preferences.get("language")
 
         # ── Catalog records: real versioned content ────────────────────
-        records = self._build_catalog_records(skills, due_reviews, open_repairs)
+        records = self._build_catalog_records(skills, due_reviews, open_repairs, preferences=preferences)
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -334,6 +335,7 @@ class DailyPlanner:
         skills: List[dict],
         due_reviews: List[dict] = None,
         open_repairs: List[dict] = None,
+        *, preferences: Optional[dict] = None,
     ) -> List[CatalogRecord]:
         """Build CatalogRecord objects from real versioned content.
 
@@ -386,7 +388,7 @@ class DailyPlanner:
                 action_id=f"lesson_{lesson_id}", content_id=slug, version=str(version),
                 skill_id=skill_id, domain=skill_id.split(".", 1)[0], kind="lesson",
                 minutes=minutes, trust=trust, publication=publication, available=True,
-                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner")),
+                quality=0.9, difficulty_fit=preference_fit(lesson.get("difficulty", "beginner"), skill_id.split(".", 1)[0], preferences),
                 prerequisites=tuple(sorted(prereqs)), language=language,
             ))
         return records
