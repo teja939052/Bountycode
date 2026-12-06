@@ -2692,7 +2692,9 @@
     "retest": "Existing trusted published unseen-family selection; no repeating an explained question as independent evidence.",
     "teaching": "Captain Byte connects purpose, prior knowledge and intuition before instruction. Pre-authored explanations and deterministic interactions, with learner control, then application and independent assessment. Interaction is optional when it adds no learning value.",
     "performance": "No external LLM required for core teaching. Lightweight SVG and lazy-loaded interactive modules; measure real low-bandwidth Android performance before claiming acceptance.",
-    "integration": "Every curriculum batch must be registered in the shared lesson service, exercise authenticated lesson and grading APIs in isolated PostgreSQL CI, verify preview-only content cannot produce evidence or XP, reconcile canonical skill mappings and verify laboratory bindings. Released independent assessments use the existing hash-bound question release resolver and canonical evidence writer. Report actual database/API coverage, unresolved connections and test results; do not promote drafts or write production data merely to meet a target."
+    "integration": "Every curriculum batch must be registered in the shared lesson service, exercise authenticated lesson and grading APIs in isolated PostgreSQL CI, verify preview-only content cannot produce evidence or XP, reconcile canonical skill mappings and verify laboratory bindings. Released independent assessments use the existing hash-bound question release resolver and canonical evidence writer. Report actual database/API coverage, unresolved connections and test results; do not promote drafts or write production data merely to meet a target.",
+    "batch_production": "Standard target: 100 distinct newly authored learning units per batch, starting with the next content-production batch. Count new identities only, not reused material, revisions, simulations, questions, translations or commits. Respect the locked subject allocations; continue into the next prerequisite-appropriate track when fewer than 100 units remain in a track. The final curriculum batch may be smaller. If execution or verification is blocked, report the actual count and keep the batch incomplete rather than padding, duplicating or calling drafts released.",
+    "student_experience_acceptance": "Each unit must teach a measurable outcome with prerequisite connections, purpose and intuition, an accurate explanation, a concrete worked example, meaningful learner application, progressive question-specific hints and specific feedback, and a distinct transfer or independent assessment plan. Use concise explanations, traces, code, diagrams, or deterministic simulations according to the concept; no forced gamification, animation, tutor calls or navigation clicks. For coding units include correct runnable examples in the relevant track language and verify them before release; use other languages only when pedagogically relevant. Accessibility, low-bandwidth mobile performance, independent evidence integrity, diagnosis, repair, unseen retest and release controls are not waived to reach the batch target."
   },
   "lock": {
     "approved_on": "2026-12-06",
@@ -2701,7 +2703,8 @@
     "scope": "Production target approved by founder; detailed lesson allocations and candidate skill mappings remain reviewable. Not a content release approval.",
     "change_control": "Target and subject allocations require explicit founder approval to change. Split, combine or sequence units within each allocation according to measurable learning outcomes; do not pad counts or duplicate lessons.",
     "counting": "Count each distinct authored learning unit once. Reused lessons, language lenses, company lenses, assessment items, repair variants and repeated attempts do not create additional units. Reconcile original 604 planning IDs and expanded units before counting against targets.",
-    "completion": "Meaningful learning objective, appropriate authored teaching, application and evidence plan, accessible delivery, content review and released integration. Track authored, verified and released separately."
+    "completion": "Meaningful learning objective, appropriate authored teaching, application and evidence plan, accessible delivery, content review and released integration. Track authored, verified and released separately.",
+    "batch_target_new_units": 100
   },
   "progress": {
     "as_of": "2026-12-06",
@@ -3579,7 +3582,21 @@
     "canonical_handoff": "GET /api/v1/lessons/{lesson_id}/learning-context",
     "assessment": "Existing /api/v1/questions/assessment/* with PostgreSQL releases and canonical evidence",
     "repair": "Owned PostgreSQL obligations; POST /api/v1/repair/missions/{id}/follow-up binds an independent unused released check to an open owned mission. Canonical assessment evidence only; misconception-specific verified retest and automatic repair closure remain blocked.",
-    "database": "Isolated PostgreSQL test schema only; live Supabase deployment and migration validation are separate release gates."
+    "database": "Isolated PostgreSQL test schema only; live Supabase deployment and migration validation are separate release gates.",
+    "batch_acceptance": {
+      "target_new_units": 100,
+      "counts": "Report newly authored, structurally validated, API/isolated PostgreSQL tested, human-reviewed and released separately.",
+      "checks": [
+        "Distinct objectives and canonical IDs; reconcile previous material",
+        "Appropriate student-facing teaching and lab binding",
+        "Question-specific hints, answer validation and transfer",
+        "Shared API registry, independent assessment availability and isolated PostgreSQL smoke test",
+        "No formative evidence or reward fabrication",
+        "Run relevant code and simulation tests; record actual outcomes",
+        "Human review and measured mobile accessibility/performance before production acceptance"
+      ],
+      "blocker_policy": "Do not declare 100-unit completion or production readiness when scope or checks remain incomplete."
+    }
   },
   "pseudocode": {
     "target_units": 90,
