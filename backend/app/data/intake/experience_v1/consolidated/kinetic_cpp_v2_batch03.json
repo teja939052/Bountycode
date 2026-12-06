@@ -1,0 +1,1118 @@
+[
+  {
+    "slug": "kinetic.cpp.transfer.01.v2",
+    "lesson_id": "kinetic.cpp.transfer.01.v2",
+    "planning_id": "expand.cpp.transfer.01",
+    "title": "Container selection under constraints",
+    "version": "1.0.0",
+    "skill_id": "cpp.stl_containers",
+    "srs_concept_tag": "cpp.stl_containers",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Choose a container from the required operations.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Container selection under constraints",
+      "Choose containers for membership, ordered lookup and FIFO tasks and justify each."
+    ],
+    "concept_explanation": {
+      "title": "Container selection under constraints",
+      "text": "Choose a container from the required operations. Random indexing is directly supported by vector; FIFO removal is exposed by queue. Equal output on a small example does not imply equal interfaces or complexity."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main(){\n    std::vector<int> v{2,5,8};std::cout<<v[1];\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "5\n",
+      "explanation": "Choose a container from the required operations. Random indexing is directly supported by vector; FIFO removal is exposed by queue. Equal output on a small example does not imply equal interfaces or complexity.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main(){\n    std::vector<int> v{2,5,8};std::cout<<v[1];\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Choose a container from the required operations. Random indexing is directly supported by vector; FIFO removal is exposed by queue. Equal output on a small example does not imply equal interfaces or complexity. The result here is 5."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nint main(){\n    std::queue<int> q;q.push(2);q.push(5);q.pop();std::cout<<q.front();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Choose a container from the required operations. Random indexing is directly supported by vector; FIFO removal is exposed by queue. Equal output on a small example does not imply equal interfaces or complexity. The result here is 5."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.01.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "5",
+          "0",
+          "1",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the interface that exposes operator[].",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Choose a container from the required operations. Random indexing is directly supported by vector; FIFO removal is exposed by queue. Equal output on a small example does not imply equal interfaces or complexity. The result here is 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.01.v2.check",
+        "question": "Which supports direct random indexing?",
+        "options": [
+          "queue",
+          "stack",
+          "priority_queue",
+          "vector"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the interface that exposes operator[].",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Choose a container from the required operations. Random indexing is directly supported by vector; FIFO removal is exposed by queue. Equal output on a small example does not imply equal interfaces or complexity."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Choose containers for membership, ordered lookup and FIFO tasks and justify each."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.02.v2",
+    "lesson_id": "kinetic.cpp.transfer.02.v2",
+    "planning_id": "expand.cpp.transfer.02",
+    "title": "Iterator categories and algorithm requirements",
+    "version": "1.0.0",
+    "skill_id": "cpp.stl_algorithms",
+    "srs_concept_tag": "cpp.stl_algorithms",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Iterator categories constrain algorithms.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Iterator categories and algorithm requirements",
+      "Compare std::distance complexity on list and vector."
+    ],
+    "concept_explanation": {
+      "title": "Iterator categories and algorithm requirements",
+      "text": "Iterator categories constrain algorithms. Vector iterators support subtraction; list iterators are bidirectional, so distance traverses them. std::sort needs random-access iterators; list has its own sort."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <vector>\n#include <list>\n#include <iterator>\n\nint main(){\n    std::vector<int> v{1,4,8};std::cout<<v.end()-v.begin();\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "3\n",
+      "explanation": "Iterator categories constrain algorithms. Vector iterators support subtraction; list iterators are bidirectional, so distance traverses them. std::sort needs random-access iterators; list has its own sort.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <vector>\n#include <list>\n#include <iterator>\n\nint main(){\n    std::vector<int> v{1,4,8};std::cout<<v.end()-v.begin();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Iterator categories constrain algorithms. Vector iterators support subtraction; list iterators are bidirectional, so distance traverses them. std::sort needs random-access iterators; list has its own sort. The result here is 3."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <vector>\n#include <list>\n#include <iterator>\n\nint main(){\n    std::list<int> v{1,4,8};std::cout<<std::distance(v.begin(),v.end());\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Iterator categories constrain algorithms. Vector iterators support subtraction; list iterators are bidirectional, so distance traverses them. std::sort needs random-access iterators; list has its own sort. The result here is 3."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.02.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Distinguish advancing one step from random access.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Iterator categories constrain algorithms. Vector iterators support subtraction; list iterators are bidirectional, so distance traverses them. std::sort needs random-access iterators; list has its own sort. The result here is 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.02.v2.check",
+        "question": "Which operation is not supported by list iterators?",
+        "options": [
+          "it+2",
+          "*it when valid",
+          "++it",
+          "--it when valid"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Distinguish advancing one step from random access.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Iterator categories constrain algorithms. Vector iterators support subtraction; list iterators are bidirectional, so distance traverses them. std::sort needs random-access iterators; list has its own sort."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Compare std::distance complexity on list and vector."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.03.v2",
+    "lesson_id": "kinetic.cpp.transfer.03.v2",
+    "planning_id": "expand.cpp.transfer.03",
+    "title": "Custom hash and equality consistency",
+    "version": "1.0.0",
+    "skill_id": "cpp.stl_containers",
+    "srs_concept_tag": "cpp.stl_containers",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Hash-based containers require equivalent keys to produce equal hashes.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Custom hash and equality consistency",
+      "Extend Key with a nonidentity display field and preserve the hash/equality contract."
+    ],
+    "concept_explanation": {
+      "title": "Custom hash and equality consistency",
+      "text": "Hash-based containers require equivalent keys to produce equal hashes. Unequal keys may collide; equality distinguishes them. The hash and equality must agree on the identity contract."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <unordered_set>\n#include <functional>\nstruct Key{int id;bool operator==(const Key& k)const{return id==k.id;}};struct Hash{std::size_t operator()(const Key& k)const{return std::hash<int>{}(k.id);}};\nint main(){\n    std::unordered_set<Key,Hash> s{{1},{1},{2}};std::cout<<s.size();\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "2\n",
+      "explanation": "Hash-based containers require equivalent keys to produce equal hashes. Unequal keys may collide; equality distinguishes them. The hash and equality must agree on the identity contract.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <unordered_set>\n#include <functional>\nstruct Key{int id;bool operator==(const Key& k)const{return id==k.id;}};struct Hash{std::size_t operator()(const Key& k)const{return std::hash<int>{}(k.id);}};\nint main(){\n    std::unordered_set<Key,Hash> s{{1},{1},{2}};std::cout<<s.size();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Hash-based containers require equivalent keys to produce equal hashes. Unequal keys may collide; equality distinguishes them. The hash and equality must agree on the identity contract. The result here is 2."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <unordered_set>\n#include <functional>\nstruct Key{int id;bool operator==(const Key& k)const{return id==k.id;}};struct Hash{std::size_t operator()(const Key& k)const{return std::hash<int>{}(k.id);}};\nint main(){\n    std::unordered_set<Key,Hash> s{{1},{3},{2}};std::cout<<s.size();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Hash-based containers require equivalent keys to produce equal hashes. Unequal keys may collide; equality distinguishes them. The hash and equality must agree on the identity contract. The result here is 3."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.03.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Collisions are permitted.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Hash-based containers require equivalent keys to produce equal hashes. Unequal keys may collide; equality distinguishes them. The hash and equality must agree on the identity contract. The result here is 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.03.v2.check",
+        "question": "Must unequal keys always have different hashes?",
+        "options": [
+          "Only strings",
+          "Yes",
+          "No",
+          "Only ints"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Collisions are permitted.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Hash-based containers require equivalent keys to produce equal hashes. Unequal keys may collide; equality distinguishes them. The hash and equality must agree on the identity contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Extend Key with a nonidentity display field and preserve the hash/equality contract."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.04.v2",
+    "lesson_id": "kinetic.cpp.transfer.04.v2",
+    "planning_id": "expand.cpp.transfer.04",
+    "title": "Erase loops with map iterators",
+    "version": "1.0.0",
+    "skill_id": "cpp.stl_containers",
+    "srs_concept_tag": "cpp.stl_containers",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Erasing a map iterator invalidates the erased iterator, not other existing iterators.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Erase loops with map iterators",
+      "Erase keys below a threshold, including an all-match case."
+    ],
+    "concept_explanation": {
+      "title": "Erase loops with map iterators",
+      "text": "Erasing a map iterator invalidates the erased iterator, not other existing iterators. Continue using the returned successor. Incrementing an erased iterator is invalid."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <map>\n\nint main(){\n    std::map<int,int> m{{1,4},{2,5},{3,6}};for(auto i=m.begin();i!=m.end();)if(i->second%2==0)i=m.erase(i);else ++i;std::cout<<m.size();\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "1\n",
+      "explanation": "Erasing a map iterator invalidates the erased iterator, not other existing iterators. Continue using the returned successor. Incrementing an erased iterator is invalid.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <map>\n\nint main(){\n    std::map<int,int> m{{1,4},{2,5},{3,6}};for(auto i=m.begin();i!=m.end();)if(i->second%2==0)i=m.erase(i);else ++i;std::cout<<m.size();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Erasing a map iterator invalidates the erased iterator, not other existing iterators. Continue using the returned successor. Incrementing an erased iterator is invalid. The result here is 1."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <map>\n\nint main(){\n    std::map<int,int> m{{1,4},{2,5},{3,6}};for(auto i=m.begin();i!=m.end();)if(i->second>4)i=m.erase(i);else ++i;std::cout<<m.begin()->first;\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Erasing a map iterator invalidates the erased iterator, not other existing iterators. Continue using the returned successor. Incrementing an erased iterator is invalid. The result here is 1."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.04.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "Compilation fails",
+          "1",
+          "0",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Read erase's return contract.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Erasing a map iterator invalidates the erased iterator, not other existing iterators. Continue using the returned successor. Incrementing an erased iterator is invalid. The result here is 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.04.v2.check",
+        "question": "What should an erasing traversal do next?",
+        "options": [
+          "Use returned iterator",
+          "Increment erased iterator",
+          "Dereference end",
+          "Restart unconditionally"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Read erase's return contract.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Erasing a map iterator invalidates the erased iterator, not other existing iterators. Continue using the returned successor. Incrementing an erased iterator is invalid."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Erase keys below a threshold, including an all-match case."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.05.v2",
+    "lesson_id": "kinetic.cpp.transfer.05.v2",
+    "planning_id": "expand.cpp.transfer.05",
+    "title": "Avoid dangling string_view",
+    "version": "1.0.0",
+    "skill_id": "cpp.object_lifetime",
+    "srs_concept_tag": "cpp.object_lifetime",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "string_view borrows characters; it does not own or extend their lifetime.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Avoid dangling string_view",
+      "Design a function returning an owning substring and a separate borrowed-view function."
+    ],
+    "concept_explanation": {
+      "title": "Avoid dangling string_view",
+      "text": "string_view borrows characters; it does not own or extend their lifetime. The string in these examples stays alive and unmodified while the view is used. Returning a view into a destroyed local string dangles."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <string>\n#include <string_view>\n\nint main(){\n    std::string s=\"cat\";std::string_view v=s;std::cout<<v.substr(1);\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "at\n",
+      "explanation": "string_view borrows characters; it does not own or extend their lifetime. The string in these examples stays alive and unmodified while the view is used. Returning a view into a destroyed local string dangles.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <string>\n#include <string_view>\n\nint main(){\n    std::string s=\"cat\";std::string_view v=s;std::cout<<v.substr(1);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "at\n",
+          "reasoning": "string_view borrows characters; it does not own or extend their lifetime. The string in these examples stays alive and unmodified while the view is used. Returning a view into a destroyed local string dangles. The result here is at."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <string>\n#include <string_view>\n\nint main(){\n    std::string s=\"exam\";std::string_view v=s;std::cout<<v.substr(1);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "xam\n",
+          "reasoning": "string_view borrows characters; it does not own or extend their lifetime. The string in these examples stays alive and unmodified while the view is used. Returning a view into a destroyed local string dangles. The result here is xam."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.05.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "at",
+          "xam",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The result must own the characters after the local dies.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "string_view borrows characters; it does not own or extend their lifetime. The string in these examples stays alive and unmodified while the view is used. Returning a view into a destroyed local string dangles. The result here is xam."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.05.v2.check",
+        "question": "Which is safe to return from a function creating a local string?",
+        "options": [
+          "An owning std::string value",
+          "Pointer to local buffer",
+          "Reference to local string",
+          "A view of the local string"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The result must own the characters after the local dies.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "string_view borrows characters; it does not own or extend their lifetime. The string in these examples stays alive and unmodified while the view is used. Returning a view into a destroyed local string dangles."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Design a function returning an owning substring and a separate borrowed-view function."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.06.v2",
+    "lesson_id": "kinetic.cpp.transfer.06.v2",
+    "planning_id": "expand.cpp.transfer.06",
+    "title": "Safe non-owning spans in C++20",
+    "version": "1.0.0",
+    "skill_id": "cpp.object_lifetime",
+    "srs_concept_tag": "cpp.object_lifetime",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "C++20 span describes a contiguous borrowed range with an extent.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Safe non-owning spans in C++20",
+      "Write a sum function accepting span<const int> and test two array lengths."
+    ],
+    "concept_explanation": {
+      "title": "Safe non-owning spans in C++20",
+      "text": "C++20 span describes a contiguous borrowed range with an extent. It neither allocates nor extends the source lifetime. A mutable span writes the original elements. Indexing requires valid bounds."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <span>\n#include <array>\n\nint main(){\n    std::array<int,3> a{2,4,6};std::span<int> v(a);v[1]=9;std::cout<<a[1];\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "9\n",
+      "explanation": "C++20 span describes a contiguous borrowed range with an extent. It neither allocates nor extends the source lifetime. A mutable span writes the original elements. Indexing requires valid bounds.",
+      "compile_standard": "c++20",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <span>\n#include <array>\n\nint main(){\n    std::array<int,3> a{2,4,6};std::span<int> v(a);v[1]=9;std::cout<<a[1];\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "9\n",
+          "reasoning": "C++20 span describes a contiguous borrowed range with an extent. It neither allocates nor extends the source lifetime. A mutable span writes the original elements. Indexing requires valid bounds. The result here is 9."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <span>\n#include <array>\n\nint main(){\n    std::array<int,3> a{2,4,6};std::span<int> v(a);std::cout<<v.subspan(1).size();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "2\n",
+          "reasoning": "C++20 span describes a contiguous borrowed range with an extent. It neither allocates nor extends the source lifetime. A mutable span writes the original elements. Indexing requires valid bounds. The result here is 2."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.06.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "2",
+          "0",
+          "1",
+          "9"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A span is a non-owning view.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "C++20 span describes a contiguous borrowed range with an extent. It neither allocates nor extends the source lifetime. A mutable span writes the original elements. Indexing requires valid bounds. The result here is 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.06.v2.check",
+        "question": "Does span extend the lifetime of its underlying array?",
+        "options": [
+          "Only dynamic spans",
+          "Only const spans",
+          "Yes",
+          "No"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A span is a non-owning view.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "C++20 span describes a contiguous borrowed range with an extent. It neither allocates nor extends the source lifetime. A mutable span writes the original elements. Indexing requires valid bounds."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Write a sum function accepting span<const int> and test two array lengths."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.07.v2",
+    "lesson_id": "kinetic.cpp.transfer.07.v2",
+    "planning_id": "expand.cpp.transfer.07",
+    "title": "Forwarding reference deduction",
+    "version": "1.0.0",
+    "skill_id": "cpp.templates",
+    "srs_concept_tag": "cpp.templates",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "For a deduced T&& forwarding reference, passing an lvalue deduces T as an lvalue reference.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Forwarding reference deduction",
+      "Compare deduction with a non-template int&& parameter."
+    ],
+    "concept_explanation": {
+      "title": "Forwarding reference deduction",
+      "text": "For a deduced T&& forwarding reference, passing an lvalue deduces T as an lvalue reference. An rvalue deduces T as a nonreference type. Reference collapsing preserves the lvalue case."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <type_traits>\ntemplate<class T>int category(T&&){return std::is_lvalue_reference_v<T>?1:2;}\nint main(){\n    int n=3;std::cout<<category(n);\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "1\n",
+      "explanation": "For a deduced T&& forwarding reference, passing an lvalue deduces T as an lvalue reference. An rvalue deduces T as a nonreference type. Reference collapsing preserves the lvalue case.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <type_traits>\ntemplate<class T>int category(T&&){return std::is_lvalue_reference_v<T>?1:2;}\nint main(){\n    int n=3;std::cout<<category(n);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "For a deduced T&& forwarding reference, passing an lvalue deduces T as an lvalue reference. An rvalue deduces T as a nonreference type. Reference collapsing preserves the lvalue case. The result here is 1."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <type_traits>\ntemplate<class T>int category(T&&){return std::is_lvalue_reference_v<T>?1:2;}\nint main(){\n    std::cout<<category(3);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "2\n",
+          "reasoning": "For a deduced T&& forwarding reference, passing an lvalue deduces T as an lvalue reference. An rvalue deduces T as a nonreference type. Reference collapsing preserves the lvalue case. The result here is 2."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.07.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "No output",
+          "1",
+          "2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Forwarding reference deduction preserves lvalue-ness.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "For a deduced T&& forwarding reference, passing an lvalue deduces T as an lvalue reference. An rvalue deduces T as a nonreference type. Reference collapsing preserves the lvalue case. The result here is 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.07.v2.check",
+        "question": "What is T when category receives an int lvalue?",
+        "options": [
+          "const int",
+          "int",
+          "int&",
+          "int*"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Forwarding reference deduction preserves lvalue-ness.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "For a deduced T&& forwarding reference, passing an lvalue deduces T as an lvalue reference. An rvalue deduces T as a nonreference type. Reference collapsing preserves the lvalue case."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Compare deduction with a non-template int&& parameter."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.08.v2",
+    "lesson_id": "kinetic.cpp.transfer.08.v2",
+    "planning_id": "expand.cpp.transfer.08",
+    "title": "Perfect forwarding in wrappers",
+    "version": "1.0.0",
+    "skill_id": "cpp.move_semantics",
+    "srs_concept_tag": "cpp.move_semantics",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "A named reference parameter expression is an lvalue.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Perfect forwarding in wrappers",
+      "Write a wrapper forwarding two arguments independently."
+    ],
+    "concept_explanation": {
+      "title": "Perfect forwarding in wrappers",
+      "text": "A named reference parameter expression is an lvalue. std::forward<T> preserves the caller's category in a forwarding wrapper. Unconditionally moving would change lvalue calls."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <utility>\nint kind(int&){return 1;}int kind(int&&){return 2;}template<class T>int wrap(T&& v){return kind(std::forward<T>(v));}\nint main(){\n    int n=3;std::cout<<wrap(n);\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "1\n",
+      "explanation": "A named reference parameter expression is an lvalue. std::forward<T> preserves the caller's category in a forwarding wrapper. Unconditionally moving would change lvalue calls.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <utility>\nint kind(int&){return 1;}int kind(int&&){return 2;}template<class T>int wrap(T&& v){return kind(std::forward<T>(v));}\nint main(){\n    int n=3;std::cout<<wrap(n);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "A named reference parameter expression is an lvalue. std::forward<T> preserves the caller's category in a forwarding wrapper. Unconditionally moving would change lvalue calls. The result here is 1."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <utility>\nint kind(int&){return 1;}int kind(int&&){return 2;}template<class T>int wrap(T&& v){return kind(std::forward<T>(v));}\nint main(){\n    std::cout<<wrap(3);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "2\n",
+          "reasoning": "A named reference parameter expression is an lvalue. std::forward<T> preserves the caller's category in a forwarding wrapper. Unconditionally moving would change lvalue calls. The result here is 2."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.08.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "No output",
+          "1",
+          "2",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Use the deduced template argument.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "A named reference parameter expression is an lvalue. std::forward<T> preserves the caller's category in a forwarding wrapper. Unconditionally moving would change lvalue calls. The result here is 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.08.v2.check",
+        "question": "Which expression preserves the deduced caller category?",
+        "options": [
+          "v",
+          "std::move(v) always",
+          "std::forward<T>(v)",
+          "&v"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Use the deduced template argument.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "A named reference parameter expression is an lvalue. std::forward<T> preserves the caller's category in a forwarding wrapper. Unconditionally moving would change lvalue calls."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Write a wrapper forwarding two arguments independently."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.09.v2",
+    "lesson_id": "kinetic.cpp.transfer.09.v2",
+    "planning_id": "expand.cpp.transfer.09",
+    "title": "Exception-safe commit by swap",
+    "version": "1.0.0",
+    "skill_id": "cpp.exception_handling_cpp",
+    "srs_concept_tag": "cpp.exception_handling_cpp",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Build a candidate without modifying the original, then commit through a nonthrowing swap for these standard-allocator vectors.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exception-safe commit by swap",
+      "Inject a validation failure after modifying the candidate and verify original state."
+    ],
+    "concept_explanation": {
+      "title": "Exception-safe commit by swap",
+      "text": "Build a candidate without modifying the original, then commit through a nonthrowing swap for these standard-allocator vectors. Failure before commit preserves the original. This demonstrates the strong guarantee for the shown operation."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <vector>\n#include <stdexcept>\nvoid update(std::vector<int>& v,int n){auto candidate=v;if(n<0)throw std::invalid_argument(\"bad\");candidate.push_back(n);v.swap(candidate);}\nint main(){\n    std::vector<int> v{1,2};try{update(v,3);}catch(const std::exception&){}std::cout<<v.size();\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "3\n",
+      "explanation": "Build a candidate without modifying the original, then commit through a nonthrowing swap for these standard-allocator vectors. Failure before commit preserves the original. This demonstrates the strong guarantee for the shown operation.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <vector>\n#include <stdexcept>\nvoid update(std::vector<int>& v,int n){auto candidate=v;if(n<0)throw std::invalid_argument(\"bad\");candidate.push_back(n);v.swap(candidate);}\nint main(){\n    std::vector<int> v{1,2};try{update(v,3);}catch(const std::exception&){}std::cout<<v.size();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Build a candidate without modifying the original, then commit through a nonthrowing swap for these standard-allocator vectors. Failure before commit preserves the original. This demonstrates the strong guarantee for the shown operation. The result here is 3."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <vector>\n#include <stdexcept>\nvoid update(std::vector<int>& v,int n){auto candidate=v;if(n<0)throw std::invalid_argument(\"bad\");candidate.push_back(n);v.swap(candidate);}\nint main(){\n    std::vector<int> v{1,2};try{update(v,-1);}catch(const std::exception&){}std::cout<<v.size();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Build a candidate without modifying the original, then commit through a nonthrowing swap for these standard-allocator vectors. Failure before commit preserves the original. This demonstrates the strong guarantee for the shown operation. The result here is 2."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.09.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "3",
+          "2",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Commit is the final operation.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Build a candidate without modifying the original, then commit through a nonthrowing swap for these standard-allocator vectors. Failure before commit preserves the original. This demonstrates the strong guarantee for the shown operation. The result here is 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.09.v2.check",
+        "question": "What must remain unchanged if candidate preparation fails?",
+        "options": [
+          "Only candidate capacity",
+          "Nothing",
+          "The exception type",
+          "Original vector"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Commit is the final operation.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Build a candidate without modifying the original, then commit through a nonthrowing swap for these standard-allocator vectors. Failure before commit preserves the original. This demonstrates the strong guarantee for the shown operation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Inject a validation failure after modifying the candidate and verify original state."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.10.v2",
+    "lesson_id": "kinetic.cpp.transfer.10.v2",
+    "planning_id": "expand.cpp.transfer.10",
+    "title": "Rule-of-zero resource composition review",
+    "version": "1.0.0",
+    "skill_id": "cpp.object_lifetime",
+    "srs_concept_tag": "cpp.object_lifetime",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Rule-of-zero resource composition review",
+      "Compose a record of optional and vector members and test value-copy independence."
+    ],
+    "concept_explanation": {
+      "title": "Rule-of-zero resource composition review",
+      "text": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction. This record does not need custom special members; string and vector own their storage."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <vector>\n#include <string>\nstruct Record{std::string name;std::vector<int> scores;};\nint main(){\n    Record a{\"A\",{2,3}};Record b=a;b.scores.push_back(4);std::cout<<a.scores.size()<<','<<b.scores.size();\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "2,3\n",
+      "explanation": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction. This record does not need custom special members; string and vector own their storage.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <vector>\n#include <string>\nstruct Record{std::string name;std::vector<int> scores;};\nint main(){\n    Record a{\"A\",{2,3}};Record b=a;b.scores.push_back(4);std::cout<<a.scores.size()<<','<<b.scores.size();\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "2,3\n",
+          "reasoning": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction. This record does not need custom special members; string and vector own their storage. The result here is 2,3."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <vector>\n#include <string>\nstruct Record{std::string name;std::vector<int> scores;};\nint main(){\n    Record a{\"A\",{2,3}};Record b=a;b.name=\"B\";std::cout<<a.name<<','<<b.name;\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "A,B\n",
+          "reasoning": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction. This record does not need custom special members; string and vector own their storage. The result here is A,B."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.10.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "A,B",
+          "0",
+          "1",
+          "2,3"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify existing owners.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction. This record does not need custom special members; string and vector own their storage. The result here is A,B."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.10.v2.check",
+        "question": "Why avoid a custom destructor here?",
+        "options": [
+          "Copying becomes impossible",
+          "Vector requires malloc",
+          "Members manage their own resources",
+          "Destructors are illegal"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify existing owners.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction. This record does not need custom special members; string and vector own their storage."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Compose a record of optional and vector members and test value-copy independence."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.11.v2",
+    "lesson_id": "kinetic.cpp.transfer.11.v2",
+    "planning_id": "expand.cpp.transfer.11",
+    "title": "Implement a bounded top-K solution",
+    "version": "1.0.0",
+    "skill_id": "cpp.stl_containers",
+    "srs_concept_tag": "cpp.stl_containers",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Maintain the largest k values in a min-heap; when size exceeds k remove its minimum.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Implement a bounded top-K solution",
+      "Test duplicates and k=1; reject invalid k before accessing top."
+    ],
+    "concept_explanation": {
+      "title": "Implement a bounded top-K solution",
+      "text": "Maintain the largest k values in a min-heap; when size exceeds k remove its minimum. The root is the kth largest after processing all values. This example requires 1<=k<=v.size(). Complexity O(n log(k+1)), extra O(k)."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\n#include <queue>\n#include <vector>\n#include <functional>\nint kth(const std::vector<int>& v,int k){std::priority_queue<int,std::vector<int>,std::greater<int>> q;for(int x:v){q.push(x);if(q.size()>static_cast<std::size_t>(k))q.pop();}return q.top();}\nint main(){\n    std::cout<<kth({5,1,8,3},2);\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "5\n",
+      "explanation": "Maintain the largest k values in a min-heap; when size exceeds k remove its minimum. The root is the kth largest after processing all values. This example requires 1<=k<=v.size(). Complexity O(n log(k+1)), extra O(k).",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\n#include <queue>\n#include <vector>\n#include <functional>\nint kth(const std::vector<int>& v,int k){std::priority_queue<int,std::vector<int>,std::greater<int>> q;for(int x:v){q.push(x);if(q.size()>static_cast<std::size_t>(k))q.pop();}return q.top();}\nint main(){\n    std::cout<<kth({5,1,8,3},2);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Maintain the largest k values in a min-heap; when size exceeds k remove its minimum. The root is the kth largest after processing all values. This example requires 1<=k<=v.size(). Complexity O(n log(k+1)), extra O(k). The result here is 5."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\n#include <queue>\n#include <vector>\n#include <functional>\nint kth(const std::vector<int>& v,int k){std::priority_queue<int,std::vector<int>,std::greater<int>> q;for(int x:v){q.push(x);if(q.size()>static_cast<std::size_t>(k))q.pop();}return q.top();}\nint main(){\n    std::cout<<kth({5,1,8,3},3);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Maintain the largest k values in a min-heap; when size exceeds k remove its minimum. The root is the kth largest after processing all values. This example requires 1<=k<=v.size(). Complexity O(n log(k+1)), extra O(k). The result here is 3."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.11.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "1",
+          "5",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The root must be the smallest retained value.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Maintain the largest k values in a min-heap; when size exceeds k remove its minimum. The root is the kth largest after processing all values. This example requires 1<=k<=v.size(). Complexity O(n log(k+1)), extra O(k). The result here is 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.11.v2.check",
+        "question": "Why use a min-heap?",
+        "options": [
+          "To guarantee no duplicates",
+          "To discard the weakest retained candidate",
+          "To sort the input in place",
+          "To keep every value"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The root must be the smallest retained value.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "Maintain the largest k values in a min-heap; when size exceeds k remove its minimum. The root is the kth largest after processing all values. This example requires 1<=k<=v.size(). Complexity O(n log(k+1)), extra O(k)."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Test duplicates and k=1; reject invalid k before accessing top."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.transfer.12.v2",
+    "lesson_id": "kinetic.cpp.transfer.12.v2",
+    "planning_id": "expand.cpp.transfer.12",
+    "title": "Compile and test a multi-file placement exercise",
+    "version": "1.0.0",
+    "skill_id": "cpp.templates",
+    "srs_concept_tag": "cpp.templates",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "A shared header declares the function interface; a source file defines the implementation and another calls it.",
+    "difficulty": "advanced",
+    "est_minutes": 14,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compile and test a multi-file placement exercise",
+      "Split add into add.hpp, add.cpp and main.cpp; compile/link and test both inputs."
+    ],
+    "concept_explanation": {
+      "title": "Compile and test a multi-file placement exercise",
+      "text": "A shared header declares the function interface; a source file defines the implementation and another calls it. Separate compilation produces object files that are linked. This single-file model rehearses the interface before splitting it."
+    },
+    "worked_example": {
+      "title": "Compare two concrete cases",
+      "problem": "Select a case and predict the output.",
+      "code": "#include <iostream>\nint add(int a,int b);int add(int a,int b){return a+b;}\nint main(){\n    std::cout<<add(2,7);\n    std::cout<<'\\n';\n}\n",
+      "expected_stdout": "9\n",
+      "explanation": "A shared header declares the function interface; a source file defines the implementation and another calls it. Separate compilation produces object files that are linked. This single-file model rehearses the interface before splitting it.",
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "#include <iostream>\nint add(int a,int b);int add(int a,int b){return a+b;}\nint main(){\n    std::cout<<add(2,7);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "9\n",
+          "reasoning": "A shared header declares the function interface; a source file defines the implementation and another calls it. Separate compilation produces object files that are linked. This single-file model rehearses the interface before splitting it. The result here is 9."
+        },
+        {
+          "label": "Case B",
+          "code": "#include <iostream>\nint add(int a,int b);int add(int a,int b){return a+b;}\nint main(){\n    std::cout<<add(-3,5);\n    std::cout<<'\\n';\n}\n",
+          "illustrative_output": "2\n",
+          "reasoning": "A shared header declares the function interface; a source file defines the implementation and another calls it. Separate compilation produces object files that are linked. This single-file model rehearses the interface before splitting it. The result here is 2."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.transfer.12.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "1",
+          "9",
+          "2",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish declaration from definition.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "A shared header declares the function interface; a source file defines the implementation and another calls it. Separate compilation produces object files that are linked. This single-file model rehearses the interface before splitting it. The result here is 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.transfer.12.v2.check",
+        "question": "What provides the executable implementation at link time?",
+        "options": [
+          "A matching definition",
+          "Only a declaration",
+          "A comment",
+          "The output stream"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Distinguish declaration from definition.",
+          "Trace the applicable interface and preconditions."
+        ],
+        "explanation": "A shared header declares the function interface; a source file defines the implementation and another calls it. Separate compilation produces object files that are linked. This single-file model rehearses the interface before splitting it."
+      }
+    ],
+    "transfer_task": {
+      "title": "Independent application",
+      "problem": "Split add into add.hpp, add.cpp and main.cpp; compile/link and test both inputs."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented C++ teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
