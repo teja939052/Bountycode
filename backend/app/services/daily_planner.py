@@ -200,7 +200,7 @@ class DailyPlanner:
             display_targets.append({"company": blueprint.get("name", company), "role": role,
                                     "deadline": deadline.isoformat() if deadline else None})
             # Pattern-based relevance is a scheduling heuristic, not verified readiness.
-            skill_weights = self._blueprint_skill_weights(blueprint, skills)
+            skill_weights = self._blueprint_skill_weights(blueprint, skills, role=role, company=company)
             if skill_weights and any(skill_weights.values()):
                 targets.append(Target(company, role, deadline, skill_weights))
 
@@ -358,22 +358,40 @@ class DailyPlanner:
         self,
         blueprint: Dict[str, Any],
         skills: List[dict],
+        *, role: str = "", company: str = "",
     ) -> Dict[str, float]:
         """Distribute company readiness weight across matching skill domains."""
-        # Competency labels are broad pattern relevance, not calibrated role weights.
+        # Advisory role relevance; not verified hiring thresholds or readiness.
         groups = {
             "quantitative_aptitude": {"aptitude"},
+            "numerical_ability": {"aptitude"},
+            "logical_reasoning": {"reasoning", "pseudocode"},
             "verbal_ability": {"verbal", "communication"},
             "reasoning_ability": {"reasoning", "pseudocode"},
             "analytical_reasoning": {"reasoning", "computational_thinking"},
             "problem_solving": {"dsa", "computational_thinking", "pseudocode"},
+            "programming_fundamentals": {"coding", "c", "cpp", "python", "java"},
             "coding": {"coding", "dsa", "c", "cpp", "python", "java"},
             "technical_fundamentals": {"sql", "cs_fundamentals", "os", "networking", "software_engineering"},
         }
         domains = set()
         for comp in blueprint.get("competencies", []):
             domains.update(groups.get(comp, set()))
-        return {sid: 1.0 for sid in all_canonical_ids() if sid.split(".", 1)[0] in domains}
+        coding = groups["coding"]
+        foundation = {"aptitude", "verbal", "communication", "reasoning", "pseudocode", "computational_thinking"}
+        weights = {d: 1.0 for d in domains}
+        # These modifiers are transparent product heuristics based on the
+        # checked-in blueprint's band logic, not claims about employers.
+        if company == "tcs_nqt" and role in {"ninja", "digital", "prime"}:
+            for d in domains:
+                weights[d] = (1.0 if d in foundation else .55) if role == "ninja" else (
+                    1.0 if d in coding else .8 if role == "digital" else .65)
+        elif company == "infosys" and role in {"infytq", "specialist_program"}:
+            for d in domains:
+                weights[d] = (1.0 if d in coding else .6) if role == "specialist_program" else (
+                    1.0 if d in foundation or d == "coding" else .8)
+        return {sid: weights[sid.split(".", 1)[0]] for sid in all_canonical_ids()
+                if sid.split(".", 1)[0] in weights}
 
     def _build_catalog_records(
         self,
@@ -451,7 +469,7 @@ class DailyPlanner:
                 action_id=f"lesson_{lesson_id}", content_id=slug, version=str(version),
                 skill_id=skill_id, domain=skill_id.split(".", 1)[0], kind="lesson",
                 minutes=minutes, trust=trust, publication=publication, available=True,
-                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences),
+                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences, skill_id.split(".", 1)[0]),
                 prerequisites=tuple(sorted(prereqs)), language=language,
             ))
         return records
@@ -478,7 +496,7 @@ class DailyPlanner:
             records.append(CatalogRecord(action_id="practice_" + q["id"], content_id=q["id"],
                 version=q["version"], skill_id=sid, domain=sid.split(".",1)[0], kind="practice",
                 minutes=mins, trust="TRUSTED", publication="PUBLISHED", available=True,
-                quality=.9, difficulty_fit=self._difficulty_fit(q.get("difficulty","beginner"),preferences),
+                quality=.9, difficulty_fit=self._difficulty_fit(q.get("difficulty","beginner"),preferences,sid.split(".",1)[0]),
                 prerequisites=prereqs, language=lang))
         # A skill-level assessment catalog delegates item selection to the
         # owned assessment runtime. It does not expose reserved question IDs.
@@ -503,19 +521,29 @@ class DailyPlanner:
             levels[skill["skill_id"]] = value if type(value) is int and 0 <= value <= 5 and int(skill.get("distinct_questions", 0)) >= 6 else 0
         return levels
 
-    def _difficulty_fit(self, difficulty: str, preferences: Optional[dict] = None) -> float:
+    def _difficulty_fit(self, difficulty: str, preferences: Optional[dict] = None, domain: str = "") -> float:
         """Map lesson difficulty to a 0–1 fit score."""
-        level = (preferences or {}).get("experience_level")
+        prefs = preferences or {}
+        level = prefs.get("experience_level")
+        difficulty = {"easy": "beginner", "medium": "intermediate", "hard": "advanced"}.get(difficulty, difficulty)
         if level == "beginner":
-            return {"beginner": 1., "intermediate": .65, "advanced": .45, "expert": .35}.get(difficulty, .8)
-        if level == "intermediate":
-            return {"beginner": .9, "intermediate": 1., "advanced": .75, "expert": .6}.get(difficulty, .8)
-        return {
-            "beginner": 0.9,
-            "intermediate": 0.8,
-            "advanced": 0.7,
-            "expert": 0.6,
-        }.get(difficulty, 0.8)
+            fit = {"beginner": 1., "intermediate": .65, "advanced": .45, "expert": .35}
+        elif level == "intermediate":
+            fit = {"beginner": .9, "intermediate": 1., "advanced": .75, "expert": .6}
+        else:
+            fit = {"beginner": .9, "intermediate": .8, "advanced": .7, "expert": .6}
+        base = fit.get(difficulty, .8)
+        year = prefs.get("academic_year")
+        foundations = {"coding", "computational_thinking", "pseudocode", "c", "cpp", "python", "java"}
+        applications = {"dsa", "sql", "dbms", "cs_fundamentals", "os", "networking"}
+        placement = {"aptitude", "reasoning", "verbal", "interview", "communication"}
+        if type(year) is int and 1 <= year <= 4:
+            favored = foundations if year == 1 else applications if year == 2 else applications | placement
+            # A bounded year preference must never substitute for prerequisite evidence.
+            if domain in favored:
+                base = min(1., base + .05)
+        return base
+
 
 
 # Singleton
