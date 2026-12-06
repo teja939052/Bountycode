@@ -2,7 +2,7 @@ import {describe,it,expect} from "vitest";
 import {weightedMean,fcfs,fifoPages,subnet,sqlNull,sqlHaving,staging,agreement,difference} from "./crossSubject";
 import {demoForLesson} from "./registry";
 import type {Demo} from "./contracts";
-const output=(d:Demo,v:Record<string,number>)=>d.trace(v).at(-1)?.output;
+const output=(d:Demo,v:Record<string,number>)=>{const frames=d.trace(v);return frames[frames.length-1]?.output;};
 describe("Cross-subject deterministic laboratories",()=>{
  it("binds each staged lesson identity",()=>{
   const pairs=[["quant.016",weightedMean],["os.005",fcfs],["os.022",fifoPages],["cn.008",subnet],["sql.004",sqlNull],["sql.008",sqlHaving],["git_se.002",staging],["verbal.001",agreement],["dsa.007",difference]] as const;
