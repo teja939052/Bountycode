@@ -2126,5 +2126,2285 @@
       "note": "No claim of actual employer exam provenance."
     },
     "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.01.v2",
+    "slug": "kinetic.pseudo.collections.01.v2",
+    "planning_id": "plan.pseudocode.014",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Arrays",
+    "domain": "pseudocode",
+    "description": "In this dialect arrays have zero-based indices.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Arrays",
+      "Trace a series of three array assignments, including a read from a slot previously changed."
+    ],
+    "concept_explanation": {
+      "title": "Arrays",
+      "text": "In this dialect arrays have zero-based indices. A read obtains the current value at that position; an assignment replaces it. Valid positions are 0 through length−1. Reading outside the bounds is an error."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[8,3,5]; A[1]←A[0]+2; PRINT A",
+      "explanation": "A[1] becomes 10; the other slots stay unchanged. Output [8,10,5]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.01.v2.practice",
+        "question": "A←[2,7,4]; A[2]←A[1]−A[0]; PRINT A[2]",
+        "options": [
+          "2",
+          "4",
+          "5",
+          "7"
+        ],
+        "correct_index": 2,
+        "explanation": "7−2=5.",
+        "hints": [
+          "Read both source slots before writing.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.01.v2.check",
+        "question": "For A=[9,4], which nonnegative index causes an error?",
+        "options": [
+          "1",
+          "2",
+          "Neither 0 nor 1",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "Length two excludes index two.",
+        "hints": [
+          "Compare each index against length.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a series of three array assignments, including a read from a slot previously changed."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.02.v2",
+    "slug": "kinetic.pseudo.collections.02.v2",
+    "planning_id": "plan.pseudocode.015",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Strings",
+    "domain": "pseudocode",
+    "description": "A string is an ordered sequence of text elements; these exercises use ASCII and zero-based indices.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Strings",
+      "Construct the first-and-last-letter string from nonempty input and define empty-input behavior."
+    ],
+    "concept_explanation": {
+      "title": "Strings",
+      "text": "A string is an ordered sequence of text elements; these exercises use ASCII and zero-based indices. Concatenation joins sequences without numerically adding characters. Construct new strings instead of assuming that individual characters can be assigned."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "s←\"code\"; t←s[3]+s[0]; PRINT t",
+      "explanation": "Index 3 holds e; index 0 holds c. Concatenation gives ec."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.02.v2.practice",
+        "question": "s←\"exam\"; PRINT s[1]+s[3]",
+        "options": [
+          "xm",
+          "xa",
+          "am",
+          "em"
+        ],
+        "correct_index": 0,
+        "explanation": "x joined with m gives xm.",
+        "hints": [
+          "Look up zero-based positions one and three.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.02.v2.check",
+        "question": "PRINT \"12\"+\"3\", where + concatenates strings.",
+        "options": [
+          "36",
+          "12 3",
+          "15",
+          "123"
+        ],
+        "correct_index": 3,
+        "explanation": "The resulting string is 123.",
+        "hints": [
+          "These operands are text.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Construct the first-and-last-letter string from nonempty input and define empty-input behavior."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.03.v2",
+    "slug": "kinetic.pseudo.collections.03.v2",
+    "planning_id": "expand.pseudo.collections.03",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Read after overwrite",
+    "domain": "pseudocode",
+    "description": "Array writes can destroy values needed later.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read after overwrite",
+      "Write a swap trace that uses a temporary and identify the first destructive write in an incorrect swap."
+    ],
+    "concept_explanation": {
+      "title": "Read after overwrite",
+      "text": "Array writes can destroy values needed later. A scalar saved before a write retains its copied value. Track the old state and new state separately rather than assuming all reads use the initial array."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[4,9,2]; t←A[0]; A[0]←A[1]; A[1]←t; PRINT A",
+      "explanation": "t saves 4, then the two slots exchange values. Output [9,4,2]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.03.v2.practice",
+        "question": "A←[3,8]; A[0]←A[1]; A[1]←A[0]; PRINT A",
+        "options": [
+          "[8,8]",
+          "[3,3]",
+          "[8,3]",
+          "[3,8]"
+        ],
+        "correct_index": 0,
+        "explanation": "The first write loses the original three.",
+        "hints": [
+          "Read A[0] after the first write.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.03.v2.check",
+        "question": "A←[6,2]; t←A[1]; A[1]←9; PRINT t",
+        "options": [
+          "1",
+          "9",
+          "6",
+          "2"
+        ],
+        "correct_index": 3,
+        "explanation": "The copied integer remains two.",
+        "hints": [
+          "t was assigned before overwriting the slot.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Write a swap trace that uses a temporary and identify the first destructive write in an incorrect swap."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.04.v2",
+    "slug": "kinetic.pseudo.collections.04.v2",
+    "planning_id": "expand.pseudo.collections.04",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Shift a suffix without losing values",
+    "domain": "pseudocode",
+    "description": "To open an insertion gap in a contiguous buffer with spare capacity, shift the occupied suffix right from its last element toward the insertion point.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Shift a suffix without losing values",
+      "Trace insertion at the first and last possible positions of a buffer with one spare slot."
+    ],
+    "concept_explanation": {
+      "title": "Shift a suffix without losing values",
+      "text": "To open an insertion gap in a contiguous buffer with spare capacity, shift the occupied suffix right from its last element toward the insertion point. Forward copying can overwrite a source that is still needed."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[2,4,6,0]; logical length=3; insert 9 at index 1 by copying A[3]←A[2], A[2]←A[1], A[1]←9.",
+      "explanation": "Output [2,9,4,6]. All previous elements survive in order."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.04.v2.practice",
+        "question": "A←[1,3,5,0]; A[2]←A[1]; A[3]←A[2]; A[1]←8. Final array?",
+        "options": [
+          "[8,1,3,5]",
+          "[1,8,3,5]",
+          "[1,8,3,3]",
+          "[1,3,5,8]"
+        ],
+        "correct_index": 2,
+        "explanation": "Original five was overwritten.",
+        "hints": [
+          "The second copy reads a changed slot.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.04.v2.check",
+        "question": "For inserting at index 2 of a logical length 5, how many occupied elements shift?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct_index": 1,
+        "explanation": "Three elements move.",
+        "hints": [
+          "Count indices 2 through 4.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace insertion at the first and last possible positions of a buffer with one spare slot."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.05.v2",
+    "slug": "kinetic.pseudo.collections.05.v2",
+    "planning_id": "expand.pseudo.collections.05",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.nested_iteration",
+    "srs_concept_tag": "pseudocode.nested_iteration",
+    "title": "Reverse by swapping endpoints",
+    "domain": "pseudocode",
+    "description": "Reversal by swaps pairs the first and last unprocessed positions.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reverse by swapping endpoints",
+      "Trace reversal of an empty array and a singleton; state why neither needs a swap."
+    ],
+    "concept_explanation": {
+      "title": "Reverse by swapping endpoints",
+      "text": "Reversal by swaps pairs the first and last unprocessed positions. Move both endpoints inward until they meet or cross. The middle of an odd-length array requires no swap."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[1,4,7,9,2]; l←0; r←4; WHILE l<r: SWAP A[l],A[r]; l←l+1; r←r−1",
+      "explanation": "After swaps (0,4),(1,3), output [2,9,7,4,1]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.05.v2.practice",
+        "question": "How many swaps for length 7?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "7"
+        ],
+        "correct_index": 1,
+        "explanation": "Floor(7/2)=3.",
+        "hints": [
+          "Each swap handles two positions.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.05.v2.check",
+        "question": "After just the first swap of [3,5,8,1], what is A?",
+        "options": [
+          "[1,5,8,3]",
+          "[3,8,5,1]",
+          "[5,3,1,8]",
+          "[1,8,5,3]"
+        ],
+        "correct_index": 0,
+        "explanation": "The interior is untouched.",
+        "hints": [
+          "Only endpoints exchange.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace reversal of an empty array and a singleton; state why neither needs a swap."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.06.v2",
+    "slug": "kinetic.pseudo.collections.06.v2",
+    "planning_id": "expand.pseudo.collections.06",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "First versus last matching index",
+    "domain": "pseudocode",
+    "description": "A forward scan that returns at its first match finds the smallest matching index.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "First versus last matching index",
+      "Compare the first and last index traces for [5,5,5]."
+    ],
+    "concept_explanation": {
+      "title": "First versus last matching index",
+      "text": "A forward scan that returns at its first match finds the smallest matching index. A forward scan that overwrites a saved index at every match finds the largest matching index. Specify the absent result explicitly."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[4,8,4,2]; target=4; pos←−1; FOR i←0 TO 3: IF A[i]=target THEN pos←i ENDIF; PRINT pos",
+      "explanation": "pos progresses −1→0→0→2→2, so the last occurrence is 2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.06.v2.practice",
+        "question": "With immediate RETURN i on match, what is returned for the example?",
+        "options": [
+          "2",
+          "0",
+          "-1",
+          "4"
+        ],
+        "correct_index": 1,
+        "explanation": "Return exits at index zero.",
+        "hints": [
+          "The first slot already matches.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.06.v2.check",
+        "question": "With the original overwrite loop and target=7, final pos?",
+        "options": [
+          "7",
+          "-1",
+          "0",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "The initialized absent marker survives.",
+        "hints": [
+          "No matching assignment happens.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare the first and last index traces for [5,5,5]."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.07.v2",
+    "slug": "kinetic.pseudo.collections.07.v2",
+    "planning_id": "expand.pseudo.collections.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.counter_patterns",
+    "srs_concept_tag": "pseudocode.counter_patterns",
+    "title": "Count matching values with duplicates",
+    "domain": "pseudocode",
+    "description": "Counting matches is different from returning a position or summing values.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count matching values with duplicates",
+      "Trace a scan that keeps both match count and first matching index."
+    ],
+    "concept_explanation": {
+      "title": "Count matching values with duplicates",
+      "text": "Counting matches is different from returning a position or summing values. Each matching element contributes one, including duplicates at distinct positions. A full traversal is required unless the contract guarantees a valid shortcut."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[3,1,3,3]; c←0; FOR each x in A: IF x=3 THEN c←c+1 ENDIF; PRINT c",
+      "explanation": "The counter states are 1,1,2,3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.07.v2.practice",
+        "question": "With A=[2,2,1,2], target=2, output?",
+        "options": [
+          "6",
+          "4",
+          "2",
+          "3"
+        ],
+        "correct_index": 3,
+        "explanation": "There are three twos.",
+        "hints": [
+          "Count positions with the target.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.07.v2.check",
+        "question": "If the update is c←c+x instead, same input, output?",
+        "options": [
+          "4",
+          "3",
+          "2",
+          "6"
+        ],
+        "correct_index": 3,
+        "explanation": "Three contributions of two give six.",
+        "hints": [
+          "The update adds the matched value, not one.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a scan that keeps both match count and first matching index."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.08.v2",
+    "slug": "kinetic.pseudo.collections.08.v2",
+    "planning_id": "expand.pseudo.collections.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.nested_iteration",
+    "srs_concept_tag": "pseudocode.nested_iteration",
+    "title": "Row-column matrix trace",
+    "domain": "pseudocode",
+    "description": "A rectangular matrix has separate row and column coordinates.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Row-column matrix trace",
+      "Draw the trace coordinates for a nonsquare 3×2 matrix traversed column-first."
+    ],
+    "concept_explanation": {
+      "title": "Row-column matrix trace",
+      "text": "A rectangular matrix has separate row and column coordinates. Loop nesting determines output order; the row-first traversal processes a full row before advancing. These exercises use zero-based indexing."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "M←[[2,4,6],[1,3,5]]; FOR r←0 TO 1: FOR c←0 TO 2: PRINT M[r][c]",
+      "explanation": "The output is 2,4,6,1,3,5."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.08.v2.practice",
+        "question": "With columns outer and rows inner, output?",
+        "options": [
+          "6,5,4,3,2,1",
+          "2,4,6,1,3,5",
+          "2,1,4,3,6,5",
+          "1,2,3,4,5,6"
+        ],
+        "correct_index": 2,
+        "explanation": "Column zero yields 2,1, then column one yields 4,3.",
+        "hints": [
+          "Visit both rows at each column.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.08.v2.check",
+        "question": "What value is at M[1][2]?",
+        "options": [
+          "1",
+          "3",
+          "5",
+          "6"
+        ],
+        "correct_index": 2,
+        "explanation": "That slot contains five.",
+        "hints": [
+          "Select second row then third column.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Draw the trace coordinates for a nonsquare 3×2 matrix traversed column-first."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.09.v2",
+    "slug": "kinetic.pseudo.collections.09.v2",
+    "planning_id": "expand.pseudo.collections.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.off_by_one_detection",
+    "srs_concept_tag": "pseudocode.off_by_one_detection",
+    "title": "Substring endpoint conventions",
+    "domain": "pseudocode",
+    "description": "In this dialect SUB(s,l,r) returns the characters at zero-based indices l through r−1.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Substring endpoint conventions",
+      "Convert one-based inclusive substring positions to zero-based half-open bounds."
+    ],
+    "concept_explanation": {
+      "title": "Substring endpoint conventions",
+      "text": "In this dialect SUB(s,l,r) returns the characters at zero-based indices l through r−1. The right endpoint is excluded and a range with equal endpoints is empty. A substring is contiguous."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "s←\"abcdef\"; PRINT SUB(s,1,4)",
+      "explanation": "Read indices 1,2,3. Output bcd."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.09.v2.practice",
+        "question": "SUB(\"abcdef\",2,5) gives?",
+        "options": [
+          "bcde",
+          "cde",
+          "def",
+          "cd"
+        ],
+        "correct_index": 1,
+        "explanation": "The characters are c,d,e.",
+        "hints": [
+          "Include index two, exclude five.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.09.v2.check",
+        "question": "Length of SUB(s,3,3) for a valid endpoint?",
+        "options": [
+          "1",
+          "3",
+          "Undefined",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "The result is empty.",
+        "hints": [
+          "No index is both at least three and less than three.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Convert one-based inclusive substring positions to zero-based half-open bounds."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.collections.10.v2",
+    "slug": "kinetic.pseudo.collections.10.v2",
+    "planning_id": "expand.pseudo.collections.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.accumulator_patterns",
+    "srs_concept_tag": "pseudocode.accumulator_patterns",
+    "title": "Frequency table trace",
+    "domain": "pseudocode",
+    "description": "A frequency table stores a separate counter for each key.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Frequency table trace",
+      "Show how frequency counts detect duplicates without retaining their positions."
+    ],
+    "concept_explanation": {
+      "title": "Frequency table trace",
+      "text": "A frequency table stores a separate counter for each key. Missing keys start at zero in this exercise. On every occurrence, increment its key rather than a shared counter. The sum of counts equals the number of processed elements."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "A←[2,1,2,3,1]; FOR each x: F[x]←F[x]+1; PRINT F[1],F[2],F[3]",
+      "explanation": "Each of 1 and 2 occurs twice, and 3 once. Output 2,2,1."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.collections.10.v2.practice",
+        "question": "For [4,4,7,4], output F[4],F[7]?",
+        "options": [
+          "3,1",
+          "1,3",
+          "2,2",
+          "4,1"
+        ],
+        "correct_index": 0,
+        "explanation": "Four appears three times; seven once.",
+        "hints": [
+          "Update only the matching key.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.collections.10.v2.check",
+        "question": "With default zero, what is F[8] for that input?",
+        "options": [
+          "1",
+          "4",
+          "-1",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "No update changed its default count.",
+        "hints": [
+          "Eight never occurs.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Show how frequency counts detect duplicates without retaining their positions."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.01.v2",
+    "slug": "kinetic.pseudo.calls.01.v2",
+    "planning_id": "plan.pseudocode.016",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.scope_parameter_behavior",
+    "srs_concept_tag": "pseudocode.scope_parameter_behavior",
+    "title": "Functions",
+    "domain": "pseudocode",
+    "description": "A function definition describes a body; a call binds arguments to parameters and executes it.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Functions",
+      "Trace a function that computes a square and another that calls it twice."
+    ],
+    "concept_explanation": {
+      "title": "Functions",
+      "text": "A function definition describes a body; a call binds arguments to parameters and executes it. This dialect passes integer arguments by value unless explicitly marked REF. The returned result can be used in an expression."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(x): RETURN 2*x+1; PRINT f(3)+f(1)",
+      "explanation": "f(3)=7 and f(1)=3, so output is 10."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.01.v2.practice",
+        "question": "FUNCTION g(x): RETURN x*x; PRINT g(4)−g(2)",
+        "options": [
+          "16",
+          "20",
+          "4",
+          "12"
+        ],
+        "correct_index": 3,
+        "explanation": "16−4=12.",
+        "hints": [
+          "Evaluate each call independently.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.01.v2.check",
+        "question": "Does defining g execute its RETURN immediately?",
+        "options": [
+          "Always twice",
+          "Yes",
+          "No",
+          "Only with x=0"
+        ],
+        "correct_index": 2,
+        "explanation": "The body executes on a call.",
+        "hints": [
+          "Separate definition from invocation.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a function that computes a square and another that calls it twice."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.02.v2",
+    "slug": "kinetic.pseudo.calls.02.v2",
+    "planning_id": "plan.pseudocode.017",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.recursive_execution",
+    "srs_concept_tag": "pseudocode.recursive_execution",
+    "title": "Recursion",
+    "domain": "pseudocode",
+    "description": "Recursion solves a problem using calls to the same function on smaller or otherwise progressing states.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursion",
+      "Trace a recursively defined product with base value one."
+    ],
+    "concept_explanation": {
+      "title": "Recursion",
+      "text": "Recursion solves a problem using calls to the same function on smaller or otherwise progressing states. A base case returns without further recursion. Record calls and their returned values separately."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(n): IF n=0 RETURN 0; ELSE RETURN n+f(n−1). PRINT f(3)",
+      "explanation": "Calls descend 3,2,1,0; returns unwind 0,1,3,6."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.02.v2.practice",
+        "question": "What is f(4)?",
+        "options": [
+          "24",
+          "4",
+          "7",
+          "10"
+        ],
+        "correct_index": 3,
+        "explanation": "4+6=10.",
+        "hints": [
+          "Add four to f(3).",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.02.v2.check",
+        "question": "How many calls occur for f(2), including the initial and base calls?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "Three calls are made.",
+        "hints": [
+          "List arguments 2,1,0.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a recursively defined product with base value one."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.03.v2",
+    "slug": "kinetic.pseudo.calls.03.v2",
+    "planning_id": "expand.pseudo.calls.03",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.scope_parameter_behavior",
+    "srs_concept_tag": "pseudocode.scope_parameter_behavior",
+    "title": "Parameter binding by position",
+    "domain": "pseudocode",
+    "description": "For positional calls, the first argument binds to the first parameter, regardless of variable names at the caller.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Parameter binding by position",
+      "Create two calls whose arguments have equal names to parameters but different positional order."
+    ],
+    "concept_explanation": {
+      "title": "Parameter binding by position",
+      "text": "For positional calls, the first argument binds to the first parameter, regardless of variable names at the caller. Each parameter has its own local binding for a value call. Subtraction reveals ordering mistakes."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION diff(a,b): RETURN a−b; x←3; y←8; PRINT diff(y,x)",
+      "explanation": "a receives 8 and b receives 3, so output 5."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.03.v2.practice",
+        "question": "PRINT diff(x,y) with x=3,y=8",
+        "options": [
+          "5",
+          "-5",
+          "11",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "3−8=−5.",
+        "hints": [
+          "First position supplies a.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.03.v2.check",
+        "question": "FUNCTION h(a,b): RETURN 2*a+b; PRINT h(4,1)",
+        "options": [
+          "9",
+          "5",
+          "12",
+          "6"
+        ],
+        "correct_index": 0,
+        "explanation": "2×4+1=9.",
+        "hints": [
+          "Bind a=4,b=1.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Create two calls whose arguments have equal names to parameters but different positional order."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.04.v2",
+    "slug": "kinetic.pseudo.calls.04.v2",
+    "planning_id": "expand.pseudo.calls.04",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.scope_parameter_behavior",
+    "srs_concept_tag": "pseudocode.scope_parameter_behavior",
+    "title": "Value parameter versus reference parameter",
+    "domain": "pseudocode",
+    "description": "This dialect explicitly marks reference parameters REF and passes other integer parameters by value.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Value parameter versus reference parameter",
+      "Explain how the result differs if a function returns the new value rather than modifying a reference."
+    ],
+    "concept_explanation": {
+      "title": "Value parameter versus reference parameter",
+      "text": "This dialect explicitly marks reference parameters REF and passes other integer parameters by value. A value parameter is a local copy; assigning a reference parameter changes its caller-provided variable. Do not generalize this syntax to every real language."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "PROCEDURE p(v, REF r): v←v+1; r←r+1; x←5;y←9; CALL p(x,y); PRINT x,y",
+      "explanation": "x remains 5; y becomes 10."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.04.v2.practice",
+        "question": "Starting x=2,y=4 with p, output?",
+        "options": [
+          "2,5",
+          "3,4",
+          "2,4",
+          "3,5"
+        ],
+        "correct_index": 0,
+        "explanation": "The copied x stays two and y increments.",
+        "hints": [
+          "Only r aliases the caller's variable.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.04.v2.check",
+        "question": "If both parameters are explicitly REF and x=2,y=4?",
+        "options": [
+          "3,4",
+          "3,5",
+          "2,4",
+          "2,5"
+        ],
+        "correct_index": 1,
+        "explanation": "Both increment once.",
+        "hints": [
+          "Both writes now affect caller variables.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Explain how the result differs if a function returns the new value rather than modifying a reference."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.05.v2",
+    "slug": "kinetic.pseudo.calls.05.v2",
+    "planning_id": "expand.pseudo.calls.05",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.scope_parameter_behavior",
+    "srs_concept_tag": "pseudocode.scope_parameter_behavior",
+    "title": "Local shadowing",
+    "domain": "pseudocode",
+    "description": "A local declaration can shadow an outer name.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Local shadowing",
+      "Trace nested functions with different local variables sharing the same name."
+    ],
+    "concept_explanation": {
+      "title": "Local shadowing",
+      "text": "A local declaration can shadow an outer name. This dialect uses explicit LOCAL to create a distinct variable and resolves reads to the nearest binding. Updating the local does not update the outer variable."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←10; FUNCTION f(): LOCAL x←3; x←x+2; RETURN x; PRINT f(),x",
+      "explanation": "The local x becomes 5, and the outer x remains 10."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.05.v2.practice",
+        "question": "What does f return?",
+        "options": [
+          "10",
+          "15",
+          "3",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "3+2=5.",
+        "hints": [
+          "Use the local binding.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.05.v2.check",
+        "question": "If outer x begins at 20, what is PRINT f(),x?",
+        "options": [
+          "20,5",
+          "5,20",
+          "22,22",
+          "5,5"
+        ],
+        "correct_index": 1,
+        "explanation": "The output is five and twenty.",
+        "hints": [
+          "Local initialization does not depend on outer x.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace nested functions with different local variables sharing the same name."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.06.v2",
+    "slug": "kinetic.pseudo.calls.06.v2",
+    "planning_id": "expand.pseudo.calls.06",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Return versus printed output",
+    "domain": "pseudocode",
+    "description": "PRINT produces an output event; RETURN supplies a value and ends the current call.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Return versus printed output",
+      "Trace two nested function calls that print before returning."
+    ],
+    "concept_explanation": {
+      "title": "Return versus printed output",
+      "text": "PRINT produces an output event; RETURN supplies a value and ends the current call. A function can print intermediate values and return a different result. Track printed events in chronological order."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(x): PRINT x; RETURN x+2; PRINT f(4)",
+      "explanation": "The inner print emits 4; the outer print emits returned value 6. Output 4,6."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.06.v2.practice",
+        "question": "FUNCTION g(x): PRINT 2*x; RETURN x; PRINT g(3)",
+        "options": [
+          "3,3",
+          "3,6",
+          "6,3",
+          "6,6"
+        ],
+        "correct_index": 2,
+        "explanation": "Inner output six precedes outer output three.",
+        "hints": [
+          "First trace the print inside g.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.06.v2.check",
+        "question": "Which value is returned by g(3)?",
+        "options": [
+          "6",
+          "3",
+          "None",
+          "9"
+        ],
+        "correct_index": 1,
+        "explanation": "The function returns x, which is three.",
+        "hints": [
+          "Read RETURN rather than PRINT.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace two nested function calls that print before returning."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.07.v2",
+    "slug": "kinetic.pseudo.calls.07.v2",
+    "planning_id": "expand.pseudo.calls.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Early return in nested control flow",
+    "domain": "pseudocode",
+    "description": "RETURN exits the whole current function, even when executed within a loop or branch.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Early return in nested control flow",
+      "Compare early return with a break followed by a common final calculation."
+    ],
+    "concept_explanation": {
+      "title": "Early return in nested control flow",
+      "text": "RETURN exits the whole current function, even when executed within a loop or branch. BREAK exits only the nearest loop. A fallback return is reached only if no earlier return executes."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(A): FOR each x in A: IF x>0 RETURN x ENDIF; ENDFOR; RETURN −1. PRINT f([−2,0,7,9])",
+      "explanation": "The first positive value is 7; the function never visits 9."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.07.v2.practice",
+        "question": "f([0,−3,−1]) returns?",
+        "options": [
+          "0",
+          "-3",
+          "-1",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "The fallback returns −1.",
+        "hints": [
+          "No element satisfies x>0.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.07.v2.check",
+        "question": "f([2,8]) returns?",
+        "options": [
+          "8",
+          "10",
+          "-1",
+          "2"
+        ],
+        "correct_index": 3,
+        "explanation": "The first element is positive.",
+        "hints": [
+          "Return at the first qualifying value.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare early return with a break followed by a common final calculation."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.08.v2",
+    "slug": "kinetic.pseudo.calls.08.v2",
+    "planning_id": "expand.pseudo.calls.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.recursive_execution",
+    "srs_concept_tag": "pseudocode.recursive_execution",
+    "title": "Recursive base-case trace",
+    "domain": "pseudocode",
+    "description": "The base case must be checked before recursive work that depends on it.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive base-case trace",
+      "Add a precondition or error branch for negative arguments."
+    ],
+    "concept_explanation": {
+      "title": "Recursive base-case trace",
+      "text": "The base case must be checked before recursive work that depends on it. For nonnegative n, a recursive argument n−1 reaches zero; a different initial domain may violate this termination argument."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(n): IF n=0 RETURN 1; ELSE RETURN 2*f(n−1). PRINT f(0)",
+      "explanation": "The base case returns one immediately; no recursive call occurs."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.08.v2.practice",
+        "question": "f(2) returns?",
+        "options": [
+          "3",
+          "4",
+          "8",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "2×(2×1)=4.",
+        "hints": [
+          "Unwind from base value one.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.08.v2.check",
+        "question": "For n=−1 with mathematical integers and same definition, what happens?",
+        "options": [
+          "Never reaches the base case by decrementing",
+          "Returns zero immediately",
+          "Returns one",
+          "Returns minus one"
+        ],
+        "correct_index": 0,
+        "explanation": "The stated recursion is nonterminating.",
+        "hints": [
+          "Decrementing a negative value moves away from zero.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Add a precondition or error branch for negative arguments."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.09.v2",
+    "slug": "kinetic.pseudo.calls.09.v2",
+    "planning_id": "expand.pseudo.calls.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.recursive_execution",
+    "srs_concept_tag": "pseudocode.recursive_execution",
+    "title": "Recursive return unwinding",
+    "domain": "pseudocode",
+    "description": "Recursive returns unwind in reverse call order.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive return unwinding",
+      "Trace a recursive procedure that prints both before and after the recursive call."
+    ],
+    "concept_explanation": {
+      "title": "Recursive return unwinding",
+      "text": "Recursive returns unwind in reverse call order. A statement after a recursive call runs only after that call finishes. Record pending work on each frame, including any output."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "PROCEDURE f(n): IF n=0 RETURN; CALL f(n−1); PRINT n. CALL f(3)",
+      "explanation": "Calls descend 3,2,1,0. Output occurs while unwinding: 1,2,3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.09.v2.practice",
+        "question": "If PRINT n is moved before CALL, output?",
+        "options": [
+          "0,1,2,3",
+          "3,3,3",
+          "1,2,3",
+          "3,2,1"
+        ],
+        "correct_index": 3,
+        "explanation": "The initial n prints first.",
+        "hints": [
+          "Print during descent.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.09.v2.check",
+        "question": "Original code with f(2), output?",
+        "options": [
+          "2",
+          "2,1",
+          "0,1,2",
+          "1,2"
+        ],
+        "correct_index": 3,
+        "explanation": "One prints then two.",
+        "hints": [
+          "Base zero does not print.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a recursive procedure that prints both before and after the recursive call."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.calls.10.v2",
+    "slug": "kinetic.pseudo.calls.10.v2",
+    "planning_id": "expand.pseudo.calls.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.recursive_execution",
+    "srs_concept_tag": "pseudocode.recursive_execution",
+    "title": "Two recursive branches",
+    "domain": "pseudocode",
+    "description": "Two recursive branches can cause the same state to be evaluated repeatedly.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Two recursive branches",
+      "Draw the full call tree for f(4) and identify repeated states."
+    ],
+    "concept_explanation": {
+      "title": "Two recursive branches",
+      "text": "Two recursive branches can cause the same state to be evaluated repeatedly. Count calls, not merely distinct argument values. In this exercise evaluation is left-to-right and no caching occurs."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FUNCTION f(n): IF n≤1 RETURN 1; ELSE RETURN f(n−1)+f(n−2). PRINT f(3)",
+      "explanation": "f(3)=f(2)+f(1)=(1+1)+1=3. Five calls occur."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.calls.10.v2.practice",
+        "question": "f(4) returns?",
+        "options": [
+          "8",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "3+2=5.",
+        "hints": [
+          "Use f(3)=3 and f(2)=2.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.calls.10.v2.check",
+        "question": "How many calls to f(1) occur during f(3)?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "f(2) calls f(1), and f(3) also calls f(1).",
+        "hints": [
+          "List the children of f(2) and f(3).",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Draw the full call tree for f(4) and identify repeated states."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.01.v2",
+    "slug": "kinetic.pseudo.bits.01.v2",
+    "planning_id": "plan.pseudocode.018",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Bitwise operations",
+    "domain": "pseudocode",
+    "description": "Bitwise operations combine corresponding bits.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bitwise operations",
+      "Compute AND, OR and XOR for another pair and explain each bit."
+    ],
+    "concept_explanation": {
+      "title": "Bitwise operations",
+      "text": "Bitwise operations combine corresponding bits. With four-bit unsigned operands, AND keeps positions set in both, OR keeps positions set in either, XOR keeps positions set in exactly one. Convert the result back using binary place values."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "6=0110, 5=0101. AND=0100, OR=0111, XOR=0011.",
+      "explanation": "The decimal results are 4,7,3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.01.v2.practice",
+        "question": "Four-bit 9 AND 3?",
+        "options": [
+          "1",
+          "2",
+          "8",
+          "11"
+        ],
+        "correct_index": 0,
+        "explanation": "0001 equals one.",
+        "hints": [
+          "Compare 1001 and 0011.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.01.v2.check",
+        "question": "Four-bit 9 XOR 3?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "1001 XOR 0011=1010.",
+        "hints": [
+          "Keep positions where bits differ.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compute AND, OR and XOR for another pair and explain each bit."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.02.v2",
+    "slug": "kinetic.pseudo.bits.02.v2",
+    "planning_id": "expand.pseudo.bits.02",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Convert binary to decimal",
+    "domain": "pseudocode",
+    "description": "Unsigned binary place weights double from right to left.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Convert binary to decimal",
+      "Convert all four-bit unsigned values with exactly two set bits to decimal."
+    ],
+    "concept_explanation": {
+      "title": "Convert binary to decimal",
+      "text": "Unsigned binary place weights double from right to left. The rightmost bit has weight one; add weights where the bit is set. Leading zeros do not change the unsigned value."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "10110₂=16+4+2=22.",
+      "explanation": "The weights eight and one are omitted because those bits are zero."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.02.v2.practice",
+        "question": "Unsigned binary 1101 equals?",
+        "options": [
+          "12",
+          "13",
+          "14",
+          "11"
+        ],
+        "correct_index": 1,
+        "explanation": "8+4+1=13.",
+        "hints": [
+          "Add weights 8,4,1.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.02.v2.check",
+        "question": "Which four-bit pattern represents 10?",
+        "options": [
+          "1100",
+          "1110",
+          "1001",
+          "1010"
+        ],
+        "correct_index": 3,
+        "explanation": "Set positions of weights eight and two.",
+        "hints": [
+          "Ten is eight plus two.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Convert all four-bit unsigned values with exactly two set bits to decimal."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.03.v2",
+    "slug": "kinetic.pseudo.bits.03.v2",
+    "planning_id": "expand.pseudo.bits.03",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Bit masks and AND",
+    "domain": "pseudocode",
+    "description": "AND with a mask selects only positions whose mask bit is one.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bit masks and AND",
+      "Compare x AND 7 with x MOD 8 for nonnegative unsigned values."
+    ],
+    "concept_explanation": {
+      "title": "Bit masks and AND",
+      "text": "AND with a mask selects only positions whose mask bit is one. Other result bits become zero. A mask can isolate the low k bits without changing the selected bit values."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit x=13=1101; mask=3=0011. x AND mask=0001.",
+      "explanation": "The low two bits are retained, giving decimal one."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.03.v2.practice",
+        "question": "Four-bit 14 AND 3?",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "0010 equals two.",
+        "hints": [
+          "Keep the two low bits of 1110.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.03.v2.check",
+        "question": "Which mask keeps only the low three bits?",
+        "options": [
+          "1110",
+          "0001",
+          "0011",
+          "0111"
+        ],
+        "correct_index": 3,
+        "explanation": "0111 selects exactly those bits.",
+        "hints": [
+          "The three lowest positions must be set.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare x AND 7 with x MOD 8 for nonnegative unsigned values."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.04.v2",
+    "slug": "kinetic.pseudo.bits.04.v2",
+    "planning_id": "expand.pseudo.bits.04",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Set a bit with OR",
+    "domain": "pseudocode",
+    "description": "OR with a single-bit mask sets the selected bit to one, preserving all other positions.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Set a bit with OR",
+      "Use OR masks to set two specified positions while retaining the remaining bits."
+    ],
+    "concept_explanation": {
+      "title": "Set a bit with OR",
+      "text": "OR with a single-bit mask sets the selected bit to one, preserving all other positions. If the bit is already one, the result is unchanged. Number bit positions from zero at the least significant end."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit x=8=1000. Set bit 1 using OR 0010; result 1010=10.",
+      "explanation": "Only bit one changes."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.04.v2.practice",
+        "question": "Set bit 0 of 6 (0110). Result?",
+        "options": [
+          "8",
+          "6",
+          "7",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "0111 is seven.",
+        "hints": [
+          "OR with 0001.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.04.v2.check",
+        "question": "Set bit 2 of 6 (0110). Result?",
+        "options": [
+          "2",
+          "4",
+          "6",
+          "10"
+        ],
+        "correct_index": 2,
+        "explanation": "OR leaves it set and preserves others.",
+        "hints": [
+          "Bit two is already set.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Use OR masks to set two specified positions while retaining the remaining bits."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.05.v2",
+    "slug": "kinetic.pseudo.bits.05.v2",
+    "planning_id": "expand.pseudo.bits.05",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Toggle a bit with XOR",
+    "domain": "pseudocode",
+    "description": "XOR with a mask toggles each selected position: zero becomes one and one becomes zero.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Toggle a bit with XOR",
+      "Explain why XOR with a mask is not the same as setting every selected bit."
+    ],
+    "concept_explanation": {
+      "title": "Toggle a bit with XOR",
+      "text": "XOR with a mask toggles each selected position: zero becomes one and one becomes zero. Unselected positions remain unchanged. Applying the same mask twice restores the original unsigned pattern."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit 12=1100 XOR 0101=1001=9.",
+      "explanation": "The mask toggles positions two and zero."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.05.v2.practice",
+        "question": "Toggle low bit of 7 (0111). Result?",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "5"
+        ],
+        "correct_index": 0,
+        "explanation": "0110 equals six.",
+        "hints": [
+          "XOR with 0001.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.05.v2.check",
+        "question": "Apply XOR 5 twice to the original 12. Result?",
+        "options": [
+          "5",
+          "9",
+          "12",
+          "0"
+        ],
+        "correct_index": 2,
+        "explanation": "The original pattern is restored.",
+        "hints": [
+          "Each selected bit toggles twice.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Explain why XOR with a mask is not the same as setting every selected bit."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.06.v2",
+    "slug": "kinetic.pseudo.bits.06.v2",
+    "planning_id": "expand.pseudo.bits.06",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Test a bit with shift and mask",
+    "domain": "pseudocode",
+    "description": "To test bit k of an unsigned value, shift right k positions, then AND with one.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test a bit with shift and mask",
+      "Trace a loop that counts set bits by testing each position of a four-bit value."
+    ],
+    "concept_explanation": {
+      "title": "Test a bit with shift and mask",
+      "text": "To test bit k of an unsigned value, shift right k positions, then AND with one. This extracts the original bit at position k. All shifts here are logical, and k is within the stated width."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit x=10=1010; (x SHR 1) AND 1 = 0101 AND 0001=1.",
+      "explanation": "Bit one was set."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.06.v2.practice",
+        "question": "For x=10, bit 2 test gives?",
+        "options": [
+          "1",
+          "2",
+          "4",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "0010 AND 0001=0.",
+        "hints": [
+          "Shift right twice, then mask the low bit.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.06.v2.check",
+        "question": "For x=10, bit 3 test gives?",
+        "options": [
+          "3",
+          "8",
+          "0",
+          "1"
+        ],
+        "correct_index": 3,
+        "explanation": "0001 AND 0001=1.",
+        "hints": [
+          "Move the highest bit to position zero.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a loop that counts set bits by testing each position of a four-bit value."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.07.v2",
+    "slug": "kinetic.pseudo.bits.07.v2",
+    "planning_id": "expand.pseudo.bits.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Left shift under stated width",
+    "domain": "pseudocode",
+    "description": "For a fixed-width unsigned register, logical left shift moves bits toward higher positions, fills low positions with zero and discards bits beyond the width.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Left shift under stated width",
+      "Compare unbounded multiplication with four-bit shift when the result exceeds fifteen."
+    ],
+    "concept_explanation": {
+      "title": "Left shift under stated width",
+      "text": "For a fixed-width unsigned register, logical left shift moves bits toward higher positions, fills low positions with zero and discards bits beyond the width. The result equals multiplication by a power of two modulo the register size."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit 11=1011 SHL 1 becomes 0110=6.",
+      "explanation": "The high bit is discarded; 22 MOD 16=6."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.07.v2.practice",
+        "question": "Four-bit 7 SHL 1?",
+        "options": [
+          "14",
+          "15",
+          "7",
+          "8"
+        ],
+        "correct_index": 0,
+        "explanation": "1110 equals fourteen.",
+        "hints": [
+          "Double seven; the result fits in four bits.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.07.v2.check",
+        "question": "Four-bit 9 SHL 1?",
+        "options": [
+          "4",
+          "18",
+          "2",
+          "9"
+        ],
+        "correct_index": 2,
+        "explanation": "0010 equals two.",
+        "hints": [
+          "Retain only four bits of binary 10010.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare unbounded multiplication with four-bit shift when the result exceeds fifteen."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.08.v2",
+    "slug": "kinetic.pseudo.bits.08.v2",
+    "planning_id": "expand.pseudo.bits.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Unsigned right shift",
+    "domain": "pseudocode",
+    "description": "Logical right shift of an unsigned register moves bits toward lower positions, discards outgoing low bits and fills high positions with zero.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unsigned right shift",
+      "Contrast unsigned logical shifting with a signed arithmetic right shift under explicitly defined rules."
+    ],
+    "concept_explanation": {
+      "title": "Unsigned right shift",
+      "text": "Logical right shift of an unsigned register moves bits toward lower positions, discards outgoing low bits and fills high positions with zero. For nonnegative unsigned integers it corresponds to floor division by a power of two."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit 13=1101 SHR 2 becomes 0011=3.",
+      "explanation": "Discard the two low bits; 13 DIV 4=3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.08.v2.practice",
+        "question": "Four-bit 15 SHR 1?",
+        "options": [
+          "6",
+          "8",
+          "7",
+          "15"
+        ],
+        "correct_index": 2,
+        "explanation": "0111 equals seven.",
+        "hints": [
+          "Discard the low bit and fill high bit with zero.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.08.v2.check",
+        "question": "Four-bit 8 SHR 3?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "4"
+        ],
+        "correct_index": 1,
+        "explanation": "0001 equals one.",
+        "hints": [
+          "Move bit three down to bit zero.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Contrast unsigned logical shifting with a signed arithmetic right shift under explicitly defined rules."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.09.v2",
+    "slug": "kinetic.pseudo.bits.09.v2",
+    "planning_id": "expand.pseudo.bits.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Fixed-width complement",
+    "domain": "pseudocode",
+    "description": "Fixed-width complement flips every bit within the stated width.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fixed-width complement",
+      "Compare the four-bit and eight-bit complement of the same numeric operand."
+    ],
+    "concept_explanation": {
+      "title": "Fixed-width complement",
+      "text": "Fixed-width complement flips every bit within the stated width. The result depends on width. For w-bit unsigned x, complement equals (2^w−1)−x. Do not confuse this with logical NOT."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit complement of 5=0101 is 1010=10.",
+      "explanation": "All four bits flip; 15−5=10."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.09.v2.practice",
+        "question": "Four-bit complement of 0?",
+        "options": [
+          "0",
+          "1",
+          "15",
+          "16"
+        ],
+        "correct_index": 2,
+        "explanation": "1111 is fifteen.",
+        "hints": [
+          "Flip all four zero bits.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.09.v2.check",
+        "question": "Eight-bit complement of decimal 5?",
+        "options": [
+          "250",
+          "255",
+          "-6",
+          "10"
+        ],
+        "correct_index": 0,
+        "explanation": "255−5=250.",
+        "hints": [
+          "Use the eight-bit all-ones value 255.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare the four-bit and eight-bit complement of the same numeric operand."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.bits.10.v2",
+    "slug": "kinetic.pseudo.bits.10.v2",
+    "planning_id": "expand.pseudo.bits.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Overflow and wrap conventions",
+    "domain": "pseudocode",
+    "description": "An explicitly defined unsigned w-bit register stores arithmetic results modulo 2^w.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Overflow and wrap conventions",
+      "Trace repeated increments from 13 and compare against an unbounded integer trace."
+    ],
+    "concept_explanation": {
+      "title": "Overflow and wrap conventions",
+      "text": "An explicitly defined unsigned w-bit register stores arithmetic results modulo 2^w. This is a stated model, not a universal rule for signed overflow in programming languages. Trace wraparound after each operation."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit register x←14; x←x+3; PRINT x. All writes wrap modulo 16.",
+      "explanation": "17 MOD 16=1."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.bits.10.v2.practice",
+        "question": "Four-bit register x=15; x←x+1. Final x?",
+        "options": [
+          "1",
+          "15",
+          "16",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "The register wraps to zero.",
+        "hints": [
+          "Reduce sixteen modulo sixteen.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.bits.10.v2.check",
+        "question": "Four-bit x=7; x←x*3. Final x?",
+        "options": [
+          "5",
+          "3",
+          "21",
+          "7"
+        ],
+        "correct_index": 0,
+        "explanation": "21−16=5.",
+        "hints": [
+          "Compute 21 then reduce modulo 16.",
+          "Record each relevant slot, call frame or bit position before choosing the result."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace repeated increments from 13 and compare against an unbounded integer trace."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
   }
 ]
