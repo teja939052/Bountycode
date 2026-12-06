@@ -16,7 +16,8 @@ import {crossSubjectLabs} from "./crossSubject";
 import {beginnerDecisionLabs} from "./beginnerDecisions";
 import {beginnerLoopLabs} from "./beginnerLoops";
 import {beginnerCollectionLabs} from "./beginnerCollections";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs].map(d=>[d.id,d]));
+import {ctReasoningLabs} from "./ctReasoning";
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
@@ -44,6 +45,9 @@ const bySlug:Readonly<Record<string,string>>={
  "kinetic.beginner.collections.15.v1":"beginner-matrix-order",
  "kinetic.beginner.collections.20.v1":"hashing",
  "kinetic.beginner.debugging.12.v1":"beginner-operation-growth",
+ "kinetic.ct.construct.06.v2":"ct-shipping-rule",
+ "kinetic.ct.recognize.06.v2":"ct-monotone-capacity",
+ "kinetic.ct.recognize.08.v2":"ct-connectivity",
  "kinetic.quant.016.v1":"weighted-mean","kinetic.os.005.v1":"fcfs","kinetic.os.022.v1":"fifo-pages",
  "kinetic.cn.008.v1":"cidr-subnet","kinetic.sql.004.v1":"sql-null","kinetic.sql.008.v1":"sql-having",
  "kinetic.git_se.002.v1":"git-staging","kinetic.verbal.001.v1":"subject-agreement","kinetic.dsa.007.v1":"difference-array",
