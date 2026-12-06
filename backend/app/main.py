@@ -210,7 +210,6 @@ async def lifespan(app: FastAPI):
 
         # Verify database connectivity
         try:
-            from app.database import ping_db
             if await ping_db():
                 logger.info("PostgreSQL connectivity verified")
             else:
