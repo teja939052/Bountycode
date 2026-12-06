@@ -163,23 +163,16 @@ async def lifespan(app: FastAPI):
                 logger.warning(f"Database init attempt {attempt + 1} failed: {e}")
                 await asyncio.sleep(2)
         
-        # Load question store into memory from versioned files only.
-        # Question content never lives in MongoDB (Question Bank Residency
-        # Rule); the old load_from_mongo() path was removed in 5d0bc5b.
+        # The release catalog is database-gated and resolves immutable source files.
+        # Do not load draft banks or invoke removed synchronous loaders.
         try:
-            from app.services import question_store
-            question_store.load_all()
-            logger.info("Question store loaded into memory")
+            from app.services.question_store import count_trusted_questions
+            released_count = await count_trusted_questions()
+            logger.info("Student-visible released practice questions: %d", released_count)
+            if released_count == 0:
+                logger.warning("No student-visible practice questions released")
         except Exception as e:
-            logger.warning(f"Question store initialization failed: {e}")
-
-        # Load curated learning content (lessons + practice questions)
-        try:
-            from app.services.content_loader import load_all_content
-            content_result = load_all_content()
-            logger.info("Curated content loaded: %d files, %d questions", content_result["files"], sum(x["inserted"] for x in content_result["results"]))
-        except Exception as e:
-            logger.warning(f"Content initialization failed: {e}")
+            logger.warning("Released practice catalog check failed: %s", e)
 
         # Initialize PostgreSQL health checker
         try:
