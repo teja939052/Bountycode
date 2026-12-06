@@ -14,7 +14,8 @@ import {recursion} from "./recursion";
 import {hashing} from "./hashing";
 import {crossSubjectLabs} from "./crossSubject";
 import {beginnerDecisionLabs} from "./beginnerDecisions";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs].map(d=>[d.id,d]));
+import {beginnerLoopLabs} from "./beginnerLoops";
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
@@ -30,6 +31,10 @@ const bySlug:Readonly<Record<string,string>>={
  "kinetic.beginner.expressions.07.v1":"beginner-boolean-gate",
  "kinetic.beginner.branching.01.v1":"beginner-single-if",
  "kinetic.beginner.branching.07.v1":"beginner-boundary",
+ "kinetic.beginner.loops.02.v1":"beginner-loop-lifecycle",
+ "kinetic.beginner.loops.15.v1":"beginner-accumulator",
+ "kinetic.beginner.loops.18.v1":"beginner-nested-visits",
+ "kinetic.beginner.loops.19.v1":"beginner-dependent-pairs",
  "kinetic.quant.016.v1":"weighted-mean","kinetic.os.005.v1":"fcfs","kinetic.os.022.v1":"fifo-pages",
  "kinetic.cn.008.v1":"cidr-subnet","kinetic.sql.004.v1":"sql-null","kinetic.sql.008.v1":"sql-having",
  "kinetic.git_se.002.v1":"git-staging","kinetic.verbal.001.v1":"subject-agreement","kinetic.dsa.007.v1":"difference-array",
