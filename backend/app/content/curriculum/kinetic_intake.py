@@ -73,6 +73,7 @@ DRAFT_FILES = (
     INTAKE / "kinetic_batch09_cross_subject_drafts.json",
     INTAKE / "kinetic_dsa_v5_hashing_pointers_dp.json",
     INTAKE / "kinetic_dsa_v5_matrix_bits_windows_prefix.json",
+    INTAKE / "kinetic_dsa_v5_search_sort_graph.json",
 )
 
 def load_kinetic_intake():
