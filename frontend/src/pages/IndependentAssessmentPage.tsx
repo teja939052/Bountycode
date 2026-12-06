@@ -2,8 +2,8 @@ import {useEffect,useRef,useState} from "react";
 import {Link,useParams,useSearchParams} from "react-router-dom";
 import {QuestionRenderer,type QuestionView,type Result,type Answer} from "../components/learning/QuestionRenderer";
 import {requestWithRetry as request} from "../services/api/request";
-type Outcome=Result & {mastery_level:string;attempt_id:string};
-type View={session_id:string;completed:boolean;question?:QuestionView;result?:Outcome|null;repair_mission_id?:string;repair_resolution_verified?:false};
+type Outcome=Result & {mastery_level:string;attempt_id:string;retention_verified?:boolean;repair_resolution_verified?:boolean;misconception_candidate?:string|null;open_repair_id?:string|null};
+type View={session_id:string;completed:boolean;question?:QuestionView;result?:Outcome|null;repair_mission_id?:string;repair_resolution_verified?:boolean;review_card_id?:string};
 export default function IndependentAssessmentPage(){
  const {skillId=""}=useParams();
  const [params,setParams]=useSearchParams();
@@ -29,7 +29,8 @@ export default function IndependentAssessmentPage(){
  return <main className="mx-auto max-w-3xl space-y-5 p-4 text-slate-900 sm:p-6">
   <Link to="/prepare?area=assessments" className="text-sm underline">Back to concept checks</Link>
   <header><p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Independent evidence</p><h1 className="mt-2 text-2xl font-semibold">Check your understanding</h1><p className="mt-2 text-sm opacity-75">One independently answered question. No hints or tutor assistance. Your first answer contributes to your recorded skill evidence.</p></header>
-  {view?.repair_mission_id&&<p className="rounded-lg border p-3 text-sm">Repair follow-up: this check contributes independent skill evidence, but does not verify resolution of a specific misconception or close the repair mission.</p>}
+  {view?.repair_mission_id&&<p className="rounded-lg border p-3 text-sm">{view.repair_resolution_verified?"Verified targeted retest: this repair has been resolved.":"Repair follow-up: only a reviewed, novel-family question targeting the recorded misconception can resolve this repair."}</p>}
+  {view?.review_card_id&&<p className="rounded-lg border border-slate-200 bg-white p-3 text-sm">Due review: {view.result?.retention_verified?"Delayed retention verified.":"A correct, independently answered novel question may verify retention; a generic check cannot."}</p>}
   {error?<div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">{error}<button onClick={()=>setRetry(x=>x+1)} className="ml-3 underline">Retry</button></div>:!view?<p role="status">Opening your concept check…</p>:view.completed&&view.result?<section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5"><h2 className="text-xl font-semibold">{view.result.correct?"Correct":"More practice will help"}</h2><p>{view.result.feedback}</p><p className="text-sm">Recorded skill mastery: {view.result.mastery_level.replace("_"," ")}. A single result does not establish placement readiness.</p><div className="flex flex-wrap gap-4"><Link to="/prepare?area=progress" className="underline">View evidence</Link><Link to="/prepare?area=practice" className="underline">Guided practice</Link><Link to="/lessons" className="underline">Review concepts</Link>{view.repair_mission_id?<Link to={"/repair/"+encodeURIComponent(skillId)} className="rounded-lg border px-3 py-2">Return to repair review</Link>:<button onClick={()=>setParams({},{replace:true})} className="rounded-lg border px-3 py-2">Next unused check</button>}</div></section>:view.question?<QuestionRenderer key={view.question.encounter_id} question={view.question} mode="assessment" submit={submit}/>:<p role="alert">No active question.</p>}
  </main>
 }
