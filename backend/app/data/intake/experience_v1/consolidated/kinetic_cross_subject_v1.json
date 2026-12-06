@@ -33,12 +33,12 @@
         "id": "kinetic.c.005.v1.practice",
         "question": "With unsigned char x=255, what is x+1 as an int?",
         "options": [
-          "0",
           "256",
           "255",
-          "Undefined"
+          "Undefined",
+          "0"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "explanation": "Both values promote to int; the sum is 260. Assigning the result to an unsigned char would instead reduce it modulo 256.",
         "hints": [
           "Identify the type used for addition.",
@@ -51,12 +51,12 @@
         "id": "kinetic.c.005.v1.check",
         "question": "What happens when 260 is assigned to an 8-bit unsigned char?",
         "options": [
-          "260",
-          "255",
           "4",
-          "Undefined"
+          "Undefined",
+          "260",
+          "255"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "explanation": "Conversion to unsigned is modulo 256.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -126,12 +126,12 @@
         "id": "kinetic.c.048.v1.check",
         "question": "Does a header guard prevent duplicate external function definitions across different translation units?",
         "options": [
-          "Yes always",
           "Only in C++",
           "No",
-          "Only with optimization"
+          "Only with optimization",
+          "Yes always"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "explanation": "Each translation unit is preprocessed independently.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -183,12 +183,12 @@
         "id": "kinetic.cpp.047.v1.practice",
         "question": "After guaranteed reallocation, can the old vector iterator be dereferenced?",
         "options": [
+          "Only at begin",
           "Yes",
           "No",
-          "Only if value unchanged",
-          "Only at begin"
+          "Only if value unchanged"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "explanation": "The requested capacity exceeds current capacity, so reserve reallocates. Do not dereference it afterward; acquire a fresh iterator.",
         "hints": [
           "An iterator points into the old storage.",
@@ -258,12 +258,12 @@
         "id": "kinetic.cpp.015.v1.practice",
         "question": "Which member usually needs no manual delete?",
         "options": [
-          "Raw owning int*",
-          "std::vector<int>",
           "malloc buffer",
-          "FILE* from fopen"
+          "FILE* from fopen",
+          "Raw owning int*",
+          "std::vector<int>"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "explanation": "Student needs no custom destructor or copy logic for its value members. They manage their own lifetimes.",
         "hints": [
           "Choose the type that owns its resource.",
@@ -276,12 +276,12 @@
         "id": "kinetic.cpp.015.v1.check",
         "question": "What does the rule of zero recommend?",
         "options": [
+          "Disable all copying",
           "Never use classes",
           "Manually write five functions",
-          "Avoid custom special members when composition handles ownership",
-          "Disable all copying"
+          "Avoid custom special members when composition handles ownership"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "explanation": "Delegate ownership to resource-managing types.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -333,12 +333,12 @@
         "id": "kinetic.python.021.v1.practice",
         "question": "What does the second call print?",
         "options": [
-          "[2]",
           "[1, 2]",
           "[]",
-          "Error"
+          "Error",
+          "[2]"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "explanation": "The printed lists are [1] then [1, 2], because both omitted arguments use the same default object.",
         "hints": [
           "Track whether a new list is created.",
@@ -351,12 +351,12 @@
         "id": "kinetic.python.021.v1.check",
         "question": "Which repair creates a new list when items is omitted?",
         "options": [
-          "items=[] in signature",
-          "items=() then append",
           "items=None; if items is None: items=[]",
-          "global items"
+          "global items",
+          "items=[] in signature",
+          "items=() then append"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "explanation": "Allocate inside the function for each omitted argument.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -426,12 +426,12 @@
         "id": "kinetic.python.027.v1.check",
         "question": "What happens after the generator is exhausted?",
         "options": [
-          "Restarts automatically",
           "Returns last value forever",
           "Raises StopIteration on next",
-          "Returns an empty list"
+          "Returns an empty list",
+          "Restarts automatically"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "explanation": "The iteration protocol signals completion.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -483,12 +483,12 @@
         "id": "kinetic.java.011.v1.practice",
         "question": "What is x[0] after change(x)?",
         "options": [
+          "null",
           "1",
           "9",
-          "5",
-          "null"
+          "5"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "explanation": "The mutation affects x[0]; reassignment changes only the parameter. x[0] remains 9.",
         "hints": [
           "Separate mutation from reference reassignment.",
@@ -558,12 +558,12 @@
         "id": "kinetic.java.023.v1.practice",
         "question": "What does this get return?",
         "options": [
-          "null",
-          "7",
           "0",
-          "Error"
+          "Error",
+          "null",
+          "7"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "explanation": "String equality compares contents and equal strings have equal hash codes. Lookup returns 7.",
         "hints": [
           "String equality is not reference identity.",
@@ -576,12 +576,12 @@
         "id": "kinetic.java.023.v1.check",
         "question": "Which statement is required by the equals/hashCode contract?",
         "options": [
+          "Hash codes never collide",
           "Unequal objects must have different hashes",
           "Equal hashes imply equality",
-          "Equal objects have equal hashes",
-          "Hash codes never collide"
+          "Equal objects have equal hashes"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "explanation": "Only one implication is guaranteed.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -632,12 +632,12 @@
         "id": "kinetic.dsa.007.v1.practice",
         "question": "What is the value at index 4?",
         "options": [
-          "3",
           "0",
           "-3",
-          "6"
+          "6",
+          "3"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "explanation": "Running totals give [0,3,3,3,0]. The negative boundary cancels the addition after the range.",
         "hints": [
           "Accumulate the difference through index 4.",
@@ -650,12 +650,12 @@
         "id": "kinetic.dsa.007.v1.check",
         "question": "For length 5, adding 2 to [0,4] requires which in-bounds change?",
         "options": [
-          "d[4]-=2",
-          "d[0]-=2",
           "d[0]+=2",
-          "d[5]+=2"
+          "d[5]+=2",
+          "d[4]-=2",
+          "d[0]-=2"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "explanation": "The cancellation is outside the array.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -724,12 +724,12 @@
         "id": "kinetic.dsa.047.v1.check",
         "question": "What if a nonempty remaining graph has no zero-indegree vertex?",
         "options": [
-          "All work complete",
           "Pick any and ignore edges",
           "A directed cycle exists",
-          "It is necessarily a tree"
+          "It is necessarily a tree",
+          "All work complete"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "explanation": "Every remaining vertex has an incoming edge.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -780,12 +780,12 @@
         "id": "kinetic.pseudocode.010.v1.practice",
         "question": "How many iterations occur?",
         "options": [
+          "0",
           "3",
           "4",
-          "5",
-          "0"
+          "5"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "explanation": "Four iterations add 0+1+2+3=6.",
         "hints": [
           "Count both endpoints.",
@@ -854,12 +854,12 @@
         "id": "kinetic.ct.029.v1.practice",
         "question": "What is total before the final element?",
         "options": [
-          "10",
-          "8",
           "5",
-          "0"
+          "0",
+          "10",
+          "8"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "explanation": "Before processing 2, total=8. Adding 2 preserves the invariant for the next prefix.",
         "hints": [
           "Only the processed prefix counts.",
@@ -872,12 +872,12 @@
         "id": "kinetic.ct.029.v1.check",
         "question": "Which statement proves a loop invariant?",
         "options": [
+          "Make the loop faster",
           "Only test one input",
           "Only check final output",
-          "Establish it initially and preserve it at each iteration",
-          "Make the loop faster"
+          "Establish it initially and preserve it at each iteration"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "explanation": "Separate initialization from preservation.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -928,12 +928,12 @@
         "id": "kinetic.sql.004.v1.practice",
         "question": "Which row IDs are returned?",
         "options": [
-          "1,2",
           "1",
           "2,3",
-          "All"
+          "All",
+          "1,2"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "explanation": "Only id 1 is returned. The NULL comparison is UNKNOWN; 40 is FALSE.",
         "hints": [
           "WHERE keeps only TRUE.",
@@ -946,12 +946,12 @@
         "id": "kinetic.sql.004.v1.check",
         "question": "Which predicate selects rows whose score is NULL?",
         "options": [
-          "score = NULL",
-          "score <> NULL",
           "score IS NULL",
-          "NOT score = NULL"
+          "NOT score = NULL",
+          "score = NULL",
+          "score <> NULL"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "explanation": "Use the explicit NULL predicate.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1020,12 +1020,12 @@
         "id": "kinetic.sql.008.v1.check",
         "question": "Where should a condition COUNT(*)>3 normally appear in a grouped query?",
         "options": [
-          "WHERE",
           "ORDER BY",
           "HAVING",
-          "FROM"
+          "FROM",
+          "WHERE"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "explanation": "A group count exists after grouping.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1076,12 +1076,12 @@
         "id": "kinetic.dbms.004.v1.practice",
         "question": "Which determines StudentName under the stated rule?",
         "options": [
+          "Nothing",
           "CourseID",
           "StudentID",
-          "Row position",
-          "Nothing"
+          "Row position"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "explanation": "Multiple courses for the same student repeat the same name. Changing only one repetition creates an inconsistency.",
         "hints": [
           "Read the determinant on the left side.",
@@ -1150,12 +1150,12 @@
         "id": "kinetic.dbms.014.v1.practice",
         "question": "Which value never became committed?",
         "options": [
-          "100",
-          "70",
           "Both",
-          "Neither"
+          "Neither",
+          "100",
+          "70"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "explanation": "T2 observed an uncommitted value. This is a dirty read, not merely a later committed update.",
         "hints": [
           "Track what T1 committed.",
@@ -1168,12 +1168,12 @@
         "id": "kinetic.dbms.014.v1.check",
         "question": "Which scenario is specifically a dirty read?",
         "options": [
+          "Read a row twice after commit",
           "Read own writes",
           "Read after writer commits",
-          "Read another transaction's uncommitted write",
-          "Read a row twice after commit"
+          "Read another transaction's uncommitted write"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "explanation": "Check the writer's commit status at read time.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1224,12 +1224,12 @@
         "id": "kinetic.os.005.v1.practice",
         "question": "What is P3 waiting time?",
         "options": [
-          "1",
           "7",
           "8",
-          "5"
+          "5",
+          "1"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "explanation": "Waiting times 0,5,7; average 4. Turnaround times 5,7,8.",
         "hints": [
           "Find when P3 first starts.",
@@ -1242,12 +1242,12 @@
         "id": "kinetic.os.005.v1.check",
         "question": "What is the average waiting time for this schedule?",
         "options": [
-          "8",
-          "3",
           "4",
-          "5"
+          "5",
+          "8",
+          "3"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "explanation": "Add waiting times and divide by three.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1316,12 +1316,12 @@
         "id": "kinetic.os.022.v1.check",
         "question": "How many faults occur?",
         "options": [
-          "3",
           "5",
           "4",
-          "1"
+          "1",
+          "3"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "explanation": "Count only references absent from memory.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1372,12 +1372,12 @@
         "id": "kinetic.cn.008.v1.practice",
         "question": "How many total addresses are in /26?",
         "options": [
+          "256",
           "26",
           "64",
-          "62",
-          "256"
+          "62"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "explanation": "Six host bits give 64 total addresses, 62 conventional usable host addresses.",
         "hints": [
           "Compute 2 to the power of the host bits.",
@@ -1446,12 +1446,12 @@
         "id": "kinetic.cn.016.v1.practice",
         "question": "What does ACK 200 indicate in this simplified example?",
         "options": [
-          "Only byte 200 arrived",
-          "Bytes through 199 received contiguously",
           "Application completed",
-          "Connection closed"
+          "Connection closed",
+          "Only byte 200 arrived",
+          "Bytes through 199 received contiguously"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "explanation": "The acknowledgment confirms contiguous bytes through 199; it does not mean the receiving application processed them.",
         "hints": [
           "An ACK names the next expected byte.",
@@ -1464,12 +1464,12 @@
         "id": "kinetic.cn.016.v1.check",
         "question": "Does one TCP send correspond to exactly one receive call?",
         "options": [
+          "Only with ACKs",
           "Always",
           "Only on LAN",
-          "No",
-          "Only with ACKs"
+          "No"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "explanation": "TCP exposes a stream, not message boundaries.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1520,12 +1520,12 @@
         "id": "kinetic.git_se.002.v1.practice",
         "question": "Which version is committed?",
         "options": [
-          "B",
           "A",
           "Both",
-          "Neither"
+          "Neither",
+          "B"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "explanation": "The commit contains A; the working tree contains B, an unstaged change.",
         "hints": [
           "Recall when git add ran.",
@@ -1538,12 +1538,12 @@
         "id": "kinetic.git_se.002.v1.check",
         "question": "Which command shows unstaged changes by default?",
         "options": [
-          "git log",
-          "git commit",
           "git diff",
-          "git branch"
+          "git branch",
+          "git log",
+          "git commit"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "explanation": "Compare working tree against index.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1612,12 +1612,12 @@
         "id": "kinetic.quant.016.v1.check",
         "question": "A group of 5 averages 40 and a group of 15 averages 60. Combined mean?",
         "options": [
-          "50",
           "60",
           "55",
-          "45"
+          "45",
+          "50"
         ],
-        "correct_index": 2,
+        "correct_index": 1,
         "explanation": "Use (5×40+15×60)/20.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1668,12 +1668,12 @@
         "id": "kinetic.reasoning.013.v1.practice",
         "question": "Which follows necessarily?",
         "options": [
+          "No learners are interns",
           "All interns are coders",
           "Some interns are learners",
-          "All learners are interns",
-          "No learners are interns"
+          "All learners are interns"
         ],
-        "correct_index": 1,
+        "correct_index": 2,
         "explanation": "The existing coder-intern is a learner, so some interns are learners.",
         "hints": [
           "Use the same existing coder-intern.",
@@ -1742,12 +1742,12 @@
         "id": "kinetic.verbal.001.v1.practice",
         "question": "Choose the correct verb: The list of tasks ___ ready.",
         "options": [
-          "are",
-          "is",
           "were",
-          "have"
+          "have",
+          "are",
+          "is"
         ],
-        "correct_index": 1,
+        "correct_index": 3,
         "explanation": "The head noun list is singular. Tasks is inside the modifying phrase.",
         "hints": [
           "Find the head noun, not the nearest noun.",
@@ -1760,12 +1760,12 @@
         "id": "kinetic.verbal.001.v1.check",
         "question": "The results of the test ___ available now.",
         "options": [
+          "has",
           "is",
           "was",
-          "are",
-          "has"
+          "are"
         ],
-        "correct_index": 2,
+        "correct_index": 3,
         "explanation": "Results is the plural subject.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1816,12 +1816,12 @@
         "id": "kinetic.interview.007.v1.practice",
         "question": "Which clarification directly changes whether sorted two pointers applies?",
         "options": [
-          "Preferred font",
           "Is the input sorted?",
           "Interviewer name",
-          "IDE theme"
+          "IDE theme",
+          "Preferred font"
         ],
-        "correct_index": 1,
+        "correct_index": 0,
         "explanation": "These answers determine whether two pointers, hashing or another approach is appropriate.",
         "hints": [
           "Identify the algorithm's prerequisite.",
@@ -1834,12 +1834,12 @@
         "id": "kinetic.interview.007.v1.check",
         "question": "What is the strongest next move after constraints are clarified?",
         "options": [
-          "Immediately claim O(1)",
-          "Memorize a solution",
           "Explain an approach and test it against examples",
-          "Ignore edge cases"
+          "Ignore edge cases",
+          "Immediately claim O(1)",
+          "Memorize a solution"
         ],
-        "correct_index": 2,
+        "correct_index": 0,
         "explanation": "Connect assumptions to reasoning.",
         "hints": [
           "Reconstruct the underlying rule from memory.",
@@ -1850,6 +1850,1568 @@
     "transfer_task": {
       "title": "Transfer beyond the example",
       "problem": "Practice stating a brute-force baseline, optimized approach, complexity and boundary cases."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.c.001.v1",
+    "slug": "kinetic.c.001.v1",
+    "planning_id": "plan.c.001",
+    "version": "1.0.0",
+    "skill_id": "c.preprocessor",
+    "srs_concept_tag": "c.preprocessor",
+    "title": "Translation units",
+    "domain": "c",
+    "language": "c",
+    "description": "A C translation unit is a source file after preprocessing, including expanded headers.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Translation units and apply it to an unfamiliar example.",
+      "Build two small C source files using a shared declaration."
+    ],
+    "concept_explanation": {
+      "title": "Translation units",
+      "text": "A C translation unit is a source file after preprocessing, including expanded headers. Each translation unit is compiled separately; the linker combines object files and resolves external symbols."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "main.c includes util.h and calls twice(3); util.c defines twice.",
+      "explanation": "The declaration in util.h lets main.c compile; util.c supplies the definition at link time."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.001.v1.practice",
+        "question": "What is a translation unit?",
+        "options": [
+          "Preprocessed source file",
+          "Whole executable",
+          "Only a header",
+          "A CPU register"
+        ],
+        "correct_index": 0,
+        "explanation": "The declaration in util.h lets main.c compile; util.c supplies the definition at link time.",
+        "hints": [
+          "Think about what the compiler receives after preprocessing.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.001.v1.check",
+        "question": "If the definition of twice is missing from all linked objects, which stage usually reports the unresolved symbol?",
+        "options": [
+          "Linking",
+          "Execution always",
+          "Text editing",
+          "Preprocessing"
+        ],
+        "correct_index": 0,
+        "explanation": "The compiler has the declaration; the linker needs the definition.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "The compiler has the declaration; the linker needs the definition."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Build two small C source files using a shared declaration."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.c.025.v1",
+    "slug": "kinetic.c.025.v1",
+    "planning_id": "plan.c.025",
+    "version": "1.0.0",
+    "skill_id": "c.strings_c",
+    "srs_concept_tag": "c.strings_c",
+    "title": "Null terminators",
+    "domain": "c",
+    "language": "c",
+    "description": "A C string is a sequence of characters followed by the zero character '\\0'.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Null terminators and apply it to an unfamiliar example.",
+      "Explain why strlen on a nonterminated character array can have undefined behavior."
+    ],
+    "concept_explanation": {
+      "title": "Null terminators",
+      "text": "A C string is a sequence of characters followed by the zero character '\\0'. Array capacity and string length are different; strlen counts characters before the first terminator."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "char s[5]={'a','b','\\0','c','\\0'};",
+      "explanation": "strlen(s) is 2 while sizeof s is 5 in the same scope."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.025.v1.practice",
+        "question": "What is strlen(s)?",
+        "options": [
+          "3",
+          "5",
+          "4",
+          "2"
+        ],
+        "correct_index": 3,
+        "explanation": "strlen(s) is 2 while sizeof s is 5 in the same scope.",
+        "hints": [
+          "Stop at the first zero character.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.025.v1.check",
+        "question": "How many char slots are required to store \"cat\" as a C string?",
+        "options": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ],
+        "correct_index": 3,
+        "explanation": "Include the terminating zero.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Include the terminating zero."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Explain why strlen on a nonterminated character array can have undefined behavior."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.cpp.001.v1",
+    "slug": "kinetic.cpp.001.v1",
+    "planning_id": "plan.cpp.001",
+    "version": "1.0.0",
+    "skill_id": "cpp.object_lifetime",
+    "srs_concept_tag": "cpp.object_lifetime",
+    "title": "References",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "An lvalue reference is an alias to an existing object.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain References and apply it to an unfamiliar example.",
+      "Contrast an lvalue reference with a pointer that can be reassigned."
+    ],
+    "concept_explanation": {
+      "title": "References",
+      "text": "An lvalue reference is an alias to an existing object. Initialization binds it; assigning through the reference updates the referred object rather than rebinding the reference."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "int x=3,y=8; int& r=x; r=y;",
+      "explanation": "x becomes 8; r still refers to x. Later changes through r update x."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.001.v1.practice",
+        "question": "What is x after r=y?",
+        "options": [
+          "0",
+          "Undefined",
+          "3",
+          "8"
+        ],
+        "correct_index": 3,
+        "explanation": "x becomes 8; r still refers to x. Later changes through r update x.",
+        "hints": [
+          "Assignment uses the existing reference binding.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.001.v1.check",
+        "question": "If r=11 executes next, what is y?",
+        "options": [
+          "Undefined",
+          "11",
+          "3",
+          "8"
+        ],
+        "correct_index": 3,
+        "explanation": "r is still an alias for x.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "r is still an alias for x."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Contrast an lvalue reference with a pointer that can be reassigned."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.cpp.017.v1",
+    "slug": "kinetic.cpp.017.v1",
+    "planning_id": "plan.cpp.017",
+    "version": "1.0.0",
+    "skill_id": "cpp.object_lifetime",
+    "srs_concept_tag": "cpp.object_lifetime",
+    "title": "RAII",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Resource Acquisition Is Initialization ties a resource to an object's lifetime.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain RAII and apply it to an unfamiliar example.",
+      "Compare raw new/delete with a unique_ptr owner."
+    ],
+    "concept_explanation": {
+      "title": "RAII",
+      "text": "Resource Acquisition Is Initialization ties a resource to an object's lifetime. A fully constructed automatic object is destroyed at normal scope exit and during ordinary exception unwinding, allowing its destructor to release owned resources."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "{ std::lock_guard<std::mutex> guard(m); /* protected work */ }",
+      "explanation": "The guard locks on construction and unlocks on destruction when scope ends."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.017.v1.practice",
+        "question": "When does the guard normally release the mutex?",
+        "options": [
+          "At scope exit",
+          "Only when manually unlocked",
+          "Never",
+          "When compiled"
+        ],
+        "correct_index": 0,
+        "explanation": "The guard locks on construction and unlocks on destruction when scope ends.",
+        "hints": [
+          "Track the lifetime of the guard.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.017.v1.check",
+        "question": "Why is RAII useful during exception unwinding?",
+        "options": [
+          "Destructors release resources of fully constructed local objects",
+          "It disables the mutex",
+          "It prevents all exceptions",
+          "It eliminates ownership"
+        ],
+        "correct_index": 0,
+        "explanation": "Cleanup follows object lifetime.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Cleanup follows object lifetime."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Compare raw new/delete with a unique_ptr owner."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.python.001.v1",
+    "slug": "kinetic.python.001.v1",
+    "planning_id": "plan.python.001",
+    "version": "1.0.0",
+    "skill_id": "python.object_references",
+    "srs_concept_tag": "python.object_references",
+    "title": "Names and objects",
+    "domain": "python",
+    "language": "python",
+    "description": "Python names bind to objects.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Names and objects and apply it to an unfamiliar example.",
+      "Explain the difference between aliasing, shallow copy and nested-object copying."
+    ],
+    "concept_explanation": {
+      "title": "Names and objects",
+      "text": "Python names bind to objects. Assigning one name to another binds both to the same object; assignment itself does not copy the object."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[1]; b=a; b.append(2); print(a)",
+      "explanation": "The list object is shared, so a displays [1, 2]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.001.v1.practice",
+        "question": "What prints?",
+        "options": [
+          "[1]",
+          "[2]",
+          "[1, 2]",
+          "Error"
+        ],
+        "correct_index": 2,
+        "explanation": "The list object is shared, so a displays [1, 2].",
+        "hints": [
+          "Both names refer to one list.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.001.v1.check",
+        "question": "Which expression creates a shallow copy of a list a?",
+        "options": [
+          "b=list(a)",
+          "b is a",
+          "b=a.append(3)",
+          "b=a"
+        ],
+        "correct_index": 0,
+        "explanation": "A constructor can create a new outer list.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "A constructor can create a new outer list."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Explain the difference between aliasing, shallow copy and nested-object copying."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.python.018.v1",
+    "slug": "kinetic.python.018.v1",
+    "planning_id": "plan.python.018",
+    "version": "1.0.0",
+    "skill_id": "python.list_comprehensions",
+    "srs_concept_tag": "python.list_comprehensions",
+    "title": "Comprehensions",
+    "domain": "python",
+    "language": "python",
+    "description": "A list comprehension creates a list by iterating, optionally filtering, and transforming each retained item.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Comprehensions and apply it to an unfamiliar example.",
+      "Rewrite a loop that collects positive squared values as a comprehension."
+    ],
+    "concept_explanation": {
+      "title": "Comprehensions",
+      "text": "A list comprehension creates a list by iterating, optionally filtering, and transforming each retained item. It does not modify the source list by itself."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "[x*x for x in range(5) if x%2==0]",
+      "explanation": "The retained inputs are 0,2,4, giving [0,4,16]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.018.v1.practice",
+        "question": "What list is produced?",
+        "options": [
+          "[4,16]",
+          "[0,4,16]",
+          "[0,1,4,9,16]",
+          "[2,4]"
+        ],
+        "correct_index": 1,
+        "explanation": "The retained inputs are 0,2,4, giving [0,4,16].",
+        "hints": [
+          "Apply the if condition before including the transformed item.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.018.v1.check",
+        "question": "Which part determines which x values are included?",
+        "options": [
+          "x*x",
+          "the if clause",
+          "the outer brackets alone",
+          "the assignment target"
+        ],
+        "correct_index": 1,
+        "explanation": "Filtering controls inclusion.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Filtering controls inclusion."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Rewrite a loop that collects positive squared values as a comprehension."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.java.001.v1",
+    "slug": "kinetic.java.001.v1",
+    "planning_id": "plan.java.001",
+    "version": "1.0.0",
+    "skill_id": "java.jvm_architecture",
+    "srs_concept_tag": "java.jvm_architecture",
+    "title": "JVM JDK JRE",
+    "domain": "java",
+    "language": "java",
+    "description": "The Java compiler translates source into bytecode.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain JVM JDK JRE and apply it to an unfamiliar example.",
+      "Explain why a compiled class can run on compatible JVM implementations."
+    ],
+    "concept_explanation": {
+      "title": "JVM JDK JRE",
+      "text": "The Java compiler translates source into bytecode. A JVM executes bytecode; a JDK includes development tools such as javac. A runtime environment supplies what is required to run Java applications; packaging varies across modern distributions."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "javac Hello.java; java Hello",
+      "explanation": "javac compiles Hello.java; java launches the application using a runtime."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.001.v1.practice",
+        "question": "Which tool compiles Java source?",
+        "options": [
+          "JVM bytecode",
+          "jar file",
+          "java",
+          "javac"
+        ],
+        "correct_index": 3,
+        "explanation": "javac compiles Hello.java; java launches the application using a runtime.",
+        "hints": [
+          "The compiler is a JDK development tool.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.001.v1.check",
+        "question": "What is the role of the JVM?",
+        "options": [
+          "Only download packages",
+          "Edit source",
+          "Define SQL tables",
+          "Execute Java bytecode"
+        ],
+        "correct_index": 3,
+        "explanation": "Separate compilation from execution.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Separate compilation from execution."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Explain why a compiled class can run on compatible JVM implementations."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.java.018.v1",
+    "slug": "kinetic.java.018.v1",
+    "planning_id": "plan.java.018",
+    "version": "1.0.0",
+    "skill_id": "java.method_overriding",
+    "srs_concept_tag": "java.method_overriding",
+    "title": "Overriding",
+    "domain": "java",
+    "language": "java",
+    "description": "An instance method in a subclass can override a compatible superclass method.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Overriding and apply it to an unfamiliar example.",
+      "Contrast overloading selected at compile time with runtime instance dispatch."
+    ],
+    "concept_explanation": {
+      "title": "Overriding",
+      "text": "An instance method in a subclass can override a compatible superclass method. Dynamic dispatch selects the implementation using the runtime object type; static methods are hidden, not overridden in the same sense."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "class A { void f(){System.out.print(\"A\");} }\nclass B extends A { @Override void f(){System.out.print(\"B\");} }\n// A x=new B(); x.f();",
+      "explanation": "The reference type is A and the runtime object is B; the overridden instance method prints B."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.018.v1.practice",
+        "question": "What prints?",
+        "options": [
+          "B",
+          "AB",
+          "Error",
+          "A"
+        ],
+        "correct_index": 0,
+        "explanation": "The reference type is A and the runtime object is B; the overridden instance method prints B.",
+        "hints": [
+          "Check the actual object type.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.018.v1.check",
+        "question": "What does @Override primarily do?",
+        "options": [
+          "Ask the compiler to verify an intended override",
+          "Change parameter types automatically",
+          "Force static dispatch",
+          "Allocate the object"
+        ],
+        "correct_index": 0,
+        "explanation": "It is a compile-time check.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "It is a compile-time check."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Contrast overloading selected at compile time with runtime instance dispatch."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.dsa.009.v1",
+    "slug": "kinetic.dsa.009.v1",
+    "planning_id": "plan.dsa.009",
+    "version": "1.0.0",
+    "skill_id": "dsa.fixed_sliding_window",
+    "srs_concept_tag": "dsa.fixed_sliding_window",
+    "title": "Fixed sliding window",
+    "domain": "dsa",
+    "description": "For contiguous segments of fixed length k, retain a rolling sum.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Fixed sliding window and apply it to an unfamiliar example.",
+      "Apply fixed windows to find a maximum average of k consecutive scores."
+    ],
+    "concept_explanation": {
+      "title": "Fixed sliding window",
+      "text": "For contiguous segments of fixed length k, retain a rolling sum. On moving one position right, subtract the leaving element and add the entering one. This avoids recomputing every segment."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[2,5,1,4], k=2. Sums 7,6,5.",
+      "explanation": "The second window replaces 2 with 1, so 7−2+1=6. Maximum sum is 7."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.009.v1.practice",
+        "question": "What is the third window sum?",
+        "options": [
+          "7",
+          "6",
+          "5",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "The second window replaces 2 with 1, so 7−2+1=6. Maximum sum is 7.",
+        "hints": [
+          "The third window contains 1 and 4.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.009.v1.check",
+        "question": "For 1≤k≤n, what is the time complexity for all rolling window sums?",
+        "options": [
+          "O(log n)",
+          "O(n²)",
+          "O(n)",
+          "O(nk)"
+        ],
+        "correct_index": 2,
+        "explanation": "Each element enters or leaves a constant number of times.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Each element enters or leaves a constant number of times."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Apply fixed windows to find a maximum average of k consecutive scores."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.dsa.051.v1",
+    "slug": "kinetic.dsa.051.v1",
+    "planning_id": "plan.dsa.051",
+    "version": "1.0.0",
+    "skill_id": "dsa.union_find",
+    "srs_concept_tag": "dsa.union_find",
+    "title": "Union find",
+    "domain": "dsa",
+    "description": "Disjoint-set union maintains disjoint groups through parent links.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Union find and apply it to an unfamiliar example.",
+      "Use DSU to explain how Kruskal rejects an edge that would create a cycle."
+    ],
+    "concept_explanation": {
+      "title": "Union find",
+      "text": "Disjoint-set union maintains disjoint groups through parent links. Find identifies a representative; union merges different groups. Path compression and union by rank or size make operations very efficient amortized."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Initially {0},{1},{2},{3}; union(0,1); union(2,3); union(1,2).",
+      "explanation": "The final union connects the two groups, leaving one component."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.051.v1.practice",
+        "question": "How many components remain?",
+        "options": [
+          "1",
+          "4",
+          "3",
+          "2"
+        ],
+        "correct_index": 0,
+        "explanation": "The final union connects the two groups, leaving one component.",
+        "hints": [
+          "Each successful union reduces the number by one.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.051.v1.check",
+        "question": "Which operation checks whether two nodes are connected?",
+        "options": [
+          "Compare their indices only",
+          "Compare their find representatives",
+          "Sort their names",
+          "Count all edges only"
+        ],
+        "correct_index": 1,
+        "explanation": "A representative identifies a component.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "A representative identifies a component."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Use DSU to explain how Kruskal rejects an edge that would create a cycle."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudocode.004.v1",
+    "slug": "kinetic.pseudocode.004.v1",
+    "planning_id": "plan.pseudocode.004",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Modulo",
+    "domain": "pseudocode",
+    "description": "For nonnegative a and positive b, a MOD b gives the remainder after integer division.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Modulo and apply it to an unfamiliar example.",
+      "Trace repeated index updates i=(i+1) MOD 5."
+    ],
+    "concept_explanation": {
+      "title": "Modulo",
+      "text": "For nonnegative a and positive b, a MOD b gives the remainder after integer division. It is useful for parity, periodic patterns and cyclic positions. State the convention before handling negative operands."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "17 MOD 5 = 2 because 17=3×5+2.",
+      "explanation": "The remainder is smaller than the divisor and nonnegative under the stated assumptions."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudocode.004.v1.practice",
+        "question": "What is 23 MOD 4?",
+        "options": [
+          "4",
+          "0",
+          "3",
+          "5"
+        ],
+        "correct_index": 2,
+        "explanation": "The remainder is smaller than the divisor and nonnegative under the stated assumptions.",
+        "hints": [
+          "Find the largest multiple of four not exceeding 23.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudocode.004.v1.check",
+        "question": "Which test identifies even nonnegative n?",
+        "options": [
+          "n MOD 1 = 1",
+          "n MOD 2 = 1",
+          "n MOD 2 = 0",
+          "n / 2 = 0"
+        ],
+        "correct_index": 2,
+        "explanation": "Even integers are divisible by two.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Even integers are divisible by two."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Trace repeated index updates i=(i+1) MOD 5."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.004.v1",
+    "slug": "kinetic.ct.004.v1",
+    "planning_id": "plan.ct.004",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Decomposition",
+    "domain": "ct",
+    "description": "Decomposition splits a problem into subproblems with clear interfaces.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Decomposition and apply it to an unfamiliar example.",
+      "Decompose a student-mark processing task into validation, aggregation and reporting."
+    ],
+    "concept_explanation": {
+      "title": "Decomposition",
+      "text": "Decomposition splits a problem into subproblems with clear interfaces. A useful split makes each part easier to reason about and test while preserving the overall requirements."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Create a report: validate inputs, calculate totals, format result.",
+      "explanation": "Separating calculation from formatting enables independent tests and reuse."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.004.v1.practice",
+        "question": "Which step should calculate the total?",
+        "options": [
+          "Calculation",
+          "Input validation alone",
+          "File naming",
+          "Formatting"
+        ],
+        "correct_index": 0,
+        "explanation": "Separating calculation from formatting enables independent tests and reuse.",
+        "hints": [
+          "Assign responsibility to the subproblem.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.004.v1.check",
+        "question": "What makes decomposition useful?",
+        "options": [
+          "Each piece has a clear input and output",
+          "No tests are needed",
+          "Every step repeats all work",
+          "All pieces depend on hidden global state"
+        ],
+        "correct_index": 0,
+        "explanation": "Define boundaries between responsibilities.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Define boundaries between responsibilities."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Decompose a student-mark processing task into validation, aggregation and reporting."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.sql.010.v1",
+    "slug": "kinetic.sql.010.v1",
+    "planning_id": "plan.sql.010",
+    "version": "1.0.0",
+    "skill_id": "sql.inner_join",
+    "srs_concept_tag": "sql.inner_join",
+    "title": "INNER JOIN",
+    "domain": "sql",
+    "description": "INNER JOIN returns combinations of rows satisfying its join predicate.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain INNER JOIN and apply it to an unfamiliar example.",
+      "Compare output with LEFT JOIN and explain how to count customers without orders."
+    ],
+    "concept_explanation": {
+      "title": "INNER JOIN",
+      "text": "INNER JOIN returns combinations of rows satisfying its join predicate. Unmatched rows do not appear; repeated matches can create multiple output rows. A join is not automatically one-to-one."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Customers (1,A),(2,B); Orders (10,1),(11,1),(12,3). Join on customer_id.",
+      "explanation": "Customer A matches two orders. B and order 12 have no matching partner. Two rows result."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.sql.010.v1.practice",
+        "question": "How many result rows?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "correct_index": 1,
+        "explanation": "Customer A matches two orders. B and order 12 have no matching partner. Two rows result.",
+        "hints": [
+          "Count every matching pair.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.sql.010.v1.check",
+        "question": "What happens to customer B?",
+        "options": [
+          "Appears twice",
+          "Is excluded",
+          "Becomes an order",
+          "Appears with NULL automatically"
+        ],
+        "correct_index": 1,
+        "explanation": "An inner join requires a match.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "An inner join requires a match."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Compare output with LEFT JOIN and explain how to count customers without orders."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.dbms.002.v1",
+    "slug": "kinetic.dbms.002.v1",
+    "planning_id": "plan.dbms.002",
+    "version": "1.0.0",
+    "skill_id": "sql.constraints",
+    "srs_concept_tag": "sql.constraints",
+    "title": "Keys",
+    "domain": "dbms",
+    "description": "A candidate key is a minimal set of attributes that uniquely identifies a row under the relation's rules.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Keys and apply it to an unfamiliar example.",
+      "Design candidate and foreign keys for students, courses and enrollments."
+    ],
+    "concept_explanation": {
+      "title": "Keys",
+      "text": "A candidate key is a minimal set of attributes that uniquely identifies a row under the relation's rules. A primary key is the selected candidate key. A superkey need not be minimal."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Student(id,email,name): id and email each unique and non-null.",
+      "explanation": "Both id and email are candidate keys; choosing id as primary does not remove email's potential uniqueness constraint."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dbms.002.v1.practice",
+        "question": "If id alone uniquely identifies a row, is {id,name} a minimal candidate key?",
+        "options": [
+          "Always primary",
+          "Yes",
+          "No",
+          "Only when names differ"
+        ],
+        "correct_index": 2,
+        "explanation": "Both id and email are candidate keys; choosing id as primary does not remove email's potential uniqueness constraint.",
+        "hints": [
+          "Remove unnecessary attributes and test uniqueness.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dbms.002.v1.check",
+        "question": "Which statement about a primary key is true?",
+        "options": [
+          "It may contain NULL",
+          "Every table has multiple primary keys",
+          "It is a selected candidate key",
+          "It must be a text field"
+        ],
+        "correct_index": 2,
+        "explanation": "Primary key is a choice among valid identifiers.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Primary key is a choice among valid identifiers."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Design candidate and foreign keys for students, courses and enrollments."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.os.014.v1",
+    "slug": "kinetic.os.014.v1",
+    "planning_id": "plan.os.014",
+    "version": "1.0.0",
+    "skill_id": "os.concurrency_synchronization",
+    "srs_concept_tag": "os.concurrency_synchronization",
+    "title": "Race conditions",
+    "domain": "os",
+    "description": "A race condition occurs when behavior depends on an uncontrolled interleaving.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Race conditions and apply it to an unfamiliar example.",
+      "Explain why locking only the write is insufficient."
+    ],
+    "concept_explanation": {
+      "title": "Race conditions",
+      "text": "A race condition occurs when behavior depends on an uncontrolled interleaving. A read-modify-write increment is not necessarily atomic. Protect shared state with suitable synchronization or atomic operations."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Counter=0. T1 reads 0; T2 reads 0; both calculate 1 and write 1.",
+      "explanation": "The final value is 1 instead of 2 because one update is lost."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.os.014.v1.practice",
+        "question": "Final counter for this interleaving?",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "1"
+        ],
+        "correct_index": 3,
+        "explanation": "The final value is 1 instead of 2 because one update is lost.",
+        "hints": [
+          "Both threads used the same old value.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.os.014.v1.check",
+        "question": "Which technique can prevent this lost update?",
+        "options": [
+          "Rename the counter",
+          "Add more threads",
+          "Sleep randomly",
+          "Use a correct mutex around the entire read-modify-write"
+        ],
+        "correct_index": 3,
+        "explanation": "Protect the whole critical section.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Protect the whole critical section."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Explain why locking only the write is insufficient."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.cn.012.v1",
+    "slug": "kinetic.cn.012.v1",
+    "planning_id": "plan.cn.012",
+    "version": "1.0.0",
+    "skill_id": "networking.dns",
+    "srs_concept_tag": "networking.dns",
+    "title": "DNS",
+    "domain": "cn",
+    "description": "DNS maps names to records such as A and AAAA addresses.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain DNS and apply it to an unfamiliar example.",
+      "Trace a cache miss through recursive resolution, then the subsequent HTTP connection."
+    ],
+    "concept_explanation": {
+      "title": "DNS",
+      "text": "DNS maps names to records such as A and AAAA addresses. A resolver can answer from cache or query other DNS servers. TTL controls how long cached records can normally be reused."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Browser needs example.test; resolver has an unexpired A record.",
+      "explanation": "The resolver may return its cached IPv4 address without a fresh upstream lookup."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cn.012.v1.practice",
+        "question": "Which record provides an IPv4 address?",
+        "options": [
+          "A",
+          "TXT",
+          "AAAA",
+          "MX"
+        ],
+        "correct_index": 0,
+        "explanation": "The resolver may return its cached IPv4 address without a fresh upstream lookup.",
+        "hints": [
+          "A and AAAA represent different IP versions.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cn.012.v1.check",
+        "question": "What does DNS TTL primarily govern?",
+        "options": [
+          "Cache lifetime",
+          "HTTP status code",
+          "TCP packet sequence",
+          "Browser font"
+        ],
+        "correct_index": 0,
+        "explanation": "It is the time-to-live of cached record data.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "It is the time-to-live of cached record data."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Trace a cache miss through recursive resolution, then the subsequent HTTP connection."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.git_se.014.v1",
+    "slug": "kinetic.git_se.014.v1",
+    "planning_id": "plan.git_se.014",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.testing_unit",
+    "srs_concept_tag": "software_engineering.testing_unit",
+    "title": "Unit tests",
+    "domain": "git_se",
+    "description": "A unit test checks a small behavior against an expected result.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Unit tests and apply it to an unfamiliar example.",
+      "Create unit cases and an integration test for a service that stores totals."
+    ],
+    "concept_explanation": {
+      "title": "Unit tests",
+      "text": "A unit test checks a small behavior against an expected result. Tests should be deterministic when possible, with explicit setup and assertions. A test that merely runs a function does not necessarily verify it."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "add(2,3) should return 5. Test asserts add(2,3)==5.",
+      "explanation": "If implementation returns 6, the assertion fails and detects the regression."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.014.v1.practice",
+        "question": "Which part determines whether the observed result meets expectation?",
+        "options": [
+          "File name",
+          "Assertion",
+          "Import only",
+          "Comment"
+        ],
+        "correct_index": 1,
+        "explanation": "If implementation returns 6, the assertion fails and detects the regression.",
+        "hints": [
+          "A test needs an observable check.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.014.v1.check",
+        "question": "Which is an important boundary case for a sum function?",
+        "options": [
+          "Never test zero",
+          "Check empty input if allowed",
+          "Only time the function",
+          "Only use the same example repeatedly"
+        ],
+        "correct_index": 1,
+        "explanation": "Use the input contract to find boundaries.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Use the input contract to find boundaries."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Create unit cases and an integration test for a service that stores totals."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.quant.007.v1",
+    "slug": "kinetic.quant.007.v1",
+    "planning_id": "plan.quant.007",
+    "version": "1.0.0",
+    "skill_id": "aptitude.successive_percentage",
+    "srs_concept_tag": "aptitude.successive_percentage",
+    "title": "Successive percentages",
+    "domain": "quant",
+    "description": "Successive percentage changes multiply the current amount rather than adding percentages.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Successive percentages and apply it to an unfamiliar example.",
+      "Use multipliers to compare successive discounts with a single discount."
+    ],
+    "concept_explanation": {
+      "title": "Successive percentages",
+      "text": "Successive percentage changes multiply the current amount rather than adding percentages. For +a% then −b%, multiply by (1+a/100)(1−b/100)."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Price 100 increases 20%, then falls 20%.",
+      "explanation": "100×1.2×0.8=96. The net change is a 4% decrease."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.quant.007.v1.practice",
+        "question": "Final price?",
+        "options": [
+          "80",
+          "100",
+          "96",
+          "104"
+        ],
+        "correct_index": 2,
+        "explanation": "100×1.2×0.8=96. The net change is a 4% decrease.",
+        "hints": [
+          "Apply the second change to 120.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.quant.007.v1.check",
+        "question": "A 50% rise followed by a 20% fall gives which net change?",
+        "options": [
+          "30% increase",
+          "20% decrease",
+          "20% increase",
+          "No change"
+        ],
+        "correct_index": 2,
+        "explanation": "Multiply 1.5 by 0.8.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Multiply 1.5 by 0.8."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Use multipliers to compare successive discounts with a single discount."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.reasoning.006.v1",
+    "slug": "kinetic.reasoning.006.v1",
+    "planning_id": "plan.reasoning.006",
+    "version": "1.0.0",
+    "skill_id": "reasoning.direction_sense",
+    "srs_concept_tag": "reasoning.direction_sense",
+    "title": "Directions",
+    "domain": "reasoning",
+    "description": "Represent movements using coordinates: east increases x, west decreases x, north increases y and south decreases y.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Directions and apply it to an unfamiliar example.",
+      "Distinguish shortest straight-line distance from route length using a coordinate sketch."
+    ],
+    "concept_explanation": {
+      "title": "Directions",
+      "text": "Represent movements using coordinates: east increases x, west decreases x, north increases y and south decreases y. Displacement depends on net changes, not total distance walked."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Walk 3 km east, 4 km north, 3 km west.",
+      "explanation": "Final displacement is 4 km north; distance traveled is 10 km."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.reasoning.006.v1.practice",
+        "question": "Which direction is the endpoint from the start?",
+        "options": [
+          "West",
+          "South",
+          "East",
+          "North"
+        ],
+        "correct_index": 3,
+        "explanation": "Final displacement is 4 km north; distance traveled is 10 km.",
+        "hints": [
+          "Cancel equal east and west movements.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.reasoning.006.v1.check",
+        "question": "What total distance was walked?",
+        "options": [
+          "3 km",
+          "4 km",
+          "7 km",
+          "10 km"
+        ],
+        "correct_index": 3,
+        "explanation": "Add every segment length.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Add every segment length."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Distinguish shortest straight-line distance from route length using a coordinate sketch."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.verbal.017.v1",
+    "slug": "kinetic.verbal.017.v1",
+    "planning_id": "plan.verbal.017",
+    "version": "1.0.0",
+    "skill_id": "verbal.para_jumbles",
+    "srs_concept_tag": "verbal.para_jumbles",
+    "title": "Paragraph ordering",
+    "domain": "verbal",
+    "description": "Paragraph order is guided by topic introduction, references, transitions and cause-effect relations.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain Paragraph ordering and apply it to an unfamiliar example.",
+      "Arrange a four-sentence technical paragraph and explain each link."
+    ],
+    "concept_explanation": {
+      "title": "Paragraph ordering",
+      "text": "Paragraph order is guided by topic introduction, references, transitions and cause-effect relations. A pronoun or demonstrative usually needs an established referent. Use multiple clues rather than one mechanical rule."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A: A team built a prototype. B: It failed under heavy traffic. C: Therefore, the team added caching.",
+      "explanation": "A introduces the prototype; B refers to it; C responds to the failure. A-B-C is coherent."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.verbal.017.v1.practice",
+        "question": "Which sentence should open this example?",
+        "options": [
+          "A",
+          "C",
+          "Any",
+          "B"
+        ],
+        "correct_index": 0,
+        "explanation": "A introduces the prototype; B refers to it; C responds to the failure. A-B-C is coherent.",
+        "hints": [
+          "Find the sentence introducing the topic.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.verbal.017.v1.check",
+        "question": "Which transition most directly signals a consequence?",
+        "options": [
+          "Therefore",
+          "For example",
+          "Meanwhile",
+          "Although"
+        ],
+        "correct_index": 0,
+        "explanation": "Identify the causal connector.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Identify the causal connector."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Arrange a four-sentence technical paragraph and explain each link."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.interview.004.v1",
+    "slug": "kinetic.interview.004.v1",
+    "planning_id": "plan.interview.004",
+    "version": "1.0.0",
+    "skill_id": "behavioral_interview.star_method",
+    "srs_concept_tag": "behavioral_interview.star_method",
+    "title": "STAR responses",
+    "domain": "interview",
+    "description": "STAR structures a behavioral example into Situation, Task, Action and Result.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "learning_objectives": [
+      "Explain STAR responses and apply it to an unfamiliar example.",
+      "Prepare a truthful STAR example of resolving a technical disagreement."
+    ],
+    "concept_explanation": {
+      "title": "STAR responses",
+      "text": "STAR structures a behavioral example into Situation, Task, Action and Result. Use a real experience, distinguish personal actions from team work, and avoid fabricating metrics."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A build failed before a demo. Your task was to restore it. You inspected logs, fixed a bad environment setting and retested. The demo ran.",
+      "explanation": "The action is what you did; the result is the verified outcome."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.interview.004.v1.practice",
+        "question": "Which part describes inspecting logs and fixing configuration?",
+        "options": [
+          "Situation",
+          "Action",
+          "Task",
+          "Result"
+        ],
+        "correct_index": 1,
+        "explanation": "The action is what you did; the result is the verified outcome.",
+        "hints": [
+          "Separate actions from context and outcome.",
+          "Compare each candidate with the example's actual state change."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.interview.004.v1.check",
+        "question": "If no measured speed improvement exists, how should you describe the result?",
+        "options": [
+          "Claim all team credit",
+          "State the observable outcome accurately",
+          "Omit the result entirely",
+          "Invent a percentage"
+        ],
+        "correct_index": 1,
+        "explanation": "Use evidence you can defend.",
+        "hints": [
+          "Recall the rule without looking at the example.",
+          "Use evidence you can defend."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer beyond the example",
+      "problem": "Prepare a truthful STAR example of resolving a technical disagreement."
     },
     "source_provenance": {
       "source": "original authored placement-aligned practice",
