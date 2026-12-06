@@ -107,7 +107,7 @@ class FormativeCheck(BaseModel):
 
 @router.post("/formative-check")
 async def formative_check(req: FormativeCheck, user=Depends(get_current_user)):
-    """Grade authored MCQs for feedback only; no mastery, XP or completion writes."""
+    """Grade authored MCQs; persist released formative progress only, never mastery or XP."""
     lesson = await get_public_lesson(req.lesson_id) if is_servable(req.lesson_id) else None
     if not lesson:
         raise HTTPException(404, "Lesson not available")
@@ -136,8 +136,18 @@ async def formative_check(req: FormativeCheck, user=Depends(get_current_user)):
     if type(threshold) not in (int, float) or not 0 < threshold <= 100:
         raise HTTPException(422, "Invalid assessment threshold")
     threshold = threshold * 100 if threshold <= 1 else threshold
-    return {"score": round(score, 2), "passed": score >= threshold,
+    passed = score >= threshold
+    saved = False
+    raw = get_lesson_dict(req.lesson_id)
+    if passed and lesson_available(raw, req.lesson_id, preview=False):
+        from app.database import get_session_factory
+        from app.services.formative_progress import record_pass
+        async with get_session_factory()() as session:
+            saved = await record_pass(session, UUID(str(user["id"])), req.lesson_id, raw)
+            await session.commit()
+    return {"score": round(score, 2), "passed": passed,
             "mastery_threshold": threshold, "results": results,
+            "formative_progress_saved": saved,
             "verified_completion": False, "mode": "formative"}
 
 
