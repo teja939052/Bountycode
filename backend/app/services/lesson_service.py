@@ -1,8 +1,10 @@
-"""Lesson service — PostgreSQL-backed, no MongoDB."""
+"""Legacy authored lesson catalog; durable grading/progress integration is pending."""
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from app.database import get_session
+from app.content.curriculum_quarantine import is_servable
+from app.content.lesson_public import public_lesson_content
+from app.services.lessons import _LESSONS
 
 async def get_lesson(
     lesson_id: str,
@@ -37,29 +39,51 @@ async def get_progress(user_id: str) -> dict:
     return {"user_id": user_id}
 
 
-async def get_public_lesson(user_id: str) -> dict:
-    """Stub for get_public_lesson."""
-    return {"user_id": user_id}
+def sanitize_lesson(lesson: dict) -> dict:
+    """Use the shared public projection; never expose private grading keys."""
+    return public_lesson_content(lesson)
 
 
-async def list_lessons(user_id: str) -> dict:
-    """Stub for list_lessons."""
-    return {"user_id": user_id}
+def get_public_lesson(lesson_id: str) -> Optional[dict]:
+    lesson = _LESSONS.get(lesson_id)
+    if lesson is None or not is_servable(lesson_id):
+        return None
+    return sanitize_lesson(lesson)
+
+
+def list_lessons(track: Optional[str] = None) -> List[dict]:
+    """Return public copies of existing lessons in authored catalog order."""
+    selected = track.strip().casefold() if track else None
+    return [
+        sanitize_lesson(lesson)
+        for lesson_id, lesson in _LESSONS.items()
+        if is_servable(lesson_id)
+        and (selected is None or str(lesson.get("track", "")).casefold() == selected)
+    ]
+
+
+def search_lessons(q: str, track: Optional[str] = None) -> List[dict]:
+    """Search public instructional text only, never private grading material."""
+    terms = q.casefold().split()
+    if not terms:
+        return []
+    results = []
+    for lesson in list_lessons(track):
+        text = " ".join(str(lesson.get(key, "")) for key in (
+            "title", "description", "track",
+        ))
+        for step in lesson.get("steps", []):
+            text += " " + " ".join(str(step.get(key, "")) for key in (
+                "title", "content", "instruction", "question",
+            ))
+        if all(term in text.casefold() for term in terms):
+            results.append(lesson)
+    return results
 
 
 async def next_lesson(user_id: str) -> dict:
-    """Stub for next_lesson."""
-    return {"user_id": user_id}
-
-
-async def sanitize_lesson(user_id: str) -> dict:
-    """Stub for sanitize_lesson."""
-    return {"user_id": user_id}
-
-
-async def search_lessons(user_id: str) -> dict:
-    """Stub for search_lessons."""
-    return {"user_id": user_id}
+    """Legacy placeholder; recommendation is not implemented here."""
+    raise NotImplementedError("Use the canonical learning orchestrator")
 
 
 async def submit_exercise(user_id: str) -> dict:
