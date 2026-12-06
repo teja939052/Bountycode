@@ -22,8 +22,8 @@ describe("linear search teaching contract",()=>{
  });
  it("authors all four language variants for empty and nonempty inputs",()=>{
   for(const language of LANGUAGES){
-   expect(linearSearch.code(initialValues(linearSearch),language)).toContain("result");
-   expect(linearSearch.code({length:0,target:7,first:12},language)).toContain("result");
+   expect(linearSearch.code!(initialValues(linearSearch),language)).toContain("result");
+   expect(linearSearch.code!({length:0,target:7,first:12},language)).toContain("result");
   }
  });
 });
